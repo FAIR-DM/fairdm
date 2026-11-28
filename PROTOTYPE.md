@@ -15,6 +15,24 @@ password is `password`:
 | `portal.administrator@example.com` | The portal's own setup and its roles |
 | `portal.developer@example.com` | API tokens, documentation and table schemas |
 
+## What is being built now (Sam, 2026-11-28)
+
+Only feature 1 is being built now, as https://github.com/FAIR-DM/fairdm/issues/767. Its page is laid
+out as the prototype shows it, with a named, empty place in the template for each panel still to
+come, which renders nothing until its feature fills it. The other features wait as issues:
+
+| Feature | Issue |
+|---|---|
+| 2. Needs your attention | https://github.com/FAIR-DM/fairdm/issues/768 |
+| 3. Getting started | https://github.com/FAIR-DM/fairdm/issues/769 |
+| 4. Your data in use | https://github.com/FAIR-DM/fairdm/issues/770 |
+| 5. Role panels | https://github.com/FAIR-DM/fairdm/issues/771 |
+| 6. The community side column | https://github.com/FAIR-DM/fairdm/issues/772 |
+| 7. Pick up where you left off (needs 4) | https://github.com/FAIR-DM/fairdm/issues/773 |
+
+The title change from "My Dashboard" to "Dashboard" is part of feature 1, with the user
+documentation that names the old title.
+
 ## The features
 
 Each entry is a new way for a person to do something. Build order is top to bottom: each needs the
