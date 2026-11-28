@@ -1,8 +1,8 @@
 """Tests for ``c-overview.row``, the one item of an overview page's record list.
 
 The component is drawn from a child template, as a page calls it, and the tests read its
-structure: the record class, the mark, the link on the title, the slots and the attributes the
-caller hands to the item. Wording and layout are never asserted.
+structure: the record class, the mark, the link on the title, the slots and the
+attributes the caller hands to the item. Wording and layout are never asserted.
 """
 
 import pytest
@@ -13,7 +13,7 @@ pytestmark = pytest.mark.django_db
 class TestRow:
     @pytest.fixture
     def draw(self, child_template, render_template, soup):
-        """Draw a ``c-overview.row`` written as the template body and return its item."""
+        """Draw a ``c-overview.row`` from the template body and return its item."""
 
         def draw(body):
             name = child_template(f"<ul>{body}</ul>")
@@ -68,8 +68,8 @@ class TestRow:
 
     def test_the_callers_attributes_land_on_the_item(self, draw):
         item = draw(
-            '<c-overview.row kind="measurement" icon="measurement" href="/m/" title="T" '
-            'data-type="demo.xrf" />'
+            '<c-overview.row kind="measurement" icon="measurement" href="/m/" '
+            'title="T" data-type="demo.xrf" />'
         )
 
         assert item["data-type"] == "demo.xrf"
