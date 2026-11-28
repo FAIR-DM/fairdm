@@ -23,13 +23,15 @@ PORTAL_PAGE = """
   {{ block.super }}
   <section data-card="after-start">x</section>
 {% endblock %}
-{% block dashboard.organizations %}<section data-card="portal-organizations">x</section>{% endblock %}
+{% block dashboard.organizations %}
+  <section data-card="portal-organizations">x</section>
+{% endblock %}
 {% block dashboard.tools %}{% endblock %}
 """
 
 
 def cards_in(node):
-    """Return the ``data-card`` of ``node`` or, failing that, of the panels inside it."""
+    """Return the ``data-card`` of ``node``, else those of the panels inside it."""
     if node.get("data-card"):
         return [node["data-card"]]
     return [panel["data-card"] for panel in node.select("[data-card]")]
@@ -38,8 +40,9 @@ def cards_in(node):
 def columns_of(client, person):
     """Sign ``person`` in and return the panels each column draws directly.
 
-    Every direct child of a column must be a panel or hold panels: a child with none is a
-    wrapper drawn around nothing, and is returned as an empty list so a test sees it.
+    Every direct child of a column must be a panel or hold panels: a child with none
+    is a wrapper drawn around nothing, and is returned as an empty list so a test
+    sees it.
     """
     client.force_login(person)
     response = client.get(reverse("home"))
