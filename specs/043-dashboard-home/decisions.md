@@ -49,25 +49,26 @@ else public or private by its visibility.
 the one person who can fix it. The project overview already marks its datasets by
 `data_is_public`.
 
-## D3. The link to the rest of the person's records lists every one the panel counts
+## D3. The datasets and projects panels list a fixed number and count the rest, with no link
 
 **Ambiguity.** The prototype links "see all" to the Datasets and Projects tabs of the person's
 profile. On `main` those tabs list only public records, for every viewer, by a documented rule
 (`Contributor.get_public_datasets`, and CONTEXT.md, "Visibility": a contributor's page names only
 public projects and public datasets). No page on `main` lists a person's private records.
 
-**Chosen.** When the person holds more than a panel lists, the panel links to a list of every
-record it counts, private ones included, seen only by that person. The plan decides where that list
-lives. It must not widen the public profile's tabs, which keep their rule.
+**Chosen.** Each panel lists a fixed number, most recently changed first, and says how many the
+person holds in all, private ones included. There is no "see all" link in this feature. The list of
+every record the person holds is https://github.com/FAIR-DM/fairdm/issues/775, which adds the link
+once it exists. The public profile's tabs are never the target.
 
 **Why.**
 
-- A count of 18 that links to a list of 11 reads as lost data.
+- A list page that exists on neither `main` nor the prototype is new scope, and this feature is the
+  smallest piece that puts the dashboard in place.
+- A count of 18 that links to a public-only list of 11 reads as lost data, so a wrong link is worse
+  than none.
 - The public profile's rule is there so a visitor never learns of a private record. Changing it for
   the owner would put private records under a "public profile" address.
-
-**Risk.** This adds a page, or a filtered view of an existing list, that the prototype does not
-have. Its look should follow the existing dataset and project lists.
 
 ## D4. The import dialog lists every dataset the person may import into, and narrows as they type
 

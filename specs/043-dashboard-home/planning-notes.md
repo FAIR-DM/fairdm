@@ -75,4 +75,5 @@ developer learns one way for both pages. The demo portal filling a dashboard pla
 - The prototype's organizations "Manage" link opens the profile edit page, which on `main` holds no
   affiliations. Not ported (D6).
 - The prototype's "see all" links for datasets and projects open the profile's tabs, which list
-  public records only. Replaced (D3).
+  public records only. Not ported: the panels count every record and link nowhere until
+  https://github.com/FAIR-DM/fairdm/issues/775 delivers the full list (D3).

@@ -54,6 +54,9 @@ place in the page's template and nothing more:
 
 Also outside this feature:
 
+- **A list of every dataset and project the person holds**, private ones included, linked from the
+  two panels when they hold more than a panel lists: https://github.com/FAIR-DM/fairdm/issues/775.
+
 - **Requests to join an organization the person runs.** On `main` the Request to join button is
   disabled and no page lists pending requests, so the organizations panel shows none. Acting on
   requests is https://github.com/FAIR-DM/fairdm/issues/768.
@@ -73,9 +76,11 @@ Also outside this feature:
   Private. A dataset is marked published only when it is both published and public, the same test
   the portal uses to release its data. Recorded in `decisions.md` D2.
 - Q: Where does the link to the rest of the person's datasets or projects go, when they hold more
-  than the panel lists? → A: To a list of every record the panel counts, private ones included. A
-  contributor's public profile names only public records, for every viewer, so it cannot be that
-  list. Recorded in `decisions.md` D3.
+  than the panel lists? → A: Nowhere yet. Each panel lists a fixed number, most recently changed
+  first, and says how many the person holds in all. The list of every one of them is
+  https://github.com/FAIR-DM/fairdm/issues/775, which adds the link. A contributor's public profile
+  names only public records, for every viewer, so it is never the target. Recorded in
+  `decisions.md` D3.
 - Q: How does a person with many datasets find one in the import dialog? → A: The dialog lists
   every dataset they may import into, most recently changed first, and typing part of a dataset's
   or its project's name narrows the list. Recorded in `decisions.md` D4.
@@ -118,8 +123,9 @@ rows, states, counts and links.
    **When** they open `/`, **Then** that dataset is listed. **And** a dataset they hold no level on
    is not listed, whatever its visibility.
 6. **Given** a person who holds a level on more datasets than the panel lists, **When** they open
-   `/`, **Then** the panel says how many they hold in all and links to a list of every one of them,
-   private ones included. The same holds for projects.
+   `/`, **Then** the panel lists a fixed number, most recently changed first, and says how many they
+   hold in all, private ones included. **And** it offers no link to their public profile's tabs as
+   the rest of the list. The same holds for projects.
 7. **Given** a person holding no dataset, **When** they open `/`, **Then** the datasets panel says
    what a dataset is and offers to create one. **And** a person holding no project is told what a
    project is, that they need none to share a dataset, and is offered to start one.
@@ -245,9 +251,9 @@ Each one below about what `main` already does was checked against the code on `m
 - **FR-004**: The projects panel MUST do the same for the projects the person holds a level on, each
   row showing its state (public or private), what the person may do with it, when it last changed,
   and its count of datasets. (US1)
-- **FR-005**: Each of the two panels MUST say how many records the person holds in all, and when
-  that is more than it lists, MUST link to a list holding every record it counts, private ones
-  included, which only that person sees. (US1)
+- **FR-005**: Each of the two panels MUST say how many records the person holds a level on in all,
+  private ones included, whether or not that is more than it lists. Neither panel links to a list of
+  the rest in this feature, and neither links to the public profile's tabs as one. (US1)
 - **FR-006**: An empty datasets or projects panel MUST say what the record is for and offer to
   create one. (US1)
 - **FR-007**: The organizations panel MUST list the organizations the person is a current member of
@@ -297,8 +303,8 @@ No new data is stored. The page reads:
 
 ### Measurable Outcomes
 
-- **SC-001**: A signed-in person reaches any of their datasets or projects, private ones included,
-  from the home page in at most two actions.
+- **SC-001**: A signed-in person reaches any dataset or project the panels list in one action, and
+  the panels count every record they hold a level on, private ones included.
 - **SC-002**: A signed-in person who may import into a dataset reaches its import page from the
   home page in at most three actions: choose import, narrow if needed, choose the dataset.
 - **SC-003**: No dashboard panel lists or counts a record the person holds no level on.
