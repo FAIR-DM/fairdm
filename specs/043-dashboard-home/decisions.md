@@ -185,3 +185,18 @@ before the expression is evaluated. The attribute shape is the one `person_form.
 uses.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D12. The organizations panel's data is `get_memberships`, because `get_organizations` is taken
+
+**Ambiguity.** D10 names the panel's method `get_organizations`. The home view already has a
+`get_organizations` that returns the organizations the landing page names, and an existing test
+pins it.
+
+**Chosen.** The panel's method is `get_memberships`. The context key stays `dash["organizations"]`.
+
+**Why.** One name cannot return an organization queryset for a visitor and a list of membership
+rows for a signed-in person. Renaming the landing page's method would change the visitor's page
+(FR-018).
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+

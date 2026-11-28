@@ -9,13 +9,16 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from mvp.views import MVPHomeView
 
+from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Organization, Person
 from fairdm.contrib.identity.models import Authority, Identity
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
+from fairdm.core.overview import safe_reverse
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 from fairdm.registry import registry
+from fairdm.utils.choices import Visibility
 
 
 class FairDMHomeView(MVPHomeView):
@@ -31,6 +34,8 @@ class FairDMHomeView(MVPHomeView):
         record_type_limit: How many sample types and how many measurement types are listed.
         people_limit: How many people's faces are shown.
         organization_limit: How many organizations are named.
+        dashboard_work_limit: How many datasets and how many projects a signed-in person's
+            dashboard lists.
     """
 
     page_lead = "Welcome"
@@ -52,6 +57,7 @@ class FairDMHomeView(MVPHomeView):
     record_type_limit = 5
     people_limit = 8
     organization_limit = 6
+    dashboard_work_limit = 5
 
     def get_landing_context(self, context):
         """Add what the landing page's sections read."""
@@ -226,14 +232,176 @@ class FairDMHomeView(MVPHomeView):
             "-credits", "pk"
         )[: self.organization_limit]
 
+    def get_dashboard_context(self, context):
+        """Add what the dashboard's panels read, under ``dash``."""
+        work = self.get_work()
+        holds_records = work["dataset_count"] + work["project_count"] > 0
+        context["dash"] = {
+            "welcome": self.get_welcome(holds_records),
+            "start": self.get_start(),
+            "work": work,
+            "organizations": self.get_memberships(),
+            "tools": self.get_tools(),
+        }
+        return context
+
+    def get_welcome(self, holds_records):
+        """Return the dashboard's greeting.
+
+        Args:
+            holds_records: Whether the person holds any dataset or project.
+
+        Returns:
+            A dict with the ``title``, naming the person by first name, else full name, else
+            email address, and ``profile_url``, the person's public profile.
+        """
+        person = self.request.user
+        name = person.first_name or person.get_full_name() or person.email
+        greeting = (
+            _("Welcome back, %(name)s") if holds_records else _("Welcome, %(name)s")
+        )
+        return {
+            "title": greeting % {"name": name},
+            "profile_url": person.get_absolute_url(),
+        }
+
+    def get_work(self):
+        """Return the datasets and projects the person holds a level on, newest change first.
+
+        Returns:
+            A dict with ``datasets`` and ``projects``, each at most ``dashboard_work_limit``
+            records, ``dataset_count`` and ``project_count``, how many are held in all. A
+            dataset carries ``access`` (``manage``, ``edit`` or ``view``), ``state``
+            (``published``, ``public`` or ``private``), ``n_samples`` and ``n_measurements``.
+            A project carries ``access``, ``state`` (``public`` or ``private``) and
+            ``n_datasets``.
+        """
+        person = self.request.user
+        limit = self.dashboard_work_limit
+        held_datasets = Dataset.all_objects.with_level(person, ContributionLevel.VIEW)
+        held_projects = Project.objects.with_level(person, ContributionLevel.VIEW)
+        datasets = list(
+            held_datasets.select_related("project")
+            .annotate(
+                n_samples=Count("samples", distinct=True),
+                n_measurements=Count("measurements", distinct=True),
+            )
+            .order_by("-modified", "-pk")[:limit]
+        )
+        projects = list(
+            held_projects.annotate(
+                n_datasets=Count("datasets", distinct=True)
+            ).order_by("-modified", "-pk")[:limit]
+        )
+        self.label_access(Dataset.all_objects, datasets)
+        self.label_access(Project.objects, projects)
+        for dataset in datasets:
+            if dataset.data_is_public:
+                dataset.state = "published"
+            else:
+                dataset.state = (
+                    "public" if dataset.visibility == Visibility.PUBLIC else "private"
+                )
+        for project in projects:
+            project.state = (
+                "public" if project.visibility == Visibility.PUBLIC else "private"
+            )
+        return {
+            "datasets": datasets,
+            "dataset_count": held_datasets.count(),
+            "projects": projects,
+            "project_count": held_projects.count(),
+        }
+
+    def label_access(self, manager, records):
+        """Set ``access`` on each record to the highest level the person holds on it.
+
+        Args:
+            manager: The manager of the records' model, reaching every one of them.
+            records: The records listed, datasets or projects.
+        """
+        person = self.request.user
+        ids = [record.pk for record in records]
+        manage = set(
+            manager.with_level(person, ContributionLevel.MANAGE)
+            .filter(pk__in=ids)
+            .values_list("pk", flat=True)
+        )
+        edit = set(
+            manager.with_level(person, ContributionLevel.EDIT)
+            .filter(pk__in=ids)
+            .values_list("pk", flat=True)
+        )
+        for record in records:
+            record.access = (
+                "manage"
+                if record.pk in manage
+                else "edit"
+                if record.pk in edit
+                else "view"
+            )
+
+    def get_start(self):
+        """Return the addresses that start new work.
+
+        Returns:
+            A dict with ``create_project`` and ``create_dataset``, each an address or ``None``
+            where the portal does not route it, and ``importable``, the datasets the person may
+            import into.
+        """
+        return {
+            "create_project": safe_reverse("project-create"),
+            "create_dataset": safe_reverse("dataset-create"),
+            "importable": [],
+        }
+
+    def get_memberships(self):
+        """Return the organizations the person is a current member of, primary first.
+
+        Returns:
+            A list of dicts, each with the ``organization``, the membership ``type`` as text
+            and whether it is the person's ``primary`` affiliation.
+        """
+        affiliations = self.request.user.current_affiliations().order_by(
+            "-is_primary", "-type", "organization__name"
+        )
+        return [
+            {
+                "organization": affiliation.organization,
+                "type": affiliation.get_type_display(),
+                "primary": affiliation.is_primary,
+            }
+            for affiliation in affiliations
+        ]
+
+    def get_tools(self):
+        """Return the addresses of the tools a signed-in person may use.
+
+        Returns:
+            A dict with ``tokens_url``, ``docs_url``, ``account_url`` and ``control_room_url``,
+            each ``None`` where the portal does not route it. The control room is offered to
+            a superuser only.
+        """
+        control_room = None
+        if self.request.user.is_superuser:
+            control_room = safe_reverse(
+                "admin:dj_control_room_djcontrolroomdashboard_changelist"
+            )
+        return {
+            "tokens_url": safe_reverse("account_api_tokens"),
+            "docs_url": safe_reverse("api:api-docs"),
+            "account_url": safe_reverse("account-center"),
+            "control_room_url": control_room,
+        }
+
     def get_page_lead(self):
-        """Greet a signed-in user by first name, falling back to the username."""
+        """Leave a signed-in person's page without a lead, as the welcome greets them."""
         if self.request.user.is_authenticated:
-            return f"Welcome, {self.request.user.first_name or self.request.user.username}!"
+            return ""
         return self.page_lead
 
     def get_page_title(self):
         """Title a signed-in user's page as their dashboard."""
         if self.request.user.is_authenticated:
-            return _("My Dashboard")
+            return _("Dashboard")
         return self.page_title

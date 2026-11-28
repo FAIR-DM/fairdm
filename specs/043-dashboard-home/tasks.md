@@ -31,11 +31,11 @@ public name, no test of text content or design preferences.
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: the `TestDashboard` class in `tests/test_views/test_generic.py` for the
+- [x] T004 [US1] Tests: the `TestDashboard` class in `tests/test_views/test_generic.py` for the
   work, organizations, tools and welcome methods, the page's name, the visitor unchanged and the
   one page-level query-count test, as plan.md "Tests" lists them. They fail because the methods
   do not exist.
-- [ ] T005 [US1] `FairDMHomeView` gains `dashboard_work_limit`, `get_welcome`, `get_work`,
+- [x] T005 [US1] `FairDMHomeView` gains `dashboard_work_limit`, `get_welcome`, `get_work`,
   `get_organizations`, `get_tools` and `get_dashboard_context`, the title "Dashboard" and no
   greeting lead. The panel tests go green. No new app and no new module.
 
