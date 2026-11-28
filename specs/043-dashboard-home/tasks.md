@@ -41,17 +41,17 @@ public name, no test of text content or design preferences.
 
 ### Group 3
 
-- [ ] T006 [US1] Tests: `tests/test_templates/test_dashboard.py`, for the work, organizations and
+- [x] T006 [US1] Tests: `tests/test_templates/test_dashboard.py`, for the work, organizations and
   tools panels, the welcome heading with its one profile link and the empty states. They fail
   because the page has no content.
-- [ ] T007 [US1] `fairdm/templates/fairdm/dashboard.html` with the welcome, the profile link, the
+- [x] T007 [US1] `fairdm/templates/fairdm/dashboard.html` with the welcome, the profile link, the
   columns and every place as a block, in the order plan.md gives. The CSS rules `.record-portal`,
   `.dash-work`, `.ov-state--public`, `.dash-tools` and `.dash-tool*` go to the end of
   `fairdm/static/css/fairdm.css`.
-- [ ] T008 [US1] The components `c-dashboard.work`, `c-dashboard.organizations` and
+- [x] T008 [US1] The components `c-dashboard.work`, `c-dashboard.organizations` and
   `c-dashboard.tools`, in `fairdm/templates/cotton/dashboard/`, ported from the prototype, drawing rows with `c-overview.row`. The page tests
   go green.
-- [ ] T009 [US1] Documentation: the five user pages that name the old title or describe the
+- [x] T009 [US1] Documentation: the five user pages that name the old title or describe the
   signed-in home page, and the `CHANGELOG.md` entries under Added and Changed.
 
 ## Phase 2: User Story 2 — A signed-in person starts something new (P1)
