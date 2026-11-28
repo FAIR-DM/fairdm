@@ -1,0 +1,24 @@
+{# @description The organizations a person currently belongs to, primary first, or an offer to find theirs. #}
+{# @prop organizations:list | description:"The person's memberships, as the home view's get_memberships() returns them: organization, type and primary." #}
+{% load i18n %}
+<c-vars organizations />
+<c-overview.panel title="{% translate 'Your organizations' %}" side id="organizations" data-card="organizations">
+  {% if organizations %}
+    <ul class="ov-rows">
+      {% for membership in organizations %}
+        <c-overview.row kind="portal" icon="organization" href="{{ membership.organization.get_absolute_url }}" title="{{ membership.organization.name }}">
+          <c-slot name="mark"><c-mvp.avatar :for="membership.organization" alt="" size="sm" shape="rounded" placeholder="{{ membership.organization.name|slice:':1' }}" only /></c-slot>
+          <c-slot name="meta">
+            <span>{{ membership.type }}</span>
+            {% if membership.primary %}<span>{% translate "Primary" %}</span>{% endif %}
+          </c-slot>
+        </c-overview.row>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="ov-empty-block">
+      <p class="ov-empty">{% translate "Name the organization you work for, so your credit carries it and colleagues find you." %}</p>
+      <c-button href="{% url 'organization-list' %}" text="{% translate 'Find your organization' %}" icon="organization" size="sm" />
+    </div>
+  {% endif %}
+</c-overview.panel>

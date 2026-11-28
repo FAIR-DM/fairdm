@@ -1,0 +1,20 @@
+{# @description The places a person goes to work with the portal outside its pages. A tool the portal does not route is left out. #}
+{# @prop tools:dict | description:"The tools' addresses, as the home view's get_tools() returns them: tokens_url, docs_url, account_url and control_room_url." #}
+{% load i18n %}
+<c-vars tools />
+<c-overview.panel title="{% translate 'Tools' %}" side id="tools" data-card="tools">
+  <ul class="dash-tools">
+    {% if tools.tokens_url %}
+      <li><a href="{{ tools.tokens_url }}" class="dash-tool"><c-icon name="api" aria-hidden="true" only /><span><span class="dash-tool__label">{% translate "API tokens" %}</span><span class="dash-tool__hint">{% translate "For scripts that read or add data" %}</span></span></a></li>
+    {% endif %}
+    {% if tools.docs_url %}
+      <li><a href="{{ tools.docs_url }}" class="dash-tool"><c-icon name="documentation" aria-hidden="true" only /><span><span class="dash-tool__label">{% translate "API documentation" %}</span><span class="dash-tool__hint">{% translate "Every endpoint, with a console" %}</span></span></a></li>
+    {% endif %}
+    {% if tools.account_url %}
+      <li><a href="{{ tools.account_url }}" class="dash-tool"><c-icon name="preferences" aria-hidden="true" only /><span><span class="dash-tool__label">{% translate "Account settings" %}</span><span class="dash-tool__hint">{% translate "Sign-in, email and security" %}</span></span></a></li>
+    {% endif %}
+    {% if tools.control_room_url %}
+      <li><a href="{{ tools.control_room_url }}" class="dash-tool"><c-icon name="administration" aria-hidden="true" only /><span><span class="dash-tool__label">{% translate "Control room" %}</span><span class="dash-tool__hint">{% translate "Workers, caches and queues" %}</span></span></a></li>
+    {% endif %}
+  </ul>
+</c-overview.panel>
