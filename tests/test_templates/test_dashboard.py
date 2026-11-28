@@ -171,3 +171,71 @@ class TestDashboardWelcome:
             a for a in page.select("main a") if a["href"] == person.get_absolute_url()
         ]
         assert len(profile) == 1
+
+
+class TestDashboardStart:
+    def test_the_first_two_cards_lead_to_the_create_pages(self, client):
+        page = page_of(client, UserFactory())
+
+        start = page.select_one('[data-card="start"]')
+        assert {reverse("project-create"), reverse("dataset-create")} <= set(
+            hrefs(start)
+        )
+
+    def test_an_editor_opens_a_dialog_with_a_link_to_each_dataset_they_may_edit(
+        self, client
+    ):
+        person = UserFactory()
+        project = ProjectFactory(name="Alpine Ice")
+        mine = DatasetFactory(project=project, name="Core Samples")
+        other = DatasetFactory(name="Lake Mud", project=None)
+        hold(person, mine, ContributionLevel.EDIT)
+        hold(person, other, ContributionLevel.MANAGE)
+        hold(person, DatasetFactory(), ContributionLevel.VIEW)
+
+        page = page_of(client, person)
+
+        opener = page.select_one('[data-card="start"] [aria-haspopup="dialog"]')
+        dialog = page.select_one('[data-card="start"] dialog')
+        assert opener is not None
+        assert dialog.get("aria-label")
+        rows = dialog.select("[data-search]")
+        assert {row.select_one("a")["href"] for row in rows} == {
+            reverse("dataset:imports", kwargs={"uuid": d.uuid}) for d in (mine, other)
+        }
+        assert {row["data-search"] for row in rows} == {
+            "core samples alpine ice",
+            "lake mud",
+        }
+
+    def test_a_person_who_may_import_into_none_is_sent_to_create_a_dataset(
+        self, client
+    ):
+        person = UserFactory()
+        hold(person, DatasetFactory(), ContributionLevel.VIEW)
+
+        page = page_of(client, person)
+
+        start = page.select_one('[data-card="start"]')
+        assert start.select_one("dialog") is None
+        assert start.select_one('[aria-haspopup="dialog"]') is None
+        assert hrefs(start).count(reverse("dataset-create")) == 2
+
+    def test_a_name_with_quotes_and_script_is_escaped_and_never_in_an_expression(
+        self, client
+    ):
+        person = UserFactory()
+        name = '"><script>alert(1)</script> \' " x'
+        hold(person, DatasetFactory(name=name, project=None), ContributionLevel.EDIT)
+
+        page = page_of(client, person)
+
+        html = str(page.select_one('[data-card="start"] dialog'))
+        row = page.select_one('[data-card="start"] dialog [data-search]')
+        assert row["data-search"] == name.lower()
+        assert page.select_one('[data-card="start"] script') is None
+        assert "<script>alert(1)" not in html
+        for element in page.select(
+            '[data-card="start"] [x-show], [data-card="start"] [x-data]'
+        ):
+            assert "alert" not in element.get("x-show", "") + element.get("x-data", "")

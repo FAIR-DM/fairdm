@@ -1,0 +1,56 @@
+{# @description The three ways work begins: start a project, create a dataset, import data. Importing asks which dataset first, from a dialog that lists every dataset the person may import into and narrows as they type. #}
+{# @prop start:dict | description:"The addresses that start new work, as the home view's get_start() returns them: create_project, create_dataset and importable, a list of rows with name, project, url and search." #}
+{% load i18n %}
+<c-vars start />
+<div data-card="start">
+  <section class="dash-start" aria-label="{% translate 'Start something new' %}">
+    <div class="dash-start__grid">
+      {% if start.create_project %}
+        <c-mvp.card title="{% translate 'Start a project' %}" icon="project" href="{{ start.create_project }}" class="dash-start__card record-project">
+          <p>{% translate "For a grant, campaign or collaboration that will gather several datasets under one name." %}</p>
+        </c-mvp.card>
+      {% endif %}
+      {% if start.create_dataset %}
+        <c-mvp.card title="{% translate 'Create a dataset' %}" icon="dataset" href="{{ start.create_dataset }}" class="dash-start__card record-dataset">
+          <p>{% translate "For one body of samples and measurements you will share, cite and publish." %}</p>
+        </c-mvp.card>
+      {% endif %}
+      {% if start.importable %}
+        <c-mvp.card title="{% translate 'Import data' %}" icon="import" class="dash-start__card record-sample">
+          <p>{% translate "For a spreadsheet of samples or measurements, added to a dataset you can edit." %}</p>
+          <button type="button" class="dash-stretch" onclick="document.getElementById('dash-import').showModal()" aria-haspopup="dialog">
+            <span class="sr-only">{% translate "Choose a dataset to import into" %}</span>
+          </button>
+        </c-mvp.card>
+      {% elif start.create_dataset %}
+        <c-mvp.card title="{% translate 'Import data' %}" icon="import" href="{{ start.create_dataset }}" class="dash-start__card record-sample">
+          <p>{% translate "Files are imported into a dataset. Create one first, then bring in your spreadsheet." %}</p>
+        </c-mvp.card>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if start.importable %}
+    <c-mvp.modal id="dash-import" title="{% translate 'Import into which dataset?' %}" closable>
+      <div x-data="{ q: '' }">
+        <p class="dash-modal__lead">{% translate "The datasets you can edit, most recently changed first. The next page asks for the file and matches its columns." %}</p>
+        <label class="input input-sm w-full mb-3">
+          <c-icon name="search" aria-hidden="true" />
+          <input type="search" x-model="q" autocomplete="off"
+                 placeholder="{% translate 'Find a dataset or project' %}"
+                 aria-label="{% translate 'Find a dataset or project' %}">
+        </label>
+        <ul class="ov-rows dash-pick record-dataset">
+          {% for dataset in start.importable %}
+            <c-overview.row kind="" icon="dataset" href="{{ dataset.url }}" title="{{ dataset.name }}" data-search="{{ dataset.search }}" x-show="!q || $el.dataset.search.includes(q.toLowerCase())">
+              <c-slot name="meta">{% if dataset.project %}<span>{{ dataset.project }}</span>{% endif %}</c-slot>
+              <c-slot name="end"><c-icon name="chevron_right" aria-hidden="true" only /></c-slot>
+            </c-overview.row>
+          {% endfor %}
+        </ul>
+        <p class="dash-modal__lead" data-no-match style="display: none"
+           x-show="q && ![...$root.querySelectorAll('[data-search]')].some(row => row.dataset.search.includes(q.toLowerCase()))">{% translate "No dataset or project has that name." %}</p>
+      </div>
+    </c-mvp.modal>
+  {% endif %}
+</div>

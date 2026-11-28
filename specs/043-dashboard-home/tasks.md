@@ -61,12 +61,12 @@ Starts after Phase 1 has converged: both phases write `generic.py`, the dashboar
 
 ### Group 4
 
-- [ ] T010 [US2] Tests: the start method in `tests/test_views/test_generic.py`, the start cards
+- [x] T010 [US2] Tests: the start method in `tests/test_views/test_generic.py`, the start cards
   and dialog in `tests/test_templates/test_dashboard.py` and the narrowing in
   `tests/test_browser/test_dashboard.py`, as plan.md "Tests" lists them. They fail because the
   panel does not exist.
-- [ ] T011 [US2] `get_start` on `FairDMHomeView` and into `get_dashboard_context`.
-- [ ] T012 [US2] The component `c-dashboard.start` (in `fairdm/templates/cotton/dashboard/`) with the three cards and the import dialog that
+- [x] T011 [US2] `get_start` on `FairDMHomeView` and into `get_dashboard_context`.
+- [x] T012 [US2] The component `c-dashboard.start` (in `fairdm/templates/cotton/dashboard/`) with the three cards and the import dialog that
   narrows as the person types, the block `dashboard.start` drawing it, and the CSS rules
   `.dash-start*`, `.dash-stretch`, `.dash-modal__lead` and `.dash-pick*`. The tests go green.
 

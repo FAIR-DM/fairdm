@@ -36,7 +36,9 @@
     <div class="ov-body">
       <div class="ov-main">
         {% block dashboard.getting_started %}{% endblock dashboard.getting_started %}
-        {% block dashboard.start %}{% endblock dashboard.start %}
+        {% block dashboard.start %}
+          <c-dashboard.start :start="dash.start" />
+        {% endblock dashboard.start %}
         {% block dashboard.pick_up %}{% endblock dashboard.pick_up %}
         {% block dashboard.attention %}{% endblock dashboard.attention %}
         {% block dashboard.roles %}{% endblock dashboard.roles %}
