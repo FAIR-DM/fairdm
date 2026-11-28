@@ -34,8 +34,8 @@ class FairDMHomeView(MVPHomeView):
         record_type_limit: How many sample types and how many measurement types are listed.
         people_limit: How many people's faces are shown.
         organization_limit: How many organizations are named.
-        dashboard_work_limit: How many datasets and how many projects a signed-in person's
-            dashboard lists.
+        dashboard_work_limit: How many datasets and how many projects a signed-in
+            person's dashboard lists.
     """
 
     page_lead = "Welcome"
@@ -252,8 +252,9 @@ class FairDMHomeView(MVPHomeView):
             holds_records: Whether the person holds any dataset or project.
 
         Returns:
-            A dict with the ``title``, naming the person by first name, else full name, else
-            email address, and ``profile_url``, the person's public profile.
+            A dict with the ``title``, naming the person by first name, else full
+            name, else email address, and ``profile_url``, the person's public
+            profile.
         """
         person = self.request.user
         name = person.first_name or person.get_full_name() or person.email
@@ -266,14 +267,17 @@ class FairDMHomeView(MVPHomeView):
         }
 
     def get_work(self):
-        """Return the datasets and projects the person holds a level on, newest change first.
+        """Return the datasets and projects the person holds a level on.
+
+        They are listed newest change first.
 
         Returns:
-            A dict with ``datasets`` and ``projects``, each at most ``dashboard_work_limit``
-            records, ``dataset_count`` and ``project_count``, how many are held in all. A
-            dataset carries ``access`` (``manage``, ``edit`` or ``view``), ``state``
-            (``published``, ``public`` or ``private``), ``n_samples`` and ``n_measurements``.
-            A project carries ``access``, ``state`` (``public`` or ``private``) and
+            A dict with ``datasets`` and ``projects``, each at most
+            ``dashboard_work_limit`` records, ``dataset_count`` and
+            ``project_count``, how many are held in all. A dataset carries ``access``
+            (``manage``, ``edit`` or ``view``), ``state`` (``published``,
+            ``public`` or ``private``), ``n_samples`` and ``n_measurements``. A
+            project carries ``access``, ``state`` (``public`` or ``private``) and
             ``n_datasets``.
         """
         person = self.request.user
@@ -345,9 +349,9 @@ class FairDMHomeView(MVPHomeView):
         """Return the addresses that start new work.
 
         Returns:
-            A dict with ``create_project`` and ``create_dataset``, each an address or ``None``
-            where the portal does not route it, and ``importable``, the datasets the person may
-            import into.
+            A dict with ``create_project`` and ``create_dataset``, each an address
+            or ``None`` where the portal does not route it, and ``importable``, the
+            datasets the person may import into.
         """
         return {
             "create_project": safe_reverse("project-create"),
@@ -359,8 +363,9 @@ class FairDMHomeView(MVPHomeView):
         """Return the organizations the person is a current member of, primary first.
 
         Returns:
-            A list of dicts, each with the ``organization``, the membership ``type`` as text
-            and whether it is the person's ``primary`` affiliation.
+            A list of dicts, each with the ``organization``, the membership
+            ``type`` as text and whether it is the person's ``primary``
+            affiliation.
         """
         affiliations = self.request.user.current_affiliations().order_by(
             "-is_primary", "-type", "organization__name"
@@ -378,9 +383,9 @@ class FairDMHomeView(MVPHomeView):
         """Return the addresses of the tools a signed-in person may use.
 
         Returns:
-            A dict with ``tokens_url``, ``docs_url``, ``account_url`` and ``control_room_url``,
-            each ``None`` where the portal does not route it. The control room is offered to
-            a superuser only.
+            A dict with ``tokens_url``, ``docs_url``, ``account_url`` and
+            ``control_room_url``, each ``None`` where the portal does not route it.
+            The control room is offered to a superuser only.
         """
         control_room = None
         if self.request.user.is_superuser:
@@ -395,7 +400,7 @@ class FairDMHomeView(MVPHomeView):
         }
 
     def get_page_lead(self):
-        """Leave a signed-in person's page without a lead, as the welcome greets them."""
+        """Leave a signed-in person's page without a lead: the welcome greets them."""
         if self.request.user.is_authenticated:
             return ""
         return self.page_lead

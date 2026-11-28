@@ -66,7 +66,7 @@ new module and no new class (Article X, and D10).
   the person holds the edit level on, `with_level(person, EDIT)`, with their project selected, most
   recently changed first, no cap (D4), each as `{"name", "project", "url"}`, the url from
   `safe_reverse("dataset:imports", uuid=...)`.
-- `get_organizations()`: `person.current_affiliations().order_by("-is_primary", "-type")`. Each
+- `get_memberships()`: `person.current_affiliations().order_by("-is_primary", "-type")`. Each
   row: `organization`, `type` (display), `primary` (D6: no pending count, no Manage link). The
   avatar reads the organization's image, so the queryset selects what the avatar needs and the
   query count stays fixed.

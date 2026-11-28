@@ -160,7 +160,7 @@ portal change a section. The look is unaffected, since it is the markup that is 
 `fairdm.contrib.dashboard`, called from the home view.
 
 **Chosen.** Each panel's data is a `get_*` method on `FairDMHomeView` (`get_welcome`, `get_work`,
-`get_start`, `get_organizations`, `get_tools`), assembled by `get_dashboard_context`, and the work
+`get_start`, `get_memberships`, `get_tools`), assembled by `get_dashboard_context`, and the work
 panels' length is the class attribute `dashboard_work_limit`. There is no new app. The components
 sit in the package's own `fairdm/templates/cotton/`.
 
