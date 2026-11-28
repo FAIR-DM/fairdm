@@ -21,7 +21,7 @@ public name, no test of text content or design preferences.
 
 - [x] T001 [US1] Tests: `tests/test_templates/test_overview_row.py`, as plan.md "Tests" lists
   them. They fail because the component does not exist.
-- [ ] T002 [US1] `fairdm/templates/cotton/overview/row.html`: `c-overview.row`, from the
+- [x] T002 [US1] `fairdm/templates/cotton/overview/row.html`: `c-overview.row`, from the
   `ov-rows` markup in `project_detail.html`. The new tests go green.
 - [ ] T003 [US1] The project overview's datasets list and the sample overview's measurements and
   related samples lists draw each row with `c-overview.row`. The measurement overview has no
