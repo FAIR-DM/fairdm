@@ -95,17 +95,13 @@
         {% endif %}
         <ul class="ov-rows" id="sample-measurements">
           {% for entry in measurements.items %}
-            <li class="record-measurement" data-type="{{ entry.type_key }}">
-              <span class="ov-mark" aria-hidden="true"><c-icon name="measurement" only /></span>
-              <div class="ov-row__main">
-                <a href="{{ entry.measurement.get_absolute_url }}" class="ov-row__title">{{ entry.measurement }}</a>
-                <div class="ov-row__meta">
-                  <span>{{ entry.type }}</span>
-                  {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.measurement.dataset.get_absolute_url }}">{{ entry.measurement.dataset }}</a></span>{% endif %}
-                </div>
-              </div>
-              <span class="ov-row__end">{{ entry.measurement.added|naturalday:"j M Y"|capfirst }}</span>
-            </li>
+            <c-overview.row kind="measurement" icon="measurement" href="{{ entry.measurement.get_absolute_url }}" title="{{ entry.measurement }}" data-type="{{ entry.type_key }}">
+              <c-slot name="meta">
+                <span>{{ entry.type }}</span>
+                {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.measurement.dataset.get_absolute_url }}">{{ entry.measurement.dataset }}</a></span>{% endif %}
+              </c-slot>
+              <c-slot name="end">{{ entry.measurement.added|naturalday:"j M Y"|capfirst }}</c-slot>
+            </c-overview.row>
           {% endfor %}
         </ul>
         {% if measurements.more %}
@@ -134,16 +130,13 @@
       {% if relations.items %}
         <ul class="ov-rows">
           {% for entry in relations.items %}
-            <li class="record-sample">
-              <span class="ov-mark" aria-hidden="true">{% if entry.sample.image %}<img src="{{ entry.sample.image|thumbnail_url:'core_small' }}" alt="" />{% else %}<c-icon name="sample" only />{% endif %}</span>
-              <div class="ov-row__main">
-                <a href="{{ entry.sample.get_absolute_url }}" class="ov-row__title">{{ entry.sample }}</a>
-                <div class="ov-row__meta">
-                  <span>{{ entry.relation }}</span>
-                  {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.sample.dataset.get_absolute_url }}">{{ entry.sample.dataset }}</a></span>{% endif %}
-                </div>
-              </div>
-            </li>
+            <c-overview.row kind="sample" icon="sample" href="{{ entry.sample.get_absolute_url }}" title="{{ entry.sample }}">
+              {% if entry.sample.image %}<c-slot name="mark"><img src="{{ entry.sample.image|thumbnail_url:'core_small' }}" alt="" /></c-slot>{% endif %}
+              <c-slot name="meta">
+                <span>{{ entry.relation }}</span>
+                {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.sample.dataset.get_absolute_url }}">{{ entry.sample.dataset }}</a></span>{% endif %}
+              </c-slot>
+            </c-overview.row>
           {% endfor %}
         </ul>
       {% endif %}

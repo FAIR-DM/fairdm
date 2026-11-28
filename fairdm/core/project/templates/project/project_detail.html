@@ -76,25 +76,21 @@
       {% if datasets_preview.rows %}
         <ul class="ov-rows" aria-label="{% translate 'Most recently updated datasets' %}">
           {% for dataset in datasets_preview.rows %}
-            <li class="record-dataset">
-              <span class="ov-mark" aria-hidden="true"><c-icon name="dataset" only /></span>
-              <div class="ov-row__main">
-                <a href="{{ dataset.get_absolute_url }}" class="ov-row__title">{{ dataset.name }}</a>
-                <div class="ov-row__meta">
-                  {% if dataset.data_is_public %}
-                    <span class="ov-state ov-state--published">{% translate "Published" %}</span>
-                  {% else %}
-                    <span class="ov-state">{% translate "Unpublished" %}</span>
-                  {% endif %}
-                  <span>{% if dataset.license %}{{ dataset.license.name }}{% else %}{% translate "No licence" %}{% endif %}</span>
-                  <span>{% blocktranslate with when=dataset.modified|naturalday:"SHORT_DATE_FORMAT" %}Updated {{ when }}{% endblocktranslate %}</span>
-                </div>
-              </div>
-              <div class="ov-row__end">
+            <c-overview.row kind="dataset" icon="dataset" href="{{ dataset.get_absolute_url }}" title="{{ dataset.name }}">
+              <c-slot name="meta">
+                {% if dataset.data_is_public %}
+                  <span class="ov-state ov-state--published">{% translate "Published" %}</span>
+                {% else %}
+                  <span class="ov-state">{% translate "Unpublished" %}</span>
+                {% endif %}
+                <span>{% if dataset.license %}{{ dataset.license.name }}{% else %}{% translate "No licence" %}{% endif %}</span>
+                <span>{% blocktranslate with when=dataset.modified|naturalday:"SHORT_DATE_FORMAT" %}Updated {{ when }}{% endblocktranslate %}</span>
+              </c-slot>
+              <c-slot name="end">
                 <strong>{{ dataset.n_samples|intcomma }}</strong> {% blocktranslate count counter=dataset.n_samples %}sample{% plural %}samples{% endblocktranslate %}
                 <span class="ov-sub">{% blocktranslate count counter=dataset.n_measurements with n=dataset.n_measurements|intcomma %}{{ n }} measurement{% plural %}{{ n }} measurements{% endblocktranslate %}</span>
-              </div>
-            </li>
+              </c-slot>
+            </c-overview.row>
           {% endfor %}
         </ul>
         {% if datasets_preview.more %}
