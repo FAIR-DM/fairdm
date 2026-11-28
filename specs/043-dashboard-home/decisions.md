@@ -1,0 +1,138 @@
+# Decisions: FS-043 A signed-in person's home page shows their own work
+
+Each decision below was made while specifying, from the issue, the prototype and the code on
+`main`, and is open to veto at the specification review.
+
+## D0. The reading of the issue this specification is written from
+
+**Ambiguity.** The issue was specified without a round of questions, so its reading was settled
+here.
+
+**Chosen.** The signed-in home page becomes a dashboard laid out as the prototype shows it, with
+the welcome as its title and one link to the person's public profile, three ways to start something
+new (the import one through a dialog), the person's datasets and projects, their organizations and
+Tools. Every other panel of the prototype belongs to its own issue (768 to 773) and gets only an
+empty, named place. Two kinds of person gain something: a signed-in user, who now sees and starts
+their own work from `/`, and a portal developer, who can now add to or change the signed-in page
+without copying it, as they already can the landing page.
+
+**Why.** It is the issue's own list, the prototype's "What is being built now" and the
+maintainer's cut of 2026-11-28. The developer story follows from the places the issue asks for:
+the same blocks later features fill are the ones a portal fills, so they are one mechanism.
+
+## D1. "Their own work" means the records the person holds a level on
+
+**Ambiguity.** "Their datasets and projects" could mean the records they are credited on, the ones
+they created, or the ones they may open.
+
+**Chosen.** The records they hold a level on (view, edit or manage), directly or from the project
+above, whatever the visibility. A superuser's page lists only their own, not the whole portal.
+
+**Why.**
+
+- Levels are what decide what a person may do with a record (CONTEXT.md, "Contribution"), and each
+  row says what they may do. Credit without a level grants nothing to do.
+- `with_level` in `fairdm/core/managers.py` already answers this from contributions alone, so a
+  superuser's rights to everything do not flood their page.
+- It is the prototype's `Scope`.
+
+## D2. A published dataset that is private is marked private
+
+**Ambiguity.** The prototype marks any dataset with the `published` flag as published. On `main`
+the published flag and visibility are set separately, and `Dataset.data_is_public` treats a dataset
+as released only when both hold.
+
+**Chosen.** One mark per row, from three: published when the dataset is both published and public,
+else public or private by its visibility.
+
+**Why.** A mark that says published while nobody outside the team can open the dataset misleads
+the one person who can fix it. The project overview already marks its datasets by
+`data_is_public`.
+
+## D3. The link to the rest of the person's records lists every one the panel counts
+
+**Ambiguity.** The prototype links "see all" to the Datasets and Projects tabs of the person's
+profile. On `main` those tabs list only public records, for every viewer, by a documented rule
+(`Contributor.get_public_datasets`, and CONTEXT.md, "Visibility": a contributor's page names only
+public projects and public datasets). No page on `main` lists a person's private records.
+
+**Chosen.** When the person holds more than a panel lists, the panel links to a list of every
+record it counts, private ones included, seen only by that person. The plan decides where that list
+lives. It must not widen the public profile's tabs, which keep their rule.
+
+**Why.**
+
+- A count of 18 that links to a list of 11 reads as lost data.
+- The public profile's rule is there so a visitor never learns of a private record. Changing it for
+  the owner would put private records under a "public profile" address.
+
+**Risk.** This adds a page, or a filtered view of an existing list, that the prototype does not
+have. Its look should follow the existing dataset and project lists.
+
+## D4. The import dialog lists every dataset the person may import into, and narrows as they type
+
+**Ambiguity.** The prototype's dialog lists the twelve most recently changed editable datasets, with
+no search, and records that as a shortcut this feature must settle.
+
+**Chosen.** Every dataset the person may import into, most recently changed first, each with its
+project. Typing part of a dataset's or its project's name narrows the list, and a text that matches
+none says so.
+
+**Why.** A cap hides the dataset a person may want with no way to reach it from the dialog, and a
+long unfiltered list is what the prototype names as the problem. Narrowing by name is the smallest
+addition that solves both. Import needs the dataset's `import_data` permission, which maps to the
+edit level (`fairdm/contrib/contributors/access.py`), so the list is the person's editable datasets.
+
+## D5. No caching
+
+**Ambiguity.** The prototype computes every figure on each visit and records caching as unsettled.
+
+**Chosen.** No cache. Each panel's queries are fixed in number, whatever the number of records the
+person holds, which a test holds as the landing page's tests already do.
+
+**Why.** The panels in this feature are a handful of indexed counts and two short lists. A cache
+would show a person a record they just created as missing, on the page they return to after
+creating it. If a later feature's panel needs one, it adds it for that panel.
+
+## D6. The organizations panel lists current memberships, with no requests and no Manage link
+
+**Ambiguity.** The prototype lists every affiliation without an end date, pending ones included,
+counts requests to join the organizations the person runs and links them to the Members tab, and
+offers a Manage link to the profile edit page.
+
+**Chosen.** List the organizations the person is a current member of (member, administrator or
+owner), the primary affiliation first, each with its picture or initial, its kind of membership and
+whether it is primary. No request count, and no Manage link.
+
+**Why.**
+
+- CONTEXT.md, "Member": a pending request is not a member.
+- On `main` the Request to join button is disabled, and the Members tab lists current verified
+  members only (`OrganizationMembers.get_queryset`), so the count would link to a page that does
+  not show the requests. Requests to act on are
+  https://github.com/FAIR-DM/fairdm/issues/768.
+- The profile edit page on `main` holds no affiliations (requested as `regular.user@example.com` on
+  the prototype server, which serves the same page), so a Manage link there would not manage
+  anything.
+
+## D7. The welcome's name falls back to the full name, then the email address
+
+**Ambiguity.** `main` greets by first name, else username. The prototype greets by first name, else
+full name, else email, and says "Welcome back" to someone who holds records.
+
+**Chosen.** The prototype's fallback and its two greetings.
+
+**Why.** It is the agreed screen. A person on FairDM has no username at all (`Person.username` is
+`None` and email is the sign-in field, `fairdm/contrib/contributors/models.py`), so `main`'s fallback
+greets a person with no first name as "Welcome, None!".
+
+## D8. A portal's own panels get a place at the end of each column
+
+**Ambiguity.** The issue names a place for each panel still to come. It says nothing of panels a
+portal adds.
+
+**Chosen.** Besides one place per panel, each column ends with a place for a portal's own panels.
+
+**Why.** A portal can already add before or after any panel by filling that panel's place and
+keeping its content, but adding after the last panel of a column should not depend on which
+FairDM panel happens to be last, which changes as later features land.
