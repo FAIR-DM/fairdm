@@ -137,3 +137,20 @@ portal adds.
 **Why.** A portal can already add before or after any panel by filling that panel's place and
 keeping its content, but adding after the last panel of a column should not depend on which
 FairDM panel happens to be last, which changes as later features land.
+
+## D9. The panels are Cotton components, not included templates
+
+**Ambiguity.** The planning notes land the prototype's four panel templates at
+`dashboard/panels/*.html` and the prototype draws them with `{% include %}`. The repository's
+standard is Cotton components for every reusable piece of markup.
+
+**Chosen.** The four panels are components, `c-dashboard.start`, `c-dashboard.work`,
+`c-dashboard.organizations` and `c-dashboard.tools`, in `cotton/dashboard/` inside
+`fairdm.contrib.dashboard`. Their markup and classes are the prototype's. Each place in the
+dashboard template is a block holding its component, so a portal fills or replaces a place by block
+and never by overriding a file.
+
+**Why.** The standard decides it, and a block is the one way the landing page already lets a
+portal change a section. The look is unaffected, since it is the markup that is ported.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
