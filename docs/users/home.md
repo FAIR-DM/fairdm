@@ -76,9 +76,40 @@ The footer also shows the copyright line with the name of the organization that 
 
 ## The dashboard
 
-The dashboard is for signed-in users. It is headed **My Dashboard**. Under the heading is a greeting made of `Welcome,` and your first name, or your username when you have no first name, followed by an exclamation mark.
+The dashboard is for signed-in users. It is titled **Dashboard** in the navigation and in the browser's title bar, and it shows your own work: what you hold, what you may do with it and where to start something new.
 
-The body of the dashboard has no content of its own. It shows one placeholder line.
+### Welcome
+
+The page heading greets you by your first name, or by your full name when you have no first name, or by your email address when you have neither. It reads `Welcome,` and the name for a person who holds no dataset or project yet, and `Welcome back,` and the name for a person who holds at least one. The **Your public profile** button next to the heading opens your own profile as other people see it.
+
+### Start something new
+
+Three choices side by side:
+
+- **Start a project** opens the page that creates a project.
+- **Create a dataset** opens the page that creates a dataset.
+- **Import data** opens a window listing every dataset you may import into, the most recently changed first, with its project when it has one. Type part of a dataset's or a project's name to narrow the list, and select a dataset to open its import page. When you may import into no dataset, the choice says that a file is imported into a dataset and leads to the page that creates one.
+
+### Your datasets and your projects
+
+Two lists, each headed with how many you hold. A list shows the five you changed most recently. There is no link to the rest of them. Datasets and projects you hold at any level appear, whether they are public or private, including the ones you hold through a project.
+
+Each row links to the dataset or project, and shows:
+
+- its state: **Published** for a dataset that is published and public, **Public** for a record that is visible to everyone but not published, and **Private** otherwise
+- what you may do with it: **You manage it**, **You can edit it** or **You can view it**
+- when it was last changed
+- how many samples and measurements a dataset holds, or how many datasets a project holds
+
+A person who holds none sees a short explanation and a button that creates one. A person who holds some sees **New dataset** and **New project** at the head of each list.
+
+### Your organizations
+
+The organizations you currently belong to, your primary one first, each linked to its page with your role in it. A membership that is pending or has ended is not listed. When you belong to none, the panel offers a link to the list of organizations so you can find yours. See [Organizations](community/organizations.md).
+
+### Tools
+
+Links to your API tokens, to the [API documentation](api/api-docs.md) and to your account settings. A superuser also sees a link to the control room. A link appears only when the portal provides that page.
 
 ## What you can do here
 
