@@ -21,6 +21,7 @@ from fairdm.factories import (
     UserFactory,
 )
 from fairdm.utils.choices import Visibility
+from tests.factories import ConcreteMeasurementFactory, ConcreteSampleFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -88,6 +89,60 @@ class TestDashboardWork:
         assert mark in classes
         assert len(row.select(".ov-state")) == 1
 
+    def test_a_project_carries_the_mark_of_its_state(self, client):
+        person = UserFactory()
+        hold(person, ProjectFactory(visibility=Visibility.PRIVATE))
+        hold(person, ProjectFactory(visibility=Visibility.PUBLIC))
+
+        rows = page_of(client, person).select("li.record-project")
+
+        marks = sorted(
+            [c for c in row.select_one(".ov-state")["class"] if c != "ov-state"]
+            for row in rows
+        )
+        assert marks == [[], ["ov-state--public"]]
+
+    @pytest.mark.parametrize("kind", ["dataset", "project"])
+    def test_each_level_held_is_labelled_differently(self, client, kind):
+        person = UserFactory()
+        make = DatasetFactory if kind == "dataset" else ProjectFactory
+        for level in (
+            ContributionLevel.MANAGE,
+            ContributionLevel.EDIT,
+            ContributionLevel.VIEW,
+        ):
+            hold(person, make(), level)
+
+        rows = page_of(client, person).select(f"li.record-{kind}")
+
+        labels = {
+            row.select_one(".ov-row__meta").find_all("span")[-2].text for row in rows
+        }
+        assert len(rows) == 3
+        assert len(labels) == 3
+
+    def test_a_row_shows_how_many_it_holds(self, client):
+        person = UserFactory()
+        project = ProjectFactory()
+        dataset = DatasetFactory(project=project)
+        DatasetFactory(project=project)
+        sample = ConcreteSampleFactory.create_batch(2, dataset=dataset)[0]
+        ConcreteMeasurementFactory.create_batch(3, dataset=dataset, sample=sample)
+        hold(person, dataset)
+        hold(person, project)
+
+        page = page_of(client, person)
+
+        def end_of(record):
+            link = page.find("a", href=record.get_absolute_url())
+            return link.find_parent("li").select_one(".ov-row__end")
+
+        dataset_end = end_of(dataset)
+        project_end = end_of(project)
+        assert dataset_end.find("strong").text == "2"
+        assert "3" in dataset_end.select_one(".ov-sub").text
+        assert project_end.find("strong").text == "2"
+
     def test_the_full_count_is_shown_and_no_link_leads_to_a_full_list(self, client):
         person = UserFactory()
         for dataset in DatasetFactory.create_batch(7):
@@ -133,7 +188,7 @@ class TestDashboardOrganizations:
         )
 
         assert not panel.select("li.record-portal")
-        assert len(hrefs(panel)) == 1
+        assert hrefs(panel) == [reverse("organization-list")]
 
 
 class TestDashboardTools:
@@ -155,6 +210,7 @@ class TestDashboardTools:
         )
 
         assert control_room not in hrefs(member)
+        assert all(link.startswith("/") for link in hrefs(member))
         assert control_room in hrefs(admin)
 
 
