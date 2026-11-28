@@ -16,7 +16,9 @@ pytestmark = pytest.mark.django_db
 
 PORTAL_PAGE = """
 {% extends "fairdm/dashboard.html" %}
-{% block dashboard.getting_started %}<section data-card="portal-main">x</section>{% endblock %}
+{% block dashboard.getting_started %}
+  <section data-card="portal-main">x</section>
+{% endblock %}
 {% block dashboard.news %}<section data-card="portal-side">x</section>{% endblock %}
 {% block dashboard.start %}
   <section data-card="before-start">x</section>
