@@ -16,6 +16,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [How to add a factory for a portal model](how-to/add-a-factory-for-a-portal-model.md)
 - [How to add a filter to a sample type](how-to/add-a-filter-to-a-sample-type.md)
 - [How to add a measurement type](how-to/add-a-measurement-type.md)
+- [How to add a panel to the dashboard](how-to/add-a-panel-to-the-dashboard.md)
 - [How to add a record field to a form](how-to/add-a-record-field-to-a-form.md)
 - [How to add a sample type](how-to/add-a-sample-type.md)
 - [How to add a section to the home page](how-to/add-a-section-to-the-home-page.md)
@@ -100,6 +101,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Contributor models](reference/contributor-models.md)
 - [Core models](reference/core-models.md)
 - [Crediting](reference/crediting.md)
+- [Dashboard page](reference/dashboard-page.md)
 - [Development accounts](reference/development-accounts.md)
 - [Entrance pages](reference/entrance-pages.md)
 - [Form and filter mixins](reference/form-and-filter-mixins.md)
@@ -155,6 +157,7 @@ tutorial
 how-to/add-a-factory-for-a-portal-model
 how-to/add-a-filter-to-a-sample-type
 how-to/add-a-measurement-type
+how-to/add-a-panel-to-the-dashboard
 how-to/add-a-record-field-to-a-form
 how-to/add-a-sample-type
 how-to/add-a-section-to-the-home-page
@@ -242,6 +245,7 @@ reference/contribution-levels-and-record-access
 reference/contributor-models
 reference/core-models
 reference/crediting
+reference/dashboard-page
 reference/development-accounts
 reference/entrance-pages
 reference/form-and-filter-mixins
