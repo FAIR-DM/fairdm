@@ -1,8 +1,9 @@
 """Tests for the places a portal template fills on the dashboard.
 
-A test-only template extends ``fairdm/dashboard.html`` and fills places of the page. The
-page is read by structure: what each column holds directly, panel by panel, identified by
-its ``data-card``. A place with nothing in it must leave no wrapper behind.
+A test-only template extends ``fairdm/dashboard.html`` and fills places of the page.
+The page is read by structure: what each column holds directly, panel by panel,
+identified by its ``data-card``. A place with nothing in it must leave no wrapper
+behind.
 """
 
 import pytest
