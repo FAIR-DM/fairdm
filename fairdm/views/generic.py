@@ -350,13 +350,35 @@ class FairDMHomeView(MVPHomeView):
 
         Returns:
             A dict with ``create_project`` and ``create_dataset``, each an address
-            or ``None`` where the portal does not route it, and ``importable``, the
-            datasets the person may import into.
+            or ``None`` where the portal does not route it, and ``importable``, every
+            dataset the person may import into, most recently changed first. Each is
+            a dict with the dataset's ``name``, its ``project`` name, the ``url`` of
+            its imports page and ``search``, the lower-cased names the dialog
+            narrows on.
         """
+        editable = (
+            Dataset.all_objects.with_level(self.request.user, ContributionLevel.EDIT)
+            .select_related("project")
+            .order_by("-modified", "-pk")
+        )
+        importable = []
+        for dataset in editable:
+            url = safe_reverse("dataset:imports", uuid=dataset.uuid)
+            if url is None:
+                continue
+            project = dataset.project.name if dataset.project else ""
+            importable.append(
+                {
+                    "name": dataset.name,
+                    "project": project,
+                    "url": url,
+                    "search": f"{dataset.name} {project}".strip().lower(),
+                }
+            )
         return {
             "create_project": safe_reverse("project-create"),
             "create_dataset": safe_reverse("dataset-create"),
-            "importable": [],
+            "importable": importable,
         }
 
     def get_memberships(self):

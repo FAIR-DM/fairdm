@@ -582,6 +582,56 @@ class TestDashboard:
         assert start["create_dataset"] == reverse("dataset-create")
         assert start["importable"] == []
 
+    def test_only_the_datasets_the_person_may_edit_are_importable(self):
+        person = UserFactory()
+        project = ProjectFactory()
+        edited = DatasetFactory()
+        managed = DatasetFactory()
+        through_project = DatasetFactory(project=project)
+        hold(person, edited, ContributionLevel.EDIT)
+        hold(person, managed, ContributionLevel.MANAGE)
+        hold(person, project, ContributionLevel.EDIT)
+        hold(person, DatasetFactory(), ContributionLevel.VIEW)
+        DatasetFactory()
+
+        importable = home_for(person).get_start()["importable"]
+
+        assert {row["url"] for row in importable} == {
+            reverse("dataset:imports", kwargs={"uuid": d.uuid})
+            for d in (edited, managed, through_project)
+        }
+
+    def test_a_viewer_has_nothing_to_import_into(self):
+        person = UserFactory()
+        hold(person, DatasetFactory(), ContributionLevel.VIEW)
+
+        assert home_for(person).get_start()["importable"] == []
+
+    def test_every_importable_dataset_is_listed_newest_change_first(self):
+        person = UserFactory()
+        count = FairDMHomeView.dashboard_work_limit + 3
+        datasets = DatasetFactory.create_batch(count)
+        for dataset in datasets:
+            hold(person, dataset, ContributionLevel.EDIT)
+
+        importable = home_for(person).get_start()["importable"]
+
+        assert [row["name"] for row in importable] == [
+            d.name for d in reversed(datasets)
+        ]
+
+    def test_a_row_names_its_dataset_and_project_and_carries_the_search_text(self):
+        person = UserFactory()
+        project = ProjectFactory(name="Alpine Ice")
+        dataset = DatasetFactory(project=project, name="Core Samples")
+        hold(person, dataset, ContributionLevel.EDIT)
+
+        start = home_for(person).get_start()
+
+        assert start["importable"][0]["name"] == "Core Samples"
+        assert start["importable"][0]["project"] == "Alpine Ice"
+        assert start["importable"][0]["search"] == "core samples alpine ice"
+
     def test_the_dashboard_context_holds_every_panel(self):
         person = UserFactory()
         hold(person, DatasetFactory(), ContributionLevel.VIEW)
@@ -621,7 +671,7 @@ class TestDashboard:
             return len(queries)
 
         one = UserFactory()
-        hold(one, DatasetFactory(), ContributionLevel.EDIT)
+        hold(one, DatasetFactory(project=ProjectFactory()), ContributionLevel.EDIT)
         hold(one, ProjectFactory(), ContributionLevel.EDIT)
         AffiliationFactory(person=one)
         several = UserFactory()
@@ -631,7 +681,7 @@ class TestDashboard:
             ContributionLevel.MANAGE,
         ):
             for _n in range(3):
-                hold(several, DatasetFactory(), level)
+                hold(several, DatasetFactory(project=ProjectFactory()), level)
                 hold(several, ProjectFactory(), level)
         AffiliationFactory.create_batch(3, person=several)
 
