@@ -145,12 +145,43 @@ FairDM panel happens to be last, which changes as later features land.
 standard is Cotton components for every reusable piece of markup.
 
 **Chosen.** The four panels are components, `c-dashboard.start`, `c-dashboard.work`,
-`c-dashboard.organizations` and `c-dashboard.tools`, in `cotton/dashboard/` inside
-`fairdm.contrib.dashboard`. Their markup and classes are the prototype's. Each place in the
+`c-dashboard.organizations` and `c-dashboard.tools`, in `fairdm/templates/cotton/dashboard/`. Their markup and classes are the prototype's. Each place in the
 dashboard template is a block holding its component, so a portal fills or replaces a place by block
 and never by overriding a file.
 
 **Why.** The standard decides it, and a block is the one way the landing page already lets a
 portal change a section. The look is unaffected, since it is the markup that is ported.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D10. The panels' data are methods on the home view, with no new app
+
+**Ambiguity.** The prototype gathers each panel's data in free functions of a new app,
+`fairdm.contrib.dashboard`, called from the home view.
+
+**Chosen.** Each panel's data is a `get_*` method on `FairDMHomeView` (`get_welcome`, `get_work`,
+`get_start`, `get_organizations`, `get_tools`), assembled by `get_dashboard_context`, and the work
+panels' length is the class attribute `dashboard_work_limit`. There is no new app. The components
+sit in the package's own `fairdm/templates/cotton/`.
+
+**Why.** Two or more module-level functions sharing one subject belong on a class (constitution
+Article X), and the landing page already publishes one `get_*` method per section for a portal to
+override. A free-function module could only be changed by patching it, and the six later panels
+would each add another.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D11. The dialog's search text is an attribute, never part of an expression
+
+**Ambiguity.** Narrowing the import dialog in the browser could write each dataset's name into the
+script expression that filters it.
+
+**Chosen.** Each row carries its lower-cased dataset and project names as a `data-search`
+attribute, and the filter reads `$el.dataset.search`.
+
+**Why.** Anyone who may edit a record sets its name. A name written inside an `x-show` expression
+would run as script in every other editor's browser, because the browser decodes the escaped quote
+before the expression is evaluated. The attribute shape is the one `person_form.html` already
+uses.
 
 **ADR:** none — local to this feature, nothing downstream inherits it

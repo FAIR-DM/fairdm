@@ -16,13 +16,10 @@ https://github.com/FAIR-DM/fairdm/issues/735. Its panels are gathered in
 
 ## The look this feature ports
 
-Ported, never redrawn. Each lands at the same path in `main`, and the plan names each file:
+Ported, never redrawn. Each lands at the path below in `main`, and the plan names each file:
 
 - `fairdm/templates/fairdm/dashboard.html`
-- `fairdm/contrib/dashboard/templates/dashboard/panels/start.html`
-- `fairdm/contrib/dashboard/templates/dashboard/panels/work.html`
-- `fairdm/contrib/dashboard/templates/dashboard/panels/organizations.html`
-- `fairdm/contrib/dashboard/templates/dashboard/panels/tools.html`
+- `fairdm/templates/cotton/dashboard/start.html`, `work.html`, `organizations.html` and `tools.html`, the prototype's four panel templates as Cotton components (decision D9)
 - From the end of `fairdm/static/css/fairdm.css`, the block headed "The signed-in dashboard": the
   rules `.record-portal`, `.dash-start*`, `.dash-stretch`, `.dash-work`, `.dash-tool*`, and the ones
   the import dialog and the state marks need, `.dash-modal__lead`, `.dash-pick*` and

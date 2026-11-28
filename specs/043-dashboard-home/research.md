@@ -25,7 +25,7 @@ Each item is something the specification takes as already working. Checked 2026-
 | The creation pages need a signed-in person | Read `ProjectCreateView` and `DatasetCreateView` (`LoginRequiredMixin`) | As stated |
 | The prototype's dashboard renders for both accounts | Requested `/` signed in as `regular.user@example.com` and `regular.user2@example.com` on the prototype server | 200 for both, with the import dialog, the public profile link, the organizations panel and Tools |
 | The seeded accounts still show what `PROTOTYPE.md` says | Counted on the prototype server's database | They have drifted: `regular.user2` holds three datasets, and `regular.user` runs no organization. The seed is run again before the screens are compared |
-| The overview pages draw their record lists with `ov-rows` | `grep -rn ov-rows fairdm` and `ov-row__main` | Project overview, sample overview (two lists) and measurement overview |
+| The overview pages draw their record lists with `ov-rows` | `grep -rn ov-rows fairdm` and `ov-row__main` | The `ov-rows` lists are the project overview's datasets, and the sample overview's measurements and related samples. The measurement overview's `ov-row__main` is its "Measured on" specimen block, not a list, and is not adopted |
 
 The host has no GDAL, so `manage.py` was run inside the prototype's container, not against `main`
 directly. Everything about `main` above was read from its code.
@@ -34,7 +34,7 @@ directly. Everything about `main` above was read from its code.
 
 | Note | Answer |
 |---|---|
-| The prototype and its panel functions | **Adopted.** The panel functions are ported into `fairdm/contrib/dashboard/panels.py`, cut to the panels this feature builds and reduced to the queries the specification asks for |
+| The prototype and its panel functions | **Adopted.** Each panel's function becomes a `get_*` method on `FairDMHomeView`, cut to the panels this feature builds and reduced to the queries the specification asks for |
 | The look this feature ports | **Adopted.** Markup and the CSS rules are copied across and cleaned. The four panel templates become Cotton components (see "What already exists"), with the same markup |
 | Each later panel becomes an empty named place | **Adopted.** One empty block per panel in the dashboard template |
 | The Tools panel's "Show the getting-started list" row | **Not adopted.** It belongs to issue 769 |
@@ -54,9 +54,9 @@ directly. Everything about `main` above was read from its code.
   `header`, `start_new`, `your_work`, `organizations`, `tools`, `dashboard_context`. Its
   `your_work` already answers the levels with `with_level` and two extra id queries for the
   access label per list, a fixed number whatever the records held.
-- **`fairdm.contrib.dashboard` does not exist on `main`.** Its templates need the app installed
-  to be found, so the feature adds the app with no models, and registers it beside
-  `fairdm.contrib.activity` in `fairdm/conf/settings/apps.py`.
+- **No new app is needed.** The package's own components live in `fairdm/templates/cotton/`
+  (`cotton/overview/panel.html`), so the four panels go in `cotton/dashboard/` there, and the
+  panel data are `get_*` methods on `FairDMHomeView`, as the landing page's are (D10).
 - **Alpine is loaded by the shell** (`mvp/base.html`), and `c-mvp.modal` names its `<dialog>`
   through `aria-label`. The dialog narrows with Alpine's `x-data` and `x-show`, and lists
   everything when scripts do not run.
@@ -68,12 +68,14 @@ directly. Everything about `main` above was read from its code.
 | The records a person holds a level on | This repo: `with_level` in `fairdm/core/managers.py` |
 | Whether a dataset is published | This repo: `Dataset.data_is_public` |
 | The panel frame: heading, count, action | This repo: `c-overview.panel` |
+| Reversing a page's address, `None` when the portal does not route it | This repo: `safe_reverse` in `fairdm/core/overview.py` |
+| The person's current memberships | This repo: `Person.current_affiliations()` in `fairdm/contrib/contributors/models.py` |
+| Narrowing a list as the person types, with a name that cannot reach an expression | This repo: `data-name` with `x-show="!q \|\| $el.dataset.name.includes(q.toLowerCase())"` in `contributor/tab/person_form.html` |
+| Where a panel's data is gathered | This repo: `get_*` methods on `FairDMHomeView`, as the landing page's sections |
 | The record row (mark, title, facts, end) | New code, `c-overview.row`, extracted from `ov-rows` markup the overview pages repeat |
 | Avatar or initial for an organization | An installed package: `c-mvp.avatar` |
 | The import dialog's box | An installed package: `c-mvp.modal` |
 | Narrowing the dialog's list | The browser and an installed package: Alpine, loaded by the shell |
 | The start cards | An installed package: `c-mvp.card` |
 | A place a portal fills | Django: template blocks, as the landing page does |
-| The four panels as templates | New code: Cotton components `c-dashboard.work`, `c-dashboard.organizations`, `c-dashboard.tools`, `c-dashboard.start`, ported from the prototype's includes (the standard is Cotton components, never `{% include %}`) |
-| The page's data | New code: `fairdm/contrib/dashboard/panels.py` |
-| Links to the token page, documentation, account settings, control room | Django: `reverse`, with the missing-route case caught |
+| The four panels as templates | New code: Cotton components `c-dashboard.work`, `c-dashboard.organizations`, `c-dashboard.tools`, `c-dashboard.start` in `fairdm/templates/cotton/dashboard/`, ported from the prototype's includes (the standard is Cotton components, never `{% include %}`) |

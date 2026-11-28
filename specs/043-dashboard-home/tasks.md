@@ -23,58 +23,61 @@ public name, no test of text content or design preferences.
   them. They fail because the component does not exist.
 - [ ] T002 [US1] `fairdm/templates/cotton/overview/row.html`: `c-overview.row`, from the
   `ov-rows` markup in `project_detail.html`. The new tests go green.
-- [ ] T003 [US1] The project overview's datasets list, the sample overview's measurements and
-  related samples lists, and the measurement overview's list (`grep -rn ov-row__main fairdm`)
-  draw each row with `c-overview.row`. Their output stays as it is: the existing tests for those
-  pages pass unchanged.
+- [ ] T003 [US1] The project overview's datasets list and the sample overview's measurements and
+  related samples lists draw each row with `c-overview.row`. The measurement overview has no
+  `ov-rows` list and is left alone. Their output stays as it is: the existing tests for those
+  pages pass unchanged, and the report carries a whitespace-normalised diff of the three lists'
+  rendered HTML before and after.
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: `tests/test_contrib/test_dashboard/test_panels.py` for `welcome`,
-  `your_work`, `organizations` and `tools`, as plan.md "Tests" lists them, with the query-count
-  tests. They fail because the app does not exist.
-- [ ] T005 [US1] `fairdm/contrib/dashboard/` (`__init__.py`, `apps.py`, `panels.py` for the four
-  functions above and `reverse_or_empty`), registered in `fairdm/conf/settings/apps.py`. The
-  panel tests go green.
-- [ ] T006 [US1] Tests in `tests/test_views/test_generic.py` for the page's name, the `dash`
-  context, the visitor unchanged and the signed-in query count. `FairDMHomeView` gains
-  `dashboard_work_limit`, `get_dashboard_context`, the title "Dashboard" and no greeting lead.
-  `dashboard_context` is added to `panels.py` with `start_new`'s place held for group 4.
+- [ ] T004 [US1] Tests: the `TestDashboard` class in `tests/test_views/test_generic.py` for the
+  work, organizations, tools and welcome methods, the page's name, the visitor unchanged and the
+  one page-level query-count test, as plan.md "Tests" lists them. They fail because the methods
+  do not exist.
+- [ ] T005 [US1] `FairDMHomeView` gains `dashboard_work_limit`, `get_welcome`, `get_work`,
+  `get_organizations`, `get_tools` and `get_dashboard_context`, the title "Dashboard" and no
+  greeting lead. The panel tests go green. No new app and no new module.
 
 ### Group 3
 
-- [ ] T007 [US1] Tests: `tests/test_templates/test_dashboard.py`, for the work, organizations and
-  tools panels, the welcome heading with its one profile link, the empty states, the wide column
-  before the side column, and the unfilled places leaving no element. They fail because the page
-  has no content.
-- [ ] T008 [US1] `fairdm/templates/fairdm/dashboard.html` with the welcome, the profile link, the
+- [ ] T006 [US1] Tests: `tests/test_templates/test_dashboard.py`, for the work, organizations and
+  tools panels, the welcome heading with its one profile link and the empty states. They fail
+  because the page has no content.
+- [ ] T007 [US1] `fairdm/templates/fairdm/dashboard.html` with the welcome, the profile link, the
   columns and every place as a block, in the order plan.md gives. The CSS rules `.record-portal`,
   `.dash-work`, `.ov-state--public`, `.dash-tools` and `.dash-tool*` go to the end of
   `fairdm/static/css/fairdm.css`.
-- [ ] T009 [US1] The components `c-dashboard.work`, `c-dashboard.organizations` and
-  `c-dashboard.tools` ported from the prototype, drawing rows with `c-overview.row`. The page tests
+- [ ] T008 [US1] The components `c-dashboard.work`, `c-dashboard.organizations` and
+  `c-dashboard.tools`, in `fairdm/templates/cotton/dashboard/`, ported from the prototype, drawing rows with `c-overview.row`. The page tests
   go green.
-- [ ] T010 [US1] Documentation: the five user pages that name the old title or describe the
+- [ ] T009 [US1] Documentation: the five user pages that name the old title or describe the
   signed-in home page, and the `CHANGELOG.md` entries under Added and Changed.
 
 ## Phase 2: User Story 2 — A signed-in person starts something new (P1)
 
+Starts after Phase 1 has converged: both phases write `generic.py`, the dashboard template and
+`fairdm.css`.
+
 ### Group 4
 
-- [ ] T011 [US2] Tests: `start_new` in `tests/test_contrib/test_dashboard/test_panels.py` and the
-  start cards and dialog in `tests/test_templates/test_dashboard.py`, as plan.md "Tests" lists
-  them. They fail because the panel does not exist.
-- [ ] T012 [US2] `start_new` in `panels.py` and into `dashboard_context`.
-- [ ] T013 [US2] The component `c-dashboard.start` with the three cards and the import dialog that
+- [ ] T010 [US2] Tests: the start method in `tests/test_views/test_generic.py`, the start cards
+  and dialog in `tests/test_templates/test_dashboard.py` and the narrowing in
+  `tests/test_browser/test_dashboard.py`, as plan.md "Tests" lists them. They fail because the
+  panel does not exist.
+- [ ] T011 [US2] `get_start` on `FairDMHomeView` and into `get_dashboard_context`.
+- [ ] T012 [US2] The component `c-dashboard.start` (in `fairdm/templates/cotton/dashboard/`) with the three cards and the import dialog that
   narrows as the person types, the block `dashboard.start` drawing it, and the CSS rules
   `.dash-start*`, `.dash-stretch`, `.dash-modal__lead` and `.dash-pick*`. The tests go green.
 
 ## Phase 3: User Story 3 — A portal developer adds or replaces a panel on the dashboard (P2)
 
+Starts after Phase 2 has converged.
+
 ### Group 5
 
-- [ ] T014 [US3] Tests: `tests/test_templates/test_dashboard_places.py` as plan.md "Tests" lists
-  them, with test-only templates. They go green against the blocks T008 and T013 made.
-- [ ] T015 [US3] Documentation: `docs/developers/reference/dashboard-page.md` and
+- [ ] T013 [US3] Tests: `tests/test_templates/test_dashboard_places.py` as plan.md "Tests" lists
+  them, with test-only templates. They go green against the blocks T007 and T012 made, and pin that the direct children of the two columns are exactly the panels drawn.
+- [ ] T014 [US3] Documentation: `docs/developers/reference/dashboard-page.md` and
   `docs/developers/how-to/add-a-panel-to-the-dashboard.md`, both reachable from their indexes,
   and a line about the dashboard in the developer page that lists the home page's places.
