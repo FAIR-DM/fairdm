@@ -76,7 +76,7 @@ Starts after Phase 2 has converged.
 
 ### Group 5
 
-- [ ] T013 [US3] Tests: `tests/test_templates/test_dashboard_places.py` as plan.md "Tests" lists
+- [x] T013 [US3] Tests: `tests/test_templates/test_dashboard_places.py` as plan.md "Tests" lists
   them, with test-only templates. They go green against the blocks T007 and T012 made, and pin that the direct children of the two columns are exactly the panels drawn.
 - [ ] T014 [US3] Documentation: `docs/developers/reference/dashboard-page.md` and
   `docs/developers/how-to/add-a-panel-to-the-dashboard.md`, both reachable from their indexes,
