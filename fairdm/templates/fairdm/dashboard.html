@@ -1,5 +1,5 @@
 {% extends "page_view.html" %}
-{% load i18n %}
+{% load i18n onboarding static %}
 {% comment %}
   The page a signed-in person lands on: their own work, and the community around it.
 
@@ -25,6 +25,8 @@
   component, `<c-dashboard.*>`, that takes its data as attributes.
 {% endcomment %}
 
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+
 {% block page.heading %}{{ dash.welcome.title }}{% endblock page.heading %}
 
 {% block page.actions %}
@@ -35,7 +37,26 @@
   <div class="ov record-portal dash">
     <div class="ov-body">
       <div class="ov-main">
-        {% block dashboard.getting_started %}{% endblock dashboard.getting_started %}
+        {% block dashboard.getting_started %}
+          {% onboarding_tasks request.user as setup %}
+          {% if setup %}
+            <c-overview.panel title="{% translate 'Finish setting up' %}" id="setting-up" data-card="setting-up">
+              <c-progress value="{{ setup.done }}" max="{{ setup.total }}" label="{{ setup.done }} of {{ setup.total }} done" variant="primary" />
+              <p class="ob-small ob-muted" style="margin:.25rem 0 .5rem">{{ setup.done }} of {{ setup.total }} done</p>
+              <ul class="ob-tasks">
+                {% for t in setup.tasks %}
+                  <li>
+                    <span class="ob-tick{% if t.done %} ob-tick--done{% endif %}" aria-hidden="true">{% if t.done %}✓{% endif %}</span>
+                    <div>{% if t.done %}<span>{{ t.label }}</span> <span class="ob-sr">(done)</span>{% else %}<a class="link" href="{{ t.url }}">{{ t.label }}</a>{% endif %}<p class="ob-small ob-muted" style="margin:0">{{ t.why }}</p></div>
+                  </li>
+                {% endfor %}
+                {% if setup.pending %}
+                  <li><span class="ob-tick" aria-hidden="true">…</span><div><span>{{ setup.pending }} profile{{ setup.pending|pluralize }} waiting for a community manager</span><p class="ob-small ob-muted" style="margin:0">We'll email you when they've looked.</p></div></li>
+                {% endif %}
+              </ul>
+            </c-overview.panel>
+          {% endif %}
+        {% endblock dashboard.getting_started %}
         {% block dashboard.start %}
           <c-dashboard.start :start="dash.start" />
         {% endblock dashboard.start %}
