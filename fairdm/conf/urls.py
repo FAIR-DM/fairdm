@@ -4,6 +4,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import include, path, re_path
 from django.views import defaults as default_views
+from django.views.generic import RedirectView
 from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
@@ -21,6 +22,7 @@ urlpatterns = [
     # The search behind every concept field's form control.
     path("vocabularies/", include("controlled_vocabularies.urls")),
     path("", FairDMHomeView.as_view(), name="home"),
+    path("", include("fairdm.contrib.onboarding.urls")),
     path("", include("fairdm.core.urls")),
     path("", include("fairdm.contrib.collections.urls")),
     path("", include("fairdm.contrib.contributors.urls")),
@@ -30,6 +32,8 @@ urlpatterns = [
     path("account-center/", include("mvp.urls")),
     # Ahead of allauth's own routes for these addresses, which fail with a server error
     # while no ORCID application is configured.
+    # The prototype's join pages take the place of allauth's sign-up form.
+    path("account-center/signup/", RedirectView.as_view(url="/join/", query_string=True)),
     path("account-center/orcid/login/", orcid_login),
     path("account-center/orcid/login/callback/", orcid_callback),
     path("account-center/", include("allauth.urls")),

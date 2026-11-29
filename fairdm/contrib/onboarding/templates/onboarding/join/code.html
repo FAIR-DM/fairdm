@@ -1,0 +1,28 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}Confirm your email{% endblock head_title %}
+{% block heading %}Check your email{% endblock heading %}
+{% block content %}
+  <div class="ob-stack">
+    <p style="margin:0">We sent a six-digit code to <strong>{{ email }}</strong>. It works for 30 minutes.</p>
+    <form method="post" class="ob-stack">
+      {% csrf_token %}
+      <div class="ob-field">
+        <label for="code">Code</label>
+        <c-form.otp id="code" name="code" label="Code from the email" autofocus variant="{% if error %}error{% endif %}" />
+        {% if error %}<p class="ob-error" id="code-error">{{ error }}</p>{% endif %}
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Confirm and create my account</button>
+    </form>
+    {% if code %}
+      <p class="ob-prototype">nothing is emailed. The code is <strong class="ob-mono">{{ code.code }}</strong>. Every code is also in the <a class="link" href="{% url 'onboarding:mailbox' %}">mailbox</a>.</p>
+    {% endif %}
+    <form method="post" class="ob-actions">
+      {% csrf_token %}
+      <button type="submit" name="resend" value="1" class="btn btn-ghost btn-sm">Send a new code</button>
+      <a class="link ob-small" href="{% url 'onboarding:join-email' %}">Use a different email</a>
+    </form>
+  </div>
+{% endblock content %}
+{% block footer %}Not seeing it? Look in your spam folder, or send a new code.{% endblock footer %}

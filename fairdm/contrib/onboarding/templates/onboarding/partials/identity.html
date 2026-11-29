@@ -1,0 +1,171 @@
+{% comment %}
+  Ways to sign in, identifiers and email addresses: shared by the "Link your accounts" step and
+  the Your identity page. Three kinds kept apart: a way to sign in proves it's you, an identifier
+  goes into published metadata, an email reaches you and can show where you work.
+{% endcomment %}
+{% if orcid_matches %}
+  <c-alert variant="info" soft>
+    <span>{{ orcid_matches|length }} profile{{ orcid_matches|pluralize }} in the portal {{ orcid_matches|pluralize:"is,are" }} credited to your ORCID iD or one of your emails. <a class="link" href="{% url 'onboarding:welcome-profiles' %}">Take a look</a></span>
+  </c-alert>
+{% endif %}
+
+<c-card border id="orcid">
+  <c-card.header title="ORCID iD">
+    <c-slot name="badges">{% if orcid %}<c-badge size="sm" variant="success" soft text="Linked" />{% else %}<c-badge size="sm" soft text="Recommended" />{% endif %}</c-slot>
+  </c-card.header>
+  <c-card.body>
+    {% if orcid %}
+      <p><a class="ob-orcid link" href="https://orcid.org/{{ orcid.uid }}" target="_blank" rel="noopener"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid.uid }}</span></a></p>
+      <p class="ob-small ob-muted">Proved by signing in to ORCID on {{ orcid.added|date:"j F Y" }}. It goes on every DOI that credits you, and you can sign in with it.</p>
+      <form method="post" class="ob-actions">
+        {% csrf_token %}<input type="hidden" name="action" value="unlink"><input type="hidden" name="pk" value="{{ orcid.pk }}">
+        <button type="submit" class="btn btn-sm btn-ghost">Unlink</button>
+      </form>
+    {% else %}
+      <p class="ob-why ob-why--plain">Your ORCID iD tells readers and indexes which records are yours, even if another researcher has your name. You sign in to ORCID to prove the iD is yours: the portal never asks you to type it.</p>
+      <div class="ob-actions">
+        <a class="btn btn-primary" href="{% url 'onboarding:join-orcid' %}?next={{ request.path|urlencode }}"><span class="ob-orcid"><c-icons.orcid /></span> Sign in to ORCID to link it</a>
+        <a class="link ob-small" href="https://orcid.org/register" target="_blank" rel="noopener">No ORCID iD? Register for free</a>
+      </div>
+    {% endif %}
+  </c-card.body>
+</c-card>
+
+<c-card border id="sign-in">
+  <c-card.header title="Ways to sign in" />
+  <c-card.body>
+    <ul class="ob-stack" style="list-style:none;margin:0;padding:0">
+      <li class="ob-row">
+        <div class="ob-row__main">
+          <span class="ob-row__name">Email and password</span>
+          <span class="ob-row__meta">{% if has_password %}Set{% else %}No password: you sign in with {% if orcid %}ORCID{% else %}a linked account{% endif %}{% endif %}</span>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="{% if has_password %}{% url 'account_change_password' %}{% else %}{% url 'account_set_password' %}{% endif %}">{% if has_password %}Change{% else %}Set a password{% endif %}</a>
+      </li>
+      <li class="ob-row">
+        <div class="ob-row__main">
+          <span class="ob-row__name">Your institution's sign-in</span>
+          {% if institution %}
+            <span class="ob-row__meta"><span>{{ institution.label }}</span><span>{{ institution.uid }}</span></span>
+          {% else %}
+            <span class="ob-row__meta">Signs you in through your university or institute, and confirms where you work.</span>
+          {% endif %}
+        </div>
+        {% if institution %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="unlink"><input type="hidden" name="pk" value="{{ institution.pk }}"><button type="submit" class="btn btn-sm btn-ghost">Unlink</button></form>
+        {% else %}
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('inst-dialog').showModal()">Link</button>
+        {% endif %}
+      </li>
+      <li class="ob-row">
+        <div class="ob-row__main">
+          <span class="ob-row__name">GitHub</span>
+          <span class="ob-row__meta">{% if github %}{{ github.label }}{% else %}For people who also publish code. A sign-in only: it isn't put in published metadata.{% endif %}</span>
+        </div>
+        {% if github %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="unlink"><input type="hidden" name="pk" value="{{ github.pk }}"><button type="submit" class="btn btn-sm btn-ghost">Unlink</button></form>
+        {% else %}
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('gh-dialog').showModal()">Link</button>
+        {% endif %}
+      </li>
+    </ul>
+  </c-card.body>
+</c-card>
+
+<c-card border id="emails">
+  <c-card.header title="Email addresses" />
+  <c-card.body>
+    <p class="ob-why">An email at your organisation confirms that you work there, and finds records you were credited on under that address. Only you and the portal's staff see your emails.</p>
+    <ul class="ob-stack-sm" style="list-style:none;margin:0;padding:0">
+      {% for row in email_rows %}
+        <li class="ob-row">
+          <div class="ob-row__main">
+            <span class="ob-row__name ob-mono">{{ row.email.email }}</span>
+            <span class="ob-row__meta">
+              {% if row.email.primary %}<c-badge size="sm" variant="primary" soft text="Main" />{% endif %}
+              {% if row.email.verified %}<span>Confirmed</span>{% else %}<span>Not confirmed</span>{% endif %}
+              {% for o in row.orgs %}<span>Shows you work at {{ o.name }}</span>{% endfor %}
+            </span>
+          </div>
+          <div class="ob-row__end">
+            {% if not row.email.primary and row.email.verified %}
+              <form method="post">{% csrf_token %}<input type="hidden" name="action" value="primary-email"><input type="hidden" name="pk" value="{{ row.email.pk }}"><button class="btn btn-sm btn-ghost" type="submit">Make main</button></form>
+            {% endif %}
+            {% if not row.email.primary %}
+              <form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove-email"><input type="hidden" name="pk" value="{{ row.email.pk }}"><button class="btn btn-sm btn-ghost" type="submit">Remove</button></form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    {% for addr, code in pending_codes.items %}
+      <form method="post" class="ob-preview ob-stack-sm">
+        {% csrf_token %}<input type="hidden" name="action" value="confirm-email"><input type="hidden" name="email" value="{{ addr }}">
+        <label class="ob-label" for="code-{{ forloop.counter }}">Type the code we sent to {{ addr }}</label>
+        <div class="ob-actions">
+          <c-form.otp id="code-{{ forloop.counter }}" name="code" label="Code sent to {{ addr }}" />
+          <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
+        </div>
+        <p class="ob-prototype">nothing is emailed. The code is <strong class="ob-mono">{{ code.code }}</strong>, and every code sent is in the <a class="link" href="{% url 'onboarding:mailbox' %}">mailbox</a>.</p>
+      </form>
+    {% endfor %}
+    <form method="post" class="ob-actions" style="align-items:flex-end">
+      {% csrf_token %}<input type="hidden" name="action" value="add-email">
+      <div class="ob-field" style="flex:1;min-width:14rem">
+        <label for="new-email">Add an email</label>
+        <input id="new-email" name="email" type="email" class="input" placeholder="you@your-institute.org" autocomplete="email">
+      </div>
+      <button type="submit" class="btn">Send a code</button>
+    </form>
+  </c-card.body>
+</c-card>
+
+<c-card border id="identifiers">
+  <c-card.header title="Other identifiers" />
+  <c-card.body>
+    <p class="ob-why">Published with your name in the metadata of every record that credits you, beside your ORCID iD. Add them only if you already have them.</p>
+    {% for f in identifiers %}
+      <form method="post" class="ob-actions" style="align-items:flex-end">
+        {% csrf_token %}<input type="hidden" name="action" value="identifier"><input type="hidden" name="type" value="{{ f.type }}">
+        <div class="ob-field" style="flex:1;min-width:14rem">
+          <label for="ident-{{ forloop.counter }}">{{ f.label }}</label>
+          <input id="ident-{{ forloop.counter }}" name="value" class="input ob-mono" value="{{ f.held.value|default:'' }}" placeholder="{{ f.placeholder }}" aria-describedby="ident-help-{{ forloop.counter }}">
+          <p class="ob-small ob-muted" id="ident-help-{{ forloop.counter }}">{{ f.help }}</p>
+        </div>
+        <button type="submit" class="btn btn-sm">Save</button>
+      </form>
+    {% endfor %}
+  </c-card.body>
+</c-card>
+
+<c-modal id="inst-dialog" size="sm" closable>
+  <c-modal.header title="Sign in through your institution" />
+  <form method="post">
+    {% csrf_token %}<input type="hidden" name="action" value="institution">
+    <c-modal.body>
+      <div class="ob-stack">
+        <p class="ob-prototype">this stands in for your institution's own sign-in page, reached through an identity federation such as eduGAIN.</p>
+        <div class="ob-field">
+          <label for="inst-key">Your institution</label>
+          <select id="inst-key" name="key" class="select">{% for i in institutions %}<option value="{{ i.key }}">{{ i.name }}</option>{% endfor %}</select>
+        </div>
+        <p class="ob-small ob-muted">Your institution tells the portal your work email and that you work there. Nothing else.</p>
+      </div>
+    </c-modal.body>
+    <c-modal.footer><c-slot name="end"><button type="submit" class="btn btn-primary">Sign in</button></c-slot></c-modal.footer>
+  </form>
+</c-modal>
+
+<c-modal id="gh-dialog" size="sm" closable>
+  <c-modal.header title="Link GitHub" />
+  <form method="post">
+    {% csrf_token %}<input type="hidden" name="action" value="github">
+    <c-modal.body>
+      <div class="ob-stack">
+        <p class="ob-prototype">this stands in for GitHub's own sign-in page.</p>
+        <div class="ob-field"><label for="gh-user">GitHub username</label><input id="gh-user" name="username" class="input" value="{{ request.user.last_name|lower|default:'researcher' }}-lab"></div>
+      </div>
+    </c-modal.body>
+    <c-modal.footer><c-slot name="end"><button type="submit" class="btn btn-primary">Sign in to GitHub</button></c-slot></c-modal.footer>
+  </form>
+</c-modal>

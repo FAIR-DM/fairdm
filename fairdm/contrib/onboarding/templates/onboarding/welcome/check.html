@@ -1,0 +1,50 @@
+{% extends "onboarding/welcome/base.html" %}
+{% block step_title %}Check your profile{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">Step {{ number }} of {{ total }}</span>
+    <h1>Check your profile</h1>
+    <p>This is what goes live when you finish. Change anything from here and you'll come straight back.</p>
+  </div>
+
+  <c-card border>
+    <c-card.header title="What everyone sees" />
+    <c-card.body>
+      <dl class="ob-summary">
+        <div><dt>Name</dt><dd>{{ person.name }}{% if person.first_name %} <span class="ob-muted ob-small">({{ person.first_name }}{% if person.last_name %} · {{ person.last_name }}{% endif %})</span>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-name' %}?next=check">Change<span class="ob-sr"> name</span></a></div>
+        <div><dt>In a citation</dt><dd><strong>{{ cited }}</strong></dd><a class="link ob-change" href="{% url 'onboarding:welcome-name' %}?next=check">Change<span class="ob-sr"> how you're cited</span></a></div>
+        <div><dt>Other names</dt><dd>{{ person.alternative_names|join:", "|default:"None" }}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-name' %}?next=check">Change<span class="ob-sr"> other names</span></a></div>
+        <div><dt>ORCID iD</dt><dd>{% if orcid %}<a class="ob-orcid link" href="https://orcid.org/{{ orcid }}" target="_blank" rel="noopener"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid }}</span></a>{% else %}<span class="ob-muted">Not linked. Records you're credited on won't carry an identifier for you.</span>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check">{% if orcid %}Change{% else %}Link{% endif %}<span class="ob-sr"> ORCID iD</span></a></div>
+        {% for i in identifiers %}
+          <div><dt>{{ i.type }}</dt><dd class="ob-mono">{{ i.value }}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check">Change</a></div>
+        {% endfor %}
+        <div><dt>Where you work</dt><dd>
+          {% for a in affs %}
+            <div>{{ a.org.name }}{% if a.department %}, {{ a.department }}{% endif %}{% if a.ror %} <span class="ob-muted ob-small">· ROR {{ a.ror }}</span>{% endif %}{% if a.aff.is_primary %} <c-badge size="xs" variant="primary" soft text="Main" />{% endif %}{% if a.aff.end_date %} <span class="ob-muted ob-small">· until {{ a.aff.end_date }}</span>{% endif %}</div>
+          {% empty %}
+            {% if ob.independent %}Not affiliated with an organisation{% else %}<span class="ob-error">Not answered yet</span>{% endif %}
+          {% endfor %}
+        </dd><a class="link ob-change" href="{% url 'onboarding:welcome-affiliations' %}?next=check">Change<span class="ob-sr"> where you work</span></a></div>
+        <div><dt>About you</dt><dd>{% if person.profile %}{{ person.profile|truncatewords:40 }}{% else %}<span class="ob-muted">Nothing yet</span>{% endif %}{% if person.links %}<div class="ob-small">{% for l in person.links %}<span class="ob-mono">{{ l }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-about' %}?next=check">Change<span class="ob-sr"> about you</span></a></div>
+        <div><dt>Credited on</dt><dd>{% if credits %}{{ credits|length }} record{{ credits|pluralize }}{% for c in claims_joined %}<div class="ob-small ob-muted">From {{ c.profile_name }}: {{ c.get_evidence_display|lower }}</div>{% endfor %}{% else %}<span class="ob-muted">Nothing yet</span>{% endif %}{% for c in claims_pending %}<div class="ob-small">{{ c.profile_name }} is waiting for a community manager</div>{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-profiles' %}?next=check">Change<span class="ob-sr"> credits</span></a></div>
+      </dl>
+    </c-card.body>
+  </c-card>
+
+  <c-card border>
+    <c-card.header title="What only you and the portal's staff see" />
+    <c-card.body>
+      <dl class="ob-summary">
+        <div><dt>Emails</dt><dd>{% for e in emails %}<div class="ob-mono">{{ e.email }}{% if e.primary %} <c-badge size="xs" variant="primary" soft text="Main" />{% endif %}</div>{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check#emails">Change<span class="ob-sr"> emails</span></a></div>
+        <div><dt>Ways to sign in</dt><dd>{% if has_password %}Email and password{% endif %}{% for l in linked %}{% if has_password or not forloop.first %}, {% endif %}{{ l.get_provider_display }}{% if l.provider == "institution" %} ({{ l.label }}){% endif %}{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check#sign-in">Change<span class="ob-sr"> ways to sign in</span></a></div>
+      </dl>
+    </c-card.body>
+  </c-card>
+
+  <form method="post" class="ob-actions">
+    {% csrf_token %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+    <span class="ob-spacer"></span>
+    <button type="submit" class="btn btn-primary">{% if ob.completed %}Save{% else %}Finish and go live{% endif %}</button>
+  </form>
+{% endblock step %}

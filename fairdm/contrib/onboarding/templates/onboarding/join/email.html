@@ -1,0 +1,53 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}Join{% endblock head_title %}
+{% block heading %}{% if orcid %}One more thing: your email{% else %}Join {{ page_config.brand.text|default:"the portal" }}{% endif %}{% endblock heading %}
+
+{% block providers %}
+  {% if not orcid %}
+    <a class="btn btn-block" style="border-color:#a6ce39" href="{% url 'onboarding:join-orcid' %}">
+      <span class="ob-orcid"><c-icons.orcid /></span> Continue with ORCID
+    </a>
+    <p class="ob-small ob-muted" style="margin:0">Recommended. Your name and organisations are filled in from your ORCID record, and your iD goes on every DOI that credits you.</p>
+  {% endif %}
+{% endblock providers %}
+
+{% block content %}
+  <form method="post" action="{% url 'onboarding:join-email' %}" class="ob-stack" novalidate>
+    {% csrf_token %}
+    {% if orcid %}
+      <div class="ob-preview">
+        <dl>
+          <dt>Signed in to ORCID as</dt>
+          <dd>{{ orcid_record.given }} {{ orcid_record.family }}</dd>
+          <dd><span class="ob-orcid"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid }}</span></span></dd>
+        </dl>
+      </div>
+      <p class="ob-small" style="margin:0">ORCID doesn't share your email, so the portal asks for it. It's how we reach you, and how we find records you were credited on under that address.</p>
+    {% endif %}
+    <div class="ob-field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" class="input w-full{% if errors.email %} input-error{% endif %}" value="{{ email }}" autocomplete="email" required
+             {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+      {% if errors.email %}<p class="ob-error" id="email-error">{{ errors.email }}{% if "already uses" in errors.email %} <a class="link" href="{% url 'account_login' %}">Sign in</a>{% endif %}</p>{% endif %}
+      {% if not orcid %}<p class="ob-small ob-muted" style="margin:0">Use the address you'd want records credited to. Your work email confirms where you work.</p>{% endif %}
+    </div>
+    {% if not orcid %}
+      <div class="ob-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" class="input w-full{% if errors.password %} input-error{% endif %}" autocomplete="new-password" minlength="10" required
+               aria-describedby="password-hint{% if errors.password %} password-error{% endif %}" {% if errors.password %}aria-invalid="true"{% endif %}>
+        <p class="ob-small ob-muted" id="password-hint" style="margin:0">At least 10 characters.</p>
+        {% if errors.password %}<p class="ob-error" id="password-error">{{ errors.password }}</p>{% endif %}
+      </div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary btn-block">Send me a code</button>
+    <p class="ob-small ob-muted" style="margin:0">We'll email a six-digit code to confirm the address. By joining you agree to the <a class="link" href="/legal/">portal's terms</a>.</p>
+  </form>
+{% endblock content %}
+
+{% block footer %}
+  Already have an account? <a class="link" href="{% url 'account_login' %}">Sign in</a>
+  <br><span class="ob-small ob-muted">Credited on a record already? Join with the ORCID iD or the email you were credited under, and we'll find it.</span>
+{% endblock footer %}

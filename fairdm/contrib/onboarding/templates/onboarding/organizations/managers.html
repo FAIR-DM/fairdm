@@ -1,0 +1,98 @@
+{% extends "page_view.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.lead %}{% if ror %}ROR {{ ror }}{% else %}Not in the Research Organization Registry{% endif %}{% if domains %} · email domains {{ domains|join:", " }}{% endif %}{% endblock page.lead %}
+{% block page.actions %}<a class="btn btn-sm" href="{{ org.get_absolute_url }}">Its public page</a>{% endblock page.actions %}
+{% block page.content %}
+  <div class="ob-stack" style="max-width:52rem">
+    {% if joining or manage_requests %}
+      <c-card border>
+        <c-card.header title="Waiting for you" />
+        <c-card.body>
+          {% for j in joining %}
+            <div class="ob-row">
+              <c-contributor.avatar :contributor="j.aff.person" size="sm" />
+              <div class="ob-row__main">
+                <span class="ob-row__name">{{ j.aff.person.name }}</span>
+                <span class="ob-row__meta"><span>Says they work here</span>{% if j.email %}<span>Email {{ j.email }} is at its domain</span>{% else %}<span>No email at its domains</span>{% endif %}</span>
+              </div>
+              <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="aff" value="{{ j.aff.pk }}">
+                <button class="btn btn-sm btn-primary" name="action" value="approve-join">List as a member</button>
+                <button class="btn btn-sm btn-ghost" name="action" value="decline-join">Don't list</button>
+              </form>
+            </div>
+          {% endfor %}
+          {% for r in manage_requests %}
+            <div class="ob-row">
+              <c-contributor.avatar :contributor="r.person" size="sm" />
+              <div class="ob-row__main">
+                <span class="ob-row__name">{{ r.person.name }} asks to manage the page</span>
+                <span class="ob-row__meta">{% if r.position %}<span>{{ r.position }}</span>{% endif %}{% if r.evidence_detail %}<span>Email {{ r.evidence_detail }}</span>{% endif %}<span>{{ r.created|date:"j M" }}</span></span>
+                {% if r.note %}<span class="ob-small">“{{ r.note }}”</span>{% endif %}
+              </div>
+              <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="req" value="{{ r.pk }}">
+                <button class="btn btn-sm btn-primary" name="action" value="approve-manage">Make a manager</button>
+                <button class="btn btn-sm btn-ghost" name="action" value="decline-manage">Decline</button>
+              </form>
+            </div>
+          {% endfor %}
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    <c-card border>
+      <c-card.header title="Managers" />
+      <c-card.body>
+        {% for a in managers %}
+          <div class="ob-row">
+            <c-contributor.avatar :contributor="a.person" size="sm" />
+            <div class="ob-row__main">
+              <span class="ob-row__name">{{ a.person.name }}{% if a.person == request.user %} <span class="ob-muted ob-small">(you)</span>{% endif %}</span>
+              <span class="ob-row__meta"><span>{% if a.type == 3 %}Owner{% else %}Manager{% endif %}</span></span>
+            </div>
+            {% if a.type != 3 and a.person != request.user %}
+              <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="aff" value="{{ a.pk }}">
+                <button class="btn btn-sm btn-ghost" name="action" value="role" onclick="this.form.role.value=1">Make a member</button>
+                <input type="hidden" name="role" value="1">
+                {% if my_role == 3 %}<button class="btn btn-sm btn-ghost" name="action" value="transfer">Hand ownership over</button>{% endif %}
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <p class="ob-small ob-muted">The owner can hand ownership to another manager. Managers confirm who works here and keep the page's details right.</p>
+      </c-card.body>
+    </c-card>
+
+    <c-card border>
+      <c-card.header title="Members">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ members|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for a in members %}
+          <div class="ob-row">
+            <c-contributor.avatar :contributor="a.person" size="sm" />
+            <div class="ob-row__main">
+              <span class="ob-row__name">{{ a.person.name }}</span>
+              <span class="ob-row__meta">{% if a.start_date or a.end_date %}<span>{{ a.start_date|default:"" }}–{{ a.end_date|default:"now" }}</span>{% endif %}{% if not a.person.is_claimed %}<span>Hasn't joined the portal</span>{% endif %}</span>
+            </div>
+            <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="aff" value="{{ a.pk }}"><input type="hidden" name="role" value="2">
+              {% if a.person.is_claimed %}<button class="btn btn-sm btn-ghost" name="action" value="role">Make a manager</button>{% endif %}
+              <button class="btn btn-sm btn-ghost" name="action" value="remove">Remove</button>
+            </form>
+          </div>
+        {% empty %}
+          <p class="ob-muted">Nobody else is listed yet. People who add {{ org.name }} as where they work appear here, straight away if their email is at its domain.</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+
+    {% if children %}
+      <c-card border>
+        <c-card.header title="Groups within it" />
+        <c-card.body>
+          {% for c in children %}<div><a class="link" href="{% url 'onboarding:org-take-control' uuid=c.uuid %}">{{ c.name }}</a></div>{% endfor %}
+        </c-card.body>
+      </c-card>
+    {% endif %}
+  </div>
+{% endblock page.content %}

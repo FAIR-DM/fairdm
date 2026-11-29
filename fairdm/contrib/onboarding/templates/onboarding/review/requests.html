@@ -1,0 +1,91 @@
+{% extends "page_view.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack" style="max-width:56rem">
+    <c-card border>
+      <c-card.header title="Profiles people say are theirs">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ claims|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        <p class="ob-small ob-muted">These match only by name. A match by ORCID iD or a confirmed email joins without review.</p>
+        {% for c in claims %}
+          <div class="ob-stack-sm" style="padding:.75rem 0;border-top:1px solid var(--color-base-300)">
+            <div class="ob-grid-2">
+              <div>
+                <p class="ob-eyebrow" style="margin:0">Asked by</p>
+                <p class="ob-row__name" style="margin:0">{{ c.claim.claimant.name }}</p>
+                <p class="ob-small ob-muted" style="margin:0">{% if c.claimant_orcid %}ORCID {{ c.claimant_orcid }} · {% endif %}{{ c.claimant_affs|join:", "|default:"No affiliation" }}</p>
+                <p class="ob-small ob-muted" style="margin:0">{{ c.claimant_emails|join:", " }}</p>
+              </div>
+              <div>
+                <p class="ob-eyebrow" style="margin:0">The profile</p>
+                <p class="ob-row__name" style="margin:0">{{ c.claim.profile_name }}</p>
+                <p class="ob-small ob-muted" style="margin:0">{{ c.profile_affs|join:", "|default:"No affiliation" }}{% if c.claim.profile.email %} · credited under {{ c.claim.profile.email }}{% endif %}</p>
+                <ul class="ob-credit-list ob-small">{% for r in c.credits %}<li><span class="ob-kind">{{ r.kind }}</span>{{ r.name }}</li>{% endfor %}</ul>
+              </div>
+            </div>
+            {% if c.claim.note %}<p class="ob-small" style="margin:0"><strong>They say:</strong> “{{ c.claim.note }}”</p>{% endif %}
+            <form method="post" class="ob-actions" x-data="{ d: false }">
+              {% csrf_token %}<input type="hidden" name="pk" value="{{ c.claim.pk }}">
+              <button class="btn btn-sm btn-primary" name="action" value="approve-claim">Join the profiles</button>
+              <button type="button" class="btn btn-sm btn-ghost" @click="d = !d">Decline</button>
+              <div class="ob-actions" x-show="d" x-cloak style="flex-basis:100%">
+                <input name="reason" class="input input-sm" style="flex:1;min-width:12rem" placeholder="Why, for their email" aria-label="Reason for declining">
+                <button class="btn btn-sm" name="action" value="decline-claim">Decline</button>
+              </div>
+            </form>
+          </div>
+        {% empty %}
+          <p class="ob-muted">Nothing waiting.</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+
+    <c-card border>
+      <c-card.header title="Organisations nobody manages yet">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ org_requests|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for r in org_requests %}
+          <div class="ob-row" style="padding:.5rem 0;border-top:1px solid var(--color-base-300)">
+            <div class="ob-row__main">
+              <span class="ob-row__name">{{ r.person.name }} → {{ r.organization.name }}</span>
+              <span class="ob-row__meta">{% if r.position %}<span>{{ r.position }}</span>{% endif %}<span>{% if r.evidence_detail %}Email {{ r.evidence_detail }}{% else %}No email at its domains{% endif %}</span></span>
+              {% if r.note %}<span class="ob-small">“{{ r.note }}”</span>{% endif %}
+            </div>
+            <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="pk" value="{{ r.pk }}">
+              <button class="btn btn-sm btn-primary" name="action" value="approve-org">Approve</button>
+              <button class="btn btn-sm btn-ghost" name="action" value="decline-org">Decline</button>
+            </form>
+          </div>
+        {% empty %}
+          <p class="ob-muted">Nothing waiting.</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+
+    <c-card border>
+      <c-card.header title="People who answered an invitation">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ objections|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for i in objections %}
+          <div class="ob-row" style="padding:.5rem 0;border-top:1px solid var(--color-base-300)">
+            <div class="ob-row__main">
+              <span class="ob-row__name">{{ i.profile.name }}: {{ i.get_answer_display|lower }}</span>
+              <span class="ob-row__meta"><span>Credited by {{ i.invited_by.name }}</span><span>{{ i.answered|date:"j M" }}</span>{% if i.objection %}<span>{% if i.objection == "wrong-credit" %}Didn't take part{% elif i.objection == "no-name" %}Took part, wants no name shown{% else %}Something else{% endif %}</span>{% endif %}</span>
+              {% if i.note %}<span class="ob-small">“{{ i.note }}”</span>{% endif %}
+            </div>
+            <form method="post" class="ob-row__end">{% csrf_token %}<input type="hidden" name="pk" value="{{ i.pk }}">
+              {% if i.answer == "objected" %}<button class="btn btn-sm btn-primary" name="action" value="hide-name">Withhold their name</button>{% endif %}
+              <button class="btn btn-sm btn-ghost" name="action" value="{% if i.answer == 'objected' %}keep{% else %}done-not-me{% endif %}">{% if i.answer == "objected" %}Keep as it is{% else %}Dealt with{% endif %}</button>
+            </form>
+          </div>
+        {% empty %}
+          <p class="ob-muted">Nothing waiting.</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+  </div>
+{% endblock page.content %}

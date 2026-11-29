@@ -1,0 +1,20 @@
+{% extends "onboarding/welcome/base.html" %}
+{% block step_title %}Link your accounts{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">Step {{ number }} of {{ total }} · can be skipped</span>
+    <h1>Link your accounts</h1>
+    <p>Prove the identifiers that go on your credits, and add other ways to sign in. You can do this later from Your identity.</p>
+  </div>
+  {% include "onboarding/partials/identity.html" %}
+  <form method="post" class="ob-actions">
+    {% csrf_token %}
+    {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+    <span class="ob-spacer"></span>
+    {% if not orcid and not institution and not github %}
+      <button type="submit" name="action" value="skip" class="btn btn-ghost">Skip for now</button>
+    {% endif %}
+    <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>
+  </form>
+{% endblock step %}

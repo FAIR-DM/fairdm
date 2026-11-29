@@ -1,0 +1,52 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}You're credited in {{ portal }}{% endblock head_title %}
+{% block heading %}You're credited in {{ portal }}{% endblock heading %}
+{% block content %}
+  <div class="ob-stack">
+    {% if invitation.answer %}
+      <c-alert variant="info" soft><span>You answered this on {{ invitation.answered|date:"j F Y" }}: {{ invitation.get_answer_display|lower }}.{% if invitation.answer == "joined" %} <a class="link" href="{% url 'account_login' %}">Sign in</a>{% endif %}</span></c-alert>
+    {% endif %}
+    <p style="margin:0"><strong>{{ invitation.invited_by.name|default:"Someone" }}</strong> credited <strong>{{ profile.name }}</strong> on {{ credits|length }} record{{ credits|pluralize }}:</p>
+    <ul class="ob-credit-list">
+      {% for r in credits %}
+        <li><span class="ob-kind">{{ r.kind }}</span>{% if r.url %}<a class="link" href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.roles %} <span class="ob-small ob-muted">· {{ r.roles|join:", " }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <c-collapse title="What the portal holds about you, and who can see it" arrow class="bg-base-200">
+      <dl class="ob-preview" style="background:transparent;border:0;padding:0">
+        <dt>Everyone</dt>
+        <dd>Your name{% if affiliations %}, {{ affiliations|join:", " }} as where you work{% endif %}{% if orcid %}, your ORCID iD{% endif %}, and your credit on the records above.</dd>
+        <dt>Only the portal's staff</dt>
+        <dd>The email this was sent to, {{ invitation.email }}.</dd>
+        <dt>Where it came from</dt>
+        <dd>{{ invitation.invited_by.name|default:"A contributor" }} added it on {{ invitation.created|date:"j F Y" }} when crediting you.</dd>
+        <dt>Why</dt>
+        <dd>To credit the people who made the data, as research data is cited.</dd>
+      </dl>
+    </c-collapse>
+    <form method="post" class="ob-stack-sm" x-data="{ v: '' }">
+      {% csrf_token %}
+      <button type="submit" name="answer" value="join" class="btn btn-primary btn-block">This is me: set up my account</button>
+      <p class="ob-small ob-muted" style="margin:0">You'll be able to correct your name, link your ORCID iD and add where you work. The credits are yours from the start.</p>
+      <div class="ob-actions" style="justify-content:center">
+        <button type="submit" name="answer" value="not-me" class="btn btn-ghost btn-sm">This isn't me</button>
+        <button type="button" class="btn btn-ghost btn-sm" @click="v = v ? '' : 'object'" :aria-expanded="v === 'object'">Don't list me</button>
+      </div>
+      <div class="ob-stack-sm" x-show="v === 'object'" x-cloak>
+        <fieldset class="ob-stack-sm">
+          <legend class="ob-label">Why not?</legend>
+          <label class="ob-small" style="display:flex;gap:.5rem"><input type="radio" class="radio radio-sm" name="objection" value="wrong-credit" checked> I didn't take part in this work</label>
+          <label class="ob-small" style="display:flex;gap:.5rem"><input type="radio" class="radio radio-sm" name="objection" value="no-name"> I took part, but I don't want my name shown</label>
+          <label class="ob-small" style="display:flex;gap:.5rem"><input type="radio" class="radio radio-sm" name="objection" value="other"> Something else</label>
+        </fieldset>
+        <label class="ob-label" for="note">Anything we should know <span class="ob-muted">(optional)</span></label>
+        <textarea id="note" name="note" rows="2" class="textarea w-full"></textarea>
+        <p class="ob-small ob-muted" style="margin:0">A community manager will hide your name on the portal's pages. A record that already has a DOI keeps its published credit, because a DOI's metadata can't be withdrawn. We'll tell you what was done.</p>
+        <button type="submit" name="answer" value="object" class="btn btn-block">Send</button>
+      </div>
+    </form>
+  </div>
+{% endblock content %}
+{% block footer %}<span class="ob-small ob-muted">Questions? Write to the portal's staff, or to {{ invitation.invited_by.name|default:"the person who credited you" }}.</span>{% endblock footer %}

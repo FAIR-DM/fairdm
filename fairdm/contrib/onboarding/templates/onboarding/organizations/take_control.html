@@ -1,0 +1,49 @@
+{% extends "page_view.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.lead %}{% if ror %}ROR {{ ror }}{% else %}Not in the Research Organization Registry{% endif %}{% if org.parent_id %} · part of {{ org.parent.name }}{% endif %}{% endblock page.lead %}
+{% block page.content %}
+  <div class="ob-stack" style="max-width:46rem">
+    {% if route.route == "manager" %}
+      <c-alert variant="success" soft><span>You already manage this organisation's page. <a class="link" href="{% url 'onboarding:org-managers' uuid=org.uuid %}">Its people</a></span></c-alert>
+    {% elif pending %}
+      <c-alert variant="info" soft><span>You asked on {{ pending.created|date:"j F" }}. It's with {{ pending.get_goes_to_display|lower }}, and we'll email you when they answer.</span></c-alert>
+    {% else %}
+      <c-card border>
+        <c-card.body>
+          {% if route.route == "domain" %}
+            <p class="ob-label">Your email shows you work here</p>
+            <p>Nobody manages {{ org.name }}'s page yet, and <span class="ob-mono">{{ route.email }}</span> is at one of its domains ({{ domains|join:", " }}). You can manage it straight away.</p>
+          {% elif route.route == "managers" %}
+            <p class="ob-label">Ask its managers</p>
+            <p>{{ org.name }}'s page is managed by {% for m in route.managers %}{{ m.person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. They decide who else manages it.</p>
+            {% if route.email %}<p class="ob-small ob-muted">They'll see that your email {{ route.email }} is at one of its domains.</p>{% endif %}
+          {% else %}
+            <p class="ob-label">A community manager will check</p>
+            <p>Nobody manages {{ org.name }}'s page yet{% if domains %}, and none of your confirmed emails is at its domains ({{ domains|join:", " }}){% endif %}.</p>
+            {% if domains %}<p class="ob-small">Quicker: <a class="link" href="{% url 'onboarding:identity' %}#emails">confirm an email at {{ domains.0 }}</a> and it's yours straight away.</p>{% endif %}
+          {% endif %}
+          <form method="post" class="ob-stack">
+            {% csrf_token %}
+            <div class="ob-field">
+              <label for="position">Your position there</label>
+              <input id="position" name="position" class="input w-full" placeholder="Head of the data management group">
+              <p class="ob-why">Shown to whoever decides, and to the other managers.</p>
+            </div>
+            {% if route.route != "domain" %}
+              <div class="ob-field">
+                <label for="note">Anything that helps them decide <span class="ob-muted">(optional)</span></label>
+                <textarea id="note" name="note" rows="3" class="textarea w-full" placeholder="For example, a staff page that lists you"></textarea>
+              </div>
+            {% endif %}
+            <div class="ob-actions">
+              <button type="submit" class="btn btn-primary">{% if route.route == "domain" %}Manage {{ org.name }}{% else %}Send the request{% endif %}</button>
+              <a class="btn btn-ghost" href="{% url 'onboarding:org-manage' %}">Cancel</a>
+            </div>
+          </form>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+    <p class="ob-small ob-muted">Managing an organisation's page means confirming who works there, and keeping its name, logo and links right. It gives no say over its members' records.</p>
+  </div>
+{% endblock page.content %}

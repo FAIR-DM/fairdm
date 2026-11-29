@@ -50,6 +50,16 @@ def _can_reach_administration(request, **kwargs):
     return admin.site.has_permission(request)
 
 
+def _signed_in(request, **kwargs):
+    return bool(getattr(request, "user", None) and request.user.is_authenticated)
+
+
+def _reviews_requests(request, **kwargs):
+    from fairdm.contrib.onboarding.views import is_community_manager
+
+    return bool(getattr(request, "user", None)) and is_community_manager(request.user)
+
+
 AppMenu.extend(
     [
         MenuItem(
@@ -108,6 +118,18 @@ AppMenu.extend(
                 MenuItem(
                     name=_("Team"),
                     view_name="team",
+                    extra_context={"icon": "member"},
+                ),
+                MenuItem(
+                    name=_("Manage an organisation"),
+                    view_name="onboarding:org-manage",
+                    check=_signed_in,
+                    extra_context={"icon": "organization"},
+                ),
+                MenuItem(
+                    name=_("Requests to review"),
+                    view_name="onboarding:review",
+                    check=_reviews_requests,
                     extra_context={"icon": "member"},
                 ),
             ],

@@ -1,0 +1,45 @@
+{% extends "onboarding/welcome/base.html" %}
+{% block step_title %}About you{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">Step {{ number }} of {{ total }} · can be skipped</span>
+    <h1>About you</h1>
+    <p>For your public profile, so people who find your data know who you are. Everything here is optional.</p>
+  </div>
+  <c-card border>
+    <c-card.body>
+      <form method="post" enctype="multipart/form-data" class="ob-stack" x-data="{ n: {{ bio|length }} }">
+        {% csrf_token %}
+        {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+        <div class="ob-row" style="align-items:center">
+          <c-contributor.avatar :contributor="person" size="lg" />
+          <div class="ob-field" style="flex:1">
+            <label for="image">Photo</label>
+            <input id="image" name="image" type="file" accept="image/*" class="file-input file-input-sm" style="max-width:100%">
+            {% if person.image %}<label class="ob-small"><input type="checkbox" name="clear_image" class="checkbox checkbox-xs"> Remove the photo</label>{% endif %}
+          </div>
+        </div>
+        <div class="ob-field">
+          <label for="bio">A few lines about you</label>
+          <textarea id="bio" name="bio" rows="5" class="textarea{% if errors.bio %} textarea-error{% endif %}" maxlength="1600" @input="n = $event.target.value.length" placeholder="What you work on, and the methods or regions you know best">{{ bio }}</textarea>
+          <p class="ob-small ob-muted" :class="n > 1500 && 'ob-error'"><span x-text="n">{{ bio|length }}</span> of 1,500 characters</p>
+          {% if errors.bio %}<p class="ob-error">{{ errors.bio }}</p>{% endif %}
+        </div>
+        <fieldset class="ob-stack-sm">
+          <legend class="ob-label">Links</legend>
+          <p class="ob-small ob-muted">Your website, lab page or a social account. Shown on your profile, never published with your credits.</p>
+          {% for l in links %}
+            <input name="links" type="url" class="input w-full" value="{{ l }}" placeholder="https://" aria-label="Link {{ forloop.counter }}">
+          {% endfor %}
+          {% if errors.links %}<p class="ob-error">{{ errors.links }}</p>{% endif %}
+        </fieldset>
+        <div class="ob-actions">
+          {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+          <span class="ob-spacer"></span>
+          {% if not back_to %}<button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>Skip for now</button>{% endif %}
+          <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue{% endif %}</button>
+        </div>
+      </form>
+    </c-card.body>
+  </c-card>
+{% endblock step %}

@@ -1,0 +1,149 @@
+{% extends "onboarding/welcome/base.html" %}
+{% block step_title %}Where you work{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">Step {{ number }} of {{ total }}</span>
+    <h1>Where do you work?</h1>
+    <p>Your organisations go into your credits with their ROR ID, so a reader can tell which institution the work came from.</p>
+  </div>
+
+  {% if error %}<c-alert variant="error" soft><span>{{ error }}</span></c-alert>{% endif %}
+
+  {% if rows %}
+    <c-card border>
+      <c-card.header title="Your organisations" />
+      <c-card.body>
+        <ul class="ob-stack" style="list-style:none;margin:0;padding:0">
+          {% for r in rows %}
+            <li class="ob-row">
+              <span class="ob-org-mark" aria-hidden="true">{{ r.org.name|slice:":2"|upper }}</span>
+              <div class="ob-row__main">
+                <span class="ob-row__name">{{ r.org.name }}</span>
+                <span class="ob-row__meta">
+                  {% if r.org.parent_id %}<span>Part of {{ r.org.parent.name }}</span>{% endif %}
+                  {% if r.ror %}<a class="link" href="https://ror.org/{{ r.ror }}" target="_blank" rel="noopener">ROR {{ r.ror }}</a>{% else %}<span>Not in ROR</span>{% endif %}
+                  {% if r.aff.start_date or r.aff.end_date %}<span>{{ r.aff.start_date|default:"" }}–{{ r.aff.end_date|default:"now" }}</span>{% endif %}
+                </span>
+                <span class="ob-row__meta">
+                  {% if r.aff.is_primary %}<c-badge size="sm" variant="primary" soft text="Main" />{% endif %}
+                  {% if r.aff.type >= 2 %}<c-badge size="sm" soft text="You manage its page" />{% endif %}
+                  {% if r.email or r.linked %}<span>Confirmed by {% if r.linked %}its sign-in{% else %}your email {{ r.email }}{% endif %}</span>{% elif r.aff.type == 0 %}<span>Its managers will confirm you're a member</span>{% endif %}
+                </span>
+              </div>
+              <div class="ob-row__end">
+                <div class="dropdown dropdown-end">
+                  <button type="button" class="btn btn-sm btn-ghost" aria-label="Change {{ r.org.name }}" tabindex="0">Change</button>
+                  <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 w-56 p-2" style="box-shadow:0 4px 16px rgb(0 0 0 / .15)">
+                    {% if not r.aff.is_primary and r.current %}
+                      <li><form method="post">{% csrf_token %}<input type="hidden" name="action" value="primary"><input type="hidden" name="aff" value="{{ r.aff.pk }}"><button type="submit" class="w-full text-start">Make it your main one</button></form></li>
+                    {% endif %}
+                    {% if r.current %}
+                      <li><form method="post">{% csrf_token %}<input type="hidden" name="action" value="ended"><input type="hidden" name="aff" value="{{ r.aff.pk }}"><button type="submit" class="w-full text-start">I no longer work here</button></form></li>
+                    {% endif %}
+                    <li><form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="aff" value="{{ r.aff.pk }}"><button type="submit" class="w-full text-start">Remove</button></form></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </c-card.body>
+    </c-card>
+  {% endif %}
+
+  {% if suggestions %}
+    <c-card border>
+      <c-card.header title="From your ORCID record">
+        <c-slot name="badges"><span class="ob-orcid"><c-icons.orcid /></span></c-slot>
+      </c-card.header>
+      <c-card.body>
+        <form method="post" class="ob-stack-sm">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add">
+          {% for e in suggestions %}
+            <div class="ob-row">
+              <span class="ob-org-mark" aria-hidden="true">{{ e.name|slice:":2"|upper }}</span>
+              <div class="ob-row__main">
+                <span class="ob-row__name">{{ e.name }}</span>
+                <span class="ob-row__meta"><span>{{ e.role }}</span>{% if e.department %}<span>{{ e.department }}</span>{% endif %}<span>{{ e.start }}–{{ e.end|default:"now" }}</span></span>
+              </div>
+              <button type="submit" class="btn btn-sm" name="ror" value="{{ e.ror }}" formaction="?start={{ e.start }}{% if e.end %}&end={{ e.end }}{% endif %}{% if e.department %}&department={{ e.department|urlencode }}{% endif %}">Add</button>
+            </div>
+          {% endfor %}
+        </form>
+      </c-card.body>
+    </c-card>
+  {% endif %}
+
+  <c-card border>
+    <c-card.header title="{% if rows %}Add another{% else %}Find your organisation{% endif %}" />
+    <c-card.body>
+      <form method="post" class="ob-stack" onkeydown="if (event.key === 'Enter' && event.target.id === 'org-q') event.preventDefault()">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add">
+        <div class="ob-field">
+          <label for="org-q">Organisation</label>
+          <input id="org-q" type="search" class="input" name="q" autocomplete="off" placeholder="University, institute or company"
+                 hx-get="{% url 'onboarding:org-search' %}" hx-trigger="input changed delay:350ms, search" hx-target="#org-results" hx-indicator="#org-busy">
+          <p class="ob-why ob-why--plain">Searches the portal and the Research Organization Registry. Pick the institution here and give your group or department below.</p>
+        </div>
+        <div class="ob-grid-2">
+          <div class="ob-field">
+            <label for="department">Department or group <span class="ob-muted">(optional)</span></label>
+            <input id="department" name="department" class="input" placeholder="Section 4.3, Geochemistry">
+          </div>
+          <div class="ob-field">
+            <label for="start">Since <span class="ob-muted">(optional year)</span></label>
+            <input id="start" name="start" class="input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2021">
+          </div>
+        </div>
+        <span id="org-busy" class="htmx-indicator ob-small ob-muted">Searching…</span>
+        <div id="org-results" class="ob-results" aria-live="polite"></div>
+      </form>
+    </c-card.body>
+  </c-card>
+
+  <c-modal id="new-org" size="md" closable>
+    <c-modal.header title="Add an organisation ROR doesn't list" />
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="new">
+      <c-modal.body>
+        <div class="ob-stack">
+          <p class="ob-small ob-muted">Use this for a research group, lab or project team. A university or institute belongs in ROR: <a class="link" href="https://ror.org/registry/" target="_blank" rel="noopener">ask ROR to add it</a>, and add it here meanwhile.</p>
+          <div class="ob-field"><label for="new-org-name">Name</label><input id="new-org-name" name="name" class="input" required></div>
+          <div class="ob-field">
+            <label for="new-org-parent">Part of <span class="ob-muted">(optional)</span></label>
+            <select id="new-org-parent" name="parent_ror" class="select">
+              <option value="">Not part of another organisation</option>
+              {% for r in rows %}{% if r.ror %}<option value="{{ r.ror }}">{{ r.org.name }}</option>{% endif %}{% endfor %}
+            </select>
+            <p class="ob-why">Its parent's email domains show who works there, so members can be confirmed by their email.</p>
+          </div>
+          <div class="ob-grid-2">
+            <div class="ob-field"><label for="new-org-type">Kind</label>
+              <select id="new-org-type" name="type" class="select">{% for k, v in types.items %}<option value="{{ k }}" {% if k == "other" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+            <div class="ob-field"><label for="new-org-city">City <span class="ob-muted">(optional)</span></label><input id="new-org-city" name="city" class="input"></div>
+          </div>
+          <div class="ob-field"><label for="new-org-web">Website <span class="ob-muted">(optional)</span></label><input id="new-org-web" name="website" type="url" class="input" placeholder="https://"></div>
+          <p class="ob-small">You'll look after its page in the portal until you hand it to someone else.</p>
+        </div>
+      </c-modal.body>
+      <c-modal.footer>
+        <c-slot name="end">
+          <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add it</button>
+        </c-slot>
+      </c-modal.footer>
+    </form>
+  </c-modal>
+
+  <form method="post" class="ob-actions">
+    {% csrf_token %}
+    {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+    <span class="ob-spacer"></span>
+    {% if not rows %}<button type="submit" class="btn btn-ghost" name="action" value="independent">I'm not affiliated with an organisation</button>{% endif %}
+    <button type="submit" class="btn btn-primary" name="action" value="continue">Continue</button>
+  </form>
+{% endblock step %}

@@ -1,0 +1,66 @@
+{% extends "page_view.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack" style="max-width:46rem">
+    {% if managed %}
+      <c-card border>
+        <c-card.header title="Organisations you manage" />
+        <c-card.body>
+          {% for m in managed %}
+            <div class="ob-row">
+              <span class="ob-org-mark" aria-hidden="true">{{ m.org.name|slice:":2"|upper }}</span>
+              <div class="ob-row__main">
+                <a class="ob-row__name link" href="{% url 'onboarding:org-managers' uuid=m.org.uuid %}">{{ m.org.name }}</a>
+                <span class="ob-row__meta"><span>{% if m.aff.type == 3 %}Owner{% else %}Manager{% endif %}</span>{% if m.ror %}<span>ROR {{ m.ror }}</span>{% endif %}{% if m.waiting %}<span><strong>{{ m.waiting }} waiting for you</strong></span>{% endif %}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    {% if requests %}
+      <c-card border>
+        <c-card.header title="Your requests" />
+        <c-card.body>
+          {% for r in requests %}
+            <div class="ob-row">
+              <div class="ob-row__main">
+                <span class="ob-row__name">{{ r.organization.name }}</span>
+                <span class="ob-row__meta"><span>{{ r.get_status_display }}</span><span>{% if r.status == "pending" %}With {{ r.get_goes_to_display|lower }}{% else %}{{ r.decided|date:"j M Y" }}{% endif %}</span>{% if r.decision_note %}<span>“{{ r.decision_note }}”</span>{% endif %}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    <c-card border>
+      <c-card.header title="Find an organisation" />
+      <c-card.body>
+        <form method="post" action="{% url 'onboarding:org-from-ror' %}" class="ob-stack" onkeydown="if (event.key === 'Enter' && event.target.id === 'org-q') event.preventDefault()">
+          {% csrf_token %}
+          <div class="ob-field">
+            <label for="org-q">Organisation</label>
+            <input id="org-q" type="search" class="input w-full" name="q" autocomplete="off" placeholder="University, institute or research group"
+                   hx-get="{% url 'onboarding:org-search' %}?mode=manage" hx-trigger="input changed delay:350ms, search" hx-target="#org-results">
+            <p class="ob-why ob-why--plain">Searches the portal and the Research Organization Registry. Choose one to see how you can manage its page.</p>
+          </div>
+          <div id="org-results" class="ob-results" aria-live="polite"></div>
+        </form>
+      </c-card.body>
+    </c-card>
+
+    <c-card border>
+      <c-card.body>
+        <p class="ob-label">How control is decided</p>
+        <ul class="ob-tasks">
+          <li><span class="ob-tick" aria-hidden="true">1</span><div><strong>An email at one of its domains</strong><p class="ob-small ob-muted">If nobody manages it yet and you've confirmed an email at a domain ROR lists for it, it's yours straight away.</p></div></li>
+          <li><span class="ob-tick" aria-hidden="true">2</span><div><strong>Its managers</strong><p class="ob-small ob-muted">If it has managers, they decide.</p></div></li>
+          <li><span class="ob-tick" aria-hidden="true">3</span><div><strong>A community manager</strong><p class="ob-small ob-muted">Otherwise a community manager checks your request.</p></div></li>
+        </ul>
+      </c-card.body>
+    </c-card>
+  </div>
+{% endblock page.content %}

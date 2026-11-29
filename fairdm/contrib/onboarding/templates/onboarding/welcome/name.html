@@ -1,0 +1,83 @@
+{% extends "onboarding/welcome/base.html" %}
+{% block step_title %}Your name{% endblock %}
+{% block step %}
+  <script>
+    function obName(given, family, called, single) {
+      return {
+        given, family, called, single,
+        initials() {
+          return this.given.trim().split(/[\s-]+/).filter(Boolean).map(p => p[0].toUpperCase() + ".").join(" ");
+        },
+        plain() { return this.single ? this.given.trim() : [this.given.trim(), this.family.trim()].filter(Boolean).join(" "); },
+        cited() {
+          if (this.single || !this.family.trim()) return this.given.trim();
+          const i = this.initials();
+          return this.family.trim() + (i ? ", " + i : "");
+        },
+        shown() { return this.called.trim() || this.plain(); },
+      };
+    }
+  </script>
+  <div class="ob-heading">
+    <span class="ob-eyebrow">Step {{ number }} of {{ total }}</span>
+    <h1>What's your name?</h1>
+    <p>As you want it in the citation of every record you're credited on.</p>
+  </div>
+  {% if orcid_record %}
+    <p class="ob-small ob-muted">Filled in from your ORCID record. Change anything that isn't right.</p>
+  {% endif %}
+  <c-card border>
+    <c-card.body>
+      <form method="post" id="name-form" class="ob-stack" novalidate
+            x-data="obName('{{ given|escapejs }}', '{{ family|escapejs }}', '{{ called|escapejs }}', {{ single|yesno:'true,false' }})">
+        {% csrf_token %}
+        {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+        <div class="ob-grid-2">
+          <div class="ob-field">
+            <label for="given" x-text="single ? 'Your name' : 'Given names'">Given names</label>
+            <input id="given" name="given" class="input{% if errors.given %} input-error{% endif %}" autocomplete="given-name" spellcheck="false"
+                   x-model="given" value="{{ given }}" {% if errors.given %}aria-invalid="true" aria-describedby="given-error"{% endif %}>
+            {% if errors.given %}<p class="ob-error" id="given-error">{{ errors.given }}</p>{% endif %}
+          </div>
+          <div class="ob-field" x-show="!single">
+            <label for="family">Family name</label>
+            <input id="family" name="family" class="input{% if errors.family %} input-error{% endif %}" autocomplete="family-name" spellcheck="false"
+                   x-model="family" value="{{ family }}" {% if errors.family %}aria-invalid="true" aria-describedby="family-error"{% endif %}>
+            {% if errors.family %}<p class="ob-error" id="family-error">{{ errors.family }}</p>{% endif %}
+          </div>
+        </div>
+        <label class="ob-small" style="display:inline-flex;gap:.5rem;align-items:center">
+          <input type="checkbox" class="checkbox checkbox-sm" name="single" x-model="single" {% if single %}checked{% endif %}>
+          I have only one name
+        </label>
+        <p class="ob-why">Citations need your name in parts: the family name first, then your initials.</p>
+
+        <div class="ob-preview" aria-live="polite">
+          <dl>
+            <dt>In a citation</dt>
+            <dd><strong x-text="cited() || '…'">{{ given }} {{ family }}</strong> (2026). <em>Your dataset</em>. {{ portal }}. https://doi.org/10.xxxx/…</dd>
+            <dt>On the portal</dt>
+            <dd x-text="shown() || '…'">{{ called|default:given }}</dd>
+          </dl>
+        </div>
+
+        <div class="ob-field">
+          <label for="called">The name to call you <span class="ob-muted">(optional)</span></label>
+          <input id="called" name="called" class="input" x-model="called" :placeholder="plain()" value="{{ called }}">
+          <p class="ob-why ob-why--plain">How the portal greets and lists you, if it isn't your given and family names. A citation always uses the names above.</p>
+        </div>
+
+        <div class="ob-field">
+          <label for="others">Other names you've published under <span class="ob-muted">(optional)</span></label>
+          <textarea id="others" name="others" class="textarea" rows="3" placeholder="One to a line, such as a maiden name or another spelling">{{ others }}</textarea>
+          <p class="ob-why">They help the portal find records credited to you before you joined, and tell you apart from people with the same name.</p>
+        </div>
+
+        <div class="ob-actions">
+          <span class="ob-spacer"></span>
+          <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue{% endif %}</button>
+        </div>
+      </form>
+    </c-card.body>
+  </c-card>
+{% endblock step %}

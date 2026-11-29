@@ -1,0 +1,11 @@
+{% extends "mvp/account/base.html" %}
+{% load static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block account.content %}
+  <c-mvp.page>
+    <c-mvp.page.title :title="page.title_args.title" :lead="page.title_args.lead" />
+    <div class="ob-stack">
+      {% include "onboarding/partials/identity.html" %}
+    </div>
+  </c-mvp.page>
+{% endblock account.content %}

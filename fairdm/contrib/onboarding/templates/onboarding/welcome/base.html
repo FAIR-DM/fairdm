@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% comment %}
+  The frame of the setting-up steps: the portal's logo, the run of steps and one question to a
+  page, with nothing else of the portal around it. Below 48rem the run of steps gives way to
+  "Step n of 6" and a bar.
+{% endcomment %}
+{% block title %}{% block step_title %}Setting up{% endblock step_title %} – {{ portal }}{% endblock title %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
+{% endblock styles %}
+{% block app %}
+  <div class="ob-frame">
+    <header class="ob-bar">
+      <a href="/" aria-label="{{ portal }} home"><c-mvp.brand.logo style="height: 2rem" /></a>
+      <div class="ob-bar__title">
+        {% if ob.completed %}Your profile{% else %}Setting up your account{% endif %}
+        <small>Signed in as {{ person.email }}</small>
+      </div>
+      {% if step != "done" %}
+        {% if ob.required_done and not ob.completed %}
+          <form method="post" action="{% url 'onboarding:welcome-later' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm">Finish later</button>
+          </form>
+        {% elif ob.completed %}
+          <a class="btn btn-ghost btn-sm" href="{% url 'home' %}">Back to the portal</a>
+        {% else %}
+          <form method="post" action="{% url 'account_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+          </form>
+        {% endif %}
+      {% endif %}
+    </header>
+    <main class="ob-main" id="main">
+      {% if number %}
+        <nav class="ob-steps-wide" aria-label="Steps">
+          <c-steps>
+            {% for s in steps %}
+              <c-steps.step variant="{% if s.done or s.current %}primary{% endif %}" current="{% if s.current %}true{% endif %}" content="{% if s.done and not s.current %}{% if s.skipped %}–{% else %}✓{% endif %}{% else %}{{ s.number }}{% endif %}">
+                {% if s.reachable and not s.current %}<a href="{{ s.url }}">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %}
+              </c-steps.step>
+            {% endfor %}
+          </c-steps>
+        </nav>
+        <div class="ob-steps-narrow">
+          <span>Step {{ number }} of {{ total }}{% if optional %} · can be skipped{% endif %}</span>
+          <c-progress value="{{ number }}" max="{{ total }}" label="Step {{ number }} of {{ total }}" variant="primary" />
+        </div>
+      {% endif %}
+      {% if messages %}
+        <div class="ob-stack-sm" role="status">
+          {% for message in messages %}
+            <c-alert variant="{% if message.level_tag == 'error' %}error{% elif message.level_tag == 'success' %}success{% else %}info{% endif %}" soft>
+              <span>{{ message }}</span>
+            </c-alert>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block step %}{% endblock step %}
+    </main>
+  </div>
+{% endblock app %}

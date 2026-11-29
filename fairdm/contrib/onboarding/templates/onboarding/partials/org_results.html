@@ -1,0 +1,59 @@
+{% comment %}
+  What the portal and ROR find for a typed name. In the affiliation step each result is a submit
+  button of the add form around it. On the manage page a portal result links to its page and a
+  ROR result posts to bring it into the portal first.
+{% endcomment %}
+{% if q|length >= 2 and mode == "parent" %}
+  {% for r in local %}
+    <label class="ob-result"><input type="radio" class="radio radio-sm" name="parent" value="org:{{ r.org.pk }}">
+      <span class="ob-result__main"><span class="ob-result__name">{{ r.org.name }}</span><span class="ob-result__meta">In the portal{% if r.ror %} · ROR {{ r.ror }}{% endif %}</span></span></label>
+  {% endfor %}
+  {% for r in ror %}
+    <label class="ob-result"><input type="radio" class="radio radio-sm" name="parent" value="ror:{{ r.ror }}">
+      <span class="ob-result__main"><span class="ob-result__name">{{ r.name }}</span><span class="ob-result__meta">{{ r.city }}{% if r.city and r.country %}, {% endif %}{{ r.country }} · ROR {{ r.ror }}</span></span></label>
+  {% endfor %}
+  {% if not local and not ror %}<p class="ob-small">Nothing called “{{ q }}” found.</p>{% endif %}
+{% elif q|length >= 2 %}
+  {% if local %}
+    <h3>Already in the portal</h3>
+    {% for r in local %}
+      {% if mode == "manage" %}
+        <a class="ob-result" href="{% url 'onboarding:org-take-control' uuid=r.org.uuid %}">
+      {% else %}
+        <button type="submit" class="ob-result" name="org" value="{{ r.org.pk }}">
+      {% endif %}
+        <span class="ob-org-mark" aria-hidden="true">{{ r.org.name|slice:":2"|upper }}</span>
+        <span class="ob-result__main">
+          <span class="ob-result__name">{{ r.org.name }}</span>
+          <span class="ob-result__meta">{% if r.org.city %}{{ r.org.city }}{% if r.org.country %}, {% endif %}{% endif %}{% if r.org.country %}{{ r.org.country.name }}{% endif %}{% if r.org.type %} · {{ r.org.get_type_display }}{% endif %}{% if r.parent %} · part of {{ r.parent }}{% endif %}{% if r.ror %} · ROR {{ r.ror }}{% endif %}{% if mode == "manage" %} · {% if r.managed %}has managers{% else %}nobody manages it yet{% endif %}{% endif %}</span>
+        </span>
+        <span class="btn btn-sm btn-ghost" aria-hidden="true">{% if mode == "manage" %}Open{% else %}Add{% endif %}</span>
+      {% if mode == "manage" %}</a>{% else %}</button>{% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if ror is None %}
+    <p class="ob-small ob-muted">The Research Organization Registry isn't answering, so only organisations already in the portal are shown.</p>
+  {% elif ror %}
+    <h3>From the Research Organization Registry</h3>
+    {% for r in ror %}
+      <button type="submit" class="ob-result" name="ror" value="{{ r.ror }}" {% if mode == "manage" %}formaction="{% url 'onboarding:org-from-ror' %}"{% endif %}>
+        <span class="ob-org-mark" aria-hidden="true">{{ r.name|slice:":2"|upper }}</span>
+        <span class="ob-result__main">
+          <span class="ob-result__name">{{ r.name }}</span>
+          <span class="ob-result__meta">{{ r.city }}{% if r.city and r.country %}, {% endif %}{{ r.country }}{% if r.type %} · {{ r.type }}{% endif %}{% if r.parent %} · part of {{ r.parent }}{% endif %}{% if r.aliases %} · also {{ r.aliases|join:", " }}{% endif %}</span>
+        </span>
+        <span class="btn btn-sm btn-ghost" aria-hidden="true">{% if mode == "manage" %}Open{% else %}Add{% endif %}</span>
+      </button>
+    {% endfor %}
+  {% endif %}
+  {% if not local and not ror %}
+    <p class="ob-small">Nothing called “{{ q }}” in the portal{% if ror is not None %} or in ROR{% endif %}.</p>
+  {% endif %}
+  <p class="ob-small ob-muted">Not listed?
+    {% if mode == "manage" %}
+      <a class="link" href="{% url 'onboarding:org-new' %}?name={{ q|urlencode }}">Add “{{ q }}” to the portal</a>
+    {% else %}
+      <button type="button" class="link" onclick="document.getElementById('new-org-name').value='{{ q|escapejs }}'; document.getElementById('new-org').showModal()">Add “{{ q }}” yourself</button>
+    {% endif %}
+  </p>
+{% endif %}

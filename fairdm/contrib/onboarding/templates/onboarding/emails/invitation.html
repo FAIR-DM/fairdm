@@ -1,0 +1,26 @@
+{% extends "mvp/base.html" %}
+{% load static %}
+{% comment %}The invitation as the email it is sent as.{% endcomment %}
+{% block title %}Invitation email{% endblock title %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block app %}
+  <div style="padding:1rem;background:var(--color-base-200);min-height:100dvh">
+    <p class="ob-prototype" style="max-width:36rem;margin:0 auto">the email as it would arrive. <a class="link" href="{% url 'onboarding:mailbox' %}">Back to the mailbox</a></p>
+    <article class="ob-mail">
+      <div class="ob-mail__head">
+        <div><strong>From:</strong> {{ portal }} &lt;no-reply@portal.example&gt;</div>
+        <div><strong>To:</strong> {{ invitation.email }}</div>
+        <div><strong>Subject:</strong> {{ invitation.invited_by.name|default:"Someone" }} credited you in {{ portal }}</div>
+      </div>
+      <div class="ob-mail__body">
+        <p>Hello {{ profile.name }},</p>
+        <p>{{ invitation.invited_by.name|default:"Someone" }} has credited you on {{ credits|length }} record{{ credits|pluralize }} in {{ portal }}, a research data portal:</p>
+        <ul class="ob-credit-list">{% for r in credits %}<li><span class="ob-kind">{{ r.kind }}</span>{{ r.name }}{% if r.roles %} · {{ r.roles|join:", " }}{% endif %}</li>{% endfor %}</ul>
+        <p>Your name{% if affiliations %} and {{ affiliations|join:", " }}{% endif %} are shown publicly with these records. This email address is seen only by the portal's staff.</p>
+        <p><a class="btn btn-primary" href="{{ link }}">See what you're credited on</a></p>
+        <p>From there you can set up an account to look after your profile, tell us it isn't you, or ask not to be listed.</p>
+        <p class="ob-small ob-muted">You're getting this because {{ invitation.invited_by.name|default:"a contributor" }} gave this address when crediting you. If you do nothing, the credit stays and we won't email you about it again.</p>
+      </div>
+    </article>
+  </div>
+{% endblock app %}
