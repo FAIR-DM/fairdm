@@ -46,7 +46,6 @@
           </c-steps>
         </nav>
         <div class="ob-steps-narrow">
-          <span>Step {{ number }} of {{ total }}{% if optional %} · can be skipped{% endif %}</span>
           <c-progress value="{{ number }}" max="{{ total }}" label="Step {{ number }} of {{ total }}" variant="primary" />
         </div>
       {% endif %}

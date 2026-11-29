@@ -11,6 +11,11 @@
 .ob-steps-wide a { color: inherit; text-decoration: none; }
 .ob-steps-wide a:hover, .ob-steps-wide a:focus-visible { text-decoration: underline; }
 .ob-steps-narrow { display: flex; flex-direction: column; gap: .4rem; font-size: .9rem; }
+/* On a phone the cards give their width to the content, and the bar keeps only the logo and its button. */
+@media (max-width: 40rem) {
+  .card-body, .mvp-card-header { padding-inline: 1rem; }
+  .ob-bar__title { visibility: hidden; }
+}
 @media (min-width: 48rem) {
   .ob-steps-wide { display: block; }
   .ob-steps-narrow { display: none; }
@@ -51,11 +56,11 @@
 .ob-kind { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); min-width: 4.5rem; }
 .ob-choice { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-top: .5rem; border-top: 1px solid var(--color-base-300); }
 .ob-choice label { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; min-height: 2.75rem; }
-.ob-row { display: flex; gap: .75rem; align-items: flex-start; }
-.ob-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.ob-row { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: flex-start; }
+.ob-row__main { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
 .ob-row__name { font-weight: 600; overflow-wrap: anywhere; }
 .ob-row__meta { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
-.ob-row__end { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; }
+.ob-row__end { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
 .ob-org-mark { width: 2.5rem; height: 2.5rem; border-radius: .5rem; background: var(--color-base-300); display: grid; place-items: center; flex: none; font-weight: 700; font-size: .9rem; }
 .ob-results { display: flex; flex-direction: column; gap: .25rem; }
 .ob-results:empty { display: none; }

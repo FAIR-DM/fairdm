@@ -127,6 +127,12 @@ class Command(BaseCommand):
         )
         amara.links = ["https://www.gfz.de/en/staff/amara.okafor/"]
         amara.save()
+        # The demonstration data has its own Amara Okafor: she is regular.user here.
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        for twin in Person.objects.filter(name="Amara Okafor").exclude(pk=amara.pk):
+            merge_persons(amara, twin)
+        amara.refresh_from_db()
         ContributorIdentifier.objects.filter(value__in=[AMARA, s.orcid_url(AMARA)]).exclude(related=amara).delete()
         s.link_orcid(amara, AMARA, s.ORCID_RECORDS[AMARA])
         LinkedAccount.objects.create(
@@ -204,8 +210,10 @@ class Command(BaseCommand):
         chloe.save()
         Invitation.objects.create(profile=chloe, email=chloe.email, invited_by=amara)
 
-        ingrid = Person.objects.filter(name="Ingrid Lund", is_claimed=False).first()
+        # Withholding her name in the review page renames her, so she is found by her names.
+        ingrid = Person.objects.filter(first_name="Ingrid", last_name="Lund", is_claimed=False).first()
         if ingrid:
+            ingrid.name = "Ingrid Lund"
             ingrid.email = ingrid.email or "ingrid.lund@example.org"
             ingrid.save()
             Invitation.objects.create(
@@ -224,7 +232,20 @@ class Command(BaseCommand):
         sofia.alternative_names = ["Sofia Rossi"]
         sofia.save()
         Onboarding.objects.create(person=sofia, done=ALL_STEPS, completed=timezone.now())
+        # Approving her claim joins the profile to hers, so it is put back with its credits.
         ghost = Person.objects.filter(name="Sofia Rossi", is_claimed=False).first()
+        if ghost is None:
+            ghost = Person.objects.create(
+                name="Sofia Rossi", first_name="Sofia", last_name="Rossi", is_claimed=False,
+                email="sofia.rossi@example.org",
+            )
+            moved = Contribution.objects.filter(contributor=sofia)
+            if moved.exists():
+                moved.update(contributor=ghost)
+            else:
+                credit(ghost, datasets[5:6])
+        sofia.alternative_names = ["Sofia Rossi"]
+        sofia.save()
         if ghost:
             ProfileClaim.objects.create(
                 claimant=sofia, profile=ghost, profile_name=ghost.name,
