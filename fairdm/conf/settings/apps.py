@@ -57,6 +57,9 @@ INSTALLED_APPS = [
     "object_preferences",
     # Directly below mvp, which replaces some of its templates.
     "daisy_cotton",
+    # Below daisy_cotton: stacks the header, body and footer parts of django-mvp's card, dialog
+    # and sheet.
+    "mvp_layout",
     "daisy_cotton_ext",
     "mvp_charts",
     "mvp_compliance",
