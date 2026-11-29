@@ -98,18 +98,21 @@
 
 {% block overview.main %}
   {% block overview.about %}
-    <c-mvp.card title="{% translate 'About' %}" class="bg-base-100" data-card="about">
-      {% if person.profile %}
-        <div class="prose max-w-none">{{ person.profile|safe_markdown }}</div>
-      {% elif is_self %}
-        <c-missing>
-          <span>{% translate "You haven't written a biography yet. A few lines on your research help visitors recognise your work and see why your data matters." %}</span>
-          <c-button href="{{ update_url }}#id_profile" text="{% translate 'Write your biography' %}" icon="edit" size="sm" variant="primary" />
-        </c-missing>
-      {% else %}
-        <c-missing><span>{% translate "No biography has been added yet." %}</span></c-missing>
-      {% endif %}
-    </c-mvp.card>
+    <c-card class="bg-base-100" data-card="about">
+      <c-card.header title="{% translate 'About' %}" />
+      <c-card.body>
+        {% if person.profile %}
+          <div class="prose max-w-none">{{ person.profile|safe_markdown }}</div>
+        {% elif is_self %}
+          <c-missing>
+            <span>{% translate "You haven't written a biography yet. A few lines on your research help visitors recognise your work and see why your data matters." %}</span>
+            <c-button href="{{ update_url }}#id_profile" text="{% translate 'Write your biography' %}" icon="edit" size="sm" variant="primary" />
+          </c-missing>
+        {% else %}
+          <c-missing><span>{% translate "No biography has been added yet." %}</span></c-missing>
+        {% endif %}
+      </c-card.body>
+    </c-card>
   {% endblock overview.about %}
 
   {% block overview.records %}
@@ -166,9 +169,12 @@
     {% if people.shown %}
       <c-card.people :people="people" title="{% translate 'Frequent collaborators' %}" />
     {% else %}
-      <c-mvp.card title="{% translate 'Frequent collaborators' %}" class="bg-base-100" data-card="people">
-        <c-missing><span>{% translate "Nobody else is credited on the same records yet." %}</span></c-missing>
-      </c-mvp.card>
+      <c-card class="bg-base-100" data-card="people">
+        <c-card.header title="{% translate 'Frequent collaborators' %}" />
+        <c-card.body>
+          <c-missing><span>{% translate "Nobody else is credited on the same records yet." %}</span></c-missing>
+        </c-card.body>
+      </c-card>
     {% endif %}
   {% endblock overview.people %}
 

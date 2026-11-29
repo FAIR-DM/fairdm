@@ -14,36 +14,40 @@
     class      – extra classes on the card
 {% endcomment %}
 <c-vars title summary about badge readiness class />
-<c-mvp.card title="{{ title }}" class="bg-base-100 border border-primary {{ class }}" data-card="readiness" only>
-  <c-slot name="badges"><span class="badge badge-ghost badge-sm">{{ badge|default:_("Edit access only") }}</span></c-slot>
-  <div class="flex flex-col gap-2">
-    <div class="flex items-baseline justify-between gap-2 text-sm">
-      <span>{{ summary }}</span>
-      <span class="tabular-nums text-base-content/70">{{ readiness.done }}/{{ readiness.total }}</span>
+<c-card class="bg-base-100 border border-primary {{ class }}" data-card="readiness" only>
+  <c-card.header title="{{ title }}">
+    <c-slot name="badges"><span class="badge badge-ghost badge-sm">{{ badge|default:_("Edit access only") }}</span></c-slot>
+  </c-card.header>
+  <c-card.body>
+    <div class="flex flex-col gap-2">
+      <div class="flex items-baseline justify-between gap-2 text-sm">
+        <span>{{ summary }}</span>
+        <span class="tabular-nums text-base-content/70">{{ readiness.done }}/{{ readiness.total }}</span>
+      </div>
+      <c-progress value="{{ readiness.done }}" max="{{ readiness.total }}"
+                  variant="{% if readiness.ready %}success{% else %}primary{% endif %}"
+                  label="{% blocktranslate with done=readiness.done total=readiness.total %}{{ done }} of {{ total }} in place{% endblocktranslate %}"
+                  only />
+      {% if about %}<p class="text-xs text-base-content/70">{{ about }}</p>{% endif %}
     </div>
-    <c-progress value="{{ readiness.done }}" max="{{ readiness.total }}"
-                variant="{% if readiness.ready %}success{% else %}primary{% endif %}"
-                label="{% blocktranslate with done=readiness.done total=readiness.total %}{{ done }} of {{ total }} in place{% endblocktranslate %}"
-                only />
-    {% if about %}<p class="text-xs text-base-content/70">{{ about }}</p>{% endif %}
-  </div>
-  <ul class="flex flex-col gap-1 text-sm mt-2">
-    {% for item in readiness.items %}
-      {% if not item.done %}
-        <li class="flex items-start gap-2">
-          <c-icon name="warning" class="{% if item.required is False %}text-base-content/40{% else %}text-warning{% endif %} mt-1" aria-hidden="true" only />
-          <span class="flex-1">{{ item.label }}{% if item.required is False %} <span class="text-base-content/60">({% translate "recommended" %})</span>{% endif %}<span class="sr-only"> — {% translate "missing" %}</span></span>
-          {% if item.url %}<a href="{{ item.url }}" class="link link-primary shrink-0">{% translate "Fix" %}</a>{% endif %}
-        </li>
-      {% endif %}
-    {% endfor %}
-    {% for item in readiness.items %}
-      {% if item.done %}
-        <li class="flex items-start gap-2 text-base-content/60">
-          <c-icon name="success" class="text-success mt-1" aria-hidden="true" only />
-          <span class="flex-1">{{ item.label }}<span class="sr-only"> — {% translate "done" %}</span></span>
-        </li>
-      {% endif %}
-    {% endfor %}
-  </ul>
-</c-mvp.card>
+    <ul class="flex flex-col gap-1 text-sm mt-2">
+      {% for item in readiness.items %}
+        {% if not item.done %}
+          <li class="flex items-start gap-2">
+            <c-icon name="warning" class="{% if item.required is False %}text-base-content/40{% else %}text-warning{% endif %} mt-1" aria-hidden="true" only />
+            <span class="flex-1">{{ item.label }}{% if item.required is False %} <span class="text-base-content/60">({% translate "recommended" %})</span>{% endif %}<span class="sr-only"> — {% translate "missing" %}</span></span>
+            {% if item.url %}<a href="{{ item.url }}" class="link link-primary shrink-0">{% translate "Fix" %}</a>{% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+      {% for item in readiness.items %}
+        {% if item.done %}
+          <li class="flex items-start gap-2 text-base-content/60">
+            <c-icon name="success" class="text-success mt-1" aria-hidden="true" only />
+            <span class="flex-1">{{ item.label }}<span class="sr-only"> — {% translate "done" %}</span></span>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </c-card.body>
+</c-card>

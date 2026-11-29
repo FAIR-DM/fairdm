@@ -1,4 +1,4 @@
-<c-mvp.card :header="False">
+<c-card>
   <div class="row g-0">
     <div class="col-md-4 p-3 text-center">
       {% block content_left %}
@@ -30,7 +30,7 @@
       </div>
     </div>
   </div>
-  <c-slot name="footer">
+  <c-card.footer>
     <div class="d-flex justify-content-around">
       <c-button class="btn-link text-decoration-none"
                 icon="add"
@@ -42,5 +42,5 @@
                 icon="share"
                 text="{% trans "Share" %}" />
     </div>
-  </c-slot>
-</c-mvp.card>
+  </c-card.footer>
+</c-card>

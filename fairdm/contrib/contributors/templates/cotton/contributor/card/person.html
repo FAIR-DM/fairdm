@@ -6,11 +6,13 @@
 {% with c=contributor|as_contributor fallback=contributor.get_real_instance.primary_organization %}
   {% if c %}
     {% with roles=contributor.roles.all affiliation=contributor.affiliation|default:fallback portal_roles=c.portal_roles location=c.get_location_display %}
-      <c-mvp.card.wrapper class="h-full py-5 {{ class }}">
-        <figure class="px-6 pt-6">
-          <c-contributor.avatar :contributor="c" size="xl" class="" />
-        </figure>
-        <div class="card-body items-center text-center">
+      <c-card class="h-full py-5 {{ class }}">
+        <c-slot name="figure">
+          <div class="px-6 pt-6">
+            <c-contributor.avatar :contributor="c" size="xl" class="" />
+          </div>
+        </c-slot>
+        <c-card.body class="items-center text-center">
           <h2 class="card-title"><c-contributor.name :contributor="c" class="" /></h2>
           {% if affiliation %}<p class="grow-0 flex justify-center max-w-full"><c-contributor.affiliation :organization="affiliation" class="" /></p>{% endif %}
           {% if location %}
@@ -26,8 +28,8 @@
               {% for role in portal_roles %}<c-badge text="{{ role }}" size="sm" variant="primary" />{% endfor %}
             </div>
           {% endif %}
-        </div>
-      </c-mvp.card.wrapper>
+        </c-card.body>
+      </c-card>
     {% endwith %}
   {% endif %}
 {% endwith %}

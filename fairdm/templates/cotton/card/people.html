@@ -12,33 +12,37 @@
     class    – extra classes on the card
 {% endcomment %}
 <c-vars people all_url title empty class />
-<c-mvp.card title="{{ title|default:_('People') }}" class="bg-base-100 {{ class }}" data-card="people" only>
-  {% if all_url %}
-    <c-slot name="actions"><c-more-link href="{{ all_url }}" text="{% translate 'See all' %}" only /></c-slot>
-  {% endif %}
-  {% if people.shown %}
-    <ul class="grid grid-cols-6 gap-2">
-      {% for contributor in people.shown %}
-        {# The name opens towards the middle of the row, so a long one never runs off the page. #}
-        <li class="tooltip {% if forloop.counter0|divisibleby:6 or forloop.counter|add:4|divisibleby:6 or forloop.counter|add:3|divisibleby:6 %}tooltip-right{% else %}tooltip-left{% endif %}" data-tip="{{ contributor }}">
-          <a href="{{ contributor.get_absolute_url }}" class="block rounded-full" aria-label="{{ contributor }}">
-            <c-mvp.avatar :for="contributor" alt="" size="w-full" only />
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-    {% if people.more %}
-      {% if all_url %}
-        <a href="{{ all_url }}" class="link link-primary text-sm">
-          {% blocktranslate count counter=people.more %}and {{ counter }} other contributor{% plural %}and {{ counter }} other contributors{% endblocktranslate %}
-        </a>
-      {% else %}
-        <p class="text-sm text-base-content/70">
-          {% blocktranslate count counter=people.more %}and {{ counter }} other contributor{% plural %}and {{ counter }} other contributors{% endblocktranslate %}
-        </p>
-      {% endif %}
+<c-card class="bg-base-100 {{ class }}" data-card="people" only>
+  <c-card.header title="{{ title|default:_('People') }}">
+    {% if all_url %}
+      <c-slot name="actions"><c-more-link href="{{ all_url }}" text="{% translate 'See all' %}" only /></c-slot>
     {% endif %}
-  {% else %}
-    <p class="text-sm text-base-content/70">{{ empty|default:_("No one is credited yet.") }}</p>
-  {% endif %}
-</c-mvp.card>
+  </c-card.header>
+  <c-card.body>
+    {% if people.shown %}
+      <ul class="grid grid-cols-6 gap-2">
+        {% for contributor in people.shown %}
+          {# The name opens towards the middle of the row, so a long one never runs off the page. #}
+          <li class="tooltip {% if forloop.counter0|divisibleby:6 or forloop.counter|add:4|divisibleby:6 or forloop.counter|add:3|divisibleby:6 %}tooltip-right{% else %}tooltip-left{% endif %}" data-tip="{{ contributor }}">
+            <a href="{{ contributor.get_absolute_url }}" class="block rounded-full" aria-label="{{ contributor }}">
+              <c-mvp.avatar :for="contributor" alt="" size="w-full" only />
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if people.more %}
+        {% if all_url %}
+          <a href="{{ all_url }}" class="link link-primary text-sm">
+            {% blocktranslate count counter=people.more %}and {{ counter }} other contributor{% plural %}and {{ counter }} other contributors{% endblocktranslate %}
+          </a>
+        {% else %}
+          <p class="text-sm text-base-content/70">
+            {% blocktranslate count counter=people.more %}and {{ counter }} other contributor{% plural %}and {{ counter }} other contributors{% endblocktranslate %}
+          </p>
+        {% endif %}
+      {% endif %}
+    {% else %}
+      <p class="text-sm text-base-content/70">{{ empty|default:_("No one is credited yet.") }}</p>
+    {% endif %}
+  </c-card.body>
+</c-card>

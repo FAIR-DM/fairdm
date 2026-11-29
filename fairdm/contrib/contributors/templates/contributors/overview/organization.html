@@ -84,56 +84,63 @@
 
 {% block overview.main %}
   {% block overview.about %}
-    <c-mvp.card title="{% translate 'About' %}" class="bg-base-100" data-card="about">
-      {% if organization.profile %}
-        <div class="prose max-w-none">{{ organization.profile|safe_markdown }}</div>
-      {% elif can_manage %}
-        <c-missing>
-          <span>{% translate "Nobody has described this organization yet. A short description tells visitors what it does and why its name appears on this portal's data." %}</span>
-          <c-button href="{{ update_url }}#id_profile" text="{% translate 'Write a description' %}" icon="edit" size="sm" variant="primary" />
-        </c-missing>
-      {% else %}
-        <c-missing><span>{% translate "No description has been added yet." %}</span></c-missing>
-      {% endif %}
-    </c-mvp.card>
+    <c-card class="bg-base-100" data-card="about">
+      <c-card.header title="{% translate 'About' %}" />
+      <c-card.body>
+        {% if organization.profile %}
+          <div class="prose max-w-none">{{ organization.profile|safe_markdown }}</div>
+        {% elif can_manage %}
+          <c-missing>
+            <span>{% translate "Nobody has described this organization yet. A short description tells visitors what it does and why its name appears on this portal's data." %}</span>
+            <c-button href="{{ update_url }}#id_profile" text="{% translate 'Write a description' %}" icon="edit" size="sm" variant="primary" />
+          </c-missing>
+        {% else %}
+          <c-missing><span>{% translate "No description has been added yet." %}</span></c-missing>
+        {% endif %}
+      </c-card.body>
+    </c-card>
   {% endblock overview.about %}
 
   {% block overview.members %}
-    <c-mvp.card title="{% translate 'Members' %}" class="bg-base-100" data-card="members">
-      <c-slot name="badges">
-        {% if members.total %}<span class="badge badge-ghost badge-sm">{{ members.total }}</span>{% endif %}
-      </c-slot>
-      {% if members.shown %}
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3" aria-label="{% translate 'Current members' %}">
-          {% for membership in members.shown %}
-            <li class="flex items-center gap-3 min-w-0">
-              <c-contributor.avatar :contributor="membership.person" size="md" />
-              <div class="flex flex-col gap-1 min-w-0">
-                <c-contributor.name :contributor="membership.person" class="font-medium break-words" />
-                <span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-base-content/70">
-                  {% if membership.start_date %}<span>{% blocktranslate with when=membership.start_date.start|date:"Y" %}Since {{ when }}{% endblocktranslate %}</span>{% endif %}
-                  {% if membership.type == 3 %}
-                    <span class="badge badge-soft badge-primary badge-xs">{% translate "Owner" %}</span>
-                  {% elif membership.type == 2 %}
-                    <span class="badge badge-soft badge-neutral badge-xs">{% translate "Administrator" %}</span>
-                  {% endif %}
-                </span>
-              </div>
-            </li>
-          {% endfor %}
-          {% if members.more %}
-            <li class="min-w-0">
-              <a href="{{ urls.members }}" class="flex items-center gap-3 min-w-0 link link-hover">
-                <c-mvp.avatar placeholder="+{{ members.more }}" variant="neutral" size="md" alt="" />
-                <span>{% blocktranslate count counter=members.more %}+{{ counter }} other member{% plural %}+{{ counter }} other members{% endblocktranslate %}</span>
-              </a>
-            </li>
-          {% endif %}
-        </ul>
-      {% else %}
-        <c-missing><span>{% translate "Nobody has listed this organization as an affiliation yet." %}</span></c-missing>
-      {% endif %}
-    </c-mvp.card>
+    <c-card class="bg-base-100" data-card="members">
+      <c-card.header title="{% translate 'Members' %}">
+        <c-slot name="badges">
+          {% if members.total %}<span class="badge badge-ghost badge-sm">{{ members.total }}</span>{% endif %}
+        </c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% if members.shown %}
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3" aria-label="{% translate 'Current members' %}">
+            {% for membership in members.shown %}
+              <li class="flex items-center gap-3 min-w-0">
+                <c-contributor.avatar :contributor="membership.person" size="md" />
+                <div class="flex flex-col gap-1 min-w-0">
+                  <c-contributor.name :contributor="membership.person" class="font-medium break-words" />
+                  <span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-base-content/70">
+                    {% if membership.start_date %}<span>{% blocktranslate with when=membership.start_date.start|date:"Y" %}Since {{ when }}{% endblocktranslate %}</span>{% endif %}
+                    {% if membership.type == 3 %}
+                      <span class="badge badge-soft badge-primary badge-xs">{% translate "Owner" %}</span>
+                    {% elif membership.type == 2 %}
+                      <span class="badge badge-soft badge-neutral badge-xs">{% translate "Administrator" %}</span>
+                    {% endif %}
+                  </span>
+                </div>
+              </li>
+            {% endfor %}
+            {% if members.more %}
+              <li class="min-w-0">
+                <a href="{{ urls.members }}" class="flex items-center gap-3 min-w-0 link link-hover">
+                  <c-mvp.avatar placeholder="+{{ members.more }}" variant="neutral" size="md" alt="" />
+                  <span>{% blocktranslate count counter=members.more %}+{{ counter }} other member{% plural %}+{{ counter }} other members{% endblocktranslate %}</span>
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        {% else %}
+          <c-missing><span>{% translate "Nobody has listed this organization as an affiliation yet." %}</span></c-missing>
+        {% endif %}
+      </c-card.body>
+    </c-card>
   {% endblock overview.members %}
 
   {% block overview.records %}
