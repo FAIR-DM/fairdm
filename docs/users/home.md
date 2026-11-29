@@ -86,9 +86,9 @@ The page heading greets you by your first name, or by your full name when you ha
 
 Three choices side by side:
 
-- **Start a project** opens the page that creates a project.
-- **Create a dataset** opens the page that creates a dataset.
-- **Import data** opens a window listing every dataset you may import into, the most recently changed first, with its project when it has one. Type part of a dataset's or a project's name to narrow the list, and select a dataset to open its import page. When you may import into no dataset, the choice says that a file is imported into a dataset and leads to the page that creates one.
+- **New project** opens the page that creates a project.
+- **New dataset** opens the page that creates a dataset.
+- **Import a file** opens a window listing every dataset you may import into, the most recently changed first, with its project when it has one. Type part of a dataset's or a project's name to narrow the list, and select a dataset to open its import page. When you may import into no dataset, the choice says that a file is imported into a dataset and leads to the page that creates one.
 
 ### Your datasets and your projects
 

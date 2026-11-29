@@ -83,7 +83,8 @@ class TestDashboardWork:
         dataset = DatasetFactory(visibility=visibility, published=published)
         hold(person, dataset)
 
-        row = page_of(client, person).select_one("li.record-dataset")
+        page = page_of(client, person)
+        row = page.select_one('[data-card="datasets"] li.record-dataset')
 
         classes = {c for tag in row.select(".ov-state") for c in tag["class"]}
         assert mark in classes
@@ -113,7 +114,8 @@ class TestDashboardWork:
         ):
             hold(person, make(), level)
 
-        rows = page_of(client, person).select(f"li.record-{kind}")
+        panel = page_of(client, person).select_one(f'[data-card="{kind}s"]')
+        rows = panel.select(f"li.record-{kind}")
 
         labels = {
             row.select_one(".ov-row__meta").find_all("span")[-2].text for row in rows

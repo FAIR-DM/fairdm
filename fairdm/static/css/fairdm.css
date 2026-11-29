@@ -1864,6 +1864,7 @@ a.ov-row__title:hover { text-decoration: underline; }
 .dash-stretch { position: absolute; inset: 0; border-radius: inherit; cursor: pointer; background: transparent; }
 .dash-stretch:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
+.dash-import { max-width: 32rem; }
 .dash-modal__lead { margin: 0 0 0.75rem; font-size: 0.875rem; color: var(--ov-muted); }
 .dash-pick { max-height: min(60vh, 26rem); overflow-y: auto; }
 .dash-pick > li { grid-template-columns: auto minmax(0, 1fr) auto; }
