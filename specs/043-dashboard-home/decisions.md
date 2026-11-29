@@ -20,6 +20,8 @@ without copying it, as they already can the landing page.
 maintainer's cut of 2026-11-28. The developer story follows from the places the issue asks for:
 the same blocks later features fill are the ones a portal fills, so they are one mechanism.
 
+**ADR:** none — a reading of one issue, nothing downstream inherits it
+
 ## D1. "Their own work" means the records the person holds a level on
 
 **Ambiguity.** "Their datasets and projects" could mean the records they are credited on, the ones
@@ -36,6 +38,8 @@ above, whatever the visibility. A superuser's page lists only their own, not the
   superuser's rights to everything do not flood their page.
 - It is the prototype's `Scope`.
 
+**ADR:** none — the rule lives in `with_level`, which already exists and is documented
+
 ## D2. A published dataset that is private is marked private
 
 **Ambiguity.** The prototype marks any dataset with the `published` flag as published. On `main`
@@ -48,6 +52,8 @@ else public or private by its visibility.
 **Why.** A mark that says published while nobody outside the team can open the dataset misleads
 the one person who can fix it. The project overview already marks its datasets by
 `data_is_public`.
+
+**ADR:** none — a display rule for one panel, reversible without a migration
 
 ## D3. The datasets and projects panels list a fixed number and count the rest, with no link
 
@@ -70,6 +76,8 @@ once it exists. The public profile's tabs are never the target.
 - The public profile's rule is there so a visitor never learns of a private record. Changing it for
   the owner would put private records under a "public profile" address.
 
+**ADR:** none — local to this feature, and issue 775 revisits it
+
 ## D4. The import dialog lists every dataset the person may import into, and narrows as they type
 
 **Ambiguity.** The prototype's dialog lists the twelve most recently changed editable datasets, with
@@ -84,6 +92,8 @@ long unfiltered list is what the prototype names as the problem. Narrowing by na
 addition that solves both. Import needs the dataset's `import_data` permission, which maps to the
 edit level (`fairdm/contrib/contributors/access.py`), so the list is the person's editable datasets.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D5. No caching
 
 **Ambiguity.** The prototype computes every figure on each visit and records caching as unsettled.
@@ -94,6 +104,8 @@ person holds, which a test holds as the landing page's tests already do.
 **Why.** The panels in this feature are a handful of indexed counts and two short lists. A cache
 would show a person a record they just created as missing, on the page they return to after
 creating it. If a later feature's panel needs one, it adds it for that panel.
+
+**ADR:** none — local to this feature, a later panel may add a cache for itself
 
 ## D6. The organizations panel lists current memberships, with no requests and no Manage link
 
@@ -116,6 +128,8 @@ whether it is primary. No request count, and no Manage link.
   the prototype server, which serves the same page), so a Manage link there would not manage
   anything.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D7. The welcome's name falls back to the full name, then the email address
 
 **Ambiguity.** `main` greets by first name, else username. The prototype greets by first name, else
@@ -127,6 +141,8 @@ full name, else email, and says "Welcome back" to someone who holds records.
 `None` and email is the sign-in field, `fairdm/contrib/contributors/models.py`), so `main`'s fallback
 greets a person with no first name as "Welcome, None!".
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D8. A portal's own panels get a place at the end of each column
 
 **Ambiguity.** The issue names a place for each panel still to come. It says nothing of panels a
@@ -137,6 +153,8 @@ portal adds.
 **Why.** A portal can already add before or after any panel by filling that panel's place and
 keeping its content, but adding after the last panel of a column should not depend on which
 FairDM panel happens to be last, which changes as later features land.
+
+**ADR:** none — the places are documented in the reference page, no later feature depends on this choice
 
 ## D9. The panels are Cotton components, not included templates
 
@@ -200,3 +218,15 @@ rows for a signed-in person. Renaming the landing page's method would change the
 
 **ADR:** none — local to this feature, nothing downstream inherits it
 
+## D13. The sample overview's measurements row ends in a `div`, not a `span`
+
+**Ambiguity.** The row component draws its end element as a `div`. The sample overview's
+measurements list drew it as a `span`, and every other adopting list drew a `div`.
+
+**Chosen.** The measurements list uses the component's `div`. No other output of the three
+adopting lists changed, which the recorded before-and-after comparison shows.
+
+**Why.** A second end shape would need a property on the component for one list, and a `div` with the
+same class and the same single child draws the same box.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
