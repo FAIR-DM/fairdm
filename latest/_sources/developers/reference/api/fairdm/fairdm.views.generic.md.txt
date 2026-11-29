@@ -127,6 +127,16 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 
 ````
 
+````{py:attribute} dashboard_work_limit
+:canonical: fairdm.views.generic.FairDMHomeView.dashboard_work_limit
+:value: >
+   5
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.dashboard_work_limit
+```
+
+````
+
 ````{py:method} get_landing_context(context)
 :canonical: fairdm.views.generic.FairDMHomeView.get_landing_context
 
@@ -203,6 +213,62 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 :canonical: fairdm.views.generic.FairDMHomeView.get_organizations
 
 ```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_organizations
+```
+
+````
+
+````{py:method} get_dashboard_context(context)
+:canonical: fairdm.views.generic.FairDMHomeView.get_dashboard_context
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_dashboard_context
+```
+
+````
+
+````{py:method} get_welcome(holds_records)
+:canonical: fairdm.views.generic.FairDMHomeView.get_welcome
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_welcome
+```
+
+````
+
+````{py:method} get_work()
+:canonical: fairdm.views.generic.FairDMHomeView.get_work
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_work
+```
+
+````
+
+````{py:method} label_access(manager, records)
+:canonical: fairdm.views.generic.FairDMHomeView.label_access
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.label_access
+```
+
+````
+
+````{py:method} get_start()
+:canonical: fairdm.views.generic.FairDMHomeView.get_start
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_start
+```
+
+````
+
+````{py:method} get_memberships()
+:canonical: fairdm.views.generic.FairDMHomeView.get_memberships
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_memberships
+```
+
+````
+
+````{py:method} get_tools()
+:canonical: fairdm.views.generic.FairDMHomeView.get_tools
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_tools
 ```
 
 ````

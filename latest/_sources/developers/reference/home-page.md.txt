@@ -1,6 +1,6 @@
 # Home page
 
-The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
+The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
 
 The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is `fairdm.views.generic.FairDMHomeView`, routed at `/` in `fairdm.conf.urls`.
 
@@ -69,5 +69,6 @@ The view also adds `people_count` (the number of people the portal lists) and `a
 
 ## Tasks
 
+- [How to add a panel to the dashboard](../how-to/add-a-panel-to-the-dashboard.md)
 - [How to add a section to the home page](../how-to/add-a-section-to-the-home-page.md)
 - [How to change what a home page section shows](../how-to/change-what-a-home-page-section-shows.md)

@@ -201,6 +201,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-factory-for-a-portal-model.html">How to add a factory for a portal model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-filter-to-a-sample-type.html">How to add a filter to a sample type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-measurement-type.html">How to add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-panel-to-the-dashboard.html">How to add a panel to the dashboard</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-record-field-to-a-form.html">How to add a record field to a form</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-sample-type.html">How to add a sample type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/add-a-section-to-the-home-page.html">How to add a section to the home page</a></li>
@@ -282,6 +283,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributor-models.html">Contributor models</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../core-models.html">Core models</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../dashboard-page.html">Dashboard page</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../development-accounts.html">Development accounts</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
@@ -387,6 +389,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.record_type_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.record_type_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.people_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.people_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.organization_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.organization_limit</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.dashboard_work_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.dashboard_work_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_landing_context"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_landing_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_portal_name"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_portal_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_hero"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_hero()</span></code></a></li>
@@ -397,6 +400,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_record_types"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_record_types()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_people"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_people()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_organizations"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_organizations()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_dashboard_context"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_dashboard_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_welcome"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_welcome()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_work"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_work()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.label_access"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.label_access()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_start"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_start()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_memberships"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_tools"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_tools()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_page_lead"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_page_lead()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_page_title"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_page_title()</span></code></a></li>
 </ul>
@@ -441,7 +451,9 @@ hero_defaults: The hero’s content where <code class="docutils literal notransl
 latest_limit: How many datasets and how many projects the page shows.
 record_type_limit: How many sample types and how many measurement types are listed.
 people_limit: How many people’s faces are shown.
-organization_limit: How many organizations are named.</p>
+organization_limit: How many organizations are named.
+dashboard_work_limit: How many datasets and how many projects a signed-in
+person’s dashboard lists.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
@@ -497,6 +509,12 @@ keyword arguments, and other things.</p>
 <dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.organization_limit">
 <span class="sig-name descname"><span class="pre">organization_limit</span></span><a class="headerlink" aria-label="Link to this definition: organization_limit" href="#fairdm.views.generic.FairDMHomeView.organization_limit" title="Link to this definition">¶</a></dt>
 <dd><p>6</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.dashboard_work_limit">
+<span class="sig-name descname"><span class="pre">dashboard_work_limit</span></span><a class="headerlink" aria-label="Link to this definition: dashboard_work_limit" href="#fairdm.views.generic.FairDMHomeView.dashboard_work_limit" title="Link to this definition">¶</a></dt>
+<dd><p>5</p>
 </dd></dl>
 
 <dl class="py method">
@@ -584,9 +602,84 @@ At most <code class="docutils literal notranslate"><span class="pre">organizatio
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_dashboard_context">
+<span class="sig-name descname"><span class="pre">get_dashboard_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_dashboard_context" href="#fairdm.views.generic.FairDMHomeView.get_dashboard_context" title="Link to this definition">¶</a></dt>
+<dd><p>Add what the dashboard’s panels read, under <code class="docutils literal notranslate"><span class="pre">dash</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_welcome">
+<span class="sig-name descname"><span class="pre">get_welcome</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">holds_records</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_welcome" href="#fairdm.views.generic.FairDMHomeView.get_welcome" title="Link to this definition">¶</a></dt>
+<dd><p>Return the dashboard’s greeting.</p>
+<p>Args:
+holds_records: Whether the person holds any dataset or project.</p>
+<p>Returns:
+A dict with the <code class="docutils literal notranslate"><span class="pre">title</span></code>, naming the person by first name, else full
+name, else email address, and <code class="docutils literal notranslate"><span class="pre">profile_url</span></code>, the person’s public
+profile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_work">
+<span class="sig-name descname"><span class="pre">get_work</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_work" href="#fairdm.views.generic.FairDMHomeView.get_work" title="Link to this definition">¶</a></dt>
+<dd><p>Return the datasets and projects the person holds a level on.</p>
+<p>They are listed newest change first.</p>
+<p>Returns:
+A dict with <code class="docutils literal notranslate"><span class="pre">datasets</span></code> and <code class="docutils literal notranslate"><span class="pre">projects</span></code>, each at most
+<code class="docutils literal notranslate"><span class="pre">dashboard_work_limit</span></code> records, <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> and
+<code class="docutils literal notranslate"><span class="pre">project_count</span></code>, how many are held in all. A dataset carries <code class="docutils literal notranslate"><span class="pre">access</span></code>
+(<code class="docutils literal notranslate"><span class="pre">manage</span></code>, <code class="docutils literal notranslate"><span class="pre">edit</span></code> or <code class="docutils literal notranslate"><span class="pre">view</span></code>), <code class="docutils literal notranslate"><span class="pre">state</span></code> (<code class="docutils literal notranslate"><span class="pre">published</span></code>,
+<code class="docutils literal notranslate"><span class="pre">public</span></code> or <code class="docutils literal notranslate"><span class="pre">private</span></code>), <code class="docutils literal notranslate"><span class="pre">n_samples</span></code> and <code class="docutils literal notranslate"><span class="pre">n_measurements</span></code>. A
+project carries <code class="docutils literal notranslate"><span class="pre">access</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code> (<code class="docutils literal notranslate"><span class="pre">public</span></code> or <code class="docutils literal notranslate"><span class="pre">private</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">n_datasets</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.label_access">
+<span class="sig-name descname"><span class="pre">label_access</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">records</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: label_access" href="#fairdm.views.generic.FairDMHomeView.label_access" title="Link to this definition">¶</a></dt>
+<dd><p>Set <code class="docutils literal notranslate"><span class="pre">access</span></code> on each record to the highest level the person holds on it.</p>
+<p>Args:
+manager: The manager of the records’ model, reaching every one of them.
+records: The records listed, datasets or projects.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_start">
+<span class="sig-name descname"><span class="pre">get_start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_start" href="#fairdm.views.generic.FairDMHomeView.get_start" title="Link to this definition">¶</a></dt>
+<dd><p>Return the addresses that start new work.</p>
+<p>Returns:
+A dict with <code class="docutils literal notranslate"><span class="pre">create_project</span></code> and <code class="docutils literal notranslate"><span class="pre">create_dataset</span></code>, each an address
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> where the portal does not route it, and <code class="docutils literal notranslate"><span class="pre">importable</span></code>, every
+dataset the person may import into, most recently changed first. Each is
+a dict with the dataset’s <code class="docutils literal notranslate"><span class="pre">name</span></code>, its <code class="docutils literal notranslate"><span class="pre">project</span></code> name, the <code class="docutils literal notranslate"><span class="pre">url</span></code> of
+its imports page and <code class="docutils literal notranslate"><span class="pre">search</span></code>, the lower-cased names the dialog
+narrows on.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_memberships">
+<span class="sig-name descname"><span class="pre">get_memberships</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_memberships" href="#fairdm.views.generic.FairDMHomeView.get_memberships" title="Link to this definition">¶</a></dt>
+<dd><p>Return the organizations the person is a current member of, primary first.</p>
+<p>Returns:
+A list of dicts, each with the <code class="docutils literal notranslate"><span class="pre">organization</span></code>, the membership
+<code class="docutils literal notranslate"><span class="pre">type</span></code> as text and whether it is the person’s <code class="docutils literal notranslate"><span class="pre">primary</span></code>
+affiliation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_tools">
+<span class="sig-name descname"><span class="pre">get_tools</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_tools" href="#fairdm.views.generic.FairDMHomeView.get_tools" title="Link to this definition">¶</a></dt>
+<dd><p>Return the addresses of the tools a signed-in person may use.</p>
+<p>Returns:
+A dict with <code class="docutils literal notranslate"><span class="pre">tokens_url</span></code>, <code class="docutils literal notranslate"><span class="pre">docs_url</span></code>, <code class="docutils literal notranslate"><span class="pre">account_url</span></code> and
+<code class="docutils literal notranslate"><span class="pre">control_room_url</span></code>, each <code class="docutils literal notranslate"><span class="pre">None</span></code> where the portal does not route it.
+The control room is offered to a superuser only.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.views.generic.FairDMHomeView.get_page_lead">
 <span class="sig-name descname"><span class="pre">get_page_lead</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_page_lead" href="#fairdm.views.generic.FairDMHomeView.get_page_lead" title="Link to this definition">¶</a></dt>
-<dd><p>Greet a signed-in user by first name, falling back to the username.</p>
+<dd><p>Leave a signed-in person’s page without a lead: the welcome greets them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -635,6 +728,7 @@ At most <code class="docutils literal notranslate"><span class="pre">organizatio
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.record_type_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.record_type_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.people_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.people_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.organization_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.organization_limit</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.dashboard_work_limit"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.dashboard_work_limit</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_landing_context"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_landing_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_portal_name"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_portal_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_hero"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_hero()</span></code></a></li>
@@ -645,6 +739,13 @@ At most <code class="docutils literal notranslate"><span class="pre">organizatio
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_record_types"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_record_types()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_people"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_people()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_organizations"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_organizations()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_dashboard_context"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_dashboard_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_welcome"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_welcome()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_work"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_work()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.label_access"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.label_access()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_start"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_start()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_memberships"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_tools"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_tools()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_page_lead"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_page_lead()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.generic.FairDMHomeView.get_page_title"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView.get_page_title()</span></code></a></li>
 </ul>
