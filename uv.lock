@@ -1193,19 +1193,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-coverage-plugin"
-version = "3.2.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "coverage" },
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/76/07/c3814563d63b8680f4d5bb8880bb151039e258e7d91a7867b0eaf45165bd/django_coverage_plugin-3.2.2.tar.gz", hash = "sha256:fcc507ee02f3a8f7c1d79b6eba1bafebb4a95b5055801987b715f4f88270c441", size = 30814, upload-time = "2026-04-04T20:43:22.409Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/ae/981522be2a8c46eebdd70debcbb2b0e55a8dbd44a3034c727e298b2ba129/django_coverage_plugin-3.2.2-py3-none-any.whl", hash = "sha256:66c9bdb2756762d6bef3510548bb228e1e8465ff1cd2b372775b82624e85e0b4", size = 14463, upload-time = "2026-04-04T20:43:20.849Z" },
-]
-
-[[package]]
 name = "django-crispy-forms"
 version = "2.7"
 source = { registry = "https://pypi.org/simple" }
@@ -1477,15 +1464,15 @@ wheels = [
 
 [[package]]
 name = "django-mvp-accounts"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-mvp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fb/ad/1cd8f91f71f45660d2642ea940d6c28b872b715a1a38b1ac3e03a6f21d33/django_mvp_accounts-0.5.0.tar.gz", hash = "sha256:01b2535c3e55d15d4f0f5038e65cc152a27f6609d4a779336b892f795683d84e", size = 42526, upload-time = "2026-11-06T14:40:16.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/c7/72767506989f36222aafb66f97f6664df238c4e018e86a6be4f425b465b2/django_mvp_accounts-0.5.1.tar.gz", hash = "sha256:13e6398d22baaa57c710297b4c5b79d20c5747b229efa349928b5783153175c7", size = 43276, upload-time = "2026-11-28T19:27:20.514Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/75/cd/1529ea1d1f2bcc5fdfef7542c1b4e8e7263707ccb583101de0551b9c9da9/django_mvp_accounts-0.5.0-py3-none-any.whl", hash = "sha256:56c08cbb90433d48aaca285191cf60bead01cdf8f9bf1586ab6873491755b61d", size = 58197, upload-time = "2026-11-06T14:40:15.418Z" },
+    { url = "https://files.pythonhosted.org/packages/83/09/50fa6ab0697135fc3863345f52e726a1c9646770795ccc10be2755dd90c6/django_mvp_accounts-0.5.1-py3-none-any.whl", hash = "sha256:5b7711a497703473a7dc0dbd196324636300e4541b7c82ac94058a45bd14194b", size = 58432, upload-time = "2026-11-28T19:27:19.378Z" },
 ]
 
 [package.optional-dependencies]
@@ -1900,6 +1887,15 @@ wheels = [
 ]
 
 [[package]]
+name = "docstring-parser-fork"
+version = "0.0.16"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/04/ce/48b17c6c24d0af112f73721a90fac245450e548b82b53169260720f60d07/docstring_parser_fork-0.0.16.tar.gz", hash = "sha256:9ecf861ceab8b87d1297a71001c15a1956ad02e87434ee6473643a5988094f7c", size = 36360, upload-time = "2026-07-03T07:27:46.668Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/69/427c34e61827818942b48ececd7c892b8f58ba4ce4cfc89ba9fd8dbe8a8d/docstring_parser_fork-0.0.16-py3-none-any.whl", hash = "sha256:c024c97af582d6acf85a14f0b332b3a2ab08626648d251c25e47191f33064386", size = 25253, upload-time = "2026-07-03T07:27:45.591Z" },
+]
+
+[[package]]
 name = "docutils"
 version = "0.22.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2200,7 +2196,7 @@ dev = [
     { name = "django", specifier = ">=6.0,<7.0" },
     { name = "fairdm-discussions", git = "https://github.com/FAIR-DM/fairdm-discussions" },
     { name = "frictionless", specifier = ">=5,<6" },
-    { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.6.0" },
+    { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.7.0" },
     { name = "pytest-mock", specifier = ">=3.15.1,<4.0" },
 ]
 docs = [
@@ -2836,8 +2832,8 @@ wheels = [
 
 [[package]]
 name = "mvp-shared"
-version = "0.6.0"
-source = { git = "https://github.com/django-mvp/shared.git?tag=v0.6.0#09b7261af1b90d14e6e5f779b75842f7777f8c97" }
+version = "0.7.0"
+source = { git = "https://github.com/django-mvp/shared.git?tag=v0.7.0#9b55ba4d6c387eece72d817381f6f561578f4c92" }
 
 [package.optional-dependencies]
 dev = [
@@ -2855,6 +2851,7 @@ dev = [
     { name = "ipython" },
     { name = "mypy" },
     { name = "pre-commit" },
+    { name = "pydoclint" },
     { name = "ruff" },
     { name = "types-python-dateutil" },
     { name = "types-requests" },
@@ -2862,7 +2859,6 @@ dev = [
 test = [
     { name = "beautifulsoup4" },
     { name = "coverage" },
-    { name = "django-coverage-plugin" },
     { name = "factory-boy" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -3497,6 +3493,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/1d/0e2d5bb47dc729ddf21fb846cb1ac85baf6290eca5ef1ee3d871712496f4/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-macosx_11_0_arm64.whl", hash = "sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129", size = 2054207, upload-time = "2026-11-19T12:56:17.916Z" },
     { url = "https://files.pythonhosted.org/packages/59/61/f1b75d2dffa662c4326adc6b16881f98158717cfd461936c2f0c36d9d1c8/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d", size = 2125491, upload-time = "2026-11-19T12:56:19.202Z" },
     { url = "https://files.pythonhosted.org/packages/e5/78/104a8c414f58132acaa6b2ce4cc3441b8cc556df0f7fcc9ca8c07473f17a/pydantic_core-2.50.5-graalpy313-graalpy253_313_native-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67", size = 2284742, upload-time = "2026-11-19T12:56:20.825Z" },
+]
+
+[[package]]
+name = "pydoclint"
+version = "0.10.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+    { name = "docstring-parser-fork" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/76/01/af79b4a9f6288fddd8503ffeb544b15db1f648dfbaa992dbc98159a04805/pydoclint-0.10.1.tar.gz", hash = "sha256:baa2ec9a1d1d60fbcf56fd56d75fbf37b426dfb620a04696ab3365025f44749c", size = 228567, upload-time = "2026-09-28T06:43:14.992Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/33/50/6ea5e79c1df40aa1cee86a0cc2e1cece6eb1c5dc72e77acbd165a273be3a/pydoclint-0.10.1-py3-none-any.whl", hash = "sha256:e78be46fb82fa8068d16a5a8e8b17d11835d1a809b2702a2d0761801e956e97a", size = 93569, upload-time = "2026-09-28T06:43:13.81Z" },
 ]
 
 [[package]]

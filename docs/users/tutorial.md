@@ -16,7 +16,7 @@ You need:
 2. Select **Sign in** under the buttons at the top of the screen.
 3. Enter your email address and password on the [Sign in](account/sign-in.md) screen, then select **Sign In**.
 
-You arrive on a screen headed **My Dashboard**, with a greeting under the heading such as `Welcome, Ada!`, where `Ada` is your first name.
+You arrive on the **Dashboard**, headed with a greeting such as `Welcome, Ada`, where `Ada` is your first name. Under it are your starting choices (start a project, create a dataset, import data), your datasets and projects, your organizations and your tools. See [Home](home.md).
 
 ## 2. Create a project
 

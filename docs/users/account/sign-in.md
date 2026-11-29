@@ -2,7 +2,7 @@
 
 The Sign in screen is where you prove who you are, so the portal can show you your private records and let you edit the ones you may.
 
-You reach it by selecting **Sign in** on the [Home](../home.md) screen, or by selecting **Sign in** on the [Sign up](sign-up.md) screen. A screen that needs you to be signed in sends you here and brings you back to it afterwards. The address is `account-center/login/`. When no screen sent you here, you arrive on the [Home](../home.md) screen after you sign in, headed **My Dashboard**.
+You reach it by selecting **Sign in** on the [Home](../home.md) screen, or by selecting **Sign in** on the [Sign up](sign-up.md) screen. A screen that needs you to be signed in sends you here and brings you back to it afterwards. The address is `account-center/login/`. When no screen sent you here, you arrive on the [Home](../home.md) screen after you sign in. It is your **Dashboard**, which lists your datasets and projects and offers the choice to start new work.
 
 On a wide screen the page is split in two. One half holds the form. The other half names the portal, with the line `Research data portal` above its name, then its description and `Run by` followed by the organization that runs it. You do not need this half to sign in. On a narrow screen only the form shows.
 

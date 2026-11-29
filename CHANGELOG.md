@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **A signed-in person's home page is a dashboard of their own work.** It greets them, links to their public profile, lists the five datasets and the five projects that changed most recently, whoever changed them with their count, state (published, public or private) and what they may do with each, offers three ways to start new work (a new project, a new dataset and importing a file, which opens a window listing every dataset they may import into and narrows as they type), lists the organizations they currently belong to and links to their API tokens, the API documentation, their account settings and, for a superuser, the control room. A dataset or project held at any level appears, public or private. Every place on the page is a template block named `dashboard.<place>`, and each panel is a component, `<c-dashboard.start>`, `<c-dashboard.work>`, `<c-dashboard.organizations>` and `<c-dashboard.tools>`. See [Home](docs/users/home.md), [Dashboard page](docs/developers/reference/dashboard-page.md) for the places and the view, and [How to add a panel to the dashboard](docs/developers/how-to/add-a-panel-to-the-dashboard.md) to fill, extend, replace or empty one.
+- **`<c-overview.row>` draws one item of a record list.** It takes the record's kind, icon, link and title, and slots for the mark, the line of facts and the figure at the end. The project overview's datasets and the sample overview's measurements and related samples now use it.
+
+### Changed
+
+- **The signed-in home page is named "Dashboard"** instead of "My Dashboard", and no longer carries a greeting under its title: the greeting is the page heading.
+
 ## [v0.7.2] - 2026-11-28
 
 ## [v0.7.1] - 2026-11-28

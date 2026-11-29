@@ -1,0 +1,67 @@
+{# @description The datasets and projects a person holds, most recently changed first, each with its state, what the person may do with it and its figures. #}
+{# @prop work:dict | description:"The person's work: datasets, dataset_count, projects and project_count, as the home view's get_work() returns them." #}
+{# @prop start:dict | description:"The addresses that start new work: create_dataset and create_project." #}
+{% load i18n humanize %}
+<c-vars work start />
+<div class="dash-work" id="your-work">
+  <c-overview.panel title="{% translate 'Your datasets' %}"
+                    count="{% if work.dataset_count %}{{ work.dataset_count }}{% endif %}"
+                    edit_url="{% if work.datasets %}{{ start.create_dataset }}{% endif %}"
+                    edit_text="{% translate 'New dataset' %}"
+                    edit_icon="add"
+                    data-card="datasets">
+    {% if work.datasets %}
+      <ul class="ov-rows" aria-label="{% translate 'Your most recently changed datasets' %}">
+        {% for dataset in work.datasets %}
+          <c-overview.row kind="dataset" icon="dataset" href="{{ dataset.get_absolute_url }}" title="{{ dataset.name }}">
+            <c-slot name="meta">
+              {% if dataset.state == "published" %}<span class="ov-state ov-state--published">{% translate "Published" %}</span>
+              {% elif dataset.state == "public" %}<span class="ov-state ov-state--public">{% translate "Public" %}</span>
+              {% else %}<span class="ov-state">{% translate "Private" %}</span>{% endif %}
+              <span>{% if dataset.access == "manage" %}{% translate "You manage it" %}{% elif dataset.access == "edit" %}{% translate "You can edit it" %}{% else %}{% translate "You can view it" %}{% endif %}</span>
+              <span>{% blocktranslate with when=dataset.modified|naturalday:"SHORT_DATE_FORMAT" %}Changed {{ when }}{% endblocktranslate %}</span>
+            </c-slot>
+            <c-slot name="end">
+              <strong>{{ dataset.n_samples|intcomma }}</strong> {% blocktranslate count counter=dataset.n_samples %}sample{% plural %}samples{% endblocktranslate %}
+              <span class="ov-sub">{% blocktranslate count counter=dataset.n_measurements with n=dataset.n_measurements|intcomma %}{{ n }} measurement{% plural %}{{ n }} measurements{% endblocktranslate %}</span>
+            </c-slot>
+          </c-overview.row>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="ov-empty-block">
+        <p class="ov-empty">{% translate "A dataset holds samples and measurements, and is what others in the community find, cite and build on. Yours will be listed here." %}</p>
+        {% if start.create_dataset %}<c-button href="{{ start.create_dataset }}" text="{% translate 'Create a dataset' %}" icon="add" size="sm" variant="primary" />{% endif %}
+      </div>
+    {% endif %}
+  </c-overview.panel>
+
+  <c-overview.panel title="{% translate 'Your projects' %}"
+                    count="{% if work.project_count %}{{ work.project_count }}{% endif %}"
+                    edit_url="{% if work.projects %}{{ start.create_project }}{% endif %}"
+                    edit_text="{% translate 'New project' %}"
+                    edit_icon="add"
+                    data-card="projects">
+    {% if work.projects %}
+      <ul class="ov-rows" aria-label="{% translate 'Your most recently changed projects' %}">
+        {% for project in work.projects %}
+          <c-overview.row kind="project" icon="project" href="{{ project.get_absolute_url }}" title="{{ project.name }}">
+            <c-slot name="meta">
+              {% if project.state == "public" %}<span class="ov-state ov-state--public">{% translate "Public" %}</span>{% else %}<span class="ov-state">{% translate "Private" %}</span>{% endif %}
+              <span>{% if project.access == "manage" %}{% translate "You manage it" %}{% elif project.access == "edit" %}{% translate "You can edit it" %}{% else %}{% translate "You can view it" %}{% endif %}</span>
+              <span>{% blocktranslate with when=project.modified|naturalday:"SHORT_DATE_FORMAT" %}Changed {{ when }}{% endblocktranslate %}</span>
+            </c-slot>
+            <c-slot name="end">
+              <strong>{{ project.n_datasets|intcomma }}</strong> {% blocktranslate count counter=project.n_datasets %}dataset{% plural %}datasets{% endblocktranslate %}
+            </c-slot>
+          </c-overview.row>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="ov-empty-block">
+        <p class="ov-empty">{% translate "A project gathers the datasets of one grant or collaboration under one name, with its team and funding. You don't need one to share a dataset." %}</p>
+        {% if start.create_project %}<c-button href="{{ start.create_project }}" text="{% translate 'Start a project' %}" icon="add" size="sm" />{% endif %}
+      </div>
+    {% endif %}
+  </c-overview.panel>
+</div>

@@ -27,6 +27,6 @@ Signing up with ORCID also links any profile already made for you. See [How to c
 
 ## The result
 
-After step 5 the portal shows a page headed **Verify Your Email Address**. After you follow the link in step 6 you are signed in and arrive on the [Home](../home.md) screen, headed **My Dashboard**, with a greeting such as `Welcome, Ada!`
+After step 5 the portal shows a page headed **Verify Your Email Address**. After you follow the link in step 6 you are signed in and arrive on the [Home](../home.md) screen, which is your **Dashboard**, headed with a greeting such as `Welcome, Ada`, and offering you the choice to start a project, create a dataset or import data.
 
 Next, [Create your first dataset](../tutorial.md), or [edit your profile](edit-your-profile.md) so colleagues can recognise you.

@@ -1,0 +1,17 @@
+{# @description One item of an overview page's record list: a mark, the record's title as a link, a line of facts and an optional figure at the end. #}
+{# @prop kind:text | description:"The record's kind, which gives the item its record-<kind> class." #}
+{# @prop icon:text | description:"The icon drawn as the mark." #}
+{# @prop href:text | description:"The record's page, linked from the title." #}
+{# @prop title:text | description:"The record's name." #}
+{# @slot:mark <img src="…" alt="" /> — Replaces the icon, for an image or avatar. #}
+{# @slot:meta <span>Parent sample</span> — The line of facts under the title. #}
+{# @slot:end <strong>2</strong> samples — A figure at the end of the item. Nothing is drawn without it. #}
+<c-vars kind icon href title mark meta end />
+<li class="record-{{ kind }}" {{ attrs }}>
+  <span class="ov-mark" aria-hidden="true">{% if mark %}{{ mark }}{% else %}<c-icon name="{{ icon }}" only />{% endif %}</span>
+  <div class="ov-row__main">
+    <a href="{{ href }}" class="ov-row__title">{{ title }}</a>
+    <div class="ov-row__meta">{{ meta }}</div>
+  </div>
+  {% if end %}<div class="ov-row__end">{{ end }}</div>{% endif %}
+</li>

@@ -1,1 +1,65 @@
 {% extends "page_view.html" %}
+{% load i18n %}
+{% comment %}
+  The page a signed-in person lands on: their own work, and the community around it.
+
+  The page's title greets the person, with one link to their public profile. Below it, a wide
+  column of their work and a side column of the community. Below `lg` the columns stack, work
+  first.
+
+  Every place on the page is a block, named `dashboard.<place>`. A portal changes the page by
+  adding `fairdm/dashboard.html` to its own templates, extending this one, and filling the
+  blocks it cares about: `{{ block.super }}` keeps a panel and adds content before or after it,
+  and a block filled without it replaces the panel. A place with nothing in it draws nothing,
+  not even an empty wrapper.
+
+  The wide column, in order: `dashboard.getting_started`, `dashboard.start`,
+  `dashboard.pick_up`, `dashboard.attention`, `dashboard.roles`, `dashboard.work`,
+  `dashboard.in_use`, `dashboard.main_end`.
+
+  The side column, in order: `dashboard.news`, `dashboard.this_month`,
+  `dashboard.organizations`, `dashboard.people`, `dashboard.tools`, `dashboard.side_end`.
+
+  FairDM fills `dashboard.start`, `dashboard.work`, `dashboard.organizations` and
+  `dashboard.tools`. The other places are empty, for a portal to fill. Each panel is also a
+  component, `<c-dashboard.*>`, that takes its data as attributes.
+{% endcomment %}
+
+{% block page.heading %}{{ dash.welcome.title }}{% endblock page.heading %}
+
+{% block page.actions %}
+  <c-button href="{{ dash.welcome.profile_url }}" text="{% translate 'Your public profile' %}" icon="view" size="sm" only />
+{% endblock page.actions %}
+
+{% block page.content %}
+  <div class="ov record-portal dash">
+    <div class="ov-body">
+      <div class="ov-main">
+        {% block dashboard.getting_started %}{% endblock dashboard.getting_started %}
+        {% block dashboard.start %}
+          <c-dashboard.start :start="dash.start" />
+        {% endblock dashboard.start %}
+        {% block dashboard.pick_up %}{% endblock dashboard.pick_up %}
+        {% block dashboard.attention %}{% endblock dashboard.attention %}
+        {% block dashboard.roles %}{% endblock dashboard.roles %}
+        {% block dashboard.work %}
+          <c-dashboard.work :work="dash.work" :start="dash.start" />
+        {% endblock dashboard.work %}
+        {% block dashboard.in_use %}{% endblock dashboard.in_use %}
+        {% block dashboard.main_end %}{% endblock dashboard.main_end %}
+      </div>
+      <aside class="ov-side" aria-label="{% translate 'The community' %}">
+        {% block dashboard.news %}{% endblock dashboard.news %}
+        {% block dashboard.this_month %}{% endblock dashboard.this_month %}
+        {% block dashboard.organizations %}
+          <c-dashboard.organizations :organizations="dash.organizations" />
+        {% endblock dashboard.organizations %}
+        {% block dashboard.people %}{% endblock dashboard.people %}
+        {% block dashboard.tools %}
+          <c-dashboard.tools :tools="dash.tools" />
+        {% endblock dashboard.tools %}
+        {% block dashboard.side_end %}{% endblock dashboard.side_end %}
+      </aside>
+    </div>
+  </div>
+{% endblock page.content %}

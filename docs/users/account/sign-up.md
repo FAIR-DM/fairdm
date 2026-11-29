@@ -33,7 +33,7 @@ At the foot of the card: **Already have an account?** with the link **Sign in**.
 
 ## After you send the form
 
-The portal does not sign you in straight away. It shows a page headed **Verify Your Email Address**, saying it has sent you an email, and to check your spam folder if you do not see it. Opening the link in the email confirms the address and signs you in. You arrive on the [Home](../home.md) screen, headed **My Dashboard**.
+The portal does not sign you in straight away. It shows a page headed **Verify Your Email Address**, saying it has sent you an email, and to check your spam folder if you do not see it. Opening the link in the email confirms the address and signs you in. You arrive on the [Home](../home.md) screen, which is your **Dashboard**. It greets you by name and offers the choice to start a project, create a dataset or import data.
 
 ## When sign up is closed
 
