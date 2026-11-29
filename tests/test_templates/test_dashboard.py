@@ -7,6 +7,8 @@ create links. Wording, layout and the order of sections are never asserted.
 
 import pytest
 from bs4 import BeautifulSoup
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from fairdm.contrib.contributors.choices import ContributionLevel
@@ -117,9 +119,7 @@ class TestDashboardWork:
         panel = page_of(client, person).select_one(f'[data-card="{kind}s"]')
         rows = panel.select(f"li.record-{kind}")
 
-        labels = {
-            row.select_one(".ov-row__meta").find_all("span")[-2].text for row in rows
-        }
+        labels = {row.select_one(".ov-row__meta").get_text(" ") for row in rows}
         assert len(rows) == 3
         assert len(labels) == 3
 
@@ -297,3 +297,27 @@ class TestDashboardStart:
             '[data-card="start"] [x-show], [data-card="start"] [x-data]'
         ):
             assert "alert" not in element.get("x-show", "") + element.get("x-data", "")
+
+
+class TestDashboardQueries:
+    def test_the_page_costs_no_more_queries_as_organizations_with_images_grow(
+        self, client
+    ):
+        def queries_for(person):
+            client.force_login(person)
+            client.get(reverse("home"))
+            with CaptureQueriesContext(connection) as captured:
+                client.get(reverse("home"))
+            return len(captured)
+
+        one = PersonFactory()
+        AffiliationFactory(
+            person=one, organization=OrganizationFactory(with_image=True)
+        )
+        several = PersonFactory()
+        for _n in range(4):
+            AffiliationFactory(
+                person=several, organization=OrganizationFactory(with_image=True)
+            )
+
+        assert queries_for(several) == queries_for(one)

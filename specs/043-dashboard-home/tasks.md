@@ -81,3 +81,11 @@ Starts after Phase 2 has converged.
 - [x] T014 [US3] Documentation: `docs/developers/reference/dashboard-page.md` and
   `docs/developers/how-to/add-a-panel-to-the-dashboard.md`, both reachable from their indexes,
   and a line about the dashboard in the developer page that lists the home page's places.
+
+### Review fixes
+
+- [x] T015 [US1] A query-count test for the rendered page with organizations that carry images.
+- [x] T016 [US1] The user page and the changelog say the lists show what changed most recently,
+  whoever changed it.
+- [x] T017 [US1] The mark-slot test, the access-label test and the organizations offer link no
+  longer depend on markup position or on a route every portal has.

@@ -64,7 +64,7 @@ class TestRow:
 
         mark = item.select_one(".ov-mark")
         assert mark.find("img", id="face") is not None
-        assert mark.find("i") is None
+        assert [tag.name for tag in mark.find_all(True)] == ["img"]
 
     def test_the_callers_attributes_land_on_the_item(self, draw):
         item = draw(

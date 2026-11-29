@@ -92,7 +92,7 @@ Three choices side by side:
 
 ### Your datasets and your projects
 
-Two lists, each headed with how many you hold. A list shows the five you changed most recently. There is no link to the rest of them. Datasets and projects you hold at any level appear, whether they are public or private, including the ones you hold through a project.
+Two lists, each headed with how many you hold. A list shows the five that changed most recently, whoever changed them. There is no link to the rest of them. Datasets and projects you hold at any level appear, whether they are public or private, including the ones you hold through a project.
 
 Each row links to the dataset or project, and shows:
 

@@ -18,7 +18,8 @@
   {% else %}
     <div class="ov-empty-block">
       <p class="ov-empty">{% translate "Name the organization you work for, so your credit carries it and colleagues find you." %}</p>
-      <c-button href="{% url 'organization-list' %}" text="{% translate 'Find your organization' %}" icon="organization" size="sm" />
+      {% url 'organization-list' as find_url %}
+      {% if find_url %}<c-button href="{{ find_url }}" text="{% translate 'Find your organization' %}" icon="organization" size="sm" />{% endif %}
     </div>
   {% endif %}
 </c-overview.panel>
