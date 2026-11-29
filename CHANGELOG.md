@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **The signed-in home page is named "Dashboard"** instead of "My Dashboard", and no longer carries a greeting under its title: the greeting is the page heading.
+- **Requires django-mvp 0.41.** FairDM now installs django-mvp 0.41.0, django-mvp-accounts 0.5.2 and django-mvp-community 0.1.5, and caps django-flex-menus below 0.5, django-mvp-forms below 0.12 and django-easy-icons below 0.7, so a resolver sees the packages that would break it. django-mvp 0.41 builds its cards, dialogs and sheets from header, body and footer parts that django-mvp-layout stacks, so `"mvp_layout"` is now in `INSTALLED_APPS`, below `daisy_cotton`. A project that sets its own `INSTALLED_APPS` must add it.
+- **Cards, dialogs and sheets are written with django-mvp 0.41's parts.** `<c-mvp.card>` and `<c-mvp.card.wrapper>` become `<c-card>`, with a `<c-card.header>` for the title, icon, link, badges and actions, a `<c-card.body>` for the content and a `<c-card.footer>` for the footer. `<c-mvp.modal>` becomes `<c-modal>` with `<c-modal.header>`, `<c-modal.body>` and `<c-modal.footer>`, and `<c-mvp.sheet>` becomes `<c-bottom-sheet>`. Every card, dialog and sheet FairDM draws keeps its title, content and CSS hooks (`data-card` and the record classes). A project that overrides one of FairDM's templates, or writes its own overview card, must make the same change.
 
 ## [v0.7.2] - 2026-11-28
 

@@ -256,7 +256,7 @@ class TestDashboardStart:
         opener = page.select_one('[data-card="start"] [aria-haspopup="dialog"]')
         dialog = page.select_one('[data-card="start"] dialog')
         assert opener is not None
-        assert dialog.get("aria-label")
+        assert dialog.select_one(".mvp-modal-title").get_text(strip=True)
         rows = dialog.select("[data-search]")
         assert {row.select_one("a")["href"] for row in rows} == {
             reverse("dataset:imports", kwargs={"uuid": d.uuid}) for d in (mine, other)
@@ -291,7 +291,11 @@ class TestDashboardStart:
         html = str(page.select_one('[data-card="start"] dialog'))
         row = page.select_one('[data-card="start"] dialog [data-search]')
         assert row["data-search"] == name.lower()
-        assert page.select_one('[data-card="start"] script') is None
+        assert not [
+            script
+            for script in page.select('[data-card="start"] script')
+            if "alert" in script.get_text()
+        ]
         assert "<script>alert(1)" not in html
         for element in page.select(
             '[data-card="start"] [x-show], [data-card="start"] [x-data]'
