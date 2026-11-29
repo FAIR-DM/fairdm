@@ -48,7 +48,7 @@ directly. Everything about `main` above was read from its code.
 
 ## Build research (2026-11-28, against `main` at `7f5768d1f`)
 
-- **The host has no GDAL.** The worktree's tests, mypy and `forge verify` run with the shared
+- **The host has no GDAL.** The worktree's tests, mypy and the full check run with the shared
   GDAL environment and the shared test PostGIS (`. ../fairdm-043-env.sh`).
 - **The prototype's panel code** is `fairdm/contrib/dashboard/panels.py` on its branch: `Scope`,
   `header`, `start_new`, `your_work`, `organizations`, `tools`, `dashboard_context`. Its

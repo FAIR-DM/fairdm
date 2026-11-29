@@ -140,8 +140,8 @@ order of sections get no test (testing standard, "Not tested").
 - `tests/test_templates/test_overview_row.py`: `c-overview.row` draws its mark, a link on the title
   with the href, the meta and end slots (and no end when none is given), the record class, and
   passes the caller's attributes to the `<li>`. The three adopting pages' existing tests stay green
-  unchanged, and the Implementer's report carries a whitespace-normalised diff of the three
-  lists' rendered HTML before and after as the evidence that their output did not change.
+  unchanged. A whitespace-normalised diff of the three lists' rendered HTML before and
+  after is the evidence that their output did not change.
 - `tests/test_views/test_generic.py`, a `TestDashboard` class beside the existing home view tests:
   - work: levels view, edit and manage on a dataset directly and through its project; a dataset
     holding no level not listed (public and private); a private dataset the person holds is
@@ -185,8 +185,8 @@ order of sections get no test (testing standard, "Not tested").
 4. The start cards and the import dialog (group 4).
 5. The places proven from a portal template, and the developer documentation (group 5).
 
-## Look check before the report
+## Look check before review
 
 Ported markup and CSS are compared with the prototype's at 390 and 1280 wide, on a copy of the
-same seeded data, as the orchestrator's brief states. This is a build step before S7 and is not a
-task in the ledger.
+same seeded data. This is a build step before the pull request is marked ready and is not a
+task.

@@ -26,7 +26,7 @@ public name, no test of text content or design preferences.
 - [x] T003 [US1] The project overview's datasets list and the sample overview's measurements and
   related samples lists draw each row with `c-overview.row`. The measurement overview has no
   `ov-rows` list and is left alone. Their output stays as it is: the existing tests for those
-  pages pass unchanged, and the report carries a whitespace-normalised diff of the three lists'
+  pages pass unchanged, and a whitespace-normalised diff of the three lists'
   rendered HTML before and after.
 
 ### Group 2
