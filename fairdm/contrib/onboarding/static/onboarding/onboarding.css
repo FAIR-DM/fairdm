@@ -1,9 +1,8 @@
 /* The onboarding prototype's own layout. Colours come from the daisyUI theme. */
 
 .ob-frame { min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-base-200); }
-.ob-bar { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; background: var(--color-base-100); border-bottom: 1px solid var(--color-base-300); }
-.ob-bar__title { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ob-bar__title small { display: block; font-weight: 400; font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
+.ob-bar { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: transparent; }
+.ob-bar .ob-spacer { flex: 1; }
 .ob-bar form { margin: 0; }
 .ob-main { width: 100%; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: flex; flex-direction: column; gap: 1.25rem; }
 .ob-steps-wide { display: none; }
@@ -14,7 +13,6 @@
 /* On a phone the cards give their width to the content, and the bar keeps only the logo and its button. */
 @media (max-width: 40rem) {
   .card-body, .mvp-card-header { padding-inline: 1rem; }
-  .ob-bar__title { visibility: hidden; }
 }
 @media (min-width: 48rem) {
   .ob-steps-wide { display: block; }
@@ -26,8 +24,6 @@
 .ob-heading p { margin: 0; color: color-mix(in oklab, var(--color-base-content) 80%, transparent); }
 .ob-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
 .ob-why { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); margin: .15rem 0 0; }
-.ob-why::before { content: "Why we ask: "; font-weight: 600; }
-.ob-why--plain::before { content: none; }
 .ob-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .ob-actions--end { justify-content: flex-end; }
 .ob-actions .ob-spacer { flex: 1; }
@@ -103,3 +99,6 @@
 .ob-orcid-scope { list-style: disc; padding-inline-start: 1.25rem; margin: 0; font-size: .9rem; }
 [x-cloak] { display: none !important; }
 .ob-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* While an organisation's details are open, its own foot is the only Back and the only button. */
+.ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }

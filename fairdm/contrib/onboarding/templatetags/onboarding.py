@@ -27,8 +27,8 @@ def onboarding_tasks(person):
          "url": reverse("onboarding:welcome-accounts"), "why": "It identifies you on every DOI the portal publishes."},
         {"label": "Add where you work", "done": person.affiliations.exists() or ob.independent,
          "url": reverse("onboarding:welcome-affiliations"), "why": "It goes into your credits with its ROR ID."},
-        {"label": "Check your profile and finish", "done": bool(ob.completed),
-         "url": reverse("onboarding:welcome-check"), "why": "Your profile goes live when you finish."},
+        {"label": "Confirm your profile", "done": bool(ob.completed),
+         "url": reverse("onboarding:welcome-check"), "why": "Your profile goes live when you confirm it."},
     ]
     left = [t for t in tasks if not t["done"]]
     if not left and not pending:

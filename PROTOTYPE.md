@@ -56,7 +56,7 @@ asks for one, and it is confirmed with the same code.
 
 What FairDM adds, all through allauth's hooks:
 
-- `AccountAdapter.get_signup_redirect_url` sends a new account to the setting-up steps.
+- `AccountAdapter.get_signup_redirect_url` sends a new account to the onboarding steps.
 - `AccountAdapter.new_user` and the sign-up form's `validate_unique_email` let someone sign up
   with an email a profile was credited under: the sign-up becomes that profile, and allauth's
   code plus FairDM's existing `claim_via_email` mark it claimed once the email is confirmed.
@@ -70,16 +70,24 @@ What FairDM adds, all through allauth's hooks:
 - Settings: in `config/settings.py` under "Signing-up prototype".
 - Depends on: allauth's `EmailAddress`, `SocialAccount`, the `orcid` provider.
 
-### 2. Set up a profile in six steps
+### 2. Onboarding in six steps
 
-After joining, a person is taken through: your name, is this you, where you work, link your
-accounts, about you, and check your profile. Only the name is required. "Finish later" goes home,
-and the home page shows what's left. "Change" on the check page edits one part and comes straight
-back.
+After joining, a person is taken through: your name, is this you, where you work, personal
+identifiers, about you, and confirm. Only the name is required. "Finish later" goes home, and the
+home page shows what's left. "Change" on the confirm page edits one part and comes straight back.
+Confirm goes straight to the dashboard.
+
+The frame is full screen: the logo top left on the page's own background, no header bar. Back
+has a back arrow and Continue a forward arrow on every step. Messages are django-mvp's
+(`c-mvp.messages`), which hide themselves and can be dismissed.
+
+The name step asks for the name in parts, with "Why we ask" as an info alert, "What should we
+call you?" for how others on the portal see the person, and other names published under as
+given and family name rows with an "Add a name" button.
 
 - Screens: http://devserver:8000/welcome/name/ (as regular.user2) through
-  http://devserver:8000/welcome/check/ and `/welcome/done/`.
-- The home page's "Finish setting up" panel: http://devserver:8000/ as regular.user2 after
+  http://devserver:8000/welcome/confirm/.
+- The home page's "Finish onboarding" panel: http://devserver:8000/ as regular.user2 after
   entering a name and choosing Finish later.
 - Models: `Onboarding` (route, done and skipped steps, completed).
 - Middleware: `OnboardingMiddleware` holds an account at the name step until it has a name.
@@ -103,22 +111,26 @@ offers what's left, such as a name match.
 
 ### 4. Add where you work, with ROR
 
-Search the portal and the Research Organization Registry together, add the department and dates,
-pick a main one, mark one as ended. Organisations on the person's ORCID record are offered with
-one button. A research group not in ROR can be added under its parent. An affiliation is listed
+The contributors tab's affiliation picker, as a page section: the search kept at the top and the
+portal's organisations listed under it from the start, so nothing moves when the person types.
+Portal organisations end in a plus, what ROR finds that the portal doesn't hold is listed with a
+New badge, and a name neither knows can be added by name. Picking a row swaps in a short details
+step (department, years, main) with the tab's own foot. The person's organisations are listed
+above as contributor rows, with a menu to make one main, mark one as ended or remove it.
+Organisations on the person's ORCID record are listed first under "From your ORCID record". An affiliation is listed
 at once if the person has a confirmed email at the organisation's domain or the organisation has
 no managers, and waits for its managers otherwise.
 
 - Screens: http://devserver:8000/welcome/where-you-work/
 - Uses the real ROR API v2.
 
-### 5. Link accounts and identifiers
+### 5. Personal identifiers
 
-ORCID, an institution's sign-in, GitHub and extra emails, each confirmed. ISNI and Wikidata as
-optional identifiers, checked for shape. The same panel is the "Your identity" page in the
-Account Center, so it can be changed after setting up.
+The onboarding step shows ORCID on top, then ISNI and Wikidata, checked for shape. The "Your
+identity" page in the Account Center shows the same panel plus ways to sign in and email
+addresses, so all of it can be changed after onboarding.
 
-- Screens: http://devserver:8000/welcome/accounts/ ·
+- Screens: http://devserver:8000/welcome/personal-identifiers/ ·
   http://devserver:8000/account-center/identity/
 - Linking ORCID is allauth's connect process (`provider_login_url ... process="connect"`).
   Unlinking is on allauth's connections page, adding and confirming emails on its email page.
@@ -169,11 +181,14 @@ manages, and invitation answers (withhold the name or keep it).
 
 | Pattern | Where | Becomes |
 |---|---|---|
-| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/about.html:14`, `welcome/profiles.html:17`, `welcome/affiliations.html:18,64` | daisyUI list rows through daisy-cotton's list component. Check it before writing CSS. Built by feature 2, reused by all. |
-| "Why we ask" line under a field | `ob-why` in `partials/identity.html:25,78,126`, `organizations/new.html:17`, `organizations/manage.html:48`, `organizations/take_control.html:31`, `welcome/name.html:53,67,73`, `welcome/profiles.html:47`, `welcome/affiliations.html:88,121` | The form field's help text with a "Why we ask" prefix, through the crispy daisyUI field template. Feature 2. |
-| Organisation search (portal plus ROR, htmx) | `OrganizationSearch` view, `partials/org_results.html`, used in `organizations/new.html:15`, `organizations/manage.html:47`, `welcome/affiliations.html:87` | One Cotton component with a `mode` attribute. Feature 4 builds it, 7 reuses it. |
+| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/profiles.html:17` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
+| "Why we ask" | `c-alert variant="info" icon="info"` in `welcome/name.html`; plain help lines `ob-why` elsewhere | daisy-cotton's alert as it is, and the form field's help text. Feature 2. |
+| Organisation picker (portal plus ROR, htmx) | `partials/affiliation_search.html` (the contributors tab's `affiliation_search` markup), `c-contributor.tab.affiliation-results` with new `orcid_label`, `pick_icon` and `ror` context, `c-contributor.tab.pick` with a new `icon` prop, `c-contributor.tab.foot`; `AffiliationsStep.results` and `details` | The contributors tab's own picker, given the onboarding wording and the ROR group. Feature 4. `organizations/new.html` and `manage.html` still use the older `OrganizationSearch` and `partials/org_results.html`, which feature 7 replaces with the same picker. |
+| Repeatable rows with an add button | `c-mvp.form.formset layout="tabular"` for other names (`OtherNameFormSet`) and links (`LinkFormSet`, at most 3) | django-mvp's formset component as it is. Features 2 and 5. |
+| A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | A prefixed input widget in django-mvp-forms. Feature 2. |
+| Profile image | django-mvp-forms `ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")`, as `PersonProfileForm` uses it | As it is. Feature 2. |
 | A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
-| Organisation initials mark | `ob-org-mark` in `partials/org_results.html:25,40`, `organizations/manage.html:12`, `welcome/affiliations.html:19,65` | The existing contributor avatar for organisations. Feature 4. |
+| Organisation initials mark | `ob-org-mark` in `partials/org_results.html:25,40`, `organizations/manage.html:12` | The existing contributor avatar for organisations. Feature 7. |
 | Matching profiles to a person | `services.candidates_for`, `name_match`, `names_of` | Extend `fairdm/contrib/contributors/services/matching.py`, which already scores duplicates. Feature 3. |
 | Joining a profile | `services.join_profile` | `fairdm/contrib/contributors/services/claiming.py`, which has `claim_via_orcid`, `claim_via_email` and `claim_via_token`. Feature 3. |
 | ORCID and ROR records | `services.ORCID_RECORDS` (faked, read through allauth's test provider), `ror_search`, `ror_record`, `shape_ror` | allauth's ORCID provider and `fairdm/contrib/contributors/tasks.py` (`apply_orcid_record`, `apply_ror_record`). Features 1 and 4. |
@@ -193,18 +208,18 @@ Port these, never redraw them from `main`'s components.
 
 | File | What it makes | Feature that ports it |
 |---|---|---|
-| `fairdm/contrib/onboarding/static/onboarding/onboarding.css` | The setting-up frame, steps, fields, rows, the summary grid, the faked ORCID page | 2 (frame, fields, rows), 1 (ORCID page is not ported), 4 (results) |
+| `fairdm/contrib/onboarding/static/onboarding/onboarding.css` | The onboarding frame, steps, fields, the summary grid, the faked ORCID page | 2 (frame, fields), 1 (ORCID page is not ported) |
 | allauth's own sign-up, sign-in and code pages as django-mvp-accounts styles them | Joining | 1 (unchanged) |
-| `templates/onboarding/welcome/base.html` | The setting-up frame: logo bar, Finish later, steps that link, progress on a phone | 2 |
-| `templates/onboarding/welcome/name.html` | Name in parts with a live citation preview | 2 |
+| `templates/onboarding/welcome/base.html` | The onboarding frame: logo on the page background, Finish later, steps that link, progress on a phone, django-mvp's messages | 2 |
+| `templates/onboarding/welcome/name.html` | Name in parts with a live citation preview, "Why we ask" alert, other names as rows | 2 |
 | `templates/onboarding/welcome/profiles.html` | "Is this you?" cards | 3 |
-| `templates/onboarding/welcome/affiliations.html`, `partials/org_results.html` | Organisation rows with a Change menu, search, the new-organisation dialog | 4 |
-| `templates/onboarding/partials/identity.html`, `identity/identity.html`, `welcome/accounts.html` | Linked accounts, emails, identifiers | 5 |
-| `templates/onboarding/welcome/about.html`, `check.html`, `done.html` | About you, the check page, the finish | 2 |
+| `templates/onboarding/welcome/affiliations.html`, `partials/affiliation_search.html`, `partials/affiliation_details.html` | Your organisations as contributor rows with a menu, the contributors picker open on the page, the details step | 4 |
+| `templates/onboarding/partials/identity.html`, `identity/identity.html`, `welcome/accounts.html` | ORCID and identifiers in onboarding; plus ways to sign in and emails on Your identity | 5 |
+| `templates/onboarding/welcome/about.html`, `check.html` | About you (profile image, bio, links), the confirm page | 2 |
 | `templates/onboarding/join/invitation*.html` | The invitation pages | 6 |
 | `templates/onboarding/organizations/*.html` | Manage, take control, new organisation, people | 7 |
 | `templates/onboarding/review/requests.html` | The review page | 8 |
-| `fairdm/templates/fairdm/dashboard.html` (getting-started block) | "Finish setting up" panel | 2 |
+| `fairdm/templates/fairdm/dashboard.html` (getting-started block) | "Finish onboarding" panel | 2 |
 
 Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 
@@ -214,9 +229,9 @@ Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 | Name | /welcome/name/ | regular.user2 |
 | Is this you? | /welcome/is-this-you/ | regular.user2 after the name Jonas Weber |
 | Where you work | /welcome/where-you-work/ | regular.user |
-| Link your accounts | /welcome/accounts/ | regular.user |
+| Personal identifiers | /welcome/personal-identifiers/ | regular.user |
 | About you | /welcome/about-you/ | regular.user |
-| Check your profile | /welcome/check/ | regular.user |
+| Confirm | /welcome/confirm/ | regular.user |
 | Home with setting up left | / | regular.user2 after Finish later |
 | Invitation | Chloé Martin's email in Mailpit → its link | nobody |
 | Your identity | /account-center/identity/ | regular.user |

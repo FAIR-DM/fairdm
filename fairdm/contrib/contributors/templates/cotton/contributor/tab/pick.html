@@ -6,9 +6,10 @@
 {# @prop sub2:text | description:"A second muted line." #}
 {# @prop badge:text | description:"A badge after the text, for example New." #}
 {# @prop current:boolean | description:"Show the Current badge." #}
+{# @prop icon:text | description:"The icon at the end of the row. Defaults to chevron-right; plus for a row that adds." #}
 {# @slot avatar — The avatar drawn before the text. #}
 {% load i18n %}
-<c-vars url name sub sub2 badge current />
+<c-vars url name sub sub2 badge current icon />
 <li>
   <button type="button" class="contrib-pick" hx-get="{{ url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML" {{ attrs }}>
     {{ avatar }}
@@ -19,6 +20,6 @@
     </span>
     {% if current %}<span class="badge badge-sm badge-soft badge-neutral flex-none" data-contrib-current>{% translate "Current" %}</span>{% endif %}
     {% if badge %}<span class="badge badge-sm badge-success flex-none">{{ badge }}</span>{% endif %}
-    <c-icon name="chevron-right" aria-hidden="true" />
+    <c-icon name="{{ icon|default:'chevron-right' }}" aria-hidden="true" />
   </button>
 </li>

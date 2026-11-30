@@ -6,6 +6,7 @@ and the requests community managers review.
 """
 
 import re
+from urllib.parse import urlencode
 
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
@@ -26,11 +27,14 @@ from fairdm.contrib.contributors.models import (
     Organization,
     Person,
 )
+from fairdm.contrib.contributors.plugins.tab_people import PORTAL_RESULTS
 from fairdm.core.vocabularies import ORCID
+from fairdm.core.vocabularies import ROR as ROR_TYPE
 from fairdm.portal_roles import PortalRoles
 from fairdm.views import FairDMTemplateView
 
 from . import services as s
+from .forms import MAX_LINKS, AboutForm, LinkFormSet, OtherNameFormSet, other_names_initial
 from .signals import INVITATION_SESSION_KEY
 from .models import (
     OPTIONAL_STEPS,
@@ -216,7 +220,7 @@ class NameStep(StepMixin, View):
             called=p.name if p.name and p.name not in (
                 p.email.split("@")[0], f"{given} {family}".strip(), given
             ) else "",
-            others="\n".join(p.alternative_names or []),
+            others=OtherNameFormSet(prefix="others", initial=other_names_initial(p.alternative_names)),
             single=self.ob.single_name, orcid=orcid, orcid_record=record,
         )
 
@@ -226,15 +230,17 @@ class NameStep(StepMixin, View):
         family = request.POST.get("family", "").strip()
         single = bool(request.POST.get("single"))
         called = request.POST.get("called", "").strip()
-        others = [n.strip() for n in request.POST.get("others", "").splitlines() if n.strip()]
+        others_set = OtherNameFormSet(request.POST, prefix="others")
+        others = [f.as_text() for f in others_set.forms] if others_set.is_valid() else []
+        others = [n for n in others if n]
         errors = {}
         if not given and not (single and family):
             errors["given"] = "Enter your given names" if not single else "Enter your name"
         if not single and not family:
             errors["family"] = "Enter your family name, or tick that you have only one name"
-        if errors:
+        if errors or not others_set.is_valid():
             return self.show(400, errors=errors, given=given, family=family, called=called,
-                             others="\n".join(others), single=single)
+                             others=others_set, single=single)
         if single:
             given, family = (given or family), ""
         p.first_name, p.last_name = given[:150], family[:150]
@@ -316,44 +322,129 @@ class AffiliationsStep(StepMixin, View):
         return [e for e in record["employments"] if e["ror"] not in held]
 
     def get(self, request):
-        return self.show(rows=self.rows(), suggestions=self.suggestions(), orcid=s.orcid_of(request.user),
-                         types=s.ROR_TYPES)
+        stage = request.GET.get("stage", "")
+        if stage == "results":
+            return render(request, "cotton/contributor/tab/affiliation_results.html", self.results())
+        if stage == "details":
+            return render(request, "onboarding/partials/affiliation_details.html", self.details())
+        if stage == "search":
+            return render(request, "onboarding/partials/affiliation_search.html", self.search_context())
+        return self.show(rows=self.rows(), **self.search_context())
+
+    # The picker is the contributors tab's affiliation step: a search kept at the top and the
+    # portal's organisations listed under it from the start, so nothing moves when the reader
+    # types. Here it also lists what ROR finds, each a New row, and picking any row leads to
+    # a short details step instead of roles.
+
+    def here(self):
+        return self.request.path + "?x=1"
+
+    def search_context(self):
+        return {"here": self.here(), **self.results()}
+
+    def results(self):
+        person = self.request.user
+        query = self.request.GET.get("aq", "").strip()
+        needle = query.lower()
+        here = self.here()
+        mine = set(person.affiliations.values_list("organization_id", flat=True))
+        held_rors = set(
+            ContributorIdentifier.objects.filter(type_id=ROR_TYPE, related__in=mine).values_list("value", flat=True)
+        )
+        orcid = []
+        for e in self.suggestions():
+            if needle in e["name"].lower() and e["ror"] not in held_rors:
+                picked = {"stage": "details", "ror": e["ror"], "start": e["start"] or "",
+                          "end": e["end"] or "", "department": e.get("department") or ""}
+                orcid.append({**e, "initials": Organization(name=e["name"]).get_initials()[:3],
+                              "url": here + "&" + urlencode(picked)})
+        others = Organization.objects.exclude(pk__in=mine).order_by("name")
+        if query:
+            others = others.filter(Q(name__icontains=query) | Q(alternative_names__icontains=query))
+        others = list(others[:PORTAL_RESULTS])
+        portal_rors = set()
+        for org in others:
+            rid = s.ror_id_of(org)
+            if rid:
+                portal_rors.add(rid)
+        ror = []
+        if len(query) >= 3:
+            for r in s.ror_search(query) or []:
+                if r["ror"] in portal_rors or r["ror"] in held_rors or any(r["ror"] == e["ror"] for e in orcid):
+                    continue
+                if ContributorIdentifier.objects.filter(type_id=ROR_TYPE, value__in=[r["ror"], f"https://ror.org/{r['ror']}"]).exists():
+                    continue
+                ror.append({**r, "initials": Organization(name=r["name"]).get_initials()[:3],
+                            "detail": ", ".join(x for x in (r["city"], r["country"]) if x),
+                            "url": here + "&" + urlencode({"stage": "details", "ror": r["ror"]})})
+        shown = [o.name.lower() for o in others] + [r["name"].lower() for r in ror] + [e["name"].lower() for e in orcid]
+        ctx = {
+            "query": query,
+            "orcid": orcid,
+            "orcid_label": "From your ORCID record",
+            "others": [(o, here + "&" + urlencode({"stage": "details", "org": o.uuid})) for o in others],
+            "ror": ror,
+            "pick_icon": "plus",
+        }
+        if len(query) > 1 and needle not in shown:
+            ctx["new_row"] = {
+                "name": query, "initials": Organization(name=query).get_initials()[:3], "organization": True,
+                "detail": "Not in the portal or ROR. Add it by name, such as a research group.",
+                "url": here + "&" + urlencode({"stage": "details", "org_name": query}),
+            }
+        return ctx
+
+    def details(self):
+        g = self.request.GET
+        org, record, name = None, None, ""
+        if g.get("org"):
+            org = get_object_or_404(Organization, uuid=g["org"])
+        elif g.get("ror"):
+            record = s.ror_record(g["ror"])
+        else:
+            name = g.get("org_name", "").strip()
+        person = self.request.user
+        return {
+            "org": org, "record": record, "name": name,
+            "initials": Organization(name=name or (record or {}).get("name", "")).get_initials()[:3],
+            "start": g.get("start", ""), "end": g.get("end", ""), "department": g.get("department", ""),
+            "first": not person.affiliations.filter(end_date__isnull=True).exists(),
+            "types": s.ROR_TYPES,
+            "foot": {"back": self.here() + "&stage=search", "submit": "Add", "icon": "plus", "form": "ob-affiliation-add"},
+        }
 
     def post(self, request):
         person = request.user
-        action = request.POST.get("action")
+        action = request.POST.get("action", "")
+        if ":" in action:
+            action, aff_pk = action.split(":", 1)
+            request.POST = request.POST.copy()
+            request.POST["aff"] = aff_pk
         if action == "add":
-            ror = request.POST.get("ror")
-            org_pk = request.POST.get("org")
-            if ror:
-                record = s.ror_record(ror)
+            if request.POST.get("org"):
+                org = get_object_or_404(Organization, uuid=request.POST["org"])
+                note = f"Added {org.name}."
+            elif request.POST.get("ror"):
+                record = s.ror_record(request.POST["ror"])
                 if not record:
                     messages.error(request, "ROR didn't answer. Try again in a moment.")
                     return redirect(request.path)
                 org = s.organization_for_ror(record)
+                note = f"Added {org.name}."
             else:
-                org = get_object_or_404(Organization, pk=org_pk)
-            self.affiliate(person, org, {**request.GET.dict(), **request.POST.dict()})
-            messages.success(request, f"Added {org.name}.")
-            return redirect(request.path)
-        if action == "new":
-            name = request.POST.get("name", "").strip()
-            if not name:
-                messages.error(request, "Enter the organisation's name.")
-                return redirect(request.get_full_path())
-            parent = None
-            if request.POST.get("parent_ror"):
-                record = s.ror_record(request.POST["parent_ror"])
-                parent = s.organization_for_ror(record) if record else None
-            org = Organization.objects.create(
-                name=name, type=request.POST.get("type") or "other", parent=parent,
-                city=request.POST.get("city", "")[:255],
-                links=[request.POST["website"]] if request.POST.get("website") else [],
-            )
-            s.make_manager(person, org, Affiliation.MembershipType.OWNER)
+                name = request.POST.get("org_name", "").strip()
+                if not name:
+                    messages.error(request, "Enter the organisation's name.")
+                    return redirect(request.path)
+                org = Organization.objects.create(
+                    name=name, type=request.POST.get("type") or "other",
+                    city=request.POST.get("city", "")[:255],
+                )
+                s.make_manager(person, org, Affiliation.MembershipType.OWNER)
+                note = f"Added {org.name}. You look after its page in the portal until you hand it on."
             self.affiliate(person, org, request.POST)
-            messages.success(request, f"Added {org.name}. You look after its page in the portal until you hand it on.")
-            return redirect(request.get_full_path())
+            messages.success(request, note)
+            return redirect(request.path)
         if action == "primary":
             aff = get_object_or_404(Affiliation, pk=request.POST.get("aff"), person=person)
             person.affiliations.update(is_primary=False)
@@ -379,8 +470,8 @@ class AffiliationsStep(StepMixin, View):
             return self.advance()
         if action == "continue":
             if not person.affiliations.exists() and not self.ob.independent:
-                return self.show(400, rows=self.rows(), suggestions=self.suggestions(), types=s.ROR_TYPES,
-                                 error="Add where you work, or choose that you're not affiliated with an organisation.")
+                return self.show(400, rows=self.rows(), **self.search_context(),
+                             error="Add where you work, or choose that you're not affiliated with an organisation.")
             self.ob.independent = False if person.affiliations.exists() else self.ob.independent
             self.ob.save(update_fields=["independent"])
             return self.advance()
@@ -397,7 +488,10 @@ class AffiliationsStep(StepMixin, View):
         aff.start_date = data.get("start") or aff.start_date
         if data.get("end"):
             aff.end_date = data.get("end")
-        if not person.affiliations.filter(is_primary=True).exclude(pk=aff.pk).exists() and not data.get("end"):
+        if data.get("main") and not data.get("end"):
+            person.affiliations.exclude(pk=aff.pk).update(is_primary=False)
+            aff.is_primary = True
+        elif not person.affiliations.filter(is_primary=True).exclude(pk=aff.pk).exists() and not data.get("end"):
             aff.is_primary = True
         aff.save()
         dept = data.get("department", "").strip()
@@ -454,29 +548,21 @@ class AboutStep(StepMixin, View):
 
     def get(self, request):
         p = request.user
-        return self.show(bio=p.profile or "", links=list(p.links or []) + [""] * max(0, 3 - len(p.links or [])))
+        links = [{"url": u} for u in (p.links or [])][:MAX_LINKS] or [{"url": ""}]
+        return self.show(form=AboutForm(instance=p), links=LinkFormSet(prefix="links", initial=links))
 
     def post(self, request):
         p = request.user
         if request.POST.get("action") == "skip":
             return self.advance(skipped=True)
-        if request.FILES.get("image"):
-            p.image = request.FILES["image"]
-        if request.POST.get("clear_image"):
-            p.image = None
-        bio = request.POST.get("bio", "").strip()
-        links = [u.strip() for u in request.POST.getlist("links") if u.strip()]
-        bad = [u for u in links if not re.match(r"^https?://[^\s]+\.[^\s]+", u)]
-        if len(bio) > 1500 or bad:
-            errors = {}
-            if len(bio) > 1500:
-                errors["bio"] = f"Keep it to 1,500 characters. This is {len(bio):,}."
-            if bad:
-                errors["links"] = f"Start each address with https://. Check {bad[0]}"
-            return self.show(400, errors=errors, bio=bio, links=links + [""])
-        p.profile = bio
-        p.links = links
-        p.save()
+        form = AboutForm(request.POST, request.FILES, instance=p)
+        links = LinkFormSet(request.POST, prefix="links")
+        if not (form.is_valid() and links.is_valid()):
+            return self.show(400, form=form, links=links)
+        form.save()
+        p.links = [f.cleaned_data["url"] for f in links.forms
+                   if f.cleaned_data.get("url") and not f.cleaned_data.get("DELETE")]
+        p.save(update_fields=["links"])
         return self.advance()
 
 
@@ -496,15 +582,8 @@ class CheckStep(StepMixin, View):
         self.ob.completed = timezone.now()
         self.ob.later = False
         self.ob.save(update_fields=["completed", "later"])
-        return redirect("onboarding:welcome-done")
-
-
-class DoneStep(StepMixin, View):
-    step = "done"
-    template_name = "onboarding/welcome/done.html"
-
-    def get(self, request):
-        return self.show(**profile_summary(request.user, self.ob))
+        messages.success(request, "Your profile is live.")
+        return redirect("home")
 
 
 def profile_summary(person, ob):

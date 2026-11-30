@@ -1,20 +1,20 @@
 {% extends "onboarding/welcome/base.html" %}
-{% block step_title %}Link your accounts{% endblock %}
+{% block step_title %}Personal identifiers{% endblock %}
 {% block step %}
   <div class="ob-heading">
     <span class="ob-eyebrow">Step {{ number }} of {{ total }} · can be skipped</span>
-    <h1>Link your accounts</h1>
-    <p>Prove the identifiers that go on your credits, and add other ways to sign in. You can do this later from Your identity.</p>
+    <h1>Personal identifiers</h1>
+    <p>They go into published metadata with your name, so a reader can tell you apart from anyone else with it. You can add them later from Your identity.</p>
   </div>
-  {% include "onboarding/partials/identity.html" %}
+  {% include "onboarding/partials/identity.html" with identifiers_only=True %}
   <form method="post" class="ob-actions">
     {% csrf_token %}
     {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
-    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
     <span class="ob-spacer"></span>
-    {% if not orcid and not other_accounts %}
+    {% if not orcid %}
       <button type="submit" name="action" value="skip" class="btn btn-ghost">Skip for now</button>
     {% endif %}
-    <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>
+    <button type="submit" name="action" value="continue" class="btn btn-primary">Continue <c-icon name="arrow-right" aria-hidden="true" /></button>
   </form>
 {% endblock step %}

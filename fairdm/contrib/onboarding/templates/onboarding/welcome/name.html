@@ -50,7 +50,12 @@
           <input type="checkbox" class="checkbox checkbox-sm" name="single" x-model="single" {% if single %}checked{% endif %}>
           I have only one name
         </label>
-        <p class="ob-why">Citations need your name in parts: the family name first, then your initials.</p>
+        <c-alert variant="info" soft icon="info" role="status">
+          <div>
+            <p class="font-semibold">Why we ask</p>
+            <p class="ob-small">A citation needs your name in parts: the family name first, then your initials. Lena Hoffmann is cited as <strong>Hoffmann, L.</strong></p>
+          </div>
+        </c-alert>
 
         <div class="ob-preview" aria-live="polite">
           <dl>
@@ -62,20 +67,18 @@
         </div>
 
         <div class="ob-field">
-          <label for="called">The name to call you <span class="ob-muted">(optional)</span></label>
+          <label for="called">What should we call you? <span class="ob-muted">(optional)</span></label>
           <input id="called" name="called" class="input" x-model="called" :placeholder="plain()" value="{{ called }}">
-          <p class="ob-why ob-why--plain">How the portal greets and lists you, if it isn't your given and family names. A citation always uses the names above.</p>
+          <p class="ob-why">This is how other people on the portal see you, and how we greet you. Your citations always use the names above.</p>
         </div>
 
-        <div class="ob-field">
-          <label for="others">Other names you've published under <span class="ob-muted">(optional)</span></label>
-          <textarea id="others" name="others" class="textarea" rows="3" placeholder="One to a line, such as a maiden name or another spelling">{{ others }}</textarea>
-          <p class="ob-why">They help the portal find records credited to you before you joined, and tell you apart from people with the same name.</p>
-        </div>
+        <c-mvp.form.formset :formset="others" layout="tabular" title="Other names you've published under"
+                            description="Such as a maiden name or another spelling. They help the portal find records credited to you before you joined."
+                            add-label="Add a name" remove-label="Remove this name" />
 
         <div class="ob-actions">
           <span class="ob-spacer"></span>
-          <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue{% endif %}</button>
+          <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue <c-icon name="arrow-right" aria-hidden="true" />{% endif %}</button>
         </div>
       </form>
     </c-card.body>

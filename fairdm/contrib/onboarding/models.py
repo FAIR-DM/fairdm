@@ -19,9 +19,9 @@ STEPS = [
     ("name", "Your name"),
     ("profiles", "Is this you?"),
     ("affiliations", "Where you work"),
-    ("accounts", "Link your accounts"),
+    ("accounts", "Personal identifiers"),
     ("about", "About you"),
-    ("check", "Check your profile"),
+    ("check", "Confirm"),
 ]
 REQUIRED_STEPS = {"name"}
 OPTIONAL_STEPS = {"accounts", "about"}

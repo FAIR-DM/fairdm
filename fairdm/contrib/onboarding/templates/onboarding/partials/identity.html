@@ -1,5 +1,5 @@
 {% comment %}
-  Ways to sign in, identifiers and email addresses: shared by the "Link your accounts" step and
+  Ways to sign in, identifiers and email addresses: shared by the "Personal identifiers" step (identifiers only) and
   the Your identity page. Three kinds kept apart: a way to sign in proves it's you, an identifier
   goes into published metadata, an email reaches you and can show where you work.
   Signing in is allauth's: linking goes through allauth's provider sign-in, and every change to
@@ -31,6 +31,8 @@
   </c-card.body>
 </c-card>
 
+{# Onboarding asks only for the identifiers; signing in and emails stay on the identity page. #}
+{% if not identifiers_only %}
 <c-card border id="sign-in">
   <c-card.header title="Ways to sign in" />
   <c-card.body>
@@ -78,6 +80,7 @@
   </c-card.body>
 </c-card>
 
+{% endif %}
 <c-card border id="identifiers">
   <c-card.header title="Other identifiers" />
   <c-card.body>

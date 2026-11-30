@@ -1,10 +1,10 @@
 {% extends "onboarding/welcome/base.html" %}
-{% block step_title %}Check your profile{% endblock %}
+{% block step_title %}Confirm{% endblock %}
 {% block step %}
   <div class="ob-heading">
     <span class="ob-eyebrow">Step {{ number }} of {{ total }}</span>
-    <h1>Check your profile</h1>
-    <p>This is what goes live when you finish. Change anything from here and you'll come straight back.</p>
+    <h1>Confirm your profile</h1>
+    <p>This is what goes live when you confirm. Change anything from here and you'll come straight back.</p>
   </div>
 
   <c-card border>
@@ -35,16 +35,16 @@
     <c-card.header title="What only you and the portal's staff see" />
     <c-card.body>
       <dl class="ob-summary">
-        <div><dt>Emails</dt><dd>{% for e in emails %}<div class="ob-mono">{{ e.email }}{% if e.primary %} <c-badge size="xs" variant="primary" soft text="Main" />{% endif %}</div>{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check#emails">Change<span class="ob-sr"> emails</span></a></div>
-        <div><dt>Ways to sign in</dt><dd>{% if has_password %}Email and password{% endif %}{% for l in linked %}{% if has_password or not forloop.first %}, {% endif %}{{ l.get_provider_display }}{% if l.provider == "institution" %} ({{ l.label }}){% endif %}{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check#sign-in">Change<span class="ob-sr"> ways to sign in</span></a></div>
+        <div><dt>Emails</dt><dd>{% for e in emails %}<div class="ob-mono">{{ e.email }}{% if e.primary %} <c-badge size="xs" variant="primary" soft text="Main" />{% endif %}</div>{% endfor %}</dd><a class="link ob-change" href="{% url 'account_email' %}">Change<span class="ob-sr"> emails</span></a></div>
+        <div><dt>Ways to sign in</dt><dd>{% if has_password %}Email and password{% endif %}{% for l in linked %}{% if has_password or not forloop.first %}, {% endif %}{{ l.get_provider.name }}{% endfor %}</dd><a class="link ob-change" href="{% url 'socialaccount_connections' %}">Change<span class="ob-sr"> ways to sign in</span></a></div>
       </dl>
     </c-card.body>
   </c-card>
 
   <form method="post" class="ob-actions">
     {% csrf_token %}
-    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
     <span class="ob-spacer"></span>
-    <button type="submit" class="btn btn-primary">{% if ob.completed %}Save{% else %}Finish and go live{% endif %}</button>
+    <button type="submit" class="btn btn-primary">{% if ob.completed %}Save{% else %}Confirm{% endif %} <c-icon name="arrow-right" aria-hidden="true" /></button>
   </form>
 {% endblock step %}

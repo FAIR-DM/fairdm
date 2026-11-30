@@ -1,0 +1,5 @@
+{# A web address with https:// joined to its front. FAKED: a prefixed input belongs in django-mvp-forms. #}
+<div class="join w-full">
+  <span class="join-item btn btn-disabled no-animation pointer-events-none" aria-hidden="true">https://</span>
+  <input type="text" inputmode="url" autocomplete="url" spellcheck="false" name="{{ widget.name }}"{% if widget.value != None %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %} class="input join-item w-full {{ widget.extra_class }}" placeholder="orcid.org/0000-0002-1825-0097">
+</div>

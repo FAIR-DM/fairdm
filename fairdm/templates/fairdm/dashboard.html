@@ -40,7 +40,7 @@
         {% block dashboard.getting_started %}
           {% onboarding_tasks request.user as setup %}
           {% if setup %}
-            <c-overview.panel title="{% translate 'Finish setting up' %}" id="setting-up" data-card="setting-up">
+            <c-overview.panel title="{% translate 'Finish onboarding' %}" id="setting-up" data-card="setting-up">
               <c-progress value="{{ setup.done }}" max="{{ setup.total }}" label="{{ setup.done }} of {{ setup.total }} done" variant="primary" />
               <p class="ob-small ob-muted" style="margin:.25rem 0 .5rem">{{ setup.done }} of {{ setup.total }} done</p>
               <ul class="ob-tasks">
