@@ -41,3 +41,13 @@ def onboarding_tasks(person):
         "next": left[0] if left else None,
         "steps": len(STEPS),
     }
+
+
+@register.simple_tag
+def orcid_test_records():
+    """FAKED: the made-up ORCID records allauth's test provider signs in as, numbered as its
+    account IDs."""
+    return [
+        {"number": n, "orcid": orcid, **s.ORCID_RECORDS[orcid]}
+        for n, orcid in enumerate(s.TEST_ORCID_IDS, start=1)
+    ]

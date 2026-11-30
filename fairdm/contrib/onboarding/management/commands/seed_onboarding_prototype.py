@@ -10,6 +10,7 @@ Accounts made through the join pages while trying the prototype are removed.
 """
 
 from allauth.account.models import EmailAddress
+from allauth.socialaccount.models import SocialAccount
 from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -26,9 +27,7 @@ from fairdm.core.vocabularies import ORCID
 
 from fairdm.contrib.onboarding import services as s
 from fairdm.contrib.onboarding.models import (
-    EmailCode,
     Invitation,
-    LinkedAccount,
     Onboarding,
     OrganizationRequest,
     ProfileClaim,
@@ -96,10 +95,20 @@ class Command(BaseCommand):
         }
         # Accounts made through the join pages while trying the prototype.
         for ob in Onboarding.objects.select_related("person"):
-            if ob.person.email.lower() not in seeded:
+            if (ob.person.email or "").lower() not in seeded:
                 ob.person.delete()
-        for model in (Onboarding, EmailCode, LinkedAccount, ProfileClaim, OrganizationRequest, Invitation):
+        SocialAccount.objects.filter(provider="dummy").delete()
+        for model in (Onboarding, ProfileClaim, OrganizationRequest, Invitation):
             model.objects.all().delete()
+
+        # Signing up is open: the portal's switch for it is on.
+        from waffle.models import Switch
+
+        Switch.objects.update_or_create(name="allow_signup", defaults={"active": True})
+        # allauth names the portal in its emails from the site record.
+        from django.contrib.sites.models import Site
+
+        Site.objects.update_or_create(pk=1, defaults={"domain": "devserver:8000", "name": "FairDM Demo"})
 
         datasets = list(Dataset.objects.order_by("pk")[:6])
         gfz = ror_org("04z8jg394")
@@ -134,11 +143,12 @@ class Command(BaseCommand):
             merge_persons(amara, twin)
         amara.refresh_from_db()
         ContributorIdentifier.objects.filter(value__in=[AMARA, s.orcid_url(AMARA)]).exclude(related=amara).delete()
-        s.link_orcid(amara, AMARA, s.ORCID_RECORDS[AMARA])
-        LinkedAccount.objects.create(
-            person=amara, provider="institution", uid="aokafor@gfz.de", label=gfz.name,
-            data={"name": gfz.name, "domain": "gfz.de"},
+        # Signed in to ORCID through allauth's test provider, which stands in for ORCID here.
+        SocialAccount.objects.create(
+            user=amara, provider="dummy", uid=str(s.TEST_ORCID_IDS.index(AMARA) + 1),
+            extra_data={"id": s.TEST_ORCID_IDS.index(AMARA) + 1},
         )
+        s.add_orcid_identifier(amara, AMARA)
         EmailAddress.objects.update_or_create(user=amara, email="aokafor@gfz.de", defaults={"verified": True, "primary": False})
         amara.affiliations.update(is_primary=False)
         aff = s.make_manager(amara, gfz, Affiliation.MembershipType.OWNER)
@@ -208,7 +218,8 @@ class Command(BaseCommand):
         chloe.email = "chloe.martin@example.org"
         chloe.is_claimed, chloe.last_login = False, None
         chloe.save()
-        Invitation.objects.create(profile=chloe, email=chloe.email, invited_by=amara)
+        invitation = Invitation.objects.create(profile=chloe, email=chloe.email, invited_by=amara)
+        s.send_invitation(invitation)
 
         # Withholding her name in the review page renames her, so she is found by her names.
         ingrid = Person.objects.filter(first_name="Ingrid", last_name="Lund", is_claimed=False).first()

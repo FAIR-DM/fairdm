@@ -23,7 +23,7 @@ from fairdm.contrib.contributors.models import (
 from fairdm.contrib.contributors.services.merge import merge_persons
 from fairdm.core.vocabularies import ISNI, ORCID, ROR, WIKIDATA
 
-from .models import LinkedAccount, OrganizationRequest, ProfileClaim
+from .models import OrganizationRequest, ProfileClaim
 
 
 # --- ORCID -------------------------------------------------------------------------------
@@ -105,27 +105,46 @@ def orcid_url(value):
     return f"https://orcid.org/{bare}"
 
 
+# FAKED: the dev server has no ORCID app credentials, so allauth's test provider ("dummy") stands
+# in for ORCID's sign-in. Its account IDs are integers: each one is one of the records above.
+TEST_ORCID_IDS = list(ORCID_RECORDS)
+
+
+def orcid_from_social(provider, uid):
+    """The ORCID iD an allauth social account proves, or None."""
+    if provider == "orcid":
+        return uid
+    if provider == "dummy":
+        try:
+            return TEST_ORCID_IDS[int(uid) - 1]
+        except (ValueError, IndexError):
+            return None
+    return None
+
+
+def orcid_social_account(person):
+    """The allauth social account that proves the person's ORCID iD, or None."""
+    from allauth.socialaccount.models import SocialAccount
+
+    for account in SocialAccount.objects.filter(user=person, provider__in=["orcid", "dummy"]):
+        if orcid_from_social(account.provider, account.uid):
+            return account
+    return None
+
+
 def orcid_of(person):
     """The person's ORCID iD if they proved it by signing in to ORCID, else None."""
-    linked = person.linked_accounts.filter(provider=LinkedAccount.Provider.ORCID).first()
-    return linked.uid if linked else None
+    account = orcid_social_account(person)
+    return orcid_from_social(account.provider, account.uid) if account else None
 
 
-def link_orcid(person, orcid, record=None):
-    """Store a signed-in ORCID iD: a linked account, and the identifier credits carry."""
-    record = record or ORCID_RECORDS.get(orcid, {})
-    LinkedAccount.objects.update_or_create(
-        provider=LinkedAccount.Provider.ORCID,
-        uid=orcid,
-        defaults={"person": person, "label": orcid_url(orcid), "data": record},
-    )
+def add_orcid_identifier(person, orcid):
+    """Put a proved ORCID iD on the person's profile, where credits read it from."""
     held = ContributorIdentifier.objects.filter(
         type_id=ORCID, value__in=[orcid, orcid_url(orcid)]
     ).first()
     if held is None:
         ContributorIdentifier.objects.create(related=person, type_id=ORCID, value=orcid)
-    elif held.related_id == person.pk:
-        pass
     # An iD already on another, unclaimed profile is left there: the "Is this you?" step
     # offers that profile, and joining it moves the identifier across.
 
@@ -479,3 +498,26 @@ IDENTIFIER_FIELDS = [
 def clean_identifier(pattern, value):
     value = value.strip().upper() if pattern.endswith("[\\dX]$") else value.strip()
     return value if re.match(pattern, value) else None
+
+
+# --- Invitations -------------------------------------------------------------------------
+
+
+def send_invitation(invitation, base_url="http://devserver:8000"):
+    """Email a person credited before they joined, with a link to answer."""
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+
+    portal = getattr(settings, "FAIRDM_PORTAL_NAME", None) or "FairDM"
+    inviter = invitation.invited_by.name if invitation.invited_by else "Someone"
+    credits = credits_of(invitation.profile)
+    lines = [f"Hello {invitation.profile.name},", "",
+             f"{inviter} has credited you on {len(credits)} record{'s' if len(credits) != 1 else ''} in {portal}, a research data portal:", ""]
+    lines += [f"- {c['kind']}: {c['name']}" for c in credits]
+    lines += ["", "Your name is shown publicly with these records. This email address is seen only by the portal's staff.", "",
+              "See what you're credited on:",
+              base_url + reverse("onboarding:invitation", kwargs={"token": invitation.token}), "",
+              "From there you can set up an account to look after your profile, tell us it isn't you, or ask not to be listed.", "",
+              f"You're getting this because {inviter} gave this address when crediting you. If you do nothing, the credit stays and we won't email you about it again."]
+    send_mail(f"{inviter} credited you in {portal}", "\n".join(lines), None, [invitation.email])

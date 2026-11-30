@@ -5,14 +5,8 @@ from . import views
 app_name = "onboarding"
 
 urlpatterns = [
-    path("join/", views.JoinStart.as_view(), name="join"),
-    path("join/email/", views.JoinEmail.as_view(), name="join-email"),
-    path("join/orcid/", views.JoinOrcid.as_view(), name="join-orcid"),
-    path("join/code/", views.JoinCode.as_view(), name="join-code"),
-    path("join/mailbox/", views.Mailbox.as_view(), name="mailbox"),
     path("invitation/<uuid:token>/", views.InvitationView.as_view(), name="invitation"),
     path("invitation/<uuid:token>/answered/", views.InvitationAnswered.as_view(), name="invitation-answered"),
-    path("invitation/<uuid:token>/email/", views.InvitationEmail.as_view(), name="invitation-email"),
     path("welcome/", views.Welcome.as_view(), name="welcome"),
     path("welcome/later/", views.FinishLater.as_view(), name="welcome-later"),
     path("welcome/name/", views.NameStep.as_view(), name="welcome-name"),

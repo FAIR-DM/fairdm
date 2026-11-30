@@ -12,7 +12,7 @@
     {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
     {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Back</a>{% endif %}
     <span class="ob-spacer"></span>
-    {% if not orcid and not institution and not github %}
+    {% if not orcid and not other_accounts %}
       <button type="submit" name="action" value="skip" class="btn btn-ghost">Skip for now</button>
     {% endif %}
     <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>

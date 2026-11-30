@@ -8,9 +8,8 @@ and the requests community managers review.
 import re
 
 from allauth.account.models import EmailAddress
+from allauth.socialaccount.models import SocialAccount
 from django.contrib import messages
-from django.contrib.auth import login
-from django.contrib.auth.hashers import make_password
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db import transaction
 from django.db.models import Q
@@ -32,19 +31,16 @@ from fairdm.portal_roles import PortalRoles
 from fairdm.views import FairDMTemplateView
 
 from . import services as s
+from .signals import INVITATION_SESSION_KEY
 from .models import (
     OPTIONAL_STEPS,
     STEPS,
-    EmailCode,
     Invitation,
-    LinkedAccount,
     Onboarding,
     OrganizationRequest,
     ProfileClaim,
 )
 
-AUTH_BACKEND = "django.contrib.auth.backends.ModelBackend"
-PENDING = "onboarding_pending"
 
 
 def portal_name():
@@ -72,184 +68,6 @@ def is_community_manager(user):
     )
 
 
-# --- Joining -----------------------------------------------------------------------------
-
-
-class JoinStart(TemplateView):
-    template_name = "onboarding/join/email.html"
-
-    def get(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            return redirect("onboarding:welcome")
-        request.session.pop(PENDING, None)
-        return super().get(request, *args, **kwargs)
-
-
-class JoinEmail(View):
-    template = "onboarding/join/email.html"
-
-    def get(self, request):
-        pending = request.session.get(PENDING, {})
-        return render(request, self.template, {
-            "email": pending.get("email") or request.GET.get("email", ""),
-            "orcid": pending.get("orcid"),
-            "orcid_record": s.ORCID_RECORDS.get(pending.get("orcid") or ""),
-        })
-
-    def post(self, request):
-        pending = request.session.get(PENDING, {})
-        email = request.POST.get("email", "").strip().lower()
-        password = request.POST.get("password", "")
-        errors = {}
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            errors["email"] = "Enter an email address in the form name@example.org"
-        if not pending.get("orcid"):
-            if len(password) < 10:
-                errors["password"] = "Use at least 10 characters"
-        if not errors:
-            held = Person.objects.filter(email__iexact=email).first()
-            if held and (held.is_claimed or held.last_login):
-                errors["email"] = "An account already uses this email. Sign in instead, or reset its password."
-        if errors:
-            return render(request, self.template, {
-                "email": email, "errors": errors, "orcid": pending.get("orcid"),
-                "orcid_record": s.ORCID_RECORDS.get(pending.get("orcid") or ""),
-            }, status=400)
-        pending.update({"email": email, "password": make_password(password) if password else ""})
-        pending.setdefault("route", "email")
-        request.session[PENDING] = pending
-        EmailCode.issue(email, EmailCode.Purpose.SIGNUP)
-        return redirect("onboarding:join-code")
-
-
-class JoinOrcid(View):
-    """FAKED: stands in for ORCID's own sign-in and authorisation pages."""
-
-    template = "onboarding/join/orcid.html"
-
-    def get(self, request):
-        return render(request, self.template, {
-            "records": s.ORCID_RECORDS, "linking": request.user.is_authenticated,
-            "next": request.GET.get("next", ""),
-        })
-
-    def post(self, request):
-        orcid = request.POST.get("orcid")
-        if request.POST.get("deny"):
-            if request.user.is_authenticated:
-                messages.info(request, "You didn't give the portal access to your ORCID iD, so nothing was linked.")
-                return redirect(request.POST.get("next") or "onboarding:welcome-accounts")
-            messages.info(request, "You didn't give the portal access to your ORCID iD. You can join with an email instead.")
-            return redirect("onboarding:join")
-        if orcid not in s.ORCID_RECORDS:
-            raise Http404
-        record = s.ORCID_RECORDS[orcid]
-        linked = LinkedAccount.objects.filter(provider="orcid", uid=orcid).select_related("person").first()
-
-        if request.user.is_authenticated:
-            if linked and linked.person_id != request.user.pk:
-                messages.error(request, "That ORCID iD is already linked to another account in this portal.")
-            else:
-                s.link_orcid(request.user, orcid, record)
-                messages.success(request, f"Your ORCID iD {orcid} is linked.")
-                found = [c for c in s.candidates_for(request.user) if c["evidence"] == "orcid"]
-                if found:
-                    messages.info(request, "Your ORCID iD finds a profile already credited in the portal. Take a look under Is this you?")
-            return redirect(request.POST.get("next") or "onboarding:welcome-accounts")
-
-        if linked:
-            login(request, linked.person, backend=AUTH_BACKEND)
-            return redirect("onboarding:welcome")
-        request.session[PENDING] = {"route": "orcid", "orcid": orcid}
-        return redirect("onboarding:join-email")
-
-
-class JoinCode(View):
-    template = "onboarding/join/code.html"
-
-    def latest(self, email):
-        return EmailCode.objects.filter(email=email, purpose="signup", used__isnull=True).order_by("-created").first()
-
-    def get(self, request):
-        pending = request.session.get(PENDING)
-        if not pending or not pending.get("email"):
-            return redirect("onboarding:join")
-        return render(request, self.template, {"email": pending["email"], "code": self.latest(pending["email"])})
-
-    def post(self, request):
-        pending = request.session.get(PENDING)
-        if not pending or not pending.get("email"):
-            return redirect("onboarding:join")
-        email = pending["email"]
-        if request.POST.get("resend"):
-            EmailCode.issue(email, EmailCode.Purpose.SIGNUP)
-            messages.info(request, f"A new code is on its way to {email}.")
-            return redirect("onboarding:join-code")
-        code = self.latest(email)
-        typed = re.sub(r"\D", "", request.POST.get("code", ""))
-        if not code or code.expired or code.code != typed:
-            if code:
-                code.tries += 1
-                code.save(update_fields=["tries"])
-            return render(request, self.template, {
-                "email": email, "code": code,
-                "error": "That code has expired. Send a new one." if code and code.expired else "That code doesn't match the one we sent. Check the email and try again.",
-            }, status=400)
-        code.used = timezone.now()
-        code.save(update_fields=["used"])
-        person = self.make_account(request, pending)
-        del request.session[PENDING]
-        login(request, person, backend=AUTH_BACKEND)
-        return redirect("onboarding:welcome")
-
-    @transaction.atomic
-    def make_account(self, request, pending):
-        email = pending["email"]
-        invitation = None
-        if pending.get("invitation"):
-            invitation = Invitation.objects.filter(token=pending["invitation"]).first()
-        held = Person.objects.filter(email__iexact=email, is_claimed=False).first()
-        route = pending.get("route", "email")
-        if held:
-            # The address was credited before the person joined: this account is that profile.
-            person = held
-            person.is_claimed = True
-            person.is_active = True
-            ProfileClaim.objects.create(
-                claimant=person, profile_name=person.name,
-                profile_summary="; ".join(c["name"] for c in s.credits_of(person)),
-                evidence=ProfileClaim.Evidence.INVITATION if invitation else ProfileClaim.Evidence.EMAIL,
-                status=ProfileClaim.Status.APPROVED, decided=timezone.now(),
-            )
-        else:
-            person = Person(email=email, is_claimed=True, is_active=True, name="")
-        if pending.get("password"):
-            person.password = pending["password"]
-        else:
-            person.set_unusable_password()
-        record = s.ORCID_RECORDS.get(pending.get("orcid") or "")
-        if record and not held:
-            person.first_name, person.last_name = record["given"], record["family"]
-            person.name = record["credit"] or f"{record['given']} {record['family']}"
-            person.alternative_names = record["other_names"]
-        if not person.name:
-            person.name = email.split("@")[0]
-        person.save()
-        EmailAddress.objects.update_or_create(
-            user=person, email=email, defaults={"verified": True, "primary": True}
-        )
-        if pending.get("orcid"):
-            s.link_orcid(person, pending["orcid"], record)
-        ob = onboarding_of(person)
-        ob.route = route if not invitation else Onboarding.Route.INVITATION
-        ob.save()
-        if invitation:
-            invitation.answer = Invitation.Answer.JOINED
-            invitation.answered = timezone.now()
-            invitation.save()
-        return person
-
-
 # --- The invitation ----------------------------------------------------------------------
 
 
@@ -275,8 +93,12 @@ class InvitationView(View):
         invitation = get_object_or_404(Invitation, token=token)
         answer = request.POST.get("answer")
         if answer == "join":
-            request.session[PENDING] = {"route": "invitation", "invitation": str(invitation.token), "email": invitation.email}
-            return redirect(reverse("onboarding:join-email") + f"?email={invitation.email}")
+            # allauth's own sign-up, with the invited address already confirmed: allauth treats
+            # an email it finds in ``account_verified_email`` as verified, since the invitation
+            # reached it.
+            request.session["account_verified_email"] = invitation.email
+            request.session[INVITATION_SESSION_KEY] = str(invitation.token)
+            return redirect(reverse("account_signup") + f"?email={invitation.email}")
         if answer == "not-me":
             invitation.answer = Invitation.Answer.NOT_ME
         elif answer == "object":
@@ -296,33 +118,6 @@ class InvitationAnswered(TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx["invitation"] = get_object_or_404(Invitation, token=kwargs["token"])
-        return ctx
-
-
-class InvitationEmail(TemplateView):
-    """The invitation as the email it is sent as."""
-
-    template_name = "onboarding/emails/invitation.html"
-
-    def get_context_data(self, **kwargs):
-        invitation = get_object_or_404(Invitation, token=kwargs["token"])
-        ctx = super().get_context_data(**kwargs)
-        ctx.update(InvitationView().context(invitation))
-        ctx["link"] = self.request.build_absolute_uri(
-            reverse("onboarding:invitation", kwargs={"token": invitation.token})
-        )
-        return ctx
-
-
-class Mailbox(TemplateView):
-    """FAKED: the codes and invitations the prototype would have emailed."""
-
-    template_name = "onboarding/join/mailbox.html"
-
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        ctx["codes"] = EmailCode.objects.order_by("-created")[:15]
-        ctx["invitations"] = Invitation.objects.select_related("profile", "invited_by")[:15]
         return ctx
 
 
@@ -460,6 +255,7 @@ class ProfilesStep(StepMixin, View):
             candidates=s.candidates_for(request.user),
             pending=ProfileClaim.objects.filter(claimant=request.user, status="pending"),
             joined=ProfileClaim.objects.filter(claimant=request.user, status="approved"),
+            orcid=s.orcid_of(request.user),
         )
 
     def post(self, request):
@@ -503,7 +299,6 @@ class AffiliationsStep(StepMixin, View):
             managers = s.managers_of(org).exclude(person=person)
             out.append({
                 "aff": aff, "org": org, "ror": s.ror_id_of(org), "email": email,
-                "linked": person.linked_accounts.filter(provider="institution", label=org.name).exists(),
                 "has_managers": managers.exists(), "current": aff.end_date is None,
             })
         return out
@@ -732,7 +527,7 @@ def profile_summary(person, ob):
         "orcid": s.orcid_of(person),
         "identifiers": person.identifiers.exclude(type_id=ORCID),
         "emails": EmailAddress.objects.filter(user=person).order_by("-primary", "email"),
-        "linked": person.linked_accounts.all(),
+        "linked": [a for a in SocialAccount.objects.filter(user=person)],
         "has_password": person.has_usable_password(),
         "claims_joined": claims.filter(status="approved"),
         "claims_pending": claims.filter(status="pending"),
@@ -745,12 +540,11 @@ def profile_summary(person, ob):
 
 
 def identity_context(request):
+    """What the identity panel shows. Every change to signing in is made on allauth's own pages:
+    linking and unlinking accounts on its connections page, adding and confirming emails (by
+    code) on its email page, passwords on its password pages."""
     person = request.user
-    by_provider = {la.provider: la for la in person.linked_accounts.all()}
     emails = EmailAddress.objects.filter(user=person).order_by("-primary", "email")
-    pending_codes = {
-        c.email: c for c in EmailCode.objects.filter(person=person, purpose="work", used__isnull=True)
-    }
     rows_email = []
     for e in emails:
         orgs = [a.organization for a in person.affiliations.select_related("organization")
@@ -761,137 +555,53 @@ def identity_context(request):
         {"type": t, "label": label, "placeholder": ph, "help": help_, "held": held.get(t)}
         for t, label, _pat, ph, help_ in s.IDENTIFIER_FIELDS
     ]
+    orcid_account = s.orcid_social_account(person)
     return {
-        "orcid": by_provider.get("orcid"),
-        "institution": by_provider.get("institution"),
-        "github": by_provider.get("github"),
+        "orcid": s.orcid_of(person),
+        "orcid_account": orcid_account,
+        "orcid_provider": orcid_provider_id(),
+        "other_accounts": SocialAccount.objects.filter(user=person).exclude(
+            pk=getattr(orcid_account, "pk", None)
+        ),
         "has_password": person.has_usable_password(),
         "email_rows": rows_email,
-        "pending_codes": pending_codes,
         "identifiers": idents,
-        "institutions": INSTITUTIONS,
         "orcid_matches": [c for c in s.candidates_for(person) if c["evidence"] != "name"],
     }
 
 
-# FAKED: the institutional sign-in. In a portal this is a SAML or OpenID Connect login through
-# an identity federation such as eduGAIN; the institution answers with a confirmed email and
-# the person's affiliation.
-INSTITUTIONS = [
-    {"key": "gfz", "name": "GFZ Helmholtz Centre for Geosciences", "ror": "04z8jg394", "domain": "gfz.de"},
-    {"key": "potsdam", "name": "University of Potsdam", "ror": "03bnmw459", "domain": "uni-potsdam.de"},
-    {"key": "tub", "name": "Technische Universität Berlin", "ror": "03v4gjf40", "domain": "tu-berlin.de"},
-]
+def orcid_provider_id():
+    """The allauth provider that signs in to ORCID: ``orcid`` with real credentials, the test
+    provider on the dev server."""
+    from django.conf import settings
+
+    return "dummy" if "allauth.socialaccount.providers.dummy" in settings.INSTALLED_APPS else "orcid"
 
 
 def handle_identity_post(request):
+    """Saves the identifiers that go into published metadata. Nothing about signing in."""
     person = request.user
-    action = request.POST.get("action")
     back = request.get_full_path()
-    if action == "add-email":
-        email = request.POST.get("email", "").strip().lower()
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            messages.error(request, "Enter an email address in the form name@example.org.")
-        elif EmailAddress.objects.filter(email__iexact=email, verified=True).exclude(user=person).exists():
-            messages.error(request, "Another account already confirmed that email.")
-        else:
-            EmailCode.issue(email, EmailCode.Purpose.WORK, person)
-            messages.info(request, f"We've sent a code to {email}. Type it in below.")
-        return redirect(back + "#emails")
-    if action == "confirm-email":
-        email = request.POST.get("email", "").lower()
-        code = EmailCode.objects.filter(person=person, email=email, purpose="work", used__isnull=True).order_by("-created").first()
-        typed = re.sub(r"\D", "", request.POST.get("code", ""))
-        if not code or code.code != typed:
-            messages.error(request, "That code doesn't match the one we sent.")
-        else:
-            code.used = timezone.now()
-            code.save(update_fields=["used"])
-            EmailAddress.objects.update_or_create(user=person, email=email, defaults={"verified": True, "primary": False})
-            orgs = [a.organization.name for a in person.affiliations.select_related("organization")
-                    if s.email_matches(email, s.domains_of(a.organization))]
-            msg = f"{email} is confirmed."
-            if orgs:
-                msg += f" It shows you work at {orgs[0]}."
-            messages.success(request, msg)
-            if [c for c in s.candidates_for(person) if c["evidence"] == "email"]:
-                messages.info(request, "Something in the portal is credited to that email. Take a look under Is this you?")
-        return redirect(back + "#emails")
-    if action == "remove-email":
-        e = EmailAddress.objects.filter(user=person, pk=request.POST.get("pk")).first()
-        if e and not e.primary:
-            e.delete()
-        return redirect(back + "#emails")
-    if action == "primary-email":
-        e = EmailAddress.objects.filter(user=person, pk=request.POST.get("pk"), verified=True).first()
-        if e:
-            EmailAddress.objects.filter(user=person).update(primary=False)
-            e.primary = True
-            e.save(update_fields=["primary"])
-            person.email = e.email
-            person.save(update_fields=["email"])
-        return redirect(back + "#emails")
-    if action == "institution":
-        inst = next((i for i in INSTITUTIONS if i["key"] == request.POST.get("key")), None)
-        if inst:
-            local = (person.first_name or person.name.split()[0]).lower()[:1] + (person.last_name or "user").lower()
-            local = re.sub(r"[^a-z]", "", local) or "user"
-            email = f"{local}@{inst['domain']}"
-            LinkedAccount.objects.update_or_create(
-                person=person, provider="institution",
-                defaults={"uid": f"{local}@{inst['domain']}", "label": inst["name"], "data": inst},
-            )
-            EmailAddress.objects.update_or_create(user=person, email=email, defaults={"verified": True, "primary": False})
-            record = s.ror_record(inst["ror"])
-            if record:
-                org = s.organization_for_ror(record)
-                aff, _ = Affiliation.objects.get_or_create(person=person, organization=org,
-                                                           defaults={"type": Affiliation.MembershipType.MEMBER})
-                if aff.type == Affiliation.MembershipType.PENDING:
-                    aff.type = Affiliation.MembershipType.MEMBER
-                    aff.save(update_fields=["type"])
-            messages.success(request, f"Signed in through {inst['name']}. It confirmed {email} and that you work there.")
-        return redirect(back + "#sign-in")
-    if action == "github":
-        user = re.sub(r"[^A-Za-z0-9-]", "", request.POST.get("username", ""))[:39] or "octo-researcher"
-        LinkedAccount.objects.update_or_create(
-            person=person, provider="github",
-            defaults={"uid": user, "label": f"github.com/{user}", "data": {"login": user}},
-        )
-        messages.success(request, f"GitHub account {user} linked. You can sign in with it.")
-        return redirect(back + "#sign-in")
-    if action == "unlink":
-        la = person.linked_accounts.filter(pk=request.POST.get("pk")).first()
-        if la:
-            others = person.linked_accounts.exclude(pk=la.pk).filter(sign_in=True).exists()
-            if not others and not person.has_usable_password():
-                messages.error(request, "That's your only way to sign in. Set a password or link another account first.")
-            else:
-                if la.provider == "orcid":
-                    person.identifiers.filter(type_id=ORCID, value__in=[la.uid, s.orcid_url(la.uid)]).delete()
-                la.delete()
-                messages.info(request, f"{la.get_provider_display()} is no longer linked.")
-        return redirect(back + "#sign-in")
-    if action == "identifier":
-        for t, label, pattern, _ph, _h in s.IDENTIFIER_FIELDS:
-            if request.POST.get("type") != t:
-                continue
-            raw = request.POST.get("value", "")
-            if not raw.strip():
-                person.identifiers.filter(type_id=t).delete()
-                messages.info(request, f"{label} removed.")
-                break
-            value = s.clean_identifier(pattern, raw)
-            if not value:
-                messages.error(request, f"That doesn't look like a {label}. It looks like {_ph}.")
-                break
-            if ContributorIdentifier.objects.filter(value=value).exclude(related=person).exists():
-                messages.error(request, f"Another profile in the portal already holds that {label}.")
-                break
-            ContributorIdentifier.objects.update_or_create(related=person, type_id=t, defaults={"value": value})
-            messages.success(request, f"{label} saved.")
-        return redirect(back + "#identifiers")
-    return None
+    if request.POST.get("action") != "identifier":
+        return None
+    for t, label, pattern, _ph, _h in s.IDENTIFIER_FIELDS:
+        if request.POST.get("type") != t:
+            continue
+        raw = request.POST.get("value", "")
+        if not raw.strip():
+            person.identifiers.filter(type_id=t).delete()
+            messages.info(request, f"{label} removed.")
+            break
+        value = s.clean_identifier(pattern, raw)
+        if not value:
+            messages.error(request, f"That doesn't look like a {label}. It looks like {_ph}.")
+            break
+        if ContributorIdentifier.objects.filter(value=value).exclude(related=person).exists():
+            messages.error(request, f"Another profile in the portal already holds that {label}.")
+            break
+        ContributorIdentifier.objects.update_or_create(related=person, type_id=t, defaults={"value": value})
+        messages.success(request, f"{label} saved.")
+    return redirect(back + "#identifiers")
 
 
 class IdentityView(LoginRequiredMixin, FairDMTemplateView):

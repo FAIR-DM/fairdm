@@ -36,3 +36,32 @@ CONTROLLED_VOCABULARIES = {
         "sample-status",
     )
 }
+
+
+# --- Signing-up prototype ------------------------------------------------------------------
+# Joining is allauth's: its sign-up page, its email code, its social sign-in. These settings
+# only turn on the parts the prototype uses.
+
+# The email is confirmed with a code before the account can be used.
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+
+# The adapters decide where a new account goes next and which credited profile a sign-up becomes.
+ACCOUNT_ADAPTER = "fairdm.contrib.onboarding.adapters.AccountAdapter"
+SOCIALACCOUNT_ADAPTER = "fairdm.contrib.onboarding.adapters.SocialAccountAdapter"
+ACCOUNT_FORMS = {**ACCOUNT_FORMS, "signup": "fairdm.contrib.onboarding.forms.SignupForm"}  # noqa: F821
+
+# FAKED: no ORCID app credentials on the dev server, so allauth's test provider stands in for
+# ORCID's sign-in. Remove it and set ORCID credentials to use the real provider.
+INSTALLED_APPS = [*INSTALLED_APPS, "allauth.socialaccount.providers.dummy"]  # noqa: F821
+
+# Emails go to the shared Mailpit inbox at http://devmail.jennings.top:8025
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "host.docker.internal"
+EMAIL_PORT = 1025
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = False
+EMAIL_HOST_USER = ""
+EMAIL_HOST_PASSWORD = ""
+DEFAULT_FROM_EMAIL = "FairDM Demo <no-reply@example.org>"
+SERVER_EMAIL = DEFAULT_FROM_EMAIL

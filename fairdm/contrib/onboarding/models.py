@@ -1,15 +1,13 @@
 """What the onboarding prototype stores beside FairDM's own people and organisations.
 
 People, organisations, affiliations, identifiers and email addresses stay in FairDM's
-contributors app and allauth. This app adds only what those don't hold: where a person is in
-setting up, the codes emailed to them, the accounts they linked, the profiles they claimed,
-the organisations they asked to manage, and the invitations sent to people credited before
-they joined.
+contributors app, and allauth holds everything about signing in: passwords, email codes and
+linked accounts. This app adds only what those don't hold: where a person is in setting up,
+the profiles they claimed, the organisations they asked to manage, and the invitations sent to
+people credited before they joined.
 """
 
-import secrets
 import uuid
-from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
@@ -71,61 +69,6 @@ class Onboarding(models.Model):
     @property
     def required_done(self):
         return REQUIRED_STEPS.issubset(self.done)
-
-
-class EmailCode(models.Model):
-    """A six-digit code emailed to prove someone holds an address."""
-
-    class Purpose(models.TextChoices):
-        SIGNUP = "signup", "Creating an account"
-        WORK = "work", "Adding an email"
-
-    email = models.EmailField()
-    code = models.CharField(max_length=6)
-    purpose = models.CharField(max_length=10, choices=Purpose.choices)
-    person = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE
-    )
-    created = models.DateTimeField(auto_now_add=True)
-    used = models.DateTimeField(null=True, blank=True)
-    tries = models.PositiveSmallIntegerField(default=0)
-
-    @classmethod
-    def issue(cls, email, purpose, person=None):
-        return cls.objects.create(
-            email=email.lower(),
-            code=f"{secrets.randbelow(1_000_000):06d}",
-            purpose=purpose,
-            person=person,
-        )
-
-    @property
-    def expired(self):
-        return timezone.now() - self.created > timedelta(minutes=30)
-
-
-class LinkedAccount(models.Model):
-    """An account elsewhere that the person signed in to, to prove it is theirs."""
-
-    class Provider(models.TextChoices):
-        ORCID = "orcid", "ORCID"
-        INSTITUTION = "institution", "Your institution"
-        GITHUB = "github", "GitHub"
-
-    person = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="linked_accounts"
-    )
-    provider = models.CharField(max_length=20, choices=Provider.choices)
-    uid = models.CharField(max_length=255)
-    label = models.CharField(max_length=255, blank=True)
-    data = models.JSONField(default=dict, blank=True)
-    added = models.DateTimeField(auto_now_add=True)
-    sign_in = models.BooleanField(default=True)
-
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(fields=["provider", "uid"], name="onboarding_linked_once")
-        ]
 
 
 class ProfileClaim(models.Model):

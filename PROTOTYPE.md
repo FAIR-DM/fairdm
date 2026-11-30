@@ -26,7 +26,9 @@ Only the name is required. Every other step can be skipped and finished from the
 ## Seeded accounts
 
 Run `python manage.py seed_onboarding_prototype`. It is safe to run again and removes accounts
-made through the join pages. Every password is `password`.
+made by signing up. Every password is `password`. It turns on the portal's `allow_signup`
+switch, names the site so allauth's emails say "FairDM Demo", and emails Chloé Martin's
+invitation. Every email goes to Mailpit at http://devmail.jennings.top:8025
 
 | Account | State |
 |---|---|
@@ -46,15 +48,27 @@ the ones above it.
 
 ### 1. Join with an email or ORCID
 
-A visitor joins with ORCID (recommended) or with an email and password, and confirms the email
-with a six-digit code before the account exists. ORCID fills the name and suggests organisations.
-ORCID never shares an email, so the portal asks for one after ORCID.
+Joining is allauth's, with nothing custom on the authentication side. A visitor signs up on
+allauth's sign-up page with an email and password, or with ORCID through allauth's social
+sign-in. allauth confirms the email with a code (`ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED`)
+before the account can be used. ORCID never shares an email, so allauth's social sign-up form
+asks for one, and it is confirmed with the same code.
 
-- Screens: http://devserver:8000/join/ · http://devserver:8000/join/orcid/ (the stand-in for
-  orcid.org) · the code page after "Send me a code".
-- `account-center/signup/` redirects to `/join/`.
-- Models: `EmailCode` (code, purpose, expiry after 30 minutes), `LinkedAccount` (provider, uid).
-- Depends on: allauth's `EmailAddress`.
+What FairDM adds, all through allauth's hooks:
+
+- `AccountAdapter.get_signup_redirect_url` sends a new account to the setting-up steps.
+- `AccountAdapter.new_user` and the sign-up form's `validate_unique_email` let someone sign up
+  with an email a profile was credited under: the sign-up becomes that profile, and allauth's
+  code plus FairDM's existing `claim_via_email` mark it claimed once the email is confirmed.
+- The existing `SocialAccountAdapter` adopts a profile that already holds the ORCID iD, and
+  `populate_user` fills the name from the ORCID record.
+- `user_signed_up` and `social_account_added` receivers record how the person joined, put a
+  linked ORCID iD on the profile, and keep the record of a profile taken over at sign-up.
+
+- Screens: http://devserver:8000/account-center/signup/ · the ORCID button on it · allauth's
+  code page after signing up.
+- Settings: in `config/settings.py` under "Signing-up prototype".
+- Depends on: allauth's `EmailAddress`, `SocialAccount`, the `orcid` provider.
 
 ### 2. Set up a profile in six steps
 
@@ -76,10 +90,13 @@ back.
 The "Is this you?" step lists unclaimed profiles that match, strongest first: an ORCID iD on
 both joins at once, a confirmed email the profile was credited under joins at once, a name match
 goes to a community manager with a note from the person. "Not me" records the answer so the
-profile isn't offered again.
+profile isn't offered again. A profile found at sign-up itself (by the ORCID iD signed in with,
+or the email signed up with) is already the account by the time this step shows: the step then
+offers what's left, such as a name match.
 
-- Screens: http://devserver:8000/welcome/is-this-you/ (join with Lena's ORCID record to see a
-  strong and a name-only match).
+- Screens: http://devserver:8000/welcome/is-this-you/ (sign up with Lena's ORCID record: her
+  credited profile becomes the account, and "L. Hoffmann" is offered as a name match. Or sign in
+  as regular.user2, enter Jonas Weber, then link his ORCID record).
 - Models: `ProfileClaim` (evidence, status, note, the profile's name and credits kept for the
   record after the join).
 - Depends on: `merge_persons` in `fairdm/contrib/contributors/services/merge.py`.
@@ -103,7 +120,11 @@ Account Center, so it can be changed after setting up.
 
 - Screens: http://devserver:8000/welcome/accounts/ ·
   http://devserver:8000/account-center/identity/
-- Models: `LinkedAccount`, `ContributorIdentifier` (existing).
+- Linking ORCID is allauth's connect process (`provider_login_url ... process="connect"`).
+  Unlinking is on allauth's connections page, adding and confirming emails on its email page.
+  Institution sign-in and GitHub are allauth providers a portal turns on in settings: they then
+  show in the list. The panel itself only saves ISNI and Wikidata.
+- Models: allauth's `SocialAccount` and `EmailAddress`, `ContributorIdentifier` (existing).
 
 ### 6. Answer an invitation to a profile
 
@@ -111,8 +132,9 @@ A person credited by someone else gets an email with what they were credited on.
 opens lets them set up an account on that profile, say it isn't them, or ask not to be listed
 (with a reason). Their answer goes to a community manager.
 
-- Screens: http://devserver:8000/join/mailbox/ (every email the prototype "sent") → "The page it
-  opens" for Chloé Martin.
+- Screens: Chloé Martin's invitation email in Mailpit → the page its link opens. "Set up an
+  account" opens allauth's sign-up with her email filled in and already confirmed (allauth's
+  `account_verified_email`), since the invitation reached it.
 - Models: `Invitation` (token, profile, email, invited by, answer, objection, note, reviewed).
 
 ### 7. Manage an organisation's page
@@ -141,26 +163,25 @@ manages, and invitation answers (withhold the name or keep it).
 - Menu entries: "Manage an organisation" and "Requests to review" in the Community group
   (`fairdm/menus.py`), "Your identity" in the Account Center menu (`onboarding/menus.py`).
 - The home page's getting-started block (`fairdm/templates/fairdm/dashboard.html`).
-- The sign-up redirect in `fairdm/conf/urls.py`.
+- The demo project's allauth settings in `config/settings.py`.
 
 ## The shared pieces
 
 | Pattern | Where | Becomes |
 |---|---|---|
-| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html:38,45,60,81`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `join/mailbox.html:13,21`, `review/requests.html:51,74`, `welcome/about.html:14`, `welcome/profiles.html:17`, `welcome/affiliations.html:18,64` | daisyUI list rows through daisy-cotton's list component. Check it before writing CSS. Built by feature 2, reused by all. |
+| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/about.html:14`, `welcome/profiles.html:17`, `welcome/affiliations.html:18,64` | daisyUI list rows through daisy-cotton's list component. Check it before writing CSS. Built by feature 2, reused by all. |
 | "Why we ask" line under a field | `ob-why` in `partials/identity.html:25,78,126`, `organizations/new.html:17`, `organizations/manage.html:48`, `organizations/take_control.html:31`, `welcome/name.html:53,67,73`, `welcome/profiles.html:47`, `welcome/affiliations.html:88,121` | The form field's help text with a "Why we ask" prefix, through the crispy daisyUI field template. Feature 2. |
 | Organisation search (portal plus ROR, htmx) | `OrganizationSearch` view, `partials/org_results.html`, used in `organizations/new.html:15`, `organizations/manage.html:47`, `welcome/affiliations.html:87` | One Cotton component with a `mode` attribute. Feature 4 builds it, 7 reuses it. |
-| Email code confirmation | `c-form.otp` in `partials/identity.html:106`, `join/code.html:13`; `EmailCode` | allauth's own email verification by code (`ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED`). Feature 1. |
-| A record's credits listed by kind | `ob-credit-list` in `emails/invitation.html:18`, `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
+| A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
 | Organisation initials mark | `ob-org-mark` in `partials/org_results.html:25,40`, `organizations/manage.html:12`, `welcome/affiliations.html:19,65` | The existing contributor avatar for organisations. Feature 4. |
 | Matching profiles to a person | `services.candidates_for`, `name_match`, `names_of` | Extend `fairdm/contrib/contributors/services/matching.py`, which already scores duplicates. Feature 3. |
 | Joining a profile | `services.join_profile` | `fairdm/contrib/contributors/services/claiming.py`, which has `claim_via_orcid`, `claim_via_email` and `claim_via_token`. Feature 3. |
-| ORCID and ROR records | `services.ORCID_RECORDS` (faked), `ror_search`, `ror_record`, `shape_ror` | allauth's ORCID provider and `fairdm/contrib/contributors/tasks.py` (`apply_orcid_record`, `apply_ror_record`). Features 1 and 4. |
+| ORCID and ROR records | `services.ORCID_RECORDS` (faked, read through allauth's test provider), `ror_search`, `ror_record`, `shape_ror` | allauth's ORCID provider and `fairdm/contrib/contributors/tasks.py` (`apply_orcid_record`, `apply_ror_record`). Features 1 and 4. |
 
 ## Duplication to remove
 
-- `handle_identity_post` (`views.py:787`) serves both the accounts step and the identity page
-  through one partial. Keep it as one view the step embeds.
+- `handle_identity_post` serves both the accounts step and the identity page through one
+  partial. Keep it as one view the step embeds.
 - `AffiliationsStep.post` and `NewOrganization.post` both create an organisation and make its
   owner. One service.
 - Inline `style=` attributes across the templates stand in for spacing utilities.
@@ -173,13 +194,14 @@ Port these, never redraw them from `main`'s components.
 | File | What it makes | Feature that ports it |
 |---|---|---|
 | `fairdm/contrib/onboarding/static/onboarding/onboarding.css` | The setting-up frame, steps, fields, rows, the summary grid, the faked ORCID page | 2 (frame, fields, rows), 1 (ORCID page is not ported), 4 (results) |
+| allauth's own sign-up, sign-in and code pages as django-mvp-accounts styles them | Joining | 1 (unchanged) |
 | `templates/onboarding/welcome/base.html` | The setting-up frame: logo bar, Finish later, steps that link, progress on a phone | 2 |
 | `templates/onboarding/welcome/name.html` | Name in parts with a live citation preview | 2 |
 | `templates/onboarding/welcome/profiles.html` | "Is this you?" cards | 3 |
 | `templates/onboarding/welcome/affiliations.html`, `partials/org_results.html` | Organisation rows with a Change menu, search, the new-organisation dialog | 4 |
 | `templates/onboarding/partials/identity.html`, `identity/identity.html`, `welcome/accounts.html` | Linked accounts, emails, identifiers | 5 |
 | `templates/onboarding/welcome/about.html`, `check.html`, `done.html` | About you, the check page, the finish | 2 |
-| `templates/onboarding/join/*.html`, `emails/invitation.html` | Join, code, invitation pages | 1 and 6 |
+| `templates/onboarding/join/invitation*.html` | The invitation pages | 6 |
 | `templates/onboarding/organizations/*.html` | Manage, take control, new organisation, people | 7 |
 | `templates/onboarding/review/requests.html` | The review page | 8 |
 | `fairdm/templates/fairdm/dashboard.html` (getting-started block) | "Finish setting up" panel | 2 |
@@ -188,8 +210,7 @@ Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 
 | Screen | Address | Signed in as |
 |---|---|---|
-| Join | /join/ | nobody |
-| Code | /join/code/ after "Send me a code" | nobody |
+| Sign up | /account-center/signup/ | nobody |
 | Name | /welcome/name/ | regular.user2 |
 | Is this you? | /welcome/is-this-you/ | regular.user2 after the name Jonas Weber |
 | Where you work | /welcome/where-you-work/ | regular.user |
@@ -197,7 +218,7 @@ Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 | About you | /welcome/about-you/ | regular.user |
 | Check your profile | /welcome/check/ | regular.user |
 | Home with setting up left | / | regular.user2 after Finish later |
-| Invitation | /join/mailbox/ → Chloé Martin's page | nobody |
+| Invitation | Chloé Martin's email in Mailpit → its link | nobody |
 | Your identity | /account-center/identity/ | regular.user |
 | Manage an organisation | /manage/organizations/ | regular.user |
 | GFZ people | /manage/organizations/ → GFZ | regular.user |
@@ -209,15 +230,13 @@ Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 | Model | Owns | Feature |
 |---|---|---|
 | `Onboarding` | One per person: route, done and skipped steps, completed | 2 |
-| `EmailCode` | Codes for joining and for confirming another email | 1 (replaced by allauth's codes) |
-| `LinkedAccount` | ORCID, institution and GitHub links | 1 and 5 (allauth's `SocialAccount` in the rebuild) |
 | `ProfileClaim` | A name-only claim waiting for review, and the record of every join | 3 |
 | `OrganizationRequest` | A request to manage an organisation | 7 |
 | `Invitation` | An invitation to a credited profile and its answer | 6 |
 
 Existing models used as they are: `Person`, `Organization`, `Affiliation` (its `type` holds
 pending, member, admin and owner), `ContributorIdentifier`, `Contribution`, allauth's
-`EmailAddress`.
+`EmailAddress` and `SocialAccount`. Signing in stores nothing outside allauth.
 
 ## Decisions and design rules
 
@@ -226,8 +245,10 @@ From the issue, made on my own while building:
 - Only the name is required. A portal that publishes DOIs can't credit a person without one, and
   everything else improves the record but doesn't block it.
 - ORCID is the recommended way in, never the only one. Not every contributor has an iD.
-- The email is confirmed before the account exists, so a profile credited to that email can be
-  joined safely.
+- Authentication is allauth's alone: its pages, its codes, its providers. FairDM changes it
+  only through settings, forms, templates and adapters.
+- The email is confirmed with allauth's code before the account can be used, so a profile
+  credited to that email can be taken over safely.
 - A strong match (ORCID iD or a confirmed email) joins at once. A name match always goes to a
   person, with the claimant's note.
 - An affiliation is confirmed by an email at the organisation's domain, from ROR's domain list.
@@ -239,17 +260,16 @@ From the issue, made on my own while building:
 
 | What | How the prototype fakes it | Feature that does it properly |
 |---|---|---|
-| ORCID sign-in | A stand-in authorise page with four made-up records | 1 (allauth's ORCID provider, which the repo already configures) |
-| Institution sign-in | A dialog that picks one of three institutions | 5 (SAML through eduGAIN, or left out) |
-| GitHub sign-in | A dialog that takes a username | 5 (allauth's GitHub provider) |
-| Sending email | Every email is listed at /join/mailbox/ and codes show on the page | 1 and 6 |
+| ORCID sign-in | allauth's test provider (`dummy`), its page styled as ORCID's, signing in as one of four made-up records | 1 (allauth's ORCID provider with credentials, which the repo already configures) |
+| Institution sign-in, GitHub | Not shown: they appear in the list once a portal turns the allauth providers on | 5 (allauth's SAML and GitHub providers) |
+| Sending email | Sent for real, to Mailpit | 1 and 6 (the portal's own mail server) |
 | Telling a claimant the outcome | Not sent | 3 and 8 |
 | Withholding a name in published DOIs | Only the portal's pages change | 8 |
 
 ## What it replaces
 
-- The allauth sign-up page at `account-center/signup/`, which asks for an email and password
-  only. Nothing is dropped.
+- Nothing in allauth's sign-up: it stays, with the code confirmation turned on and the adapters
+  above.
 - The token claim pages in `fairdm/contrib/contributors/views/claiming.py`. An invitation
   replaces the claim token. The views and their templates go; the service stays and gains the
   name-match path.

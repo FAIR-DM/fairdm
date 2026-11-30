@@ -7,10 +7,10 @@ from django.shortcuts import redirect
 
 ALLOWED_PREFIXES = (
     "/welcome/",
-    "/join/",
     "/invitation/",
     "/organizations/find/",
-    "/account-center/logout/",
+    # allauth's own pages: confirming an email, linking ORCID, adding emails, signing out.
+    "/account-center/",
     "/static/",
     "/media/",
     "/__reload__/",

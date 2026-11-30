@@ -83,6 +83,19 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
             "name": getattr(sociallogin.user, "name", ""),
         }
 
+    def orcid_id(self, sociallogin):
+        """The ORCID iD a social login proves, or None when it is not an ORCID sign-in.
+
+        Args:
+            sociallogin: The social login being processed.
+
+        Returns:
+            The ORCID iD, or None.
+        """
+        if is_provider("orcid", sociallogin):
+            return sociallogin.account.uid
+        return None
+
     def get_db_user_by_orcid(self, orcid_id):
         """Find the profile that holds an ORCID iD.
 
@@ -100,8 +113,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
     def pre_social_login(self, request, sociallogin):
         """Claim an unclaimed profile that already holds the signing-in ORCID iD."""
-        if is_provider("orcid", sociallogin):
-            orcid_id = sociallogin.account.uid
+        orcid_id = self.orcid_id(sociallogin)
+        if orcid_id:
             existing_user = self.get_db_user_by_orcid(orcid_id)
             # An identifier row can be written by an administrator or an import, so it does not prove
             # identity: a claimed account is left to allauth's normal flow.
@@ -122,8 +135,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
     def save_user(self, request, sociallogin, form=None):
         """Adopt an unclaimed profile holding the ORCID iD, or create a new user and attach the iD."""
-        if is_provider("orcid", sociallogin):
-            orcid_id = sociallogin.account.uid
+        orcid_id = self.orcid_id(sociallogin)
+        if orcid_id:
             existing_user = self.get_db_user_by_orcid(orcid_id)
             # As in pre_social_login, only an unclaimed profile is adopted. A claimed one is left alone
             # and signup proceeds as a new account.

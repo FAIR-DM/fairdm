@@ -63,7 +63,7 @@
     <c-card border>
       <c-card.body>
         <p><strong>Nothing in the portal is credited to you yet.</strong></p>
-        <p class="ob-muted">We looked for your {% if person.linked_accounts.all %}ORCID iD, {% endif %}email{% if person.alternative_names %}, your name and the other names you gave{% else %} and your name{% endif %}.</p>
+        <p class="ob-muted">We looked for your {% if orcid %}ORCID iD, {% endif %}email{% if person.alternative_names %}, your name and the other names you gave{% else %} and your name{% endif %}.</p>
         <p class="ob-muted ob-small">If you link your ORCID iD or add a work email in the next steps, we'll look again. Credits found later appear on your home page.</p>
       </c-card.body>
     </c-card>

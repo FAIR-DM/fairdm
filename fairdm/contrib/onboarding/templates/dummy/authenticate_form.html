@@ -1,0 +1,40 @@
+{% extends "mvp/base.html" %}
+{% load static onboarding %}
+{% comment %}
+  FAKED: replaces the page of allauth's test provider ("dummy") so it looks like ORCID's
+  authorisation page. The form posts to allauth, which completes the sign-in exactly as it would
+  for ORCID. With ORCID credentials the real provider is used and this page is never shown.
+{% endcomment %}
+{% block title %}Sign in to ORCID{% endblock title %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block app %}
+  {% orcid_test_records as records %}
+  <div class="ob-orcid-page">
+    <p class="ob-prototype" style="max-width:28rem;width:100%;color:#222">this page stands in for ORCID's, through allauth's test sign-in. A portal sends you to orcid.org, you sign in there, and ORCID sends back your iD, your public name and your public employments. Pick one of the made-up ORCID records below.</p>
+    <div class="ob-orcid-card">
+      <div class="ob-orcid-brand"><c-icons.orcid /> ORCID</div>
+      <h1 style="font-size:1.2rem;font-weight:700;margin:0">{{ page_config.brand.text|default:"FairDM" }} is asking for access to your ORCID record</h1>
+      <form method="post" action="{{ action_url }}" class="ob-stack">
+        {% csrf_token %}
+        <fieldset class="ob-orcid-people">
+          <legend style="font-weight:600;margin-bottom:.4rem">Sign in as</legend>
+          {% for r in records %}
+            <label><input type="radio" name="id" value="{{ r.number }}" {% if forloop.first %}checked{% endif %}>
+              <span><strong>{{ r.given }} {{ r.family }}</strong><br><span style="font-size:.8rem;color:#555">https://orcid.org/{{ r.orcid }} · {{ r.note }}</span></span></label>
+          {% endfor %}
+        </fieldset>
+        <div>
+          <p style="font-weight:600;margin:0 0 .3rem">It will be able to</p>
+          <ul class="ob-orcid-scope">
+            <li>Get your ORCID iD</li>
+            <li>Read your public name, other names and employments</li>
+          </ul>
+          <p style="font-size:.8rem;color:#555;margin:.4rem 0 0">ORCID never shares your email or password.</p>
+        </div>
+        <button type="submit" class="ob-orcid-btn">Authorize access</button>
+        <button type="submit" form="cancel-form" class="ob-orcid-btn ob-orcid-btn--ghost">Deny</button>
+      </form>
+      <form id="cancel-form" method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="cancel"></form>
+    </div>
+  </div>
+{% endblock app %}
