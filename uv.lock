@@ -1438,7 +1438,7 @@ wheels = [
 
 [[package]]
 name = "django-mvp"
-version = "0.41.0"
+version = "0.41.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "coloraide" },
@@ -1458,9 +1458,9 @@ dependencies = [
     { name = "modelsearch" },
     { name = "tinycss2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/90/e0/a23ae3e3471075a7bc851fcfe231a352381237140321afda1ad789dc8c10/django_mvp-0.41.0.tar.gz", hash = "sha256:f8934b59b61e2c8b271e1211d41bd4043826698c1fe85571aa0d0215ddc44142", size = 413852, upload-time = "2026-11-28T23:54:31.132Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/85/db04f0f9acbe4bf6e8de1181fcf027f5bf630837f1ab86a967856fea097c/django_mvp-0.41.1.tar.gz", hash = "sha256:ae9fc325de3f68c339ad6acd10c8460b64bf9fe87a0131809c4341ffbf04ab1c", size = 413859, upload-time = "2026-11-30T00:01:01.082Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/c8/e88c718825d6fa6d88989ec03721d222cb4ccba883136fe70e19840fe89b/django_mvp-0.41.0-py3-none-any.whl", hash = "sha256:1f0927bb19f430f286b93392be0896b772c27179122f05cd22f486774dddeb31", size = 492612, upload-time = "2026-11-28T23:54:29.726Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/76/535e1ad5e0441142400e75948ceb8b8287882dfc5c2c3f51c8f856220ded/django_mvp-0.41.1-py3-none-any.whl", hash = "sha256:ead21bf339ce066318fa2d6ac1a50b88482010ef6f6898d4165d572b3a87c1be", size = 492617, upload-time = "2026-11-30T00:00:59.634Z" },
 ]
 
 [[package]]
