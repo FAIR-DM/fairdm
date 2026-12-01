@@ -1,0 +1,85 @@
+# Tasks: Add, end and remove the organisations you work at, with ROR
+
+**Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
+[decisions.md](decisions.md)
+
+**Tests first**: test tasks come first and each is seen to fail for the right reason before the
+code that makes it pass is written. Wording and appearance get no tests.
+
+**How tests run**: from the worktree's own virtual environment against the shared test PostGIS
+(`. ../fairdm-045-env.sh; .venv/bin/python -m pytest tests/test_contrib/test_onboarding -n0`).
+
+**Standards in every task**: no leading-underscore names, line length 88, no compatibility
+aliases, Cotton components and never `{% include %}`, a Google-style docstring on every new
+public name, no test of text content or design preferences, translatable strings.
+
+**Format**: `[ID] [Story] Description`.
+
+## Phase 1: User Story 1 — A person adds an organization they work at (P1)
+
+### Group 1
+
+- [ ] T001 [US1] Tests: the registries' new parts in
+  `tests/test_contrib/test_contributors/test_services/test_registries.py` and the whole of
+  `test_affiliating.py`, as plan.md "Tests" lists them. They fail because the code does not exist.
+- [ ] T002 [US1] `Affiliation.department` and its migration, the control room's inline listing it,
+  `Ror.data`, `domains`, city and country on a ROR record, `Ror.profile` filling the organization's
+  place and `synced_data`, and the start, end and department of an ORCID employment.
+- [ ] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with `managers_of`,
+  `organization_domains`, `has_confirmed_email_at`, `create_organization`, `organization_from_ror`,
+  `affiliate`, `end_affiliation`, `remove_affiliation`, `make_primary` and `AffiliationRefused`.
+  The new tests go green and `makemigrations --check` is clean.
+
+### Group 2
+
+- [ ] T004 [US1] Tests: the Contributors tab's steps render as before, and the results component
+  draws a ROR group, the heading inputs and the plus icon when they are given
+  (`test_contributors/test_plugins/`); `test_onboarding/test_picker.py`. They fail because the
+  inputs and `picker.py` do not exist.
+- [ ] T005 [US1] The optional `icon` on `pick.html` and the optional `orcid_label`, `theirs_label`,
+  `pick_icon` and `ror` on `affiliation_results.html`.
+- [ ] T006 [US1] `fairdm/contrib/onboarding/picker.py`: the picker's results for a person and a
+  query. The tests go green.
+
+### Group 3
+
+- [ ] T007 [US1] Tests: `test_forms.py` for `AffiliationDetailsForm`, and the adding part of
+  `test_affiliations_view.py` (each source, the type of the affiliation, primary rules, the refused
+  form shown in place, ROR unavailable on a pick). They fail because the code does not exist.
+- [ ] T008 [US1] `AffiliationDetailsForm`, `AffiliationsStepView` with the page, `stage=results`,
+  `stage=search`, `stage=details` and the `add` action, the `affiliations` URL, and the step added
+  to `STEPS` second. Step numbers in the existing tests are updated.
+- [ ] T009 [US1] The page and the two components ported: `welcome/affiliations.html`,
+  `cotton/onboarding/affiliation_search.html`, `cotton/onboarding/affiliation_details.html`, and
+  the rules `onboarding.css` still lacks. The tests go green.
+
+### Group 4
+
+- [ ] T010 [US1] Tests: `independent` and continue in `test_affiliations_view.py`, the model field
+  in `test_models.py`. They fail because the code does not exist.
+- [ ] T011 [US1] `Onboarding.independent` and its migration, the `independent` and `continue`
+  actions, and adding an organization clearing the answer. The tests go green.
+
+## Phase 2: User Story 2 — A person keeps their organizations up to date (P2)
+
+### Group 5
+
+- [ ] T012 [US2] Tests: the list (order, primary marked, the menu items for each state), the
+  `primary`, `ended` and `remove` actions, the owner refusal, and another person's affiliation
+  returning 404, in `test_affiliations_view.py`. They fail because the actions do not exist.
+- [ ] T013 [US2] The person's organizations as contributor rows with the menu on the page, and the
+  three actions on the view. The tests go green.
+
+## Phase 3: Reaching the step again, the confirm page and the documentation (US1, US2)
+
+### Group 6
+
+- [ ] T014 [US1] Tests: `?next=profile` returns to the editing page, a person who has finished
+  setting up returns there, the editing page's notice links to the step, and the confirm page lists
+  the organizations. They fail because none of it exists.
+- [ ] T015 [US1] The `profile` return in `StepView`, the notice and link in the editing page's
+  template, and the "Where you work" line in `welcome/confirm.html`. The tests go green.
+- [ ] T016 [US1] Documentation: `docs/users/set-up-your-profile.md`,
+  `docs/developers/reference/onboarding-steps.md`, a developer reference page for the affiliation
+  service, the `CHANGELOG.md` entry, and the last sentence of specification 020's FR-010.
+- [ ] T017 [US1] The delivered screens match the prototype's look where a reader sees a difference.

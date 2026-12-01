@@ -25,6 +25,39 @@ library is missing there.
 | A partial date can be checked against today and compared with another | django-mvp-forms 0.11 `PartialDateField.limit` and `PartialDateField.span` | Holds. `span("2020-03")` gives 1 to 31 March 2020 and `span("2020")` the whole year, which is what FR-006's comparison at each date's precision uses. |
 | Request to join on an organization's page does nothing yet | `contributors/overview/organization.html`, drawn with `c-actions.pending` | Holds. Nobody can add their own affiliation on `main`. |
 
+## Planning notes answered
+
+| Note | Adopted? | Reason |
+|---|---|---|
+| The prototype's step, form and helpers are the design | Adopted for the screens, **not adopted for the code** | The prototype's faked ORCID records, its own ROR client and its department kept in `person.config` are replaced by `Orcid`, `Ror` and a field on `Affiliation` |
+| Port the page and the two partials | Adopted | The page stays a template. The two partials become Cotton components, because the standard is components and never `{% include %}` |
+| The prototype's changes to `affiliation_results.html` and `pick.html` | Adopted, as optional inputs | Every new input is optional, so the Contributors tab renders as before. Its own tests are the check |
+| CSS rules the step uses | Adopted | Only the rules `onboarding.css` still lacks are added |
+| Organization picker (portal plus ROR) | Adopted | Built here from the tab's own markup. FS-047 reads `picker.py` and the service, and the plan names it as the second use |
+| A partial date | Adopted as it is | `PartialDateField` and `PartialDateInput` from django-mvp-forms 0.11 |
+| A row with actions at the end | Adopted | `c-list` with `c-contributor.row` and its actions slot. This is the first feature to use them, as FS-044's research recorded |
+| Fields with a label, an asterisk and help text | Adopted | Crispy renders the form |
+| ORCID and ROR records | Adopted | `Orcid().affiliations` and `Ror`. No second client |
+| Duplication to remove | Adopted | `create_organization` and `organization_from_ror` in `services/affiliating.py` are the one place organizations are added |
+| No change to any other repository | Adopted | |
+| Reuse components first | Adopted | The only new components are the picker and the details step, both the tab's markup given a different page |
+| Required fields marked, no "(optional)", an em dash for empty, one card per step | Adopted | The step sits in the frame's one card |
+| Where the department is stored (D8) | Settled | `Affiliation.department`, a `CharField`. It is read from the affiliation, so it follows the one person at the one organization |
+| Where ROR's domains are kept | Settled | In the organization's `synced_data`, which a sync from ROR already fills with the raw record that carries `domains`. An organization without them is fetched once and the record stored |
+| Reading the start date and department from ORCID (D11) | Settled | `Orcid.affiliations_from` reads `start-date` and `department-name` from the same entry it reads the end date from, and returns them with the row |
+| The `independent` answer (D10) | Settled | `Onboarding.independent`, a boolean on the record FS-044 built |
+
+## What the build rests on, checked
+
+| Assumption | Where | Result |
+|---|---|---|
+| The ROR v2 record has `domains` | `tests/test_contrib/test_contributors/recorded/ror-record.json` and `ror-search.json` | Holds. `Ror.record_of` does not read it yet |
+| ORCID gives a start date and `department-name` in each employment summary | ORCID's public API schema. The recorded activities answer holds neither, so the build adds them to its test data | Holds in the schema. `Orcid.affiliations_from` reads only the end date |
+| An organization has a `parent` | `Organization.parent` in `models.py` | Holds. D3 reads it |
+| A person's confirmed addresses are allauth `EmailAddress` rows with `verified=True` | allauth, used by the account centre | Holds |
+| Another person's affiliation cannot be reached by guessing its key | Each action filters `person=request.user` | Built as FR-015 |
+| `StepView` follows `?next=confirm` only | `RETURN_PARAM` and `RETURN_VALUE` in `views.py` | Holds. The plan adds one more value, `profile` |
+
 ## The prototype read
 
 `AffiliationsStep` in the prototype's `fairdm/contrib/onboarding/views.py` was read in full, with
