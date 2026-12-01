@@ -249,3 +249,54 @@ class TestSomebodyElsesAffiliation:
 
         theirs.refresh_from_db()
         assert (theirs.end_date, theirs.is_primary) == (None, False)
+
+
+class TestCreateOrganizationDetails:
+    def create(self, person, **given):
+        arguments = {"department": "", "start": "", "end": "", "primary": False}
+        return Affiliating(person).create_organization(
+            "Open Lab", "nonprofit", "Potsdam", **arguments | given
+        )
+
+    def test_the_owner_affiliation_keeps_the_department_and_start(self, somebody):
+        organization = self.create(somebody, department="Data", start="2018-03")
+
+        (owner,) = organization.affiliations.owners()
+        assert owner.department == "Data"
+        assert str(owner.start_date) == "2018-03"
+
+    def test_the_first_current_affiliation_is_primary(self, somebody):
+        organization = self.create(somebody)
+
+        assert organization.affiliations.get(person=somebody).is_primary is True
+
+    def test_a_later_one_is_primary_only_when_asked_and_then_the_only_one(
+        self, somebody
+    ):
+        first = self.create(somebody)
+        second = Affiliating(somebody).create_organization(
+            "Second Lab",
+            "other",
+            "",
+            department="",
+            start="",
+            end="",
+            primary=False,
+        )
+        third = Affiliating(somebody).create_organization(
+            "Third Lab", "other", "", department="", start="", end="", primary=True
+        )
+
+        primaries = list(somebody.affiliations.filter(is_primary=True))
+        assert [a.organization for a in primaries] == [third]
+        assert first.affiliations.get(person=somebody).is_primary is False
+        assert second.affiliations.get(person=somebody).is_primary is False
+
+    def test_an_end_date_is_refused_and_nothing_is_made(self, somebody):
+        before = Organization.objects.count()
+
+        with pytest.raises(AffiliationRefused):
+            self.create(somebody, end="2020")
+
+        assert Organization.objects.count() == before
+        assert not somebody.affiliations.exists()
