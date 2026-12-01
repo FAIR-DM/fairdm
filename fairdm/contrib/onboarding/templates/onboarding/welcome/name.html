@@ -40,7 +40,7 @@
     <div class="ob-preview" aria-live="polite">
       <dl>
         <dt>{% trans "In a citation" %}</dt>
-        <dd><strong x-text="cited() || '…'"></strong> (2026). <em>{% trans "Your dataset" %}</em>. {{ portal }}. https://doi.org/10.xxxx/…</dd>
+        <dd><strong x-text="cited() || '…'"></strong> ({% now "Y" %}). <em>{% trans "Your dataset" %}</em>. {{ portal }}. https://doi.org/10.xxxx/…</dd>
         <dt>{% trans "On the portal" %}</dt>
         <dd x-text="shown() || '…'"></dd>
       </dl>

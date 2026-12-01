@@ -75,7 +75,7 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
-| `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string |
+| `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string. It allows ten rows and refuses a post of more |
 | `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
 | `AboutForm` | A model form on `Person` with the profile image and the biography (up to 1500 characters) |
 | `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |

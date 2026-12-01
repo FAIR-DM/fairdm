@@ -219,6 +219,7 @@ OtherNameFormSet = formset_factory(
     extra=0,
     can_delete=True,
     max_num=MAX_OTHER_NAMES,
+    validate_max=True,
 )
 
 
