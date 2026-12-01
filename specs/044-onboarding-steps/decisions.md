@@ -19,6 +19,8 @@ the new home page panel like any other.
 **Why.** It is the issue's own list, the prototype's feature 2, and the build order agreed on
 2026-12-01 in the prototype's hand-over.
 
+**ADR:** none — a reading of the issue for this feature, nothing downstream inherits it
+
 ## D1. Steps whose work is not yet delivered are not listed
 
 **Ambiguity.** The issue says six steps, but three belong to later work and the build order puts
@@ -29,6 +31,8 @@ is installed, so this feature alone shows three steps.
 
 **Why.** A placeholder step would be a screen neither the prototype nor `main` has. Listing only
 delivered steps needs none, and each later piece goes in at its fixed place.
+
+**ADR:** none — follows from the tuple of steps recorded in the ADR on that tuple
 
 ## D2. Who is held at the name step
 
@@ -44,6 +48,8 @@ are untouched.
 accounts that cannot be credited. `createsuperuser` makes nameless accounts too, and holding an
 operator would get in the way of running the portal. The prototype exempts them as well.
 
+**ADR:** docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md
+
 ## D3. Starting setting up before joining sends people there
 
 **Ambiguity.** Sending a new account to the steps on sign-up belongs to issue 789, which depends on
@@ -53,6 +59,8 @@ this feature.
 held at the name step.
 
 **Why.** Keeps this feature usable on its own without taking 789's adapter work.
+
+**ADR:** none — local to this feature's start of setting up
 
 ## D4. Confirming needs only the name
 
@@ -64,12 +72,16 @@ neither done nor skipped.
 **Why.** The issue says only the name is required and every other step can be skipped. A step the
 person never opened is no different from one they skipped.
 
+**ADR:** none — local to this feature's confirm step
+
 ## D5. Confirming does not change visibility
 
 **Chosen.** Confirming records setting up as finished and nothing else.
 
 **Why.** The prototype's success message says the profile "is live" but its code changes nothing
 about visibility. Changing visibility would be a new rule nobody agreed.
+
+**ADR:** none — a statement that nothing changes, so there is nothing to inherit
 
 ## D6. The home page panel gets its own place
 
@@ -83,6 +95,8 @@ the same pull request as the build.
 **Why.** Both panels then have their own place and a portal that already filled `getting_started`
 is not moved.
 
+**ADR:** none — superseded in detail by the place's ADR, the panel is local to the dashboard page
+
 ## D7. What the panel lists
 
 **Chosen.** The parts that make a person citable, and confirming: with this feature alone, the
@@ -90,6 +104,8 @@ name and confirming. Where you work and the ORCID iD are added by their own work
 listed. The "in review" note comes with issue 790.
 
 **Why.** It is the prototype's task list, with each sibling's item left to the sibling.
+
+**ADR:** none — what one panel lists is local to the feature
 
 ## D8. Links stored before this feature
 
@@ -101,6 +117,8 @@ the third.
 stored link silently would lose data the person did not remove, and the issue's rule is that a
 link is an `https://` address.
 
+**ADR:** none — local to how stored links are shown on one step
+
 ## D9. No menu entries for the steps
 
 **Chosen.** The steps get no menu entry. The way back is the home page panel.
@@ -108,12 +126,16 @@ link is an `https://` address.
 **Why.** The prototype adds none for them: its menu entries are for managing an organisation,
 reviewing requests and "Your identity", which belong to issues 787, 788 and 786.
 
+**ADR:** none — a choice not to add something
+
 ## D10. The profile edit page is not changed
 
 **Chosen.** Its rules for links and other names stay as they are.
 
 **Why.** Not asked for, and outside the issue. The difference between the two (one accepts
 `http://`) is noted as an open risk.
+
+**ADR:** none — a choice not to change a page
 
 ## D11. The steps this feature delivers are a tuple, in the agreed order
 
@@ -128,6 +150,8 @@ each of the others adds its step to the tuple at its place in that order.
 registration mechanism for three entries, with no second user of it in main yet, would be more
 machinery than a tuple the next feature edits.
 
+**ADR:** docs/adr/0050-the-steps-of-setting-up-are-a-tuple.md
+
 ## D12. The record keeps only what this feature needs
 
 **Chosen.** `Onboarding` holds the person, when setting up started and was confirmed, the steps
@@ -137,6 +161,8 @@ organisation" and "finish later" fields are left out.
 **Why.** The route is recorded by the sign-up work (issue 789), "no organisation" belongs to the
 organisations step (issue 785), and finishing later is a redirect that changes nothing about the
 person's progress.
+
+**ADR:** none — the record's fields are a model detail of this feature
 
 ## D13. The panel's place is a direct child of the dashboard's body
 
@@ -154,12 +180,16 @@ its position at each width.
 **Why.** One copy of the panel, no wrapper, and a portal that replaces or empties the place
 removes it at every width because there is only one.
 
+**ADR:** docs/adr/0051-the-setting-up-place-holds-one-element.md
+
 ## D14. Confirming sets one timestamp
 
 **Chosen.** Confirming sets `completed` and nothing else. The confirm step is not recorded as
 "done" separately, and what is left on the home page reads `completed`.
 
 **Why.** There is one fact, when the person confirmed. A second flag for the same fact can drift.
+
+**ADR:** none — a field of one model
 
 ## D15. A step returns to confirm by a fixed value
 
@@ -169,6 +199,8 @@ saves and goes to the confirm step instead of the next step.
 **Why.** An open redirect is not wanted and the only place a person can come back to is the
 confirm step.
 
+**ADR:** none — local to the steps' own return address
+
 ## D16. The message on confirming says setting up is finished
 
 **Chosen.** The success message says that setting up is finished. It does not say the profile is
@@ -176,6 +208,8 @@ confirm step.
 
 **Why.** Confirming changes nothing about who can see the profile (D5), and a message that said
 otherwise would be wrong.
+
+**ADR:** none — wording of one message
 
 ## D17. "Has a name" means the name step is saved
 
@@ -193,6 +227,8 @@ page the hold sends straight back. The consequence, that a state-changing record
 of a step address, follows from the approved clarification that opening the steps starts setting
 up. It is recorded here for veto.
 
+**ADR:** docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md
+
 ## D18. Group 2's tests are updated where the about step changes what they assert
 
 **Decision.** Two tests written for the name step alone now describe two steps. After saving the
@@ -205,9 +241,7 @@ still where the last step goes.
 
 **Revisit if.** A step is added between the name and the about step.
 
-**ADR:** the name step's next address is read from `STEPS`, so adding a step changes where it
-goes and the number of steps shown.
-
+**ADR:** none — a test update that follows from adding a step
 
 ## D19. Group 2 and 3's tests are updated where the confirm step changes what they assert
 
@@ -222,8 +256,7 @@ not change, the answer to it did.
 
 **Revisit if.** A step is added after the confirm step.
 
-**ADR:** the step after the last step of `STEPS` is the confirm step, and the home page is reached
-only by confirming or by Finish later.
+**ADR:** none — a test update that follows from adding a step
 
 ## D20. The setting-up entry is in the dashboard context only while something is left
 
@@ -237,8 +270,7 @@ would have changed it.
 
 **Revisit if.** A portal template needs to tell a missing key from `None`.
 
-**ADR:** the home view leaves `dash["setting_up"]` out of the context when a person has nothing
-left to set up.
+**ADR:** none — local to the dashboard's context for this panel
 
 ## D21. The page fixture of the dashboard places tests moves to module level
 
@@ -248,5 +280,4 @@ can use it. No assertion of an existing test changes.
 
 **Why.** Two classes need the same fixture and a copy would drift.
 
-**ADR:** the dashboard places tests share one fixture at module level.
-
+**ADR:** none — a test layout change
