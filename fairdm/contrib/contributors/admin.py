@@ -175,7 +175,7 @@ class AffiliationInline(admin.StackedInline):
 
     model = Affiliation
     form = AffiliationForm
-    fields = [("organization", "type", "is_primary")]
+    fields = [("organization", "type", "is_primary"), "department"]
     extra = 0
 
     def get_formset(self, request, obj=None, **kwargs):

@@ -604,6 +604,7 @@ class TestRorData:
         with pytest.raises(RegistryUnavailable):
             Ror().data(GFZ)
 
+    @pytest.mark.usefixtures("keeping_cache")
     def test_fetch_and_data_share_one_request(self, registry_network, recorded):
         registry_network.answer(ror_record_address(GFZ), recorded("ror-record"))
 
