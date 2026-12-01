@@ -41,16 +41,17 @@ the tab's steps as they are.
 | Organization search over name and other names | This repo: the tab's `affiliation_results` filters on `name__icontains`. Other names are added to its query (`alternative_names`) |
 | ROR search and record | This repo: `Ror` in `services/registries.py`. Gains `domains` and a raw fetch |
 | ORCID employments | This repo: `Orcid().affiliations`. Gains `start` and `department` |
-| ROR details onto an organization | This repo: `apply_ror_record` in `tasks.py` |
-| Organization by ROR ID | This repo: `Ror().known` and `Ror().profile` (`profile` gains the details) |
+| An organization made from a ROR record, with its names and place | This repo: `RORTransform().import_data` in `utils/transforms.py` |
+| Organization by ROR ID | This repo: `Ror().known` and `Ror().profile` (`profile` makes the new organization through `import_data`) |
+| Who owns an organization | This repo: `AffiliationQuerySet.owners()`, with `managers()` added beside it |
 | Partial dates, limits and spans | An installed package: django-mvp-forms `PartialDateField` |
 | The list of rows with a menu | This repo: `c-list`, `c-contributor.row` with its actions slot, `c-mvp.dropdown` |
 | A picker's rows and foot | This repo: `c-contributor.tab.pick`, `.affiliation-results`, `.foot` |
 | Confirmed emails | An installed package: allauth `EmailAddress` |
 | The frame, `StepView`, the `?next=` return, `Onboarding.mark` | This repo, specification 044 |
 | Wording of a department | New code: one `CharField` on `Affiliation` |
-| The service that adds an organization and makes its owner | New code, once, here |
-| Who the managers are, which domains count | New code in the same service module |
+| The class that adds an organization, makes its owner and changes a person's affiliations | New code, once, here, shaped like `Crediting` |
+| Which domains count for an organization | New code: `Organization.domains()` |
 
 ## Modules
 
@@ -59,46 +60,56 @@ the tab's steps as they are.
 `Affiliation.department`: a `CharField(max_length=255, blank=True)` with `verbose_name` and
 `help_text` ("The department or group, for this organization only"). It answers D8 and FR-010. One
 migration, `0030_affiliation_department`, adds it. The control room's affiliation inline lists it.
-No data migration: the prototype's `config["departments"]` was never on `main`.
+`department` and `independent` are unindexed: no query filters or orders on them. No data migration: the prototype's `config["departments"]` was never on `main`.
 
 ### `fairdm/contrib/contributors/services/registries.py`
 
-- `Ror.record_of` adds `domains` (ROR's `domains`, lower case, `[]` when it has none) and `city` and
-  `country` strings to the record it returns. Callers that read `id`, `shown_id`, `name` and
-  `detail` are unchanged.
-- `Ror.data(identifier)` returns the raw ROR record, or None, so a record can be applied to an
-  organization. `Ror.fetch` is written on top of it.
-- `Ror.profile(record)` fills the organization it creates from the raw record: its place through
-  `apply_ror_record`, and the raw record into `synced_data`, which carries `domains`. Existing
-  callers get a better organization and no change of behaviour.
+- `Ror.record_of` adds `domains` (ROR's `domains`, lower case, `[]` when it has none). Callers
+  that read `id`, `shown_id`, `name` and `detail` are unchanged.
+- `Ror.data(identifier)` returns the raw ROR record, or None. `Ror.fetch` is written on top of it.
+- `Ror.profile(record)` makes a new organization with `RORTransform().import_data(...)` on the raw
+  record, which sets the display name, the aliases and acronyms (so a search by another name finds
+  it), the place, the links, the ROR identifier and `synced_data` with its `domains`. It no longer
+  builds the organization by hand. Existing callers get a fuller organization and the same
+  get-or-create behaviour: it still finds the organization the portal holds under the ID first.
 - `Orcid.affiliations_from` and `Orcid.affiliations` also return `start` (the start date as a
   partial date string, empty when absent), `end` (the end date likewise) and `department`
   (ORCID's `department-name`). The three keys are added to each row, so readers of `name`, `ror` and
   `current` are unchanged.
 
-### `fairdm/contrib/contributors/services/affiliating.py` (new)
+### Managers, domains and the service
 
-The one place that adds organizations and affiliations. Used by the step now and by FS-047 later.
+- `AffiliationQuerySet.managers()` in `managers.py`, next to `owners()`: the current owner and
+  administrator affiliations. The caller leaves out the person adding (D2).
+- `Organization.domains()`: ROR's domains for the organization, from `synced_data["domains"]`. An
+  organization that holds a ROR ID and has none fetches its record once and stores it. When ROR
+  cannot be asked it returns no domains and stores nothing. Only an organization that holds no ROR
+  ID takes its parent's (D3). A ROR ID whose record lists no domains does not.
+- `fairdm/contrib/contributors/services/affiliating.py` (new): `class Affiliating`, shaped like
+  `Crediting` and built on a person. It is the one place a person's affiliations are changed, used
+  by the step now and by FS-047 later. `AffiliationRefused`, whose message is the sentence the person
+  reads, sits beside it.
 
-| Name | What it does |
+| Method | What it does |
 |---|---|
-| `managers_of(organization, excluding=None)` | The owner and administrator affiliations that have not ended, other than `excluding`'s |
-| `organization_domains(organization)` | ROR's domains for the organization: from `synced_data["domains"]`, else fetched once and stored, else its parent's. Empty when there are none |
-| `has_confirmed_email_at(person, organization)` | True when one of the person's confirmed allauth addresses is at one of the domains, exactly or as a subdomain |
-| `create_organization(name, kind, city, owner)` | Creates the organization and the owner's affiliation of owner type, in one transaction. Returns the organization |
-| `organization_from_ror(record)` | The portal's organization for a ROR ID, or a new one with ROR's details. Never a second copy. Raises `RegistryUnavailable` when ROR cannot be asked |
-| `affiliate(person, organization, *, department, start, end, primary)` | Creates the person's affiliation, of member type when `has_confirmed_email_at` or when there are no managers, else pending. Makes it primary when the person has no current affiliation or `primary` is set and it has not ended. Updates the existing affiliation when the person already has one to that organization (adding again with an Until, D7) |
-| `end_affiliation(affiliation)` | Sets Until to the current year and clears primary. Raises `AffiliationRefused` for owner type |
-| `remove_affiliation(affiliation)` | Deletes it. Raises `AffiliationRefused` for owner type |
+| `has_confirmed_email_at(organization)` | True when one of the person's verified allauth addresses is at one of `organization.domains()`, exactly or as a subdomain, compared in lower case on the whole host |
+| `create_organization(name, kind, city)` | Creates the organization and the person's affiliation of owner type, in one transaction. Returns the organization |
+| `affiliate(organization, *, department, start, end, primary)` | Creates the person's affiliation, of member type when `has_confirmed_email_at(organization)` or when `organization.affiliations.managers()` without the person is empty, else pending. Primary when the person has no current affiliation or `primary` is set, and never for one that has ended. Refuses with `AffiliationRefused` when the person already has an affiliation to the organization, whatever its type |
+| `end(affiliation)` | Sets Until to the current year and clears primary, making no other primary. `AffiliationRefused` for owner type |
+| `remove(affiliation)` | Deletes it. `AffiliationRefused` for owner type |
 | `make_primary(affiliation)` | Makes a current affiliation the only primary one |
-| `AffiliationRefused` | An exception whose message is the sentence the person reads |
+
+A ROR organization is added with `Ror().profile(Ror().fetch(ror_id))`: the ID posted is always
+fetched, so only ROR's own details ever reach a new organization, and `RegistryUnavailable` becomes
+FR-004's "try again". FS-047's way of adding an organization and making its owner is
+`create_organization` and that call.
 
 `AffiliationForm.save` in the Contributors forms keeps its own, older rule and is not changed here.
 
 ### `fairdm/contrib/contributors/templates/cotton/contributor/tab/`
 
 - `pick.html` gains an optional `icon` input (default `chevron-right`).
-- `affiliation_results.html` gains optional `orcid_label` and `theirs_label` (the group headings),
+- `affiliation_results.html` gains optional `orcid_label` (the ORCID group's heading),
   `pick_icon`, and a `ror` list drawn as a group after the portal's, each row marked New. All are
   absent when the tab draws it, so the tab renders as before.
 
@@ -107,24 +118,29 @@ The one place that adds organizations and affiliations. Used by the step now and
 - `steps.py`: `Step(key="affiliations", label="Where you work", url_name="onboarding:affiliations",
   skippable=False, citable=True)` goes second in `STEPS`, as `docs/developers/reference/onboarding-steps.md`
   names. `about` becomes step 3 and `confirm` step 4.
-- `models.py`: `Onboarding.independent`, a `BooleanField(default=False)` answering "I work at no
+- `models.py`: `Onboarding.independent`, a `BooleanField(default=False)` with a `verbose_name` and `help_text`, answering "I work at no
   organization" (D10), and its migration `0002_onboarding_independent`.
 - `forms.py`: `AffiliationDetailsForm`, fields `type` and `city` (only for an organization added by
   name), `department`, `start`, `end` (`PartialDateField` with `PartialDateInput`, limited to
   today, `clean` comparing `PartialDateField.span` at each date's precision, FR-006) and `main`
   (left out when the person has no current affiliation). Rendered with crispy: required fields
   with an asterisk, the rest explained in help text.
-- `picker.py` (new): `affiliation_results(person, query, here)` builds the picker's context: the
-  person's ORCID organizations they do not have, the portal's organizations they do not have
-  narrowed by name and other names, ROR's results the portal does not hold (three letters or more
-  typed; a ROR failure sets `ror_unavailable` and leaves the rest), and the add-by-name row. The
-  rows' addresses lead to `stage=details`.
+- `picker.py` (new): `affiliation_results(person, query, here)` builds the picker's context. The
+  person's ORCID iD is read through `Orcid().identifier_in`, and no ORCID group is offered when it
+  returns None. Its organizations the person does not have are listed first, each with the start,
+  end and department its record holds in its address, which `stage=details` hands to the form as
+  initial values. The portal's organizations start from `affiliation_choices(person)[1]`, narrowed by
+  name and other names, with the tab's held-ROR exclusion and its `PORTAL_RESULTS` cap, the ROR IDs
+  the portal holds looked up in one query. ROR's results the portal does not hold follow when three
+  letters or more are typed, after `count_search(person)`. A ROR failure, `SearchLimitReached`
+  included, sets `ror_unavailable` and leaves the rest. The add-by-name row comes last. The rows'
+  addresses lead to `stage=details`.
 - `views.py`: `AffiliationsStepView(StepView)` at `welcome/where-you-work/`.
   - `GET` with no stage draws the page. `stage=results`, `stage=search` and `stage=details` return
     the picker's parts for htmx.
   - `POST` actions `add`, `primary`, `ended`, `remove`, `independent` and `continue`. Each action
     on an affiliation looks it up with `person=request.user`, so another person's is a 404 (FR-015).
-  - `add` runs the form, then the service. Success redirects through `HX-Redirect`. A refused form
+  - `add` runs the form, then `Affiliating`. A ROR pick calls `Ror().profile(Ror().fetch(...))`. Success redirects through `HX-Redirect`. A refused form
     returns the details component with the entered values and 200.
   - `continue` with no affiliation and not `independent` shows the page again with a message and
     status 400. It marks the step done. Adding an organization sets `independent` to False.
@@ -168,20 +184,18 @@ All tests are in `tests/`, in the folders that mirror the code.
 - `test_contributors/test_services/test_registries.py`: ROR `domains`, `Ror.data`, `profile` with
   details, ORCID `start`, `end`, `department`, using the recorded answers already in
   `tests/test_contrib/test_contributors/recorded`.
-- `test_contributors/test_services/test_affiliating.py`: managers (current only), domains (own,
-  parent's, none), confirmed email exact and subdomain, unconfirmed and other-domain refused,
-  `create_organization` makes its owner, `organization_from_ror` never makes a second copy,
-  `affiliate` type rules, primary rules, update on a repeat, `end_affiliation`, `remove_affiliation`,
-  owner refusals, department kept.
+- `test_contributors/test_managers.py`: `managers()` counts current owners and administrators only.
+- `test_contributors/test_models.py`: `Organization.domains()` (own, the parent's only without a ROR ID, none, ROR unreachable stores nothing).
+- `test_contributors/test_services/test_affiliating.py`: confirmed email exact and subdomain, `user@evil-example.org` and `user@example.org.evil.net` refused against `example.org`, `User@Mail.Example.ORG` accepted against `Example.org` (the matcher is mutated to a bare `endswith` once and the first case seen to fail), unconfirmed refused, `create_organization` makes its owner, `affiliate` type rules, primary rules, a repeat refused and nothing changed, `end` and `remove` and `make_primary`, owner refusals, department kept.
+- `test_contributors/test_services/test_registries.py` also: `Ror.profile` twice for one ROR ID gives one organization, with its aliases and acronyms.
 - `test_contributors/test_plugins/`: the tab's steps unchanged, and the results component with
   `ror`, `orcid_label`, `pick_icon` set.
 - `test_onboarding/test_forms.py`: the details form's dates, future refused, Until before Since
   refused at each precision, same year accepted, type and city only for a new organization, `main`
   absent for a first affiliation.
-- `test_onboarding/test_picker.py`: groups, exclusions, ROR unavailable, ROR organization held under
-  its ID listed as the portal's, add-by-name row.
-- `test_onboarding/test_affiliations_view.py`: add from each source, the type of the new
-  affiliation, primary rules, refusals shown in place with entered values, `independent`, continue
+- `test_onboarding/test_picker.py`: groups, exclusions, ROR unavailable and past the search limit (the portal's organizations still listed), a ROR organization held under its ID listed as the portal's, a ROR organization found by one of its other names, a person with no valid ORCID iD getting no ORCID group, the add-by-name row.
+- `test_onboarding/test_views.py` (a class for the step): add from each source, the type of the new
+  affiliation, primary rules, the details of an ORCID pick starting with its dates and department, refusals shown in place with entered values, `independent`, continue
   refused, the actions and their refusals for the owner and for another person's affiliation, the
   return to the editing page and the confirm page.
 - `test_onboarding/test_models.py` and `test_views.py`: step numbers now run to four.

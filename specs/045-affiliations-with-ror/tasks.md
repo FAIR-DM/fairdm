@@ -21,22 +21,23 @@ public name, no test of text content or design preferences, translatable strings
 
 - [ ] T001 [US1] Tests: the registries' new parts in
   `tests/test_contrib/test_contributors/test_services/test_registries.py` and the whole of
-  `test_affiliating.py`, as plan.md "Tests" lists them. They fail because the code does not exist.
+  `test_affiliating.py`, `test_managers.py` and `test_models.py`, as plan.md "Tests" lists them. They fail because the code does not exist.
 - [ ] T002 [US1] `Affiliation.department` and its migration, the control room's inline listing it,
-  `Ror.data`, `domains`, city and country on a ROR record, `Ror.profile` filling the organization's
-  place and `synced_data`, and the start, end and department of an ORCID employment.
-- [ ] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with `managers_of`,
-  `organization_domains`, `has_confirmed_email_at`, `create_organization`, `organization_from_ror`,
-  `affiliate`, `end_affiliation`, `remove_affiliation`, `make_primary` and `AffiliationRefused`.
+  `Ror.data`, `domains` on a ROR record, `Ror.profile` making a new organization through
+  `RORTransform().import_data`, `AffiliationQuerySet.managers()`, `Organization.domains()`, and the
+  start, end and department of an ORCID employment.
+- [ ] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with the `Affiliating` class
+  (`has_confirmed_email_at`, `create_organization`, `affiliate`, `end`, `remove`, `make_primary`)
+  and `AffiliationRefused`.
   The new tests go green and `makemigrations --check` is clean.
 
 ### Group 2
 
 - [ ] T004 [US1] Tests: the Contributors tab's steps render as before, and the results component
   draws a ROR group, the heading inputs and the plus icon when they are given
-  (`test_contributors/test_plugins/`); `test_onboarding/test_picker.py`. They fail because the
+  (`test_contributors/test_plugins/`); `test_onboarding/test_picker.py`, which includes the details of an ORCID pick keeping its dates and department. They fail because the
   inputs and `picker.py` do not exist.
-- [ ] T005 [US1] The optional `icon` on `pick.html` and the optional `orcid_label`, `theirs_label`,
+- [ ] T005 [US1] The optional `icon` on `pick.html` and the optional `orcid_label`,
   `pick_icon` and `ror` on `affiliation_results.html`.
 - [ ] T006 [US1] `fairdm/contrib/onboarding/picker.py`: the picker's results for a person and a
   query. The tests go green.
@@ -44,7 +45,7 @@ public name, no test of text content or design preferences, translatable strings
 ### Group 3
 
 - [ ] T007 [US1] Tests: `test_forms.py` for `AffiliationDetailsForm`, and the adding part of
-  `test_affiliations_view.py` (each source, the type of the affiliation, primary rules, the refused
+  `test_views.py` (each source, the type of the affiliation, primary rules, the refused
   form shown in place, ROR unavailable on a pick). They fail because the code does not exist.
 - [ ] T008 [US1] `AffiliationDetailsForm`, `AffiliationsStepView` with the page, `stage=results`,
   `stage=search`, `stage=details` and the `add` action, the `affiliations` URL, and the step added
@@ -55,7 +56,7 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 4
 
-- [ ] T010 [US1] Tests: `independent` and continue in `test_affiliations_view.py`, the model field
+- [ ] T010 [US1] Tests: `independent` and continue in `test_views.py`, the model field
   in `test_models.py`. They fail because the code does not exist.
 - [ ] T011 [US1] `Onboarding.independent` and its migration, the `independent` and `continue`
   actions, and adding an organization clearing the answer. The tests go green.
@@ -66,7 +67,7 @@ public name, no test of text content or design preferences, translatable strings
 
 - [ ] T012 [US2] Tests: the list (order, primary marked, the menu items for each state), the
   `primary`, `ended` and `remove` actions, the owner refusal, and another person's affiliation
-  returning 404, in `test_affiliations_view.py`. They fail because the actions do not exist.
+  returning 404, in `test_views.py`. They fail because the actions do not exist.
 - [ ] T013 [US2] The person's organizations as contributor rows with the menu on the page, and the
   three actions on the view. The tests go green.
 

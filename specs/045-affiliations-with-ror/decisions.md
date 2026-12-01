@@ -90,8 +90,7 @@ without asking, as the prototype does.
 
 **Ambiguity.** The menu action asks for no date.
 
-**Chosen.** Until becomes the current year, as the prototype does. A more precise date can be
-given by adding the organization again with an Until, which updates the affiliation.
+**Chosen.** Until becomes the current year, as the prototype does.
 
 **Why.** A year is a valid partial date and is what most people would give. Asking for a date
 would add a form to a one-click action the prototype does not have.
@@ -140,3 +139,37 @@ the start date and department as well is part of the build.
 
 **Why.** ORCID records employments with partial dates and a department, which is why the dates are
 partial here. Retyping them would defeat the point of offering the record.
+
+## D12. Adding an organization the person already has is refused
+
+**Ambiguity.** D7 said a person could make an ended date more precise by adding the organization
+again, but the picker never offers an organization the person already has (FR-001), so no route on
+the step did it, and a repeat add would also have been a second way to end an owner affiliation.
+
+**Chosen.** D7 no longer says it. A request to add an organization the person already has is
+refused and changes nothing. A person who wants a more precise date removes the affiliation and
+adds the organization again, which the picker offers once it is gone.
+
+**Why.** The design review found that an update on a repeat add needed its own owner guard and
+served a route nobody could reach. Refusing the repeat removes the code and the hole, and the
+person can do everything they could do before.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D13. The design review's other findings, answered
+
+- The affiliation changes are one `Affiliating` class shaped like `Crediting`, with `managers()` on
+  `AffiliationQuerySet` and `domains()` on `Organization`, because the constitution puts functions
+  that share a subject on a class.
+- A ROR pick is added with `Ror().profile(Ror().fetch(...))`, never a second function, and the
+  posted ID is always fetched, so only ROR's own details reach a new organization.
+- `Ror.profile` makes the organization through `RORTransform().import_data`, which also keeps its
+  aliases and acronyms, so a search by another name finds it.
+- Only an organization with no ROR ID takes its parent's domains. When ROR cannot be asked, no
+  domains are stored and the affiliation is decided on the managers alone.
+- The picker counts the search against the person's limit before asking ROR, reads the ORCID iD
+  through `Orcid().identifier_in`, and carries an ORCID row's dates and department into the form.
+- The step's tests are a class in `test_views.py`, and `theirs_label` and the ROR city and country
+  are not built because nothing uses them.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

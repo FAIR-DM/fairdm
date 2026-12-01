@@ -94,8 +94,7 @@ After this feature:
   and no other is made primary in its place. The person chooses a new one from the menu. Recorded
   in `decisions.md` D6.
 - Q: Marking an affiliation ended asks for no date. What is recorded? → A: The current year as
-  Until, which the person can make more precise by adding the organization again. Recorded in
-  `decisions.md` D7.
+  Until. Recorded in `decisions.md` D7.
 - Q: Where is the department kept? → A: With the affiliation, for that person and organization
   only. It is not an organization in the portal. Recorded in `decisions.md` D8.
 - Q: How does a person reach the step after setting up? → A: Their editing page says where their
