@@ -155,6 +155,25 @@ class TestNameStepSaves:
         assert nameless.name == "Plato"
         assert nameless.onboarding.single_name is True
 
+    def test_eleven_other_names_are_refused_and_nothing_is_stored(
+        self, client, nameless
+    ):
+        rows = {"others-TOTAL_FORMS": "11"}
+        for number in range(11):
+            rows[f"others-{number}-given_name"] = "Lena"
+            rows[f"others-{number}-family_name"] = f"Meyer{number}"
+
+        response = client.post(reverse(NAME_URL), name_post(**rows))
+
+        nameless.refresh_from_db()
+        assert response.status_code == 200
+        assert response.context["others"].non_form_errors()
+        assert response.context["others"].forms[10].data["others-10-family_name"] == (
+            "Meyer10"
+        )
+        assert (nameless.name, nameless.alternative_names) == ("", [])
+        assert "name" not in nameless.onboarding.done
+
     def test_a_removed_row_is_not_stored(self, client, nameless):
         client.post(
             reverse(NAME_URL),
@@ -248,6 +267,20 @@ class TestNameStepFields:
         for name, field in form.fields.items():
             assert field.label, name
             assert "optional" not in str(field.label).lower(), name
+
+    def test_the_required_marker_is_drawn_on_the_given_name_only(
+        self, client, nameless
+    ):
+        labels = {
+            label["for"]: label.get_text()
+            for label in page(client, reverse(NAME_URL)).find_all(
+                "label", attrs={"for": True}
+            )
+        }
+
+        assert "*" in labels["id_given_name"]
+        assert "*" not in labels["id_public_name"]
+        assert not [text for text in labels.values() if "optional" in text.lower()]
 
     def test_an_error_is_tied_to_its_field(self, client, nameless):
         response = client.post(reverse(NAME_URL), name_post(given_name=""))
@@ -374,6 +407,7 @@ class TestAboutStepSaves:
         response = client.post(reverse(ABOUT_URL), data)
 
         assert response.status_code == 200
+        named.person.refresh_from_db()
         assert named.person.links == []
 
     def test_more_than_three_stored_links_are_all_kept(self, client, named):
@@ -411,7 +445,9 @@ class TestAboutStepSkip:
     def test_a_get_never_skips(self, client, named):
         client.get(reverse(ABOUT_URL), {"action": "skip"})
 
-        assert "about" not in named.person.onboarding.done
+        stored = Onboarding.objects.get(pk=named.pk)
+        assert "about" not in stored.done
+        assert "about" not in stored.skipped
 
 
 class TestAboutStepFields:

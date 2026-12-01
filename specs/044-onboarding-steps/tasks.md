@@ -65,6 +65,17 @@ public name, no test of text content or design preferences, translatable strings
 - [x] T017 [US1] `OnboardingMiddleware` and its entry in `MIDDLEWARE`. The tests go green.
 - [x] T025 [US1] The delivered screens match the prototype's look where a reader sees a difference.
 
+### Group 9
+
+- [x] T026 [US1] Tests for the review fixes: the skip and fourth-link tests read the stored
+  record, one rendered-page test of the required marker on the name step, and the tests for T028
+  and T029 and the skipped citable step of T027. Each fails before its fix.
+- [x] T027 [US1] The setting-up panel line no longer says the profile goes live, the dashboard
+  reference tables, the user guide's language switch claim, and `status_for` keeps a skipped
+  citable step listed.
+- [x] T028 [US1] The hold treats a route whose view comes from allauth as open.
+- [x] T029 [US1] `validate_max` on the other names, and the preview's year from the current year.
+
 ## Phase 2: User Story 2 — A person picks up setting up from the home page (P2)
 
 Starts after Phase 1 has converged: both phases write the dashboard template, `generic.py` and

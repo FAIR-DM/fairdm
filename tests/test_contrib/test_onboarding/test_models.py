@@ -4,7 +4,9 @@ import pytest
 from django.utils import timezone
 
 from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.onboarding import models
 from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contrib.onboarding.steps import STEPS, Step
 from fairdm.factories import OnboardingFactory, PersonFactory
 
 pytestmark = pytest.mark.django_db
@@ -137,6 +139,24 @@ class TestOnboardingManagerStatusFor:
 
         assert [part["url_name"] for part in status["parts"]] == ["onboarding:confirm"]
         assert (status["done"], status["total"]) == (1, 2)
+
+    def test_a_skipped_citable_step_is_still_listed_as_left(
+        self, onboarding, monkeypatch
+    ):
+        extra = Step(
+            key="where", label="Where", url_name="onboarding:about", citable=True
+        )
+        monkeypatch.setattr(models, "STEPS", (*STEPS, extra))
+        onboarding.mark("name")
+        onboarding.mark("where", skipped=True)
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert [part["url_name"] for part in status["parts"]] == [
+            "onboarding:about",
+            "onboarding:confirm",
+        ]
+        assert (status["done"], status["total"]) == (1, 3)
 
 
 class TestOnboardingFactory:

@@ -116,6 +116,8 @@ class TestOnboardingMiddlewareExceptions:
                 "api:api-root",
                 "mvp_compliance:agree",
                 "hijack:release",
+                "orcid_login",
+                "mfa_index",
             )
         ]
         addresses += [
