@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import timezone
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation
@@ -17,6 +18,7 @@ from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
     DatasetFactory,
+    OnboardingFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
@@ -325,3 +327,39 @@ class TestDashboardQueries:
             )
 
         assert queries_for(several) == queries_for(one)
+
+
+class TestDashboardSettingUp:
+    def test_the_panel_lists_each_part_left_with_its_link_and_the_count(self, client):
+        record = OnboardingFactory(done=["name"])
+
+        page = page_of(client, record.person)
+
+        panels = page.select('[data-card="setting_up"]')
+        assert len(panels) == 1
+        assert hrefs(panels[0]) == [reverse("onboarding:confirm")]
+        assert panels[0].select_one("progress")["value"] == "1"
+        assert panels[0].select_one("progress")["max"] == "2"
+
+    def test_the_panel_is_absent_when_nothing_is_left(self, client):
+        record = OnboardingFactory(done=["name"], completed=timezone.now())
+
+        page = page_of(client, record.person)
+
+        assert page.select('[data-card="setting_up"]') == []
+
+    def test_the_panel_is_absent_for_a_person_who_never_started(self, client):
+        page = page_of(client, UserFactory())
+
+        assert page.select('[data-card="setting_up"]') == []
+
+    def test_the_place_draws_no_wrapper_when_nothing_is_left(self, client):
+        page = page_of(client, UserFactory())
+
+        body = page.select_one(".dash > .ov-body")
+        assert [
+            child.get("class") for child in body.find_all(True, recursive=False)
+        ] == [
+            ["ov-main"],
+            ["ov-side"],
+        ]

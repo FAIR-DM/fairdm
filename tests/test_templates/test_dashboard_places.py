@@ -9,8 +9,9 @@ behind.
 import pytest
 from bs4 import BeautifulSoup
 from django.urls import reverse
+from django.utils import timezone
 
-from fairdm.factories import UserFactory
+from fairdm.factories import OnboardingFactory, UserFactory
 from fairdm.views.generic import FairDMHomeView
 
 pytestmark = pytest.mark.django_db
@@ -60,19 +61,36 @@ def columns_of(client, person):
     }
 
 
+def body_children(client, person):
+    """Sign ``person`` in and return the classes or ``data-card`` of the body's children."""
+    client.force_login(person)
+    page = BeautifulSoup(client.get(reverse("home")).content.decode(), "html.parser")
+    body = page.select_one(".dash > .ov-body")
+    return [
+        child.get("data-card") or child["class"][0]
+        for child in body.find_all(True, recursive=False)
+    ]
+
+
+def setting_up_person():
+    """Return a person who has saved their name and has confirming left."""
+    return OnboardingFactory(done=["name"]).person
+
+
 def flat(column):
     """Return the panels of one column in page order."""
     return [card for cards in column for card in cards]
 
 
-class TestDashboardPlaces:
-    @pytest.fixture
-    def portal_page(self, child_template, monkeypatch):
-        """Make the home view draw the test-only template."""
-        monkeypatch.setattr(
-            FairDMHomeView, "dashboard_template_name", child_template(PORTAL_PAGE)
-        )
+@pytest.fixture
+def portal_page(child_template, monkeypatch):
+    """Make the home view draw the test-only template."""
+    monkeypatch.setattr(
+        FairDMHomeView, "dashboard_template_name", child_template(PORTAL_PAGE)
+    )
 
+
+class TestDashboardPlaces:
     def test_the_stock_page_draws_only_its_panels(self, client):
         columns = columns_of(client, UserFactory())
 
@@ -119,3 +137,78 @@ class TestDashboardPlaces:
         ]
         assert flat(columns["side"]) == ["portal-side", "portal-organizations"]
         assert all(cards for column in columns.values() for cards in column)
+
+
+SETTING_UP_REPLACED = """
+{% extends "fairdm/dashboard.html" %}
+{% block dashboard.setting_up %}<section data-card="own-setup">x</section>{% endblock %}
+"""
+
+SETTING_UP_EMPTIED = """
+{% extends "fairdm/dashboard.html" %}
+{% block dashboard.setting_up %}{% endblock %}
+"""
+
+SETTING_UP_KEPT = """
+{% extends "fairdm/dashboard.html" %}
+{% block dashboard.setting_up %}
+  <div data-card="own-wrapper"><p data-card="own-note">x</p>{{ block.super }}</div>
+{% endblock %}
+"""
+
+
+class TestDashboardSettingUpPlace:
+    def use(self, monkeypatch, child_template, source):
+        monkeypatch.setattr(
+            FairDMHomeView, "dashboard_template_name", child_template(source)
+        )
+
+    def test_the_panel_is_the_first_child_of_the_body(self, client):
+        children = body_children(client, setting_up_person())
+
+        assert children == ["setting_up", "ov-main", "ov-side"]
+
+    def test_the_body_holds_only_the_two_columns_without_the_panel(self, client):
+        assert body_children(client, UserFactory()) == ["ov-main", "ov-side"]
+
+    def test_a_person_with_nothing_left_has_no_place_drawn(self, client):
+        record = OnboardingFactory(done=["name"], completed=timezone.now())
+
+        assert body_children(client, record.person) == ["ov-main", "ov-side"]
+
+    def test_a_block_without_super_replaces_the_panel(
+        self, client, monkeypatch, child_template
+    ):
+        self.use(monkeypatch, child_template, SETTING_UP_REPLACED)
+
+        children = body_children(client, setting_up_person())
+
+        assert children == ["own-setup", "ov-main", "ov-side"]
+
+    def test_an_emptied_block_draws_nothing(self, client, monkeypatch, child_template):
+        self.use(monkeypatch, child_template, SETTING_UP_EMPTIED)
+
+        assert body_children(client, setting_up_person()) == ["ov-main", "ov-side"]
+
+    def test_block_super_inside_one_element_shows_both(
+        self, client, monkeypatch, child_template
+    ):
+        self.use(monkeypatch, child_template, SETTING_UP_KEPT)
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
+
+        wrapper = page.select_one(".dash > .ov-body > [data-card='own-wrapper']")
+
+        assert wrapper.select_one("[data-card='own-note']") is not None
+        assert wrapper.select_one("[data-card='setting_up']") is not None
+
+    def test_a_page_that_fills_getting_started_shows_both(self, client, portal_page):
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
+
+        assert page.select_one(".ov-main > [data-card='portal-main']") is not None
+        assert len(page.select("[data-card='setting_up']")) == 1

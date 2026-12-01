@@ -6,17 +6,20 @@ from django.db import connection
 from django.test import RequestFactory
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import timezone
 
 from demo.factories import RockSampleFactory, SoilSampleFactory, WaterSampleFactory
 from demo.models import RockSample, SoilSample, WaterSample
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation
 from fairdm.contrib.identity.models import Identity
+from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
     DatasetFactory,
+    OnboardingFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
@@ -646,6 +649,37 @@ class TestDashboard:
             "tools",
         }
         assert context["dash"]["work"]["dataset_count"] == 1
+
+    def test_a_visitor_has_nothing_to_set_up(self):
+        assert home_for(AnonymousUser()).get_setting_up() is None
+
+    def test_a_person_who_never_started_has_nothing_to_set_up(self):
+        assert home_for(UserFactory()).get_setting_up() is None
+
+    def test_a_person_who_confirmed_has_nothing_to_set_up(self):
+        record = OnboardingFactory(done=["name"], completed=timezone.now())
+
+        assert home_for(record.person).get_setting_up() is None
+
+    def test_a_person_with_parts_left_is_given_what_the_record_reports(self):
+        record = OnboardingFactory(done=["name"])
+
+        setting_up = home_for(record.person).get_setting_up()
+
+        assert setting_up == Onboarding.objects.status_for(record.person)
+        assert setting_up["done"] == 1
+        assert [part["url_name"] for part in setting_up["parts"]] == [
+            "onboarding:confirm"
+        ]
+
+    def test_the_panel_is_in_the_context_only_while_parts_are_left(self):
+        record = OnboardingFactory(done=["name"])
+
+        with_parts = home_for(record.person).get_dashboard_context({})
+        without = home_for(UserFactory()).get_dashboard_context({})
+
+        assert with_parts["dash"]["setting_up"]["total"] == 2
+        assert "setting_up" not in without["dash"]
 
     def test_a_signed_in_page_is_named_the_dashboard(self):
         home = home_for(UserFactory())
