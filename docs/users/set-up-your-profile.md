@@ -48,6 +48,12 @@ Once you have given your name, **Finish later** is offered in the top right of e
 
 Before you have given your name there is no **Finish later**. **Sign out** is offered in its place.
 
+## If you have no name yet
+
+While you have no name, opening any page of the portal takes you to the name step. Give your name and select **Continue** to use the portal. If you had a name stored but have not saved the name step since you started setting up, the step opens with your name filled in and needs one **Continue**.
+
+You can still sign out, confirm an email address, read the legal pages and change your language from the step. Everything else waits until the name step is saved.
+
 ## The run of steps
 
 The bar of numbered steps above the card shows where you are. A step you have done, skipped or reached is a link. Once you have a name, every step is a link. Until then only the name step opens.

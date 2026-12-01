@@ -87,3 +87,27 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `CONFIRM_KEY` | The key of the confirm step, `confirm` |
 
 `StepView.returns_to_confirm()` says whether the step was opened from the confirm step, and `StepView.return_query()` returns the query string the form posts to, empty when it was not.
+
+## OnboardingMiddleware
+
+`fairdm.contrib.onboarding.middleware.OnboardingMiddleware` keeps a held account at the name step. It sits in `MIDDLEWARE` after `allauth.account.middleware.AccountMiddleware`, so authentication, messages and allauth's account middleware have run.
+
+It redirects to `onboarding:name` a request that is a page load, from an account for which `Onboarding.objects.is_held` is true, and it starts the account's record first. A page load is a `GET` whose `Accept` header includes `text/html` and that carries no `HX-Request` header. The headers are read from `request.headers`, because the htmx middleware runs later. A post, an htmx request and a request that does not accept HTML are never redirected.
+
+The exceptions are decided from the route the address resolves to, never from a list of address prefixes. An address that resolves to nothing is not redirected.
+
+| Class attribute | What it holds |
+|---|---|
+| `open_namespaces` | The URL namespaces that stay open: `onboarding`, `mvp_compliance` (the legal pages), `admin`, `api` and `hijack` (so a hijacked account can be released) |
+| `open_url_names` | The URL names that stay open: `set_language` and `javascript-catalog` |
+| `open_url_name_prefixes` | The prefixes of URL names that stay open: `account_` and `socialaccount_`, which are allauth's pages under the account center, such as signing out and confirming an email address |
+
+An address under `STATIC_URL` or `MEDIA_URL` stays open too.
+
+| Method | What it does |
+|---|---|
+| `is_page_load(request)` | True for a `GET` that accepts HTML and is not an htmx request |
+| `is_held(request)` | True when the account is held and the address is not an exception. Starts the record when it is |
+| `is_open(request)` | True for an address a held account may open |
+
+`NAME_URL` is the URL name the middleware redirects to, `onboarding:name`.
