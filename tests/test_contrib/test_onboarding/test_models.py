@@ -37,6 +37,11 @@ class TestOnboardingMark:
         assert Onboarding.objects.filter(person=onboarding.person).count() == 1
 
 
+class TestOnboardingIndependent:
+    def test_a_new_record_has_not_answered_independent(self, onboarding):
+        assert onboarding.independent is False
+
+
 class TestOnboardingHasName:
     """A person has a name once the name is not empty and the name step is saved."""
 

@@ -1247,13 +1247,88 @@ class TestAffiliationsStepRefusesTheForm:
 
 
 class TestAffiliationsStepContinues:
-    def test_continue_marks_the_step_done_and_goes_to_the_next(self, client, named):
+    def test_continue_with_an_affiliation_marks_the_step_done_and_goes_to_the_next(
+        self, client, named
+    ):
+        AffiliationFactory(person=named.person)
+
         response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
 
         assert response.status_code == 302
         assert response.url == reverse(ABOUT_URL)
         named.refresh_from_db()
         assert "affiliations" in named.done
+
+    def test_continue_with_no_affiliation_and_no_answer_shows_the_page_again(
+        self, client, named
+    ):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.status_code == 400
+        assert response.context["error"]
+        assert response.templates[0].name == "onboarding/welcome/affiliations.html"
+        named.refresh_from_db()
+        assert "affiliations" not in named.done
+
+    def test_a_pending_affiliation_counts_for_continue(self, client, named):
+        AffiliationFactory(person=named.person, type=Affiliation.MembershipType.PENDING)
+
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.status_code == 302
+
+    def test_continue_with_an_affiliation_clears_independent(self, client, named):
+        named.independent = True
+        named.save()
+        AffiliationFactory(person=named.person)
+
+        client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        named.refresh_from_db()
+        assert named.independent is False
+
+    def test_continue_keeps_the_way_back_to_the_confirm_step(self, client, named):
+        AffiliationFactory(person=named.person)
+
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=confirm", {"action": "continue"}
+        )
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_independent_sets_the_answer_marks_the_step_and_goes_on(
+        self, client, named
+    ):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "independent"})
+
+        assert response.status_code == 302
+        assert response.url == reverse(ABOUT_URL)
+        named.refresh_from_db()
+        assert named.independent is True
+        assert "affiliations" in named.done
+
+    def test_the_independent_button_is_offered_only_with_no_affiliation(
+        self, client, named
+    ):
+        def offers_independent():
+            html = client.get(reverse(AFFILIATIONS_URL)).content.decode()
+            soup = BeautifulSoup(html, "html.parser")
+            return bool(soup.select('button[name="action"][value="independent"]'))
+
+        assert offers_independent() is True
+
+        AffiliationFactory(person=named.person)
+
+        assert offers_independent() is False
+
+    def test_adding_an_organization_clears_independent(self, client, named):
+        named.independent = True
+        named.save()
+
+        add(client, org=OrganizationFactory().uuid)
+
+        named.refresh_from_db()
+        assert named.independent is False
 
     def test_an_unknown_action_changes_nothing(self, client, named):
         response = client.post(reverse(AFFILIATIONS_URL), {"action": "explode"})
