@@ -33,15 +33,15 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: `test_forms.py` (name form, other names) and the name-step part of `test_views.py`, as plan.md lists them. They fail
+- [x] T004 [US1] Tests: `test_forms.py` (name form, other names) and the name-step part of `test_views.py`, as plan.md lists them. They fail
   because the code does not exist.
-- [ ] T005 [US1] The name form and the other names formset in `forms.py`.
-- [ ] T006 [US1] `StepView`, `StepsIndexView`, `NameStepView`, `FinishLaterView` and `urls.py`,
+- [x] T005 [US1] The name form and the other names formset in `forms.py`.
+- [x] T006 [US1] `StepView`, `StepsIndexView`, `NameStepView`, `FinishLaterView` and `urls.py`,
   included in `fairdm/conf/urls.py`. The view tests go green.
-- [ ] T007 [US1] The frame and the name step, ported: `static/onboarding/onboarding.css`,
+- [x] T007 [US1] The frame and the name step, ported: `static/onboarding/onboarding.css`,
   `welcome/base.html`, `welcome/name.html`, with the crispy form, the formset component and the
   live preview.
-- [ ] T008 [US1] Documentation: `docs/users/set-up-your-profile.md`, the first steps.
+- [x] T008 [US1] Documentation: `docs/users/set-up-your-profile.md`, the first steps.
 
 ### Group 3
 
