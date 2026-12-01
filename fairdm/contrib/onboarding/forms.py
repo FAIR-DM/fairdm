@@ -1,7 +1,7 @@
 """The forms of the steps a person goes through to set up their profile."""
 
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Field, Layout
+from crispy_forms.layout import Div, Field, Layout
 from django import forms
 from django.forms import BaseFormSet, formset_factory
 from django.utils.translation import gettext_lazy as _
@@ -52,8 +52,10 @@ class NameForm(forms.Form):
     family_name = forms.CharField(
         label=_("Family name"),
         max_length=150,
-        required=False,
         help_text=_("A citation lists your family name first, then your initials."),
+        error_messages={
+            "required": _("Enter your family name, or say that you have only one name.")
+        },
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "family-name",
@@ -83,11 +85,13 @@ class NameForm(forms.Form):
         if person is not None:
             kwargs.setdefault("initial", self.initial_for(person, single_name))
         super().__init__(*args, **kwargs)
+        if self.is_bound and self["single_name"].value():
+            self.fields["family_name"].required = False
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(
             Field("given_name"),
-            Field("family_name"),
+            Div(Field("family_name"), x_show="!single"),
             Field("single_name"),
             Field("public_name"),
         )
@@ -117,7 +121,7 @@ class NameForm(forms.Form):
         }
 
     def clean(self):
-        """Clear the family name of a single name and require it otherwise.
+        """Clear the family name of a single name.
 
         Returns:
             The cleaned data.
@@ -125,11 +129,6 @@ class NameForm(forms.Form):
         cleaned = super().clean()
         if cleaned.get("single_name"):
             cleaned["family_name"] = ""
-        elif "family_name" in cleaned and not cleaned["family_name"]:
-            self.add_error(
-                "family_name",
-                _("Enter your family name, or say that you have only one name."),
-            )
         return cleaned
 
     def stored_name(self):

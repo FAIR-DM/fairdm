@@ -244,6 +244,4 @@ class TestNameStepFields:
         html = response.content.decode()
 
         assert 'aria-invalid="true"' in html
-        assert 'aria-describedby="error_1_id_given_name"' in html or (
-            "id_given_name" in html and "aria-describedby" in html
-        )
+        assert "id_given_name_error" in html
