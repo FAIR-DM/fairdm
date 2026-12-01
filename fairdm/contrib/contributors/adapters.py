@@ -163,8 +163,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         if is_provider("orcid", sociallogin):
             orcid_id = sociallogin.account.uid
             existing_user = self.get_db_user_by_orcid(orcid_id)
-            # As in pre_social_login, only an unclaimed, active profile is adopted. A claimed or
-            # deactivated one is left alone and signup proceeds as a new account.
+            # Only an unclaimed, active profile is adopted. A claimed or deactivated one
+            # is left alone and signup proceeds as a new account.
             adopted_user = (
                 existing_user
                 if existing_user
