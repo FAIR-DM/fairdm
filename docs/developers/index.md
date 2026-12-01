@@ -112,6 +112,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Measurement model](reference/measurement-model.md)
 - [Model configuration](reference/model-configuration.md)
 - [Model fields](reference/model-fields.md)
+- [Onboarding steps](reference/onboarding-steps.md)
 - [Overview page blocks](reference/overview-page-blocks.md)
 - [Overview plugins](reference/overview-plugins.md)
 - [Plugins](reference/plugins.md)
@@ -256,6 +257,7 @@ reference/management-commands
 reference/measurement-model
 reference/model-configuration
 reference/model-fields
+reference/onboarding-steps
 reference/overview-page-blocks
 reference/overview-plugins
 reference/permalinks

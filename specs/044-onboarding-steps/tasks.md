@@ -19,16 +19,16 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 1
 
-- [ ] T001 [US1] Tests: `tests/test_contrib/test_onboarding/test_models.py` (the record,
+- [x] T001 [US1] Tests: `tests/test_contrib/test_onboarding/test_models.py` (the record,
   `run_of_steps`, `is_held`, `status_for`), with `OnboardingFactory` in `fairdm/factories/` and the
   `onboarding` fixture in the package's `conftest.py`, as plan.md "Tests" lists them. They fail
   because the app does not exist.
-- [ ] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding` and its
+- [x] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding` and its
   manager, its migration, `steps.py` with `Step` and `STEPS` holding the name step, to which later groups add theirs), added to
   `INSTALLED_APPS`. The record's `has_name`, `mark` and `run_of_steps`, and the manager's `start`,
   `is_held` and `status_for`, return step addresses as URL names for the templates to reverse.
   The new tests go green and `makemigrations --check` is clean.
-- [ ] T003 [US1] Documentation: `docs/developers/reference/onboarding-steps.md` and the
+- [x] T003 [US1] Documentation: `docs/developers/reference/onboarding-steps.md` and the
   `CHANGELOG.md` entry under Added.
 
 ### Group 2

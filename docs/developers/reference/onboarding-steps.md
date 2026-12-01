@@ -1,0 +1,62 @@
+# Onboarding steps
+
+This page describes the steps a person goes through to set up their profile after joining: the `Step` dataclass and the `STEPS` tuple in `fairdm.contrib.onboarding.steps`, the order the six steps run in, and the record that remembers where a person is. It does not describe the screens, which are in the user guide.
+
+## Step
+
+`Step` is a frozen dataclass in `fairdm.contrib.onboarding.steps`. It describes one step.
+
+| Field | Type | Default | What it holds |
+|---|---|---|---|
+| `key` | `str` | None, required | The name stored in the person's record when the step is done |
+| `label` | `str` or lazy string | None, required | What the person reads for the step, translated |
+| `url_name` | `str` | None, required | The name of the step's URL, reversed where the step is linked |
+| `required` | `bool` | `False` | The person cannot go on without finishing the step |
+| `skippable` | `bool` | `True` | The person may skip the step |
+| `citable` | `bool` | `False` | The step is one of the parts that make the person citable, so the dashboard lists it while it is left |
+
+A step's number is its position in `STEPS`, counting from 1.
+
+## STEPS
+
+`STEPS` is a tuple of `Step`, in the order the steps run. Nothing names a step by its position, so a step that is not in the tuple is neither listed nor counted.
+
+The agreed order of all six steps is:
+
+| Order | `key` | Label | Delivered by |
+|---|---|---|---|
+| 1 | `name` | Your name | This app |
+| 2 | `affiliations` | Where you work | The organisations feature |
+| 3 | `identifiers` | Personal identifiers | The identifiers feature |
+| 4 | `is_this_you` | Is this you? | The profile-claiming feature |
+| 5 | `about` | About you | This app |
+| 6 | `confirm` | Confirm your profile | This app |
+
+`STEPS` holds only the steps whose views are installed. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+
+## Onboarding
+
+`fairdm.contrib.onboarding.models.Onboarding` holds one record per person who has started setting up, reached as `person.onboarding`.
+
+| Field | What it holds |
+|---|---|
+| `person` | The person, one to one |
+| `started` | When the person started, set when the record is created |
+| `completed` | When the person confirmed, empty until then. It is the only record of confirming |
+| `done` | The keys of the steps the person finished or skipped |
+| `skipped` | The keys of the steps the person skipped. A skipped step is also in `done` |
+| `single_name` | The person said they have only one name |
+
+| Method or property | What it returns |
+|---|---|
+| `mark(key, skipped=False)` | Records the step in `done`, and in `skipped` when it was skipped. Marking a skipped step again, not skipped, removes it from `skipped` |
+| `has_name` | True when the person's public name is not empty and the name step is in `done` |
+| `run_of_steps(current)` | One dict per step in `STEPS`: `number`, `label`, `url_name`, `state` (`done`, `skipped`, `current` or `to_come`) and `can_open` |
+
+`Onboarding.objects`, an `OnboardingManager`, adds three methods.
+
+| Method | What it returns |
+|---|---|
+| `start(person)` | The person's record, created the first time |
+| `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
+| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done, then confirming, each with a `label` and a `url_name`), `done` and `total` |
