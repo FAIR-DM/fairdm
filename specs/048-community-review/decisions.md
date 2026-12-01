@@ -1,0 +1,94 @@
+# Decisions: Review profile claims, organisation requests and invitation answers
+
+The issue and the accepted prototype left these open. Each was settled from the prototype, the
+sibling specifications and the code on `main`, and is recorded here with why.
+
+## D1. Only holders of the Community Manager role use the page
+
+The prototype let a superuser and a Portal Administrator in as well. `main` decides role holding in
+`PortalRoles.is_held_by()` (`fairdm/portal_roles.py`), which reads group membership only and says a
+superuser in no group holds no role, and `Person.is_editable_by()` already gives the Community
+Manager alone the right to edit a profile nobody can sign in to. The page follows `main`, so the
+portal has one answer to "who is a community manager".
+
+## D2. A claimant is emailed the outcome; the decline reason is optional
+
+The prototype lists "telling a claimant the outcome" as faked and as this feature's to do properly.
+Its decline field asks for a reason "for their email" but does not require it, and the prototype's
+other forms mark nothing required there. The email is sent on approval and on decline, and carries
+the reason when one was given.
+
+## D3. Organization requests are not emailed
+
+"Take control of an organisation's page and manage its people" lists the outcome of a request on
+the page where the person manages organizations and leaves emailing out, because no screen covers
+it. Deciding a request here changes its status, which that page already shows. Emailing only the
+community manager's decisions would treat the two deciders differently.
+
+## D4. Approving an organization request gives the standing that feature defines
+
+Owner when the organization has no owner, administrator otherwise, as the sibling specification
+says. A request approved after the organization gained a manager therefore makes an administrator,
+never a second owner.
+
+## D5. Withholding a name hides it everywhere the portal names people, and keeps the credit
+
+The prototype only rewrote the profile's name on the portal's pages and wiped its biography and
+links, and its message said published DOIs keep the credit. The hand-over lists "withholding a name
+in published DOIs" as this feature's to do properly. The portal does not register DOIs itself
+(nothing on `main` calls a DOI registry): a publication addon builds its submission from the
+portal's metadata (G14). So withholding covers every page, the citation and citation downloads, the
+API and every metadata export, and the next submission a publication addon makes carries it.
+Metadata already held by the registry is outside the portal and is named under the boundary.
+
+The credit stays because removing it would change the record's history, and the person asked not to
+be named, not to be erased. `Contribution.in_citation` already exists, but it leaves the person
+listed on the record, so it is not enough on its own. How the withheld state is stored is for the
+plan.
+
+## D6. A withheld name is kept, not overwritten
+
+The prototype overwrote the name, other names, biography and links. Overwriting cannot be undone,
+and a person may change their mind or the decision may be wrong. The details stay in the portal's
+own data. A screen to show the name again exists in neither the prototype nor `main`, so it is named
+under the boundary rather than added.
+
+## D7. Personal identifiers are withheld with the name
+
+An ORCID iD names a person as surely as their name does. Withholding the name while publishing the
+iD would not do what the person asked.
+
+## D8. "Dealt with" changes nothing but the review state
+
+The prototype's "Dealt with" only marks the answer reviewed. Removing or moving a wrong credit is
+done on the record by the people who manage it, which the portal already offers, and a profile may
+be credited correctly on other records.
+
+## D9. Credits follow the portal's visibility rules
+
+The prototype's credit list named every record, private ones included. `main` names only records
+the viewer may see on a profile (`Contributor.get_visible_contributions()`), and a Community Manager
+holds no right to open a private record. The review page follows the same rule.
+
+## D10. Joining refuses a profile somebody can sign in to
+
+`merge_persons` (`fairdm/contrib/contributors/services/merge.py`) folds any person into any other
+without checking the discarded one is unclaimed. Between a claim and its review, the profile may be
+claimed by ORCID iD or email. Joining it then would fold one account into another, so the join
+refuses and only a decline is left.
+
+## D11. A second decision on the same item changes nothing
+
+The prototype answered a second decision with a "not found" page. The page says the item was
+already decided instead, and the first decision stands.
+
+## D12. Empty values show an em dash
+
+The prototype showed "No affiliation" for an empty organization list. The rule for this build is an
+em dash for an empty value.
+
+## D13. Three stories
+
+Deciding a claim, deciding an organization request and acting on an invitation answer are three
+things a community manager sets out to do, each with its own outcome for a different person. The
+email to the claimant, the evidence alert and the refusals are scenarios under them.
