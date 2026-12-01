@@ -114,3 +114,64 @@ reviewing requests and "Your identity", which belong to issues 787, 788 and 786.
 
 **Why.** Not asked for, and outside the issue. The difference between the two (one accepts
 `http://`) is noted as an open risk.
+
+## D11. Later steps register themselves
+
+**Ambiguity.** The run of steps lists all six in a fixed order, but three steps belong to other
+work and must not be listed until they are delivered.
+
+**Chosen.** A small registry in the new app fixes the order of the six keys and lists only the
+steps that have been registered. This feature registers your name, about you and confirm. Each
+later feature registers its own step when its app is ready, and goes in at its fixed place.
+
+**Why.** Nothing then names a step by position, a missing step needs no placeholder, and the
+three later features add a line each instead of editing this feature's views.
+
+## D12. The record keeps only what this feature needs
+
+**Chosen.** `Onboarding` holds the person, when setting up started and was confirmed, the steps
+done, the steps skipped and whether the person has only one name. The prototype's route, "no
+organisation" and "finish later" fields are left out.
+
+**Why.** The route is recorded by the sign-up work (issue 789), "no organisation" belongs to the
+organisations step (issue 785), and finishing later is a redirect that changes nothing about the
+person's progress.
+
+## D13. The panel's place is a direct child of the dashboard's body
+
+**Ambiguity.** The panel must be drawn once, first on a narrow screen and at the top of the side
+column on a wide one, and a place with nothing in it must draw no wrapper. A block inside the side
+column is below the whole main column on a narrow screen. A block that draws a wrapper breaks the
+dashboard's rule for empty places.
+
+**Chosen.** `dashboard.setting_up` is a block directly in the dashboard's body, before the two
+columns. The page's grid puts any such element above the columns on a narrow screen and in the
+first row of the side column from `lg` up, and changes the grid only when one exists. A portal
+that fills the place puts one element there. The place is documented as first in page order, with
+its position at each width.
+
+**Why.** One copy of the panel, no wrapper, and a portal that replaces or empties the place
+removes it at every width because there is only one.
+
+## D14. Confirming sets one timestamp
+
+**Chosen.** Confirming sets `completed` and nothing else. The confirm step is not recorded as
+"done" separately, and what is left on the home page reads `completed`.
+
+**Why.** There is one fact, when the person confirmed. A second flag for the same fact can drift.
+
+## D15. A step returns to confirm by a fixed value
+
+**Chosen.** "Change" opens the step with `?next=confirm`. Any other value is ignored. The step
+saves and goes to the confirm step instead of the next step.
+
+**Why.** An open redirect is not wanted and the only place a person can come back to is the
+confirm step.
+
+## D16. The message on confirming says setting up is finished
+
+**Chosen.** The success message says that setting up is finished. It does not say the profile is
+"live".
+
+**Why.** Confirming changes nothing about who can see the profile (D5), and a message that said
+otherwise would be wrong.
