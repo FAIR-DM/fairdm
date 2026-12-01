@@ -421,9 +421,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">overview.side</span> <span class="cp">%}</span>
 <span class="x">  </span><span class="cp">{{</span> <span class="nb">block</span><span class="nv">.super</span> <span class="cp">}}</span>
-<span class="x">  &lt;c-mvp.card title="Our funder's reporting" class="bg-base-100"&gt;</span>
-<span class="x">    Reports for </span><span class="cp">{{</span> <span class="nv">record.name</span> <span class="cp">}}</span><span class="x"> are filed with the funder each year.</span>
-<span class="x">  &lt;/c-mvp.card&gt;</span>
+<span class="x">  &lt;c-card class="bg-base-100"&gt;</span>
+<span class="x">    &lt;c-card.header title="Our funder's reporting" /&gt;</span>
+<span class="x">    &lt;c-card.body&gt;</span>
+<span class="x">      Reports for </span><span class="cp">{{</span> <span class="nv">record.name</span> <span class="cp">}}</span><span class="x"> are filed with the funder each year.</span>
+<span class="x">    &lt;/c-card.body&gt;</span>
+<span class="x">  &lt;/c-card&gt;</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">overview.side</span> <span class="cp">%}</span>
 </pre></div>
 </div>

@@ -407,10 +407,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">overview.badges</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">overview.properties</span> <span class="cp">%}</span>
-<span class="x">  &lt;c-mvp.card title="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Core properties'</span> <span class="cp">%}</span><span class="x">" class="bg-base-100"&gt;</span>
-<span class="x">    &lt;c-mvp.data-field label="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Depth (m)'</span> <span class="cp">%}</span><span class="x">" value="</span><span class="cp">{{</span> <span class="nv">sample.depth_m</span><span class="o">|</span><span class="nf">default_if_none</span><span class="s1">:''</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
-<span class="x">    &lt;c-mvp.data-field label="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Lithology'</span> <span class="cp">%}</span><span class="x">" value="</span><span class="cp">{{</span> <span class="nv">sample.lithology</span><span class="o">|</span><span class="nf">capfirst</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
-<span class="x">  &lt;/c-mvp.card&gt;</span>
+<span class="x">  &lt;c-card class="bg-base-100"&gt;</span>
+<span class="x">    &lt;c-card.header title="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Core properties'</span> <span class="cp">%}</span><span class="x">" /&gt;</span>
+<span class="x">    &lt;c-card.body&gt;</span>
+<span class="x">      &lt;c-mvp.data-field label="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Depth (m)'</span> <span class="cp">%}</span><span class="x">" value="</span><span class="cp">{{</span> <span class="nv">sample.depth_m</span><span class="o">|</span><span class="nf">default_if_none</span><span class="s1">:''</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
+<span class="x">      &lt;c-mvp.data-field label="</span><span class="cp">{%</span> <span class="k">translate</span> <span class="s1">'Lithology'</span> <span class="cp">%}</span><span class="x">" value="</span><span class="cp">{{</span> <span class="nv">sample.lithology</span><span class="o">|</span><span class="nf">capfirst</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
+<span class="x">    &lt;/c-card.body&gt;</span>
+<span class="x">  &lt;/c-card&gt;</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">overview.properties</span> <span class="cp">%}</span>
 </pre></div>
 </div>

@@ -26,9 +26,12 @@ You need a templates directory in one of your portal's apps. The blocks of each 
 
    {% block overview.side %}
      {{ block.super }}
-     <c-mvp.card title="Our funder's reporting" class="bg-base-100">
-       Reports for {{ record.name }} are filed with the funder each year.
-     </c-mvp.card>
+     <c-card class="bg-base-100">
+       <c-card.header title="Our funder's reporting" />
+       <c-card.body>
+         Reports for {{ record.name }} are filed with the funder each year.
+       </c-card.body>
+     </c-card>
    {% endblock overview.side %}
    ```
 

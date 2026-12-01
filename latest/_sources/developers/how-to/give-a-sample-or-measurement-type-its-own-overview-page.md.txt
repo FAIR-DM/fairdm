@@ -28,10 +28,13 @@ You need a registered sample or measurement type. This guide uses a sample type 
    {% endblock overview.badges %}
 
    {% block overview.properties %}
-     <c-mvp.card title="{% translate 'Core properties' %}" class="bg-base-100">
-       <c-mvp.data-field label="{% translate 'Depth (m)' %}" value="{{ sample.depth_m|default_if_none:'' }}" />
-       <c-mvp.data-field label="{% translate 'Lithology' %}" value="{{ sample.lithology|capfirst }}" />
-     </c-mvp.card>
+     <c-card class="bg-base-100">
+       <c-card.header title="{% translate 'Core properties' %}" />
+       <c-card.body>
+         <c-mvp.data-field label="{% translate 'Depth (m)' %}" value="{{ sample.depth_m|default_if_none:'' }}" />
+         <c-mvp.data-field label="{% translate 'Lithology' %}" value="{{ sample.lithology|capfirst }}" />
+       </c-card.body>
+     </c-card>
    {% endblock overview.properties %}
    ```
 
