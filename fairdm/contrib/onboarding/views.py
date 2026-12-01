@@ -36,16 +36,20 @@ class StepView(LoginRequiredMixin, TemplateView):
 
     Attributes:
         step_key: The key of the step the view shows.
+        needs_name: Whether the step opens only once the person has a name.
         record: The signed-in person's `Onboarding` record.
     """
 
     step_key = None
+    needs_name = False
     record = None
 
     def dispatch(self, request, *args, **kwargs):
-        """Start the signed-in person's record before the step is handled."""
+        """Start the person's record and hold back a step that needs a name."""
         if request.user.is_authenticated:
             self.record = Onboarding.objects.start(request.user)
+            if self.needs_name and not self.record.has_name:
+                return redirect(STEPS[0].url_name)
         return super().dispatch(request, *args, **kwargs)
 
     def position(self):
@@ -192,15 +196,8 @@ class AboutStepView(StepView):
     """
 
     step_key = ABOUT_KEY
+    needs_name = True
     template_name = "onboarding/welcome/about.html"
-
-    def dispatch(self, request, *args, **kwargs):
-        """Send a person who has no name yet to the name step."""
-        if request.user.is_authenticated:
-            record = Onboarding.objects.start(request.user)
-            if not record.has_name:
-                return redirect(STEPS[0].url_name)
-        return super().dispatch(request, *args, **kwargs)
 
     def links_formset(self, data=None):
         """Return the links formset, bound to `data` when there is any.
@@ -256,15 +253,8 @@ class ConfirmStepView(StepView):
     """
 
     step_key = CONFIRM_KEY
+    needs_name = True
     template_name = "onboarding/welcome/confirm.html"
-
-    def dispatch(self, request, *args, **kwargs):
-        """Send a person who has no name yet to the name step."""
-        if request.user.is_authenticated:
-            record = Onboarding.objects.start(request.user)
-            if not record.has_name:
-                return redirect(STEPS[0].url_name)
-        return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         """Add the person whose profile is shown."""

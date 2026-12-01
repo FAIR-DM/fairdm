@@ -30,7 +30,6 @@
         class="ob-stack"
         novalidate
         x-data="obName('{{ form.given_name.value|default:''|escapejs }}', '{{ form.family_name.value|default:''|escapejs }}', '{{ form.public_name.value|default:''|escapejs }}', {{ form.single_name.value|yesno:'true,false' }})">
-    {% csrf_token %}
     {% crispy form %}
     <c-alert variant="info" soft icon="info" role="status">
       <div>
