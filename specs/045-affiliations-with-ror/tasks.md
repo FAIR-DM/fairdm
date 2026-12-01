@@ -79,12 +79,12 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 6
 
-- [ ] T014 [US1] Tests: `?next=profile` returns to the editing page, a person who has finished
+- [x] T014 [US1] Tests: `?next=profile` returns to the editing page, a person who has finished
   setting up returns there, the editing page's notice links to the step, and the confirm page lists
   the organizations. They fail because none of it exists.
-- [ ] T015 [US1] The `profile` return in `StepView`, the notice and link in the editing page's
+- [x] T015 [US1] The `profile` return in `StepView`, the notice and link in the editing page's
   template, and the "Where you work" line in `welcome/confirm.html`. The tests go green.
-- [ ] T016 [US1] Documentation: `docs/users/set-up-your-profile.md`,
+- [x] T016 [US1] Documentation: `docs/users/set-up-your-profile.md`,
   `docs/developers/reference/onboarding-steps.md`, a developer reference page for the affiliation
   service, the `CHANGELOG.md` entry, and the last sentence of specification 020's FR-010.
 - [ ] T017 [US1] The delivered screens match the prototype's look where a reader sees a difference.

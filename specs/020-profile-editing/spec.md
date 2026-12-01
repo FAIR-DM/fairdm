@@ -268,7 +268,8 @@ try all four.
 - **FR-010**: Email address, password, connected sign-ins, ORCID iD, ROR identifier and other
   identifiers, affiliations, an organization's members and owner, portal roles, whether a profile
   is claimed and whether an account is active MUST NOT be changeable from an editing page. A
-  person's editing page MUST say where email, password and connected sign-ins are managed.
+  person's editing page MUST say where email, password and connected sign-ins are managed, and
+  where their organizations are managed.
 - **FR-011**: A name MUST be required. A link MUST be a web address. A language MUST be one the
   portal recognises. A photo or logo MUST be an image within the size the portal accepts. An
   organization's type and country MUST be chosen from the lists the record already uses.
