@@ -12,6 +12,7 @@ from mvp.views import MVPHomeView
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Organization, Person
 from fairdm.contrib.identity.models import Authority, Identity
+from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import safe_reverse
@@ -243,7 +244,22 @@ class FairDMHomeView(MVPHomeView):
             "organizations": self.get_memberships(),
             "tools": self.get_tools(),
         }
+        setting_up = self.get_setting_up()
+        if setting_up:
+            context["dash"]["setting_up"] = setting_up
         return context
+
+    def get_setting_up(self):
+        """Return what the person has left before their profile is set up.
+
+        Returns:
+            None for a visitor, a person who never started setting up and one who
+            has confirmed. Otherwise a dict with ``parts`` (each a ``label`` and the
+            ``url_name`` of its step), ``done`` and ``total``.
+        """
+        if not self.request.user.is_authenticated:
+            return None
+        return Onboarding.objects.status_for(self.request.user)
 
     def get_welcome(self, holds_records):
         """Return the dashboard's greeting.

@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "fairdm.contrib.import_export",
     "fairdm.contrib.location",
     "fairdm.contrib.identity",
+    "fairdm.contrib.onboarding",
     # Ahead of allauth and mvp: it replaces templates both of them ship, and Django takes
     # the first one it finds.
     "mvp_accounts",
@@ -129,6 +130,9 @@ MIDDLEWARE = [
     "django.contrib.sites.middleware.CurrentSiteMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    # Redirects before the view runs, so it follows authentication, messages and
+    # allauth's account middleware, which it needs to have run.
+    "fairdm.contrib.onboarding.middleware.OnboardingMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     # django-tomselect's model widgets read the current request through it.
     "django_tomselect.middleware.TomSelectMiddleware",

@@ -1,0 +1,22 @@
+{# @description What is left of setting up a profile: a progress bar, how many parts are done, and a link to each part still to do with a line on why it matters. #}
+{# @prop setting_up:dict | description:"What the home view's get_setting_up() returns: parts (each a label and the url_name of its step), done and total." #}
+{% load i18n %}
+<c-vars setting_up />
+<c-overview.panel title="{% translate 'Finish onboarding' %}" id="setting-up" data-card="setting_up">
+  <c-progress value="{{ setting_up.done }}" max="{{ setting_up.total }}" label="{% blocktranslate with done=setting_up.done total=setting_up.total %}{{ done }} of {{ total }} done{% endblocktranslate %}" variant="primary" />
+  <p class="dash-setup__count">{% blocktranslate with done=setting_up.done total=setting_up.total %}{{ done }} of {{ total }} done{% endblocktranslate %}</p>
+  <ul class="dash-setup">
+    {% for part in setting_up.parts %}
+      <li>
+        <div>
+          <a class="link" href="{% url part.url_name %}">{{ part.label }}</a>
+          {% if part.url_name == "onboarding:name" %}
+            <p class="dash-setup__why">{% translate "Every record you're credited on cites it." %}</p>
+          {% elif part.url_name == "onboarding:confirm" %}
+            <p class="dash-setup__why">{% translate "Check what everyone sees on your profile, then confirm it." %}</p>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</c-overview.panel>

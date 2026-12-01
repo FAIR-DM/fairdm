@@ -274,7 +274,8 @@ Each one below about what `main` already does was checked against the code on `m
 - **FR-012**: The import choice and the dialog MUST be operable from the keyboard alone and
   announced as opening a dialog. (US2)
 - **FR-013**: The dashboard template MUST give each panel, and each panel a later feature adds, its
-  own named place, in page order: in the wide column getting started, start something new, pick up
+  own named place, in page order: before both columns, a place for what is left of setting up a
+  profile, which holds one element; in the wide column getting started, start something new, pick up
   where you left off, needs your attention, the portal role panels, the person's work, and their
   data in use; in the side column latest news, this month, their organizations, the people they
   work with, and tools. It MUST also give a place at the end of each column for a portal's own

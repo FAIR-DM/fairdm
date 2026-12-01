@@ -53,13 +53,26 @@ You need a templates directory in one of your portal's apps. The places and thei
 
    Pass `side` to `c-overview.panel` for a panel in the side column.
 
-6. To take a panel away, fill its block with nothing.
+6. To change what a person is told about setting up their profile, fill `dashboard.setting_up`. The place sits before both columns and holds one element, so put anything you keep beside the panel inside one element of your own.
+
+   ```django
+   {% block dashboard.setting_up %}
+     <div data-card="welcome-note">
+       <p>{% translate 'Add your ORCID so your data is credited to you.' %}</p>
+       {{ block.super }}
+     </div>
+   {% endblock dashboard.setting_up %}
+   ```
+
+   Leave the block empty to remove the panel. Without a wrapper of your own, two elements in the place would each take a grid cell of the page's body and lay out badly.
+
+7. To take a panel away, fill its block with nothing.
 
    ```django
    {% block dashboard.organizations %}{% endblock dashboard.organizations %}
    ```
 
-7. Sign in and open `/`.
+8. Sign in and open `/`.
 
 ## Show data in a panel
 
