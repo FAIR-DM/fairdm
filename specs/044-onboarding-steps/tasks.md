@@ -24,7 +24,7 @@ public name, no test of text content or design preferences, translatable strings
   `onboarding` fixture in the package's `conftest.py`, as plan.md "Tests" lists them. They fail
   because the app does not exist.
 - [ ] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding` and its
-  manager, its migration, `steps.py` with `Step` and `STEPS`), added to
+  manager, its migration, `steps.py` with `Step` and `STEPS` holding the name step, to which later groups add theirs), added to
   `INSTALLED_APPS`. The record's `has_name`, `mark` and `run_of_steps`, and the manager's `start`,
   `is_held` and `status_for`, return step addresses as URL names for the templates to reverse.
   The new tests go green and `makemigrations --check` is clean.

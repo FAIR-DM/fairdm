@@ -62,8 +62,9 @@ core home view reads `status_for` without a guard.
 `Step` is a frozen dataclass of `key`, `label`, `url_name`, `required`, `skippable` and `citable`
 (true where the part makes the person citable and so is listed on the home page: the name, and
 later organisations and identifiers). `STEPS` is the tuple of the steps this feature delivers, in
-the agreed order of all six: your name, about you, confirm. Where you work, personal identifiers
-and "Is this you?" are not in it. The feature that delivers each adds its `Step` to the tuple at
+the agreed order of all six: your name, about you, confirm. Each of this feature's steps is added
+to the tuple in the group that builds its view, so the name step is the first entry. Where you work,
+personal identifiers and "Is this you?" are not in it. The feature that delivers each adds its `Step` to the tuple at
 its place in the order, which the developer reference states (D11). Nothing else in the app names
 a step by position.
 
