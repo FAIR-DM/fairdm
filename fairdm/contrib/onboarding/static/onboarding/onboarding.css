@@ -32,6 +32,7 @@
 .ob-actions .ob-spacer { flex: 1; }
 /* When the buttons wrap on a phone, the step's main button keeps to the right. */
 .ob-actions > .btn-primary:last-child { margin-inline-start: auto; }
+.ob-main .fieldset [id$="_error"] p { color: var(--color-error); font-size: .875rem; line-height: 1.5; margin: 0; }
 .ob-grid-2 { display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .ob-grid-2 { grid-template-columns: 1fr 1fr; } }
 .ob-stack { display: flex; flex-direction: column; gap: 1rem; }
