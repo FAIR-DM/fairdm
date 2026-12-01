@@ -24,6 +24,30 @@ and nothing else to start:
 
 Only the name is required. Every other step can be skipped and finished from the home page.
 
+## The build
+
+Agreed with Sam on 2026-12-01. The numbered features below are the prototype's own split. They
+are built as five new features and two pieces of work on existing ones, in this order:
+
+| Order | Work | Issue | Prototype feature |
+|---|---|---|---|
+| 1 | FS-044: Set up a profile in six steps after joining | https://github.com/FAIR-DM/fairdm/issues/784 | 2 |
+| 2 | FS-045: Add, end and remove the organisations you work at, with ROR | https://github.com/FAIR-DM/fairdm/issues/785 | 4 |
+| 3 | FS-046: Link ORCID and add other personal identifiers | https://github.com/FAIR-DM/fairdm/issues/786 | 5 |
+| 4 | Joining through allauth, with https://github.com/FAIR-DM/fairdm/issues/634 | https://github.com/FAIR-DM/fairdm/issues/789 | 1 |
+| 5 | FS-047: Take control of an organisation's page and manage its people | https://github.com/FAIR-DM/fairdm/issues/787 | 7 |
+| 6 | "Is this you?" and invitations, with https://github.com/FAIR-DM/fairdm/issues/747 | https://github.com/FAIR-DM/fairdm/issues/790, https://github.com/FAIR-DM/fairdm/issues/791 | 3, 6 |
+| 7 | FS-048: Review profile claims, organisation requests and invitation answers | https://github.com/FAIR-DM/fairdm/issues/788 | 8 |
+
+Joining and "Is this you?" with invitations change ways that already exist (sign-up, and the
+profile-claiming specification FS-010), so they are not new specifications: each is one pull
+request that edits FS-010. FS-044 builds the shared rows, crispy forms, the image widget and the
+formset rows. FS-045 builds the organisation picker, which FS-047 reuses. Row 6 builds the
+credits-by-kind component, which FS-048 reuses.
+
+No other repository changes in this build. daisy-cotton and django-mvp-forms stay as they are,
+and the two changes the prototype wanted from them are filed for Sam to decide later.
+
 ## Seeded accounts
 
 Run `python manage.py seed_onboarding_prototype`. It is safe to run again and removes accounts
@@ -232,13 +256,13 @@ success alert. It doesn't decide the claim: it is evidence the community manager
 |---|---|---|
 | A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html:38,46,65`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:59,82` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
 | "Why we ask" | `c-alert variant="info" icon="info"` in `welcome/name.html`; plain help lines `ob-why` elsewhere | daisy-cotton's alert as it is, and the form field's help text. Feature 2. |
-| An alert with a title | `c-alert ... class="items-start"` holding daisyUI's title and text pattern (`h2.text-sm.font-semibold` then `p.text-sm`) in `welcome/profiles.html` and `review/requests.html` | A `title` prop on daisy-cotton's alert, which today has none. Features 3 and 8. |
+| An alert with a title | `c-alert ... class="items-start"` holding daisyUI's title and text pattern (`h2.text-sm.font-semibold` then `p.text-sm`) in `welcome/profiles.html` and `review/requests.html` | Kept in fairdm as the prototype draws it: daisy-cotton is not changed in this build. A `title` prop on daisy-cotton's alert is filed as https://github.com/django-mvp/daisy-cotton/issues/181 and waits for Sam. "Is this you?" and the review page. |
 | Fields with a label, an asterisk when required and help text | `AffiliationDetailsForm` rendered with `as_crispy_field`. Hand-built fields remain in `welcome/name.html` ("What should we call you?"), `organizations/new.html`, `take_control.html` and `join/invitation.html`, marked the same way by hand | Django forms rendered with crispy everywhere. Features 2, 6 and 7. |
 | A partial date | django-mvp-forms `PartialDateField` and `PartialDateInput`, the script loaded once with the affiliations page | As it is. Feature 4. |
 | Organisation picker (portal plus ROR, htmx) | `partials/affiliation_search.html` (the contributors tab's `affiliation_search` markup), `c-contributor.tab.affiliation-results` with new `orcid_label`, `pick_icon` and `ror` context, `c-contributor.tab.pick` with a new `icon` prop, `c-contributor.tab.foot`; `AffiliationsStep.results` and `details` | The contributors tab's own picker, given the onboarding wording and the ROR group. Feature 4. `organizations/new.html` and `manage.html` still use the older `OrganizationSearch` and `partials/org_results.html`, which feature 7 replaces with the same picker. |
 | Repeatable rows with an add button | `c-mvp.form.formset layout="tabular"` for other names (`OtherNameFormSet`), links (`LinkFormSet`, at most 3) and identifiers (`IdentifierFormSet`) | django-mvp's formset component as it is. Features 2 and 5. |
-| Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` (the contributor row and the match badges) as each card's description and an empty label | As it is. The widget always draws a name line, so `onboarding.css` hides it when empty; django-mvp-forms could let the description stand alone. Feature 3. |
-| A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | A prefixed input widget in django-mvp-forms. Feature 2. |
+| Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` (the contributor row and the match badges) as each card's description and an empty label | As it is. The widget always draws a name line, so `onboarding.css` hides it when empty. django-mvp-forms is not changed in this build: letting the description stand alone is filed as https://github.com/django-mvp/django-mvp-forms/issues/284 and waits for Sam. "Is this you?". |
+| A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | No widget of its own: a plain `URLField` laid out with crispy's `PrependedText(field, "https://")`, which django-mvp-forms' daisyui template pack already draws (`daisyui/layout/prepended_appended_text.html`). `HttpsInput` and its template go. Setting up (About you). |
 | Profile image | django-mvp-forms `ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")`, as `PersonProfileForm` uses it | As it is. Feature 2. |
 | A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12` and `review/requests.html:25`; `services.credits_of`. `welcome/profiles.html:47,51` uses the same list for the names of joined and waiting profiles | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
 | Organisation initials mark | `ob-org-mark` in `partials/org_results.html:25,40`, `organizations/manage.html:12` | The existing contributor avatar for organisations. Feature 7. |
