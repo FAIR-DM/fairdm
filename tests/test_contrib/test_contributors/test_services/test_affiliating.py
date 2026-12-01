@@ -79,7 +79,6 @@ class TestCreateOrganization:
         assert owner.person == somebody
         assert owner.type == Type.OWNER
 
-    @pytest.mark.django_db(transaction=True)
     def test_a_failure_making_the_owner_leaves_no_organization(
         self, somebody, monkeypatch
     ):
