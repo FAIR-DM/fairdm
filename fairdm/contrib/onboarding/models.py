@@ -55,8 +55,9 @@ class OnboardingManager(models.Manager):
 
         Returns:
             None when the person never started or has confirmed. Otherwise a
-            dict with `parts` (the citable steps not yet done or skipped, then confirming,
-            each a dict of `label` and `url_name`), `done` and `total`.
+            dict with `parts` (the citable steps not yet done or skipped, then
+            confirming, each a dict of `label` and `url_name`), `done` and
+            `total`.
         """
         record = self.filter(person=person).first()
         if record is None or record.completed is not None:
