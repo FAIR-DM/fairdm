@@ -35,7 +35,7 @@ invitation. Every email goes to Mailpit at http://devmail.jennings.top:8025
 |---|---|
 | `regular.user@example.com` | Amara Okafor. Set up, ORCID and institution linked, owns GFZ's page. Jan Becker waits to be listed as a GFZ member and Mira Schulz asks to manage it. |
 | `regular.user2@example.com` | Has only confirmed an email. Signing in goes straight to the name step. Name "Jonas Weber" finds a profile by name, and linking the Jonas Weber ORCID record makes it a strong match. |
-| `community-manager.user@example.com` | Has two name-only claims, two organisation requests and two invitation answers to review. |
+| `community-manager.user@example.com` | Has a name-only claim, an organisation request and two invitation answers to review. Sofia Rossi-Bianchi's claim shows her confirmed ethz.ch address, since the profile is credited at ETH Zurich. |
 
 Profiles credited before their people joined: Lena M. Hoffmann (Lena's ORCID iD, GFZ, two
 datasets), L. Hoffmann (TU Berlin, one dataset), Jonas Weber, Sofia Rossi, Chloé Martin
@@ -86,9 +86,9 @@ card. Back has a back arrow and Continue a forward arrow on every step. Messages
 django-mvp's (`c-mvp.messages`), which hide themselves and can be dismissed.
 
 The confirm page shows only what everyone will see: name, other names, organisations by name,
-ORCID iD ("Not linked" when there is none), other identifiers, the records credited on (those
-waiting for a community manager marked "to be confirmed") and about you. An empty value is an em
-dash, never "None" or "Nothing yet". Emails and ways to sign in are on Your identity, not here.
+ORCID iD ("Not linked" when there is none), other identifiers and about you. The records credited
+on are not listed: there can be dozens and none of them can be changed here. An empty value is an
+em dash, never "None" or "Nothing yet". Emails and ways to sign in are on Your identity, not here.
 
 The name step asks for the name in parts, with "Why we ask" as an info alert, "What should we
 call you?" for how others on the portal see the person, and other names published under as
@@ -108,12 +108,21 @@ given and family name rows with an "Add a name" button.
 
 The "Is this you?" step lists unclaimed profiles that match as selectable cards
 (django-mvp-forms `CardSelectMultiple`), strongest evidence first and, within that, profiles
-credited at one of the person's organisations first. Each card has the avatar, why it matched,
-the profile's organisations and its first credits. The person selects every one that is them.
+credited at one of the person's organisations first. Each card holds the contributor row the
+portal uses everywhere (`c-contributor.item`: avatar, name, the organisation underneath), with
+badges beneath it for how it matched: "Exact match" or "Loose match" for a name, "ORCID iD match"
+or "Email match", and "Same organisation" when it is credited at one of the person's. The
+organisation is the profile's main one, or the one it is most often credited at. Credits are not
+listed. The person selects every one that is them.
+
 A profile matched by ORCID iD or by a confirmed email joins at once. One matched by name goes to a
-community manager, with the one comment the person writes under the cards ("how can a community
-manager tell these are you?"). The step says so, and says that linking ORCID, now or later,
-skips the check. Profiles not selected record nothing and are offered again later.
+community manager. The intro says so ("We found some unclaimed profiles in the portal that might
+be you…") with a Learn more link to the FairDM docs page "How a profile is claimed"
+(https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html). Without a linked ORCID
+iD, an info alert with a title says linking it skips the check. Under the cards, one comment
+("How can a community manager tell these are you?") whose help text says why: no one can claim a
+profile without showing it is theirs, which stops fraud and abuse. Profiles not selected record
+nothing and are offered again later.
 
 Names match when they are the same after folding accents and case, or when the family names are
 within one letter of each other (Hoffman and Hoffmann) and the given names agree: the same first
@@ -136,7 +145,15 @@ The contributors tab's affiliation picker, as a page section: the search kept at
 portal's organisations listed under it from the start, so nothing moves when the person types.
 Portal organisations end in a plus, what ROR finds that the portal doesn't hold is listed with a
 New badge, and a name neither knows can be added by name. Picking a row swaps in a short details
-step (department, years, main) with the tab's own foot. The person's organisations are listed
+step with the tab's own foot. It is a Django form (`AffiliationDetailsForm`) rendered with
+crispy: department, Since and Until, and "Make it my main organisation", plus kind and city for a
+new organisation. Since and Until are partial dates (django-mvp-forms `PartialDateField` with
+`PartialDateInput`: a typed year, then month and day selects), because ORCID records employment
+the same way: a year, a year and month, or a full date, with no end date meaning it continues.
+Neither date may be in the future, and Until can't be before Since. A form with an error swaps
+back in place with what was entered. They are two fields side by side rather than one range: a
+range of two three-part dates would be six controls in one join, too wide for a phone, and
+django-mvp-forms has no partial-date range. The person's organisations are listed
 above as contributor rows, with a menu to make one main, mark one as ended or remove it.
 Organisations on the person's ORCID record are listed first under "From your ORCID record". An affiliation is listed
 at once if the person has a confirmed email at the organisation's domain or the organisation has
@@ -149,7 +166,8 @@ no managers, and waits for its managers otherwise.
 
 The onboarding step shows ORCID on top, linked by signing in to ORCID, never typed. Under it,
 other identifiers are rows of a type dropdown and a value, with "Add an identifier", each checked
-for its type's format and refused if another profile holds it. The types are ResearcherID, which
+for its type's format and refused if another profile holds it. There are at most as many rows as
+types, so Add stops at two. The types are ResearcherID, which
 the portal's vocabulary lists among person identifiers, and ISNI (ISO 27729, which DataCite takes
 as a creator's name identifier). Wikidata is not offered: an item about a person is not an
 identifier publishers put in metadata. The "Your identity" page in the Account Center has the
@@ -195,7 +213,9 @@ ownership on. A new organisation can be added, under a parent.
 
 One page for the decisions only a person can make: name-only profile claims (with both sides'
 ORCID, affiliations, emails and credits side by side), requests to manage an organisation nobody
-manages, and invitation answers (withhold the name or keep it).
+manages, and invitation answers (withhold the name or keep it). When the claimant has a confirmed
+email at the domain of an organisation the profile is credited at, the claim shows it as a titled
+success alert. It doesn't decide the claim: it is evidence the community manager weighs.
 
 - Screens: http://devserver:8000/review/requests/ as community-manager.
 
@@ -212,9 +232,12 @@ manages, and invitation answers (withhold the name or keep it).
 |---|---|---|
 | A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/profiles.html:17` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
 | "Why we ask" | `c-alert variant="info" icon="info"` in `welcome/name.html`; plain help lines `ob-why` elsewhere | daisy-cotton's alert as it is, and the form field's help text. Feature 2. |
+| An alert with a title | `c-alert ... class="items-start"` holding daisyUI's title and text pattern (`h2.text-sm.font-semibold` then `p.text-sm`) in `welcome/profiles.html` and `review/requests.html` | A `title` prop on daisy-cotton's alert, which today has none. Features 3 and 8. |
+| Fields with a label, an asterisk when required and help text | `AffiliationDetailsForm` rendered with `as_crispy_field`. Hand-built fields remain in `welcome/name.html` ("What should we call you?"), `organizations/new.html`, `take_control.html` and `join/invitation.html`, marked the same way by hand | Django forms rendered with crispy everywhere. Features 2, 6 and 7. |
+| A partial date | django-mvp-forms `PartialDateField` and `PartialDateInput`, the script loaded once with the affiliations page | As it is. Feature 4. |
 | Organisation picker (portal plus ROR, htmx) | `partials/affiliation_search.html` (the contributors tab's `affiliation_search` markup), `c-contributor.tab.affiliation-results` with new `orcid_label`, `pick_icon` and `ror` context, `c-contributor.tab.pick` with a new `icon` prop, `c-contributor.tab.foot`; `AffiliationsStep.results` and `details` | The contributors tab's own picker, given the onboarding wording and the ROR group. Feature 4. `organizations/new.html` and `manage.html` still use the older `OrganizationSearch` and `partials/org_results.html`, which feature 7 replaces with the same picker. |
 | Repeatable rows with an add button | `c-mvp.form.formset layout="tabular"` for other names (`OtherNameFormSet`), links (`LinkFormSet`, at most 3) and identifiers (`IdentifierFormSet`) | django-mvp's formset component as it is. Features 2 and 5. |
-| Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` and `candidate_avatar.html` as each card's description and icon | As it is. The round avatar overrides the widget's square icon tile in `onboarding.css`; django-mvp-forms could take an avatar shape. Feature 3. |
+| Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` (the contributor row and the match badges) as each card's description and an empty label | As it is. The widget always draws a name line, so `onboarding.css` hides it when empty; django-mvp-forms could let the description stand alone. Feature 3. |
 | A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | A prefixed input widget in django-mvp-forms. Feature 2. |
 | Profile image | django-mvp-forms `ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")`, as `PersonProfileForm` uses it | As it is. Feature 2. |
 | A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
@@ -245,7 +268,7 @@ Port these, never redraw them from `main`'s components.
 | allauth's own sign-up, sign-in and code pages as django-mvp-accounts styles them | Joining | 1 (unchanged) |
 | `templates/onboarding/welcome/base.html` | The onboarding frame: logo on the page background, Finish later, steps that link, progress on a phone, django-mvp's messages | 2 |
 | `templates/onboarding/welcome/name.html` | Name in parts with a live citation preview, "Why we ask" alert, other names as rows | 2 |
-| `templates/onboarding/welcome/profiles.html`, `partials/candidate_card.html`, `partials/candidate_avatar.html` | "Is this you?" selectable cards and one comment | 3 |
+| `templates/onboarding/welcome/profiles.html`, `partials/candidate_card.html` | "Is this you?" selectable cards and one comment | 3 |
 | `templates/onboarding/welcome/affiliations.html`, `partials/affiliation_search.html`, `partials/affiliation_details.html` | Your organisations as contributor rows with a menu, the contributors picker open on the page, the details step | 4 |
 | `templates/onboarding/partials/identity.html`, `identity/identity.html`, `welcome/accounts.html` | ORCID and identifiers in onboarding; plus ways to sign in and emails on Your identity | 5 |
 | `templates/onboarding/welcome/about.html`, `check.html` | About you (profile image, bio, links), the confirm page | 2 |
@@ -302,7 +325,8 @@ From the issue, made on my own while building:
 - An affiliation is confirmed by an email at the organisation's domain, from ROR's domain list.
 - Taking control of an organisation goes to its managers if it has any, and to a community
   manager if not, unless the person's email is at its domain.
-- Every optional field says why it is asked.
+- Every optional field says why it is asked, in its help text. Required fields carry an asterisk,
+  as the portal's forms do. No label says "(optional)".
 - An empty value is shown as an em dash, never "None" or "Nothing yet".
 
 ## Faked or skipped

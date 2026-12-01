@@ -21,6 +21,7 @@ from django.views.generic import TemplateView
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
+    Contribution,
     ContributorIdentifier,
     Organization,
 )
@@ -34,6 +35,7 @@ from . import services as s
 from .forms import (
     MAX_LINKS,
     AboutForm,
+    AffiliationDetailsForm,
     LinkFormSet,
     OtherNameFormSet,
     ProfilesForm,
@@ -257,6 +259,9 @@ class NameStep(StepMixin, View):
         return self.advance()
 
 
+CLAIM_DOCS_URL = "https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html"
+
+
 class ProfilesStep(StepMixin, View):
     step = "profiles"
     template_name = "onboarding/welcome/profiles.html"
@@ -264,6 +269,7 @@ class ProfilesStep(StepMixin, View):
     def context(self, form):
         person = self.request.user
         return {
+            "claim_docs_url": CLAIM_DOCS_URL,
             "form": form,
             "candidates": list(form.candidates.values()),
             "pending": ProfileClaim.objects.filter(claimant=person, status="pending"),
@@ -310,6 +316,10 @@ class AffiliationsStep(StepMixin, View):
                 "has_managers": managers.exists(), "current": aff.end_date is None,
             })
         return out
+
+    def show(self, status=200, **ctx):
+        # The details form is swapped in later. Its scripts load with the page, once.
+        return super().show(status, details_media=AffiliationDetailsForm().media, **ctx)
 
     def suggestions(self):
         orcid = s.orcid_of(self.request.user)
@@ -396,8 +406,9 @@ class AffiliationsStep(StepMixin, View):
             }
         return ctx
 
-    def details(self):
-        g = self.request.GET
+    def details(self, data=None, form=None):
+        """The details step for the organisation picked, from the query or a posted form."""
+        g = data if data is not None else self.request.GET
         org, record, name = None, None, ""
         if g.get("org"):
             org = get_object_or_404(Organization, uuid=g["org"])
@@ -406,12 +417,15 @@ class AffiliationsStep(StepMixin, View):
         else:
             name = g.get("org_name", "").strip()
         person = self.request.user
+        first = not person.affiliations.filter(end_date__isnull=True).exists()
+        if form is None:
+            form = AffiliationDetailsForm(
+                new_org=not (org or record), first=first,
+                initial={k: g.get(k, "") for k in ("start", "end", "department")},
+            )
         return {
-            "org": org, "record": record, "name": name,
+            "org": org, "record": record, "name": name, "form": form,
             "initials": Organization(name=name or (record or {}).get("name", "")).get_initials()[:3],
-            "start": g.get("start", ""), "end": g.get("end", ""), "department": g.get("department", ""),
-            "first": not person.affiliations.filter(end_date__isnull=True).exists(),
-            "types": s.ROR_TYPES,
             "foot": {"back": self.here() + "&stage=search", "submit": "Add", "icon": "plus", "form": "ob-affiliation-add"},
         }
 
@@ -423,6 +437,15 @@ class AffiliationsStep(StepMixin, View):
             request.POST = request.POST.copy()
             request.POST["aff"] = aff_pk
         if action == "add":
+            new_org = not (request.POST.get("org") or request.POST.get("ror"))
+            first = not person.affiliations.filter(end_date__isnull=True).exists()
+            form = AffiliationDetailsForm(request.POST, new_org=new_org, first=first)
+            if new_org and not request.POST.get("org_name", "").strip():
+                messages.error(request, "Enter the organisation's name.")
+                return redirect(request.path)
+            if not form.is_valid():
+                return render(request, "onboarding/partials/affiliation_details.html",
+                              self.details(request.POST, form))
             if request.POST.get("org"):
                 org = get_object_or_404(Organization, uuid=request.POST["org"])
                 note = f"Added {org.name}."
@@ -434,18 +457,18 @@ class AffiliationsStep(StepMixin, View):
                 org = s.organization_for_ror(record)
                 note = f"Added {org.name}."
             else:
-                name = request.POST.get("org_name", "").strip()
-                if not name:
-                    messages.error(request, "Enter the organisation's name.")
-                    return redirect(request.path)
                 org = Organization.objects.create(
-                    name=name, type=request.POST.get("type") or "other",
-                    city=request.POST.get("city", "")[:255],
+                    name=request.POST["org_name"].strip(), type=form.cleaned_data["type"],
+                    city=form.cleaned_data["city"],
                 )
                 s.make_manager(person, org, Affiliation.MembershipType.OWNER)
                 note = f"Added {org.name}. You look after its page in the portal until you hand it on."
-            self.affiliate(person, org, request.POST)
+            self.affiliate(person, org, form.cleaned_data)
             messages.success(request, note)
+            if request.headers.get("HX-Request"):
+                response = HttpResponse()
+                response["HX-Redirect"] = request.path
+                return response
             return redirect(request.path)
         if action == "primary":
             aff = get_object_or_404(Affiliation, pk=request.POST.get("aff"), person=person)
@@ -496,7 +519,7 @@ class AffiliationsStep(StepMixin, View):
         elif not person.affiliations.filter(is_primary=True).exclude(pk=aff.pk).exists() and not data.get("end"):
             aff.is_primary = True
         aff.save()
-        dept = data.get("department", "").strip()
+        dept = (data.get("department") or "").strip()
         if dept:
             cfg = person.config or {}
             cfg.setdefault("departments", {})[str(org.pk)] = dept
@@ -593,16 +616,10 @@ def profile_summary(person, ob):
     """What the Confirm page shows: only what everyone will see."""
     affs = [{"aff": aff, "org": aff.organization}
             for aff in person.affiliations.select_related("organization").order_by("-is_primary", "end_date")]
-    records = s.credits_of(person)
-    # Records from a profile a community manager hasn't checked yet are shown, marked as such.
-    for claim in ProfileClaim.objects.filter(claimant=person, status="pending").select_related("profile"):
-        if claim.profile:
-            records += [{**r, "pending": True} for r in s.credits_of(claim.profile)]
     return {
         "affs": affs,
         "orcid": s.orcid_of(person),
         "identifiers": person.identifiers.exclude(type_id=ORCID).select_related("type"),
-        "credits": records,
         "ob": ob,
     }
 
@@ -883,6 +900,25 @@ class OrganizationManagers(LoginRequiredMixin, UserPassesTestMixin, FairDMTempla
 # --- Requests to review ------------------------------------------------------------------
 
 
+def domain_emails(claimant, profile):
+    """The claimant's confirmed emails at one of the profile's organisations, as (email, org) pairs.
+
+    It doesn't decide the claim. It is evidence the community manager weighs, and it goes a long
+    way: only someone who works there can confirm an address at that domain.
+    """
+    if not profile:
+        return []
+    orgs = {a.organization for a in profile.affiliations.select_related("organization")}
+    orgs |= {c.affiliation for c in Contribution.objects.filter(contributor=profile, affiliation__isnull=False)
+             .select_related("affiliation")}
+    out = []
+    for org in sorted(orgs, key=lambda o: o.name):
+        email = s.domain_email(claimant, org)
+        if email:
+            out.append((email, org.name))
+    return out
+
+
 class ReviewRequests(UserPassesTestMixin, FairDMTemplateView):
     template_name = "onboarding/review/requests.html"
     page_title = "Requests to review"
@@ -902,6 +938,7 @@ class ReviewRequests(UserPassesTestMixin, FairDMTemplateView):
                 "claimant_affs": [a.organization.name for a in c.claimant.affiliations.select_related("organization")],
                 "claimant_emails": sorted(s.verified_emails(c.claimant)),
                 "profile_affs": [a.organization.name for a in c.profile.affiliations.select_related("organization")] if c.profile else [],
+                "domain_emails": domain_emails(c.claimant, c.profile),
             })
         ctx["claims"] = claims
         ctx["org_requests"] = OrganizationRequest.objects.filter(status="pending", goes_to="community").select_related("person", "organization")

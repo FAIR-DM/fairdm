@@ -109,16 +109,14 @@
 
 /* While an organisation's details are open, its own foot is the only Back and the only button. */
 .ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }
-/* "Is this you?": what a profile card says under its name. */
-.ob-candidate { display: flex; flex-direction: column; gap: .35rem; margin-top: .2rem; }
-.ob-candidate__orgs { font-weight: 500; }
-.ob-candidate__credits { display: flex; flex-direction: column; gap: .15rem; }
-.ob-candidate .ob-kind { min-width: 0; margin-inline-end: .35rem; }
+/* "Is this you?": each card is the contributor row, with how it matched beneath. The widget's
+   empty name line is dropped, because the row names the profile. */
+.ob-candidate { display: flex; flex-direction: column; gap: .5rem; }
+.ob-candidate__badges { display: flex; flex-wrap: wrap; gap: .25rem; }
 fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
-/* The card widget draws its icon in a square tile. A person's avatar stays round, never tiled. */
-.ob-candidates [data-choice-row] .rounded-field { background: none; border-radius: 999px; }
 .ob-candidates [data-choice-row] > label { align-items: flex-start; padding: 1rem; }
-.ob-candidates [data-choice-row] > label > input { margin-top: .15rem; }
+.ob-candidates [data-choice-row] > label > input { margin-top: .6rem; }
+.ob-candidates [data-choice-row] .font-semibold:empty { display: none; }
 /* When the buttons wrap on a phone, the step's main button keeps to the right. */
 .ob-actions > .btn-primary:last-child { margin-inline-start: auto; }
 /* The home page's onboarding panels: top of the sidebar when there is one, top of the page when not. */

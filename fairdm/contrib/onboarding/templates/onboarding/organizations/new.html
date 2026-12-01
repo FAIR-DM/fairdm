@@ -8,20 +8,20 @@
       <c-card.body>
         <form method="post" class="ob-stack">
           {% csrf_token %}
-          <div class="ob-field"><label for="name">Name</label><input id="name" name="name" class="input w-full" value="{{ name }}" required></div>
+          <div class="ob-field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" class="input w-full" value="{{ name }}" required></div>
           <div class="ob-field" x-data="{ q: '' }">
-            <label for="parent-q">Part of <span class="ob-muted">(optional)</span></label>
+            <label for="parent-q">Part of</label>
             <input id="parent-q" class="input w-full" type="search" autocomplete="off" placeholder="The university or institute it belongs to" name="q"
                    hx-get="{% url 'onboarding:org-search' %}?mode=parent" hx-trigger="input changed delay:350ms" hx-target="#parent-results">
             <div id="parent-results" class="ob-results"></div>
             <p class="ob-why">Its parent's email domains show who works there, so members can be confirmed by their email.</p>
           </div>
           <div class="ob-grid-2">
-            <div class="ob-field"><label for="type">Kind</label><select id="type" name="type" class="select w-full">{% for k, v in types.items %}<option value="{{ k }}" {% if k == "other" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
-            <div class="ob-field"><label for="city">City <span class="ob-muted">(optional)</span></label><input id="city" name="city" class="input w-full"></div>
+            <div class="ob-field"><label for="type">Kind <span aria-hidden="true">*</span></label><select id="type" name="type" class="select w-full">{% for k, v in types.items %}<option value="{{ k }}" {% if k == "other" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+            <div class="ob-field"><label for="city">City</label><input id="city" name="city" class="input w-full"></div>
           </div>
-          <div class="ob-field"><label for="website">Website <span class="ob-muted">(optional)</span></label><input id="website" name="website" type="url" class="input w-full" placeholder="https://"></div>
-          <div class="ob-field"><label for="about">About it <span class="ob-muted">(optional)</span></label><textarea id="about" name="about" rows="3" class="textarea w-full"></textarea></div>
+          <div class="ob-field"><label for="website">Website</label><input id="website" name="website" type="url" class="input w-full" placeholder="https://"></div>
+          <div class="ob-field"><label for="about">About it</label><textarea id="about" name="about" rows="3" class="textarea w-full"></textarea></div>
           <p class="ob-small">You'll manage its page, and can add other managers.</p>
           <div class="ob-actions"><button type="submit" class="btn btn-primary">Add the organisation</button><a class="btn btn-ghost" href="{% url 'onboarding:org-manage' %}">Cancel</a></div>
         </form>

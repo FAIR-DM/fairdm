@@ -256,6 +256,12 @@ class Command(BaseCommand):
                 credit(ghost, datasets[5:6])
         sofia.alternative_names = ["Sofia Rossi"]
         sofia.save()
+        # The profile is credited at ETH Zurich and she has confirmed an ethz.ch address: the
+        # review shows that as evidence, without deciding the claim for the community manager.
+        eth = Organization.objects.filter(name="ETH Zurich").first()
+        if eth and ghost:
+            Affiliation.objects.get_or_create(person=ghost, organization=eth, defaults={"type": Affiliation.MembershipType.MEMBER})
+            EmailAddress.objects.update_or_create(user=sofia, email="s.rossi-bianchi@ethz.ch", defaults={"verified": True, "primary": False})
         if ghost:
             ProfileClaim.objects.create(
                 claimant=sofia, profile=ghost, profile_name=ghost.name,

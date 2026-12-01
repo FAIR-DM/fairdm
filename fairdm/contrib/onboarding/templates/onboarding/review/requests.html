@@ -25,6 +25,14 @@
                 <ul class="ob-credit-list ob-small">{% for r in c.credits %}<li><span class="ob-kind">{{ r.kind }}</span>{{ r.name }}</li>{% endfor %}</ul>
               </div>
             </div>
+            {% for email, org in c.domain_emails %}
+              <c-alert variant="success" soft icon="success" role="status" class="items-start">
+                <div>
+                  <h3 class="text-sm font-semibold">Confirmed email at {{ org }}</h3>
+                  <p class="text-sm">{{ c.claim.claimant.name }} has confirmed {{ email }}, an address at {{ org }}'s domain. The profile is credited at {{ org }}, which goes a long way to showing it is theirs.</p>
+                </div>
+              </c-alert>
+            {% endfor %}
             {% if c.claim.note %}<p class="ob-small" style="margin:0"><strong>They say:</strong> “{{ c.claim.note }}”</p>{% endif %}
             <form method="post" class="ob-actions" x-data="{ d: false }">
               {% csrf_token %}<input type="hidden" name="pk" value="{{ c.claim.pk }}">

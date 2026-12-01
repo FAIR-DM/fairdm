@@ -19,11 +19,6 @@
     </dd><a class="link ob-change" href="{% url 'onboarding:welcome-affiliations' %}?next=check">Change<span class="ob-sr"> where you work</span></a></div>
     <div><dt>ORCID iD</dt><dd>{% if orcid %}<a class="ob-orcid link" href="https://orcid.org/{{ orcid }}" target="_blank" rel="noopener"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid }}</span></a>{% else %}Not linked{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check">{% if orcid %}Change{% else %}Link{% endif %}<span class="ob-sr"> ORCID iD</span></a></div>
     <div><dt>Other identifiers</dt><dd>{% for i in identifiers %}<div><span class="ob-muted ob-small">{{ i.type.pref_label|default:i.type }}</span> <span class="ob-mono">{{ i.value }}</span></div>{% empty %}—{% endfor %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-accounts' %}?next=check">Change<span class="ob-sr"> other identifiers</span></a></div>
-    <div><dt>Credited on</dt><dd>
-      {% for r in credits %}
-        <div>{{ r.name }}{% if r.pending %} <span class="ob-muted ob-small">(to be confirmed)</span>{% endif %}</div>
-      {% empty %}—{% endfor %}
-    </dd><a class="link ob-change" href="{% url 'onboarding:welcome-profiles' %}?next=check">Change<span class="ob-sr"> credits</span></a></div>
     <div><dt>About you</dt><dd>{% if person.profile %}{{ person.profile|truncatewords:40 }}{% elif not person.links %}—{% endif %}{% if person.links %}<div class="ob-small">{% for l in person.links %}<span class="ob-mono">{{ l }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:welcome-about' %}?next=check">Change<span class="ob-sr"> about you</span></a></div>
   </dl>
 

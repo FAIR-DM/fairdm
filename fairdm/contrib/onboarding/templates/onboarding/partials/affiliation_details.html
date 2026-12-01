@@ -1,9 +1,10 @@
 {% comment %}
   The organisation picked, and the little the portal asks about it. Swapped in for the picker;
-  Back brings the picker back. Organisation, then department and years, then the foot.
+  Back brings the picker back. Organisation, then the details form, then the foot.
 {% endcomment %}
+{% load crispy_forms_tags %}
 <div id="contrib-sheet-step" class="contrib-step">
-  <form method="post" id="ob-affiliation-add" class="ob-stack">
+  <form method="post" id="ob-affiliation-add" class="ob-stack" hx-post="{{ request.path }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
     {% csrf_token %}
     <input type="hidden" name="action" value="add">
     {% if org %}
@@ -24,31 +25,17 @@
         <span class="badge badge-sm badge-success flex-none">New</span>
       </div></li></ul>
       <div class="ob-grid-2">
-        <div class="ob-field"><label for="new-org-type">Kind</label>
-          <select id="new-org-type" name="type" class="select">{% for k, v in types.items %}<option value="{{ k }}" {% if k == "other" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
-        <div class="ob-field"><label for="new-org-city">City <span class="ob-muted">(optional)</span></label><input id="new-org-city" name="city" class="input"></div>
+        {{ form.type|as_crispy_field }}
+        {{ form.city|as_crispy_field }}
       </div>
       <p class="ob-small ob-muted">You'll look after its page in the portal until you hand it to someone else.</p>
     {% endif %}
-    <div class="ob-field">
-      <label for="department">Department or group <span class="ob-muted">(optional)</span></label>
-      <input id="department" name="department" class="input" value="{{ department }}" placeholder="Section 4.3, Geochemistry">
-    </div>
+    {{ form.department|as_crispy_field }}
     <div class="ob-grid-2">
-      <div class="ob-field">
-        <label for="start">Since <span class="ob-muted">(optional year)</span></label>
-        <input id="start" name="start" class="input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" value="{{ start }}" placeholder="2021">
-      </div>
-      <div class="ob-field">
-        <label for="end">Until <span class="ob-muted">(leave empty if you still work there)</span></label>
-        <input id="end" name="end" class="input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" value="{{ end }}">
-      </div>
+      {{ form.start|as_crispy_field }}
+      {{ form.end|as_crispy_field }}
     </div>
-    {% if not first %}
-      <label class="ob-small" style="display:inline-flex;gap:.5rem;align-items:center">
-        <input type="checkbox" class="checkbox checkbox-sm" name="main" value="1"> Make it my main organisation
-      </label>
-    {% endif %}
+    {% if form.main %}{{ form.main|as_crispy_field }}{% endif %}
   </form>
   <c-contributor.tab.foot />
 </div>

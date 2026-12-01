@@ -3,8 +3,15 @@ forms of the onboarding steps."""
 
 from django import forms
 from django.template.loader import render_to_string
+from django.utils import timezone
 from django.utils.safestring import mark_safe
-from mvp_forms.widgets import CardSelectMultiple, CharactersLeftTextarea, ImageInput
+from mvp_forms.fields import PartialDateField
+from mvp_forms.widgets import (
+    CardSelectMultiple,
+    CharactersLeftTextarea,
+    ImageInput,
+    PartialDateInput,
+)
 
 from fairdm.contrib.contributors.forms.account import (
     SignupForm as ContributorSignupForm,
@@ -12,6 +19,7 @@ from fairdm.contrib.contributors.forms.account import (
 from fairdm.contrib.contributors.models import Person
 
 from .adapters import credited_profile
+from .services import IDENTIFIER_FIELDS, ROR_TYPES
 
 MAX_LINKS = 3
 
@@ -60,7 +68,7 @@ class HttpsInput(forms.URLInput):
 
 
 class HttpsField(forms.CharField):
-    default_error_messages = {"invalid": "Enter a web address, such as orcid.org/0000-0002-1825-0097."}
+    default_error_messages = {"invalid": "Enter a web address, such as mypersonalwebsite.com."}
 
     def to_python(self, value):
         value = (super().to_python(value) or "").strip()
@@ -103,6 +111,8 @@ class ProfilesForm(forms.Form):
     profiles = forms.MultipleChoiceField(label="Profiles that are you", required=False)
     note = forms.CharField(
         label="How can a community manager tell these are you?", required=False, max_length=1000,
+        help_text="We can't let anyone claim a profile, so show a community manager that these are "
+                  "truly yours. It stops fraud and abuse.",
         widget=CharactersLeftTextarea(attrs={
             "rows": 3, "placeholder": "For example: I worked on these cruises as a PhD student at Kiel",
         }, show_from=200),
@@ -112,14 +122,12 @@ class ProfilesForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.candidates = {str(c["profile"].pk): c for c in candidates}
         field = self.fields["profiles"]
-        field.choices = [(pk, c["profile"].name) for pk, c in self.candidates.items()]
+        # Each card is the contributor row the portal uses everywhere, with how it matched beneath.
+        field.choices = [(pk, "") for pk in self.candidates]
         field.widget = CardSelectMultiple(
             attrs={"class": "checkbox-primary"}, columns=1, mark="start",
-            meta={pk: c["why"] for pk, c in self.candidates.items()},
             descriptions={pk: mark_safe(render_to_string("onboarding/partials/candidate_card.html", {"c": c}))
                           for pk, c in self.candidates.items()},
-            icons={pk: mark_safe(render_to_string("onboarding/partials/candidate_avatar.html", {"c": c}))
-                   for pk, c in self.candidates.items()},
         )
         field.widget.choices = field.choices
         self.needs_review = any(not c["strong"] for c in self.candidates.values())
@@ -203,8 +211,10 @@ class BaseIdentifierFormSet(forms.BaseFormSet):
                 if f.cleaned_data.get("type") and f.cleaned_data.get("value") and not f.cleaned_data.get("DELETE")]
 
 
+# One row per type at most: each type is held once.
 IdentifierFormSet = forms.formset_factory(IdentifierForm, formset=BaseIdentifierFormSet, extra=0,
-                                          can_delete=True, max_num=10)
+                                          can_delete=True, max_num=len(IDENTIFIER_FIELDS),
+                                          validate_max=True)
 
 
 def identifier_formset(person, data=None):
@@ -228,6 +238,47 @@ def save_identifiers(person, formset):
     person.identifiers.filter(type_id__in=kinds).delete()
     for kind, value in formset.values():
         ContributorIdentifier.objects.create(related=person, type_id=kind, value=value)
+
+
+class AffiliationDetailsForm(forms.Form):
+    """The little the portal asks about a place the person works: a department, when they started
+    and stopped, and whether it is their main one. A new organisation also asks its kind and city.
+
+    The dates are partial, as ORCID's are: a year, a year and month, or a full date.
+    """
+
+    type = forms.ChoiceField(label="Kind", choices=list(ROR_TYPES.items()), initial="other")
+    city = forms.CharField(label="City", max_length=255, required=False)
+    department = forms.CharField(
+        label="Department or group", max_length=255, required=False,
+        widget=forms.TextInput(attrs={"placeholder": "Section 4.3, Geochemistry"}),
+    )
+    start = PartialDateField(
+        label="Since", required=False, widget=PartialDateInput,
+        help_text="A year is enough. Add the month and day if you know them.",
+    )
+    end = PartialDateField(
+        label="Until", required=False, widget=PartialDateInput,
+        help_text="Leave empty if you still work there.",
+    )
+    main = forms.BooleanField(label="Make it my main organisation", required=False)
+
+    def __init__(self, *args, new_org=False, first=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        today = timezone.localdate()
+        for name in ("start", "end"):
+            self.fields[name].max_value = self.fields[name].limit("max_value", today)
+        if not new_org:
+            del self.fields["type"], self.fields["city"]
+        if first:
+            del self.fields["main"]
+
+    def clean(self):
+        d = super().clean()
+        start, end = d.get("start"), d.get("end")
+        if start and end and PartialDateField.span(end)[1] < PartialDateField.span(start)[0]:
+            self.add_error("end", "This is before the date you started.")
+        return d
 
 
 class SignupForm(ContributorSignupForm):

@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 import requests
 from allauth.account.models import EmailAddress
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.utils import timezone
 from rapidfuzz.fuzz import ratio, token_sort_ratio
 
@@ -354,7 +354,8 @@ def unclaimed_people():
 def candidates_for(person):
     """Profiles in the portal that may be this person's, strongest evidence first.
 
-    Each is ``{"profile", "evidence", "why", "strong", "credits", "affiliations"}``.
+    Each is ``{"profile", "evidence", "why", "strong", "badges", "shared"}``. ``badges`` are
+    (text, variant) pairs naming how the profile matched.
     """
     seen = {}
     decided = set(
@@ -370,7 +371,7 @@ def candidates_for(person):
             type_id=ORCID, value__in=[orcid, orcid_url(orcid)]
         ).values_list("related_id", flat=True)
         for ghost in pool.filter(pk__in=ids):
-            seen[ghost.pk] = (ghost, ProfileClaim.Evidence.ORCID, f"Credited under your ORCID iD {orcid}")
+            seen[ghost.pk] = (ghost, ProfileClaim.Evidence.ORCID, f"Credited under your ORCID iD {orcid}", "ORCID iD match")
 
     emails = verified_emails(person)
     if emails:
@@ -378,7 +379,7 @@ def candidates_for(person):
         for ghost in pool.filter(Q(email__in=emails) | Q(pk__in=held)):
             if ghost.pk not in seen:
                 address = ghost.email if ghost.email in emails else sorted(emails)[0]
-                seen[ghost.pk] = (ghost, ProfileClaim.Evidence.EMAIL, f"Credited under your email {address}")
+                seen[ghost.pk] = (ghost, ProfileClaim.Evidence.EMAIL, f"Credited under your email {address}", "Email match")
 
     mine = names_of(person)
     for ghost in pool.exclude(pk__in=seen.keys()).only("pk", "name", "alternative_names"):
@@ -386,32 +387,45 @@ def candidates_for(person):
             how = next((name_match(m, theirs) for m in mine if name_match(m, theirs)), None)
             if how:
                 why = "The same name as yours" if how == "same" else "Your family name and first initial"
-                seen[ghost.pk] = (ghost, ProfileClaim.Evidence.NAME, why)
+                seen[ghost.pk] = (ghost, ProfileClaim.Evidence.NAME, why, "Exact match" if how == "same" else "Loose match")
                 break
 
     # Within each kind of evidence, profiles credited at one of your organisations come first.
     order = {ProfileClaim.Evidence.ORCID: 0, ProfileClaim.Evidence.EMAIL: 1, ProfileClaim.Evidence.NAME: 2}
     my_orgs = set(person.affiliations.values_list("organization_id", flat=True))
     shared = {}
-    for ghost, _, _ in seen.values():
+    for ghost, *_ in seen.values():
         theirs = set(ghost.affiliations.values_list("organization_id", flat=True))
         theirs |= set(Contribution.objects.filter(contributor=ghost, affiliation__isnull=False)
                       .values_list("affiliation_id", flat=True))
         shared[ghost.pk] = len(my_orgs & theirs)
     out = []
-    for ghost, evidence, why in sorted(seen.values(), key=lambda t: (order[t[1]], -shared[t[0].pk], t[0].name)):
-        ghost = Person.objects.get(pk=ghost.pk)
+    for ghost, evidence, why, match in sorted(seen.values(), key=lambda t: (order[t[1]], -shared[t[0].pk], t[0].name)):
+        strong = evidence != ProfileClaim.Evidence.NAME
+        badges = [(match, "success" if strong or match == "Exact match" else "warning")]
+        if shared[ghost.pk]:
+            badges.append(("Same organisation", "info"))
+        profile = Person.objects.get(pk=ghost.pk)
         out.append({
-            "profile": ghost,
+            "profile": profile,
+            "organisation": organisation_of(profile),
             "evidence": evidence,
             "why": why,
-            "strong": evidence != ProfileClaim.Evidence.NAME,
-            "credits": credits_of(ghost),
-            "affiliations": [str(a.organization) for a in ghost.affiliations.select_related("organization")[:3]]
-            if hasattr(ghost, "affiliations") else [],
-            "orcid": ghost.identifiers.filter(type_id=ORCID).values_list("value", flat=True).first(),
+            "strong": strong,
+            "badges": badges,
+            "shared": shared[ghost.pk],
         })
     return out
+
+
+def organisation_of(profile):
+    """Where a profile works: its main organisation, else the one it is most often credited at."""
+    aff = profile.affiliations.select_related("organization").order_by("-is_primary", "end_date").first()
+    if aff:
+        return aff.organization.name
+    top = (Contribution.objects.filter(contributor=profile, affiliation__isnull=False)
+           .values("affiliation__name").annotate(n=Count("pk")).order_by("-n").first())
+    return top["affiliation__name"] if top else ""
 
 
 def join_profile(person, ghost, evidence, decided_by=None, note=""):
