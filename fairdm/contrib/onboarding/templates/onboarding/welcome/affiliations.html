@@ -1,0 +1,27 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n static %}
+{% block step_title %}{% trans "Where you work" %}{% endblock %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'contributors/tab.css' %}" />
+{% endblock styles %}
+{% block step %}
+  {{ details_media }}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</span>
+    <h1>{% trans "Where do you work?" %}</h1>
+    <p>{% trans "Your organizations go into your credits with their ROR ID, so a reader can tell which institution the work came from." %}</p>
+  </div>
+
+  <section class="ob-section">
+    <h2 class="ob-section__title">{% trans "Find your organization" %}</h2>
+    <c-onboarding.affiliation-search />
+  </section>
+
+  <form method="post" {% if return_query %}action="{{ return_query }}"{% endif %} class="ob-actions">
+    {% csrf_token %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+    <span class="ob-spacer"></span>
+    <button type="submit" class="btn btn-primary" name="action" value="continue">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+  </form>
+{% endblock step %}

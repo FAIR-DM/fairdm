@@ -48,13 +48,13 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 3
 
-- [ ] T007 [US1] Tests: `test_forms.py` for `AffiliationDetailsForm`, and the adding part of
+- [x] T007 [US1] Tests: `test_forms.py` for `AffiliationDetailsForm`, and the adding part of
   `test_views.py` (each source, the type of the affiliation, primary rules, the refused
   form shown in place, ROR unavailable on a pick). They fail because the code does not exist.
-- [ ] T008 [US1] `AffiliationDetailsForm`, `AffiliationsStepView` with the page, `stage=results`,
+- [x] T008 [US1] `AffiliationDetailsForm`, `AffiliationsStepView` with the page, `stage=results`,
   `stage=search`, `stage=details` and the `add` action, the `affiliations` URL, and the step added
   to `STEPS` second. Step numbers in the existing tests are updated.
-- [ ] T009 [US1] The page and the two components ported: `welcome/affiliations.html`,
+- [x] T009 [US1] The page and the two components ported: `welcome/affiliations.html`,
   `cotton/onboarding/affiliation_search.html`, `cotton/onboarding/affiliation_details.html`, and
   the rules `onboarding.css` still lacks. The tests go green.
 
