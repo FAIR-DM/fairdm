@@ -340,6 +340,9 @@ class TestDashboardSettingUp:
         assert hrefs(panels[0]) == [reverse("onboarding:confirm")]
         assert panels[0].select_one("progress")["value"] == "1"
         assert panels[0].select_one("progress")["max"] == "2"
+        assert "1 of 2 done" in [
+            p.get_text(strip=True) for p in panels[0].find_all("p")
+        ]
 
     def test_the_panel_is_absent_when_nothing_is_left(self, client):
         record = OnboardingFactory(done=["name"], completed=timezone.now())

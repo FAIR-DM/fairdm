@@ -115,6 +115,7 @@ class TestOnboardingMiddlewareExceptions:
                 "javascript-catalog",
                 "api:api-root",
                 "mvp_compliance:agree",
+                "hijack:release",
             )
         ]
         addresses += [
