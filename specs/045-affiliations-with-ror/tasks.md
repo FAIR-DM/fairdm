@@ -60,9 +60,9 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 4
 
-- [ ] T010 [US1] Tests: `independent` and continue in `test_views.py`, the model field
+- [x] T010 [US1] Tests: `independent` and continue in `test_views.py`, the model field
   in `test_models.py`. They fail because the code does not exist.
-- [ ] T011 [US1] `Onboarding.independent` and its migration, the `independent` and `continue`
+- [x] T011 [US1] `Onboarding.independent` and its migration, the `independent` and `continue`
   actions, and adding an organization clearing the answer. The tests go green.
 
 ## Phase 2: User Story 2 — A person keeps their organizations up to date (P2)

@@ -124,6 +124,11 @@ class Onboarding(models.Model):
         verbose_name=_("single name"),
         help_text=_("Whether the person said they have only one name."),
     )
+    independent = models.BooleanField(
+        default=False,
+        verbose_name=_("independent"),
+        help_text=_("Whether the person said they work at no organization."),
+    )
 
     objects = OnboardingManager()
 

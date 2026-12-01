@@ -13,6 +13,8 @@
     <p>{% trans "Your organizations go into your credits with their ROR ID, so a reader can tell which institution the work came from." %}</p>
   </div>
 
+  {% if error %}<c-alert variant="error" soft role="alert"><span>{{ error }}</span></c-alert>{% endif %}
+
   <section class="ob-section">
     <h2 class="ob-section__title">{% trans "Find your organization" %}</h2>
     <c-onboarding.affiliation-search />
@@ -22,6 +24,7 @@
     {% csrf_token %}
     {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
     <span class="ob-spacer"></span>
+    {% if not has_affiliation %}<button type="submit" class="btn btn-ghost" name="action" value="independent">{% trans "I'm not affiliated with an organisation" %}</button>{% endif %}
     <button type="submit" class="btn btn-primary" name="action" value="continue">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
   </form>
 {% endblock step %}

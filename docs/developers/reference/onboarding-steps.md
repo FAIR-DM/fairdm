@@ -47,6 +47,7 @@ The agreed order of all six steps is:
 | `done` | The keys of the steps the person finished or skipped |
 | `skipped` | The keys of the steps the person skipped. A skipped step is also in `done` |
 | `single_name` | The person said they have only one name |
+| `independent` | The person said they work at no organization. Adding an organization or continuing with one clears it |
 
 | Method or property | What it returns |
 |---|---|

@@ -242,9 +242,10 @@ class AffiliationsStepView(StepView):
         return {"here": here, **affiliation_results(self.request.user, query, here)}
 
     def get_context_data(self, **kwargs):
-        """Add the picker and the scripts of the details form it swaps in."""
+        """Add the picker, whether the person has an affiliation, and the form's scripts."""
         context = super().get_context_data(**kwargs)
         context.update(self.picker_context())
+        context["has_affiliation"] = self.request.user.affiliations.exists()
         context["details_media"] = AffiliationDetailsForm().media
         return context
 
@@ -364,10 +365,47 @@ class AffiliationsStepView(StepView):
         action = request.POST.get("action")
         if action == "add":
             return self.add(request.POST)
+        if action == "independent":
+            return self.answer_independent()
         if action == "continue":
-            self.record.mark(AFFILIATIONS_KEY)
-            return redirect(self.next_url())
+            return self.go_on()
         return redirect(request.get_full_path())
+
+    def answer_independent(self):
+        """Record that the person works at no organization and finish the step.
+
+        Returns:
+            A redirect to the next step.
+        """
+        self.record.independent = True
+        self.record.save(update_fields=["independent"])
+        self.record.mark(AFFILIATIONS_KEY)
+        return redirect(self.next_url())
+
+    def go_on(self):
+        """Finish the step, or show it again when there is no answer yet.
+
+        An affiliation of any type or state is an answer, and so is having said
+        the person works at no organization.
+
+        Returns:
+            A redirect to the next step, or the page with an error and status 400.
+        """
+        record = self.record
+        has_affiliation = self.request.user.affiliations.exists()
+        if not (has_affiliation or record.independent):
+            context = self.get_context_data(
+                error=_(
+                    "Add where you work, or choose that you're not affiliated "
+                    "with an organisation."
+                )
+            )
+            return self.render_to_response(context, status=400)
+        if has_affiliation and record.independent:
+            record.independent = False
+            record.save(update_fields=["independent"])
+        record.mark(AFFILIATIONS_KEY)
+        return redirect(self.next_url())
 
     def add(self, data):
         """Add the picked organization to the person's affiliations.
@@ -392,6 +430,9 @@ class AffiliationsStepView(StepView):
         except AffiliationRefused as refusal:
             form.add_error("end" if name else None, str(refusal))
             return self.details(data, form)
+        if self.record.independent:
+            self.record.independent = False
+            self.record.save(update_fields=["independent"])
         messages.success(
             self.request,
             _("Added %(organization)s.") % {"organization": organization},
