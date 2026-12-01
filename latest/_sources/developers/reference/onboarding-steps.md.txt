@@ -43,6 +43,7 @@ The agreed order of all six steps is:
 | `person` | The person, one to one |
 | `started` | When the person started, set when the record is created |
 | `completed` | When the person confirmed, empty until then. It is the only record of confirming |
+| `route` | How the person joined: `email` or `orcid`, recorded when they sign up, and empty for an account made another way |
 | `done` | The keys of the steps the person finished or skipped |
 | `skipped` | The keys of the steps the person skipped. A skipped step is also in `done` |
 | `single_name` | The person said they have only one name |

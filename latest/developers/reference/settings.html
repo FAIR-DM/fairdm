@@ -535,6 +535,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#account-allow-registration"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-confirm-email-on-get"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_CONFIRM_EMAIL_ON_GET</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-email-confirmation-expire-days"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#account-email-verification-by-code-enabled"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-email-verification"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-forms"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_FORMS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-login-methods"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_LOGIN_METHODS</span></code></a></li>
@@ -1888,12 +1889,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: A whole number of days.</p></li>
 </ul>
 </section>
+<section id="account-email-verification-by-code-enabled">
+<h3><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED</span></code><a class="headerlink" aria-label="Link to this heading: ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED" href="#account-email-verification-by-code-enabled" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></li>
+<li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">True</span></code>. Development: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Confirms an email address with a code the person types, instead of a link in the email. allauth requires <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> to be <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code> while this is <code class="docutils literal notranslate"><span class="pre">True</span></code>. The code confirms the address of an email sign-up and of the email an ORCID sign-up asks for.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+</section>
 <section id="account-email-verification">
 <h3><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code><a class="headerlink" aria-label="Link to this heading: ACCOUNT_EMAIL_VERIFICATION" href="#account-email-verification" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. Development: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A person who signs up is claimed from the start under every value.</p></li>
+<li><p><strong>What it does</strong>: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A person who signs up with an address no profile holds is claimed from the start under every value. A sign-up with the address of an unclaimed profile takes that profile over, and it is claimed when the address is confirmed.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;optional&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>. Only <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code> claims profiles by email.</p></li>
 </ul>
 </section>
@@ -3115,6 +3125,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#account-allow-registration"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-confirm-email-on-get"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_CONFIRM_EMAIL_ON_GET</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-email-confirmation-expire-days"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#account-email-verification-by-code-enabled"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-email-verification"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-forms"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_FORMS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-login-methods"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_LOGIN_METHODS</span></code></a></li>

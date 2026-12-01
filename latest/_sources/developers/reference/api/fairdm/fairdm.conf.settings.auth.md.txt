@@ -67,6 +67,10 @@
   - ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION
     :summary:
     ```
+* - {py:obj}`ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED <fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED>`
+  - ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+    :summary:
+    ```
 * - {py:obj}`ACCOUNT_LOGIN_METHODS <fairdm.conf.settings.auth.ACCOUNT_LOGIN_METHODS>`
   - ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_LOGIN_METHODS
     :summary:
@@ -253,6 +257,16 @@
    'mandatory'
 
 ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION
+```
+
+````
+
+````{py:data} ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+:canonical: fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
 ```
 
 ````

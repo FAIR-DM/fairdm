@@ -941,11 +941,18 @@ These settings configure the Django Control Room dashboard in the administration
 - **What it does**: How many days an email confirmation link works.
 - **Accepts**: A whole number of days.
 
+### `ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED`
+
+- **Type**: `bool`
+- **Default**: Production: `True`. Development: `False`.
+- **What it does**: Confirms an email address with a code the person types, instead of a link in the email. allauth requires `ACCOUNT_EMAIL_VERIFICATION` to be `"mandatory"` while this is `True`. The code confirms the address of an email sign-up and of the email an ORCID sign-up asks for.
+- **Accepts**: `True` or `False`.
+
 ### `ACCOUNT_EMAIL_VERIFICATION`
 
 - **Type**: `str`
 - **Default**: Production: `"mandatory"`. Development: `"none"`.
-- **What it does**: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is `"mandatory"`. A person who signs up is claimed from the start under every value.
+- **What it does**: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is `"mandatory"`. A person who signs up with an address no profile holds is claimed from the start under every value. A sign-up with the address of an unclaimed profile takes that profile over, and it is claimed when the address is confirmed.
 - **Accepts**: `"mandatory"`, `"optional"` or `"none"`. Only `"mandatory"` claims profiles by email.
 
 ### `ACCOUNT_FORMS`

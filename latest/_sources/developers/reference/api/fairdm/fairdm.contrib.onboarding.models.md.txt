@@ -125,6 +125,42 @@ Bases: {py:obj}`django.db.models.Model`
 ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.__init__
 ```
 
+`````{py:class} Route(*args, **kwds)
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Route
+
+Bases: {py:obj}`django.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Route
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Route.__init__
+```
+
+````{py:attribute} EMAIL
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL
+:value: >
+   ('email',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL
+```
+
+````
+
+````{py:attribute} ORCID
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Route.ORCID
+:value: >
+   ('orcid',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Route.ORCID
+```
+
+````
+
+`````
+
 ````{py:attribute} person
 :canonical: fairdm.contrib.onboarding.models.Onboarding.person
 :value: >
@@ -171,6 +207,16 @@ Bases: {py:obj}`django.db.models.Model`
    'JSONField(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.skipped
+```
+
+````
+
+````{py:attribute} route
+:canonical: fairdm.contrib.onboarding.models.Onboarding.route
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.route
 ```
 
 ````

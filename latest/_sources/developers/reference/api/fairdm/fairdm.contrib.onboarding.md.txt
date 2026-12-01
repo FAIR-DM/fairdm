@@ -14,6 +14,7 @@
 :maxdepth: 1
 
 fairdm.contrib.onboarding.models
+fairdm.contrib.onboarding.signals
 fairdm.contrib.onboarding.urls
 fairdm.contrib.onboarding.middleware
 fairdm.contrib.onboarding.steps

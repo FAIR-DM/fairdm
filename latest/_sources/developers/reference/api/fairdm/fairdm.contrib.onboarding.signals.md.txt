@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.contrib.onboarding.signals`
+
+```{py:module} fairdm.contrib.onboarding.signals
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.signals
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`record_how_the_person_joined <fairdm.contrib.onboarding.signals.record_how_the_person_joined>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_how_the_person_joined
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} record_how_the_person_joined(sender, request, user, sociallogin=None, **kwargs)
+:canonical: fairdm.contrib.onboarding.signals.record_how_the_person_joined
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_how_the_person_joined
+```
+````

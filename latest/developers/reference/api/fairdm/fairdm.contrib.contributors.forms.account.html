@@ -387,7 +387,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.UserTokenForm.clean"><code class="docutils literal notranslate"><span class="pre">UserTokenForm.clean()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SocialSignupForm"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SocialSignupForm.name"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.name</span></code></a></li>
 </ul>
@@ -464,6 +467,18 @@ stays valid for as long as the person’s password is unchanged.</p>
 *args: Passed to the allauth form.
 **kwargs: Passed to the allauth form.</p>
 <p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email">
+<span class="sig-name descname"><span class="pre">validate_unique_email</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: validate_unique_email" href="#fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email" title="Link to this definition">¶</a></dt>
+<dd><p>Accept an email an unclaimed profile was credited under.</p>
+<p>allauth would count the profile as an account and refuse the sign-up. The
+account adapter’s <code class="docutils literal notranslate"><span class="pre">new_user</span></code> signs up as that profile instead.</p>
+<p>Args:
+value: The address entered.</p>
+<p>Returns:
+The address.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -518,7 +533,10 @@ name: The display name.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.UserTokenForm.clean"><code class="docutils literal notranslate"><span class="pre">UserTokenForm.clean()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SocialSignupForm"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.account.SocialSignupForm.name"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.name</span></code></a></li>
 </ul>

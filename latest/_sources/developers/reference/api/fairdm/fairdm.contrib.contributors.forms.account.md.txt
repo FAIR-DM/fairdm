@@ -75,7 +75,7 @@ Bases: {py:obj}`allauth.account.forms.UserTokenForm`
 
 `````
 
-````{py:class} SignupForm(*args, **kwargs)
+`````{py:class} SignupForm(*args, **kwargs)
 :canonical: fairdm.contrib.contributors.forms.account.SignupForm
 
 Bases: {py:obj}`allauth.account.forms.SignupForm`
@@ -89,7 +89,15 @@ Bases: {py:obj}`allauth.account.forms.SignupForm`
 ```{autodoc2-docstring} fairdm.contrib.contributors.forms.account.SignupForm.__init__
 ```
 
+````{py:method} validate_unique_email(value)
+:canonical: fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email
+```
+
 ````
+
+`````
 
 `````{py:class} SocialSignupForm(*args, **kwargs)
 :canonical: fairdm.contrib.contributors.forms.account.SocialSignupForm

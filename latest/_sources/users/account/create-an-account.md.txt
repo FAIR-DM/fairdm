@@ -13,7 +13,7 @@ You need an email address you can read, because the portal sends a message there
 3. Type a password in **Password**, and the same password in **Password (again)**.
 4. Type your given name in **First name** and your family name in **Last name**.
 5. Select **Sign Up**.
-6. Open the email the portal sent to your address and select the link in it. If you cannot find the message, check your spam folder.
+6. Open the email the portal sent to your address and type the code in it on the page the portal shows. If you cannot find the message, check your spam folder.
 
 ## Sign up with ORCID instead
 
@@ -21,12 +21,13 @@ If you have an ORCID iD, you can sign up with it and skip the password:
 
 1. On the [Sign up](sign-up.md) screen, select **ORCID**.
 2. On the page headed **Sign In Via ORCID**, select **Continue**, then sign in at ORCID and authorise the portal.
-3. If the portal shows a page headed **Sign Up**, check your email address and **Display name**, then select **Sign Up**.
+3. On the page headed **Sign Up**, type your email address and check your **Display name**, then select **Sign Up**.
+4. Open the email the portal sent to that address and type the code in it on the page the portal shows.
 
 Signing up with ORCID also links any profile already made for you. See [How to claim your profile with ORCID](claim-your-profile-with-orcid.md).
 
 ## The result
 
-After step 5 the portal shows a page headed **Verify Your Email Address**. After you follow the link in step 6 you are signed in and arrive on the [Home](../home.md) screen, which is your **Dashboard**, headed with a greeting such as `Welcome, Ada`, and offering you the choice to start a project, create a dataset or import data.
+After step 5 the portal asks for the code it emailed you. Once you enter it you are signed in and arrive on the first step of [setting up your profile](../set-up-your-profile.md), where you give your name.
 
 Next, [Create your first dataset](../tutorial.md), or [edit your profile](edit-your-profile.md) so colleagues can recognise you.

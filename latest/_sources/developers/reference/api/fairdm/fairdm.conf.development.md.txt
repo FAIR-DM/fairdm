@@ -51,6 +51,10 @@
   - ```{autodoc2-docstring} fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION
     :summary:
     ```
+* - {py:obj}`ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED <fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED>`
+  - ```{autodoc2-docstring} fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+    :summary:
+    ```
 * - {py:obj}`CSRF_COOKIE_SECURE <fairdm.conf.development.CSRF_COOKIE_SECURE>`
   - ```{autodoc2-docstring} fairdm.conf.development.CSRF_COOKIE_SECURE
     :summary:
@@ -181,6 +185,16 @@
    'none'
 
 ```{autodoc2-docstring} fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION
+```
+
+````
+
+````{py:data} ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+:canonical: fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.conf.development.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED
 ```
 
 ````

@@ -58,7 +58,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.onboarding.urls" href="fairdm.contrib.onboarding.urls.html" />
+    <link rel="next" title="fairdm.contrib.onboarding.signals" href="fairdm.contrib.onboarding.signals.html" />
     <link rel="prev" title="fairdm.contrib.onboarding" href="fairdm.contrib.onboarding.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -392,11 +392,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding"><code class="docutils literal notranslate"><span class="pre">Onboarding</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route.EMAIL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route.ORCID"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route.ORCID</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.person"><code class="docutils literal notranslate"><span class="pre">Onboarding.person</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.started"><code class="docutils literal notranslate"><span class="pre">Onboarding.started</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.completed"><code class="docutils literal notranslate"><span class="pre">Onboarding.completed</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.done"><code class="docutils literal notranslate"><span class="pre">Onboarding.done</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.skipped"><code class="docutils literal notranslate"><span class="pre">Onboarding.skipped</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.route"><code class="docutils literal notranslate"><span class="pre">Onboarding.route</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.single_name"><code class="docutils literal notranslate"><span class="pre">Onboarding.single_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.objects"><code class="docutils literal notranslate"><span class="pre">Onboarding.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Meta"><code class="docutils literal notranslate"><span class="pre">Onboarding.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -523,6 +529,26 @@ confirming, each a dict of <code class="docutils literal notranslate"><span clas
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.db.models.Model</span></code></p>
 <p>Where one person is in setting up their profile.</p>
 <p class="rubric">Initialization</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.Route">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Route</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Route" href="#fairdm.contrib.onboarding.models.Onboarding.Route" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.db.models.TextChoices</span></code></p>
+<p>The ways a person can join a portal.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL">
+<span class="sig-name descname"><span class="pre">EMAIL</span></span><a class="headerlink" aria-label="Link to this definition: EMAIL" href="#fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL" title="Link to this definition">¶</a></dt>
+<dd><p>(‘email’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.Route.ORCID">
+<span class="sig-name descname"><span class="pre">ORCID</span></span><a class="headerlink" aria-label="Link to this definition: ORCID" href="#fairdm.contrib.onboarding.models.Onboarding.Route.ORCID" title="Link to this definition">¶</a></dt>
+<dd><p>(‘orcid’,)</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.person">
 <span class="sig-name descname"><span class="pre">person</span></span><a class="headerlink" aria-label="Link to this definition: person" href="#fairdm.contrib.onboarding.models.Onboarding.person" title="Link to this definition">¶</a></dt>
@@ -551,6 +577,12 @@ confirming, each a dict of <code class="docutils literal notranslate"><span clas
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.skipped">
 <span class="sig-name descname"><span class="pre">skipped</span></span><a class="headerlink" aria-label="Link to this definition: skipped" href="#fairdm.contrib.onboarding.models.Onboarding.skipped" title="Link to this definition">¶</a></dt>
 <dd><p>‘JSONField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.Onboarding.route">
+<span class="sig-name descname"><span class="pre">route</span></span><a class="headerlink" aria-label="Link to this definition: route" href="#fairdm.contrib.onboarding.models.Onboarding.route" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -624,8 +656,8 @@ A list of dicts with <code class="docutils literal notranslate"><span class="pre
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.onboarding.urls.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.urls</span></code></span></span>
+              <a href="fairdm.contrib.onboarding.signals.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.signals</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -651,11 +683,17 @@ A list of dicts with <code class="docutils literal notranslate"><span class="pre
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding"><code class="docutils literal notranslate"><span class="pre">Onboarding</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route.EMAIL"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route.EMAIL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Route.ORCID"><code class="docutils literal notranslate"><span class="pre">Onboarding.Route.ORCID</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.person"><code class="docutils literal notranslate"><span class="pre">Onboarding.person</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.started"><code class="docutils literal notranslate"><span class="pre">Onboarding.started</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.completed"><code class="docutils literal notranslate"><span class="pre">Onboarding.completed</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.done"><code class="docutils literal notranslate"><span class="pre">Onboarding.done</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.skipped"><code class="docutils literal notranslate"><span class="pre">Onboarding.skipped</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.route"><code class="docutils literal notranslate"><span class="pre">Onboarding.route</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.single_name"><code class="docutils literal notranslate"><span class="pre">Onboarding.single_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.objects"><code class="docutils literal notranslate"><span class="pre">Onboarding.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.Onboarding.Meta"><code class="docutils literal notranslate"><span class="pre">Onboarding.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

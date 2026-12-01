@@ -35,6 +35,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.is_provider
     :summary:
     ```
+* - {py:obj}`credited_profile <fairdm.contrib.contributors.adapters.credited_profile>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.credited_profile
+    :summary:
+    ```
 ````
 
 ### API
@@ -43,6 +47,13 @@
 :canonical: fairdm.contrib.contributors.adapters.is_provider
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.is_provider
+```
+````
+
+````{py:function} credited_profile(email)
+:canonical: fairdm.contrib.contributors.adapters.credited_profile
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.credited_profile
 ```
 ````
 
@@ -72,6 +83,22 @@ Bases: {py:obj}`allauth.account.adapter.DefaultAccountAdapter`
 :canonical: fairdm.contrib.contributors.adapters.AccountAdapter.new_user
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.AccountAdapter.new_user
+```
+
+````
+
+````{py:method} save_user(request, user, form, commit=True)
+:canonical: fairdm.contrib.contributors.adapters.AccountAdapter.save_user
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.AccountAdapter.save_user
+```
+
+````
+
+````{py:method} get_signup_redirect_url(request: django.http.HttpRequest)
+:canonical: fairdm.contrib.contributors.adapters.AccountAdapter.get_signup_redirect_url
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.AccountAdapter.get_signup_redirect_url
 ```
 
 ````

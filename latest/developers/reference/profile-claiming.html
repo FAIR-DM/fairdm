@@ -468,10 +468,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Returns the contributor that holds the ORCID iD in a <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.pre_social_login(request,</span> <span class="pre">sociallogin)</span></code></p></td>
-<td><p>For an ORCID sign-in, finds the profile that holds the iD. When that profile is unclaimed, it calls <code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code> and raises allauth’s <code class="docutils literal notranslate"><span class="pre">ImmediateHttpResponse</span></code> with a redirect to the sign-up step. A claimed profile is left to allauth’s normal flow, because an identifier row can be written by an administrator or an import and does not prove identity</p></td>
+<td><p>For an ORCID sign-in, finds the profile that holds the iD. When that profile is unclaimed, it calls <code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code> and raises allauth’s <code class="docutils literal notranslate"><span class="pre">ImmediateHttpResponse</span></code> with a redirect to the sign-up step. When that profile is deactivated, <code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code> refuses it and the response is allauth’s authentication error page instead, so no sign-up follows. A claimed profile is left to allauth’s normal flow, because an identifier row can be written by an administrator or an import and does not prove identity</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.save_user(request,</span> <span class="pre">sociallogin,</span> <span class="pre">form=None)</span></code></p></td>
-<td><p>For an ORCID sign-up, adopts the unclaimed profile that holds the iD. When no profile holds it, creates the user and attaches the iD</p></td>
+<td><p>For an ORCID sign-up, adopts the unclaimed, active profile that holds the iD. A deactivated profile is never adopted, and its email is never replaced. When no profile holds it, creates the user and attaches the iD</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.populate_user(request,</span> <span class="pre">sociallogin,</span> <span class="pre">data)</span></code></p></td>
 <td><p>Fills the user from the ORCID record with <code class="docutils literal notranslate"><span class="pre">ORCIDTransform</span></code></p></td>
@@ -480,12 +480,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>True when the <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> waffle switch is active and allauth agrees</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.new_user(request)</span></code></p></td>
-<td><p>Builds the person a sign-up creates, with email or with ORCID, marked claimed. A profile adopted during an ORCID sign-up already exists, so it does not pass through here and stays as it was</p></td>
+<td><p>Returns the profile <code class="docutils literal notranslate"><span class="pre">credited_profile</span></code> finds for the email posted, which the sign-up then becomes and which stays unclaimed until its email is confirmed. Otherwise builds the person a sign-up creates, marked claimed. A profile adopted during an ORCID sign-up already exists, so it does not pass through here and stays as it was</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup(request)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.get_signup_redirect_url(request)</span></code></p></td>
+<td><p>The address of the name step, <code class="docutils literal notranslate"><span class="pre">onboarding:name</span></code>, which is where a new account goes first</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">credited_profile(email)</span></code></p></td>
+<td><p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.adapters</span></code>. The profile that was credited under the email before anyone joined with it, matched without regard to case, or None. A deactivated profile, a claimed one and one that has signed in are never returned</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email(value)</span></code></p></td>
+<td><p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.account</span></code>. Accepts an email <code class="docutils literal notranslate"><span class="pre">credited_profile</span></code> finds, which allauth would refuse as taken</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup(request)</span></code></p></td>
 <td><p>False when the <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> switch is off. True when the session holds a verified email address (<code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code>). Otherwise true unless <code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code> is set</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed(sender,</span> <span class="pre">request=None,</span> <span class="pre">email_address=None,</span> <span class="pre">**kwargs)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed(sender,</span> <span class="pre">request=None,</span> <span class="pre">email_address=None,</span> <span class="pre">**kwargs)</span></code></p></td>
 <td><p>Connected to allauth’s <code class="docutils literal notranslate"><span class="pre">email_confirmed</span></code> signal. Does nothing unless <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. Finds the unclaimed person with the confirmed address and calls <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code>. A failure is logged and not raised</p></td>
 </tr>
 </tbody>

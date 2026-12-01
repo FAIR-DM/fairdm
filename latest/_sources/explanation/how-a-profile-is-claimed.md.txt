@@ -8,13 +8,13 @@ A portal is often filled before its users arrive. Datasets are imported, and the
 
 When the real person turns up, there are two ways it could go wrong. They might register a second, separate account, leaving their past work credited to a profile they cannot reach. Or someone else might take over the profile. Claiming is the rule that joins the two safely. The person proves they are the profile's owner, and the existing profile becomes their account. Their past credits are already on it, so their history is intact and they have one identity instead of two.
 
-Claiming is only for a profile someone else created. A person who signs up creates their own profile, so it is claimed from the start, with email or with ORCID and whichever value `ACCOUNT_EMAIL_VERIFICATION` has. Nothing about that sign-up goes through the routes below or the audit log.
+Claiming is only for a profile someone else created. A person who signs up with an address no profile holds creates their own profile, so it is claimed from the start, with email or with ORCID and whichever value `ACCOUNT_EMAIL_VERIFICATION` has. Nothing about that sign-up goes through the routes below or the audit log.
 
 ## What claiming changes
 
 A successful claim marks the profile claimed and active, so the person can sign in to it. It changes nothing else about the profile's credits, affiliations or identifiers. Whichever route is used, the attempt is written to an audit log. The log records the method used, the profile concerned, whether it succeeded and, for a failure, the reason. Entries are never changed or deleted.
 
-A profile that has been deactivated cannot be claimed by any route. The attempt fails and is logged, and the profile stays as it is. An administrator must reactivate it first. A profile that is already claimed also refuses a second claim.
+A profile that has been deactivated cannot be claimed by any route, and a sign-up never takes one over, with ORCID or with its email. The attempt fails, and the profile stays as it is with no login attached to it. An administrator must reactivate it first. A profile that is already claimed also refuses a second claim.
 
 ## The routes
 
@@ -30,7 +30,9 @@ The email address entered during an ORCID sign-up claims nothing, because only t
 
 The portal claims an unclaimed profile when the email address the profile holds is confirmed, and only while email verification is mandatory, which is the default. If verification is set to any other value, nothing is claimed, because an unconfirmed address proves nothing about who owns it.
 
-Registering a new account does not reach this route. The portal treats an address an unclaimed profile already holds as taken, so signing up with it does not create a second account and does not claim the profile. A person in that position asks an administrator to merge the records, as described below.
+Signing up with that address reaches this route. The sign-up becomes the profile instead of creating a second account, and the portal emails a code to the address. The profile stays unclaimed, and its password is the one chosen at sign-up, but nobody can sign in to it until the code is entered. Entering the code confirms the address and claims the profile, and the claim is written to the audit log. Until the code is entered the sign-up changes nothing a visitor to the profile sees: the names stored on the profile stay as they are, and a name the profile lacks is filled from the form. The person corrects their name at the name step after entering the code. Someone who does not hold the address never receives the code, so the sign-up gives them nothing. The email an ORCID sign-up asks for never takes a profile over: the address is treated as taken.
+
+Only a profile that is active, unclaimed and has never been signed in to is taken over this way. For any other profile the portal treats the address as taken, as for any account, and a person in that position asks an administrator to merge the records, as described below.
 
 ### Merging into an existing account
 
