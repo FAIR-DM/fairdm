@@ -1,8 +1,12 @@
 """Tests for the steps' frame, the name step, finishing later and the index."""
 
+import io
+
 import pytest
 from django.contrib.messages import get_messages
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+from PIL import Image
 
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.factories import PersonFactory
@@ -10,6 +14,7 @@ from fairdm.factories import PersonFactory
 pytestmark = pytest.mark.django_db
 
 NAME_URL = "onboarding:name"
+ABOUT_URL = "onboarding:about"
 
 
 @pytest.fixture
@@ -92,7 +97,7 @@ class TestNameStepOpens:
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 1)
+        assert (response.context["number"], response.context["total"]) == (1, 2)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -128,7 +133,7 @@ class TestNameStepSaves:
         assert nameless.alternative_names == ["Lena Meyer"]
         assert nameless.onboarding.done == ["name"]
         assert response.status_code == 302
-        assert response.url == reverse("home")
+        assert response.url == reverse(ABOUT_URL)
 
     def test_a_public_name_is_kept_when_given(self, client, nameless):
         client.post(reverse(NAME_URL), name_post(public_name="Dr L. Hoffmann"))
@@ -245,3 +250,172 @@ class TestNameStepFields:
 
         assert 'aria-invalid="true"' in html
         assert "id_given_name_error" in html
+
+
+def png(name="me.png"):
+    """Return a small square PNG upload."""
+    buffer = io.BytesIO()
+    Image.new("RGB", (32, 32), "teal").save(buffer, "PNG")
+    return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/png")
+
+
+def about_post(**changes):
+    """Return valid about step data with `changes` applied."""
+    data = {
+        "profile": "I study lakes.",
+        "links-TOTAL_FORMS": "2",
+        "links-INITIAL_FORMS": "0",
+        "links-0-url": "example.org/lab",
+        "links-1-url": "https://example.org/me",
+    }
+    data.update(changes)
+    return data
+
+
+class TestAboutStepOpens:
+    """Opening the about step."""
+
+    def test_a_named_person_can_open_it_and_back_goes_to_the_name_step(
+        self, client, named
+    ):
+        response = client.get(reverse(ABOUT_URL))
+
+        assert response.status_code == 200
+        assert response.context["back_url"] == reverse(NAME_URL)
+        assert (response.context["number"], response.context["total"]) == (2, 2)
+
+    def test_the_run_offers_about_to_a_named_person(self, named):
+        run = named.run_of_steps("name")
+
+        assert [step["can_open"] for step in run] == [True, True]
+
+    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
+        response = client.get(reverse(ABOUT_URL))
+
+        assert response.status_code == 302
+        assert response.url == reverse(NAME_URL)
+        assert [s["can_open"] for s in nameless.onboarding.run_of_steps("name")][
+            1
+        ] is False
+
+    def test_the_form_and_links_are_filled_with_what_is_stored(self, client, named):
+        person = named.person
+        person.profile = "Lakes."
+        person.links = ["https://example.org/a", "http://example.org/b"]
+        person.save()
+
+        response = client.get(reverse(ABOUT_URL))
+
+        assert response.context["form"].instance.profile == "Lakes."
+        links = response.context["links"]
+        assert [f.initial["url"] for f in links.forms] == person.links
+        assert links.max_num == 3
+
+
+class TestAboutStepSaves:
+    """Posting the about step."""
+
+    def test_it_stores_the_image_biography_and_links_and_goes_on(
+        self, client, named, settings, tmp_path
+    ):
+        settings.MEDIA_ROOT = tmp_path
+
+        response = client.post(reverse(ABOUT_URL), about_post(image=png()))
+
+        person = named.person
+        person.refresh_from_db()
+        assert person.image
+        assert person.profile == "I study lakes."
+        assert person.links == ["https://example.org/lab", "https://example.org/me"]
+        assert "about" in person.onboarding.done
+        assert "about" not in person.onboarding.skipped
+        assert response.status_code == 302
+        assert response.url == reverse("home")
+
+    def test_a_removed_or_empty_row_is_not_stored(self, client, named):
+        data = about_post(
+            **{"links-TOTAL_FORMS": "3", "links-2-url": "", "links-0-DELETE": "on"}
+        )
+
+        client.post(reverse(ABOUT_URL), data)
+
+        named.person.refresh_from_db()
+        assert named.person.links == ["https://example.org/me"]
+
+    def test_a_refused_form_is_shown_again_and_stores_nothing(self, client, named):
+        data = about_post(**{"links-0-url": "http://example.org"})
+
+        response = client.post(reverse(ABOUT_URL), data)
+
+        assert response.status_code == 200
+        assert response.context["form"].data["profile"] == "I study lakes."
+        assert response.context["links"].forms[0].data["links-0-url"] == (
+            "http://example.org"
+        )
+        person = named.person
+        person.refresh_from_db()
+        assert (person.profile, person.links) == ("", [])
+        assert "about" not in person.onboarding.done
+
+    def test_a_fourth_link_is_refused(self, client, named):
+        data = about_post(**{"links-TOTAL_FORMS": "4"})
+        data.update({"links-2-url": "https://a.org", "links-3-url": "https://b.org"})
+
+        response = client.post(reverse(ABOUT_URL), data)
+
+        assert response.status_code == 200
+        assert named.person.links == []
+
+    def test_more_than_three_stored_links_are_all_kept(self, client, named):
+        stored = [f"https://example.org/{i}" for i in range(5)]
+        person = named.person
+        person.links = stored
+        person.save()
+        data = {"profile": "", "links-TOTAL_FORMS": "5", "links-INITIAL_FORMS": "5"}
+        data.update({f"links-{i}-url": url for i, url in enumerate(stored)})
+
+        response = client.post(reverse(ABOUT_URL), data)
+
+        person.refresh_from_db()
+        assert response.status_code == 302
+        assert person.links == stored
+
+
+class TestAboutStepSkip:
+    """Skipping the about step."""
+
+    def test_skip_stores_nothing_marks_the_step_skipped_and_goes_on(
+        self, client, named
+    ):
+        response = client.post(reverse(ABOUT_URL), about_post(action="skip"))
+
+        person = named.person
+        person.refresh_from_db()
+        assert (person.profile, person.links) == ("", [])
+        assert "about" in person.onboarding.done
+        assert "about" in person.onboarding.skipped
+        assert response.status_code == 302
+        assert response.url == reverse("home")
+
+    def test_a_get_never_skips(self, client, named):
+        client.get(reverse(ABOUT_URL), {"action": "skip"})
+
+        assert "about" not in named.person.onboarding.done
+
+
+class TestAboutStepFields:
+    """What the about page's fields carry for the person."""
+
+    def test_each_field_has_a_label_and_no_label_says_optional(self, client, named):
+        response = client.get(reverse(ABOUT_URL))
+        form = response.context["form"]
+
+        for name, field in form.fields.items():
+            assert field.label, name
+            assert "optional" not in str(field.label).lower(), name
+
+    def test_a_link_error_is_tied_to_its_field(self, client, named):
+        data = about_post(**{"links-0-url": "http://example.org"})
+        html = client.post(reverse(ABOUT_URL), data).content.decode()
+
+        assert 'aria-invalid="true"' in html

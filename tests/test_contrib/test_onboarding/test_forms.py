@@ -2,7 +2,13 @@
 
 import pytest
 
-from fairdm.contrib.onboarding.forms import NameForm, OtherNameFormSet
+from fairdm.contrib.onboarding.forms import (
+    AboutForm,
+    LinkForm,
+    NameForm,
+    OtherNameFormSet,
+    link_formset_class,
+)
 from fairdm.factories import PersonFactory
 
 pytestmark = pytest.mark.django_db
@@ -112,3 +118,117 @@ class TestOtherNameFormSet:
 
         assert formset.is_valid()
         assert formset.names() == ["Lena Meyer"]
+
+
+def link_data(urls, initial=0, prefix="links"):
+    """Return posted link rows for `urls`, with `initial` rows said to be stored."""
+    data = {
+        f"{prefix}-TOTAL_FORMS": str(len(urls)),
+        f"{prefix}-INITIAL_FORMS": str(initial),
+    }
+    data.update({f"{prefix}-{i}-url": url for i, url in enumerate(urls)})
+    return data
+
+
+class TestLinkForm:
+    """One link a person adds to their profile."""
+
+    def test_a_bare_address_is_stored_with_https_in_front(self):
+        form = LinkForm({"url": "example.org/lab"})
+
+        assert form.is_valid()
+        assert form.cleaned_data["url"] == "https://example.org/lab"
+
+    def test_a_typed_https_is_not_doubled(self):
+        form = LinkForm({"url": "https://example.org"})
+
+        assert form.is_valid()
+        assert form.cleaned_data["url"] == "https://example.org"
+
+    @pytest.mark.parametrize("value", ["http://example.org", "not an address"])
+    def test_an_insecure_or_invalid_address_is_refused_on_the_link(self, value):
+        form = LinkForm({"url": value})
+
+        assert not form.is_valid()
+        assert "url" in form.errors
+
+    def test_an_empty_link_is_accepted(self):
+        assert LinkForm({"url": ""}).is_valid()
+
+    def test_the_initial_value_drops_a_leading_https(self):
+        form = LinkForm(initial={"url": "https://example.org/lab"})
+
+        assert form["url"].value() == "example.org/lab"
+
+    def test_a_stored_http_link_shows_in_full_and_is_refused_unchanged(self):
+        form = LinkForm(initial={"url": "http://example.org/lab"})
+        assert form["url"].value() == "http://example.org/lab"
+
+        bound = LinkForm({"url": "http://example.org/lab"})
+
+        assert not bound.is_valid()
+        assert "https" in str(bound.errors["url"])
+
+
+class TestLinkFormSet:
+    """How many link rows the formset offers."""
+
+    def test_no_stored_link_allows_three_and_adds_no_row(self):
+        formset = link_formset_class(0)(prefix="links", initial=[])
+
+        assert formset.max_num == 3
+        assert len(formset.forms) == 0
+
+    def test_three_stored_links_leave_no_extra_row(self):
+        initial = [{"url": f"https://example.org/{i}"} for i in range(3)]
+
+        formset = link_formset_class(3)(prefix="links", initial=initial)
+
+        assert len(formset.forms) == 3
+
+    def test_a_fourth_row_posted_past_three_stored_is_refused(self):
+        urls = [f"https://example.org/{i}" for i in range(4)]
+
+        formset = link_formset_class(3)(link_data(urls, initial=3), prefix="links")
+
+        assert not formset.is_valid()
+
+    def test_five_stored_links_are_all_kept_and_a_sixth_is_refused(self):
+        initial = [{"url": f"https://example.org/{i}"} for i in range(5)]
+        assert len(link_formset_class(5)(prefix="links", initial=initial).forms) == 5
+
+        five = [f"https://example.org/{i}" for i in range(5)]
+        assert link_formset_class(5)(
+            link_data(five, initial=5), prefix="links"
+        ).is_valid()
+
+        six = [f"https://example.org/{i}" for i in range(6)]
+        assert not link_formset_class(5)(
+            link_data(six, initial=5), prefix="links"
+        ).is_valid()
+
+    def test_links_lists_the_kept_rows(self):
+        data = link_data(["example.org", "", "https://b.org"])
+        data["links-2-DELETE"] = "on"
+
+        formset = link_formset_class(0)(data, prefix="links")
+
+        assert formset.is_valid()
+        assert formset.links() == ["https://example.org"]
+
+
+class TestAboutForm:
+    """The profile image and biography."""
+
+    def test_it_saves_the_biography_on_the_person(self):
+        person = PersonFactory()
+
+        form = AboutForm({"profile": "I study lakes."}, instance=person)
+
+        assert form.is_valid()
+        form.save()
+        person.refresh_from_db()
+        assert person.profile == "I study lakes."
+
+    def test_it_has_only_the_image_and_the_biography(self):
+        assert list(AboutForm().fields) == ["image", "profile"]
