@@ -820,6 +820,7 @@ class TestConfirmPage:
         assert hrefs(summary) == [
             f"{reverse(NAME_URL)}?next=confirm",
             f"{reverse(NAME_URL)}?next=confirm",
+            f"{reverse(AFFILIATIONS_URL)}?next=confirm",
             f"{reverse(ABOUT_URL)}?next=confirm",
         ]
 
@@ -849,7 +850,7 @@ class TestConfirmPage:
         person.links = ["https://example.org/lab"]
         person.save(update_fields=["profile", "links"])
 
-        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[2]
+        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[3]
 
         assert "—" not in about.select_one("dd").get_text()
         assert "https://example.org/lab" in about.select_one("dd").get_text()
@@ -1524,3 +1525,100 @@ class TestAffiliationsStepActions:
         assert response.status_code == 404
         theirs.refresh_from_db()
         assert (theirs.end_date, theirs.is_primary) == (None, False)
+
+
+class TestReturnToTheEditingPage:
+    """A step opened from the editing page returns to it."""
+
+    def test_continuing_with_next_profile_goes_to_the_editing_page(self, client, named):
+        AffiliationFactory(person=named.person)
+
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=profile", {"action": "continue"}
+        )
+
+        assert response.url == named.person.get_update_url()
+
+    def test_the_independent_answer_with_next_profile_goes_to_the_editing_page(
+        self, client, named
+    ):
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=profile", {"action": "independent"}
+        )
+
+        assert response.url == named.person.get_update_url()
+
+    def test_a_person_who_finished_setting_up_goes_to_the_editing_page(
+        self, client, named
+    ):
+        named.completed = named.started
+        named.save(update_fields=["completed"])
+        AffiliationFactory(person=named.person)
+
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.url == named.person.get_update_url()
+
+    def test_the_form_and_back_keep_the_query(self, client, named):
+        response = client.get(reverse(AFFILIATIONS_URL) + "?next=profile")
+
+        assert response.context["back_url"] == f"{reverse(NAME_URL)}?next=profile"
+        assert 'action="?next=profile"' in response.content.decode()
+
+    def test_the_form_has_no_profile_query_without_it(self, client, named):
+        html = client.get(reverse(AFFILIATIONS_URL)).content.decode()
+
+        assert "next=profile" not in html
+
+
+class TestConfirmPageOrganizations:
+    """The where you work line of the confirm page."""
+
+    def row(self, client):
+        return page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[2]
+
+    def test_each_current_organization_is_listed_and_the_primary_is_marked(
+        self, client, named
+    ):
+        main = AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person, is_primary=False)
+
+        row = self.row(client)
+
+        listed = [li.get_text() for li in row.select("dd [data-organization]")]
+        assert len(listed) == 2
+        assert main.organization.name in listed[0]
+        assert other.organization.name in listed[1]
+        assert len(row.select("[data-primary]")) == 1
+        assert main.organization.name in row.select_one("[data-primary]").parent.text
+
+    def test_the_primary_is_not_marked_when_it_is_the_only_one(self, client, named):
+        AffiliationFactory(person=named.person, is_primary=True)
+
+        row = self.row(client)
+
+        assert len(row.select("dd [data-organization]")) == 1
+        assert not row.select("[data-primary]")
+
+    def test_an_ended_affiliation_is_not_listed(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2020")
+
+        row = self.row(client)
+
+        assert ended.organization.name not in row.get_text()
+
+    def test_a_dash_stands_for_no_organization(self, client, named):
+        row = self.row(client)
+
+        assert row.select_one("dd").get_text(strip=True) == "—"
+
+    def test_independent_is_told_apart_from_none(self, client, named):
+        named.independent = True
+        named.save(update_fields=["independent"])
+
+        row = self.row(client)
+
+        assert row.select_one("dd").get_text(strip=True) != "—"
+
+    def test_the_change_link_returns_to_the_confirm_step(self, client, named):
+        assert hrefs(self.row(client)) == [f"{reverse(AFFILIATIONS_URL)}?next=confirm"]

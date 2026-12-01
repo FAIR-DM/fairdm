@@ -287,6 +287,14 @@ class TestPersonUpdate:
         hrefs = [a["href"] for a in _page(response).select("a[href]")]
         assert reverse("account-center") in hrefs
 
+    def test_the_notice_links_to_the_where_you_work_step_and_back(
+        self, signed_in, keeper
+    ):
+        response = signed_in(keeper).get(_update_url(keeper))
+
+        hrefs = [a["href"] for a in _page(response).select("a[href]")]
+        assert f"{reverse('onboarding:affiliations')}?next=profile" in hrefs
+
     # Scenario 9
     @pytest.mark.parametrize("method", ["get", "post"])
     def test_a_visitor_is_sent_to_sign_in_and_nothing_is_stored(
