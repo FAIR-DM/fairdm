@@ -18,7 +18,8 @@ class OnboardingMiddleware:
     needs are decided from the route the address resolves to, never from a list
     of address prefixes: the steps, every page whose view comes from allauth,
     the legal pages, the administration site, the language switch, the
-    javascript catalogue and the API. Static and media files are told apart by their configured prefixes.
+    javascript catalogue and the API. Static and media files are told apart by
+    their configured prefixes.
 
     Add it to `MIDDLEWARE` after allauth's `AccountMiddleware`.
     """
