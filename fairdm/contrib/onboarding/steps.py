@@ -36,4 +36,9 @@ STEPS = (
         skippable=False,
         citable=True,
     ),
+    Step(
+        key="about",
+        label=_("About you"),
+        url_name="onboarding:about",
+    ),
 )

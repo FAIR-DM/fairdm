@@ -9,12 +9,16 @@ from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
-from .forms import NameForm, OtherNameFormSet
+from .forms import AboutForm, NameForm, OtherNameFormSet, link_formset_class
 from .models import NAME_KEY, Onboarding
 from .steps import STEPS
 
 OTHER_NAMES_PREFIX = "others"
 """The prefix of the other names' rows in the name step's form."""
+LINKS_PREFIX = "links"
+"""The prefix of the links' rows in the about step's form."""
+ABOUT_KEY = "about"
+"""The key of the about you step."""
 
 
 class StepView(LoginRequiredMixin, TemplateView):
@@ -153,6 +157,69 @@ class NameStepView(StepView):
             self.record.single_name = data["single_name"]
             self.record.save(update_fields=["single_name"])
             self.record.mark(NAME_KEY)
+        return redirect(self.next_url())
+
+
+class AboutStepView(StepView):
+    """The about you step: the profile image, a few lines and up to three links.
+
+    Skipping is a POST that stores nothing. Opening the step needs a name.
+    """
+
+    step_key = ABOUT_KEY
+    template_name = "onboarding/welcome/about.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Send a person who has no name yet to the name step."""
+        if request.user.is_authenticated:
+            record = Onboarding.objects.start(request.user)
+            if not record.has_name:
+                return redirect(STEPS[0].url_name)
+        return super().dispatch(request, *args, **kwargs)
+
+    def links_formset(self, data=None):
+        """Return the links formset, bound to `data` when there is any.
+
+        The number of rows it allows is read from the stored profile, so a
+        profile with more links than rows offered keeps them all.
+
+        Args:
+            data: The posted data, or None.
+
+        Returns:
+            The formset.
+        """
+        stored = self.request.user.links or []
+        formset_class = link_formset_class(len(stored))
+        if data is None:
+            return formset_class(
+                prefix=LINKS_PREFIX, initial=[{"url": url} for url in stored]
+            )
+        return formset_class(data, prefix=LINKS_PREFIX)
+
+    def get_context_data(self, **kwargs):
+        """Add the about form and the links, filled from what is stored."""
+        context = super().get_context_data(**kwargs)
+        context.setdefault("form", AboutForm(instance=self.request.user))
+        context.setdefault("links", self.links_formset())
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Store the answers and go on, skip the step, or show it with the errors."""
+        if request.POST.get("action") == "skip":
+            self.record.mark(ABOUT_KEY, skipped=True)
+            return redirect(self.next_url())
+        form = AboutForm(request.POST, request.FILES, instance=request.user)
+        links = self.links_formset(request.POST)
+        if not (form.is_valid() and links.is_valid()):
+            return self.render_to_response(
+                self.get_context_data(form=form, links=links)
+            )
+        with transaction.atomic():
+            person = form.save(commit=False)
+            person.links = links.links()
+            person.save(update_fields=["image", "profile", "links"])
+            self.record.mark(ABOUT_KEY)
         return redirect(self.next_url())
 
 

@@ -1,0 +1,33 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n crispy_forms_tags %}
+{% block step_title %}{% trans "About you" %}{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }} · can be skipped{% endblocktrans %}</span>
+    <h1>{% trans "About you" %}</h1>
+    <p>{% trans "For your public profile, so people who find your data know who you are. You can leave any of it out." %}</p>
+  </div>
+  {{ form.media }}
+  <form method="post"
+        id="about-form"
+        enctype="multipart/form-data"
+        class="ob-stack"
+        novalidate>
+    {% csrf_token %}
+    {% crispy form %}
+    <c-mvp.form.formset :formset="links"
+                        layout="tabular"
+                        title="{% trans "Links" %}"
+                        description="{% blocktrans with max=links.max_num %}Your website, lab page or a social account, up to {{ max }}. Shown on your profile, never published with your credits.{% endblocktrans %}"
+                        add-label="{% trans "Add a link" %}"
+                        remove-label="{% trans "Remove this link" %}" />
+    <div class="ob-actions">
+      {% if back_url %}
+        <a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>
+      {% endif %}
+      <span class="ob-spacer"></span>
+      <button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>{% trans "Skip for now" %}</button>
+      <button type="submit" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+    </div>
+  </form>
+{% endblock step %}

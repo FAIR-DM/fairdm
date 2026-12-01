@@ -91,7 +91,9 @@ class TestNameStepOpens:
         response = client.get(reverse(NAME_URL))
 
         run = response.context["run"]
-        assert [step["can_open"] for step in run if step["state"] != "current"] == []
+        assert [step["can_open"] for step in run if step["state"] != "current"] == [
+            False
+        ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
         response = client.get(reverse(NAME_URL))
@@ -308,7 +310,10 @@ class TestAboutStepOpens:
 
         assert response.context["form"].instance.profile == "Lakes."
         links = response.context["links"]
-        assert [f.initial["url"] for f in links.forms] == person.links
+        assert [f.initial["url"] for f in links.forms] == [
+            "example.org/a",
+            "http://example.org/b",
+        ]
         assert links.max_num == 3
 
 
@@ -353,8 +358,9 @@ class TestAboutStepSaves:
             "http://example.org"
         )
         person = named.person
+        stored = person.profile
         person.refresh_from_db()
-        assert (person.profile, person.links) == ("", [])
+        assert (person.profile, person.links) == (stored, [])
         assert "about" not in person.onboarding.done
 
     def test_a_fourth_link_is_refused(self, client, named):
@@ -390,8 +396,9 @@ class TestAboutStepSkip:
         response = client.post(reverse(ABOUT_URL), about_post(action="skip"))
 
         person = named.person
+        stored = person.profile
         person.refresh_from_db()
-        assert (person.profile, person.links) == ("", [])
+        assert (person.profile, person.links) == (stored, [])
         assert "about" in person.onboarding.done
         assert "about" in person.onboarding.skipped
         assert response.status_code == 302
