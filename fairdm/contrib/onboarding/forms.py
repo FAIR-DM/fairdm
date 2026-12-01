@@ -1,14 +1,20 @@
 """The forms of the steps a person goes through to set up their profile."""
 
+from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
+from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
 from django.utils.translation import gettext_lazy as _
+from mvp_forms.widgets import CharactersLeftTextarea, ImageInput
 
+from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
 
 MAX_OTHER_NAMES = 10
+MAX_LINKS = 3
+"""The most links a profile offers rows for. More already stored are kept."""
 
 
 def join_names(given, family):
@@ -205,3 +211,115 @@ OtherNameFormSet = formset_factory(
     can_delete=True,
     max_num=MAX_OTHER_NAMES,
 )
+
+
+class AboutForm(forms.ModelForm):
+    """The about you step: the profile image and a few lines about the person.
+
+    Attributes:
+        helper: The crispy helper, which draws no `form` tag.
+    """
+
+    profile = forms.CharField(
+        label=_("A few lines about you"),
+        required=False,
+        max_length=1500,
+        help_text=_(
+            "What you work on, and the methods or regions you know best. "
+            "Shown on your public profile."
+        ),
+        widget=CharactersLeftTextarea(attrs={"rows": 5}, show_from=300),
+    )
+
+    class Meta:
+        model = Person
+        fields = ["image", "profile"]
+        labels = {"image": _("Profile image")}
+        help_texts = {
+            "image": _("Shown on your profile and beside your name across the portal.")
+        }
+        widgets = {
+            "image": ImageInput(
+                aspect_ratio=1, show_input=False, height=9, mask="circle"
+            )
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.helper = FormHelper()
+        self.helper.form_tag = False
+        self.helper.layout = Layout(Field("image"), Field("profile"))
+
+
+class LinkForm(forms.Form):
+    """One link on the person's profile, always a secure web address.
+
+    A bare address is stored with `https://` in front. A stored address shows
+    without the `https://` the layout already draws before the field.
+
+    Attributes:
+        helper: The crispy helper, which draws no `form` tag.
+    """
+
+    url = forms.URLField(
+        label=_("Link"),
+        required=False,
+        max_length=500,
+        assume_scheme="https",
+        help_text=_("Your website, lab page or a social account."),
+        validators=[
+            URLValidator(
+                schemes=["https"],
+                code="insecure",
+                message=_(
+                    "Use the https:// address. Links on profiles must be secure."
+                ),
+            )
+        ],
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        stored = self.initial.get("url") or ""
+        self.initial["url"] = stored.removeprefix("https://")
+        self.helper = FormHelper()
+        self.helper.form_tag = False
+        self.helper.layout = Layout(PrependedText("url", "https://"))
+
+
+class BaseLinkFormSet(BaseFormSet):
+    """The rows of the links on a person's profile."""
+
+    def links(self):
+        """Return the address of every row that is kept and not empty.
+
+        Returns:
+            A list of addresses. Call it on a valid formset.
+        """
+        return [
+            form.cleaned_data["url"]
+            for form in self.forms
+            if form.cleaned_data.get("url") and not form.cleaned_data.get("DELETE")
+        ]
+
+
+def link_formset_class(count):
+    """Return the links formset class for a person with `count` links stored.
+
+    The set offers up to three rows, and as many as are stored when there are
+    more, so none of them is lost. No row can be added past that.
+
+    Args:
+        count: The number of links stored on the person.
+
+    Returns:
+        A formset class.
+    """
+    return formset_factory(
+        LinkForm,
+        formset=BaseLinkFormSet,
+        extra=0,
+        can_delete=True,
+        max_num=max(MAX_LINKS, count),
+        validate_max=True,
+    )
