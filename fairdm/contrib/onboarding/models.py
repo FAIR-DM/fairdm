@@ -55,7 +55,7 @@ class OnboardingManager(models.Manager):
 
         Returns:
             None when the person never started or has confirmed. Otherwise a
-            dict with `parts` (the citable steps not yet done, then confirming,
+            dict with `parts` (the citable steps not yet done or skipped, then confirming,
             each a dict of `label` and `url_name`), `done` and `total`.
         """
         record = self.filter(person=person).first()
@@ -64,7 +64,8 @@ class OnboardingManager(models.Manager):
         parts = [
             {"label": step.label, "url_name": step.url_name}
             for step in STEPS
-            if step.citable and step.key not in record.done
+            if step.citable
+            and (step.key not in record.done or step.key in record.skipped)
         ]
         total = sum(step.citable for step in STEPS) + 1
         parts.append({"label": CONFIRM_LABEL, "url_name": CONFIRM_URL_NAME})

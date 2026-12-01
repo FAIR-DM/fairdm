@@ -23,8 +23,7 @@ The wide column, in page order:
 | Block | FairDM puts there today | Component |
 |---|---|---|
 | `dashboard.getting_started` | Nothing | none |
-| `dashboard.start` | Three ways to start new work: start a project, create a dataset and import data | `c-dashboard.setting-up` | `setting_up`: the `dash["setting_up"]` dictionary |
-| `c-dashboard.start` |
+| `dashboard.start` | Three ways to start new work: start a project, create a dataset and import data | `c-dashboard.start` |
 | `dashboard.pick_up` | Nothing | none |
 | `dashboard.attention` | Nothing | none |
 | `dashboard.roles` | Nothing | none |
@@ -85,6 +84,7 @@ Each panel is a component that takes its data as attributes, so a template of yo
 
 | Component | Attributes |
 |---|---|
+| `c-dashboard.setting-up` | `setting_up`: the `dash["setting_up"]` dictionary |
 | `c-dashboard.start` | `start`: the `dash["start"]` dictionary |
 | `c-dashboard.work` | `work`: the `dash["work"]` dictionary, and `start`: the `dash["start"]` dictionary, for the create links shown when a panel is empty |
 | `c-dashboard.organizations` | `organizations`: the `dash["organizations"]` list |

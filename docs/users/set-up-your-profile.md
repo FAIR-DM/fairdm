@@ -56,7 +56,7 @@ If you have given your name and not yet confirmed your profile, a panel on the h
 
 While you have no name, opening any page of the portal takes you to the name step. Give your name and select **Continue** to use the portal. If you had a name stored but have not saved the name step since you started setting up, the step opens with your name filled in and needs one **Continue**.
 
-You can still sign out, confirm an email address, read the legal pages and change your language from the step. Everything else waits until the name step is saved.
+You can still sign out, confirm an email address, read the legal pages from the step. Everything else waits until the name step is saved.
 
 ## The run of steps
 

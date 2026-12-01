@@ -13,7 +13,7 @@ This page describes the steps a person goes through to set up their profile afte
 | `url_name` | `str` | None, required | The name of the step's URL, reversed where the step is linked |
 | `required` | `bool` | `False` | The person cannot go on without finishing the step |
 | `skippable` | `bool` | `True` | The person may skip the step |
-| `citable` | `bool` | `False` | The step is one of the parts that make the person citable, so the dashboard lists it while it is left |
+| `citable` | `bool` | `False` | The step is one of the parts that make the person citable, so the dashboard lists it while it is left, which includes a citable step the person skipped |
 
 A step's number is its position in `STEPS`, counting from 1.
 
@@ -59,7 +59,7 @@ The agreed order of all six steps is:
 |---|---|
 | `start(person)` | The person's record, created the first time |
 | `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
-| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done, then confirming, each with a `label` and a `url_name`), `done` and `total` |
+| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label` and a `url_name`), `done` and `total` |
 
 ## Views and forms
 
