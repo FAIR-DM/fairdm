@@ -173,3 +173,17 @@ person can do everything they could do before.
   are not built because nothing uses them.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D14. Choices made building the service
+
+- **Decision.** `end`, `remove` and `make_primary` refuse an affiliation that is not the person's.
+  `create_organization` makes the owner affiliation without marking it primary. `Organization.domains()`
+  treats a stored record as held when `synced_data` has a `domains` key, so a record listing none is not
+  asked for again.
+- **Why.** A view passes an affiliation it found by number, so the service checks whose it is once rather
+  than every caller. The plan gives primary rules for `affiliate` only, so the owner row follows the plan
+  literally and a person makes it primary with `make_primary`. A ROR record always carries `domains`, so
+  the key tells a fetched record from an empty one.
+- **Revisit if.** The step wants a new organization to become the first primary one without a second call.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

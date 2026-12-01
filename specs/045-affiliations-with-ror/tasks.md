@@ -19,14 +19,14 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 1
 
-- [ ] T001 [US1] Tests: the registries' new parts in
+- [x] T001 [US1] Tests: the registries' new parts in
   `tests/test_contrib/test_contributors/test_services/test_registries.py` and the whole of
   `test_affiliating.py`, `test_managers.py` and `test_models.py`, as plan.md "Tests" lists them. They fail because the code does not exist.
-- [ ] T002 [US1] `Affiliation.department` and its migration, the control room's inline listing it,
+- [x] T002 [US1] `Affiliation.department` and its migration, the control room's inline listing it,
   `Ror.data`, `domains` on a ROR record, `Ror.profile` making a new organization through
   `RORTransform().import_data`, `AffiliationQuerySet.managers()`, `Organization.domains()`, and the
   start, end and department of an ORCID employment.
-- [ ] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with the `Affiliating` class
+- [x] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with the `Affiliating` class
   (`has_confirmed_email_at`, `create_organization`, `affiliate`, `end`, `remove`, `make_primary`)
   and `AffiliationRefused`.
   The new tests go green and `makemigrations --check` is clean.

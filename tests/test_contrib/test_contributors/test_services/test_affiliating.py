@@ -135,8 +135,8 @@ class TestAffiliate:
 
         affiliation.refresh_from_db()
         assert affiliation.department == "Section 4.8"
-        assert affiliation.start_display == "2021-03"
-        assert affiliation.end_display == "2023"
+        assert str(affiliation.start_date) == "2021-03"
+        assert str(affiliation.end_date) == "2023"
 
     def test_a_first_current_affiliation_is_primary(self, somebody, organization):
         assert self.add(somebody, organization).is_primary is True
@@ -238,3 +238,15 @@ class TestMakePrimary:
 
         ended.refresh_from_db()
         assert ended.is_primary is False
+
+
+class TestSomebodyElsesAffiliation:
+    @pytest.mark.parametrize("action", ["end", "remove", "make_primary"])
+    def test_it_is_refused_and_unchanged(self, somebody, action):
+        theirs = AffiliationFactory(is_primary=False)
+
+        with pytest.raises(AffiliationRefused):
+            getattr(Affiliating(somebody), action)(theirs)
+
+        theirs.refresh_from_db()
+        assert (theirs.end_date, theirs.is_primary) == (None, False)
