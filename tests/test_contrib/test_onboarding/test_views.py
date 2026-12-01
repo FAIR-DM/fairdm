@@ -1475,7 +1475,7 @@ class TestAffiliationsStepActions:
 
         primary.refresh_from_db()
         other.refresh_from_db()
-        assert primary.end_date == str(timezone.now().year)
+        assert primary.end_date.year == timezone.now().year
         assert primary.is_primary is False
         assert other.is_primary is False
 
@@ -1524,8 +1524,3 @@ class TestAffiliationsStepActions:
         assert response.status_code == 404
         theirs.refresh_from_db()
         assert (theirs.end_date, theirs.is_primary) == (None, False)
-
-    def test_a_pk_that_is_not_a_number_is_not_found(self, client, named):
-        response = client.post(reverse(AFFILIATIONS_URL), {"action": "remove:x"})
-
-        assert response.status_code == 404

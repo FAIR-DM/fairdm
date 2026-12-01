@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import SuspiciousOperation
 from django.db import transaction
+from django.db.models import Case, F, Value, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -12,7 +13,7 @@ from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.contrib.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
@@ -221,6 +222,7 @@ class AffiliationsStepView(StepView):
     results_template = "cotton/contributor/tab/affiliation_results.html"
     search_template = "cotton/onboarding/affiliation_search.html"
     details_template = "cotton/onboarding/affiliation_details.html"
+    changes = {"primary": "make_primary", "ended": "end", "remove": "remove"}
 
     def here(self):
         """Return the address of the step that the picker's addresses extend.
@@ -245,9 +247,29 @@ class AffiliationsStepView(StepView):
         """Add the picker, whether the person has an affiliation and the scripts."""
         context = super().get_context_data(**kwargs)
         context.update(self.picker_context())
-        context["has_affiliation"] = self.request.user.affiliations.exists()
+        context["affiliations"] = self.listed()
+        context["has_affiliation"] = bool(context["affiliations"])
         context["details_media"] = AffiliationDetailsForm().media
         return context
+
+    def listed(self):
+        """Return the person's affiliations as the page lists them.
+
+        Pending and ended ones are listed too. The primary one comes first, then the
+        current ones before the ended ones, each by the organization's name.
+
+        Returns:
+            A list of the person's affiliations with their organizations.
+        """
+        return list(
+            self.request.user.affiliations.select_related("organization")
+            .annotate(
+                has_ended=Case(
+                    When(end_date__isnull=False, then=Value(1)), default=Value(0)
+                )
+            )
+            .order_by("-is_primary", "has_ended", F("organization__name"))
+        )
 
     def get(self, request, *args, **kwargs):
         """Draw the page, or one part of the picker when ``stage`` names it."""
@@ -362,14 +384,37 @@ class AffiliationsStepView(StepView):
 
     def post(self, request, *args, **kwargs):
         """Add an organization, or go on to the next step."""
-        action = request.POST.get("action")
+        action = request.POST.get("action", "")
         if action == "add":
             return self.add(request.POST)
+        verb, _sep, pk = action.partition(":")
+        if verb in self.changes and pk.isdigit():
+            return self.change(verb, int(pk))
         if action == "independent":
             return self.answer_independent()
         if action == "continue":
             return self.go_on()
         return redirect(request.get_full_path())
+
+    def change(self, verb, pk):
+        """Make one of the person's affiliations primary, end it or remove it.
+
+        Args:
+            verb: ``primary``, ``ended`` or ``remove``.
+            pk: The primary key of the affiliation.
+
+        Returns:
+            A redirect back to the step, with an error message when it was refused.
+
+        Raises:
+            Http404: The affiliation is not the person's.
+        """
+        affiliation = get_object_or_404(Affiliation, pk=pk, person=self.request.user)
+        try:
+            getattr(Affiliating(self.request.user), self.changes[verb])(affiliation)
+        except AffiliationRefused as refusal:
+            messages.error(self.request, str(refusal))
+        return redirect(self.request.get_full_path())
 
     def answer_independent(self):
         """Record that the person works at no organization and finish the step.

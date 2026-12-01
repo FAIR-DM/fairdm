@@ -69,10 +69,10 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 5
 
-- [ ] T012 [US2] Tests: the list (order, primary marked, the menu items for each state), the
+- [x] T012 [US2] Tests: the list (order, primary marked, the menu items for each state), the
   `primary`, `ended` and `remove` actions, the owner refusal, and another person's affiliation
   returning 404, in `test_views.py`. They fail because the actions do not exist.
-- [ ] T013 [US2] The person's organizations as contributor rows with the menu on the page, and the
+- [x] T013 [US2] The person's organizations as contributor rows with the menu on the page, and the
   three actions on the view. The tests go green.
 
 ## Phase 3: Reaching the step again, the confirm page and the documentation (US1, US2)
