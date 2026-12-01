@@ -19,6 +19,8 @@ its owner are tasks of this feature, reused by FS-047.
 **Why.** It is the issue's own list and prototype feature 4. On `main` nobody can say where they
 work themselves: the editing page leaves affiliations out and Request to join is disabled.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D1. Two stories, adding and keeping up to date
 
 **Ambiguity.** The title names three actions, and the issue also covers confirming an affiliation
@@ -30,6 +32,8 @@ organization" are scenarios of adding.
 
 **Why.** A person sets out either to add where they work or to correct what is there. Everything
 else is a variant or safeguard of one of those.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D2. An organization's managers are its current owner and administrators
 
@@ -43,6 +47,8 @@ a current affiliation. `AffiliationForm` on `main` counts owners and administrat
 looking at the end date. The current-only reading is chosen because an ended owner confers no
 rights on `main` and could never decide the request.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D3. The email domains come from ROR, and a part takes its parent's
 
 **Ambiguity.** "A confirmed email at the organization's domain" does not say where the domains
@@ -55,6 +61,8 @@ confirmed in allauth.
 **Why.** The issue names ROR's domain list. The prototype's `domains_of` takes the parent's for a
 research group, which is how a group inside a university would be confirmed.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D4. The person sees their pending affiliations in their own list
 
 **Ambiguity.** The issue says an affiliation "is listed at once" or waits, without saying where.
@@ -66,6 +74,8 @@ one is absent until confirmed, as `main` already does.
 **Why.** The prototype's list shows every affiliation, and a person must be able to end or remove a
 request they made. `main` already leaves pending affiliations out of every page a reader sees.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D5. An owner cannot end or remove their own affiliation
 
 **Ambiguity.** The prototype refuses removing an owner affiliation but lets an owner mark it ended.
@@ -75,6 +85,8 @@ request they made. `main` already leaves pending affiliations out of every page 
 **Why.** On `main` an ended owner affiliation confers no ownership
 (`AffiliationQuerySet.owners`), so ending it would leave the organization with no owner, exactly
 what refusing removal prevents. Handing on is FS-047's.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D6. Ending the primary affiliation leaves the person with none
 
@@ -86,6 +98,8 @@ what refusing removal prevents. Handing on is FS-047's.
 credits silently. Only when a person with no current affiliation adds one is it made primary
 without asking, as the prototype does.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D7. Marking an affiliation ended records the current year
 
 **Ambiguity.** The menu action asks for no date.
@@ -94,6 +108,8 @@ without asking, as the prototype does.
 
 **Why.** A year is a valid partial date and is what most people would give. Asking for a date
 would add a form to a one-click action the prototype does not have.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D8. The department is kept with the affiliation
 
@@ -105,6 +121,8 @@ organization. How it is stored is for the plan.
 
 **Why.** It belongs to the affiliation, and an organization made for each department would fill the
 portal with near-duplicates.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D9. After setting up, the editing page leads to the step
 
@@ -119,6 +137,8 @@ build to name organizations alongside email and sign-ins.
 **Why.** It uses a page that exists on `main` and a notice it already carries, so no new page or
 menu entry is drawn. A menu entry is left outside the feature.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D10. "No organization" answers the step while setting up
 
 **Ambiguity.** The issue does not mention it. The prototype offers "I'm not affiliated with an
@@ -128,6 +148,8 @@ organisation" when the person has none, and refuses Continue with neither.
 and the home page's list read the answer is specification 044's.
 
 **Why.** Independent researchers exist, and without the choice they could not finish the step.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D11. ORCID suggestions start the details with what the record holds
 
@@ -139,6 +161,8 @@ the start date and department as well is part of the build.
 
 **Why.** ORCID records employments with partial dates and a department, which is why the dates are
 partial here. Retyping them would defeat the point of offering the record.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D12. Adding an organization the person already has is refused
 
@@ -188,7 +212,7 @@ person can do everything they could do before.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
 
-## D14. An organization added by name cannot start with an Until
+## D15. An organization added by name cannot start with an Until
 
 **Ambiguity.** The details of a new organization ask for Since and Until, and the person becomes
 its owner. An owner affiliation that has ended confers no ownership on `main`, so an Until would
