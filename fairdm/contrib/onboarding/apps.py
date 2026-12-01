@@ -10,3 +10,7 @@ class FairDMOnboardingConfig(AppConfig):
     name = "fairdm.contrib.onboarding"
     label = "onboarding"
     verbose_name = _("Onboarding")
+
+    def ready(self):
+        """Connect the receivers of allauth's sign-up signals."""
+        from . import signals  # noqa: F401

@@ -76,6 +76,12 @@ class OnboardingManager(models.Manager):
 class Onboarding(models.Model):
     """Where one person is in setting up their profile."""
 
+    class Route(models.TextChoices):
+        """The ways a person can join a portal."""
+
+        EMAIL = "email", _("Email and password")
+        ORCID = "orcid", _("ORCID")
+
     person = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -105,6 +111,13 @@ class Onboarding(models.Model):
         blank=True,
         verbose_name=_("steps skipped"),
         help_text=_("The keys of the steps the person skipped."),
+    )
+    route = models.CharField(
+        max_length=16,
+        choices=Route.choices,
+        blank=True,
+        verbose_name=_("how they joined"),
+        help_text=_("How the person signed up. Empty for an account made another way."),
     )
     single_name = models.BooleanField(
         default=False,

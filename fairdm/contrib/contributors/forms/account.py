@@ -7,6 +7,8 @@ from crispy_forms.helper import FormHelper
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from fairdm.contrib.contributors.adapters import credited_profile
+
 
 class LoginForm(account_forms.LoginForm):
     """allauth login form with a crispy helper.
@@ -53,6 +55,23 @@ class SignupForm(account_forms.SignupForm):
         self.helper.form_method = "post"
         self.helper.form_action = "account_signup"
         self.helper.form_id = "signup-form"
+
+    def validate_unique_email(self, value):
+        """Accept an email an unclaimed profile was credited under.
+
+        allauth would count the profile as an account and refuse the sign-up. The
+        account adapter's ``new_user`` signs up as that profile instead.
+
+        Args:
+            value: The address entered.
+
+        Returns:
+            The address.
+        """
+        if credited_profile(value) is not None:
+            self.account_already_exists = False
+            return value
+        return super().validate_unique_email(value)
 
 
 class SocialSignupForm(social_forms.SignupForm):

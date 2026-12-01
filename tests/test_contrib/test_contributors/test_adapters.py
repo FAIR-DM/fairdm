@@ -1,6 +1,7 @@
 """Integration tests for the ORCID social adapter — pre_social_login and save_user."""
 
 import contextlib
+import re
 from unittest.mock import MagicMock
 
 import pytest
@@ -195,6 +196,19 @@ class TestSaveUserORCID:
         assert claimed_person_with_orcid.is_claimed is True
         assert claimed_person_with_orcid.is_active is True
 
+    def test_a_new_orcid_sign_up_puts_the_iD_on_the_profile(
+        self, db, adapter, request_mock, monkeypatch
+    ):
+        _patch_super_save_user(monkeypatch)
+        sl = _make_sociallogin(ORCID_UID, request_mock)
+        sl.user = Person(name="New Signup", first_name="New", last_name="Signup")
+
+        user = adapter.save_user(request_mock, sl)
+
+        assert user.identifiers.filter(
+            value=ORCID_UID, type_id=f"{IDENTIFIER_TYPES}/orcid"
+        ).exists()
+
     def test_claimed_persons_orcid_is_not_duplicated_onto_the_new_account(
         self, db, adapter, request_mock, claimed_person_with_orcid, monkeypatch
     ):
@@ -213,6 +227,39 @@ class TestSaveUserORCID:
             ).count()
             == 1
         )
+
+
+class TestDeactivatedProfileHoldingTheORCID:
+    """A deactivated profile is left as it is by an ORCID sign-up."""
+
+    def test_the_sign_in_stops_instead_of_going_on_to_sign_up(
+        self, db, adapter, deactivated_unclaimed_person_with_orcid, rf
+    ):
+        request = rf.get("/")
+        request.session = {}
+        sl = _make_sociallogin(ORCID_UID, request)
+
+        with pytest.raises(ImmediateHttpResponse) as stopped:
+            adapter.pre_social_login(request, sl)
+
+        assert stopped.value.response.status_code != 302
+        sl.connect.assert_not_called()
+
+    def test_save_user_does_not_adopt_it_or_replace_its_email(
+        self, db, adapter, request_mock, deactivated_unclaimed_person_with_orcid
+    ):
+        person = deactivated_unclaimed_person_with_orcid
+        person.email = "held@example.com"
+        person.save(update_fields=["email"])
+        sl = _make_sociallogin(ORCID_UID, request_mock)
+        sl.user = Person(email="entered@example.com", name="New Signup")
+        sl.save = MagicMock()
+
+        adapter.save_user(request_mock, sl)
+
+        person.refresh_from_db()
+        assert person.email == "held@example.com"
+        assert sl.user != person
 
 
 class TestSignUp:
@@ -247,18 +294,93 @@ class TestSignUp:
 
         assert not ClaimingAuditLog.objects.exists()
 
-    def test_signing_up_with_an_invited_address_claims_nothing(
+    def test_the_code_mailed_confirms_the_address_and_opens_the_name_step(
         self, client, db, settings
     ):
         settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
-        invited = PersonFactory(email="invited@example.com")
+        settings.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+
+        response = self.submit_signup(client)
+        assert "_auth_user_id" not in client.session
+        response = client.post(response.url, {"code": mailed_code()}, follow=False)
+
+        assert response.url == reverse("onboarding:name")
+        assert client.session["_auth_user_id"]
+
+
+def mailed_code():
+    """Read the confirmation code out of the last mail sent."""
+    return re.search(r"browser window\.\s+(\S+)", mail.outbox[-1].body).group(1)
+
+
+class TestSigningUpAsACreditedProfile:
+    address = "invited@example.com"
+
+    @pytest.fixture(autouse=True)
+    def verification_by_code(self, settings):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        settings.ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+
+    def sign_up(self, client):
+        return TestSignUp().submit_signup(client, email=self.address)
+
+    def test_the_sign_up_becomes_the_profile_instead_of_a_second_account(
+        self, client, db
+    ):
+        invited = PersonFactory(email=self.address, is_claimed=False)
         people_before = Person.objects.count()
 
-        self.submit_signup(client, email="invited@example.com")
+        self.sign_up(client)
 
+        assert Person.objects.count() == people_before
+        invited.refresh_from_db()
+        assert invited.has_usable_password()
+
+    def test_the_profile_is_claimed_only_once_the_code_is_confirmed(self, client, db):
+        invited = PersonFactory(email=self.address, is_claimed=False)
+
+        response = self.sign_up(client)
         invited.refresh_from_db()
         assert invited.is_claimed is False
+
+        client.post(response.url, {"code": mailed_code()})
+
+        invited.refresh_from_db()
+        assert invited.is_claimed is True
+
+    def test_the_take_over_is_kept_in_the_claiming_log(self, client, db):
+        invited = PersonFactory(email=self.address, is_claimed=False)
+
+        response = self.sign_up(client)
+        client.post(response.url, {"code": mailed_code()})
+
+        entry = ClaimingAuditLog.objects.get(target_person=invited)
+        assert entry.method == "email"
+        assert entry.success is True
+
+    def test_a_deactivated_profile_is_not_taken_over(self, client, db):
+        banned = PersonFactory(email=self.address, is_claimed=False, is_active=False)
+        banned_password = banned.password
+        people_before = Person.objects.count()
+
+        self.sign_up(client)
+
+        banned.refresh_from_db()
+        assert banned.password == banned_password
+        assert banned.is_active is False
+        assert banned.is_claimed is False
         assert Person.objects.count() == people_before
+
+    def test_a_profile_that_has_signed_in_is_not_taken_over(self, client, db):
+        member = PersonFactory(
+            email=self.address, is_claimed=False, last_login=timezone.now()
+        )
+        password = member.password
+
+        self.sign_up(client)
+
+        member.refresh_from_db()
+        assert member.password == password
 
 
 class TestIsOpenForSignup:
