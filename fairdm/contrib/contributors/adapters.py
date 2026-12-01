@@ -86,6 +86,38 @@ class AccountAdapter(DefaultAccountAdapter):
         user.is_claimed = True
         return user
 
+    def save_user(self, request, user, form, commit=True):
+        """Save a sign-up, leaving a taken-over profile's stored names as they are.
+
+        Nobody has proved they hold the address until the code is entered, so what a
+        visitor to the profile sees must not change. A name the profile lacks is
+        filled from the form.
+
+        Args:
+            request: The sign-up request.
+            user: The new person, or the profile being taken over.
+            form: The sign-up form.
+            commit: Whether to save the person.
+
+        Returns:
+            The saved person.
+        """
+        stored = (
+            {
+                field: getattr(user, field)
+                for field in ("first_name", "last_name", "name")
+                if getattr(user, field)
+            }
+            if user.pk
+            else {}
+        )
+        user = super().save_user(request, user, form, commit=False)
+        for field, value in stored.items():
+            setattr(user, field, value)
+        if commit:
+            user.save()
+        return user
+
     def get_signup_redirect_url(self, request: HttpRequest):
         """Send a new account to the first step of setting up its profile."""
         return reverse("onboarding:name")

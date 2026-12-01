@@ -25,14 +25,14 @@ class SignupExtraForm(forms.ModelForm):
         fields = ("first_name", "last_name")
 
     def signup(self, request, user):
-        """Save the user's first and last name.
+        """Save the user's first and last name where the user has none.
 
         Args:
             request: The signup request.
             user: The new user.
         """
-        user.first_name = self.cleaned_data["first_name"]
-        user.last_name = self.cleaned_data["last_name"]
+        user.first_name = user.first_name or self.cleaned_data["first_name"]
+        user.last_name = user.last_name or self.cleaned_data["last_name"]
         user.save()
 
 

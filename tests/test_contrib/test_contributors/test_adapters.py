@@ -14,6 +14,7 @@ from django.utils import timezone
 from waffle.testutils import override_switch
 
 from fairdm.contrib.contributors.adapters import AccountAdapter, SocialAccountAdapter
+from fairdm.contrib.contributors.forms.account import SocialSignupForm
 from fairdm.contrib.contributors.models import (
     ClaimingAuditLog,
     ContributorIdentifier,
@@ -357,6 +358,51 @@ class TestSigningUpAsACreditedProfile:
         entry = ClaimingAuditLog.objects.get(target_person=invited)
         assert entry.method == "email"
         assert entry.success is True
+
+    def test_an_unconfirmed_take_over_changes_nothing_a_visitor_sees(
+        self, client, db
+    ):
+        invited = PersonFactory(
+            email=self.address,
+            is_claimed=False,
+            first_name="Carla",
+            last_name="Credited",
+        )
+        shown = invited.name
+
+        TestSignUp().submit_signup(client, email=self.address)
+
+        invited.refresh_from_db()
+        assert (invited.first_name, invited.last_name) == ("Carla", "Credited")
+        assert invited.name == shown
+
+    def test_a_name_missing_from_the_profile_is_filled_from_the_form(
+        self, client, db
+    ):
+        invited = PersonFactory(
+            email=self.address, is_claimed=False, first_name="", last_name=""
+        )
+
+        TestSignUp().submit_signup(client, email=self.address)
+
+        invited.refresh_from_db()
+        assert (invited.first_name, invited.last_name) == ("New", "Person")
+
+    def test_the_orcid_sign_up_form_treats_a_credited_address_as_taken(
+        self, db
+    ):
+        PersonFactory(email=self.address, is_claimed=False)
+        form = SocialSignupForm(
+            data={
+                "email": self.address,
+                "first_name": "Some",
+                "last_name": "One",
+            },
+            sociallogin=_make_sociallogin(ORCID_UID),
+        )
+
+        assert form.is_valid()
+        assert form.account_already_exists is True
 
     def test_a_deactivated_profile_is_not_taken_over(self, client, db):
         banned = PersonFactory(email=self.address, is_claimed=False, is_active=False)

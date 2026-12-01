@@ -117,7 +117,9 @@ As a researcher who is credited on a dataset under my email address but has no a
 3. **Given** that sign-up, **When** the code has not been entered, **Then** nobody can sign in to the profile
 4. **Given** a deactivated profile holds the address, **When** someone signs up with it, **Then** the profile is left as it is and the address is treated as taken
 5. **Given** a profile that is claimed, or has signed in before, holds the address, **When** someone signs up with it, **Then** the address is treated as taken
-6. **Given** a new account confirms its email with the code, **When** the code is accepted, **Then** the person arrives on the name step of setting up their profile
+6. **Given** a profile holds names and someone signs up with its address using different names, **When** the code has not been entered, **Then** the profile's stored names, and everything else a visitor to the profile sees, are unchanged, and a name the profile lacks is filled from the form
+7. **Given** an ORCID sign-up asks for an address a credited profile holds, **When** the form is sent, **Then** the address is treated as taken and nothing is taken over
+8. **Given** a new account confirms its email with the code, **When** the code is accepted, **Then** the person arrives on the name step of setting up their profile
 
 ---
 
