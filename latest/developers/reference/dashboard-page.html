@@ -294,6 +294,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-fields.html">Model fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="onboarding-steps.html">Onboarding steps</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-page-blocks.html">Overview page blocks</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-plugins.html">Overview plugins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="permalinks.html">Permalinks</a></li>
@@ -393,8 +394,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The dashboard is drawn by <code class="docutils literal notranslate"><span class="pre">fairdm.views.generic.FairDMHomeView</span></code>, the same view as the landing page, routed at <code class="docutils literal notranslate"><span class="pre">/</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.conf.urls</span></code>. The page’s heading greets the person and links to their public profile.</p>
 <section id="places">
 <h2>Places<a class="headerlink" aria-label="Link to this heading: Places" href="#places" title="Link to this heading">¶</a></h2>
-<p>The page has a wide column of the person’s work and a side column of the community. Below the <code class="docutils literal notranslate"><span class="pre">lg</span></code> breakpoint the columns stack, work first. Each place is a template block named <code class="docutils literal notranslate"><span class="pre">dashboard.&lt;place&gt;</span></code>. A place with nothing in it draws nothing, not even an empty wrapper.</p>
-<p>FairDM fills four of the places. The others are empty, for a portal to fill.</p>
+<p>The page has a wide column of the person’s work and a side column of the community. Below the <code class="docutils literal notranslate"><span class="pre">lg</span></code> breakpoint the columns stack, work first. One place, <code class="docutils literal notranslate"><span class="pre">dashboard.setting_up</span></code>, comes before the columns. Each place is a template block named <code class="docutils literal notranslate"><span class="pre">dashboard.&lt;place&gt;</span></code>. A place with nothing in it draws nothing, not even an empty wrapper.</p>
+<p>FairDM fills five of the places. The others are empty, for a portal to fill.</p>
+<p>The place before the columns, first in the page:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Block</p></th>
+<th class="head"><p>FairDM puts there today</p></th>
+<th class="head"><p>Component</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dashboard.setting_up</span></code></p></td>
+<td><p>What the person has left of setting up their profile, only while something is left</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.setting-up</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dashboard.setting_up</span></code> is a direct child of the page’s body, ahead of the wide column and the side column, so below <code class="docutils literal notranslate"><span class="pre">lg</span></code> it comes first on the page. From <code class="docutils literal notranslate"><span class="pre">lg</span></code> up it takes the first row of the side column and the wide column runs beside it. A page that draws nothing there is laid out as before. The place holds one element: a template that keeps the panel with <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> and adds content of its own puts both inside one element of its own, because the stylesheet places each direct child of the body as a whole. A place that draws nothing leaves no wrapper.</p>
 <p>The wide column, in page order:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -475,7 +493,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Every panel FairDM draws carries a <code class="docutils literal notranslate"><span class="pre">data-card</span></code> attribute naming it: <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">datasets</span></code>, <code class="docutils literal notranslate"><span class="pre">projects</span></code>, <code class="docutils literal notranslate"><span class="pre">organizations</span></code> and <code class="docutils literal notranslate"><span class="pre">tools</span></code>. A panel of your own can carry one too. To change the places, see <a class="reference internal" href="../how-to/add-a-panel-to-the-dashboard.html"><span class="std std-doc">How to add a panel to the dashboard</span></a>.</p>
+<p>Every panel FairDM draws carries a <code class="docutils literal notranslate"><span class="pre">data-card</span></code> attribute naming it: <code class="docutils literal notranslate"><span class="pre">setting_up</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">datasets</span></code>, <code class="docutils literal notranslate"><span class="pre">projects</span></code>, <code class="docutils literal notranslate"><span class="pre">organizations</span></code> and <code class="docutils literal notranslate"><span class="pre">tools</span></code>. A panel of your own can carry one too. To change the places, see <a class="reference internal" href="../how-to/add-a-panel-to-the-dashboard.html"><span class="std std-doc">How to add a panel to the dashboard</span></a>.</p>
 <p>Two more blocks belong to the page and come from the layout it extends: <code class="docutils literal notranslate"><span class="pre">page.heading</span></code>, which holds the greeting, and <code class="docutils literal notranslate"><span class="pre">page.actions</span></code>, which holds the link to the public profile.</p>
 </section>
 <section id="fairdmhomeview">
@@ -522,15 +540,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">datasets</span></code> and <code class="docutils literal notranslate"><span class="pre">projects</span></code>, each at most <code class="docutils literal notranslate"><span class="pre">dashboard_work_limit</span></code> records, newest change first, and <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> and <code class="docutils literal notranslate"><span class="pre">project_count</span></code>, how many the person holds in all.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">work</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_start()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_setting_up()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> for a visitor, for a person who never started setting up and for one who has confirmed. Otherwise a dictionary of <code class="docutils literal notranslate"><span class="pre">parts</span></code> (each with a <code class="docutils literal notranslate"><span class="pre">label</span></code> and the <code class="docutils literal notranslate"><span class="pre">url_name</span></code> of its step), <code class="docutils literal notranslate"><span class="pre">done</span></code> and <code class="docutils literal notranslate"><span class="pre">total</span></code>, as <code class="docutils literal notranslate"><span class="pre">Onboarding.objects.status_for</span></code> returns them. The key is left out of <code class="docutils literal notranslate"><span class="pre">dash</span></code> when it is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setting_up</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_start()</span></code></p></td>
 <td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">create_project</span></code> and <code class="docutils literal notranslate"><span class="pre">create_dataset</span></code>, each an address or <code class="docutils literal notranslate"><span class="pre">None</span></code> where the portal does not route it, and <code class="docutils literal notranslate"><span class="pre">importable</span></code>, every dataset the person may import into.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">start</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></p></td>
 <td><p>A list of dictionaries, each with the <code class="docutils literal notranslate"><span class="pre">organization</span></code>, the membership <code class="docutils literal notranslate"><span class="pre">type</span></code> as text and whether it is the person’s <code class="docutils literal notranslate"><span class="pre">primary</span></code> affiliation.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">organizations</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_tools()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_tools()</span></code></p></td>
 <td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">tokens_url</span></code>, <code class="docutils literal notranslate"><span class="pre">docs_url</span></code>, <code class="docutils literal notranslate"><span class="pre">account_url</span></code> and <code class="docutils literal notranslate"><span class="pre">control_room_url</span></code>, each <code class="docutils literal notranslate"><span class="pre">None</span></code> where the portal does not route it. The control room is offered to a superuser only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tools</span></code></p></td>
 </tr>
@@ -555,16 +577,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.start</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.setting-up</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setting_up</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;setting_up&quot;]</span></code> dictionary</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.start</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;start&quot;]</span></code> dictionary</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.work</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.work</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">work</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;work&quot;]</span></code> dictionary, and <code class="docutils literal notranslate"><span class="pre">start</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;start&quot;]</span></code> dictionary, for the create links shown when a panel is empty</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.organizations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.organizations</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">organizations</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;organizations&quot;]</span></code> list</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.tools</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">c-dashboard.tools</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tools</span></code>: the <code class="docutils literal notranslate"><span class="pre">dash[&quot;tools&quot;]</span></code> dictionary</p></td>
 </tr>
 </tbody>

@@ -9,6 +9,7 @@ start with the tutorial.
 
 - [Create your first dataset](tutorial.md)
 - [Home](home.md)
+- [How to set up your profile](set-up-your-profile.md)
 - [Collections](collections.md)
 
 ## Your account
@@ -107,6 +108,7 @@ Projects, datasets, samples and measurements share these screens.
 
 tutorial
 home
+set-up-your-profile
 collections
 ```
 

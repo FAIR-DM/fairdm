@@ -17,6 +17,7 @@ fairdm.contrib.autocomplete
 fairdm.contrib.plugins
 fairdm.contrib.import_export
 fairdm.contrib.identity
+fairdm.contrib.onboarding
 fairdm.contrib.contributors
 fairdm.contrib.activity
 fairdm.contrib.admin

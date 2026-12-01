@@ -225,6 +225,14 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 
 ````
 
+````{py:method} get_setting_up()
+:canonical: fairdm.views.generic.FairDMHomeView.get_setting_up
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.get_setting_up
+```
+
+````
+
 ````{py:method} get_welcome(holds_records)
 :canonical: fairdm.views.generic.FairDMHomeView.get_welcome
 

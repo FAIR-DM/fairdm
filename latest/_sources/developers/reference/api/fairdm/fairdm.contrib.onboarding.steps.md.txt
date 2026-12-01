@@ -1,0 +1,120 @@
+# {py:mod}`fairdm.contrib.onboarding.steps`
+
+```{py:module} fairdm.contrib.onboarding.steps
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Step <fairdm.contrib.onboarding.steps.Step>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`STEPS <fairdm.contrib.onboarding.steps.STEPS>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.steps.STEPS
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Step
+:canonical: fairdm.contrib.onboarding.steps.Step
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step
+```
+
+````{py:attribute} key
+:canonical: fairdm.contrib.onboarding.steps.Step.key
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.key
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.contrib.onboarding.steps.Step.label
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.label
+```
+
+````
+
+````{py:attribute} url_name
+:canonical: fairdm.contrib.onboarding.steps.Step.url_name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.url_name
+```
+
+````
+
+````{py:attribute} required
+:canonical: fairdm.contrib.onboarding.steps.Step.required
+:type: bool
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.required
+```
+
+````
+
+````{py:attribute} skippable
+:canonical: fairdm.contrib.onboarding.steps.Step.skippable
+:type: bool
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.skippable
+```
+
+````
+
+````{py:attribute} citable
+:canonical: fairdm.contrib.onboarding.steps.Step.citable
+:type: bool
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.citable
+```
+
+````
+
+`````
+
+````{py:data} STEPS
+:canonical: fairdm.contrib.onboarding.steps.STEPS
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.STEPS
+```
+
+````

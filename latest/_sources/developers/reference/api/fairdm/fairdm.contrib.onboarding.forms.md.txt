@@ -1,0 +1,416 @@
+# {py:mod}`fairdm.contrib.onboarding.forms`
+
+```{py:module} fairdm.contrib.onboarding.forms
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`NameForm <fairdm.contrib.onboarding.forms.NameForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm
+    :summary:
+    ```
+* - {py:obj}`OtherNameForm <fairdm.contrib.onboarding.forms.OtherNameForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm
+    :summary:
+    ```
+* - {py:obj}`BaseOtherNameFormSet <fairdm.contrib.onboarding.forms.BaseOtherNameFormSet>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseOtherNameFormSet
+    :summary:
+    ```
+* - {py:obj}`AboutForm <fairdm.contrib.onboarding.forms.AboutForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm
+    :summary:
+    ```
+* - {py:obj}`LinkForm <fairdm.contrib.onboarding.forms.LinkForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.LinkForm
+    :summary:
+    ```
+* - {py:obj}`BaseLinkFormSet <fairdm.contrib.onboarding.forms.BaseLinkFormSet>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`join_names <fairdm.contrib.onboarding.forms.join_names>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.join_names
+    :summary:
+    ```
+* - {py:obj}`link_formset_class <fairdm.contrib.onboarding.forms.link_formset_class>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.link_formset_class
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`MAX_OTHER_NAMES <fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES
+    :summary:
+    ```
+* - {py:obj}`MAX_LINKS <fairdm.contrib.onboarding.forms.MAX_LINKS>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_LINKS
+    :summary:
+    ```
+* - {py:obj}`OtherNameFormSet <fairdm.contrib.onboarding.forms.OtherNameFormSet>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameFormSet
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} MAX_OTHER_NAMES
+:canonical: fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES
+:value: >
+   10
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES
+```
+
+````
+
+````{py:data} MAX_LINKS
+:canonical: fairdm.contrib.onboarding.forms.MAX_LINKS
+:value: >
+   3
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_LINKS
+```
+
+````
+
+````{py:function} join_names(given, family)
+:canonical: fairdm.contrib.onboarding.forms.join_names
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.join_names
+```
+````
+
+`````{py:class} NameForm(*args, person=None, single_name=False, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.NameForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.__init__
+```
+
+````{py:attribute} given_name
+:canonical: fairdm.contrib.onboarding.forms.NameForm.given_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.given_name
+```
+
+````
+
+````{py:attribute} family_name
+:canonical: fairdm.contrib.onboarding.forms.NameForm.family_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.family_name
+```
+
+````
+
+````{py:attribute} single_name
+:canonical: fairdm.contrib.onboarding.forms.NameForm.single_name
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.single_name
+```
+
+````
+
+````{py:attribute} public_name
+:canonical: fairdm.contrib.onboarding.forms.NameForm.public_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.public_name
+```
+
+````
+
+````{py:method} initial_for(person, single_name)
+:canonical: fairdm.contrib.onboarding.forms.NameForm.initial_for
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.initial_for
+```
+
+````
+
+````{py:method} clean()
+:canonical: fairdm.contrib.onboarding.forms.NameForm.clean
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.clean
+```
+
+````
+
+````{py:method} stored_name()
+:canonical: fairdm.contrib.onboarding.forms.NameForm.stored_name
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.NameForm.stored_name
+```
+
+````
+
+`````
+
+`````{py:class} OtherNameForm(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, label_suffix=None, empty_permitted=False, field_order=None, use_required_attribute=None, renderer=None, bound_field_class=None)
+:canonical: fairdm.contrib.onboarding.forms.OtherNameForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm.__init__
+```
+
+````{py:attribute} given_name
+:canonical: fairdm.contrib.onboarding.forms.OtherNameForm.given_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm.given_name
+```
+
+````
+
+````{py:attribute} family_name
+:canonical: fairdm.contrib.onboarding.forms.OtherNameForm.family_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm.family_name
+```
+
+````
+
+````{py:method} joined()
+:canonical: fairdm.contrib.onboarding.forms.OtherNameForm.joined
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameForm.joined
+```
+
+````
+
+`````
+
+`````{py:class} BaseOtherNameFormSet(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, form_kwargs=None, error_messages=None)
+:canonical: fairdm.contrib.onboarding.forms.BaseOtherNameFormSet
+
+Bases: {py:obj}`django.forms.BaseFormSet`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseOtherNameFormSet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseOtherNameFormSet.__init__
+```
+
+````{py:method} for_names(names, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.BaseOtherNameFormSet.for_names
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseOtherNameFormSet.for_names
+```
+
+````
+
+````{py:method} names()
+:canonical: fairdm.contrib.onboarding.forms.BaseOtherNameFormSet.names
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseOtherNameFormSet.names
+```
+
+````
+
+`````
+
+````{py:data} OtherNameFormSet
+:canonical: fairdm.contrib.onboarding.forms.OtherNameFormSet
+:value: >
+   'formset_factory(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameFormSet
+```
+
+````
+
+``````{py:class} AboutForm(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.AboutForm
+
+Bases: {py:obj}`django.forms.ModelForm`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.__init__
+```
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.profile
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.profile
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta.model
+```
+
+````
+
+````{py:attribute} fields
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta.fields
+:value: >
+   ['image', 'profile']
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta.fields
+```
+
+````
+
+````{py:attribute} labels
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta.labels
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta.labels
+```
+
+````
+
+````{py:attribute} help_texts
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta.help_texts
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta.help_texts
+```
+
+````
+
+````{py:attribute} widgets
+:canonical: fairdm.contrib.onboarding.forms.AboutForm.Meta.widgets
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm.Meta.widgets
+```
+
+````
+
+`````
+
+``````
+
+`````{py:class} LinkForm(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.LinkForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.LinkForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.LinkForm.__init__
+```
+
+````{py:attribute} url
+:canonical: fairdm.contrib.onboarding.forms.LinkForm.url
+:value: >
+   'URLField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.LinkForm.url
+```
+
+````
+
+`````
+
+`````{py:class} BaseLinkFormSet(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, form_kwargs=None, error_messages=None)
+:canonical: fairdm.contrib.onboarding.forms.BaseLinkFormSet
+
+Bases: {py:obj}`django.forms.BaseFormSet`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet.__init__
+```
+
+````{py:method} links()
+:canonical: fairdm.contrib.onboarding.forms.BaseLinkFormSet.links
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet.links
+```
+
+````
+
+`````
+
+````{py:function} link_formset_class(count)
+:canonical: fairdm.contrib.onboarding.forms.link_formset_class
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.link_formset_class
+```
+````

@@ -1,0 +1,250 @@
+# {py:mod}`fairdm.contrib.onboarding.models`
+
+```{py:module} fairdm.contrib.onboarding.models
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OnboardingManager <fairdm.contrib.onboarding.models.OnboardingManager>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.OnboardingManager
+    :summary:
+    ```
+* - {py:obj}`Onboarding <fairdm.contrib.onboarding.models.Onboarding>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`NAME_KEY <fairdm.contrib.onboarding.models.NAME_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.NAME_KEY
+    :summary:
+    ```
+* - {py:obj}`CONFIRM_LABEL <fairdm.contrib.onboarding.models.CONFIRM_LABEL>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_LABEL
+    :summary:
+    ```
+* - {py:obj}`CONFIRM_URL_NAME <fairdm.contrib.onboarding.models.CONFIRM_URL_NAME>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_URL_NAME
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} NAME_KEY
+:canonical: fairdm.contrib.onboarding.models.NAME_KEY
+:value: >
+   'name'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.NAME_KEY
+```
+
+````
+
+````{py:data} CONFIRM_LABEL
+:canonical: fairdm.contrib.onboarding.models.CONFIRM_LABEL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_LABEL
+```
+
+````
+
+````{py:data} CONFIRM_URL_NAME
+:canonical: fairdm.contrib.onboarding.models.CONFIRM_URL_NAME
+:value: >
+   'onboarding:confirm'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_URL_NAME
+```
+
+````
+
+`````{py:class} OnboardingManager
+:canonical: fairdm.contrib.onboarding.models.OnboardingManager
+
+Bases: {py:obj}`django.db.models.Manager`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.OnboardingManager
+```
+
+````{py:method} start(person)
+:canonical: fairdm.contrib.onboarding.models.OnboardingManager.start
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.OnboardingManager.start
+```
+
+````
+
+````{py:method} is_held(user)
+:canonical: fairdm.contrib.onboarding.models.OnboardingManager.is_held
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.OnboardingManager.is_held
+```
+
+````
+
+````{py:method} status_for(person)
+:canonical: fairdm.contrib.onboarding.models.OnboardingManager.status_for
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.OnboardingManager.status_for
+```
+
+````
+
+`````
+
+``````{py:class} Onboarding(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.models.Onboarding
+
+Bases: {py:obj}`django.db.models.Model`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.__init__
+```
+
+````{py:attribute} person
+:canonical: fairdm.contrib.onboarding.models.Onboarding.person
+:value: >
+   'OneToOneField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.person
+```
+
+````
+
+````{py:attribute} started
+:canonical: fairdm.contrib.onboarding.models.Onboarding.started
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.started
+```
+
+````
+
+````{py:attribute} completed
+:canonical: fairdm.contrib.onboarding.models.Onboarding.completed
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.completed
+```
+
+````
+
+````{py:attribute} done
+:canonical: fairdm.contrib.onboarding.models.Onboarding.done
+:value: >
+   'JSONField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.done
+```
+
+````
+
+````{py:attribute} skipped
+:canonical: fairdm.contrib.onboarding.models.Onboarding.skipped
+:value: >
+   'JSONField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.skipped
+```
+
+````
+
+````{py:attribute} single_name
+:canonical: fairdm.contrib.onboarding.models.Onboarding.single_name
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.single_name
+```
+
+````
+
+````{py:attribute} objects
+:canonical: fairdm.contrib.onboarding.models.Onboarding.objects
+:value: >
+   'OnboardingManager(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.objects
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Meta
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Meta
+```
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Meta.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Meta.verbose_name
+```
+
+````
+
+````{py:attribute} verbose_name_plural
+:canonical: fairdm.contrib.onboarding.models.Onboarding.Meta.verbose_name_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.Meta.verbose_name_plural
+```
+
+````
+
+`````
+
+````{py:property} has_name
+:canonical: fairdm.contrib.onboarding.models.Onboarding.has_name
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.has_name
+```
+
+````
+
+````{py:method} mark(key, skipped=False)
+:canonical: fairdm.contrib.onboarding.models.Onboarding.mark
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.mark
+```
+
+````
+
+````{py:method} run_of_steps(current)
+:canonical: fairdm.contrib.onboarding.models.Onboarding.run_of_steps
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.run_of_steps
+```
+
+````
+
+``````

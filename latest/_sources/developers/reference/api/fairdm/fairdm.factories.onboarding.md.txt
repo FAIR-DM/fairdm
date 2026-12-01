@@ -1,0 +1,62 @@
+# {py:mod}`fairdm.factories.onboarding`
+
+```{py:module} fairdm.factories.onboarding
+```
+
+```{autodoc2-docstring} fairdm.factories.onboarding
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OnboardingFactory <fairdm.factories.onboarding.OnboardingFactory>`
+  - ```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory
+    :summary:
+    ```
+````
+
+### API
+
+``````{py:class} OnboardingFactory
+:canonical: fairdm.factories.onboarding.OnboardingFactory
+
+Bases: {py:obj}`factory.django.DjangoModelFactory`
+
+```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory
+```
+
+`````{py:class} Meta
+:canonical: fairdm.factories.onboarding.OnboardingFactory.Meta
+
+```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.factories.onboarding.OnboardingFactory.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory.Meta.model
+```
+
+````
+
+`````
+
+````{py:attribute} person
+:canonical: fairdm.factories.onboarding.OnboardingFactory.person
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory.person
+```
+
+````
+
+``````

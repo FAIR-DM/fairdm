@@ -55,4 +55,7 @@ do not restate earlier ones, only build past them.
 0046-an-import-keeps-one-row-per-file-row-with-its-outcome
 0047-undo-compares-a-digest-of-each-touched-record
 0048-the-site-search-matches-with-each-lists-own-search
+0049-a-person-with-no-name-is-held-at-the-name-step
+0050-the-steps-of-setting-up-are-a-tuple
+0051-the-setting-up-place-holds-one-element
 ```

@@ -1,0 +1,114 @@
+# {py:mod}`fairdm.contrib.onboarding.middleware`
+
+```{py:module} fairdm.contrib.onboarding.middleware
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OnboardingMiddleware <fairdm.contrib.onboarding.middleware.OnboardingMiddleware>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`NAME_URL <fairdm.contrib.onboarding.middleware.NAME_URL>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.NAME_URL
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} NAME_URL
+:canonical: fairdm.contrib.onboarding.middleware.NAME_URL
+:value: >
+   'onboarding:name'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.NAME_URL
+```
+
+````
+
+`````{py:class} OnboardingMiddleware(get_response)
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.__init__
+```
+
+````{py:attribute} open_namespaces
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_namespaces
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_namespaces
+```
+
+````
+
+````{py:attribute} open_url_names
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_url_names
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_url_names
+```
+
+````
+
+````{py:attribute} open_url_name_prefixes
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_url_name_prefixes
+:value: >
+   ('account_', 'socialaccount_')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_url_name_prefixes
+```
+
+````
+
+````{py:method} is_page_load(request)
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_page_load
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_page_load
+```
+
+````
+
+````{py:method} is_held(request)
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_held
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_held
+```
+
+````
+
+````{py:method} is_open(request)
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_open
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.is_open
+```
+
+````
+
+`````

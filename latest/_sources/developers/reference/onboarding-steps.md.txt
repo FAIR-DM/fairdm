@@ -1,0 +1,113 @@
+# Onboarding steps
+
+This page describes the steps a person goes through to set up their profile after joining: the `Step` dataclass and the `STEPS` tuple in `fairdm.contrib.onboarding.steps`, the order the six steps run in, and the record that remembers where a person is. It does not describe the screens, which are in the user guide.
+
+## Step
+
+`Step` is a frozen dataclass in `fairdm.contrib.onboarding.steps`. It describes one step.
+
+| Field | Type | Default | What it holds |
+|---|---|---|---|
+| `key` | `str` | None, required | The name stored in the person's record when the step is done |
+| `label` | `str` or lazy string | None, required | What the person reads for the step, translated |
+| `url_name` | `str` | None, required | The name of the step's URL, reversed where the step is linked |
+| `required` | `bool` | `False` | The person cannot go on without finishing the step |
+| `skippable` | `bool` | `True` | The person may skip the step |
+| `citable` | `bool` | `False` | The step is one of the parts that make the person citable, so the dashboard lists it while it is left, which includes a citable step the person skipped |
+
+A step's number is its position in `STEPS`, counting from 1.
+
+## STEPS
+
+`STEPS` is a tuple of `Step`, in the order the steps run. Nothing names a step by its position, so a step that is not in the tuple is neither listed nor counted.
+
+The agreed order of all six steps is:
+
+| Order | `key` | Label | Delivered by |
+|---|---|---|---|
+| 1 | `name` | Your name | This app |
+| 2 | `affiliations` | Where you work | The organisations feature |
+| 3 | `identifiers` | Personal identifiers | The identifiers feature |
+| 4 | `is_this_you` | Is this you? | The profile-claiming feature |
+| 5 | `about` | About you | This app |
+| 6 | `confirm` | Confirm your profile | This app |
+
+`STEPS` holds only the steps whose views are installed. It holds `name`, `about` and `confirm`, so the frame shows three steps and `confirm` is step 3. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+
+## Onboarding
+
+`fairdm.contrib.onboarding.models.Onboarding` holds one record per person who has started setting up, reached as `person.onboarding`.
+
+| Field | What it holds |
+|---|---|
+| `person` | The person, one to one |
+| `started` | When the person started, set when the record is created |
+| `completed` | When the person confirmed, empty until then. It is the only record of confirming |
+| `done` | The keys of the steps the person finished or skipped |
+| `skipped` | The keys of the steps the person skipped. A skipped step is also in `done` |
+| `single_name` | The person said they have only one name |
+
+| Method or property | What it returns |
+|---|---|
+| `mark(key, skipped=False)` | Records the step in `done`, and in `skipped` when it was skipped. Marking a skipped step again, not skipped, removes it from `skipped` |
+| `has_name` | True when the person's public name is not empty and the name step is in `done` |
+| `run_of_steps(current)` | One dict per step in `STEPS`: `number`, `label`, `url_name`, `state` (`done`, `skipped`, `current` or `to_come`) and `can_open` |
+
+`Onboarding.objects`, an `OnboardingManager`, adds three methods.
+
+| Method | What it returns |
+|---|---|
+| `start(person)` | The person's record, created the first time |
+| `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
+| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label` and a `url_name`), `done` and `total` |
+
+## Views and forms
+
+Each step is a view that extends `StepView`, and the addresses sit under `/welcome/`.
+
+| Name | What it is |
+|---|---|
+| `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back, the query the form posts to and the address the step goes on to. `next_url()` is the confirm step when the step was opened with `?next=confirm`, otherwise the next step in `STEPS`, and the confirm step after the last |
+| `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done, which is the confirm step once every other step is done |
+| `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
+| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the name step |
+| `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
+| `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
+| `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
+| `OtherNameForm` | One other name as a given name and a family name |
+| `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string. It allows ten rows and refuses a post of more |
+| `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
+| `AboutForm` | A model form on `Person` with the profile image and the biography (up to 1500 characters) |
+| `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |
+| `BaseLinkFormSet` | The rows of `LinkForm`. `links()` returns the address of every row that is kept and not empty |
+| `link_formset_class(count)` | The links formset class for a person with `count` links stored. It allows `max(3, count)` rows and refuses a posted row beyond that, so a profile with more than three links keeps all of them and no row can be added past the third |
+| `MAX_LINKS` | The number of link rows offered, 3 |
+| `RETURN_PARAM` | The query parameter that sends a person back to the confirm step, `next` |
+| `RETURN_VALUE` | The one value of `RETURN_PARAM` that is followed, `confirm`. Any other value, including an address, is ignored. The step's form posts to `?next=confirm`, so the way back survives a refused form and Skip |
+| `CONFIRM_KEY` | The key of the confirm step, `confirm` |
+
+`StepView.returns_to_confirm()` says whether the step was opened from the confirm step, and `StepView.return_query()` returns the query string the form posts to, empty when it was not.
+
+## OnboardingMiddleware
+
+`fairdm.contrib.onboarding.middleware.OnboardingMiddleware` keeps a held account at the name step. It sits in `MIDDLEWARE` after `allauth.account.middleware.AccountMiddleware`, so authentication, messages and allauth's account middleware have run.
+
+It redirects to `onboarding:name` a request that is a page load, from an account for which `Onboarding.objects.is_held` is true, and it starts the account's record first. A page load is a `GET` whose `Accept` header includes `text/html` and that carries no `HX-Request` header. The headers are read from `request.headers`, because the htmx middleware runs later. A post, an htmx request and a request that does not accept HTML are never redirected.
+
+The exceptions are decided from the route the address resolves to, never from a list of address prefixes. An address that resolves to nothing is not redirected.
+
+| Class attribute | What it holds |
+|---|---|
+| `open_namespaces` | The URL namespaces that stay open: `onboarding`, `mvp_compliance` (the legal pages), `admin`, `api` and `hijack` (so a hijacked account can be released) |
+| `open_url_names` | The URL names that stay open: `set_language` and `javascript-catalog` |
+| `open_url_name_prefixes` | The prefixes of URL names that stay open: `account_` and `socialaccount_`, which are allauth's pages under the account center, such as signing out and confirming an email address |
+
+An address whose view comes from allauth (a module name starting with `allauth.`) stays open too, which covers the ORCID login and the two-factor pages, whose URL names carry no prefix. So does an address under `STATIC_URL` or `MEDIA_URL`.
+
+| Method | What it does |
+|---|---|
+| `is_page_load(request)` | True for a `GET` that accepts HTML and is not an htmx request |
+| `is_held(request)` | True when the account is held and the address is not an exception. Starts the record when it is |
+| `is_open(request)` | True for an address a held account may open |
+
+`NAME_URL` is the URL name the middleware redirects to, `onboarding:name`.
