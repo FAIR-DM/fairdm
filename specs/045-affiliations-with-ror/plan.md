@@ -93,7 +93,7 @@ migration, `0030_affiliation_department`, adds it. The control room's affiliatio
 | Method | What it does |
 |---|---|
 | `has_confirmed_email_at(organization)` | True when one of the person's verified allauth addresses is at one of `organization.domains()`, exactly or as a subdomain, compared in lower case on the whole host |
-| `create_organization(name, kind, city)` | Creates the organization and the person's affiliation of owner type, in one transaction. Returns the organization |
+| `create_organization(name, kind, city, *, department, start, end, primary)` | Creates the organization and the person's affiliation to it of owner type, with the department, the dates and the primary rules of `affiliate`, in one transaction. Refuses with `AffiliationRefused` when `end` is given, because an ended owner affiliation confers no ownership (D14). Returns the organization |
 | `affiliate(organization, *, department, start, end, primary)` | Creates the person's affiliation, of member type when `has_confirmed_email_at(organization)` or when `organization.affiliations.managers()` without the person is empty, else pending. Primary when the person has no current affiliation or `primary` is set, and never for one that has ended. Refuses with `AffiliationRefused` when the person already has an affiliation to the organization, whatever its type |
 | `end(affiliation)` | Sets Until to the current year and clears primary, making no other primary. `AffiliationRefused` for owner type |
 | `remove(affiliation)` | Deletes it. `AffiliationRefused` for owner type |

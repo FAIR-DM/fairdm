@@ -187,3 +187,18 @@ person can do everything they could do before.
 - **Revisit if.** The step wants a new organization to become the first primary one without a second call.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D14. An organization added by name cannot start with an Until
+
+**Ambiguity.** The details of a new organization ask for Since and Until, and the person becomes
+its owner. An owner affiliation that has ended confers no ownership on `main`, so an Until would
+leave the new organization with no owner, which D5 refuses for an existing one.
+
+**Chosen.** Adding a new organization by name with an Until is refused, and the form shows the
+refusal on Until, telling the person to leave it empty because they look after the organization
+they add.
+
+**Why.** It is D5's rule applied at the one other place an owner affiliation is made.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+

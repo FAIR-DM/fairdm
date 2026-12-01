@@ -29,6 +29,7 @@ public name, no test of text content or design preferences, translatable strings
 - [x] T003 [US1] `fairdm/contrib/contributors/services/affiliating.py` with the `Affiliating` class
   (`has_confirmed_email_at`, `create_organization`, `affiliate`, `end`, `remove`, `make_primary`)
   and `AffiliationRefused`.
+- [x] T018 [US1] Long lines wrapped and the developer reference page for the affiliating service.
   The new tests go green and `makemigrations --check` is clean.
 
 ### Group 2
