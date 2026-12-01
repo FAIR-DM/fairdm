@@ -60,3 +60,17 @@ The agreed order of all six steps is:
 | `start(person)` | The person's record, created the first time |
 | `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
 | `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done, then confirming, each with a `label` and a `url_name`), `done` and `total` |
+
+## Views and forms
+
+Each step is a view that extends `StepView`, and the addresses sit under `/welcome/`.
+
+| Name | What it is |
+|---|---|
+| `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back and the address the step goes on to |
+| `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done |
+| `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
+| `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
+| `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
+| `OtherNameForm` | One other name as a given name and a family name |
+| `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string |

@@ -162,7 +162,7 @@ class FinishLaterView(LoginRequiredMixin, View):
     http_method_names = ["post", "options"]
 
     def post(self, request, *args, **kwargs):
-        """Go home with a message once the person has a name, else back to the name step."""
+        """Go home once the person has a name, else back to the name step."""
         record = Onboarding.objects.start(request.user)
         if not record.has_name:
             messages.info(
@@ -172,7 +172,8 @@ class FinishLaterView(LoginRequiredMixin, View):
         messages.success(
             request,
             _(
-                "Your profile is saved as it is. Pick up where you left off from your home page."
+                "Your profile is saved as it is. "
+                "Pick up where you left off from your home page."
             ),
         )
         return redirect("home")
