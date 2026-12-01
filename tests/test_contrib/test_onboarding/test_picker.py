@@ -1,0 +1,328 @@
+"""Tests for the organization picker's results for a signed-in person."""
+
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+
+from fairdm.contrib.contributors.services import registries
+from fairdm.contrib.contributors.services.registries import (
+    Orcid,
+    RegistryUnavailable,
+    Ror,
+    SearchLimitReached,
+)
+from fairdm.contrib.onboarding import picker
+from fairdm.contrib.onboarding.picker import affiliation_results
+from fairdm.core.vocabularies import ORCID, ROR
+from fairdm.factories import (
+    AffiliationFactory,
+    ContributorIdentifierFactory,
+    OrganizationFactory,
+    PersonFactory,
+)
+
+pytestmark = pytest.mark.django_db
+
+HERE = "/welcome/where-you-work/?x=1"
+ORCID_ID = "0000-0002-1825-0097"
+
+
+def ror_record(ror_id, name):
+    return {
+        "id": f"https://ror.org/{ror_id}",
+        "shown_id": f"ror.org/{ror_id}",
+        "name": name,
+        "detail": "Education · Bremen, Germany",
+        "domains": [],
+    }
+
+
+def orcid_row(name, ror="", **extra):
+    return {
+        "name": name,
+        "ror": ror,
+        "current": True,
+        "start": "",
+        "end": "",
+        "department": "",
+        **extra,
+    }
+
+
+def query_of(url):
+    return {key: values[0] for key, values in parse_qs(urlsplit(url).query).items()}
+
+
+def names_of(rows):
+    return [row[0].name for row in rows]
+
+
+@pytest.fixture
+def person():
+    return PersonFactory()
+
+
+@pytest.fixture
+def with_orcid(person):
+    ContributorIdentifierFactory(related=person, type=ORCID, value=ORCID_ID)
+    return person
+
+
+@pytest.fixture
+def orcid_says(monkeypatch):
+    """Set what ORCID holds for the person's iD, and note each iD asked for."""
+    asked = []
+
+    def say(*rows):
+        def affiliations(self, orcid_id):
+            asked.append(orcid_id)
+            return list(rows)
+
+        monkeypatch.setattr(Orcid, "affiliations", affiliations)
+        return asked
+
+    say()
+    return say
+
+
+@pytest.fixture
+def ror_says(monkeypatch):
+    """Set what ROR finds, and note each search made."""
+    searched = []
+
+    def say(*records):
+        def search(self, term):
+            searched.append(term)
+            return {"results": list(records), "more": False}
+
+        monkeypatch.setattr(Ror, "search", search)
+        return searched
+
+    say()
+    return say
+
+
+class TestOrcidGroup:
+    def test_it_lists_the_organizations_the_person_lacks_with_their_details(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        held = OrganizationFactory(name="Held University")
+        ContributorIdentifierFactory(
+            related=held, type=ROR, value="https://ror.org/02nr0ka47"
+        )
+        AffiliationFactory(person=with_orcid, organization=held)
+        named = OrganizationFactory(name="Named Institute")
+        AffiliationFactory(person=with_orcid, organization=named)
+        asked = orcid_says(
+            orcid_row("Held University Bremen", ror="02nr0ka47"),
+            orcid_row("Named Institute", ror=""),
+            orcid_row(
+                "Lacked College",
+                ror="03yrm5c26",
+                start="2019-05",
+                end="2021",
+                department="Geology",
+            ),
+        )
+
+        context = affiliation_results(with_orcid, "", HERE)
+
+        assert asked == [ORCID_ID]
+        assert [entry["name"] for entry in context["orcid"]] == ["Lacked College"]
+        address = query_of(context["orcid"][0]["url"])
+        assert address == {
+            "x": "1",
+            "stage": "details",
+            "ror": "03yrm5c26",
+            "start": "2019-05",
+            "end": "2021",
+            "department": "Geology",
+        }
+        assert context["orcid"][0]["url"].startswith(HERE + "&")
+
+    def test_the_typed_query_narrows_it(self, with_orcid, orcid_says, ror_says):
+        orcid_says(orcid_row("Alpha Institute"), orcid_row("Beta College"))
+
+        context = affiliation_results(with_orcid, "beta", HERE)
+
+        assert [entry["name"] for entry in context["orcid"]] == ["Beta College"]
+
+    def test_a_person_without_a_valid_iD_gets_no_group_and_no_request(
+        self, person, orcid_says, ror_says
+    ):
+        asked = orcid_says(orcid_row("Alpha Institute"))
+        assert affiliation_results(person, "", HERE)["orcid"] == []
+
+        ContributorIdentifierFactory(related=person, type=ORCID, value="not-an-iD")
+
+        assert affiliation_results(person, "", HERE)["orcid"] == []
+        assert asked == []
+
+
+class TestPortalOrganizations:
+    def test_they_are_narrowed_by_name_and_by_another_name(self, person, ror_says):
+        OrganizationFactory(name="Alpine Research")
+        OrganizationFactory(name="Coastal Studies")
+        aliased = OrganizationFactory(
+            name="Universität Bremen", alternative_names=["University of Bremen"]
+        )
+        ContributorIdentifierFactory(
+            related=aliased, type=ROR, value="https://ror.org/04ers2y35"
+        )
+
+        by_name = affiliation_results(person, "alpine", HERE)["others"]
+        by_alias = affiliation_results(person, "university of", HERE)["others"]
+
+        assert names_of(by_name) == ["Alpine Research"]
+        assert names_of(by_alias) == ["Universität Bremen"]
+
+    def test_they_leave_out_the_persons_own_and_lead_to_their_details(
+        self, person, ror_says
+    ):
+        own = OrganizationFactory(name="Own Institute")
+        AffiliationFactory(person=person, organization=own)
+        other = OrganizationFactory(name="Other Institute")
+
+        rows = affiliation_results(person, "", HERE)["others"]
+
+        assert names_of(rows) == ["Other Institute"]
+        assert query_of(rows[0][1]) == {
+            "x": "1",
+            "stage": "details",
+            "org": str(other.uuid),
+        }
+
+    def test_an_organization_held_under_an_ORCID_rows_ROR_ID_is_left_out(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        twin = OrganizationFactory(name="Twin Institute")
+        ContributorIdentifierFactory(
+            related=twin, type=ROR, value="https://ror.org/03yrm5c26"
+        )
+        OrganizationFactory(name="Plain Institute")
+        orcid_says(orcid_row("Twin", ror="03yrm5c26"))
+
+        context = affiliation_results(with_orcid, "", HERE)
+
+        assert names_of(context["others"]) == ["Plain Institute"]
+        assert [entry["name"] for entry in context["orcid"]] == ["Twin"]
+
+    def test_no_more_than_the_tabs_cap_are_listed(self, person, ror_says):
+        OrganizationFactory.create_batch(picker.PORTAL_RESULTS + 1)
+
+        rows = affiliation_results(person, "", HERE)["others"]
+
+        assert len(rows) == picker.PORTAL_RESULTS
+
+
+class TestRorGroup:
+    def test_it_is_asked_only_from_three_characters_and_counted_first(
+        self, person, ror_says, monkeypatch
+    ):
+        searched = ror_says(ror_record("03yrm5c26", "Bremen Institute"))
+        counted = []
+        monkeypatch.setattr(picker, "count_search", counted.append)
+
+        short = affiliation_results(person, "br", HERE)
+        assert (searched, counted, short["ror"]) == ([], [], [])
+
+        context = affiliation_results(person, "bre", HERE)
+
+        assert searched == ["bre"]
+        assert counted == [person]
+        row = context["ror"][0]
+        assert row["name"] == "Bremen Institute"
+        assert row["detail"] == "Education · Bremen, Germany"
+        assert row["initials"]
+        assert query_of(row["url"]) == {
+            "x": "1",
+            "stage": "details",
+            "ror": "03yrm5c26",
+        }
+
+    def test_it_leaves_out_what_the_portal_holds_or_the_ORCID_group_lists(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        held = OrganizationFactory(name="Held Institute")
+        ContributorIdentifierFactory(
+            related=held, type=ROR, value="https://ror.org/02nr0ka47"
+        )
+        orcid_says(orcid_row("Listed College", ror="03yrm5c26"))
+        ror_says(
+            ror_record("02nr0ka47", "Held Institute"),
+            ror_record("03yrm5c26", "Listed College"),
+            ror_record("04ers2y35", "Fresh Institute"),
+        )
+
+        context = affiliation_results(with_orcid, "inst", HERE)
+
+        assert [row["name"] for row in context["ror"]] == ["Fresh Institute"]
+        assert context["ror_unavailable"] is False
+
+    @pytest.mark.parametrize(
+        "failure", [RegistryUnavailable("down"), SearchLimitReached("too often")]
+    )
+    def test_a_registry_that_cannot_answer_leaves_the_rest(
+        self, person, ror_says, monkeypatch, failure
+    ):
+        OrganizationFactory(name="Bremen Portal Institute")
+
+        def refuse(user):
+            raise failure
+
+        monkeypatch.setattr(picker, "count_search", refuse)
+
+        context = affiliation_results(person, "bremen", HERE)
+
+        assert context["ror_unavailable"] is True
+        assert context["ror"] == []
+        assert names_of(context["others"]) == ["Bremen Portal Institute"]
+        assert context["new_row"]
+
+    def test_a_search_that_fails_after_counting_is_unavailable_too(
+        self, person, monkeypatch
+    ):
+        def fail(self, term):
+            raise RegistryUnavailable("down")
+
+        monkeypatch.setattr(Ror, "search", fail)
+        monkeypatch.setattr(registries, "SEARCHES_PER_MINUTE", 100)
+
+        context = affiliation_results(person, "bremen", HERE)
+
+        assert context["ror_unavailable"] is True
+
+
+class TestAddByName:
+    def test_a_typed_name_no_listed_organization_carries_is_offered(
+        self, person, ror_says
+    ):
+        context = affiliation_results(person, "Our Lab", HERE)
+
+        assert query_of(context["new_row"]["url"]) == {
+            "x": "1",
+            "stage": "details",
+            "org_name": "Our Lab",
+        }
+
+    def test_it_is_not_offered_for_a_name_a_listed_organization_carries(
+        self, person, ror_says
+    ):
+        OrganizationFactory(name="Our Lab")
+        ror_says(ror_record("03yrm5c26", "Ror Lab"))
+
+        assert "new_row" not in affiliation_results(person, "our lab", HERE)
+        assert "new_row" not in affiliation_results(person, "ror lab", HERE)
+
+    def test_it_is_not_offered_for_one_character_or_nothing(self, person, ror_says):
+        assert "new_row" not in affiliation_results(person, "", HERE)
+        assert "new_row" not in affiliation_results(person, "x", HERE)
+
+
+class TestContext:
+    def test_it_carries_the_query_and_what_the_component_reads(self, person, ror_says):
+        context = affiliation_results(person, "lab", HERE)
+
+        assert context["query"] == "lab"
+        assert context["pick_icon"] == "plus"
+        assert context["orcid_label"]
