@@ -192,3 +192,19 @@ every later step are offered once it has.
 page the hold sends straight back. The consequence, that a state-changing record is made on a GET
 of a step address, follows from the approved clarification that opening the steps starts setting
 up. It is recorded here for veto.
+
+## D18. Group 2's tests are updated where the about step changes what they assert
+
+**Decision.** Two tests written for the name step alone now describe two steps. After saving the
+name the person goes to the about step, not the home page, and the run has two steps, so the
+name step's number is 1 of 2 and one step after it cannot open without a name. The home page is
+still where the last step goes.
+
+**Why.** The name step was the last step when those tests were written. Adding the about step to
+`STEPS` changes the answer, not the rule.
+
+**Revisit if.** A step is added between the name and the about step.
+
+**ADR:** the name step's next address is read from `STEPS`, so adding a step changes where it
+goes and the number of steps shown.
+

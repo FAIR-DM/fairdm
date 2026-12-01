@@ -1,6 +1,6 @@
 # How to set up your profile
 
-This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers the first step, your name, and leaving to finish later. The steps after it are described as they arrive.
+This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, and leaving to finish later. The steps after them are described as they arrive.
 
 ## Before you start
 
@@ -18,6 +18,19 @@ You must be signed in. The steps open at `/welcome/`, which takes you to the fir
 Given names are required, and so is a family name unless you ticked **I have only one name**. A field left empty is marked with the reason beside it, and nothing is stored until the step is complete. Everything you typed is still there.
 
 When you open the step again, it shows what you stored. Each other name is split at its last space into a given name and a family name.
+
+## Say something about you
+
+This step is not required. You can skip it and come back to it later.
+
+1. On the step headed **About you**, select the circle under **Profile image** to choose a picture. Use a JPEG, PNG or WebP file.
+2. Under **A few lines about you**, write what you work on and the methods or regions you know best. A count of the characters left appears as you near the limit of 1500.
+3. Under **Links**, select **Add a link** for your website, lab page or a social account. You can add up to three. Type the address after the `https://` that is already there, or paste a whole address that starts with `https://`. Select the remove control of a row to drop it.
+4. Select **Continue**.
+
+Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
+
+Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your name.
 
 ## Finish later
 

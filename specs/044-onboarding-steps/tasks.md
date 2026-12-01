@@ -45,11 +45,11 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 3
 
-- [ ] T009 [US1] Tests: the link and about parts of `test_forms.py` and `test_views.py`, as
+- [x] T009 [US1] Tests: the link and about parts of `test_forms.py` and `test_views.py`, as
   plan.md lists them. They fail because the code does not exist.
-- [ ] T010 [US1] `AboutForm`, `LinkForm` and `link_formset_class` in `forms.py`.
-- [ ] T011 [US1] `AboutStepView` with skip, and `welcome/about.html`, ported. The tests go green.
-- [ ] T012 [US1] Documentation: the about you part of the user page.
+- [x] T010 [US1] `AboutForm`, `LinkForm` and `link_formset_class` in `forms.py`.
+- [x] T011 [US1] `AboutStepView` with skip, and `welcome/about.html`, ported. The tests go green.
+- [x] T012 [US1] Documentation: the about you part of the user page.
 
 ### Group 4
 

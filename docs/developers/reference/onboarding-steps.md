@@ -32,7 +32,7 @@ The agreed order of all six steps is:
 | 5 | `about` | About you | This app |
 | 6 | `confirm` | Confirm your profile | This app |
 
-`STEPS` holds only the steps whose views are installed. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+`STEPS` holds only the steps whose views are installed. It now holds `name` and `about`, so the frame shows two steps and `about` is step 2. The `confirm` step is added when its view is. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
 
 ## Onboarding
 
@@ -70,8 +70,14 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back and the address the step goes on to |
 | `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done |
 | `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
+| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the name step |
 | `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
 | `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string |
 | `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
+| `AboutForm` | A model form on `Person` with the profile image and the biography (up to 1500 characters) |
+| `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |
+| `BaseLinkFormSet` | The rows of `LinkForm`. `links()` returns the address of every row that is kept and not empty |
+| `link_formset_class(count)` | The links formset class for a person with `count` links stored. It allows `max(3, count)` rows and refuses a posted row beyond that, so a profile with more than three links keeps all of them and no row can be added past the third |
+| `MAX_LINKS` | The number of link rows offered, 3 |
