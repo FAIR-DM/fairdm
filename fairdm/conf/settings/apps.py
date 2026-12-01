@@ -130,8 +130,8 @@ MIDDLEWARE = [
     "django.contrib.sites.middleware.CurrentSiteMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
-    # Redirects before the view runs, so it follows authentication, messages and allauth's
-    # account middleware, which it needs to have run.
+    # Redirects before the view runs, so it follows authentication, messages and
+    # allauth's account middleware, which it needs to have run.
     "fairdm.contrib.onboarding.middleware.OnboardingMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     # django-tomselect's model widgets read the current request through it.
