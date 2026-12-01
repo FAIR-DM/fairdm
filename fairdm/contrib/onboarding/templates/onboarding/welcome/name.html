@@ -1,0 +1,59 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n crispy_forms_tags %}
+{% block step_title %}{% trans "Your name" %}{% endblock %}
+{% block step %}
+  <script>
+    function obName(given, family, called, single) {
+      return {
+        given, family, called, single,
+        initials() {
+          return this.given.trim().split(/[\s-]+/).filter(Boolean).map(p => p[0].toUpperCase() + ".").join(" ");
+        },
+        plain() { return this.single ? this.given.trim() : [this.given.trim(), this.family.trim()].filter(Boolean).join(" "); },
+        cited() {
+          if (this.single || !this.family.trim()) return this.given.trim();
+          const i = this.initials();
+          return this.family.trim() + (i ? ", " + i : "");
+        },
+        shown() { return this.called.trim() || this.plain(); },
+      };
+    }
+  </script>
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</span>
+    <h1>{% trans "What's your name?" %}</h1>
+    <p>{% trans "As you want it in the citation of every record you're credited on." %}</p>
+  </div>
+  <form method="post"
+        id="name-form"
+        class="ob-stack"
+        novalidate
+        x-data="obName('{{ form.given_name.value|default:''|escapejs }}', '{{ form.family_name.value|default:''|escapejs }}', '{{ form.public_name.value|default:''|escapejs }}', {{ form.single_name.value|yesno:'true,false' }})">
+    {% csrf_token %}
+    {% crispy form %}
+    <c-alert variant="info" soft icon="info" role="status">
+      <div>
+        <p class="font-semibold">{% trans "Why we ask" %}</p>
+        <p class="ob-small">{% blocktrans %}A citation needs your name in parts: the family name first, then your initials. Lena Hoffmann is cited as <strong>Hoffmann, L.</strong>{% endblocktrans %}</p>
+      </div>
+    </c-alert>
+    <div class="ob-preview" aria-live="polite">
+      <dl>
+        <dt>{% trans "In a citation" %}</dt>
+        <dd><strong x-text="cited() || '…'"></strong> (2026). <em>{% trans "Your dataset" %}</em>. {{ portal }}. https://doi.org/10.xxxx/…</dd>
+        <dt>{% trans "On the portal" %}</dt>
+        <dd x-text="shown() || '…'"></dd>
+      </dl>
+    </div>
+    <c-mvp.form.formset :formset="others"
+                        layout="tabular"
+                        title="{% trans "Other names you've published under" %}"
+                        description="{% trans "Such as a maiden name or another spelling. They help the portal find records credited to you before you joined." %}"
+                        add-label="{% trans "Add a name" %}"
+                        remove-label="{% trans "Remove this name" %}" />
+    <div class="ob-actions">
+      <span class="ob-spacer"></span>
+      <button type="submit" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+    </div>
+  </form>
+{% endblock step %}
