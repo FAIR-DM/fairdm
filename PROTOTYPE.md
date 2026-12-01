@@ -230,7 +230,7 @@ success alert. It doesn't decide the claim: it is evidence the community manager
 
 | Pattern | Where | Becomes |
 |---|---|---|
-| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/profiles.html:17` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
+| A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html:38,46,65`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:59,82` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
 | "Why we ask" | `c-alert variant="info" icon="info"` in `welcome/name.html`; plain help lines `ob-why` elsewhere | daisy-cotton's alert as it is, and the form field's help text. Feature 2. |
 | An alert with a title | `c-alert ... class="items-start"` holding daisyUI's title and text pattern (`h2.text-sm.font-semibold` then `p.text-sm`) in `welcome/profiles.html` and `review/requests.html` | A `title` prop on daisy-cotton's alert, which today has none. Features 3 and 8. |
 | Fields with a label, an asterisk when required and help text | `AffiliationDetailsForm` rendered with `as_crispy_field`. Hand-built fields remain in `welcome/name.html` ("What should we call you?"), `organizations/new.html`, `take_control.html` and `join/invitation.html`, marked the same way by hand | Django forms rendered with crispy everywhere. Features 2, 6 and 7. |
@@ -240,7 +240,7 @@ success alert. It doesn't decide the claim: it is evidence the community manager
 | Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` (the contributor row and the match badges) as each card's description and an empty label | As it is. The widget always draws a name line, so `onboarding.css` hides it when empty; django-mvp-forms could let the description stand alone. Feature 3. |
 | A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | A prefixed input widget in django-mvp-forms. Feature 2. |
 | Profile image | django-mvp-forms `ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")`, as `PersonProfileForm` uses it | As it is. Feature 2. |
-| A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
+| A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12` and `review/requests.html:25`; `services.credits_of`. `welcome/profiles.html:47,51` uses the same list for the names of joined and waiting profiles | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
 | Organisation initials mark | `ob-org-mark` in `partials/org_results.html:25,40`, `organizations/manage.html:12` | The existing contributor avatar for organisations. Feature 7. |
 | Matching profiles to a person | `services.candidates_for`, `name_match`, `names_of` | Extend `fairdm/contrib/contributors/services/matching.py`, which already scores duplicates. Feature 3. |
 | Joining a profile | `services.join_profile` | `fairdm/contrib/contributors/services/claiming.py`, which has `claim_via_orcid`, `claim_via_email` and `claim_via_token`. Feature 3. |
@@ -311,13 +311,30 @@ pending, member, admin and owner), `ContributorIdentifier`, `Contribution`, alla
 
 ## Decisions and design rules
 
-From the issue, made on my own while building:
+Sam's decisions, as on the issue:
+
+- 2026-11-30: Signing up and signing in are allauth's alone: its sign-up page, its email code and its social sign-in for ORCID. FairDM changes them only through settings, forms, templates and adapters. The custom join pages, emailed codes and linked-account records were dropped.
+- 2026-11-30: Reuse the portal's components before drawing new ones: the contributors tab's organisation picker, django-mvp's messages and formset rows, and the profile image widget.
+- 2026-11-30: "Link your accounts" became "Personal identifiers", with ORCID and other identifiers only. "Check your profile" became "Confirm", which goes straight to the dashboard. The frame has no header bar, and Back and Continue carry arrows.
+- 2026-12-01: Where you work and Personal identifiers come before "Is this you?", so it has more to match on.
+- 2026-12-01: A family name one letter off still matches ("Lena Hoffman" finds the Hoffmann profiles). Two different written-out given names never match.
+- 2026-12-01: Matching profiles are selectable cards, with one comment for the community manager. There is no "decide later".
+- 2026-12-01: One card holds each step, with no cards inside it. An empty value shows an em dash.
+- 2026-12-01: Confirm shows only what everyone will see. It doesn't list the records credited on, since there can be dozens and none can be changed there.
+- 2026-12-01: "Finish onboarding" sits at the top of the home page's sidebar, and at the top of the page on a phone.
+- 2026-12-01: The years at an organisation are partial dates (a year, a year and month, or a full date), as ORCID records them.
+- 2026-12-01: Forms mark required fields with an asterisk and explain the rest in help text. No label says "(optional)".
+- 2026-12-01: No more identifier rows than there are identifier types.
+- 2026-12-01: Each "Is this you?" card is the contributor row (avatar, name, organisation) with badges for how it matched. The cards don't list credits. The intro links to the documentation on claiming a profile, and the comment explains that showing a profile is yours stops fraud and abuse.
+- 2026-12-01: Link examples never suggest an ORCID address.
+- 2026-12-01: A confirmed email at an organisation's domain never replaces the community manager's check on a name-only claim. It is shown to the community manager as evidence.
+- 2026-12-01: Accepted as the starting point for the full build. Improvements are made as they come up.
+
+Made while building, and not overruled:
 
 - Only the name is required. A portal that publishes DOIs can't credit a person without one, and
   everything else improves the record but doesn't block it.
 - ORCID is the recommended way in, never the only one. Not every contributor has an iD.
-- Authentication is allauth's alone: its pages, its codes, its providers. FairDM changes it
-  only through settings, forms, templates and adapters.
 - The email is confirmed with allauth's code before the account can be used, so a profile
   credited to that email can be taken over safely.
 - A strong match (ORCID iD or a confirmed email) joins at once. A name match always goes to a
@@ -325,9 +342,10 @@ From the issue, made on my own while building:
 - An affiliation is confirmed by an email at the organisation's domain, from ROR's domain list.
 - Taking control of an organisation goes to its managers if it has any, and to a community
   manager if not, unless the person's email is at its domain.
-- Every optional field says why it is asked, in its help text. Required fields carry an asterisk,
-  as the portal's forms do. No label says "(optional)".
-- An empty value is shown as an em dash, never "None" or "Nothing yet".
+- The identifier types offered besides ORCID are ResearcherID and ISNI. Wikidata is not offered:
+  an item about a person is not an identifier publishers put in metadata.
+- Since and Until are two partial-date fields side by side, not one range. A range of two
+  three-part dates would be too wide on a phone, and django-mvp-forms has no partial-date range.
 
 ## Faked or skipped
 
