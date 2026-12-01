@@ -42,6 +42,9 @@ public name, no test of text content or design preferences, translatable strings
   `pick_icon` and `ror` on `affiliation_results.html`.
 - [x] T006 [US1] `fairdm/contrib/onboarding/picker.py`: the picker's results for a person and a
   query. The tests go green.
+- [x] T019 [US1] The developer reference documents the organization picker.
+- [x] T020 [US1] The picker's results component tests sit in the module of the tab they test and
+  the picker's long lines are wrapped.
 
 ### Group 3
 

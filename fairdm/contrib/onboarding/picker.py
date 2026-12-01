@@ -77,9 +77,10 @@ class AffiliationPicker:
         """Return the organizations on the person's ORCID record that they do not have.
 
         Returns:
-            One dictionary for each, as ``Orcid.affiliations`` gives it with ``initials``
-            and ``url``; the address carries the start, end and department the record
-            holds. Empty when the person holds no valid ORCID iD.
+            One dictionary for each, as ``Orcid.affiliations`` gives it with
+            ``initials`` and ``url``; the address carries the start, end and
+            department the record holds. Empty when the person holds no valid
+            ORCID iD.
         """
         identifier = self.person.orcid()
         orcid_id = Orcid().identifier_in(identifier.value) if identifier else None
@@ -176,9 +177,10 @@ class AffiliationPicker:
         """Return the context of ``affiliation_results.html`` for the search.
 
         Returns:
-            ``query``, ``orcid`` and ``orcid_label``, ``others`` (pairs of an organization
-            and its address), ``ror``, ``ror_unavailable``, ``pick_icon`` and, when the
-            typed name is one no listed organization carries, ``new_row``.
+            ``query``, ``orcid`` and ``orcid_label``, ``others`` (pairs of an
+            organization and its address), ``ror``, ``ror_unavailable``,
+            ``pick_icon`` and, when the typed name is one no listed organization
+            carries, ``new_row``.
         """
         orcid = self.orcid_rows()
         others = self.portal_rows(orcid)
@@ -205,7 +207,8 @@ class AffiliationPicker:
                 "initials": self.initials_of(self.query),
                 "organization": True,
                 "detail": _(
-                    "Not in the portal or ROR. Add it by name, such as a research group."
+                    "Not in the portal or ROR. Add it by name, such as a research "
+                    "group."
                 ),
                 "url": self.address(org_name=self.query),
             }
