@@ -1,6 +1,6 @@
 # How to set up your profile
 
-This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, and leaving to finish later. The steps after them are described as they arrive.
+This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
 
 ## Before you start
 
@@ -30,7 +30,17 @@ This step is not required. You can skip it and come back to it later.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
 
-Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your name.
+Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your name. Select **Continue** or **Skip for now** to go on to confirming.
+
+## Confirm your profile
+
+The last step shows what everyone sees on your profile: your name, your other names, the lines about you and your links. A part you left empty shows a dash.
+
+1. Check each part.
+2. To change one, select **Change** beside it. The step opens, and when you save it or skip it you come straight back to this step.
+3. Select **Confirm**.
+
+You go to the portal's home page with a message. Confirming does not change anything on your profile, and you can open any step again afterwards by its address, where **Back to the portal** is offered in place of **Finish later**. Selecting **Confirm** again does no harm.
 
 ## Finish later
 

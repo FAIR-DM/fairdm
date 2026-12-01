@@ -57,7 +57,7 @@ public name, no test of text content or design preferences, translatable strings
   because the view does not exist.
 - [x] T014 [US1] `ConfirmStepView`, the `?next=confirm` return on the two other steps, and
   `welcome/confirm.html`, ported with an em dash for each empty value. The tests go green.
-- [ ] T015 [US1] Documentation: the confirm part of the user page.
+- [x] T015 [US1] Documentation: the confirm part of the user page.
 
 ### Group 5
 
