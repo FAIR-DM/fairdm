@@ -112,3 +112,22 @@ An address whose view comes from allauth (a module name starting with `allauth.`
 | `is_open(request)` | True for an address a held account may open |
 
 `NAME_URL` is the URL name the middleware redirects to, `onboarding:name`.
+
+## The organization picker
+
+`fairdm.contrib.onboarding.picker` builds what the picker on the "Where you work" step lists. `affiliation_results(person, query, here)` returns the context of the Contributors tab's `affiliation_results.html` component for one person and one search. `here` is the step's address with a query in it, which each row's address extends.
+
+`AffiliationPicker(person, query, here)` is the class behind it, and `context()` returns the same dictionary.
+
+| Key | What it holds |
+|---|---|
+| `query` | What was typed |
+| `orcid` | The organizations on the person's ORCID record that they do not have, narrowed by the query, each with its dates and department in its address. Empty when the person has no valid ORCID iD |
+| `orcid_label` | The heading of the ORCID group |
+| `others` | The portal's organizations the person does not have, as `(organization, address)`, narrowed by name and other names |
+| `ror` | The active organizations ROR finds that the portal does not hold under their ROR ID, each marked New. Only when three or more characters were typed |
+| `ror_unavailable` | True when ROR could not be asked, or the person reached the search limit. The rest of the context is still there |
+| `pick_icon` | The icon at the end of each row, `plus` |
+| `new_row` | The typed name offered as a new organization, when no listed organization carries it |
+
+`pick.html` takes an optional `icon`, and `affiliation_results.html` takes the optional `orcid_label`, `pick_icon` and `ror`. The Contributors tab passes none of them and draws as before.
