@@ -711,9 +711,7 @@ class TestOrcidDatesAndDepartment:
         ]
         summary["start-date"] = {"year": {"value": "2021"}}
         summary["department-name"] = "Geoenergy"
-        registry_network.answer(
-            "https://pub.orcid.org/v3.0/{}/activities".format(JOSIAH), body
-        )
+        registry_network.answer(f"https://pub.orcid.org/v3.0/{JOSIAH}/activities", body)
         registry_network.answer(ROR_SEARCH, {"number_of_results": 0, "items": []})
 
         rows = {row["name"]: row for row in Orcid().affiliations(JOSIAH)}

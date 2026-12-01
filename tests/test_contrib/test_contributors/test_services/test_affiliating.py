@@ -3,12 +3,12 @@
 import pytest
 from allauth.account.models import EmailAddress
 from django.utils import timezone
-
-from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.contrib.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
+
+from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.factories import AffiliationFactory, OrganizationFactory, PersonFactory
 
 Type = Affiliation.MembershipType
