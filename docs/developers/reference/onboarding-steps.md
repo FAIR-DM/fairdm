@@ -74,3 +74,4 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
 | `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string |
+| `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
