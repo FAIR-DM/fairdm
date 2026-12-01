@@ -331,16 +331,16 @@ class TestDashboardQueries:
 
 class TestDashboardSettingUp:
     def test_the_panel_lists_each_part_left_with_its_link_and_the_count(self, client):
-        record = OnboardingFactory(done=["name"])
+        record = OnboardingFactory(done=["name", "affiliations"])
 
         page = page_of(client, record.person)
 
         panels = page.select('[data-card="setting_up"]')
         assert len(panels) == 1
         assert hrefs(panels[0]) == [reverse("onboarding:confirm")]
-        assert panels[0].select_one("progress")["value"] == "1"
-        assert panels[0].select_one("progress")["max"] == "2"
-        assert "1 of 2 done" in [
+        assert panels[0].select_one("progress")["value"] == "2"
+        assert panels[0].select_one("progress")["max"] == "3"
+        assert "2 of 3 done" in [
             p.get_text(strip=True) for p in panels[0].find_all("p")
         ]
 
