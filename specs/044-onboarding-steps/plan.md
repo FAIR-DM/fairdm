@@ -46,14 +46,14 @@ empty and the name step is in `done`. It is the opposite of being held (D2). Fin
 out, which steps open, and the guard on confirming all read it.
 
 Methods on the model: `mark(key, skipped=False)` and `run_of_steps(current)`, which returns, for
-each step in `STEPS`, its number, label, address, state (`done`, `skipped`, `current` or `to_come`)
+each step in `STEPS`, its number, label, URL name, state (`done`, `skipped`, `current` or `to_come`)
 and whether it can be opened: a step the person has done, skipped or reached, or any step once
 they have a name. Without a name only the name step opens.
 
 `OnboardingManager` (the model's `objects`): `start(person)` gets or creates the record,
 `is_held(user)` is the rule for who is held (D2), and `status_for(person)` returns `None` when the
 person never started or has confirmed, and otherwise the parts left (each with a label and the
-address of its step), how many are done and how many there are. With this feature alone the parts
+URL name of its step), how many are done and how many there are. With this feature alone the parts
 are the name and confirming. The onboarding app is part of FairDM's own `INSTALLED_APPS`, so the
 core home view reads `status_for` without a guard.
 

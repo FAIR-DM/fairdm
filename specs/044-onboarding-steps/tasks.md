@@ -25,7 +25,9 @@ public name, no test of text content or design preferences, translatable strings
   because the app does not exist.
 - [ ] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding` and its
   manager, its migration, `steps.py` with `Step` and `STEPS`), added to
-  `INSTALLED_APPS`. The new tests go green and `makemigrations --check` is clean.
+  `INSTALLED_APPS`. The record's `has_name`, `mark` and `run_of_steps`, and the manager's `start`,
+  `is_held` and `status_for`, return step addresses as URL names for the templates to reverse.
+  The new tests go green and `makemigrations --check` is clean.
 - [ ] T003 [US1] Documentation: `docs/developers/reference/onboarding-steps.md` and the
   `CHANGELOG.md` entry under Added.
 
@@ -33,8 +35,7 @@ public name, no test of text content or design preferences, translatable strings
 
 - [ ] T004 [US1] Tests: `test_forms.py` (name form, other names) and the name-step part of `test_views.py`, as plan.md lists them. They fail
   because the code does not exist.
-- [ ] T005 [US1] `Onboarding.run_of_steps`, `has_name` and the manager's `start`, `is_held` and
-  `status_for`, the name form and other names formset in `forms.py`.
+- [ ] T005 [US1] The name form and the other names formset in `forms.py`.
 - [ ] T006 [US1] `StepView`, `StepsIndexView`, `NameStepView`, `FinishLaterView` and `urls.py`,
   included in `fairdm/conf/urls.py`. The view tests go green.
 - [ ] T007 [US1] The frame and the name step, ported: `static/onboarding/onboarding.css`,
