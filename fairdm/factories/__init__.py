@@ -48,6 +48,9 @@ Contributors:
     - ContributorFactory - Generic contributor factory
     - ContributorIdentifierFactory - Create contributor identifiers (ORCID, ROR, ...)
 
+Onboarding:
+    - OnboardingFactory - Create the record of a person who has started setting up
+
 Relations:
     - SampleIdentifierFactory - Create sample identifiers
     - SampleRelationFactory - Create sample-to-sample relationships
@@ -106,6 +109,7 @@ from .core import (
     SampleIdentifierFactory,
     SampleRelationFactory,
 )
+from .onboarding import OnboardingFactory
 
 __all__ = [
     "AffiliationFactory",
@@ -122,6 +126,7 @@ __all__ = [
     "MeasurementDescriptionFactory",
     "MeasurementFactory",
     "MeasurementIdentifierFactory",
+    "OnboardingFactory",
     "OrganizationFactory",
     "PersonFactory",
     "ProjectDateFactory",
