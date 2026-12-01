@@ -41,4 +41,11 @@ STEPS = (
         label=_("About you"),
         url_name="onboarding:about",
     ),
+    Step(
+        key="confirm",
+        label=_("Confirm your profile"),
+        url_name="onboarding:confirm",
+        required=True,
+        skippable=False,
+    ),
 )

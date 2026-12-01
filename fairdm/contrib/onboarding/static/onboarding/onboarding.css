@@ -40,4 +40,17 @@
 .ob-preview dt { font-size: .8rem; font-weight: 600; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
 .ob-preview dd { margin: 0 0 .5rem; }
 .ob-preview dd:last-child { margin-bottom: 0; }
+.ob-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; word-break: break-all; }
+.ob-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.ob-summary { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; }
+.ob-summary > div { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--color-base-300); }
+.ob-summary > div:last-child { border-bottom: 0; }
+.ob-summary dt { font-weight: 600; grid-column: 1; }
+.ob-summary dd { margin: 0; grid-column: 1; overflow-wrap: anywhere; }
+.ob-summary .ob-change { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+@media (min-width: 40rem) {
+  .ob-summary > div { grid-template-columns: 12rem 1fr auto; }
+  .ob-summary dt, .ob-summary dd { grid-column: auto; }
+  .ob-summary .ob-change { grid-column: 3; grid-row: 1; }
+}
 [x-cloak] { display: none !important; }

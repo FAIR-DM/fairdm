@@ -25,6 +25,7 @@
     <p>{% trans "As you want it in the citation of every record you're credited on." %}</p>
   </div>
   <form method="post"
+        {% if return_query %}action="{{ return_query }}"{% endif %}
         id="name-form"
         class="ob-stack"
         novalidate

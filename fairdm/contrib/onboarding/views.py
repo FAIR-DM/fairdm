@@ -5,6 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
@@ -19,6 +20,12 @@ LINKS_PREFIX = "links"
 """The prefix of the links' rows in the about step's form."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
+CONFIRM_KEY = "confirm"
+"""The key of the confirm step."""
+RETURN_PARAM = "next"
+"""The query parameter that sends a person back to the confirm step."""
+RETURN_VALUE = "confirm"
+"""The one value of `RETURN_PARAM` that is followed; any other is ignored."""
 
 
 class StepView(LoginRequiredMixin, TemplateView):
@@ -61,16 +68,33 @@ class StepView(LoginRequiredMixin, TemplateView):
             return None
         return reverse(STEPS[index - 1].url_name)
 
-    def next_url(self):
-        """Return the address that opens once the step is saved.
+    def returns_to_confirm(self):
+        """Say whether the step was opened from the confirm step to change a part.
 
         Returns:
-            The address of the next step in `STEPS`, or the home page on the last.
+            True when the query holds `RETURN_PARAM` set to `RETURN_VALUE`.
+        """
+        return self.request.GET.get(RETURN_PARAM) == RETURN_VALUE
+
+    def return_query(self):
+        """Return the query string a step's form posts to, to keep the way back.
+
+        Returns:
+            `?next=confirm` when the step returns to the confirm step, else "".
+        """
+        return f"?{RETURN_PARAM}={RETURN_VALUE}" if self.returns_to_confirm() else ""
+
+    def next_url(self):
+        """Return the address that opens once the step is saved or skipped.
+
+        Returns:
+            The confirm step when the step was opened from it, else the next
+            step in `STEPS`, and the confirm step after the last.
         """
         index = self.position()
-        if index is not None and index + 1 < len(STEPS):
-            return reverse(STEPS[index + 1].url_name)
-        return reverse("home")
+        if self.returns_to_confirm() or index is None or index + 1 >= len(STEPS):
+            return reverse(STEPS[-1].url_name)
+        return reverse(STEPS[index + 1].url_name)
 
     def get_context_data(self, **kwargs):
         """Add the frame's run of steps, numbering, Back and bar choices."""
@@ -84,6 +108,7 @@ class StepView(LoginRequiredMixin, TemplateView):
                 "number": None if index is None else index + 1,
                 "total": len(STEPS),
                 "back_url": self.back_url(),
+                "return_query": self.return_query(),
                 "completed": record.completed is not None,
                 "can_finish_later": record.completed is None and record.has_name,
                 "can_sign_out": record.completed is None and not record.has_name,
@@ -221,6 +246,39 @@ class AboutStepView(StepView):
             person.save(update_fields=["image", "profile", "links"])
             self.record.mark(ABOUT_KEY)
         return redirect(self.next_url())
+
+
+class ConfirmStepView(StepView):
+    """The confirm step: what a visitor to the profile sees, and a way to confirm.
+
+    Opening it needs a name. Confirming is a POST that records the time and
+    changes nothing on the person.
+    """
+
+    step_key = CONFIRM_KEY
+    template_name = "onboarding/welcome/confirm.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Send a person who has no name yet to the name step."""
+        if request.user.is_authenticated:
+            record = Onboarding.objects.start(request.user)
+            if not record.has_name:
+                return redirect(STEPS[0].url_name)
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        """Add the person whose profile is shown."""
+        context = super().get_context_data(**kwargs)
+        context["person"] = self.request.user
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Record that the person confirmed and go to the dashboard."""
+        if self.record.completed is None:
+            self.record.completed = timezone.now()
+            self.record.save(update_fields=["completed"])
+        messages.success(request, _("Thank you. Your profile is set up."))
+        return redirect("home")
 
 
 class FinishLaterView(LoginRequiredMixin, View):

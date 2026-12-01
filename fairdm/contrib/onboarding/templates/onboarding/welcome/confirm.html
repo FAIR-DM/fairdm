@@ -1,0 +1,23 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n %}
+{% block step_title %}{% trans "Confirm" %}{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</span>
+    <h1>{% trans "Confirm your profile" %}</h1>
+    <p>{% trans "This is what everyone sees when you confirm. Change anything from here and you'll come straight back." %}</p>
+  </div>
+
+  <dl class="ob-summary">
+    <div><dt>{% trans "Name" %}</dt><dd>{{ person.name|default:"—" }}</dd><a class="link ob-change" href="{% url 'onboarding:name' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "name" %}</span></a></div>
+    <div><dt>{% trans "Other names" %}</dt><dd>{{ person.alternative_names|join:", "|default:"—" }}</dd><a class="link ob-change" href="{% url 'onboarding:name' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "other names" %}</span></a></div>
+    <div><dt>{% trans "About you" %}</dt><dd>{% if person.profile %}{{ person.profile|truncatewords:40 }}{% elif not person.links %}—{% endif %}{% if person.links %}<div class="ob-small">{% for l in person.links %}<span class="ob-mono">{{ l }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:about' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "about you" %}</span></a></div>
+  </dl>
+
+  <form method="post" class="ob-actions">
+    {% csrf_token %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+    <span class="ob-spacer"></span>
+    <button type="submit" class="btn btn-primary">{% if completed %}{% trans "Save" %}{% else %}{% trans "Confirm" %}{% endif %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+  </form>
+{% endblock step %}

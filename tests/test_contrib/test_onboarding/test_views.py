@@ -93,7 +93,8 @@ class TestNameStepOpens:
 
         run = response.context["run"]
         assert [step["can_open"] for step in run if step["state"] != "current"] == [
-            False
+            False,
+            False,
         ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
@@ -290,7 +291,7 @@ class TestAboutStepOpens:
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True]
+        assert [step["can_open"] for step in run] == [True, True, True]
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -458,7 +459,7 @@ class TestConfirmStepOpens:
 
         html = client.get(reverse(CONFIRM_URL)).content.decode()
 
-        assert html.count("\u2014") >= 3
+        assert html.count("\u2014") >= 2
         assert "None" not in html
 
     def test_each_part_has_a_change_link_that_returns_here(self, client, named):

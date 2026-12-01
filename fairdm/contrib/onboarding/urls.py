@@ -11,4 +11,5 @@ urlpatterns = [
     path("welcome/later/", views.FinishLaterView.as_view(), name="later"),
     path("welcome/name/", views.NameStepView.as_view(), name="name"),
     path("welcome/about-you/", views.AboutStepView.as_view(), name="about"),
+    path("welcome/confirm/", views.ConfirmStepView.as_view(), name="confirm"),
 ]

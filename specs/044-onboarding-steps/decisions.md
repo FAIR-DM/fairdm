@@ -208,3 +208,19 @@ still where the last step goes.
 **ADR:** the name step's next address is read from `STEPS`, so adding a step changes where it
 goes and the number of steps shown.
 
+
+## D19. Group 2 and 3's tests are updated where the confirm step changes what they assert
+
+**Decision.** The about step goes on to the confirm step, not the home page, and the run holds
+three steps, so the name step is 1 of 3, the about step is 2 of 3, and without a name two steps
+after the name step cannot open. Four tests written for a two-step run and updated: the two that
+asserted the home page after saving or skipping the about step, the step numbers, and the
+openable steps of the run.
+
+**Why.** The confirm step is now in `STEPS`, so it is the step after the last one. The rule did
+not change, the answer to it did.
+
+**Revisit if.** A step is added after the confirm step.
+
+**ADR:** the step after the last step of `STEPS` is the confirm step, and the home page is reached
+only by confirming or by Finish later.

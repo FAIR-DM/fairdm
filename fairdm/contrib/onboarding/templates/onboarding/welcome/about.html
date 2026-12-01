@@ -9,6 +9,7 @@
   </div>
   {{ form.media }}
   <form method="post"
+        {% if return_query %}action="{{ return_query }}"{% endif %}
         id="about-form"
         enctype="multipart/form-data"
         class="ob-stack"
