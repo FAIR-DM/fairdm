@@ -92,5 +92,5 @@ behaves as a place.
 
 ### Group 7
 
-- [ ] T022 [US3] The end to end test `tests/test_browser/test_onboarding.py`: name step to the
+- [x] T022 [US3] The end to end test `tests/test_browser/test_onboarding.py`: name step to the
   dashboard, the live preview, the add and remove of rows.
