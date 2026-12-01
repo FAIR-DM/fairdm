@@ -242,7 +242,7 @@ class AffiliationsStepView(StepView):
         return {"here": here, **affiliation_results(self.request.user, query, here)}
 
     def get_context_data(self, **kwargs):
-        """Add the picker, whether the person has an affiliation, and the form's scripts."""
+        """Add the picker, whether the person has an affiliation and the scripts."""
         context = super().get_context_data(**kwargs)
         context.update(self.picker_context())
         context["has_affiliation"] = self.request.user.affiliations.exists()
