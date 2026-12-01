@@ -102,7 +102,7 @@ The exceptions are decided from the route the address resolves to, never from a 
 | `open_url_names` | The URL names that stay open: `set_language` and `javascript-catalog` |
 | `open_url_name_prefixes` | The prefixes of URL names that stay open: `account_` and `socialaccount_`, which are allauth's pages under the account center, such as signing out and confirming an email address |
 
-An address under `STATIC_URL` or `MEDIA_URL` stays open too.
+An address whose view comes from allauth (a module name starting with `allauth.`) stays open too, which covers the ORCID login and the two-factor pages, whose URL names carry no prefix. So does an address under `STATIC_URL` or `MEDIA_URL`.
 
 | Method | What it does |
 |---|---|

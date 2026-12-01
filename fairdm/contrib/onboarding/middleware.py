@@ -16,7 +16,7 @@ class OnboardingMiddleware:
     The account is held when `Onboarding.objects.is_held` says so, and it gets
     its record the first time it is held. The pages a person with no name still
     needs are decided from the route the address resolves to, never from a list
-    of address prefixes: the steps, allauth's pages, the legal pages, the
+    of address prefixes: the steps, every page whose view comes from allauth, the legal pages, the
     administration site, the language switch, the javascript catalogue and the
     API. Static and media files are told apart by their configured prefixes.
 
@@ -100,7 +100,8 @@ class OnboardingMiddleware:
         except Resolver404:
             return True
         return (
-            bool(self.open_namespaces.intersection(match.namespaces))
+            match.func.__module__.startswith("allauth.")
+            or bool(self.open_namespaces.intersection(match.namespaces))
             or match.url_name in self.open_url_names
             or str(match.url_name).startswith(self.open_url_name_prefixes)
         )
