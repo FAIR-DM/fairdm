@@ -1,5 +1,6 @@
 """Integration tests for fairdm.conf configuration checks."""
 
+import asyncio
 import io
 import sys
 from unittest import mock
@@ -505,6 +506,19 @@ class TestParlerLanguagesChecks:
         assert check_parler_languages_subset_of_languages(app_configs=None) == []
 
 
+# A browser test earlier on the worker leaves its event loop running in the thread,
+# and Django refuses a query under a running loop once DJANGO_ALLOW_ASYNC_UNSAFE is
+# unset. The loop is put back after the test.
+@pytest.fixture
+def no_running_loop():
+    loop = asyncio.events._get_running_loop()
+    asyncio.events._set_running_loop(None)
+    try:
+        yield
+    finally:
+        asyncio.events._set_running_loop(loop)
+
+
 # The full check run includes the vocabulary checks, which read the database.
 @pytest.mark.slow
 @pytest.mark.django_db
@@ -538,7 +552,7 @@ class TestCheckCommandIntegration:
         CELERY_TASK_ALWAYS_EAGER=False,
         BACKUP_PUBLIC_KEY=BACKUP_PUBLIC_KEY,
     )
-    def test_check_deploy_passes_with_valid_config(self, monkeypatch):
+    def test_check_deploy_passes_with_valid_config(self, monkeypatch, no_running_loop):
         # The test run sets DJANGO_ALLOW_ASYNC_UNSAFE for the browser tests, and
         # Django's deploy check rejects it, as it should for a deployment.
         monkeypatch.delenv("DJANGO_ALLOW_ASYNC_UNSAFE", raising=False)
