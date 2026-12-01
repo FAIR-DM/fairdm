@@ -224,3 +224,18 @@ not change, the answer to it did.
 
 **ADR:** the step after the last step of `STEPS` is the confirm step, and the home page is reached
 only by confirming or by Finish later.
+
+## D20. The setting-up entry is in the dashboard context only while something is left
+
+**Decision.** `dash["setting_up"]` is added to the dashboard context only when `get_setting_up`
+returns something. `get_setting_up` itself returns `None` for a visitor, a person who never
+started and one who confirmed. The template reads `dash.setting_up`, so a missing key and `None`
+behave the same.
+
+**Why.** An existing test asserts the exact set of keys of `dash`, and a key that is always there
+would have changed it.
+
+**Revisit if.** A portal template needs to tell a missing key from `None`.
+
+**ADR:** the home view leaves `dash["setting_up"]` out of the context when a person has nothing
+left to set up.
