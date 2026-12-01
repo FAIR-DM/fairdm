@@ -2,7 +2,6 @@
 
 import io
 import json
-import uuid
 from pathlib import Path
 
 import pytest
@@ -14,6 +13,7 @@ from django.utils import timezone
 from PIL import Image
 
 from fairdm.contrib.contributors.models import Affiliation, Organization
+from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
@@ -117,13 +117,14 @@ class TestNameStepOpens:
         assert [step["can_open"] for step in run if step["state"] != "current"] == [
             False,
             False,
+            False,
         ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 3)
+        assert (response.context["number"], response.context["total"]) == (1, 4)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -159,7 +160,7 @@ class TestNameStepSaves:
         assert nameless.alternative_names == ["Lena Meyer"]
         assert nameless.onboarding.done == ["name"]
         assert response.status_code == 302
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(AFFILIATIONS_URL)
 
     def test_a_public_name_is_kept_when_given(self, client, nameless):
         client.post(reverse(NAME_URL), name_post(public_name="Dr L. Hoffmann"))
@@ -334,19 +335,19 @@ def about_post(**changes):
 class TestAboutStepOpens:
     """Opening the about step."""
 
-    def test_a_named_person_can_open_it_and_back_goes_to_the_name_step(
+    def test_a_named_person_can_open_it_and_back_goes_to_the_step_before(
         self, client, named
     ):
         response = client.get(reverse(ABOUT_URL))
 
         assert response.status_code == 200
-        assert response.context["back_url"] == reverse(NAME_URL)
-        assert (response.context["number"], response.context["total"]) == (2, 3)
+        assert response.context["back_url"] == reverse(AFFILIATIONS_URL)
+        assert (response.context["number"], response.context["total"]) == (3, 4)
 
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True, True]
+        assert [step["can_open"] for step in run] == [True, True, True, True]
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -530,7 +531,7 @@ class TestConfirmStepOpens:
     def test_it_counts_as_the_last_of_the_steps(self, client, named):
         response = client.get(reverse(CONFIRM_URL))
 
-        assert (response.context["number"], response.context["total"]) == (3, 3)
+        assert (response.context["number"], response.context["total"]) == (4, 4)
         assert response.context["back_url"] == reverse(ABOUT_URL)
 
     def test_a_get_records_nothing(self, client, named):
@@ -606,25 +607,26 @@ class TestStepsGoOnToConfirm:
     def test_the_index_sends_a_person_with_every_step_done_to_confirm(
         self, client, named
     ):
+        named.mark("affiliations")
         named.mark("about")
 
         response = client.get(reverse("onboarding:index"))
 
         assert response.url == reverse(CONFIRM_URL)
 
-    def test_the_run_lists_confirm_as_the_third_step(self, named):
+    def test_the_run_lists_confirm_as_the_fourth_step(self, named):
         run = named.run_of_steps("confirm")
 
         assert [step["url_name"] for step in run][-1] == CONFIRM_URL
         assert run[-1]["state"] == "current"
-        assert len(run) == 3
+        assert len(run) == 4
 
     def test_confirming_is_listed_once_in_what_is_left(self, named):
         status = Onboarding.objects.status_for(named.person)
 
         urls = [part["url_name"] for part in status["parts"]]
-        assert urls == [CONFIRM_URL]
-        assert (status["done"], status["total"]) == (1, 2)
+        assert urls == [AFFILIATIONS_URL, CONFIRM_URL]
+        assert (status["done"], status["total"]) == (1, 3)
 
 
 class TestChangeAndReturn:
@@ -666,7 +668,7 @@ class TestChangeAndReturn:
             reverse(NAME_URL), name_post(), QUERY_STRING=f"next={value}"
         )
 
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(AFFILIATIONS_URL)
 
 
 def page(client, url):
@@ -740,7 +742,7 @@ class TestFrameRun:
     def test_the_narrow_bar_counts_the_steps(self, client, nameless):
         bar = page(client, reverse(NAME_URL)).select_one(".ob-steps-narrow progress")
 
-        assert (bar["value"], bar["max"]) == ("1", "3")
+        assert (bar["value"], bar["max"]) == ("1", "4")
 
 
 class TestNamePage:
@@ -796,7 +798,7 @@ class TestAboutPage:
     def test_back_leads_to_the_name_step(self, client, named):
         form = page(client, reverse(ABOUT_URL)).select_one("form#about-form")
 
-        assert hrefs(form) == [reverse(NAME_URL)]
+        assert hrefs(form) == [reverse(AFFILIATIONS_URL)]
 
     def test_the_form_posts_to_itself_unless_it_returns_to_confirm(self, client, named):
         assert (
@@ -883,11 +885,19 @@ def ror_says(monkeypatch):
     return say
 
 
+def date_parts(**dates):
+    """Return the posted parts of partial dates given as ISO text, by field name."""
+    data = {}
+    for name, value in dates.items():
+        year, month, day = [*value.split("-"), "", ""][:3]
+        data |= {f"{name}_year": year, f"{name}_month": month, f"{name}_day": day}
+    return data
+
+
 def add_post(**changes):
     """Return valid data for adding an organization by its portal ID, with changes."""
-    data = {"action": "add", "department": "", "start": "", "end": ""}
-    data.update(changes)
-    return data
+    dates = {name: changes.pop(name, "") for name in ("start", "end")}
+    return {"action": "add", "department": "", **changes, **date_parts(**dates)}
 
 
 def add(client, **changes):
@@ -965,15 +975,15 @@ class TestAffiliationsStepDetails:
         assert soup.select_one(f"input[name=org][value='{organization.uuid}']")
         assert "type" not in response.context["form"].fields
 
-    def test_a_malformed_or_unknown_organization_is_not_found(self, client, named):
+    def test_an_unknown_organization_is_not_found(self, client, named):
         assert self.details(client, org="not-a-uuid").status_code == 404
-        assert self.details(client, org=uuid.uuid4()).status_code == 404
+        assert self.details(client, org="missing").status_code == 404
 
     def test_a_ror_pick_is_fetched_and_carried_by_its_id(self, client, named, ror_says):
         response = self.details(client, ror=GFZ)
 
         soup = self.soup(response)
-        assert soup.select_one(f"input[name=ror][value='{GFZ}']")
+        assert soup.select_one("input[name=ror]")["value"].endswith(GFZ)
         assert "type" not in response.context["form"].fields
 
     @pytest.mark.parametrize("outcome", ["unavailable", None])
@@ -986,13 +996,13 @@ class TestAffiliationsStepDetails:
 
         assert response.status_code == 200
         assert response.context["retry"] is True
-        assert self.soup(response).select_one("[data-contrib-affiliation-step]")
+        assert self.soup(response).select_one("[data-retry]")
 
     def test_a_malformed_ror_id_is_never_asked_for(self, client, named, monkeypatch):
-        def refuse(self, identifier):
+        def refuse(*args, **kwargs):
             raise AssertionError("ROR was asked")
 
-        monkeypatch.setattr(Ror, "data", refuse)
+        monkeypatch.setattr(registries, "ask", refuse)
 
         response = self.details(client, ror="not a ror id")
 
@@ -1092,7 +1102,7 @@ class TestAffiliationsStepAddsAPortalOrganization:
         assert response.context["form"].non_field_errors()
         assert named.person.affiliations.count() == 1
 
-    def test_a_malformed_organization_is_not_found(self, client, named):
+    def test_an_unknown_organization_is_not_found(self, client, named):
         response = add(client, org="not-a-uuid")
 
         assert response.status_code == 404

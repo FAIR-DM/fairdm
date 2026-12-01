@@ -236,12 +236,21 @@ class TestAboutForm:
         assert list(AboutForm().fields) == ["image", "profile"]
 
 
+def date_parts(**dates):
+    """Return the posted parts of partial dates given as ISO text, by field name."""
+    data = {}
+    for name, value in dates.items():
+        year, month, day = [*value.split("-"), "", ""][:3]
+        data |= {f"{name}_year": year, f"{name}_month": month, f"{name}_day": day}
+    return data
+
+
 class TestAffiliationDetailsFormDates:
     """The dates may not be in the future, and Until may not precede Since."""
 
     @staticmethod
-    def form(**changes):
-        return AffiliationDetailsForm(changes, new_org=False, first=False)
+    def form(**dates):
+        return AffiliationDetailsForm(date_parts(**dates), new_org=False, first=False)
 
     @pytest.mark.parametrize("field", ["start", "end"])
     def test_a_year_that_has_not_come_is_refused(self, field):

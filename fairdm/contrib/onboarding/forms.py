@@ -5,9 +5,12 @@ from crispy_forms.layout import Div, Field, Layout
 from django import forms
 from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from mvp_forms.widgets import CharactersLeftTextarea, ImageInput
+from mvp_forms.fields import PartialDateField
+from mvp_forms.widgets import CharactersLeftTextarea, ImageInput, PartialDateInput
 
+from fairdm.contrib.contributors.choices import OrganizationType
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
 
@@ -348,3 +351,75 @@ def link_formset_class(count):
         max_num=max(MAX_LINKS, count),
         validate_max=True,
     )
+
+
+class AffiliationDetailsForm(forms.Form):
+    """The details of one place the person works.
+
+    A department or group, when the person started and stopped, and whether it is
+    their primary organization. An organization added by name also asks its type and
+    city. The dates are partial, as ORCID's are, and may not be in the future.
+
+    Args:
+        *args: Passed to `Form`.
+        new_org: Whether the organization is added by name, which asks its type and
+            city.
+        first: Whether the person has no current affiliation, which leaves out the
+            question of the primary organization.
+        **kwargs: Passed to `Form`.
+    """
+
+    type = forms.ChoiceField(
+        label=_("Type"),
+        choices=OrganizationType.choices,
+        initial=OrganizationType.OTHER,
+    )
+    city = forms.CharField(label=_("City"), max_length=255, required=False)
+    department = forms.CharField(
+        label=_("Department or group"),
+        max_length=255,
+        required=False,
+        help_text=_("For example, the section or group you work in."),
+        widget=forms.TextInput(attrs={"placeholder": _("Section 4.3, Geochemistry")}),
+    )
+    start = PartialDateField(
+        label=_("Since"),
+        required=False,
+        widget=PartialDateInput,
+        help_text=_("A year is enough. Add the month and day if you know them."),
+    )
+    end = PartialDateField(
+        label=_("Until"),
+        required=False,
+        widget=PartialDateInput,
+        help_text=_("Leave empty if you still work there."),
+    )
+    main = forms.BooleanField(
+        label=_("Make it my primary organization"), required=False
+    )
+
+    def __init__(self, *args, new_org=False, first=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        today = timezone.localdate()
+        for name in ("start", "end"):
+            self.fields[name].max_value = self.fields[name].limit("max_value", today)
+        if not new_org:
+            del self.fields["type"], self.fields["city"]
+        if first:
+            del self.fields["main"]
+
+    def clean(self):
+        """Refuse an Until that is before Since, at the precision of each date.
+
+        Returns:
+            The cleaned data.
+        """
+        cleaned = super().clean()
+        start, end = cleaned.get("start"), cleaned.get("end")
+        if (
+            start
+            and end
+            and PartialDateField.span(end)[1] < PartialDateField.span(start)[0]
+        ):
+            self.add_error("end", _("This is before the date you started."))
+        return cleaned

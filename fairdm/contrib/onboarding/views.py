@@ -2,22 +2,40 @@
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import SuspiciousOperation
 from django.db import transaction
-from django.shortcuts import redirect
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
-from .forms import AboutForm, NameForm, OtherNameFormSet, link_formset_class
+from fairdm.contrib.contributors.models import Organization
+from fairdm.contrib.contributors.services.affiliating import (
+    Affiliating,
+    AffiliationRefused,
+)
+from fairdm.contrib.contributors.services.registries import RegistryUnavailable, Ror
+
+from .forms import (
+    AboutForm,
+    AffiliationDetailsForm,
+    NameForm,
+    OtherNameFormSet,
+    link_formset_class,
+)
 from .models import NAME_KEY, Onboarding
+from .picker import affiliation_results
 from .steps import STEPS
 
 OTHER_NAMES_PREFIX = "others"
 """The prefix of the other names' rows in the name step's form."""
 LINKS_PREFIX = "links"
 """The prefix of the links' rows in the about step's form."""
+AFFILIATIONS_KEY = "affiliations"
+"""The key of the where you work step."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -187,6 +205,233 @@ class NameStepView(StepView):
             self.record.save(update_fields=["single_name"])
             self.record.mark(NAME_KEY)
         return redirect(self.next_url())
+
+
+class AffiliationsStepView(StepView):
+    """The where you work step: the person picks an organization and says what they do.
+
+    The page draws the organization picker. The parts of the picker (``stage`` of
+    ``results``, ``search`` and ``details``) are returned alone for htmx to swap in.
+    Opening the step needs a name.
+    """
+
+    step_key = AFFILIATIONS_KEY
+    needs_name = True
+    template_name = "onboarding/welcome/affiliations.html"
+    results_template = "cotton/contributor/tab/affiliation_results.html"
+    search_template = "cotton/onboarding/affiliation_search.html"
+    details_template = "cotton/onboarding/affiliation_details.html"
+
+    def here(self):
+        """Return the address of the step that the picker's addresses extend.
+
+        Returns:
+            The step's path with a query in it, keeping the way back to the confirm
+            step.
+        """
+        return self.request.path + (self.return_query() or "?x=1")
+
+    def picker_context(self):
+        """Return what the picker's search and results read.
+
+        Returns:
+            The results for what was typed, and the address ``here``.
+        """
+        here = self.here()
+        query = self.request.GET.get("aq", "")
+        return {"here": here, **affiliation_results(self.request.user, query, here)}
+
+    def get_context_data(self, **kwargs):
+        """Add the picker and the scripts of the details form it swaps in."""
+        context = super().get_context_data(**kwargs)
+        context.update(self.picker_context())
+        context["details_media"] = AffiliationDetailsForm().media
+        return context
+
+    def get(self, request, *args, **kwargs):
+        """Draw the page, or one part of the picker when ``stage`` names it."""
+        stage = request.GET.get("stage", "")
+        if stage == "results":
+            return render(request, self.results_template, self.picker_context())
+        if stage == "search":
+            return render(request, self.search_template, self.picker_context())
+        if stage == "details":
+            return self.details(request.GET)
+        return super().get(request, *args, **kwargs)
+
+    def retry(self):
+        """Return the picker again with the request to try again, for a ROR failure.
+
+        Returns:
+            The search component, which shows the request when ``retry`` is set.
+        """
+        context = {**self.picker_context(), "retry": True}
+        return render(self.request, self.search_template, context)
+
+    def ror_record(self, identifier):
+        """Fetch the ROR record of an ID, which is always checked and never trusted.
+
+        Args:
+            identifier: The ROR ID given in the request.
+
+        Returns:
+            The record, or None when the ID is malformed, ROR has no such record or
+            ROR could not be asked.
+        """
+        try:
+            return Ror().fetch(identifier)
+        except RegistryUnavailable:
+            return None
+
+    def pick(self, data):
+        """Read which organization is picked from a query or a posted form.
+
+        Args:
+            data: The query or the posted data.
+
+        Returns:
+            ``(organization, record, name)``. One is set: a portal organization, a ROR
+            record, or the name of an organization to add. ``record`` is None for a
+            ROR pick that could not be fetched, with ``ror`` set in ``data``.
+
+        Raises:
+            Http404: The portal has no organization with the ID.
+            SuspiciousOperation: Nothing is picked.
+        """
+        if data.get("org"):
+            return get_object_or_404(Organization, uuid=data["org"]), None, ""
+        if data.get("ror"):
+            return None, self.ror_record(data["ror"]), ""
+        name = data.get("org_name", "").strip()
+        if not name:
+            raise SuspiciousOperation("No organization is picked.")
+        return None, None, name
+
+    def form_for(self, data=None, *, new_org, initial=None):
+        """Return the details form for the person.
+
+        Args:
+            data: The posted data, or None.
+            new_org: Whether the organization is added by name.
+            initial: The values the form starts with.
+
+        Returns:
+            The form.
+        """
+        first = not self.request.user.affiliations.current().exists()
+        return AffiliationDetailsForm(
+            data, new_org=new_org, first=first, initial=initial
+        )
+
+    def details(self, data, form=None):
+        """Return the details of the picked organization, for htmx to swap in.
+
+        Args:
+            data: The query or the posted data that holds the pick.
+            form: The form to show, or None to start one from the query's start, end
+                and department.
+
+        Returns:
+            The details component, or the picker again for a ROR pick that could not
+            be fetched.
+        """
+        organization, record, name = self.pick(data)
+        if not (organization or name or record):
+            return self.retry()
+        if form is None:
+            form = self.form_for(
+                new_org=bool(name),
+                initial={k: data.get(k, "") for k in ("start", "end", "department")},
+            )
+        shown = name or (record or {}).get("name", "")
+        context = {
+            "organization": organization,
+            "record": record,
+            "name": name,
+            "form": form,
+            "initials": Organization(name=shown).get_initials()[:3],
+            "foot": {
+                "back": self.here() + "&stage=search",
+                "submit": _("Add"),
+                "icon": "plus",
+                "form": "ob-affiliation-add",
+            },
+        }
+        return render(self.request, self.details_template, context)
+
+    def post(self, request, *args, **kwargs):
+        """Add an organization, or go on to the next step."""
+        action = request.POST.get("action")
+        if action == "add":
+            return self.add(request.POST)
+        if action == "continue":
+            self.record.mark(AFFILIATIONS_KEY)
+            return redirect(self.next_url())
+        return redirect(request.get_full_path())
+
+    def add(self, data):
+        """Add the picked organization to the person's affiliations.
+
+        Args:
+            data: The posted data.
+
+        Returns:
+            An empty response that sends htmx back to the step, or the details with
+            what was entered and the reason it was refused.
+        """
+        organization, record, name = self.pick(data)
+        if not (organization or name or record):
+            return self.retry()
+        form = self.form_for(data, new_org=bool(name))
+        if not form.is_valid():
+            return self.details(data, form)
+        try:
+            organization = self.affiliate(form, organization, record, name)
+        except RegistryUnavailable:
+            return self.retry()
+        except AffiliationRefused as refusal:
+            form.add_error("end" if name else None, str(refusal))
+            return self.details(data, form)
+        messages.success(
+            self.request,
+            _("Added %(organization)s.") % {"organization": organization},
+        )
+        response = HttpResponse()
+        response["HX-Redirect"] = self.request.path + self.return_query()
+        return response
+
+    def affiliate(self, form, organization, record, name):
+        """Make the person's affiliation from a valid form.
+
+        Args:
+            form: The valid details form.
+            organization: The portal organization picked, or None.
+            record: The ROR record picked, or None.
+            name: The name of the organization to add, or an empty string.
+
+        Returns:
+            The organization the person is now affiliated with.
+
+        Raises:
+            AffiliationRefused: The affiliation is not allowed.
+            RegistryUnavailable: The ROR record could not be used.
+        """
+        data = form.cleaned_data
+        details = {
+            "department": data["department"],
+            "start": data["start"],
+            "end": data["end"],
+            "primary": data.get("main", False),
+        }
+        affiliating = Affiliating(self.request.user)
+        if name:
+            return affiliating.create_organization(
+                name, data["type"], data["city"], **details
+            )
+        with transaction.atomic():
+            organization = organization or Ror().profile(record)
+            affiliating.affiliate(organization, **details)
+        return organization
 
 
 class AboutStepView(StepView):

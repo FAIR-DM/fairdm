@@ -26,13 +26,13 @@ The agreed order of all six steps is:
 | Order | `key` | Label | Delivered by |
 |---|---|---|---|
 | 1 | `name` | Your name | This app |
-| 2 | `affiliations` | Where you work | The organisations feature |
+| 2 | `affiliations` | Where you work | This app |
 | 3 | `identifiers` | Personal identifiers | The identifiers feature |
 | 4 | `is_this_you` | Is this you? | The profile-claiming feature |
 | 5 | `about` | About you | This app |
 | 6 | `confirm` | Confirm your profile | This app |
 
-`STEPS` holds only the steps whose views are installed. It holds `name`, `about` and `confirm`, so the frame shows three steps and `confirm` is step 3. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+`STEPS` holds only the steps whose views are installed. It holds `name`, `affiliations`, `about` and `confirm`, so the frame shows four steps and `confirm` is step 4. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
 
 ## Onboarding
 
@@ -71,13 +71,15 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back, the query the form posts to and the address the step goes on to. `next_url()` is the confirm step when the step was opened with `?next=confirm`, otherwise the next step in `STEPS`, and the confirm step after the last |
 | `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done, which is the confirm step once every other step is done |
 | `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
-| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the name step |
+| `AffiliationsStepView` | `/welcome/where-you-work/`. Opens only for a person with a name. A GET draws the organization picker. `stage=results`, `stage=search` and `stage=details` return the picker's parts alone for htmx, the last for the organization picked by `org` (a portal organization's ID), `ror` (a ROR ID, always fetched from ROR) or `org_name` (a new organization), with `start`, `end` and `department` starting the form. A POST with `action=add` validates `AffiliationDetailsForm` and makes the affiliation through `Affiliating`, then sends htmx back to the step. A refused form is returned with what was entered. A ROR pick ROR cannot answer adds nothing and shows the picker with a request to try again. A POST with `action=continue` records the step and goes on. Back goes to the name step |
+| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the where you work step |
 | `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
 | `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
 | `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string. It allows ten rows and refuses a post of more |
 | `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
+| `AffiliationDetailsForm` | The details of one place the person works: department, Since and Until (partial dates that may not be in the future, Until not before Since at each date's precision) and whether it is the primary organization, which is left out for a person with no current affiliation. An organization added by name also asks its type and city |
 | `AboutForm` | A model form on `Person` with the profile image and the biography (up to 1500 characters) |
 | `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |
 | `BaseLinkFormSet` | The rows of `LinkForm`. `links()` returns the address of every row that is kept and not empty |

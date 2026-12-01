@@ -129,17 +129,21 @@ class TestOnboardingManagerStatusFor:
 
         assert [part["url_name"] for part in status["parts"]] == [
             "onboarding:name",
+            "onboarding:affiliations",
             "onboarding:confirm",
         ]
-        assert (status["done"], status["total"]) == (0, 2)
+        assert (status["done"], status["total"]) == (0, 3)
 
     def test_once_the_name_is_done_only_confirming_is_left(self, onboarding):
         onboarding.mark("name")
 
         status = Onboarding.objects.status_for(onboarding.person)
 
-        assert [part["url_name"] for part in status["parts"]] == ["onboarding:confirm"]
-        assert (status["done"], status["total"]) == (1, 2)
+        assert [part["url_name"] for part in status["parts"]] == [
+            "onboarding:affiliations",
+            "onboarding:confirm",
+        ]
+        assert (status["done"], status["total"]) == (1, 3)
 
     def test_a_skipped_citable_step_is_still_listed_as_left(
         self, onboarding, monkeypatch
@@ -154,10 +158,11 @@ class TestOnboardingManagerStatusFor:
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
+            "onboarding:affiliations",
             "onboarding:about",
             "onboarding:confirm",
         ]
-        assert (status["done"], status["total"]) == (1, 3)
+        assert (status["done"], status["total"]) == (1, 4)
 
 
 class TestOnboardingFactory:

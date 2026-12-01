@@ -56,25 +56,57 @@ class Affiliating:
                 return True
         return False
 
-    def create_organization(self, name, kind, city):
+    def create_organization(
+        self,
+        name,
+        kind,
+        city,
+        *,
+        department="",
+        start="",
+        end="",
+        primary=False,
+    ):
         """Make an organization the portal does not hold, with the person as its owner.
 
         The organization and the owner's affiliation are made together or not at all.
+        The affiliation takes the department, the start date and the primary rules of
+        ``affiliate``.
 
         Args:
             name: The organization's name.
             kind: One of the organization types.
             city: The city it is in.
+            department: The department or group there, empty for none.
+            start: When the person began, as ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``,
+                empty for unknown.
+            end: When the person left. It has to be empty: an ended owner affiliation
+                gives no ownership.
+            primary: Whether to make it the person's primary affiliation.
 
         Returns:
             The new organization.
+
+        Raises:
+            AffiliationRefused: ``end`` is given. Nothing is made.
         """
+        if end:
+            raise AffiliationRefused(
+                _(
+                    "You cannot have left an organization you have just added. "
+                    "Leave Until empty."
+                )
+            )
         with transaction.atomic():
+            first = not self.person.affiliations.current().exists()
             organization = Organization.objects.create(name=name, type=kind, city=city)
             Affiliation.objects.create(
                 person=self.person,
                 organization=organization,
                 type=Affiliation.MembershipType.OWNER,
+                department=department,
+                start_date=start or None,
+                is_primary=primary or first,
             )
         return organization
 

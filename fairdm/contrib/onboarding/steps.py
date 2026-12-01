@@ -37,6 +37,13 @@ STEPS = (
         citable=True,
     ),
     Step(
+        key="affiliations",
+        label=_("Where you work"),
+        url_name="onboarding:affiliations",
+        skippable=False,
+        citable=True,
+    ),
+    Step(
         key="about",
         label=_("About you"),
         url_name="onboarding:about",
