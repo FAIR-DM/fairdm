@@ -42,9 +42,13 @@ ABOUT_KEY = "about"
 CONFIRM_KEY = "confirm"
 """The key of the confirm step."""
 RETURN_PARAM = "next"
-"""The query parameter that sends a person back to the confirm step."""
-RETURN_VALUE = "confirm"
-"""The one value of `RETURN_PARAM` that is followed; any other is ignored."""
+"""The query parameter that sends a person back to where they came from."""
+RETURN_VALUES = ("confirm", "profile")
+"""The values of `RETURN_PARAM` that are followed; any other is ignored.
+
+`confirm` returns to the confirm step and `profile` to the person's editing page.
+They are compared with the query, never used as an address.
+"""
 
 
 class StepView(LoginRequiredMixin, TemplateView):
@@ -84,38 +88,44 @@ class StepView(LoginRequiredMixin, TemplateView):
         """Return the address of the step before this one.
 
         Returns:
-            The address, or None on the first step.
+            The address, keeping the way back, or None on the first step.
         """
         index = self.position()
         if not index:
             return None
-        return reverse(STEPS[index - 1].url_name)
+        return reverse(STEPS[index - 1].url_name) + self.return_query()
 
-    def returns_to_confirm(self):
-        """Say whether the step was opened from the confirm step to change a part.
+    def return_value(self):
+        """Return where the step was opened from, when it is somewhere to return to.
 
         Returns:
-            True when the query holds `RETURN_PARAM` set to `RETURN_VALUE`.
+            `confirm` or `profile` when the query holds it, else None.
         """
-        return self.request.GET.get(RETURN_PARAM) == RETURN_VALUE
+        value = self.request.GET.get(RETURN_PARAM)
+        return value if value in RETURN_VALUES else None
 
     def return_query(self):
         """Return the query string a step's form posts to, to keep the way back.
 
         Returns:
-            `?next=confirm` when the step returns to the confirm step, else "".
+            `?next=confirm` or `?next=profile` when the step has a way back, else "".
         """
-        return f"?{RETURN_PARAM}={RETURN_VALUE}" if self.returns_to_confirm() else ""
+        value = self.return_value()
+        return f"?{RETURN_PARAM}={value}" if value else ""
 
     def next_url(self):
         """Return the address that opens once the step is saved or skipped.
 
         Returns:
-            The confirm step when the step was opened from it, else the next
-            step in `STEPS`, and the confirm step after the last.
+            The editing page when the step was opened from it, the confirm step
+            when it was opened from there, else the next step in `STEPS`, and the
+            confirm step after the last.
         """
+        value = self.return_value()
+        if value == "profile":
+            return self.request.user.get_update_url()
         index = self.position()
-        if self.returns_to_confirm() or index is None or index + 1 >= len(STEPS):
+        if value or index is None or index + 1 >= len(STEPS):
             return reverse(STEPS[-1].url_name)
         return reverse(STEPS[index + 1].url_name)
 
@@ -223,6 +233,17 @@ class AffiliationsStepView(StepView):
     search_template = "cotton/onboarding/affiliation_search.html"
     details_template = "cotton/onboarding/affiliation_details.html"
     changes = {"primary": "make_primary", "ended": "end", "remove": "remove"}
+
+    def next_url(self):
+        """Return the editing page for a person who has finished setting up.
+
+        Returns:
+            The editing page when the person confirmed before, else the address
+            the frame gives.
+        """
+        if self.record.completed is not None:
+            return self.request.user.get_update_url()
+        return super().next_url()
 
     def here(self):
         """Return the address of the step that the picker's addresses extend.
@@ -588,9 +609,14 @@ class ConfirmStepView(StepView):
     template_name = "onboarding/welcome/confirm.html"
 
     def get_context_data(self, **kwargs):
-        """Add the person whose profile is shown."""
+        """Add the person whose profile is shown and their current organizations."""
         context = super().get_context_data(**kwargs)
         context["person"] = self.request.user
+        context["organizations"] = (
+            self.request.user.affiliations.filter(end_date__isnull=True)
+            .select_related("organization")
+            .order_by("-is_primary", "organization__name")
+        )
         return context
 
     def post(self, request, *args, **kwargs):

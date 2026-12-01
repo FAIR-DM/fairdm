@@ -11,6 +11,13 @@
   <dl class="ob-summary">
     <div><dt>{% trans "Name" %}</dt><dd>{{ person.name|default:"—" }}</dd><a class="link ob-change" href="{% url 'onboarding:name' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "name" %}</span></a></div>
     <div><dt>{% trans "Other names" %}</dt><dd>{{ person.alternative_names|join:", "|default:"—" }}</dd><a class="link ob-change" href="{% url 'onboarding:name' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "other names" %}</span></a></div>
+    <div><dt>{% trans "Where you work" %}</dt><dd>
+      {% for a in organizations %}
+        <div data-organization>{{ a.organization.name }}{% if a.is_primary and organizations|length > 1 %} <span data-primary><c-badge size="xs" variant="primary" soft text="{% trans 'Main' %}" /></span>{% endif %}</div>
+      {% empty %}
+        {% if record.independent %}{% trans "Not working at an organization" %}{% else %}—{% endif %}
+      {% endfor %}
+    </dd><a class="link ob-change" href="{% url 'onboarding:affiliations' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "where you work" %}</span></a></div>
     <div><dt>{% trans "About you" %}</dt><dd>{% if person.profile %}{{ person.profile|truncatewords:40 }}{% elif not person.links %}—{% endif %}{% if person.links %}<div class="ob-small">{% for l in person.links %}<span class="ob-mono">{{ l }}</span>{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}</dd><a class="link ob-change" href="{% url 'onboarding:about' %}?next=confirm">{% trans "Change" %}<span class="ob-sr"> {% trans "about you" %}</span></a></div>
   </dl>
 

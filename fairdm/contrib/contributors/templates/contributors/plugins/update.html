@@ -7,8 +7,9 @@
 {% endcomment %}
 {% block before_form %}
   {% if is_own_profile %}
+    {% url 'onboarding:affiliations' as affiliations_url %}
     <c-alert variant="info" icon="info" soft>
-      <span>{% blocktranslate %}Your email address, password and connected sign-ins are managed in your <a href="{{ account_centre_url }}" class="link">account centre</a>.{% endblocktranslate %}</span>
+      <span>{% blocktranslate %}Your email address, password and connected sign-ins are managed in your <a href="{{ account_centre_url }}" class="link">account centre</a>. The organizations you work at are managed in <a href="{{ affiliations_url }}?next=profile" class="link">the where you work step</a>.{% endblocktranslate %}</span>
     </c-alert>
   {% endif %}
 {% endblock before_form %}
