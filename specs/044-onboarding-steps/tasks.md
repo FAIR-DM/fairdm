@@ -71,17 +71,17 @@ Starts after Phase 1 has converged: both phases write the dashboard template, `g
 
 ### Group 6
 
-- [ ] T018 [US2] Tests, with the new place's cases in `test_dashboard_places.py` (a portal that
+- [x] T018 [US2] Tests, with the new place's cases in `test_dashboard_places.py` (a portal that
   fills it, empties it, keeps the panel with `{{ block.super }}` inside one element, and the page
   that already fills `getting_started`): `status_for` in `test_models.py`, `TestDashboard.get_setting_up` in
   `tests/test_views/test_generic.py` and the panel tests in `tests/test_templates/test_dashboard.py`.
   They fail because the code does not exist.
-- [ ] T019 [US2] `FairDMHomeView.get_setting_up` and the `dash["setting_up"]`
+- [x] T019 [US2] `FairDMHomeView.get_setting_up` and the `dash["setting_up"]`
   entry.
-- [ ] T020 [US2] The component `c-dashboard.setting-up`, the block `dashboard.setting_up` in
+- [x] T020 [US2] The component `c-dashboard.setting-up`, the block `dashboard.setting_up` in
   `fairdm/templates/fairdm/dashboard.html` and the grid rules in `fairdm.css`. The tests go
   green, and the existing places tests pass.
-- [ ] T021 [US2] Documentation: `dashboard-page.md`, the dashboard how-to, the user page on the
+- [x] T021 [US2] Documentation: `dashboard-page.md`, the dashboard how-to, the user page on the
   home screen, FS-043's FR-013 list and the `CHANGELOG.md` entry.
 
 ## Phase 3: User Story 3 — A portal developer replaces or removes the setting-up panel (P3)

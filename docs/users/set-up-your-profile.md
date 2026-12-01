@@ -48,6 +48,10 @@ Once you have given your name, **Finish later** is offered in the top right of e
 
 Before you have given your name there is no **Finish later**. **Sign out** is offered in its place.
 
+## Pick up from the home page
+
+If you have given your name and not yet confirmed your profile, a panel on the home page, **Finish setting up your profile**, shows a bar of how many parts are done and a link to each part that is left. On a wide screen it sits at the top of the right-hand column, and on a narrow screen it comes first on the page. Select a link to go straight to that part. Once you confirm your profile the panel is gone.
+
 ## If you have no name yet
 
 While you have no name, opening any page of the portal takes you to the name step. Give your name and select **Continue** to use the portal. If you had a name stored but have not saved the name step since you started setting up, the step opens with your name filled in and needs one **Continue**.
