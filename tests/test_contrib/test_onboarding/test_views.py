@@ -1344,3 +1344,188 @@ class TestAffiliationsStepContinues:
 
         assert response.url == reverse(NAME_URL)
         assert not nameless.affiliations.exists()
+
+
+def action_values(response):
+    """Return the values of the actions the page offers, in page order."""
+    soup = BeautifulSoup(response.content, "html.parser")
+    return [
+        button["value"]
+        for button in soup.select("button[form=ob-affiliation-actions][name=action]")
+    ]
+
+
+def act(client, action, affiliation, query=""):
+    """Post one of the list's actions on an affiliation."""
+    return client.post(
+        reverse(AFFILIATIONS_URL) + query, {"action": f"{action}:{affiliation.pk}"}
+    )
+
+
+class TestAffiliationsStepLists:
+    def test_the_rows_are_primary_first_then_current_then_ended_by_name(
+        self, client, named
+    ):
+        person = named.person
+        ended = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Aaa ended"),
+            end_date="2021",
+        )
+        other = AffiliationFactory(
+            person=person, organization=OrganizationFactory(name="Zzz current")
+        )
+        pending = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Bbb pending"),
+            type=Affiliation.MembershipType.PENDING,
+        )
+        primary = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Mmm primary"),
+            is_primary=True,
+        )
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        rows = [a.pk for a in response.context["affiliations"]]
+        assert rows == [primary.pk, pending.pk, other.pk, ended.pk]
+
+    def test_the_list_holds_only_the_persons_own(self, client, named):
+        AffiliationFactory()
+        mine = AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert [a.pk for a in response.context["affiliations"]] == [mine.pk]
+
+    def test_a_current_affiliation_that_is_not_primary_offers_all_three(
+        self, client, named
+    ):
+        AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert f"primary:{other.pk}" in action_values(response)
+        assert f"ended:{other.pk}" in action_values(response)
+        assert f"remove:{other.pk}" in action_values(response)
+
+    def test_the_primary_offers_end_and_remove_but_not_make_primary(
+        self, client, named
+    ):
+        primary = AffiliationFactory(person=named.person, is_primary=True)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert action_values(response) == [
+            f"ended:{primary.pk}",
+            f"remove:{primary.pk}",
+        ]
+
+    def test_an_ended_affiliation_offers_only_remove(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2021")
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert action_values(response) == [f"remove:{ended.pk}"]
+
+    def test_the_primary_is_marked_and_no_other_row_is(self, client, named):
+        AffiliationFactory(person=named.person, is_primary=True)
+        AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        assert len(soup.select("[data-primary-affiliation]")) == 1
+
+    def test_the_section_leads_the_search_with_add_another_only_with_rows(
+        self, client, named
+    ):
+        empty = client.get(reverse(AFFILIATIONS_URL))
+        AffiliationFactory(person=named.person)
+        listed = client.get(reverse(AFFILIATIONS_URL))
+
+        assert not BeautifulSoup(empty.content, "html.parser").select(
+            "#ob-affiliation-actions"
+        )
+        assert BeautifulSoup(listed.content, "html.parser").select(
+            "#ob-affiliation-actions"
+        )
+
+
+class TestAffiliationsStepActions:
+    def test_make_primary_moves_the_mark_and_keeps_the_way_back(self, client, named):
+        old = AffiliationFactory(person=named.person, is_primary=True)
+        new = AffiliationFactory(person=named.person)
+
+        response = act(client, "primary", new, "?next=confirm")
+
+        assert response.status_code == 302
+        assert response.url == reverse(AFFILIATIONS_URL) + "?next=confirm"
+        old.refresh_from_db()
+        new.refresh_from_db()
+        assert (old.is_primary, new.is_primary) == (False, True)
+
+    def test_end_records_the_current_year_and_leaves_none_primary(self, client, named):
+        primary = AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person)
+
+        act(client, "ended", primary)
+
+        primary.refresh_from_db()
+        other.refresh_from_db()
+        assert primary.end_date == str(timezone.now().year)
+        assert primary.is_primary is False
+        assert other.is_primary is False
+
+    def test_remove_deletes_the_affiliation_and_keeps_the_organization(
+        self, client, named
+    ):
+        affiliation = AffiliationFactory(person=named.person)
+
+        act(client, "remove", affiliation)
+
+        assert not Affiliation.objects.filter(pk=affiliation.pk).exists()
+        assert Organization.objects.filter(pk=affiliation.organization.pk).exists()
+
+    @pytest.mark.parametrize("action", ["ended", "remove"])
+    def test_an_owner_is_refused_with_a_message_and_nothing_changes(
+        self, client, named, action
+    ):
+        owner = AffiliationFactory(
+            person=named.person, type=Affiliation.MembershipType.OWNER
+        )
+
+        response = act(client, action, owner)
+
+        assert response.status_code == 302
+        owner.refresh_from_db()
+        assert owner.end_date is None
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["error"]
+
+    def test_an_ended_affiliation_cannot_be_made_primary(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2021")
+
+        response = act(client, "primary", ended)
+
+        ended.refresh_from_db()
+        assert ended.is_primary is False
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["error"]
+
+    @pytest.mark.parametrize("action", ["primary", "ended", "remove"])
+    def test_another_persons_affiliation_is_not_found_and_unchanged(
+        self, client, named, action
+    ):
+        theirs = AffiliationFactory()
+
+        response = act(client, action, theirs)
+
+        assert response.status_code == 404
+        theirs.refresh_from_db()
+        assert (theirs.end_date, theirs.is_primary) == (None, False)
+
+    def test_a_pk_that_is_not_a_number_is_not_found(self, client, named):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "remove:x"})
+
+        assert response.status_code == 404
