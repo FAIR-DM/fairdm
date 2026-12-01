@@ -7,11 +7,11 @@ class OnboardingConfig(AppConfig):
     verbose_name = "Signing up"
 
     def ready(self):
-        from . import menus, signals  # noqa: F401
-
         # FAKED: allauth's test provider stands in for ORCID on the dev server, so its button
         # on allauth's sign-in and sign-up pages says ORCID.
         from django.conf import settings
+
+        from . import menus, signals  # noqa: F401
 
         if "allauth.socialaccount.providers.dummy" in settings.INSTALLED_APPS:
             from allauth.socialaccount.providers.dummy.provider import DummyProvider

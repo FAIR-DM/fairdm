@@ -34,7 +34,7 @@ def onboarding_tasks(person):
     if not left and not pending:
         return None
     return {
-        "tasks": tasks,
+        "left": left,
         "done": len(tasks) - len(left),
         "total": len(tasks),
         "pending": pending,

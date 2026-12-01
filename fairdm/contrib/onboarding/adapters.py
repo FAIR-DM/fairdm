@@ -8,7 +8,9 @@ and which profile already in the portal a sign-up becomes.
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from django.urls import reverse
 
-from fairdm.contrib.contributors.adapters import AccountAdapter as ContributorAccountAdapter
+from fairdm.contrib.contributors.adapters import (
+    AccountAdapter as ContributorAccountAdapter,
+)
 from fairdm.contrib.contributors.adapters import (
     SocialAccountAdapter as ContributorSocialAccountAdapter,
 )

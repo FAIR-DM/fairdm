@@ -19,6 +19,13 @@
   .ob-steps-narrow { display: none; }
   .ob-main { padding-top: 2rem; }
 }
+/* One card holds the whole step. Its parts are sections split by a rule, never cards inside it. */
+.ob-panel__body { gap: 1.5rem; padding: 1.75rem; }
+@media (max-width: 40rem) { .ob-panel__body { padding: 1.25rem 1rem; } }
+.ob-section { display: flex; flex-direction: column; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-base-300); }
+.ob-section__head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ob-section__title { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.ob-panel__body > .ob-actions { padding-top: .5rem; }
 .ob-heading { display: flex; flex-direction: column; gap: .35rem; }
 .ob-heading h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 700; margin: 0; }
 .ob-heading p { margin: 0; color: color-mix(in oklab, var(--color-base-content) 80%, transparent); }
@@ -102,3 +109,20 @@
 
 /* While an organisation's details are open, its own foot is the only Back and the only button. */
 .ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }
+/* "Is this you?": what a profile card says under its name. */
+.ob-candidate { display: flex; flex-direction: column; gap: .35rem; margin-top: .2rem; }
+.ob-candidate__orgs { font-weight: 500; }
+.ob-candidate__credits { display: flex; flex-direction: column; gap: .15rem; }
+.ob-candidate .ob-kind { min-width: 0; margin-inline-end: .35rem; }
+fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
+/* The card widget draws its icon in a square tile. A person's avatar stays round, never tiled. */
+.ob-candidates [data-choice-row] .rounded-field { background: none; border-radius: 999px; }
+.ob-candidates [data-choice-row] > label { align-items: flex-start; padding: 1rem; }
+.ob-candidates [data-choice-row] > label > input { margin-top: .15rem; }
+/* When the buttons wrap on a phone, the step's main button keeps to the right. */
+.ob-actions > .btn-primary:last-child { margin-inline-start: auto; }
+/* The home page's onboarding panels: top of the sidebar when there is one, top of the page when not. */
+.ob-setup { display: flex; flex-direction: column; gap: inherit; }
+.ob-setup:empty { display: none; }
+.ob-setup--wide { display: none; }
+@media (min-width: 1024px) { .ob-setup--wide { display: flex; } .ob-setup--narrow { display: none; } }

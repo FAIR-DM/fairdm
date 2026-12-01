@@ -19,7 +19,8 @@ and nothing else to start:
 3. **Where they work, with a ROR ID.** Organisations go into credits as `affiliation` with a ROR
    identifier. An affiliation is confirmed by an email at the organisation's domain or by its
    managers.
-4. **Persistent identifiers.** ORCID iD first. ISNI and Wikidata are optional.
+4. **Persistent identifiers.** ORCID iD first, proved by signing in to ORCID. ResearcherID and
+   ISNI are optional.
 
 Only the name is required. Every other step can be skipped and finished from the home page.
 
@@ -72,14 +73,22 @@ What FairDM adds, all through allauth's hooks:
 
 ### 2. Onboarding in six steps
 
-After joining, a person is taken through: your name, is this you, where you work, personal
-identifiers, about you, and confirm. Only the name is required. "Finish later" goes home, and the
-home page shows what's left. "Change" on the confirm page edits one part and comes straight back.
-Confirm goes straight to the dashboard.
+After joining, a person is taken through: your name, where you work, personal identifiers, is
+this you, about you, and confirm. Where you work and the ORCID iD come before "Is this you?", so
+it has more to match on. Only the name is required. "Finish later" goes home, and the home page
+shows what's left. "Change" on the confirm page edits one part and comes straight back. Confirm
+goes straight to the dashboard.
 
-The frame is full screen: the logo top left on the page's own background, no header bar. Back
-has a back arrow and Continue a forward arrow on every step. Messages are django-mvp's
-(`c-mvp.messages`), which hide themselves and can be dismissed.
+The frame is full screen: the logo top left on the page's own background, no header bar. The
+run of steps stays on the background, and everything of the step, from "Step n of 6" to its
+buttons, sits in one card. The step's parts are sections split by a rule, never cards inside the
+card. Back has a back arrow and Continue a forward arrow on every step. Messages are
+django-mvp's (`c-mvp.messages`), which hide themselves and can be dismissed.
+
+The confirm page shows only what everyone will see: name, other names, organisations by name,
+ORCID iD ("Not linked" when there is none), other identifiers, the records credited on (those
+waiting for a community manager marked "to be confirmed") and about you. An empty value is an em
+dash, never "None" or "Nothing yet". Emails and ways to sign in are on Your identity, not here.
 
 The name step asks for the name in parts, with "Why we ask" as an info alert, "What should we
 call you?" for how others on the portal see the person, and other names published under as
@@ -88,23 +97,35 @@ given and family name rows with an "Add a name" button.
 - Screens: http://devserver:8000/welcome/name/ (as regular.user2) through
   http://devserver:8000/welcome/confirm/.
 - The home page's "Finish onboarding" panel: http://devserver:8000/ as regular.user2 after
-  entering a name and choosing Finish later.
+  entering a name and choosing Finish later. It sits at the top of the sidebar (at the top of the
+  page on a phone) with the progress bar, and lists only what's left. A profile waiting for a
+  community manager is a separate "Your profile is in review" note, not a task.
 - Models: `Onboarding` (route, done and skipped steps, completed).
 - Middleware: `OnboardingMiddleware` holds an account at the name step until it has a name.
 - Template tag: `onboarding_tasks` for the home page panel.
 
 ### 3. Find and join the profiles credited to you
 
-The "Is this you?" step lists unclaimed profiles that match, strongest first: an ORCID iD on
-both joins at once, a confirmed email the profile was credited under joins at once, a name match
-goes to a community manager with a note from the person. "Not me" records the answer so the
-profile isn't offered again. A profile found at sign-up itself (by the ORCID iD signed in with,
+The "Is this you?" step lists unclaimed profiles that match as selectable cards
+(django-mvp-forms `CardSelectMultiple`), strongest evidence first and, within that, profiles
+credited at one of the person's organisations first. Each card has the avatar, why it matched,
+the profile's organisations and its first credits. The person selects every one that is them.
+A profile matched by ORCID iD or by a confirmed email joins at once. One matched by name goes to a
+community manager, with the one comment the person writes under the cards ("how can a community
+manager tell these are you?"). The step says so, and says that linking ORCID, now or later,
+skips the check. Profiles not selected record nothing and are offered again later.
+
+Names match when they are the same after folding accents and case, or when the family names are
+within one letter of each other (Hoffman and Hoffmann) and the given names agree: the same first
+name, or one side only an initial. Two different written-out first names never match. A profile
+found at sign-up itself (by the ORCID iD signed in with,
 or the email signed up with) is already the account by the time this step shows: the step then
 offers what's left, such as a name match.
 
-- Screens: http://devserver:8000/welcome/is-this-you/ (sign up with Lena's ORCID record: her
-  credited profile becomes the account, and "L. Hoffmann" is offered as a name match. Or sign in
-  as regular.user2, enter Jonas Weber, then link his ORCID record).
+- Screens: http://devserver:8000/welcome/is-this-you/ (sign up as "Lena Hoffman", one n: both
+  Hoffmann profiles are offered as name matches. Or sign up with Lena's ORCID record: her
+  credited profile becomes the account, and "L. Hoffmann" is offered. Or sign in as
+  regular.user2, enter Jonas Weber, then link his ORCID record).
 - Models: `ProfileClaim` (evidence, status, note, the profile's name and credits kept for the
   record after the join).
 - Depends on: `merge_persons` in `fairdm/contrib/contributors/services/merge.py`.
@@ -126,16 +147,24 @@ no managers, and waits for its managers otherwise.
 
 ### 5. Personal identifiers
 
-The onboarding step shows ORCID on top, then ISNI and Wikidata, checked for shape. The "Your
-identity" page in the Account Center shows the same panel plus ways to sign in and email
-addresses, so all of it can be changed after onboarding.
+The onboarding step shows ORCID on top, linked by signing in to ORCID, never typed. Under it,
+other identifiers are rows of a type dropdown and a value, with "Add an identifier", each checked
+for its type's format and refused if another profile holds it. The types are ResearcherID, which
+the portal's vocabulary lists among person identifiers, and ISNI (ISO 27729, which DataCite takes
+as a creator's name identifier). Wikidata is not offered: an item about a person is not an
+identifier publishers put in metadata. The "Your identity" page in the Account Center has the
+same ORCID panel and identifier rows, plus ways to sign in and email addresses, so all of it can
+be changed after onboarding.
 
 - Screens: http://devserver:8000/welcome/personal-identifiers/ ·
   http://devserver:8000/account-center/identity/
 - Linking ORCID is allauth's connect process (`provider_login_url ... process="connect"`).
   Unlinking is on allauth's connections page, adding and confirming emails on its email page.
   Institution sign-in and GitHub are allauth providers a portal turns on in settings: they then
-  show in the list. The panel itself only saves ISNI and Wikidata.
+  show in the list. The panel itself only saves the other identifiers.
+- The vocabulary's person identifier collection holds ORCID and ResearcherID only. ISNI is in
+  the identifier types but not in that collection; the collection should gain it, and Scopus
+  Author ID if portals ask for it.
 - Models: allauth's `SocialAccount` and `EmailAddress`, `ContributorIdentifier` (existing).
 
 ### 6. Answer an invitation to a profile
@@ -184,7 +213,8 @@ manages, and invitation answers (withhold the name or keep it).
 | A row: mark or avatar, name, meta line, actions at the end | `ob-row` in `partials/identity.html`, `organizations/manage.html:11,28`, `organizations/managers.html:13,26,47,72`, `review/requests.html:51,74`, `welcome/profiles.html:17` | `c-list` with `c-contributor.row` and its actions slot, as `welcome/affiliations.html` already does. Built by feature 2, reused by all. |
 | "Why we ask" | `c-alert variant="info" icon="info"` in `welcome/name.html`; plain help lines `ob-why` elsewhere | daisy-cotton's alert as it is, and the form field's help text. Feature 2. |
 | Organisation picker (portal plus ROR, htmx) | `partials/affiliation_search.html` (the contributors tab's `affiliation_search` markup), `c-contributor.tab.affiliation-results` with new `orcid_label`, `pick_icon` and `ror` context, `c-contributor.tab.pick` with a new `icon` prop, `c-contributor.tab.foot`; `AffiliationsStep.results` and `details` | The contributors tab's own picker, given the onboarding wording and the ROR group. Feature 4. `organizations/new.html` and `manage.html` still use the older `OrganizationSearch` and `partials/org_results.html`, which feature 7 replaces with the same picker. |
-| Repeatable rows with an add button | `c-mvp.form.formset layout="tabular"` for other names (`OtherNameFormSet`) and links (`LinkFormSet`, at most 3) | django-mvp's formset component as it is. Features 2 and 5. |
+| Repeatable rows with an add button | `c-mvp.form.formset layout="tabular"` for other names (`OtherNameFormSet`), links (`LinkFormSet`, at most 3) and identifiers (`IdentifierFormSet`) | django-mvp's formset component as it is. Features 2 and 5. |
+| Selectable cards | django-mvp-forms `CardSelectMultiple(columns=1, mark="start")` in `ProfilesForm`, with `partials/candidate_card.html` and `candidate_avatar.html` as each card's description and icon | As it is. The round avatar overrides the widget's square icon tile in `onboarding.css`; django-mvp-forms could take an avatar shape. Feature 3. |
 | A web address with https:// joined in front | `HttpsInput` and `HttpsField` in `onboarding/forms.py`, `onboarding/widgets/https_input.html` | A prefixed input widget in django-mvp-forms. Feature 2. |
 | Profile image | django-mvp-forms `ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")`, as `PersonProfileForm` uses it | As it is. Feature 2. |
 | A record's credits listed by kind | `ob-credit-list` in `join/invitation.html:12`, `review/requests.html:25`, `welcome/profiles.html:29,77,81`; `services.credits_of` | A Cotton component taking a contributor. Feature 3 builds it, 6 and 8 reuse it. |
@@ -195,8 +225,11 @@ manages, and invitation answers (withhold the name or keep it).
 
 ## Duplication to remove
 
-- `handle_identity_post` serves both the accounts step and the identity page through one
-  partial. Keep it as one view the step embeds.
+- The accounts step and the identity page draw the ORCID panel twice (`welcome/accounts.html`
+  and `partials/identity.html`). One component.
+- The home page draws the onboarding panels twice (`partials/dashboard_setup.html`, once for the
+  sidebar and once for the top of a phone's page). One copy once the dashboard can order its
+  sidebar above the main column on a phone.
 - `AffiliationsStep.post` and `NewOrganization.post` both create an organisation and make its
   owner. One service.
 - Inline `style=` attributes across the templates stand in for spacing utilities.
@@ -212,14 +245,14 @@ Port these, never redraw them from `main`'s components.
 | allauth's own sign-up, sign-in and code pages as django-mvp-accounts styles them | Joining | 1 (unchanged) |
 | `templates/onboarding/welcome/base.html` | The onboarding frame: logo on the page background, Finish later, steps that link, progress on a phone, django-mvp's messages | 2 |
 | `templates/onboarding/welcome/name.html` | Name in parts with a live citation preview, "Why we ask" alert, other names as rows | 2 |
-| `templates/onboarding/welcome/profiles.html` | "Is this you?" cards | 3 |
+| `templates/onboarding/welcome/profiles.html`, `partials/candidate_card.html`, `partials/candidate_avatar.html` | "Is this you?" selectable cards and one comment | 3 |
 | `templates/onboarding/welcome/affiliations.html`, `partials/affiliation_search.html`, `partials/affiliation_details.html` | Your organisations as contributor rows with a menu, the contributors picker open on the page, the details step | 4 |
 | `templates/onboarding/partials/identity.html`, `identity/identity.html`, `welcome/accounts.html` | ORCID and identifiers in onboarding; plus ways to sign in and emails on Your identity | 5 |
 | `templates/onboarding/welcome/about.html`, `check.html` | About you (profile image, bio, links), the confirm page | 2 |
 | `templates/onboarding/join/invitation*.html` | The invitation pages | 6 |
 | `templates/onboarding/organizations/*.html` | Manage, take control, new organisation, people | 7 |
 | `templates/onboarding/review/requests.html` | The review page | 8 |
-| `fairdm/templates/fairdm/dashboard.html` (getting-started block) | "Finish onboarding" panel | 2 |
+| `fairdm/templates/fairdm/dashboard.html` (getting-started blocks), `partials/dashboard_setup.html` | "Finish onboarding" and "Your profile is in review" at the top of the sidebar | 2 |
 
 Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 
@@ -227,7 +260,7 @@ Screens for the parity checks, at 390 and 1280 pixels wide, on a fresh seed:
 |---|---|---|
 | Sign up | /account-center/signup/ | nobody |
 | Name | /welcome/name/ | regular.user2 |
-| Is this you? | /welcome/is-this-you/ | regular.user2 after the name Jonas Weber |
+| Is this you? | /welcome/is-this-you/ | a new sign-up as Lena Hoffman |
 | Where you work | /welcome/where-you-work/ | regular.user |
 | Personal identifiers | /welcome/personal-identifiers/ | regular.user |
 | About you | /welcome/about-you/ | regular.user |
@@ -270,6 +303,7 @@ From the issue, made on my own while building:
 - Taking control of an organisation goes to its managers if it has any, and to a community
   manager if not, unless the person's email is at its domain.
 - Every optional field says why it is asked.
+- An empty value is shown as an em dash, never "None" or "Nothing yet".
 
 ## Faked or skipped
 

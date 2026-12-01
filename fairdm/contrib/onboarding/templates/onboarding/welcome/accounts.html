@@ -1,4 +1,5 @@
 {% extends "onboarding/welcome/base.html" %}
+{% load socialaccount %}
 {% block step_title %}Personal identifiers{% endblock %}
 {% block step %}
   <div class="ob-heading">
@@ -6,15 +7,35 @@
     <h1>Personal identifiers</h1>
     <p>They go into published metadata with your name, so a reader can tell you apart from anyone else with it. You can add them later from Your identity.</p>
   </div>
-  {% include "onboarding/partials/identity.html" with identifiers_only=True %}
-  <form method="post" class="ob-actions">
+
+  <section class="ob-section" id="orcid">
+    <div class="ob-section__head">
+      <h2 class="ob-section__title">ORCID iD</h2>
+      {% if orcid %}<c-badge size="sm" variant="success" soft text="Linked" />{% else %}<c-badge size="sm" soft text="Recommended" />{% endif %}
+    </div>
+    {% if orcid %}
+      <p><a class="ob-orcid link" href="https://orcid.org/{{ orcid }}" target="_blank" rel="noopener"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid }}</span></a></p>
+      <p class="ob-why">Proved by signing in to ORCID. It goes on every DOI that credits you, and finds the records you were credited on before you joined.</p>
+    {% else %}
+      <p class="ob-why">Your ORCID iD tells readers which records are yours, even if another researcher has your name. It also proves at once that profiles credited to it are yours, with no wait for a community manager. You sign in to ORCID to link it: the portal never asks you to type it.</p>
+      <div class="ob-actions">
+        <a class="btn btn-primary" href="{% provider_login_url orcid_provider process='connect' next=request.get_full_path %}"><span class="ob-orcid"><c-icons.orcid /></span> Sign in to ORCID to link it</a>
+        <a class="link ob-small" href="https://orcid.org/register" target="_blank" rel="noopener">No ORCID iD? Register for free</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <form method="post" class="ob-stack" novalidate id="identifiers">
     {% csrf_token %}
     {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
-    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
-    <span class="ob-spacer"></span>
-    {% if not orcid %}
-      <button type="submit" name="action" value="skip" class="btn btn-ghost">Skip for now</button>
-    {% endif %}
-    <button type="submit" name="action" value="continue" class="btn btn-primary">Continue <c-icon name="arrow-right" aria-hidden="true" /></button>
+    <c-mvp.form.formset :formset="ids" layout="tabular" title="Other identifiers"
+                          description="Published beside your ORCID iD. Add one only if you already have it."
+                        add-label="Add an identifier" remove-label="Remove this identifier" />
+    <div class="ob-actions">
+      {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
+      <span class="ob-spacer"></span>
+      {% if not back_to %}<button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>Skip for now</button>{% endif %}
+      <button type="submit" name="action" value="continue" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue <c-icon name="arrow-right" aria-hidden="true" />{% endif %}</button>
+    </div>
   </form>
 {% endblock step %}

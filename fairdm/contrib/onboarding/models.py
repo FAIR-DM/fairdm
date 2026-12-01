@@ -17,9 +17,9 @@ from django.utils import timezone
 # `onboarding` namespace, `welcome-<key>`.
 STEPS = [
     ("name", "Your name"),
-    ("profiles", "Is this you?"),
     ("affiliations", "Where you work"),
     ("accounts", "Personal identifiers"),
+    ("profiles", "Is this you?"),
     ("about", "About you"),
     ("check", "Confirm"),
 ]

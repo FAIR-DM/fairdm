@@ -11,7 +11,7 @@ from allauth.account.models import EmailAddress
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
-from rapidfuzz.fuzz import token_sort_ratio
+from rapidfuzz.fuzz import ratio, token_sort_ratio
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -21,10 +21,11 @@ from fairdm.contrib.contributors.models import (
     Person,
 )
 from fairdm.contrib.contributors.services.merge import merge_persons
-from fairdm.core.vocabularies import ISNI, ORCID, ROR, WIKIDATA
+from fairdm.core.vocabularies import IDENTIFIER_TYPES, ISNI, ORCID, ROR
+
+RESEARCHER_ID = f"{IDENTIFIER_TYPES}/researcher-id"
 
 from .models import OrganizationRequest, ProfileClaim
-
 
 # --- ORCID -------------------------------------------------------------------------------
 
@@ -312,7 +313,16 @@ def name_match(mine, theirs):
         return "same"
     g1, f1 = split_name(mine)
     g2, f2 = split_name(theirs)
-    if f1 and fold(f1) == fold(f2) and g1 and g2 and fold(g1)[0] == fold(g2)[0]:
+    if not (f1 and f2 and g1 and g2):
+        return None
+    # A family name spelt one letter differently (Hoffman, Hoffmann) is still the same name.
+    if ratio(fold(f1), fold(f2)) < 85:
+        return None
+    first1, first2 = fold(g1).split()[0].rstrip("."), fold(g2).split()[0].rstrip(".")
+    if len(first1) > 1 and len(first2) > 1:
+        # Two written-out given names: Lena is not Lukas, whatever their initials.
+        return "same" if first1 == first2 else None
+    if first1[0] == first2[0]:
         return "initial"
     return None
 
@@ -379,9 +389,17 @@ def candidates_for(person):
                 seen[ghost.pk] = (ghost, ProfileClaim.Evidence.NAME, why)
                 break
 
+    # Within each kind of evidence, profiles credited at one of your organisations come first.
     order = {ProfileClaim.Evidence.ORCID: 0, ProfileClaim.Evidence.EMAIL: 1, ProfileClaim.Evidence.NAME: 2}
+    my_orgs = set(person.affiliations.values_list("organization_id", flat=True))
+    shared = {}
+    for ghost, _, _ in seen.values():
+        theirs = set(ghost.affiliations.values_list("organization_id", flat=True))
+        theirs |= set(Contribution.objects.filter(contributor=ghost, affiliation__isnull=False)
+                      .values_list("affiliation_id", flat=True))
+        shared[ghost.pk] = len(my_orgs & theirs)
     out = []
-    for ghost, evidence, why in sorted(seen.values(), key=lambda t: (order[t[1]], t[0].name)):
+    for ghost, evidence, why in sorted(seen.values(), key=lambda t: (order[t[1]], -shared[t[0].pk], t[0].name)):
         ghost = Person.objects.get(pk=ghost.pk)
         out.append({
             "profile": ghost,
@@ -487,17 +505,19 @@ def website_host(url):
     return urlparse(url).hostname or ""
 
 
+# The identifiers a person can add beside their ORCID iD. ResearcherID is in the vocabulary's
+# person identifiers. ISNI (ISO 27729) names people too, and DataCite takes it as a creator's
+# name identifier. ORCID is never typed in: it is proved by signing in to ORCID.
 IDENTIFIER_FIELDS = [
+    (RESEARCHER_ID, "ResearcherID", r"^[A-Z]{1,3}-\d{4}-(19|20)\d{2}$", "A-1234-2008",
+     "From Web of Science."),
     (ISNI, "ISNI", r"^\d{4} ?\d{4} ?\d{4} ?\d{3}[\dX]$", "0000 0001 2345 6789",
-     "The International Standard Name Identifier, used by libraries and publishers."),
-    (WIKIDATA, "Wikidata", r"^Q\d+$", "Q42",
-     "Your item on Wikidata, if you have one."),
+     "Used by libraries and publishers."),
 ]
 
 
 def clean_identifier(pattern, value):
-    value = value.strip().upper() if pattern.endswith("[\\dX]$") else value.strip()
-    return value if re.match(pattern, value) else None
+    return value.strip().upper() if re.match(pattern, value.strip().upper()) else None
 
 
 # --- Invitations -------------------------------------------------------------------------

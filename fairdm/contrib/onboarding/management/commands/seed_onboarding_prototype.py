@@ -23,8 +23,6 @@ from fairdm.contrib.contributors.models import (
     Organization,
     Person,
 )
-from fairdm.core.vocabularies import ORCID
-
 from fairdm.contrib.onboarding import services as s
 from fairdm.contrib.onboarding.models import (
     Invitation,
@@ -32,12 +30,13 @@ from fairdm.contrib.onboarding.models import (
     OrganizationRequest,
     ProfileClaim,
 )
+from fairdm.core.vocabularies import ORCID
 
 PASSWORD = "password"
 LENA = s.orcid_id("000000027341501")
 AMARA = s.orcid_id("000000031415926")
 JONAS = "0000-0001-5109-3700"
-ALL_STEPS = ["name", "profiles", "affiliations", "accounts", "about", "check"]
+ALL_STEPS = ["name", "affiliations", "accounts", "profiles", "about", "check"]
 
 
 def person(email, given="", family="", name=None, claimed=True, login=True):

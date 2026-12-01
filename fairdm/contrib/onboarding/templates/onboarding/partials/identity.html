@@ -1,6 +1,6 @@
 {% comment %}
-  Ways to sign in, identifiers and email addresses: shared by the "Personal identifiers" step (identifiers only) and
-  the Your identity page. Three kinds kept apart: a way to sign in proves it's you, an identifier
+  Ways to sign in, identifiers and email addresses on the Your identity page. The "Personal
+  identifiers" step asks for the ORCID iD and the identifiers with the same formset. Three kinds kept apart: a way to sign in proves it's you, an identifier
   goes into published metadata, an email reaches you and can show where you work.
   Signing in is allauth's: linking goes through allauth's provider sign-in, and every change to
   accounts, emails and passwords is made on allauth's own pages.
@@ -31,8 +31,6 @@
   </c-card.body>
 </c-card>
 
-{# Onboarding asks only for the identifiers; signing in and emails stay on the identity page. #}
-{% if not identifiers_only %}
 <c-card border id="sign-in">
   <c-card.header title="Ways to sign in" />
   <c-card.body>
@@ -80,21 +78,14 @@
   </c-card.body>
 </c-card>
 
-{% endif %}
 <c-card border id="identifiers">
-  <c-card.header title="Other identifiers" />
   <c-card.body>
-    <p class="ob-why">Published with your name in the metadata of every record that credits you, beside your ORCID iD. Add them only if you already have them.</p>
-    {% for f in identifiers %}
-      <form method="post" class="ob-actions" style="align-items:flex-end">
-        {% csrf_token %}<input type="hidden" name="action" value="identifier"><input type="hidden" name="type" value="{{ f.type }}">
-        <div class="ob-field" style="flex:1;min-width:14rem">
-          <label for="ident-{{ forloop.counter }}">{{ f.label }}</label>
-          <input id="ident-{{ forloop.counter }}" name="value" class="input ob-mono" value="{{ f.held.value|default:'' }}" placeholder="{{ f.placeholder }}" aria-describedby="ident-help-{{ forloop.counter }}">
-          <p class="ob-small ob-muted" id="ident-help-{{ forloop.counter }}">{{ f.help }}</p>
-        </div>
-        <button type="submit" class="btn btn-sm">Save</button>
-      </form>
-    {% endfor %}
+    <form method="post" class="ob-stack" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="identifiers">
+      <c-mvp.form.formset :formset="ids" layout="tabular" title="Other identifiers"
+                          description="Published beside your ORCID iD in the metadata of every record that credits you. Add one only if you already have it."
+                          add-label="Add an identifier" remove-label="Remove this identifier" />
+      <div class="ob-actions ob-actions--end"><button type="submit" class="btn btn-primary btn-sm">Save identifiers</button></div>
+    </form>
   </c-card.body>
 </c-card>

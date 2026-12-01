@@ -1,4 +1,5 @@
 {% extends "onboarding/welcome/base.html" %}
+{% load crispy_forms_tags %}
 {% block step_title %}Is this you?{% endblock %}
 {% block step %}
   <div class="ob-heading">
@@ -7,90 +8,48 @@
     <p>People are often credited on a record before they join. Joining that profile to yours makes the credits yours, so there is one of you in the portal.</p>
   </div>
 
-  {% if candidates %}
-    <form method="post" class="ob-stack">
-      {% csrf_token %}
-      {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
-      {% for c in candidates %}
-        <c-card border>
-          <c-card.body>
-            <div class="ob-row">
-              <c-contributor.avatar :contributor="c.profile" size="md" />
-              <div class="ob-row__main">
-                <span class="ob-row__name">{{ c.profile.name }}</span>
-                <span class="ob-row__meta">
-                  <span>{{ c.why }}</span>
-                  {% for a in c.affiliations %}<span>{{ a }}</span>{% endfor %}
-                </span>
-              </div>
-              {% if c.strong %}<c-badge variant="success" soft size="sm" text="Strong match" />{% endif %}
-            </div>
-            {% if c.credits %}
-              <ul class="ob-credit-list" aria-label="Credited on">
-                {% for r in c.credits|slice:":5" %}
-                  <li><span class="ob-kind">{{ r.kind }}</span>{% if r.url %}<a class="link" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.roles %} <span class="ob-muted ob-small">· {{ r.roles|join:", " }}</span>{% endif %}</li>
-                {% endfor %}
-                {% if c.credits|length > 5 %}<li class="ob-muted ob-small">and {{ c.credits|length|add:"-5" }} more</li>{% endif %}
-              </ul>
-            {% else %}
-              <p class="ob-small ob-muted">Not credited on any record yet.</p>
-            {% endif %}
-            <fieldset class="ob-choice" x-data="{ v: '' }">
-              <legend class="ob-sr">Is {{ c.profile.name }} you?</legend>
-              <label><input type="radio" class="radio radio-sm radio-primary" name="choice-{{ c.profile.pk }}" value="mine" x-model="v"> This is me</label>
-              <label><input type="radio" class="radio radio-sm" name="choice-{{ c.profile.pk }}" value="not-mine" x-model="v"> Not me</label>
-              <label><input type="radio" class="radio radio-sm" name="choice-{{ c.profile.pk }}" value="" x-model="v" checked> Not sure, decide later</label>
-              {% if not c.strong %}
-                <div class="ob-field" style="flex-basis:100%" x-show="v === 'mine'" x-cloak>
-                  <label for="note-{{ c.profile.pk }}">How can a community manager tell it's you? <span class="ob-muted">(optional)</span></label>
-                  <textarea id="note-{{ c.profile.pk }}" name="note-{{ c.profile.pk }}" class="textarea" rows="2" placeholder="For example: I worked on this cruise as a PhD student at Kiel"></textarea>
-                  <p class="ob-why ob-why--plain">This one matches only by name, so a community manager checks it before the credits move to you. We'll email you when they have.</p>
-                </div>
-              {% else %}
-                <p class="ob-small ob-muted" style="flex-basis:100%" x-show="v === 'mine'" x-cloak>{% if c.evidence == "orcid" %}Your ORCID iD proves it's you, so it joins straight away.{% else %}The email you confirmed proves it's you, so it joins straight away.{% endif %}</p>
-              {% endif %}
-            </fieldset>
-          </c-card.body>
-        </c-card>
-      {% endfor %}
-      <div class="ob-actions">
-        {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
-        <span class="ob-spacer"></span>
-        <button type="submit" class="btn btn-primary">Continue <c-icon name="arrow-right" aria-hidden="true" /></button>
-      </div>
-    </form>
-  {% else %}
-    <c-card border>
-      <c-card.body>
+  <form method="post" class="ob-stack" novalidate>
+    {% csrf_token %}
+    {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+    {% if candidates %}
+      {{ form.media }}
+      <fieldset class="ob-stack-sm ob-candidates">
+        <legend class="ob-label">Select every profile that is you</legend>
+        {{ form.profiles }}
+      </fieldset>
+      {% if form.needs_review %}
+        <c-alert variant="info" soft icon="info" role="status">
+          <div class="ob-stack-sm">
+            <p>Profiles found by your name are checked by a community manager before their credits move to you. We'll email you when they have.</p>
+            <p class="ob-small">{% if orcid %}Profiles credited to your ORCID iD join straight away.{% else %}A profile credited to your ORCID iD joins straight away, with no check. <a class="link" href="{% url 'onboarding:welcome-accounts' %}">Link your ORCID iD</a>, now or later from Your identity.{% endif %}</p>
+          </div>
+        </c-alert>
+        {{ form.note|as_crispy_field }}
+      {% endif %}
+    {% else %}
+      <div class="ob-stack-sm">
         <p><strong>Nothing in the portal is credited to you yet.</strong></p>
-        <p class="ob-muted">We looked for your {% if orcid %}ORCID iD, {% endif %}email{% if person.alternative_names %}, your name and the other names you gave{% else %} and your name{% endif %}.</p>
-        <p class="ob-muted ob-small">If you link your ORCID iD or add a work email in the next steps, we'll look again. Credits found later appear on your home page.</p>
-      </c-card.body>
-    </c-card>
-  {% endif %}
+        <p class="ob-muted">We looked for your {% if orcid %}ORCID iD, {% endif %}email{% if person.alternative_names %}, your name and the other names you gave{% else %} and your name{% endif %}. Credits found later appear on your home page.</p>
+      </div>
+    {% endif %}
 
-  {% if pending or joined %}
-    <c-card border>
-      <c-card.body>
+    {% if pending or joined %}
+      <section class="ob-section">
         {% if joined %}
-          <p class="ob-label">Joined to your profile</p>
-          <ul class="ob-credit-list">{% for j in joined %}<li>{{ j.profile_name }} <span class="ob-muted ob-small">· {{ j.get_evidence_display }}</span></li>{% endfor %}</ul>
+          <h2 class="ob-section__title">Joined to your profile</h2>
+          <ul class="ob-credit-list">{% for j in joined %}<li>{{ j.profile_name }}</li>{% endfor %}</ul>
         {% endif %}
         {% if pending %}
-          <p class="ob-label">Waiting for a community manager</p>
+          <h2 class="ob-section__title">Waiting for a community manager</h2>
           <ul class="ob-credit-list">{% for p in pending %}<li>{{ p.profile_name }} <span class="ob-muted ob-small">· asked {{ p.created|date:"j M" }}</span></li>{% endfor %}</ul>
         {% endif %}
-      </c-card.body>
-    </c-card>
-  {% endif %}
+      </section>
+    {% endif %}
 
-  {% if not candidates %}
-    <form method="post" class="ob-actions">
-      {% csrf_token %}
-      {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
+    <div class="ob-actions">
       {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> Back</a>{% endif %}
       <span class="ob-spacer"></span>
-      <button type="submit" class="btn btn-primary">Continue <c-icon name="arrow-right" aria-hidden="true" /></button>
-    </form>
-  {% endif %}
+      <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue <c-icon name="arrow-right" aria-hidden="true" />{% endif %}</button>
+    </div>
+  </form>
 {% endblock step %}

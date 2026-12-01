@@ -5,16 +5,14 @@ credited person receives, the identity page in the Account Center, managing an o
 and the requests community managers review.
 """
 
-import re
 from urllib.parse import urlencode
 
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.db import transaction
 from django.db.models import Q
-from django.http import Http404, HttpResponseRedirect
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -25,7 +23,6 @@ from fairdm.contrib.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
-    Person,
 )
 from fairdm.contrib.contributors.plugins.tab_people import PORTAL_RESULTS
 from fairdm.core.vocabularies import ORCID
@@ -34,8 +31,16 @@ from fairdm.portal_roles import PortalRoles
 from fairdm.views import FairDMTemplateView
 
 from . import services as s
-from .forms import MAX_LINKS, AboutForm, LinkFormSet, OtherNameFormSet, other_names_initial
-from .signals import INVITATION_SESSION_KEY
+from .forms import (
+    MAX_LINKS,
+    AboutForm,
+    LinkFormSet,
+    OtherNameFormSet,
+    ProfilesForm,
+    identifier_formset,
+    other_names_initial,
+    save_identifiers,
+)
 from .models import (
     OPTIONAL_STEPS,
     STEPS,
@@ -44,7 +49,7 @@ from .models import (
     OrganizationRequest,
     ProfileClaim,
 )
-
+from .signals import INVITATION_SESSION_KEY
 
 
 def portal_name():
@@ -256,39 +261,36 @@ class ProfilesStep(StepMixin, View):
     step = "profiles"
     template_name = "onboarding/welcome/profiles.html"
 
+    def context(self, form):
+        person = self.request.user
+        return {
+            "form": form,
+            "candidates": list(form.candidates.values()),
+            "pending": ProfileClaim.objects.filter(claimant=person, status="pending"),
+            "joined": ProfileClaim.objects.filter(claimant=person, status="approved"),
+            "orcid": s.orcid_of(person),
+        }
+
     def get(self, request):
-        return self.show(
-            candidates=s.candidates_for(request.user),
-            pending=ProfileClaim.objects.filter(claimant=request.user, status="pending"),
-            joined=ProfileClaim.objects.filter(claimant=request.user, status="approved"),
-            orcid=s.orcid_of(request.user),
-        )
+        return self.show(**self.context(ProfilesForm(candidates=s.candidates_for(request.user))))
 
     def post(self, request):
         person = request.user
-        found = {c["profile"].pk: c for c in s.candidates_for(person)}
+        form = ProfilesForm(request.POST, candidates=s.candidates_for(person))
+        if not form.is_valid():
+            return self.show(status=400, **self.context(form))
         joined, asked = 0, 0
-        for pk, c in found.items():
-            choice = request.POST.get(f"choice-{pk}")
-            if choice == "mine":
-                if c["strong"]:
-                    s.join_profile(person, c["profile"], c["evidence"])
-                    joined += 1
-                else:
-                    s.ask_to_join(person, c["profile"], request.POST.get(f"note-{pk}", ""))
-                    asked += 1
-            elif choice == "not-mine":
-                ProfileClaim.objects.create(
-                    claimant=person, profile=c["profile"], profile_name=c["profile"].name,
-                    evidence=c["evidence"], status=ProfileClaim.Status.DECLINED,
-                    decision_note="Said it isn't them", decided=timezone.now(), decided_by=person,
-                )
+        for c in form.chosen():
+            if c["strong"]:
+                s.join_profile(person, c["profile"], c["evidence"])
+                joined += 1
+            else:
+                s.ask_to_join(person, c["profile"], form.cleaned_data["note"])
+                asked += 1
         if joined:
-            messages.success(request, f"{joined} profile{'s' if joined > 1 else ''} joined to yours. Its credits are now yours.")
+            messages.success(request, f"{joined} profile{'s' if joined > 1 else ''} joined to yours. {'Their' if joined > 1 else 'Its'} credits are now yours.")
         if asked:
             messages.info(request, f"A community manager will check {'these profiles' if asked > 1 else 'that profile'} and tell you by email.")
-        if request.POST.get("again"):
-            return redirect("onboarding:welcome-profiles")
         return self.advance()
 
 
@@ -536,10 +538,11 @@ class AccountsStep(StepMixin, View):
     def post(self, request):
         if request.POST.get("action") == "skip":
             return self.advance(skipped=True)
-        if request.POST.get("action") == "continue":
-            return self.advance()
-        handled = handle_identity_post(request)
-        return handled or redirect(request.get_full_path())
+        ids = identifier_formset(request.user, request.POST)
+        if not ids.is_valid():
+            return self.show(400, **{**identity_context(request), "ids": ids})
+        save_identifiers(request.user, ids)
+        return self.advance()
 
 
 class AboutStep(StepMixin, View):
@@ -587,30 +590,19 @@ class CheckStep(StepMixin, View):
 
 
 def profile_summary(person, ob):
-    given, family = person.first_name, person.last_name
-    initials = " ".join(f"{part[0]}." for part in re.split(r"[\s-]+", given) if part) if given else ""
-    if family:
-        cited = f"{family}, {initials}" if initials else family
-    else:
-        cited = given or person.name
-    affs = []
-    depts = (person.config or {}).get("departments", {})
-    for aff in person.affiliations.select_related("organization").order_by("-is_primary", "end_date"):
-        affs.append({"aff": aff, "org": aff.organization, "ror": s.ror_id_of(aff.organization),
-                     "department": depts.get(str(aff.organization_id), ""),
-                     "email": s.domain_email(person, aff.organization)})
-    claims = ProfileClaim.objects.filter(claimant=person)
+    """What the Confirm page shows: only what everyone will see."""
+    affs = [{"aff": aff, "org": aff.organization}
+            for aff in person.affiliations.select_related("organization").order_by("-is_primary", "end_date")]
+    records = s.credits_of(person)
+    # Records from a profile a community manager hasn't checked yet are shown, marked as such.
+    for claim in ProfileClaim.objects.filter(claimant=person, status="pending").select_related("profile"):
+        if claim.profile:
+            records += [{**r, "pending": True} for r in s.credits_of(claim.profile)]
     return {
-        "cited": cited,
         "affs": affs,
         "orcid": s.orcid_of(person),
-        "identifiers": person.identifiers.exclude(type_id=ORCID),
-        "emails": EmailAddress.objects.filter(user=person).order_by("-primary", "email"),
-        "linked": [a for a in SocialAccount.objects.filter(user=person)],
-        "has_password": person.has_usable_password(),
-        "claims_joined": claims.filter(status="approved"),
-        "claims_pending": claims.filter(status="pending"),
-        "credits": s.credits_of(person),
+        "identifiers": person.identifiers.exclude(type_id=ORCID).select_related("type"),
+        "credits": records,
         "ob": ob,
     }
 
@@ -629,11 +621,6 @@ def identity_context(request):
         orgs = [a.organization for a in person.affiliations.select_related("organization")
                 if s.email_matches(e.email, s.domains_of(a.organization))]
         rows_email.append({"email": e, "orgs": orgs})
-    held = {i.type_id: i for i in person.identifiers.all()}
-    idents = [
-        {"type": t, "label": label, "placeholder": ph, "help": help_, "held": held.get(t)}
-        for t, label, _pat, ph, help_ in s.IDENTIFIER_FIELDS
-    ]
     orcid_account = s.orcid_social_account(person)
     return {
         "orcid": s.orcid_of(person),
@@ -644,7 +631,7 @@ def identity_context(request):
         ),
         "has_password": person.has_usable_password(),
         "email_rows": rows_email,
-        "identifiers": idents,
+        "ids": identifier_formset(person),
         "orcid_matches": [c for c in s.candidates_for(person) if c["evidence"] != "name"],
     }
 
@@ -659,28 +646,14 @@ def orcid_provider_id():
 
 def handle_identity_post(request):
     """Saves the identifiers that go into published metadata. Nothing about signing in."""
-    person = request.user
-    back = request.get_full_path()
-    if request.POST.get("action") != "identifier":
+    if request.POST.get("action") != "identifiers":
         return None
-    for t, label, pattern, _ph, _h in s.IDENTIFIER_FIELDS:
-        if request.POST.get("type") != t:
-            continue
-        raw = request.POST.get("value", "")
-        if not raw.strip():
-            person.identifiers.filter(type_id=t).delete()
-            messages.info(request, f"{label} removed.")
-            break
-        value = s.clean_identifier(pattern, raw)
-        if not value:
-            messages.error(request, f"That doesn't look like a {label}. It looks like {_ph}.")
-            break
-        if ContributorIdentifier.objects.filter(value=value).exclude(related=person).exists():
-            messages.error(request, f"Another profile in the portal already holds that {label}.")
-            break
-        ContributorIdentifier.objects.update_or_create(related=person, type_id=t, defaults={"value": value})
-        messages.success(request, f"{label} saved.")
-    return redirect(back + "#identifiers")
+    ids = identifier_formset(request.user, request.POST)
+    if not ids.is_valid():
+        return ids
+    save_identifiers(request.user, ids)
+    messages.success(request, "Identifiers saved.")
+    return redirect(request.get_full_path() + "#identifiers")
 
 
 class IdentityView(LoginRequiredMixin, FairDMTemplateView):
@@ -694,7 +667,14 @@ class IdentityView(LoginRequiredMixin, FairDMTemplateView):
         return ctx
 
     def post(self, request):
-        return handle_identity_post(request) or redirect(request.path)
+        result = handle_identity_post(request)
+        if result is None:
+            return redirect(request.path)
+        if isinstance(result, HttpResponse):
+            return result
+        ctx = self.get_context_data()
+        ctx["ids"] = result
+        return self.render_to_response(ctx, status=400)
 
 
 # --- Organisations -----------------------------------------------------------------------

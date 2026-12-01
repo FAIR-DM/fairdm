@@ -3,7 +3,8 @@
 {% comment %}
   The frame of onboarding: the portal's logo, the run of steps and one question to a page, with
   nothing else of the portal around it. The bar takes the page's own background, so the logo
-  sits on the page rather than in a header. Below 48rem the run of steps gives way to
+  sits on the page rather than in a header. The run of steps stays on the page's background and
+  everything of the step, from "Step n of 6" to its buttons, sits in one card. Below 48rem the run of steps gives way to
   "Step n of 6" and a bar. Messages are django-mvp's, which hide themselves or can be dismissed.
 {% endcomment %}
 {% block title %}{% block step_title %}Onboarding{% endblock step_title %} – {{ portal }}{% endblock title %}
@@ -46,7 +47,11 @@
           <c-progress value="{{ number }}" max="{{ total }}" label="Step {{ number }} of {{ total }}" variant="primary" />
         </div>
       {% endif %}
-      {% block step %}{% endblock step %}
+      <div class="card card-border bg-base-100 ob-panel">
+        <div class="card-body ob-panel__body">
+          {% block step %}{% endblock step %}
+        </div>
+      </div>
     </main>
     <c-mvp.messages dismissible />
   </div>

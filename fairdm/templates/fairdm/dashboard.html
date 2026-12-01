@@ -37,26 +37,10 @@
   <div class="ov record-portal dash">
     <div class="ov-body">
       <div class="ov-main">
-        {% block dashboard.getting_started %}
+        {% block dashboard.getting_started_narrow %}
           {% onboarding_tasks request.user as setup %}
-          {% if setup %}
-            <c-overview.panel title="{% translate 'Finish onboarding' %}" id="setting-up" data-card="setting-up">
-              <c-progress value="{{ setup.done }}" max="{{ setup.total }}" label="{{ setup.done }} of {{ setup.total }} done" variant="primary" />
-              <p class="ob-small ob-muted" style="margin:.25rem 0 .5rem">{{ setup.done }} of {{ setup.total }} done</p>
-              <ul class="ob-tasks">
-                {% for t in setup.tasks %}
-                  <li>
-                    <span class="ob-tick{% if t.done %} ob-tick--done{% endif %}" aria-hidden="true">{% if t.done %}✓{% endif %}</span>
-                    <div>{% if t.done %}<span>{{ t.label }}</span> <span class="ob-sr">(done)</span>{% else %}<a class="link" href="{{ t.url }}">{{ t.label }}</a>{% endif %}<p class="ob-small ob-muted" style="margin:0">{{ t.why }}</p></div>
-                  </li>
-                {% endfor %}
-                {% if setup.pending %}
-                  <li><span class="ob-tick" aria-hidden="true">…</span><div><span>{{ setup.pending }} profile{{ setup.pending|pluralize }} waiting for a community manager</span><p class="ob-small ob-muted" style="margin:0">We'll email you when they've looked.</p></div></li>
-                {% endif %}
-              </ul>
-            </c-overview.panel>
-          {% endif %}
-        {% endblock dashboard.getting_started %}
+          {% if setup %}{% include "onboarding/partials/dashboard_setup.html" with class="ob-setup--narrow" suffix="-narrow" %}{% endif %}
+        {% endblock dashboard.getting_started_narrow %}
         {% block dashboard.start %}
           <c-dashboard.start :start="dash.start" />
         {% endblock dashboard.start %}
@@ -70,6 +54,10 @@
         {% block dashboard.main_end %}{% endblock dashboard.main_end %}
       </div>
       <aside class="ov-side" aria-label="{% translate 'The community' %}">
+        {% block dashboard.getting_started %}
+          {% onboarding_tasks request.user as setup %}
+          {% if setup %}{% include "onboarding/partials/dashboard_setup.html" with class="ob-setup--wide" suffix="" %}{% endif %}
+        {% endblock dashboard.getting_started %}
         {% block dashboard.news %}{% endblock dashboard.news %}
         {% block dashboard.this_month %}{% endblock dashboard.this_month %}
         {% block dashboard.organizations %}

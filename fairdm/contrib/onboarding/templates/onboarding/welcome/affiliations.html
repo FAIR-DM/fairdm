@@ -10,9 +10,8 @@
   {% if error %}<c-alert variant="error" soft><span>{{ error }}</span></c-alert>{% endif %}
 
   {% if rows %}
-    <c-card border>
-      <c-card.header title="Your organisations" />
-      <c-card.body>
+    <section class="ob-section">
+      <h2 class="ob-section__title">Your organisations</h2>
         <form method="post" id="ob-affiliation-actions">{% csrf_token %}</form>
         <c-list>
           {% for r in rows %}
@@ -31,16 +30,13 @@
             </c-contributor.row>
           {% endfor %}
         </c-list>
-      </c-card.body>
-    </c-card>
+    </section>
   {% endif %}
 
-  <c-card border>
-    <c-card.header title="{% if rows %}Add another{% else %}Find your organisation{% endif %}" />
-    <c-card.body>
-      {% include "onboarding/partials/affiliation_search.html" %}
-    </c-card.body>
-  </c-card>
+  <section class="ob-section">
+    <h2 class="ob-section__title">{% if rows %}Add another{% else %}Find your organisation{% endif %}</h2>
+    {% include "onboarding/partials/affiliation_search.html" %}
+  </section>
 
   <form method="post" class="ob-actions ob-page-actions">
     {% csrf_token %}

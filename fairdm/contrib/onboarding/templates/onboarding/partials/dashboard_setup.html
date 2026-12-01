@@ -1,0 +1,24 @@
+{% load i18n %}
+{% comment %}
+  What is left of onboarding, on the home page: the steps still to do with the progress bar, and a
+  note while a community manager checks a profile. At the top of the sidebar on a wide screen, and
+  at the top of the page on a narrow one, where the sidebar falls below everything else.
+{% endcomment %}
+<div class="ob-setup {{ class }}">
+  {% if setup.left %}
+    <c-overview.panel title="{% translate 'Finish onboarding' %}" id="setting-up{{ suffix }}">
+      <c-progress value="{{ setup.done }}" max="{{ setup.total }}" label="{{ setup.done }} of {{ setup.total }} done" variant="primary" />
+      <p class="ob-small ob-muted" style="margin:.25rem 0 .5rem">{{ setup.done }} of {{ setup.total }} done</p>
+      <ul class="ob-tasks">
+        {% for t in setup.left %}
+          <li><div><a class="link" href="{{ t.url }}">{{ t.label }}</a><p class="ob-small ob-muted" style="margin:0">{{ t.why }}</p></div></li>
+        {% endfor %}
+      </ul>
+    </c-overview.panel>
+  {% endif %}
+  {% if setup.pending %}
+    <c-overview.panel title="{% translate 'Your profile is in review' %}" id="in-review{{ suffix }}">
+      <p class="ob-small ob-muted" style="margin:0">A community manager is checking {{ setup.pending }} profile{{ setup.pending|pluralize }} you said {{ setup.pending|pluralize:"is,are" }} yours. We'll email you when they have.</p>
+    </c-overview.panel>
+  {% endif %}
+</div>

@@ -8,8 +8,6 @@
     <p>For your public profile, so people who find your data know who you are. Everything here is optional.</p>
   </div>
   {{ form.media }}
-  <c-card border>
-    <c-card.body>
       <form method="post" enctype="multipart/form-data" class="ob-stack" novalidate>
         {% csrf_token %}
         {% if back_to %}<input type="hidden" name="next" value="{{ back_to }}">{% endif %}
@@ -25,6 +23,4 @@
           <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue <c-icon name="arrow-right" aria-hidden="true" />{% endif %}</button>
         </div>
       </form>
-    </c-card.body>
-  </c-card>
 {% endblock step %}

@@ -2,9 +2,13 @@
 forms of the onboarding steps."""
 
 from django import forms
-from mvp_forms.widgets import CharactersLeftTextarea, ImageInput
+from django.template.loader import render_to_string
+from django.utils.safestring import mark_safe
+from mvp_forms.widgets import CardSelectMultiple, CharactersLeftTextarea, ImageInput
 
-from fairdm.contrib.contributors.forms.account import SignupForm as ContributorSignupForm
+from fairdm.contrib.contributors.forms.account import (
+    SignupForm as ContributorSignupForm,
+)
 from fairdm.contrib.contributors.models import Person
 
 from .adapters import credited_profile
@@ -90,6 +94,140 @@ class AboutForm(forms.ModelForm):
         labels = {"image": "Profile image"}
         help_texts = {"image": "Shown on your profile and beside your name across the portal."}
         widgets = {"image": ImageInput(aspect_ratio=1, show_input=False, height=9, mask="circle")}
+
+
+class ProfilesForm(forms.Form):
+    """The profiles that may be the person's, one selectable card each, and one comment for the
+    ones that match only by name."""
+
+    profiles = forms.MultipleChoiceField(label="Profiles that are you", required=False)
+    note = forms.CharField(
+        label="How can a community manager tell these are you?", required=False, max_length=1000,
+        widget=CharactersLeftTextarea(attrs={
+            "rows": 3, "placeholder": "For example: I worked on these cruises as a PhD student at Kiel",
+        }, show_from=200),
+    )
+
+    def __init__(self, *args, candidates=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.candidates = {str(c["profile"].pk): c for c in candidates}
+        field = self.fields["profiles"]
+        field.choices = [(pk, c["profile"].name) for pk, c in self.candidates.items()]
+        field.widget = CardSelectMultiple(
+            attrs={"class": "checkbox-primary"}, columns=1, mark="start",
+            meta={pk: c["why"] for pk, c in self.candidates.items()},
+            descriptions={pk: mark_safe(render_to_string("onboarding/partials/candidate_card.html", {"c": c}))
+                          for pk, c in self.candidates.items()},
+            icons={pk: mark_safe(render_to_string("onboarding/partials/candidate_avatar.html", {"c": c}))
+                   for pk, c in self.candidates.items()},
+        )
+        field.widget.choices = field.choices
+        self.needs_review = any(not c["strong"] for c in self.candidates.values())
+
+    def chosen(self):
+        return [self.candidates[pk] for pk in self.cleaned_data["profiles"]]
+
+
+class IdentifierForm(forms.Form):
+    """One identifier besides ORCID: its type from the vocabulary and its value."""
+
+    type = forms.ChoiceField(label="Type", required=False)
+    value = forms.CharField(label="Identifier", required=False, max_length=100)
+
+    def __init__(self, *args, person=None, **kwargs):
+        from . import services as s
+
+        super().__init__(*args, **kwargs)
+        self.person = person
+        self.kinds = {t: (label, pattern, ph) for t, label, pattern, ph, _h in s.IDENTIFIER_FIELDS}
+        self.fields["type"].choices = [("", "Choose a type")] + [(t, v[0]) for t, v in self.kinds.items()]
+        self.fields["value"].widget.attrs.update({"spellcheck": "false", "autocomplete": "off"})
+
+    def clean(self):
+        from fairdm.contrib.contributors.models import ContributorIdentifier
+
+        from . import services as s
+
+        d = super().clean()
+        kind, raw = d.get("type"), (d.get("value") or "").strip()
+        if d.get("DELETE") or not (kind or raw):
+            return d
+        if not kind:
+            self.add_error("type", "Choose what kind of identifier this is.")
+            return d
+        if not raw:
+            self.add_error("value", "Enter the identifier, or remove this row.")
+            return d
+        label, pattern, example = self.kinds[kind]
+        value = s.clean_identifier(pattern, raw)
+        if not value:
+            self.add_error("value", f"That isn't in the {label} format, such as {example}.")
+            return d
+        taken = ContributorIdentifier.objects.filter(type_id=kind, value=value)
+        if self.person is not None:
+            taken = taken.exclude(related=self.person)
+        if taken.exists():
+            self.add_error("value", f"Another profile in the portal already holds that {label}.")
+        d["value"] = value
+        return d
+
+
+class BaseIdentifierFormSet(forms.BaseFormSet):
+    def __init__(self, *args, person=None, **kwargs):
+        self.person = person
+        super().__init__(*args, **kwargs)
+
+    def get_form_kwargs(self, index):
+        return {**super().get_form_kwargs(index), "person": self.person}
+
+    @property
+    def empty_form(self):
+        form = self.form(auto_id=self.auto_id, prefix=self.add_prefix("__prefix__"),
+                         empty_permitted=True, use_required_attribute=False, person=self.person,
+                         renderer=self.renderer)
+        self.add_fields(form, None)
+        return form
+
+    def clean(self):
+        seen = set()
+        for f in self.forms:
+            d = getattr(f, "cleaned_data", {}) or {}
+            if d.get("DELETE") or not d.get("type") or not d.get("value"):
+                continue
+            if (d["type"], d["value"]) in seen:
+                f.add_error("value", "You've added this one already.")
+            seen.add((d["type"], d["value"]))
+
+    def values(self):
+        return [(f.cleaned_data["type"], f.cleaned_data["value"]) for f in self.forms
+                if f.cleaned_data.get("type") and f.cleaned_data.get("value") and not f.cleaned_data.get("DELETE")]
+
+
+IdentifierFormSet = forms.formset_factory(IdentifierForm, formset=BaseIdentifierFormSet, extra=0,
+                                          can_delete=True, max_num=10)
+
+
+def identifier_formset(person, data=None):
+    """The person's identifiers besides ORCID, as a formset. One empty row when there are none."""
+    from . import services as s
+
+    kinds = [t for t, *_ in s.IDENTIFIER_FIELDS]
+    if data is not None:
+        return IdentifierFormSet(data, prefix="ids", person=person)
+    held = [{"type": i.type_id, "value": i.value} for i in person.identifiers.filter(type_id__in=kinds)]
+    return IdentifierFormSet(prefix="ids", person=person, initial=held or [{}])
+
+
+def save_identifiers(person, formset):
+    """Replace the person's identifiers of the offered types with the formset's rows."""
+    from fairdm.contrib.contributors.models import ContributorIdentifier
+
+    from . import services as s
+
+    kinds = [t for t, *_ in s.IDENTIFIER_FIELDS]
+    person.identifiers.filter(type_id__in=kinds).delete()
+    for kind, value in formset.values():
+        ContributorIdentifier.objects.create(related=person, type_id=kind, value=value)
 
 
 class SignupForm(ContributorSignupForm):

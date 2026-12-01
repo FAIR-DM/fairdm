@@ -1,0 +1,14 @@
+{% comment %}The body of one "Is this you?" card: where the profile works and what it is credited on.{% endcomment %}
+<span class="ob-candidate">
+  {% if c.affiliations %}<span class="ob-candidate__orgs">{{ c.affiliations|join:" · " }}</span>{% endif %}
+  {% if c.credits %}
+    <span class="ob-candidate__credits">
+      {% for r in c.credits|slice:":3" %}
+        <span><span class="ob-kind">{{ r.kind }}</span> {{ r.name }}</span>
+      {% endfor %}
+      {% if c.credits|length > 3 %}<span class="ob-muted">and {{ c.credits|length|add:"-3" }} more</span>{% endif %}
+    </span>
+  {% else %}
+    <span class="ob-muted">Not credited on any record yet.</span>
+  {% endif %}
+</span>

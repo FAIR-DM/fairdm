@@ -26,8 +26,6 @@
   {% if orcid_record %}
     <p class="ob-small ob-muted">Filled in from your ORCID record. Change anything that isn't right.</p>
   {% endif %}
-  <c-card border>
-    <c-card.body>
       <form method="post" id="name-form" class="ob-stack" novalidate
             x-data="obName('{{ given|escapejs }}', '{{ family|escapejs }}', '{{ called|escapejs }}', {{ single|yesno:'true,false' }})">
         {% csrf_token %}
@@ -81,6 +79,4 @@
           <button type="submit" class="btn btn-primary">{% if back_to %}Save and go back{% else %}Continue <c-icon name="arrow-right" aria-hidden="true" />{% endif %}</button>
         </div>
       </form>
-    </c-card.body>
-  </c-card>
 {% endblock step %}
