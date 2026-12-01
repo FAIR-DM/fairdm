@@ -63,6 +63,7 @@ public name, no test of text content or design preferences, translatable strings
 
 - [x] T016 [US1] Tests: `test_middleware.py`. They fail because the middleware does not exist.
 - [x] T017 [US1] `OnboardingMiddleware` and its entry in `MIDDLEWARE`. The tests go green.
+- [x] T025 [US1] The delivered screens match the prototype's look where a reader sees a difference.
 
 ## Phase 2: User Story 2 — A person picks up setting up from the home page (P2)
 

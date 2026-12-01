@@ -1,0 +1,13 @@
+{% load daisyui %}{% daisyui_field field as drawn %}
+<div{% if field.auto_id %} id="div_{{ field.auto_id }}"{% endif %} class="fieldset">
+  {% if field.label and drawn.show_labels %}
+    <label{% if field.id_for_label %} for="{{ field.id_for_label }}"{% endif %} class="fieldset-legend{% if label_class %} {{ label_class }}{% endif %}">
+      {{ field.label }}{% include "daisyui/required_marker.html" %}
+    </label>
+  {% endif %}
+  <div class="join w-full">
+    <span class="join-item btn btn-disabled no-animation pointer-events-none" aria-hidden="true">https://</span>
+    {{ drawn.render }}
+  </div>
+  {% include "daisyui/field_messages.html" %}
+</div>

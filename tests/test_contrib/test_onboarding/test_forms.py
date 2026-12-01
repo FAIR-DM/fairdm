@@ -173,11 +173,11 @@ class TestLinkForm:
 class TestLinkFormSet:
     """How many link rows the formset offers."""
 
-    def test_no_stored_link_allows_three_and_adds_no_row(self):
+    def test_no_stored_link_allows_three_and_opens_with_one_empty_row(self):
         formset = link_formset_class(0)(prefix="links", initial=[])
 
         assert formset.max_num == 3
-        assert len(formset.forms) == 0
+        assert len(formset.forms) == 1
 
     def test_three_stored_links_leave_no_extra_row(self):
         initial = [{"url": f"https://example.org/{i}"} for i in range(3)]

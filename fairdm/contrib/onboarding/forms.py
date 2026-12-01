@@ -1,6 +1,5 @@
 """The forms of the steps a person goes through to set up their profile."""
 
-from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
@@ -40,7 +39,11 @@ class NameForm(forms.Form):
         **kwargs: Passed to `Form`.
 
     Attributes:
-        helper: The crispy helper, which draws no `form` tag.
+        helper: The crispy helper of the names and the single name box, which
+            draws no `form` tag.
+        public_name_helper: The crispy helper of the public name, drawn after
+            the explanation and preview of the names. It draws no `form` tag and
+            no second form token.
     """
 
     given_name = forms.CharField(
@@ -96,11 +99,17 @@ class NameForm(forms.Form):
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(
-            Field("given_name"),
-            Div(Field("family_name"), x_show="!single"),
-            Field("single_name"),
-            Field("public_name"),
+            Div(
+                Field("given_name"),
+                Div(Field("family_name"), x_show="!single"),
+                css_class="ob-grid-2",
+            ),
+            Field("single_name", css_class="checkbox-sm"),
         )
+        self.public_name_helper = FormHelper()
+        self.public_name_helper.form_tag = False
+        self.public_name_helper.disable_csrf = True
+        self.public_name_helper.layout = Layout(Field("public_name"))
 
     @staticmethod
     def initial_for(person, single_name):
@@ -255,10 +264,12 @@ class LinkForm(forms.Form):
     """One link on the person's profile, always a secure web address.
 
     A bare address is stored with `https://` in front. A stored address shows
-    without the `https://` the layout already draws before the field.
+    without the `https://` the field's template draws before it, in a row of a
+    formset as well as on its own.
 
     Attributes:
-        helper: The crispy helper, which draws no `form` tag.
+        helper: The crispy helper, which draws no `form` tag and draws the field
+            with `https://` before it.
     """
 
     url = forms.URLField(
@@ -267,6 +278,13 @@ class LinkForm(forms.Form):
         max_length=500,
         assume_scheme="https",
         help_text=_("Your website, lab page or a social account."),
+        widget=forms.URLInput(
+            attrs={
+                "class": "join-item",
+                "autocomplete": "url",
+                "placeholder": _("mypersonalwebsite.com"),
+            }
+        ),
         validators=[
             URLValidator(
                 schemes=["https"],
@@ -284,7 +302,8 @@ class LinkForm(forms.Form):
         self.initial["url"] = stored.removeprefix("https://")
         self.helper = FormHelper()
         self.helper.form_tag = False
-        self.helper.layout = Layout(PrependedText("url", "https://"))
+        self.helper.field_template = "onboarding/fields/https_field.html"
+        self.helper.label_class = "sm:sr-only"
 
 
 class BaseLinkFormSet(BaseFormSet):
@@ -307,7 +326,9 @@ def link_formset_class(count):
     """Return the links formset class for a person with `count` links stored.
 
     The set offers up to three rows, and as many as are stored when there are
-    more, so none of them is lost. No row can be added past that.
+    more, so none of them is lost. It opens with one empty row after the stored
+    links, as long as that stays within the most rows. No row can be added past
+    that.
 
     Args:
         count: The number of links stored on the person.
@@ -318,7 +339,7 @@ def link_formset_class(count):
     return formset_factory(
         LinkForm,
         formset=BaseLinkFormSet,
-        extra=0,
+        extra=1,
         can_delete=True,
         max_num=max(MAX_LINKS, count),
         validate_max=True,

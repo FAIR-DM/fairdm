@@ -45,6 +45,7 @@
         <dd x-text="shown() || '…'"></dd>
       </dl>
     </div>
+    {% crispy form form.public_name_helper %}
     <c-mvp.form.formset :formset="others"
                         layout="tabular"
                         title="{% trans "Other names you've published under" %}"

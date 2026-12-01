@@ -281,3 +281,36 @@ can use it. No assertion of an existing test changes.
 **Why.** Two classes need the same fixture and a copy would drift.
 
 **ADR:** none — a test layout change
+
+## D22. The links list opens with one empty row, and the name step draws the public name last
+
+**Decision.** The links formset is built with `extra=1`, so the about step opens with one empty
+row after the stored links, as the prototype's does. `max_num` stays the larger of three and the
+number stored and `validate_max` stays on, so the extra row is only offered while the total stays
+within the most rows. On the name step the public name is drawn by a second crispy helper
+(`public_name_helper`, with no form tag and no second form token) after the explanation and the
+live preview, so the order is the prototype's. The two tests that counted the rows of an
+untouched links list now expect the one empty row.
+
+**Why.** A person sees an address field ready to fill instead of having to find "Add a link"
+first, and the screens read as the prototype's. A saved empty row stores nothing, because a row
+with no address is dropped when the links are collected.
+
+**Revisit if.** An empty row is found to count towards the maximum when a person has three
+stored links.
+
+**ADR:** none — local to the about and name steps
+
+## D23. The setting-up panel follows the prototype's title, padding and a line under each row
+
+**Decision.** The panel is no longer the tighter side panel, is titled "Finish onboarding", and
+shows a line under the link of the name and confirm parts saying why it matters. Those lines
+are chosen in the panel's template by the part's step address, because the parts the home view
+passes carry only a label and an address. FR-016 to FR-018 word neither the title nor the lines.
+
+**Why.** The panel is meant to look as the approved prototype does. Changing what the parts carry
+would touch the model and steps modules, which this change leaves alone.
+
+**Revisit if.** A later feature adds a part to set up, which then needs its own line.
+
+**ADR:** none — local to the panel

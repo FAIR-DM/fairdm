@@ -25,7 +25,7 @@ This step is not required. You can skip it and come back to it later.
 
 1. On the step headed **About you**, select the circle under **Profile image** to choose a picture. Use a JPEG, PNG or WebP file.
 2. Under **A few lines about you**, write what you work on and the methods or regions you know best. A count of the characters left appears as you near the limit of 1500.
-3. Under **Links**, select **Add a link** for your website, lab page or a social account. You can add up to three. Type the address after the `https://` that is already there, or paste a whole address that starts with `https://`. Select the remove control of a row to drop it.
+3. Under **Links**, one empty row is ready for your website, lab page or a social account. Select **Add a link** for another, up to three in all. Type the address after the `https://` that is already there, or paste a whole address that starts with `https://`. Select the remove control of a row to drop it.
 4. Select **Continue**.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
@@ -50,7 +50,7 @@ Before you have given your name there is no **Finish later**. **Sign out** is of
 
 ## Pick up from the home page
 
-If you have given your name and not yet confirmed your profile, a panel on the home page, **Finish setting up your profile**, shows a bar of how many parts are done and a link to each part that is left. On a wide screen it sits at the top of the right-hand column, and on a narrow screen it comes first on the page. Select a link to go straight to that part. Once you confirm your profile the panel is gone.
+If you have given your name and not yet confirmed your profile, a panel on the home page, **Finish onboarding**, shows a bar of how many parts are done and a link to each part that is left, each with a line on why it matters. On a wide screen it sits at the top of the right-hand column, and on a narrow screen it comes first on the page. Select a link to go straight to that part. Once you confirm your profile the panel is gone.
 
 ## If you have no name yet
 
