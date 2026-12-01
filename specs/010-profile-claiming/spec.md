@@ -102,10 +102,32 @@ As a portal administrator reviewing an unclaimed Person profile, I see a list of
 
 ---
 
+### User Story 6 - Signing Up With The Email A Profile Was Credited Under (Priority: P2)
+
+As a researcher who is credited on a dataset under my email address but has no account, when I sign up with that address, my new account is that profile, so my credits are already on it and I do not end up with two.
+
+**Why this priority**: Email is how most credited people arrive, and without this a person who signs up beside a credited profile has to ask an administrator for a merge.
+
+**Independent Test**: Create an unclaimed, active profile with an email address and a credit, sign up with that address, enter the emailed code, verify one Person holds the credit and is claimed.
+
+**Acceptance Scenarios**:
+
+1. **Given** an unclaimed, active profile that has never signed in holds an email address, **When** someone signs up with that address, **Then** no second Person is created, the sign-up's password is set on that profile and the profile stays unclaimed
+2. **Given** that sign-up, **When** the person enters the code the portal emailed to the address, **Then** the profile is claimed and the claim is written to the claiming log with the method `email`
+3. **Given** that sign-up, **When** the code has not been entered, **Then** nobody can sign in to the profile
+4. **Given** a deactivated profile holds the address, **When** someone signs up with it, **Then** the profile is left as it is and the address is treated as taken
+5. **Given** a profile that is claimed, or has signed in before, holds the address, **When** someone signs up with it, **Then** the address is treated as taken
+6. **Given** a profile holds names and someone signs up with its address using different names, **When** the code has not been entered, **Then** the profile's stored names, and everything else a visitor to the profile sees, are unchanged, and a name the profile lacks is filled from the form
+7. **Given** an ORCID sign-up asks for an address a credited profile holds, **When** the form is sent, **Then** the address is treated as taken and nothing is taken over
+8. **Given** a new account confirms its email with the code, **When** the code is accepted, **Then** the person arrives on the name step of setting up their profile
+
+---
+
 ### Edge Cases
 
 - What happens when a user has an ORCID match but also a partial email match to different unclaimed profiles? (Priority: ORCID match)
 - What happens when an ORCID sign-up submits an email address that an existing account holds, active or not, and no profile holds the ORCID identifier? (Normal email conflict check: no account is created, nothing is claimed, and the address's owner is told an account already exists)
+- What happens when an ORCID sign-in finds a deactivated, unclaimed profile holding the iD? (The sign-in stops on allauth's authentication error page. The profile is left as it is, no social account is attached and its email is not replaced)
 - What happens when someone signs up with an address no profile holds? (A new Person is created and is claimed from the start; confirming the address claims nothing, because email claiming is only for a profile someone else created)
 - How does the system handle email claiming when the user's email provider has a typo in allauth (e.g., "gmial.com")? (Fail verification, no claim)
 - What happens if an admin generates a claim token for an unclaimed profile, then the profile gets claimed via ORCID before the token is used? (Token becomes invalid)
@@ -138,7 +160,9 @@ As a portal administrator reviewing an unclaimed Person profile, I see a list of
 - **FR-015**: System MUST log all claiming events (method, timestamp, source profile, resulting profile) for audit trail
 - **FR-016**: Each claiming method MUST have comprehensive test coverage including security edge cases
 - **FR-017**: All claiming service functions (ORCID, email, token) MUST reject attempts to claim a `Person` where `is_active=False` (Banned state) by raising an error; the ban is not lifted by claiming — an admin must explicitly re-activate the Person first
-- **FR-018**: A Person created by signing up, with email or with ORCID, MUST be claimed from the start under every `ACCOUNT_EMAIL_VERIFICATION` value; a sign-up MUST NOT claim a profile it did not create
+- **FR-018**: A Person created by signing up, with email or with ORCID, MUST be claimed from the start under every `ACCOUNT_EMAIL_VERIFICATION` value; a sign-up MUST NOT claim a profile it did not create, except that a sign-up with the email an active, unclaimed profile that has never signed in holds becomes that profile and claims it only when the code emailed to that address is entered
+- **FR-019**: A sign-up, with email or with ORCID, MUST confirm its email with a code before the account can be used, and MUST record how the person joined (`Onboarding.route`)
+- **FR-020**: An ORCID sign-up MUST NOT adopt, connect to or change a deactivated profile that holds the iD
 
 ### Key Entities
 

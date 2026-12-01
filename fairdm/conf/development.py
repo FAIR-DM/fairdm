@@ -65,6 +65,7 @@ if not env("REDIS_URL"):
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 ACCOUNT_EMAIL_VERIFICATION = "none"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = False
 
 CSRF_COOKIE_SECURE = False
 SESSION_COOKIE_SECURE = False

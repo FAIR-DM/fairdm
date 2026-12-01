@@ -65,9 +65,8 @@ later step goes in at its own place.
 Also outside this feature:
 
 - **Sending a new account to the steps when it signs up**, confirming its email with a code and
-  recording how the person joined: https://github.com/FAIR-DM/fairdm/issues/789. Until that is
-  delivered, an account starts setting up the first time it opens the steps, or when it is held
-  at the name step for having no name.
+  recording how the person joined (`Onboarding.route`) are part of sign-up, which allauth does and
+  FairDM changes through settings and adapters, as the profile-claiming specification describes.
 - **The note on the home page while a community manager checks a profile the person said is
   theirs.** It is shown apart from what is left, not as a task. It comes with "Is this you?"
   (https://github.com/FAIR-DM/fairdm/issues/790), which is where such a claim is made.

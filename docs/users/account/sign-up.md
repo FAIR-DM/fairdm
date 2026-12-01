@@ -23,9 +23,9 @@ The profile you make by signing up is yours from the start, so it never shows th
 
 ## The ORCID button
 
-Below the form, after a line reading **or**, is an **ORCID** button. It starts the same ORCID sign-in as on the [Sign in](sign-in.md) screen. When the portal needs more from you after you return from ORCID, it shows a page headed **Sign Up**, with a line saying you are about to use your ORCID account to log in. The page asks you to complete a short form, which includes a **Display name** described as how you would like to be addressed within the portal. Select **Sign Up** to finish.
+Below the form, after a line reading **or**, is an **ORCID** button. It starts the same ORCID sign-in as on the [Sign in](sign-in.md) screen. ORCID never shares your email address, so after you return from ORCID the portal shows a page headed **Sign Up**, with a line saying you are about to use your ORCID account to log in. The page asks you to complete a short form, which includes your email address and a **Display name** described as how you would like to be addressed within the portal. Select **Sign Up**, then enter the code the portal emails to that address. Your name is filled in from your ORCID record, and your ORCID iD is put on your profile.
 
-If a profile with your ORCID iD already exists and nobody has claimed it, the portal links it to your new account. See [How to claim your profile with ORCID](claim-your-profile-with-orcid.md).
+If a profile with your ORCID iD already exists and nobody has claimed it, the portal links it to your new account. If an administrator deactivated that profile, the portal stops the sign-in and leaves the profile as it is. See [How to claim your profile with ORCID](claim-your-profile-with-orcid.md).
 
 ## The link to Sign in
 
@@ -33,7 +33,9 @@ At the foot of the card: **Already have an account?** with the link **Sign in**.
 
 ## After you send the form
 
-The portal does not sign you in straight away. It shows a page headed **Verify Your Email Address**, saying it has sent you an email, and to check your spam folder if you do not see it. Opening the link in the email confirms the address and signs you in. You arrive on the [Home](../home.md) screen, which is your **Dashboard**. It greets you by name and offers the choice to start a project, create a dataset or import data.
+The portal does not sign you in straight away. It shows a page asking you to enter the code it has emailed to you, and to check your spam folder if you do not see the email. Entering the code confirms the address and signs you in. You arrive on the first step of [setting up your profile](../set-up-your-profile.md), where you give your name.
+
+If the address you used is one a profile was already credited under, for example as an author of a dataset, your new account is that profile. Its credits are already on it. It is yours once you enter the code. A profile an administrator deactivated is never taken over this way, and the portal tells you the address is taken.
 
 ## When sign up is closed
 

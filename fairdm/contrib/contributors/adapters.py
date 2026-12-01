@@ -5,11 +5,13 @@ from allauth.account.adapter import DefaultAccountAdapter
 from allauth.account.signals import user_signed_up
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+from allauth.socialaccount.helpers import render_authentication_error
 from allauth.socialaccount.internal.flows.signup import redirect_to_signup
 from django.conf import settings
 from django.http import HttpRequest
+from django.urls import reverse
 
-from fairdm.contrib.contributors.models import ContributorIdentifier
+from fairdm.contrib.contributors.models import ContributorIdentifier, Person
 from fairdm.contrib.contributors.utils.transforms import ORCIDTransform
 from fairdm.core.vocabularies import ORCID
 
@@ -27,6 +29,28 @@ def is_provider(name, sociallogin):
     return sociallogin.account.provider == name
 
 
+def credited_profile(email):
+    """Find the profile credited under an email before anyone joined with it.
+
+    A profile that is deactivated, claimed or has signed in is never returned, so
+    a sign-up cannot take it over.
+
+    Args:
+        email: The address entered on the sign-up form.
+
+    Returns:
+        The profile, or None.
+    """
+    if not email:
+        return None
+    return Person.objects.filter(
+        email__iexact=email.strip(),
+        is_active=True,
+        is_claimed=False,
+        last_login__isnull=True,
+    ).first()
+
+
 class AccountAdapter(DefaultAccountAdapter):
     """Account adapter that opens signup by switch, invitation and verified email."""
 
@@ -41,8 +65,11 @@ class AccountAdapter(DefaultAccountAdapter):
         return not settings.FAIRDM_INVITATION_ONLY_SIGNUP
 
     def new_user(self, request: HttpRequest):
-        """Build the person a sign-up creates, who is claimed from the start.
+        """Build the person a sign-up creates, or return the profile it takes over.
 
+        A sign-up with the email an unclaimed profile was credited under becomes that
+        profile. It stays unclaimed until allauth's code confirms the email, which
+        marks it claimed. Any other sign-up is a new person, claimed from the start.
         A profile adopted during an ORCID sign-up already exists, so it never comes
         through here.
 
@@ -50,11 +77,50 @@ class AccountAdapter(DefaultAccountAdapter):
             request: The sign-up request.
 
         Returns:
-            The unsaved person.
+            The profile being taken over, or an unsaved new person.
         """
+        credited = credited_profile(request.POST.get("email"))
+        if credited is not None:
+            return credited
         user = super().new_user(request)
         user.is_claimed = True
         return user
+
+    def save_user(self, request, user, form, commit=True):
+        """Save a sign-up, leaving a taken-over profile's stored names as they are.
+
+        Nobody has proved they hold the address until the code is entered, so what a
+        visitor to the profile sees must not change. A name the profile lacks is
+        filled from the form.
+
+        Args:
+            request: The sign-up request.
+            user: The new person, or the profile being taken over.
+            form: The sign-up form.
+            commit: Whether to save the person.
+
+        Returns:
+            The saved person.
+        """
+        stored = (
+            {
+                field: getattr(user, field)
+                for field in ("first_name", "last_name", "name")
+                if getattr(user, field)
+            }
+            if user.pk
+            else {}
+        )
+        user = super().save_user(request, user, form, commit=False)
+        for field, value in stored.items():
+            setattr(user, field, value)
+        if commit:
+            user.save()
+        return user
+
+    def get_signup_redirect_url(self, request: HttpRequest):
+        """Send a new account to the first step of setting up its profile."""
+        return reverse("onboarding:name")
 
     def get_user_signed_up_signal(self):
         """Return allauth's ``user_signed_up`` signal."""
@@ -115,8 +181,12 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
                 try:
                     claim_via_orcid(existing_user, sociallogin)
                 except ClaimingError as exc:
+                    # A deactivated profile is left as it is: the sign-in stops here
+                    # instead of going on to a sign-up that would adopt it.
                     raise ImmediateHttpResponse(
-                        redirect_to_signup(request, sociallogin)
+                        render_authentication_error(
+                            request, sociallogin.account.provider, exception=exc
+                        )
                     ) from exc
                 raise ImmediateHttpResponse(redirect_to_signup(request, sociallogin))
 
@@ -125,11 +195,13 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         if is_provider("orcid", sociallogin):
             orcid_id = sociallogin.account.uid
             existing_user = self.get_db_user_by_orcid(orcid_id)
-            # As in pre_social_login, only an unclaimed profile is adopted. A claimed one is left alone
-            # and signup proceeds as a new account.
+            # Only an unclaimed, active profile is adopted. A claimed or deactivated one
+            # is left alone and signup proceeds as a new account.
             adopted_user = (
                 existing_user
-                if existing_user and not existing_user.is_claimed
+                if existing_user
+                and not existing_user.is_claimed
+                and existing_user.is_active
                 else None
             )
             if adopted_user:

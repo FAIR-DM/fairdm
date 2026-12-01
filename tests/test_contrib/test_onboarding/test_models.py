@@ -1,6 +1,7 @@
 """Tests for the setting-up record and the rules the manager holds."""
 
 import pytest
+from allauth.account.signals import user_signed_up
 from django.utils import timezone
 
 from fairdm.contrib.contributors.models import Person
@@ -167,3 +168,23 @@ class TestOnboardingFactory:
 
         assert record.person.name
         assert record.completed is None
+
+
+class TestRouteOfJoining:
+    """Recording how a person joined when they sign up."""
+
+    def test_an_email_sign_up_records_the_email_route(self):
+        person = PersonFactory()
+
+        user_signed_up.send(sender=Person, request=None, user=person)
+
+        assert person.onboarding.route == Onboarding.Route.EMAIL
+
+    def test_an_orcid_sign_up_records_the_orcid_route(self):
+        person = PersonFactory()
+
+        user_signed_up.send(
+            sender=Person, request=None, user=person, sociallogin=object()
+        )
+
+        assert person.onboarding.route == Onboarding.Route.ORCID
