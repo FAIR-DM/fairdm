@@ -34,9 +34,9 @@ class Affiliating:
 
         An address counts when its whole host, in lower case, is one of the
         organization's domains or ends with a dot and one of them, so
-        ``user@mail.example.org`` is at ``example.org`` and ``user@evil-example.org`` and
-        ``user@example.org.evil.net`` are not. Only addresses the person has verified
-        count.
+        ``user@mail.example.org`` is at ``example.org`` while ``user@evil-example.org``
+        and ``user@example.org.evil.net`` are not. Only addresses the person has
+        verified count.
 
         Args:
             organization: The organization, whose ``domains()`` are compared.
@@ -81,8 +81,8 @@ class Affiliating:
     def affiliate(self, organization, *, department, start, end, primary):
         """Add an organization to the person's affiliations.
 
-        The affiliation is a member's when the person has a confirmed email address at the
-        organization or when nobody else manages it, and pending otherwise, until a
+        The affiliation is a member's when the person has a confirmed email address at
+        the organization or when nobody else manages it, and pending otherwise, until a
         manager confirms it. It is the person's primary one when they have no current
         affiliation or ``primary`` is set, and never when it has ended.
 

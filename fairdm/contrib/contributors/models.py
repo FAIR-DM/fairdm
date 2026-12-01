@@ -1456,11 +1456,12 @@ class Organization(Contributor):
     def domains(self):
         """Return the internet domains whose email addresses belong to the organization.
 
-        The domains are ROR's, read from the stored record. An organization that holds a
-        ROR ID and has no stored record asks ROR once and keeps the record. When ROR cannot
-        be asked, no domains are returned and nothing is stored. Only an organization that
-        holds no ROR ID takes its parent's domains: a part of a larger body shares its
-        addresses, while a ROR ID whose record lists none has none.
+        The domains are ROR's, read from the stored record. An organization that holds
+        a ROR ID and has no stored record asks ROR once and keeps the record. When ROR
+        cannot be asked, no domains are returned and nothing is stored. Only an
+        organization that holds no ROR ID takes its parent's domains: a part of a
+        larger body shares its addresses, while a ROR ID whose record lists none has
+        none.
 
         Returns:
             The domains in lower case, an empty list when there are none.

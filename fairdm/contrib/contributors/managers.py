@@ -231,8 +231,9 @@ class AffiliationQuerySet(models.QuerySet):
     def managers(self):
         """Filter to the current affiliations that can manage the organization.
 
-        These are the current owners (see :meth:`owners`) and the current administrators.
-        A caller that asks who could vouch for a person leaves that person out.
+        These are the current owners (see :meth:`owners`) and the current
+        administrators. A caller that asks who could vouch for a person leaves that
+        person out.
 
         Returns:
             Current affiliations of type OWNER or ADMIN.
