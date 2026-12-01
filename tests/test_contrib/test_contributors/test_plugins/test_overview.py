@@ -1283,7 +1283,7 @@ class TestOrganizationChecklist:
             viewer=getattr(keeper_world, who),
         )
 
-        action = _card(page, "about").select_one("a[href], button")
+        action = _card(page, "about").select_one("a[href], button:not(.mvpl-toggle)")
         assert (action is not None) is offered
         if offered:
             assert action["href"] == (

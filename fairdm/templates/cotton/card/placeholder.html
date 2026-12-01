@@ -14,7 +14,11 @@
     class    – extra classes on the card
 {% endcomment %}
 <c-vars title icon message wide=False class />
-<c-mvp.card title="{{ title }}" class="bg-base-100 {{ class }}" only>
-  <c-slot name="badges"><span class="badge badge-soft badge-neutral badge-sm">{% translate "Coming soon" %}</span></c-slot>
-  <c-mvp.placeholder.card icon="{{ icon }}" message="{{ message }}" class="{% if wide %}aspect-video{% endif %}" only />
-</c-mvp.card>
+<c-card class="bg-base-100 {{ class }}" only>
+  <c-card.header title="{{ title }}">
+    <c-slot name="badges"><span class="badge badge-soft badge-neutral badge-sm">{% translate "Coming soon" %}</span></c-slot>
+  </c-card.header>
+  <c-card.body>
+    <c-mvp.placeholder.card icon="{{ icon }}" message="{{ message }}" class="{% if wide %}aspect-video{% endif %}" only />
+  </c-card.body>
+</c-card>

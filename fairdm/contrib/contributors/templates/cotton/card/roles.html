@@ -8,20 +8,23 @@
     class  – extra classes on the card
 {% endcomment %}
 <c-vars roles class />
-<c-mvp.card title="{% translate 'Roles' %}" class="bg-base-100 {{ class }}" data-card="roles" only>
-  {% if roles %}
-    <dl class="flex flex-col gap-3 text-sm">
-      {% for role in roles %}
-        <div class="flex flex-col gap-1">
-          <div class="flex items-baseline justify-between gap-3">
-            <dt>{{ role.label }}</dt>
-            <dd class="tabular-nums text-base-content/70">{% blocktranslate count counter=role.count %}{{ counter }} record{% plural %}{{ counter }} records{% endblocktranslate %}</dd>
+<c-card class="bg-base-100 {{ class }}" data-card="roles" only>
+  <c-card.header title="{% translate 'Roles' %}" />
+  <c-card.body>
+    {% if roles %}
+      <dl class="flex flex-col gap-3 text-sm">
+        {% for role in roles %}
+          <div class="flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-3">
+              <dt>{{ role.label }}</dt>
+              <dd class="tabular-nums text-base-content/70">{% blocktranslate count counter=role.count %}{{ counter }} record{% plural %}{{ counter }} records{% endblocktranslate %}</dd>
+            </div>
+            <c-progress value="{{ role.percent }}" max="100" label="{{ role.label }}: {{ role.count }}" only />
           </div>
-          <c-progress value="{{ role.percent }}" max="100" label="{{ role.label }}: {{ role.count }}" only />
-        </div>
-      {% endfor %}
-    </dl>
-  {% else %}
-    <c-missing only><span>{% translate "No roles recorded yet. Roles appear here once a credit says how the work was done." %}</span></c-missing>
-  {% endif %}
-</c-mvp.card>
+        {% endfor %}
+      </dl>
+    {% else %}
+      <c-missing only><span>{% translate "No roles recorded yet. Roles appear here once a credit says how the work was done." %}</span></c-missing>
+    {% endif %}
+  </c-card.body>
+</c-card>

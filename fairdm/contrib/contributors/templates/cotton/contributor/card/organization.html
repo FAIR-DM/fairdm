@@ -6,11 +6,13 @@
 {% with c=contributor|as_contributor %}
   {% if c %}
     {% with roles=contributor.roles.all location=c.get_location_display totals=c.get_credit_totals members=c.members.count %}
-      <c-mvp.card.wrapper class="h-full py-5 {{ class }}">
-        <figure class="px-6 pt-6">
-          <c-contributor.avatar :contributor="c" size="xl" class="" />
-        </figure>
-        <div class="card-body items-center text-center">
+      <c-card class="h-full py-5 {{ class }}">
+        <c-slot name="figure">
+          <div class="px-6 pt-6">
+            <c-contributor.avatar :contributor="c" size="xl" class="" />
+          </div>
+        </c-slot>
+        <c-card.body class="items-center text-center">
           <h2 class="card-title"><c-contributor.name :contributor="c" class="" /></h2>
           {% if c.type %}<c-badge text="{{ c.get_type_display }}" variant="primary" class="badge-soft" />{% endif %}
           {% if location %}
@@ -30,8 +32,8 @@
             {% endfor %}
             {% if not members and not totals %}<span class="text-sm text-base-content/70">{% translate "No members or credits yet" %}</span>{% endif %}
           </div>
-        </div>
-      </c-mvp.card.wrapper>
+        </c-card.body>
+      </c-card>
     {% endwith %}
   {% endif %}
 {% endwith %}

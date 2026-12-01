@@ -102,8 +102,8 @@ class TestIdentifiersCard:
         )
 
         assert "PORTALONE" in page.get_text()
-        assert "PORTALONE" in page.find("button")["onclick"]
-        assert page.find("button")["aria-label"]
+        assert "PORTALONE" in page.select_one("button:not(.mvpl-toggle)")["onclick"]
+        assert page.select_one("button:not(.mvpl-toggle)")["aria-label"]
 
     def test_a_given_permalink_is_listed_as_a_link_beside_a_button_that_copies_it(
         self, render_card, soup
@@ -122,7 +122,7 @@ class TestIdentifiersCard:
         anchor = page.find("a", href=link)
         assert anchor is not None
         assert link in anchor.find_next_sibling("button")["onclick"]
-        assert "PORTALONE" in page.find("button")["onclick"]
+        assert "PORTALONE" in page.select_one("button:not(.mvpl-toggle)")["onclick"]
 
     def test_no_permalink_means_no_permalink_row(self, render_card, soup):
         page = soup(
@@ -132,7 +132,7 @@ class TestIdentifiersCard:
         )
 
         assert page.find("a") is None
-        assert len(page.find_all("button")) == 1
+        assert len(page.select("button:not(.mvpl-toggle)")) == 1
 
     def test_a_long_link_keeps_its_whole_address_in_its_title(self, render_card, soup):
         doi = "10.1/" + "x" * 120
@@ -281,5 +281,5 @@ class TestPlaceholderCard:
     def test_it_offers_nothing_to_press(self, render_card, soup):
         page = soup(render_card("placeholder", title="T", icon="map", message="M"))
 
-        assert page.find("button") is None
+        assert page.select_one("button:not(.mvpl-toggle)") is None
         assert page.find("a") is None
