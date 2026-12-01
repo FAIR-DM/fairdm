@@ -13,6 +13,12 @@
   and a block filled without it replaces the panel. A place with nothing in it draws nothing,
   not even an empty wrapper.
 
+  Before the columns, as a direct child of the page's body, is `dashboard.setting_up`: what a
+  person has left of setting up their profile, drawn for them only while something is left.
+  It holds one element, so a template that keeps the panel with `{{ block.super }}` wraps both in
+  one element of its own. From `lg` up it sits in the side column's first row, and below `lg` it
+  comes first on the page.
+
   The wide column, in order: `dashboard.getting_started`, `dashboard.start`,
   `dashboard.pick_up`, `dashboard.attention`, `dashboard.roles`, `dashboard.work`,
   `dashboard.in_use`, `dashboard.main_end`.
@@ -20,7 +26,7 @@
   The side column, in order: `dashboard.news`, `dashboard.this_month`,
   `dashboard.organizations`, `dashboard.people`, `dashboard.tools`, `dashboard.side_end`.
 
-  FairDM fills `dashboard.start`, `dashboard.work`, `dashboard.organizations` and
+  FairDM fills `dashboard.setting_up`, `dashboard.start`, `dashboard.work`, `dashboard.organizations` and
   `dashboard.tools`. The other places are empty, for a portal to fill. Each panel is also a
   component, `<c-dashboard.*>`, that takes its data as attributes.
 {% endcomment %}
@@ -34,6 +40,9 @@
 {% block page.content %}
   <div class="ov record-portal dash">
     <div class="ov-body">
+      {% block dashboard.setting_up %}
+        {% if dash.setting_up %}<c-dashboard.setting-up :setting_up="dash.setting_up" />{% endif %}
+      {% endblock dashboard.setting_up %}
       <div class="ov-main">
         {% block dashboard.getting_started %}{% endblock dashboard.getting_started %}
         {% block dashboard.start %}

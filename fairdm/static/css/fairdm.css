@@ -1843,6 +1843,24 @@ a.ov-row__title:hover { text-decoration: underline; }
 .dash-tool__label { font-weight: 560; font-size: 0.875rem; }
 .dash-tool__hint { font-size: 0.75rem; color: var(--ov-muted); }
 
+/* What is left of setting up a profile. */
+
+.dash-setup { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dash-setup li { padding: 0.55rem 0; border-bottom: 1px solid var(--color-base-300); }
+.dash-setup li:last-child { border-bottom: 0; }
+
+/* The dashboard's body holds the two columns and, when a place draws one, a panel before them.
+ * From `lg` up that panel takes the side column's first row and the work column spans both rows;
+ * below `lg` the single column keeps the panel first. A page with nothing else in the body is
+ * left to the rules above. */
+
+@media (min-width: 1024px) {
+  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) { grid-template-rows: auto 1fr; }
+  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) > .ov-main { grid-column: 1; grid-row: 1 / span 2; }
+  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) > .ov-side { grid-column: 2; grid-row: 2; }
+  .dash > .ov-body > :not(.ov-main):not(.ov-side) { grid-column: 2; grid-row: 1; min-width: 0; }
+}
+
 
 /* Start something new: three choices side by side, stacked on a phone. */
 
