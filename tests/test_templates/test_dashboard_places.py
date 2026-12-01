@@ -62,7 +62,7 @@ def columns_of(client, person):
 
 
 def body_children(client, person):
-    """Sign ``person`` in and return the classes or ``data-card`` of the body's children."""
+    """Sign ``person`` in and return the body's children, by class or ``data-card``."""
     client.force_login(person)
     page = BeautifulSoup(client.get(reverse("home")).content.decode(), "html.parser")
     body = page.select_one(".dash > .ov-body")

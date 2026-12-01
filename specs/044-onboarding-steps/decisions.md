@@ -239,3 +239,14 @@ would have changed it.
 
 **ADR:** the home view leaves `dash["setting_up"]` out of the context when a person has nothing
 left to set up.
+
+## D21. The page fixture of the dashboard places tests moves to module level
+
+**Decision.** `portal_page`, the fixture that makes the home view draw the test-only template,
+moves out of `TestDashboardPlaces` to the module, so the new class that fills the setting-up place
+can use it. No assertion of an existing test changes.
+
+**Why.** Two classes need the same fixture and a copy would drift.
+
+**ADR:** the dashboard places tests share one fixture at module level.
+
