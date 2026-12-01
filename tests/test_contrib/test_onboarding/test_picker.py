@@ -243,20 +243,20 @@ class TestRorGroup:
     def test_it_leaves_out_what_the_portal_holds_or_the_ORCID_group_lists(
         self, with_orcid, orcid_says, ror_says
     ):
-        held = OrganizationFactory(name="Held Institute")
+        held = OrganizationFactory(name="Held College")
         ContributorIdentifierFactory(
             related=held, type=ROR, value="https://ror.org/02nr0ka47"
         )
         orcid_says(orcid_row("Listed College", ror="03yrm5c26"))
         ror_says(
-            ror_record("02nr0ka47", "Held Institute"),
+            ror_record("02nr0ka47", "Held College"),
             ror_record("03yrm5c26", "Listed College"),
-            ror_record("04ers2y35", "Fresh Institute"),
+            ror_record("04ers2y35", "Fresh College"),
         )
 
-        context = affiliation_results(with_orcid, "inst", HERE)
+        context = affiliation_results(with_orcid, "college", HERE)
 
-        assert [row["name"] for row in context["ror"]] == ["Fresh Institute"]
+        assert [row["name"] for row in context["ror"]] == ["Fresh College"]
         assert context["ror_unavailable"] is False
 
     @pytest.mark.parametrize(

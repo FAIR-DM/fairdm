@@ -34,13 +34,13 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: the Contributors tab's steps render as before, and the results component
+- [x] T004 [US1] Tests: the Contributors tab's steps render as before, and the results component
   draws a ROR group, the heading inputs and the plus icon when they are given
   (`test_contributors/test_plugins/`); `test_onboarding/test_picker.py`, which includes the details of an ORCID pick keeping its dates and department. They fail because the
   inputs and `picker.py` do not exist.
-- [ ] T005 [US1] The optional `icon` on `pick.html` and the optional `orcid_label`,
+- [x] T005 [US1] The optional `icon` on `pick.html` and the optional `orcid_label`,
   `pick_icon` and `ror` on `affiliation_results.html`.
-- [ ] T006 [US1] `fairdm/contrib/onboarding/picker.py`: the picker's results for a person and a
+- [x] T006 [US1] `fairdm/contrib/onboarding/picker.py`: the picker's results for a person and a
   query. The tests go green.
 
 ### Group 3
