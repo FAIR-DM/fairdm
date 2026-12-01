@@ -15,6 +15,7 @@ pytestmark = pytest.mark.django_db
 
 NAME_URL = "onboarding:name"
 ABOUT_URL = "onboarding:about"
+CONFIRM_URL = "onboarding:confirm"
 
 
 @pytest.fixture
@@ -99,7 +100,7 @@ class TestNameStepOpens:
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 2)
+        assert (response.context["number"], response.context["total"]) == (1, 3)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -284,7 +285,7 @@ class TestAboutStepOpens:
 
         assert response.status_code == 200
         assert response.context["back_url"] == reverse(NAME_URL)
-        assert (response.context["number"], response.context["total"]) == (2, 2)
+        assert (response.context["number"], response.context["total"]) == (2, 3)
 
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
@@ -335,7 +336,7 @@ class TestAboutStepSaves:
         assert "about" in person.onboarding.done
         assert "about" not in person.onboarding.skipped
         assert response.status_code == 302
-        assert response.url == reverse("home")
+        assert response.url == reverse(CONFIRM_URL)
 
     def test_a_removed_or_empty_row_is_not_stored(self, client, named):
         data = about_post(
@@ -402,7 +403,7 @@ class TestAboutStepSkip:
         assert "about" in person.onboarding.done
         assert "about" in person.onboarding.skipped
         assert response.status_code == 302
-        assert response.url == reverse("home")
+        assert response.url == reverse(CONFIRM_URL)
 
     def test_a_get_never_skips(self, client, named):
         client.get(reverse(ABOUT_URL), {"action": "skip"})
@@ -426,3 +427,183 @@ class TestAboutStepFields:
         html = client.post(reverse(ABOUT_URL), data).content.decode()
 
         assert 'aria-invalid="true"' in html
+
+
+class TestConfirmStepOpens:
+    """Opening the confirm step."""
+
+    def test_it_shows_the_public_name_other_names_biography_and_links(
+        self, client, named
+    ):
+        person = named.person
+        person.alternative_names = ["L. Hoffmann", "Lena H."]
+        person.profile = "I study lakes."
+        person.links = ["https://example.org/lab"]
+        person.save(update_fields=["alternative_names", "profile", "links"])
+
+        response = client.get(reverse(CONFIRM_URL))
+
+        assert response.status_code == 200
+        html = response.content.decode()
+        for value in (person.name, "L. Hoffmann, Lena H.", "I study lakes."):
+            assert value in html
+        assert "https://example.org/lab" in html
+
+    def test_each_empty_value_shows_a_dash_and_never_none(self, client, named):
+        person = named.person
+        person.alternative_names = []
+        person.profile = ""
+        person.links = []
+        person.save(update_fields=["alternative_names", "profile", "links"])
+
+        html = client.get(reverse(CONFIRM_URL)).content.decode()
+
+        assert html.count("\u2014") >= 3
+        assert "None" not in html
+
+    def test_each_part_has_a_change_link_that_returns_here(self, client, named):
+        html = client.get(reverse(CONFIRM_URL)).content.decode()
+
+        assert f"{reverse(NAME_URL)}?next=confirm" in html
+        assert f"{reverse(ABOUT_URL)}?next=confirm" in html
+
+    def test_it_counts_as_the_last_of_the_steps(self, client, named):
+        response = client.get(reverse(CONFIRM_URL))
+
+        assert (response.context["number"], response.context["total"]) == (3, 3)
+        assert response.context["back_url"] == reverse(ABOUT_URL)
+
+    def test_a_get_records_nothing(self, client, named):
+        client.get(reverse(CONFIRM_URL))
+
+        named.refresh_from_db()
+        assert named.completed is None
+
+    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
+        response = client.get(reverse(CONFIRM_URL))
+
+        assert response.url == reverse(NAME_URL)
+
+
+class TestConfirmStepConfirms:
+    """Posting the confirm step."""
+
+    def test_it_records_completed_adds_a_message_and_goes_to_the_dashboard(
+        self, client, named
+    ):
+        person = named.person
+        before = (person.is_active, person.is_claimed, person.name, person.profile)
+
+        response = client.post(reverse(CONFIRM_URL))
+
+        named.refresh_from_db()
+        person.refresh_from_db()
+        assert named.completed is not None
+        assert response.status_code == 302
+        assert response.url == reverse("home")
+        assert len(list(get_messages(response.wsgi_request))) == 1
+        assert before == (
+            person.is_active,
+            person.is_claimed,
+            person.name,
+            person.profile,
+        )
+
+    def test_a_person_with_no_name_is_sent_to_the_name_step_and_not_completed(
+        self, client, nameless
+    ):
+        response = client.post(reverse(CONFIRM_URL))
+
+        assert response.url == reverse(NAME_URL)
+        assert Onboarding.objects.get(person=nameless).completed is None
+
+    def test_confirming_again_goes_to_the_dashboard(self, client, named):
+        client.post(reverse(CONFIRM_URL))
+        response = client.post(reverse(CONFIRM_URL))
+
+        assert response.url == reverse("home")
+
+    def test_a_step_opens_after_confirming_with_a_way_back_to_the_portal(
+        self, client, named
+    ):
+        client.post(reverse(CONFIRM_URL))
+
+        response = client.get(reverse(ABOUT_URL))
+
+        assert response.status_code == 200
+        assert response.context["completed"] is True
+        assert response.context["can_finish_later"] is False
+
+
+class TestStepsGoOnToConfirm:
+    """The confirm step is what comes after the last step."""
+
+    def test_the_about_step_goes_on_to_confirm(self, client, named):
+        response = client.post(reverse(ABOUT_URL), about_post())
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_the_index_sends_a_person_with_every_step_done_to_confirm(
+        self, client, named
+    ):
+        named.mark("about")
+
+        response = client.get(reverse("onboarding:index"))
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_the_run_lists_confirm_as_the_third_step(self, named):
+        run = named.run_of_steps("confirm")
+
+        assert [step["url_name"] for step in run][-1] == CONFIRM_URL
+        assert run[-1]["state"] == "current"
+        assert len(run) == 3
+
+    def test_confirming_is_listed_once_in_what_is_left(self, named):
+        status = Onboarding.objects.status_for(named.person)
+
+        urls = [part["url_name"] for part in status["parts"]]
+        assert urls == [CONFIRM_URL]
+        assert (status["done"], status["total"]) == (1, 2)
+
+
+class TestChangeAndReturn:
+    """A step opened from the confirm step returns to it."""
+
+    def test_saving_the_name_step_returns_to_confirm(self, client, named):
+        response = client.post(f"{reverse(NAME_URL)}?next=confirm", name_post())
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_saving_the_about_step_returns_to_confirm(self, client, named):
+        response = client.post(f"{reverse(ABOUT_URL)}?next=confirm", about_post())
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_skipping_the_about_step_returns_to_confirm(self, client, named):
+        response = client.post(
+            f"{reverse(ABOUT_URL)}?next=confirm", about_post(action="skip")
+        )
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_the_form_keeps_the_query_through_a_refused_post(self, client, named):
+        url = f"{reverse(NAME_URL)}?next=confirm"
+
+        response = client.post(url, name_post(given_name=""))
+
+        assert response.status_code == 200
+        assert 'action="?next=confirm"' in response.content.decode()
+
+    def test_the_form_has_no_query_without_it(self, client, named):
+        html = client.get(reverse(NAME_URL)).content.decode()
+
+        assert "next=confirm" not in html
+
+    @pytest.mark.parametrize("value", ["anything-else", "https://elsewhere"])
+    def test_any_other_value_is_ignored(self, client, named, value):
+        response = client.post(
+            reverse(NAME_URL), name_post(), QUERY_STRING=f"next={value}"
+        )
+
+        assert response.url == reverse(ABOUT_URL)
