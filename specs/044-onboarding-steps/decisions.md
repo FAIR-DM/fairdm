@@ -301,6 +301,11 @@ stored links.
 
 **ADR:** none — local to the about and name steps
 
+The link rows are drawn by the formset row, which draws each field through `as_crispy_field`.
+That filter reads the helper's `field_template` and not its layout, so the `https://` before the
+address is drawn by a field template (`onboarding/fields/https_field.html`) and not by
+`PrependedText`, which only a layout applies.
+
 ## D23. The setting-up panel follows the prototype's title, padding and a line under each row
 
 **Decision.** The panel is no longer the tighter side panel, is titled "Finish onboarding", and

@@ -50,6 +50,7 @@ class NameForm(forms.Form):
         label=_("Given names"),
         max_length=150,
         help_text=_("Your first and any middle names, as you publish them."),
+        error_messages={"required": _("Enter your given names")},
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "given-name",
@@ -63,7 +64,9 @@ class NameForm(forms.Form):
         max_length=150,
         help_text=_("A citation lists your family name first, then your initials."),
         error_messages={
-            "required": _("Enter your family name, or say that you have only one name.")
+            "required": _(
+                "Enter your family name, or tick that you have only one name."
+            )
         },
         widget=forms.TextInput(
             attrs={
@@ -83,9 +86,8 @@ class NameForm(forms.Form):
         max_length=255,
         required=False,
         help_text=_(
-            "This is how other people on the portal see you. Leave it empty to "
-            "use your given and family names. Your citations always use the "
-            "names above."
+            "This is how other people on the portal see you, and how we greet "
+            "you. Your citations always use the names above."
         ),
         widget=forms.TextInput(attrs={"x-model": "called", ":placeholder": "plain()"}),
     )
@@ -96,6 +98,7 @@ class NameForm(forms.Form):
         super().__init__(*args, **kwargs)
         if self.is_bound and self["single_name"].value():
             self.fields["family_name"].required = False
+            self.fields["given_name"].error_messages["required"] = _("Enter your name")
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(

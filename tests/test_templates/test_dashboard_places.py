@@ -212,3 +212,14 @@ class TestDashboardSettingUpPlace:
 
         assert page.select_one(".ov-main > [data-card='portal-main']") is not None
         assert len(page.select("[data-card='setting_up']")) == 1
+
+    def test_a_person_still_setting_up_sees_one_panel_and_the_start_cards(self, client):
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
+
+        assert len(page.select("[data-card='setting_up']")) == 1
+        assert page.select_one(".ov-main > [data-card='start']") is not None
+        assert page.select(".ov-main [data-card='setting_up']") == []
+        assert page.select(".ov-side [data-card='setting_up']") == []
