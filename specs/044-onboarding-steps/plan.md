@@ -5,13 +5,13 @@
 ## Summary
 
 A new app, `fairdm.contrib.onboarding`, holds one record per person who has started setting up
-(`Onboarding`), a registry of steps in the agreed order of all six, the views of the three steps
+(`Onboarding`), the steps this feature delivers in the agreed order of all six, the views of the three steps
 this feature delivers (your name, about you, confirm), a full-screen frame ported from the
 prototype, a middleware that holds an account with no name at the name step, and the data for the
 dashboard's new setting-up place. The dashboard gains one block, `dashboard.setting_up`, drawn
 once, which the page's grid lays first on a narrow screen and at the top of the side column from
 `lg` up. The three steps owned by other features (organisations, identifiers, "Is this you?")
-register themselves in the registry when their own work lands, at their fixed position.
+are added to the steps' tuple when their own work lands, at their fixed position.
 
 ## Technical Context
 
@@ -37,49 +37,58 @@ register themselves in the registry when their own work lands, at their fixed po
 
 `Onboarding`: `person` (one to one with the user model, `related_name="onboarding"`), `started`
 (set when created), `completed` (null until confirmed), `done` and `skipped` (lists of step keys),
-`single_name` (the person said they have only one name). Methods: `mark(key, skipped=False)`,
-`is_done(key)`, `is_skipped(key)`. The prototype's `route`, `independent` and `later` fields do not
+`single_name` (the person said they have only one name). Only `person` is indexed (it is unique);
+nothing queries the others. The prototype's `route`, `independent` and `later` fields do not
 exist: the first two belong to later work and finishing later is a redirect that records nothing.
+
+`has_name` is the one meaning of "has a name" everywhere (D17): the person's public name is not
+empty and the name step is in `done`. It is the opposite of being held (D2). Finish later, Sign
+out, which steps open, and the guard on confirming all read it.
+
+Methods on the model: `mark(key, skipped=False)` and `run_of_steps(current)`, which returns, for
+each step in `STEPS`, its number, label, address, state (`done`, `skipped`, `current` or `to_come`)
+and whether it can be opened: a step the person has done, skipped or reached, or any step once
+they have a name. Without a name only the name step opens.
+
+`OnboardingManager` (the model's `objects`): `start(person)` gets or creates the record,
+`is_held(user)` is the rule for who is held (D2), and `status_for(person)` returns `None` when the
+person never started or has confirmed, and otherwise the parts left (each with a label and the
+address of its step), how many are done and how many there are. With this feature alone the parts
+are the name and confirming. The onboarding app is part of FairDM's own `INSTALLED_APPS`, so the
+core home view reads `status_for` without a guard.
 
 ### `fairdm/contrib/onboarding/steps.py`
 
-The registry. `Step` is a frozen dataclass of `key`, `label`, `url_name`, `required` and
-`skippable`. `ORDER` is the tuple of the six keys in the agreed order: `name`, `affiliations`,
-`identifiers`, `is_this_you`, `about`, `confirm`. `register(step)` adds a step and refuses a key
-that is not in `ORDER`. `installed()` returns the registered steps in `ORDER`. This feature
-registers `name`, `about` and `confirm` in its app's `ready`. A later feature registers its own
-step the same way. Nothing else in the app names a step by position.
-
-### `fairdm/contrib/onboarding/services.py`
-
-- `start(person)` gets or creates the person's record.
-- `run_of_steps(onboarding, current)` returns, for each installed step, its number, label, address,
-  state (`done`, `skipped`, `current` or `to_come`) and whether it can be opened: a step the person
-  has done, skipped or reached, or any step once the person has a name. Without a name only the
-  name step opens.
-- `setup_status(person)` returns `None` when the person never started or has confirmed, and
-  otherwise the parts left (each with a label and the address of its step), how many are done and
-  how many there are. With this feature alone the parts are the name and confirming. A later step
-  that makes a person citable adds its part through the registry (a `Step` has a `citable` flag,
-  true for the name, organisations and identifiers, false for about you and "Is this you?").
-- `is_held(user)` is the one rule for who is held (D2).
+`Step` is a frozen dataclass of `key`, `label`, `url_name`, `required`, `skippable` and `citable`
+(true where the part makes the person citable and so is listed on the home page: the name, and
+later organisations and identifiers). `STEPS` is the tuple of the steps this feature delivers, in
+the agreed order of all six: your name, about you, confirm. Where you work, personal identifiers
+and "Is this you?" are not in it. The feature that delivers each adds its `Step` to the tuple at
+its place in the order, which the developer reference states (D11). Nothing else in the app names
+a step by position.
 
 ### `fairdm/contrib/onboarding/forms.py`
 
 - `NameForm`: `given_name`, `family_name`, `single_name` (a checkbox), `public_name`. Crispy,
   `form_tag=False`. A given name is required. A family name is required unless `single_name` is
   ticked, in which case it is cleared. Help text explains why the name is asked in parts and what
-  the public name is for. No label says optional.
-- `OtherNameForm` and `OtherNameFormSet`: a given name and a family name per row, deletable.
-  `split_other_name(text)` splits a stored name at its last space (a single word is a family name)
-  and `join_other_name(given, family)` is its inverse.
+  the public name is for. No label says optional. The public name's initial value is empty when
+  the stored name equals the stored given and family names joined (or the given name alone for a
+  single name), so leaving it empty keeps it derived.
+- `OtherNameForm` and `OtherNameFormSet`: a given name and a family name per row, deletable, with
+  a `joined()` method that gives the stored string. The initial rows come from the existing
+  `split_name` in `fairdm/contrib/contributors/plugins/tab_people.py` (last space, a single word
+  is a family name), imported or moved to a contributors utility module in the same commit with
+  its callers updated. No second splitter is written.
 - `AboutForm`: a model form on `Person` with `image` (`ImageInput(aspect_ratio=1, show_input=False,
   height=9, mask="circle")`) and `profile` (`CharactersLeftTextarea`).
-- `LinkForm` and `link_formset_class(count)`: one `URLField` per row laid out with
-  `PrependedText("url", "https://")`. The initial value drops a leading `https://`. The field
-  drops an `https://` the person typed, assumes `https` for a bare address, and refuses `http://`
-  and anything that is not a web address. The formset class has `max_num = max(3, count)` so a
-  profile holding more than three links keeps all of them and no row can be added past the third.
+- `LinkForm` and `link_formset_class(count)`: one `URLField` (with an added
+  `URLValidator(schemes=["https"])`) per row, laid out with `PrependedText("url", "https://")`.
+  The initial value drops a leading `https://`. Django's field assumes `https` for a bare address
+  and refuses anything that is not a web address. The formset class has `max_num = max(3, count)`
+  and `validate_max=True`, where `count` is the number of links stored on the person, read from
+  the stored profile on both GET and POST. A profile holding more than three links keeps all of
+  them and no row can be added past the third.
 
 ### `fairdm/contrib/onboarding/views.py` and `urls.py`
 
@@ -93,9 +102,11 @@ steps, "Step n of total", Back's address, Finish later or Sign out, the return a
 - `FinishLaterView` at `/welcome/later/` (POST): with a name, a message and the home page. Without
   one, back to the name step.
 - A step opened with `?next=confirm` returns to the confirm step on saving. The value is compared
-  with the one fixed string and anything else is ignored.
-- Confirming needs only the name, records `completed`, adds a success message that does not claim
-  the profile is live (D5), and goes to the dashboard.
+  with the one fixed string and anything else is ignored. It survives the POST (the form posts to
+  its own address with the query string kept) on a refused form as well as on Skip.
+- Skipping, confirming and finishing later are POST only, so a GET never records any of them.
+- Confirming needs only the name (`has_name`), records `completed`, adds a success message that
+  does not claim the profile is live (D5), and goes to the dashboard.
 - Every view returns to the step with the person's entries and the errors on a refused form.
 
 URLs use the prototype's addresses so the parity check compares like with like.
@@ -103,9 +114,10 @@ URLs use the prototype's addresses so the parity check compares like with like.
 ### `fairdm/contrib/onboarding/middleware.py`
 
 `OnboardingMiddleware`, after authentication and messages in `MIDDLEWARE`. It redirects to the name
-step a `GET` page load from an authenticated, non-superuser account for which `is_held` is true,
-unless the request is an htmx request, asks for something other than a page, or resolves to an
-exception: the steps themselves, allauth's pages under the account center (signing out and
+step a `GET` page load from an authenticated, non-superuser account for which `is_held` is true.
+A page load is a `GET` whose `Accept` header includes `text/html` and that carries no `HX-Request`
+header (read from `request.headers`, since the htmx middleware runs later). It does not redirect
+the request when it resolves to an exception: the steps themselves, allauth's pages under the account center (signing out and
 confirming an email), the legal pages, static and media files, the administration site, the
 language switch, the javascript catalogue and the API. Exceptions are decided from the resolved
 view's route and the configured static and media prefixes, not from a hand-kept list of prefixes
@@ -125,10 +137,14 @@ that drifts from the URL configuration. It starts the record when it holds an ac
   `c-overview.panel`, the progress bar, and one link per part left. `data-card="setting_up"`.
 - `fairdm/templates/fairdm/dashboard.html` gains the block `dashboard.setting_up`, a direct child
   of `.ov-body` and first in the document, so it comes before everything on a narrow screen. The
-  rules in `fairdm/static/css/fairdm.css` place any direct child of `.ov-body` other than the two
-  columns in the side column's first row from `lg` up, and change the grid only when such a child
-  exists (`:has`), so a page without the panel is laid out exactly as it is on `main`.
-- `FairDMHomeView.get_setting_up()` feeds `dash["setting_up"]` from `setup_status`.
+  rules in `fairdm/static/css/fairdm.css`, scoped to `.dash > .ov-body` so the record pages that
+  share `.ov-body` are untouched, place any direct child other than the two columns in the side
+  column's first row from `lg` up, and change the grid only when such a child exists (`:has`), so
+  a page without the panel is laid out exactly as it is on `main`. The place holds one element:
+  a portal that adds to the panel with `{{ block.super }}` puts both inside one element of its own
+  (D13). From `lg` up the keyboard reaches the side column's top panel before the main column,
+  which is accepted.
+- `FairDMHomeView.get_setting_up()` feeds `dash["setting_up"]` from `Onboarding.objects.status_for`.
 
 ### Settings and URL configuration
 
@@ -139,8 +155,8 @@ included in `fairdm/conf/urls.py` before `fairdm.core.urls`.
 
 - `docs/users/set-up-your-profile.md`: the steps, finishing later, confirming. Written in the
   group that introduces each step.
-- `docs/developers/reference/onboarding-steps.md`: the registry, `Step`, how a feature registers
-  its step, the order. Written with the registry.
+- `docs/developers/reference/onboarding-steps.md`: `STEPS`, `Step`, the agreed order of all six
+  and how a later feature adds its step at its place. Written with the steps module.
 - `docs/developers/reference/dashboard-page.md` and the how-to: the new place, its position in
   page order, its column behaviour and that it holds one element.
 - `specs/043-dashboard-home/spec.md`: FR-013's list of places gains the new place.
@@ -152,29 +168,32 @@ All in classes named for the subject, in modules mirroring the source. Wording, 
 order of sections get no test.
 
 - `tests/test_contrib/test_onboarding/test_models.py`: `mark` records done, a skipped step is
-  also done and skipped, marking again moves a step from skipped to done, one record per person.
-- `tests/test_contrib/test_onboarding/test_steps.py`: only registered steps are listed, in
-  `ORDER` whatever the registration order, a key outside `ORDER` is refused, the three of this
-  feature are registered.
-- `tests/test_contrib/test_onboarding/test_services.py`: `run_of_steps` states and openability with
-  and without a name; `setup_status` is `None` for a person who never started, for one who
-  confirmed, and lists the name and confirming for one who started with no name and the one part
-  left once the name is done; `is_held` for a nameless account, a started account without the name
-  step done, a superuser, a named account that never opened a step, a confirmed account.
+  also done and skipped, marking again moves a step from skipped to done, one record per person;
+  `run_of_steps` states and openability with and without a name; `is_held` for a nameless
+  account, a started account without the name step done, a superuser, a named account that never
+  opened a step, a confirmed account; `status_for` is `None` for a person who never started and
+  for one who confirmed, and lists the name and confirming for one who started with no name and
+  the one part left once the name is done. Built with `OnboardingFactory` (in
+  `fairdm/factories/`) and an `onboarding` fixture in the package's `conftest.py`. The test
+  package has an `__init__.py` like its siblings.
 - `tests/test_contrib/test_onboarding/test_forms.py`: the name form's required parts and the
-  single-name case, the public name filled from the two names, `split_other_name` and
-  `join_other_name` round trip (last space, single word), a link refuses `http://` and a
-  non-address, keeps a typed `https://` from doubling, gets `https` for a bare address, a stored
-  `http://` link is refused on saving, the formset keeps more than three stored links and refuses
-  a fourth row added past three, a field's help text exists and none is labelled optional.
+  single-name case, the public name filled from the two names and left derived when the stored
+  name equals them joined, the other names' initial rows from `split_name` (last space, single
+  word), a link refuses `http://` and a non-address, accepts a typed `https://` without doubling
+  it, gets `https` for a bare address, a stored `http://` link is refused on saving, the formset
+  keeps more than three stored links and refuses a fourth row posted past three stored (total
+  forms four against three stored).
 - `tests/test_contrib/test_onboarding/test_views.py`: through the test client, one test per
   acceptance scenario of User Story 1 the views decide (3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15,
   16, 17, 18, 19, 20), the step's answer on a refused form keeps entries, a person with no name
   has no later step offered and no Finish later, a message uses the portal's messages (21),
-  `?next=` values other than the fixed one are ignored. Each field is rendered with a label and
-  an error with its field's description (22).
+  `?next=` values other than the fixed one are ignored. A named account with a record and no name
+  step done is offered Sign out, not Finish later, and POST of Finish later returns it to the name
+  step. Confirming leaves `is_active`, `is_claimed` and the profile fields unchanged (FR-014).
+  Each field is rendered with a label and an error with its field's description (22).
 - `tests/test_contrib/test_onboarding/test_middleware.py`: scenarios 1 and 2 and the edge cases:
-  not a superuser, not a post, not an htmx request, not an API call, not the steps and the
+  not a superuser, not a post, not an htmx request, not a request whose `Accept` has no `text/html` (event stream,
+  JSON), not the steps and the
   exceptions, a named account with no record is untouched, an account that has not saved the name
   step is held once it has started, a confirmed account is not held.
 - `tests/test_views/test_generic.py`, `TestDashboard`: `get_setting_up` is `None` for a visitor
@@ -184,7 +203,9 @@ order of sections get no test.
   count, appears once in the document, is absent when nothing is left, and takes no space.
 - `tests/test_templates/test_dashboard_places.py`: a template extending the dashboard that fills
   the new place with its own element shows it and not the panel, one that empties it shows
-  nothing, one that keeps the panel with `{{ block.super }}` shows both; the direct children of
+  nothing, one that keeps the panel with `{{ block.super }}` inside one element of its own shows
+  both, and one page (the test portal page that already fills `getting_started`) renders for a
+  person with setting up left and shows both that content and the panel; the direct children of
   `.ov-body` are exactly the main column, the side column and what the place draws; the existing
   checks of `.ov-main` and `.ov-side` pass unchanged.
 - `tests/test_browser/test_onboarding.py`, marked `e2e`: one path, from the name step to the
@@ -192,7 +213,7 @@ order of sections get no test.
 
 ## Order of work
 
-1. The app, record, registry and its developer reference (group 1).
+1. The app, record, steps and the developer reference (group 1).
 2. The frame and the name step with finishing later (group 2).
 3. About you (group 3).
 4. Confirm, change and return (group 4).

@@ -115,17 +115,18 @@ reviewing requests and "Your identity", which belong to issues 787, 788 and 786.
 **Why.** Not asked for, and outside the issue. The difference between the two (one accepts
 `http://`) is noted as an open risk.
 
-## D11. Later steps register themselves
+## D11. The steps this feature delivers are a tuple, in the agreed order
 
 **Ambiguity.** The run of steps lists all six in a fixed order, but three steps belong to other
 work and must not be listed until they are delivered.
 
-**Chosen.** A small registry in the new app fixes the order of the six keys and lists only the
-steps that have been registered. This feature registers your name, about you and confirm. Each
-later feature registers its own step when its app is ready, and goes in at its fixed place.
+**Chosen.** `STEPS` is a tuple of the three steps this feature delivers (your name, about you,
+confirm). The developer reference states the agreed order of all six. The feature that delivers
+each of the others adds its step to the tuple at its place in that order.
 
-**Why.** Nothing then names a step by position, a missing step needs no placeholder, and the
-three later features add a line each instead of editing this feature's views.
+**Why.** Nothing then names a step by position, and a missing step needs no placeholder. A
+registration mechanism for three entries, with no second user of it in main yet, would be more
+machinery than a tuple the next feature edits.
 
 ## D12. The record keeps only what this feature needs
 
@@ -175,3 +176,19 @@ confirm step.
 
 **Why.** Confirming changes nothing about who can see the profile (D5), and a message that said
 otherwise would be wrong.
+
+## D17. "Has a name" means the name step is saved
+
+**Ambiguity.** The hold keeps an account at the name step when its public name is empty, and also
+when it has started setting up and not saved the name step, even if a public name is stored. Finish
+later, Sign out, which steps open and confirming all say "once the person has a name".
+
+**Chosen.** "Has a name" means the public name is not empty and the name step is saved: the
+opposite of being held. A named account that opens the steps by their address is held and offered
+Sign out until it saves the name step, which opens filled and needs one Continue. Finish later and
+every later step are offered once it has.
+
+**Why.** One rule for who is held and who may leave, so Finish later never sends a person to a
+page the hold sends straight back. The consequence, that a state-changing record is made on a GET
+of a step address, follows from the approved clarification that opening the steps starts setting
+up. It is recorded here for veto.

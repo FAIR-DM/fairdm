@@ -19,21 +19,22 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 1
 
-- [ ] T001 [US1] Tests: `tests/test_contrib/test_onboarding/test_models.py` and `test_steps.py`,
-  as plan.md "Tests" lists them. They fail because the app does not exist.
-- [ ] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding`,
-  its migration, `steps.py` with the registry, the three steps registered in `ready`), added to
+- [ ] T001 [US1] Tests: `tests/test_contrib/test_onboarding/test_models.py` (the record,
+  `run_of_steps`, `is_held`, `status_for`), with `OnboardingFactory` in `fairdm/factories/` and the
+  `onboarding` fixture in the package's `conftest.py`, as plan.md "Tests" lists them. They fail
+  because the app does not exist.
+- [ ] T002 [US1] The app `fairdm.contrib.onboarding` (`apps.py`, `models.py` with `Onboarding` and its
+  manager, its migration, `steps.py` with `Step` and `STEPS`), added to
   `INSTALLED_APPS`. The new tests go green and `makemigrations --check` is clean.
 - [ ] T003 [US1] Documentation: `docs/developers/reference/onboarding-steps.md` and the
   `CHANGELOG.md` entry under Added.
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: `test_services.py` (`run_of_steps`, `is_held`), `test_forms.py` (name
-  form, other names) and the name-step part of `test_views.py`, as plan.md lists them. They fail
+- [ ] T004 [US1] Tests: `test_forms.py` (name form, other names) and the name-step part of `test_views.py`, as plan.md lists them. They fail
   because the code does not exist.
-- [ ] T005 [US1] `services.py` (`start`, `run_of_steps`, `is_held`), the name form and other
-  names formset in `forms.py`.
+- [ ] T005 [US1] `Onboarding.run_of_steps`, `has_name` and the manager's `start`, `is_held` and
+  `status_for`, the name form and other names formset in `forms.py`.
 - [ ] T006 [US1] `StepView`, `StepsIndexView`, `NameStepView`, `FinishLaterView` and `urls.py`,
   included in `fairdm/conf/urls.py`. The view tests go green.
 - [ ] T007 [US1] The frame and the name step, ported: `static/onboarding/onboarding.css`,
@@ -69,10 +70,12 @@ Starts after Phase 1 has converged: both phases write the dashboard template, `g
 
 ### Group 6
 
-- [ ] T018 [US2] Tests: `setup_status` in `test_services.py`, `TestDashboard.get_setting_up` in
+- [ ] T018 [US2] Tests, with the new place's cases in `test_dashboard_places.py` (a portal that
+  fills it, empties it, keeps the panel with `{{ block.super }}` inside one element, and the page
+  that already fills `getting_started`): `status_for` in `test_models.py`, `TestDashboard.get_setting_up` in
   `tests/test_views/test_generic.py` and the panel tests in `tests/test_templates/test_dashboard.py`.
   They fail because the code does not exist.
-- [ ] T019 [US2] `setup_status`, `FairDMHomeView.get_setting_up` and the `dash["setting_up"]`
+- [ ] T019 [US2] `FairDMHomeView.get_setting_up` and the `dash["setting_up"]`
   entry.
 - [ ] T020 [US2] The component `c-dashboard.setting-up`, the block `dashboard.setting_up` in
   `fairdm/templates/fairdm/dashboard.html` and the grid rules in `fairdm.css`. The tests go
@@ -82,11 +85,11 @@ Starts after Phase 1 has converged: both phases write the dashboard template, `g
 
 ## Phase 3: User Story 3 — A portal developer replaces or removes the setting-up panel (P3)
 
+The places tests for the new place are written in group 6 (T018), red before the block is added
+(T020). Story 3 has no code of its own: it holds the end to end test and the check that the place
+behaves as a place.
+
 ### Group 7
 
-- [ ] T022 [US3] Tests: the new place in `tests/test_templates/test_dashboard_places.py`, as plan.md
-  lists them. They fail until the place is exercised from a portal template.
-- [ ] T023 [US3] Any change the tests show is needed so a portal can replace, keep with
-  `{{ block.super }}` or empty the place, at every width. The tests go green.
-- [ ] T024 [US3] The end to end test `tests/test_browser/test_onboarding.py`: name step to the
-  dashboard.
+- [ ] T022 [US3] The end to end test `tests/test_browser/test_onboarding.py`: name step to the
+  dashboard, the live preview, the add and remove of rows.

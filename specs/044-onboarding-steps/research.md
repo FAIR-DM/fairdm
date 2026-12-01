@@ -58,20 +58,22 @@ stopped.
   read as the pattern for what is exempt. A new middleware in the new app. Nothing installed fits,
   because the condition is this portal's.
 - **The record of which steps are done**: no model on `main`. A new model, `Onboarding`.
-- **The list of steps and who plugs in**: no registry on `main`. A new small module in the new app.
+- **The list of steps**: nothing on `main`. A new small module in the new app holding `Step` and
+  the tuple `STEPS`.
+- **The steps' base view, the model's methods and manager, the links and other-name forms**: new
+  code in the new app. The one thing that exists is `split_name` in
+  `fairdm/contrib/contributors/plugins/tab_people.py`, which splits a name at its last space as the
+  spec wants, and is reused.
 - **The dashboard's panel**: a new component in `fairdm/templates/cotton/dashboard/`, beside the
   existing ones, drawn with `c-overview.panel`, which exists on `main`.
-- **Splitting a stored name into a given and a family name**: Django and the standard library have
-  `str.rpartition`. No name parser is added.
 
 ## Unknowns settled
 
 - **Where the new app lives**: `fairdm/contrib/onboarding`, label `onboarding`, as the prototype's
   app, added to `INSTALLED_APPS` after `fairdm.contrib.identity`. The `identity` app is the portal's
   identifier vocabulary and is not the place for setting up.
-- **How the later steps plug in**: each later step's feature registers its own step in the registry
-  when its app is ready. The registry fixes the order of all six, lists only those registered and
-  counts only those (decision D11, and an ADR).
+- **How the later steps plug in**: each later step's feature adds its own `Step` to `STEPS` at its
+  place in the agreed order (decision D11).
 - **How the home page learns what is left**: the view's `get_dashboard_context` gains one entry,
   `dash["setting_up"]`, as FS-043 built every other panel's data. The prototype's `onboarding_tasks`
   template tag is not ported.
