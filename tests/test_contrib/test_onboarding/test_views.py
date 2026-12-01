@@ -5,7 +5,7 @@ from django.contrib.messages import get_messages
 from django.urls import reverse
 
 from fairdm.contrib.onboarding.models import Onboarding
-from fairdm.factories import OnboardingFactory, PersonFactory
+from fairdm.factories import PersonFactory
 
 pytestmark = pytest.mark.django_db
 
