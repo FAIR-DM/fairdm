@@ -552,6 +552,182 @@ class TestFetchRor:
 
 
 @pytest.mark.django_db
+class TestRorDomains:
+    def test_a_record_carries_the_domains_ror_lists(self, registry_network, recorded):
+        registry_network.answer(ror_record_address(GFZ), recorded("ror-record"))
+
+        assert Ror().fetch(GFZ)["domains"] == ["gfz-potsdam.de", "gfz.de"]
+
+    def test_domains_are_lower_case(self, registry_network, recorded):
+        body = recorded("ror-record")
+        body["domains"] = ["GFZ.de"]
+        registry_network.answer(ror_record_address(GFZ), body)
+
+        assert Ror().fetch(GFZ)["domains"] == ["gfz.de"]
+
+    @pytest.mark.parametrize("listed", [None, []])
+    def test_a_record_listing_none_has_an_empty_list(
+        self, registry_network, recorded, listed
+    ):
+        body = recorded("ror-record")
+        body["domains"] = listed
+        registry_network.answer(ror_record_address(GFZ), body)
+
+        assert Ror().fetch(GFZ)["domains"] == []
+
+
+@pytest.mark.django_db
+class TestRorData:
+    def test_the_raw_record_is_returned(self, registry_network, recorded):
+        registry_network.answer(ror_record_address(GFZ), recorded("ror-record"))
+
+        data = Ror().data(GFZ)
+
+        assert data["id"] == f"https://ror.org/{GFZ}"
+        assert data["domains"] == ["gfz-potsdam.de", "gfz.de"]
+        assert "names" in data
+
+    def test_an_identifier_ror_does_not_know_gives_nothing(
+        self, registry_network, recorded
+    ):
+        registry_network.answer(ror_record_address(GFZ), recorded("ror-missing"), 404)
+
+        assert Ror().data(GFZ) is None
+
+    def test_a_malformed_identifier_makes_no_request(self, registry_network):
+        assert Ror().data("not-a-ror-id") is None
+        assert registry_network.calls == []
+
+    def test_an_unreachable_registry_raises(self, registry_network):
+        registry_network.fail(ror_record_address(GFZ), requests.Timeout("slow"))
+
+        with pytest.raises(RegistryUnavailable):
+            Ror().data(GFZ)
+
+    def test_fetch_and_data_share_one_request(self, registry_network, recorded):
+        registry_network.answer(ror_record_address(GFZ), recorded("ror-record"))
+
+        Ror().data(GFZ)
+        Ror().fetch(GFZ)
+
+        assert len(registry_network.calls) == 1
+
+
+@pytest.mark.django_db
+class TestRorProfileFromTheRawRecord:
+    @pytest.fixture
+    def ror_record(self, registry_network, recorded):
+        registry_network.answer(ror_record_address(GFZ), recorded("ror-record"))
+        return Ror().fetch(GFZ)
+
+    def test_a_new_organization_has_its_names_place_and_domains(self, ror_record):
+        organization = Ror().profile(ror_record)
+
+        organization.refresh_from_db()
+        assert "GFZ" in organization.alternative_names
+        assert (
+            "Helmholtz-Zentrum Potsdam - Deutsches GeoForschungsZentrum GFZ"
+            in organization.alternative_names
+        )
+        assert organization.city == "Potsdam"
+        assert organization.synced_data["domains"] == ["gfz-potsdam.de", "gfz.de"]
+
+    def test_the_same_record_twice_makes_one_organization(self, ror_record):
+        first = Ror().profile(ror_record)
+        second = Ror().profile(ror_record)
+
+        assert first.pk == second.pk
+        assert (
+            Organization.objects.filter(identifiers__value__endswith=GFZ).count() == 1
+        )
+        assert first.identifiers.filter(value__endswith=GFZ).count() == 1
+
+
+@pytest.mark.django_db
+class TestOrcidDatesAndDepartment:
+    def employment(self, **entry):
+        return {
+            "employments": {
+                "affiliation-group": [
+                    {
+                        "summaries": [
+                            {
+                                "employment-summary": {
+                                    "end-date": None,
+                                    "organization": {"name": "Somewhere"},
+                                    **entry,
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+
+    @pytest.mark.parametrize(
+        ("date", "shown"),
+        [
+            ({"year": {"value": "2021"}}, "2021"),
+            ({"year": {"value": "2021"}, "month": {"value": "03"}}, "2021-03"),
+            (
+                {
+                    "year": {"value": "2021"},
+                    "month": {"value": "03"},
+                    "day": {"value": "05"},
+                },
+                "2021-03-05",
+            ),
+        ],
+    )
+    def test_a_start_date_is_a_partial_date_string(self, date, shown):
+        (row,) = Orcid().affiliations_from(self.employment(**{"start-date": date}))
+
+        assert row["start"] == shown
+
+    def test_an_end_date_is_a_partial_date_string(self):
+        ended = {"year": {"value": "2019"}, "month": {"value": "07"}}
+
+        (row,) = Orcid().affiliations_from(self.employment(**{"end-date": ended}))
+
+        assert row["end"] == "2019-07"
+        assert row["current"] is False
+
+    def test_dates_and_department_absent_are_empty(self):
+        (row,) = Orcid().affiliations_from(self.employment())
+
+        assert (row["start"], row["end"], row["department"]) == ("", "", "")
+
+    def test_the_department_is_read(self):
+        (row,) = Orcid().affiliations_from(
+            self.employment(**{"department-name": "Section 4.8"})
+        )
+
+        assert row["department"] == "Section 4.8"
+
+    def test_the_three_are_passed_through_on_each_row(self, registry_network, recorded):
+        body = recorded("orcid-activities")
+        summary = body["employments"]["affiliation-group"][0]["summaries"][0][
+            "employment-summary"
+        ]
+        summary["start-date"] = {"year": {"value": "2021"}}
+        summary["department-name"] = "Geoenergy"
+        registry_network.answer(
+            "https://pub.orcid.org/v3.0/{}/activities".format(JOSIAH), body
+        )
+        registry_network.answer(ROR_SEARCH, {"number_of_results": 0, "items": []})
+
+        rows = {row["name"]: row for row in Orcid().affiliations(JOSIAH)}
+
+        first = rows["GFZ Helmholtz Centre for Geosciences"]
+        assert (first["start"], first["end"], first["department"]) == (
+            "2021",
+            "",
+            "Geoenergy",
+        )
+        assert rows["Deutsche Forschungsgemeinschaft"]["end"] == "2019"
+
+
+@pytest.mark.django_db
 class TestProfileFromRegistry:
     @pytest.fixture
     def orcid_record(self, registry_network, recorded):

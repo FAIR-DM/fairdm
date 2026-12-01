@@ -2130,3 +2130,73 @@ class TestACreditStartsAtTheViewLevel:
         contribution.save(update_fields=["level"])
 
         assert credit(person).level == ContributionLevel.MANAGE
+
+
+@pytest.mark.django_db
+class TestOrganizationDomains:
+    ROR_ADDRESS = "https://api.ror.org/v2/organizations/04z8jg394"
+
+    def held_under_ror(self, **fields):
+        from fairdm.factories import ContributorIdentifierFactory, OrganizationFactory
+
+        organization = OrganizationFactory(**fields)
+        ContributorIdentifierFactory(
+            related=organization, type_id=f"{IDENTIFIER_TYPES}/ror", value="04z8jg394"
+        )
+        return organization
+
+    def test_the_domains_ror_gave_are_returned(self, registry_network):
+        organization = self.held_under_ror(
+            synced_data={"domains": ["gfz.de", "gfz-potsdam.de"]}
+        )
+
+        assert organization.domains() == ["gfz.de", "gfz-potsdam.de"]
+        assert registry_network.calls == []
+
+    def test_an_organization_with_a_ror_id_and_none_fetches_once_and_stores(
+        self, registry_network, recorded
+    ):
+        registry_network.answer(self.ROR_ADDRESS, recorded("ror-record"))
+        organization = self.held_under_ror()
+
+        assert organization.domains() == ["gfz-potsdam.de", "gfz.de"]
+        assert organization.domains() == ["gfz-potsdam.de", "gfz.de"]
+
+        organization.refresh_from_db()
+        assert organization.synced_data["domains"] == ["gfz-potsdam.de", "gfz.de"]
+        assert len(registry_network.calls) == 1
+
+    def test_ror_unreachable_gives_none_and_stores_nothing(self, registry_network):
+        import requests
+
+        registry_network.fail(self.ROR_ADDRESS, requests.Timeout("slow"))
+        organization = self.held_under_ror()
+
+        assert organization.domains() == []
+
+        organization.refresh_from_db()
+        assert not organization.synced_data
+
+    def test_an_organization_with_no_ror_id_takes_its_parents_domains(
+        self, registry_network
+    ):
+        from fairdm.factories import OrganizationFactory
+
+        parent = OrganizationFactory(synced_data={"domains": ["example.org"]})
+        child = OrganizationFactory(parent=parent)
+
+        assert child.domains() == ["example.org"]
+        assert registry_network.calls == []
+
+    def test_a_ror_id_whose_record_lists_none_does_not_take_the_parents(
+        self, registry_network, recorded
+    ):
+        from fairdm.factories import OrganizationFactory
+
+        body = recorded("ror-record")
+        body["domains"] = []
+        registry_network.answer(self.ROR_ADDRESS, body)
+        parent = OrganizationFactory(synced_data={"domains": ["example.org"]})
+        child = self.held_under_ror(parent=parent)
+
+        assert child.domains() == []
