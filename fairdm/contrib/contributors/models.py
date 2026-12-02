@@ -2357,8 +2357,8 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
 class WithheldProfile(models.Model):
     """The details of a person who asked not to be named, kept apart from the profile.
 
-    The profile itself holds only the placeholder name, so every reader of a person gives
-    the placeholder. Nothing here is shown to a visitor.
+    The profile itself holds only the placeholder name, so every reader of a person
+    gives the placeholder. Nothing here is shown to a visitor.
 
     Attributes:
         person: The person whose details are withheld.

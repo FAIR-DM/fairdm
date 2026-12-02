@@ -385,12 +385,15 @@ class TestEveryReaderOfAPerson:
         for value in SECRETS:
             assert value not in written
 
-    def test_the_datacite_transform_gives_the_placeholder(self, world):
+    @pytest.mark.parametrize(
+        "transform", [contributor_to_datacite, contributor_to_csljson]
+    )
+    def test_the_transforms_name_the_placeholder(self, world, transform):
         person = Person.objects.get(pk=world.person.pk)
         Withholding(person).withhold(by=world.decider)
         person.refresh_from_db()
 
-        assert PLACEHOLDER in json.dumps(contributor_to_datacite(person), default=str)
+        assert PLACEHOLDER in json.dumps(transform(person), default=str)
 
 
 @pytest.mark.django_db

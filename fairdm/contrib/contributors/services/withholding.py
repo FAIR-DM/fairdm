@@ -21,10 +21,10 @@ class WithholdingRefused(Exception):
 class Withholding:
     """Withhold a person's name and personal details, or give them back.
 
-    Withholding moves the details into a ``WithheldProfile`` and leaves the profile with
-    the placeholder name, so every reader of the person, whether a page, a list, a search,
-    a citation, the API or a metadata export, gives the placeholder. The credits, the email
-    and the affiliations stay.
+    Withholding moves the details into a ``WithheldProfile`` and leaves the profile
+    with the placeholder name, so every reader of the person, whether a page, a list,
+    a search, a citation, the API or a metadata export, gives the placeholder. The
+    credits, the email and the affiliations stay.
 
     Args:
         person: The person whose name is withheld or restored.
