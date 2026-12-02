@@ -455,7 +455,7 @@ class TestPersonOverview:
         claimed_person.save()
 
         response, _ = get_page(claimed_person.get_absolute_url())
-        signed_in, page = get_page(
+        _, page = get_page(
             claimed_person.get_absolute_url(), viewer=claimed_person
         )
 
