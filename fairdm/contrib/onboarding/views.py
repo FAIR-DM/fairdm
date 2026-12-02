@@ -617,6 +617,14 @@ class IdentifiersStepView(IdentityContext, StepView):
         """Skip the step, or save the rows and go on, or show the page again.
 
         A post without the rows saves nothing and leaves what the person holds.
+
+        Args:
+            request: The request.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect, or the page again when a row is refused.
         """
         if request.POST.get("action") == "skip":
             self.record.mark(IDENTIFIERS_KEY, skipped=True)
