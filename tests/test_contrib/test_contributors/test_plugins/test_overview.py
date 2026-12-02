@@ -455,12 +455,16 @@ class TestPersonOverview:
         claimed_person.save()
 
         response, _ = get_page(claimed_person.get_absolute_url())
-        signed_in, _ = get_page(
+        signed_in, page = get_page(
             claimed_person.get_absolute_url(), viewer=claimed_person
         )
 
+        # The signed-in shell names its own user by email, so the page's
+        # content is what is checked for that viewer.
         assert "secret.address@example.org" not in response.content.decode()
-        assert "secret.address@example.org" not in signed_in.content.decode()
+        content = page.select_one("main")
+        assert content is not None
+        assert "secret.address@example.org" not in str(content)
 
     def test_the_first_tab_is_the_overview(self, get_page, claimed_person):
         _, page = get_page(claimed_person.get_absolute_url())

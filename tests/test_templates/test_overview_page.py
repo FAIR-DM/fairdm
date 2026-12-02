@@ -261,7 +261,7 @@ class TestHeaderEditing:
 
         page = soup(render_template("overview/page.html", page_context))
 
-        header = page.find("header")
+        header = page.select_one("header.ov-hero")
         assert {"/details/", "/keywords/"} <= {a["href"] for a in header("a")}
 
     def test_a_record_with_no_keywords_offers_its_team_a_way_to_add_them(
