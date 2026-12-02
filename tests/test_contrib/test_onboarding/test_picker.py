@@ -350,13 +350,8 @@ class TestContext:
         assert context["query"] == "lab"
 
 
-NEW_ADDRESS = "/manage/organizations/new/"
-
-
-@pytest.fixture
-def new_page(monkeypatch):
-    """Make the page that adds an organization have an address."""
-    monkeypatch.setattr(picker, "new_organization_address", lambda: NEW_ADDRESS)
+def new_address():
+    return reverse("onboarding:organization-new")
 
 
 def organization_results(person, query, **options):
@@ -409,24 +404,15 @@ class TestOrganizationPicker:
         assert query_of(address) == {"ror": "04z8jg394"}
 
     def test_a_name_that_matches_nothing_gets_a_new_row_with_the_name(
-        self, person, ror_says, new_page
+        self, person, ror_says
     ):
         context = organization_results(person, "Open Water Lab")
 
         address = context["new_row"]["url"]
-        assert urlsplit(address).path == NEW_ADDRESS
+        assert urlsplit(address).path == new_address()
         assert query_of(address) == {"name": "Open Water Lab"}
 
-    def test_there_is_no_new_row_while_the_page_that_adds_one_has_no_address(
-        self, person, ror_says, monkeypatch
-    ):
-        monkeypatch.setattr(picker, "new_organization_address", lambda: None)
-
-        context = organization_results(person, "Open Water Lab")
-
-        assert "new_row" not in context
-
-    def test_a_name_the_portal_holds_gets_no_new_row(self, person, ror_says, new_page):
+    def test_a_name_the_portal_holds_gets_no_new_row(self, person, ror_says):
         OrganizationFactory(name="Open Water Lab")
 
         context = organization_results(person, "Open Water Lab")
@@ -434,7 +420,7 @@ class TestOrganizationPicker:
         assert "new_row" not in context
 
     def test_with_the_parent_option_rows_ask_for_the_chosen_parent(
-        self, person, ror_says, new_page
+        self, person, ror_says
     ):
         held = OrganizationFactory(name="Alfred Wegener Institute")
         ror_says(ror_record("04z8jg394", "Alfred Wegener Centre"))
@@ -443,7 +429,7 @@ class TestOrganizationPicker:
 
         portal = context["others"][0][1]
         registry = context["ror"][0]["url"]
-        assert urlsplit(portal).path == NEW_ADDRESS
+        assert urlsplit(portal).path == new_address()
         assert query_of(portal) == {"stage": "parent", "parent": f"org:{held.uuid}"}
         assert query_of(registry) == {"stage": "parent", "parent": "ror:04z8jg394"}
         assert "new_row" not in context

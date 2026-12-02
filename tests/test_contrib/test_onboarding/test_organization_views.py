@@ -9,13 +9,14 @@ from allauth.account.models import EmailAddress
 from bs4 import BeautifulSoup
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
-from django.urls import reverse
+from django.urls import resolve, reverse
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
     Organization,
     OrganizationRequest,
 )
+from fairdm.contrib.contributors.services.affiliating import Affiliating
 from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
@@ -356,6 +357,10 @@ def pick_url():
     return reverse("onboarding:organization-pick")
 
 
+def new_url():
+    return reverse("onboarding:organization-new")
+
+
 def take_control_url(organization):
     return reverse(
         "onboarding:organization-take-control", kwargs={"uuid": organization.uuid}
@@ -414,6 +419,7 @@ class TestVisitors:
             pick_url() + f"?ror={GFZ}",
             take_control_url(example),
             people_url(example),
+            new_url(),
         ]
 
     def test_each_route_redirects_a_visitor_to_sign_in(self, client, routes):
@@ -713,3 +719,160 @@ class TestGroupsWithin:
 @pytest.fixture
 def owner_of_example(example):
     return join(example, Type.OWNER).person
+
+
+class TestNewOrganizationPage:
+    def fields(self, **given):
+        return {"name": "Open Water Lab", "type": "other", **given}
+
+    def test_it_is_routed_before_the_uuid_route(self):
+        assert new_url() == "/manage/organizations/new/"
+        match = resolve(new_url())
+        assert match.url_name == "organization-new"
+        assert match.func.view_class is organization_views.NewOrganizationView
+
+    def test_it_opens_with_the_searched_name_filled_in(self, client, person):
+        response = signed_in(client, person).get(new_url(), {"name": "Open Water Lab"})
+
+        assert response.status_code == 200
+        assert response.context["form"].initial["name"] == "Open Water Lab"
+        assert soup_of(response).select_one("input[name=name]")["value"] == (
+            "Open Water Lab"
+        )
+
+    def test_the_parent_picker_answers_with_rows_that_choose_a_parent(
+        self, client, person, ror_says
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        response = signed_in(client, person).get(
+            new_url(), {"stage": "results", "aq": "wegener"}
+        )
+
+        rows = soup_of(response).select("[data-contrib-portal-organizations] button")
+        assert [row["hx-get"] for row in rows] == [
+            f"{new_url()}?stage=parent&parent=org%3A{held.uuid}"
+        ]
+
+    def test_a_portal_row_answers_with_the_chosen_parent_and_a_way_to_choose_again(
+        self, client, person
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        response = signed_in(client, person).get(
+            new_url(), {"stage": "parent", "parent": f"org:{held.uuid}"}
+        )
+
+        page = soup_of(response)
+        assert page.select_one("input[type=hidden][name=parent]")["value"] == (
+            f"org:{held.uuid}"
+        )
+        assert page.select_one("[data-parent-change]")
+        assert not page.select("html")
+
+    def test_a_registry_row_answers_with_the_chosen_parent(
+        self, client, person, ror_says
+    ):
+        response = signed_in(client, person).get(
+            new_url(), {"stage": "parent", "parent": f"ror:{GFZ}"}
+        )
+
+        page = soup_of(response)
+        assert page.select_one("input[type=hidden][name=parent]")["value"] == (
+            f"ror:{GFZ}"
+        )
+        assert page.select_one("[data-parent-change]")
+
+    @pytest.mark.parametrize("outcome", [None, "unavailable"])
+    def test_a_parent_the_registry_cannot_give_shows_the_picker_again(
+        self, client, person, ror_says, outcome
+    ):
+        ror_says(outcome)
+
+        response = signed_in(client, person).get(
+            new_url(), {"stage": "parent", "parent": f"ror:{GFZ}"}
+        )
+
+        page = soup_of(response)
+        assert not page.select("input[name=parent]")
+        assert page.select_one("[data-retry]")
+
+    def test_posting_adds_the_organization_with_the_person_as_owner(
+        self, client, person
+    ):
+        response = signed_in(client, person).post(
+            new_url(), self.fields(website="example.org", city="Bonn")
+        )
+
+        organization = Organization.objects.get(name="Open Water Lab")
+        assert organization.links == ["https://example.org"]
+        assert organization.affiliations.owners().filter(person=person).exists()
+        assert response.status_code == 302
+        assert response["Location"] == people_url(organization)
+        assert [level for level, text in messages_of(response)] == ["success"]
+
+    def test_a_registry_parent_is_added_with_the_organization(
+        self, client, person, ror_says
+    ):
+        response = signed_in(client, person).post(
+            new_url(), self.fields(parent=f"ror:{GFZ}")
+        )
+
+        organization = Organization.objects.get(name="Open Water Lab")
+        assert response.status_code == 302
+        assert organization.parent.identifiers.filter(value__contains=GFZ).exists()
+
+    def test_a_failure_after_the_registry_parent_is_added_leaves_nothing(
+        self, client, person, ror_says, monkeypatch
+    ):
+        monkeypatch.setattr(
+            Affiliating, "create_organization", mock.Mock(side_effect=ValueError)
+        )
+        client.raise_request_exception = False
+
+        response = signed_in(client, person).post(
+            new_url(), self.fields(parent=f"ror:{GFZ}")
+        )
+
+        assert response.status_code == 500
+        assert not Organization.objects.exists()
+
+    def test_a_name_the_portal_holds_is_not_added_a_second_time(self, client, person):
+        OrganizationFactory(name="Open Water Lab")
+
+        response = signed_in(client, person).post(new_url(), self.fields())
+
+        assert response.status_code == 200
+        assert "name" in response.context["form"].errors
+        assert Organization.objects.filter(name="Open Water Lab").count() == 1
+
+    def test_an_invalid_post_draws_the_form_again_and_adds_nothing(
+        self, client, person
+    ):
+        response = signed_in(client, person).post(new_url(), self.fields(name=""))
+
+        assert response.status_code == 200
+        assert "name" in response.context["form"].errors
+        assert not Organization.objects.exists()
+
+    def test_a_chosen_parent_stays_chosen_when_the_form_is_drawn_again(
+        self, client, person
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        response = signed_in(client, person).post(
+            new_url(), self.fields(name="", parent=f"org:{held.uuid}")
+        )
+
+        field = soup_of(response).select_one("input[type=hidden][name=parent]")
+        assert field["value"] == f"org:{held.uuid}"
+
+    def test_the_pickers_new_row_leads_to_this_page_with_the_name(
+        self, client, person, ror_says
+    ):
+        response = signed_in(client, person).get(
+            reverse(MANAGE_URL), {"stage": "results", "aq": "Open Water Lab"}
+        )
+
+        rows = soup_of(response).select("[data-contrib-new-row]")
+        assert [row["hx-get"] for row in rows] == [f"{new_url()}?name=Open+Water+Lab"]
