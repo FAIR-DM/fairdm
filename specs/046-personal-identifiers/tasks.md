@@ -83,17 +83,17 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 5
 
-- [ ] T011 [US3] Tests: `IdentityView` (login required, shows the ORCID panel, rows, ways to sign
+- [x] T011 [US3] Tests: `IdentityView` (login required, shows the ORCID panel, rows, ways to sign
   in with and without a password, other linked accounts, emails primary first with whether
   confirmed and the organizations the domain shows, post saves the rows, acts only on the signed-in
   person), `Organization.has_email_at`, and the menu entry. They fail because the code does not
   exist.
   Two addresses and one organization read the organization's domains once.
-- [ ] T012 [US3] `Organization.has_email_at` with `has_confirmed_email_at` calling it,
+- [x] T012 [US3] `Organization.has_email_at` with `has_confirmed_email_at` calling it,
   `IdentityView` with its URL, the rows drawn with `c-list.row`, `identity/identity.html`, and
   `menus.py`. The tests go green.
 
-- [ ] T016 [US3] Documentation: `docs/users/your-identity.md` and how other sign-in providers
+- [x] T016 [US3] Documentation: `docs/users/your-identity.md` and how other sign-in providers
   appear on Your identity in the developer reference.
 
 ### Group 6
