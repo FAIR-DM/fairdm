@@ -63,8 +63,7 @@ class NameForm(forms.Form):
     given_name = forms.CharField(
         label=_("Given names"),
         max_length=150,
-        help_text=_("Your first and any middle names, as you publish them."),
-        error_messages={"required": _("Enter your given names")},
+        required=False,
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "given-name",
@@ -76,12 +75,7 @@ class NameForm(forms.Form):
     family_name = forms.CharField(
         label=_("Family name"),
         max_length=150,
-        help_text=_("A citation lists your family name first, then your initials."),
-        error_messages={
-            "required": _(
-                "Enter your family name, or tick that you have only one name."
-            )
-        },
+        required=False,
         widget=forms.TextInput(
             attrs={
                 "autocomplete": "family-name",
@@ -110,9 +104,6 @@ class NameForm(forms.Form):
         if person is not None:
             kwargs.setdefault("initial", self.initial_for(person, single_name))
         super().__init__(*args, **kwargs)
-        if self.is_bound and self["single_name"].value():
-            self.fields["family_name"].required = False
-            self.fields["given_name"].error_messages["required"] = _("Enter your name")
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(
@@ -153,14 +144,27 @@ class NameForm(forms.Form):
         }
 
     def clean(self):
-        """Clear the family name of a single name.
+        """Ask for the names the person needs and clear the family name of a single name.
+
+        The given and family names are not declared required so that the form draws
+        no asterisk on them. This asks for them instead: the given names always, and
+        the family name unless the person has only one name.
 
         Returns:
             The cleaned data.
         """
         cleaned = super().clean()
-        if cleaned.get("single_name"):
+        single = cleaned.get("single_name")
+        if "given_name" not in self.errors and not cleaned.get("given_name"):
+            message = _("Enter your name") if single else _("Enter your given names")
+            self.add_error("given_name", message)
+        if single:
             cleaned["family_name"] = ""
+        elif "family_name" not in self.errors and not cleaned.get("family_name"):
+            self.add_error(
+                "family_name",
+                _("Enter your family name, or tick that you have only one name"),
+            )
         return cleaned
 
     def stored_name(self):

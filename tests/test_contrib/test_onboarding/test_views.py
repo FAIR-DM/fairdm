@@ -319,9 +319,7 @@ class TestNameStepFields:
             assert field.label, name
             assert "optional" not in str(field.label).lower(), name
 
-    def test_the_required_marker_is_drawn_on_the_given_name_only(
-        self, client, nameless
-    ):
+    def test_no_required_marker_is_drawn_on_any_name(self, client, nameless):
         labels = {
             label["for"]: label.get_text()
             for label in page(client, reverse(NAME_URL)).find_all(
@@ -329,8 +327,7 @@ class TestNameStepFields:
             )
         }
 
-        assert "*" in labels["id_given_name"]
-        assert "*" not in labels["id_public_name"]
+        assert not [text for text in labels.values() if "*" in text]
         assert not [text for text in labels.values() if "optional" in text.lower()]
 
     def test_an_error_is_tied_to_its_field(self, client, nameless):
@@ -2767,6 +2764,69 @@ class TestProfilesStepJoins:
             "We worked together.",
             profile,
         )
+
+    def test_joining_one_profile_says_one_profile_joined(
+        self, client, named, confirmed_email
+    ):
+        profile = credited_profile("Someone", "Else", email=confirmed_email)
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
+
+        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        assert messages == [
+            ("success", "1 profile joined to yours. Its credits are now yours.")
+        ]
+
+    def test_joining_several_profiles_says_how_many_joined(
+        self, client, named, confirmed_email
+    ):
+        EmailAddress.objects.create(
+            user=named.person, email="lena@example.com", verified=True
+        )
+        pks = [
+            str(credited_profile("Someone", name, email=email).pk)
+            for name, email in (("Else", confirmed_email), ("Other", "lena@example.com"))
+        ]
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": pks})
+
+        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        assert messages == [
+            ("success", "2 profiles joined to yours. Their credits are now yours.")
+        ]
+
+    def test_asking_for_one_profile_says_a_manager_will_check_that_profile(
+        self, client, named
+    ):
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
+
+        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        assert messages == [
+            (
+                "info",
+                "A community manager will check that profile and tell you by email.",
+            )
+        ]
+
+    def test_asking_for_several_profiles_says_a_manager_will_check_these_profiles(
+        self, client, named
+    ):
+        pks = [
+            str(credited_profile(named.person.first_name, named.person.last_name).pk)
+            for _ in range(2)
+        ]
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": pks})
+
+        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        assert messages == [
+            (
+                "info",
+                "A community manager will check these profiles and tell you by email.",
+            )
+        ]
 
     def test_a_profile_that_is_not_selected_records_nothing_and_is_offered_again(
         self, client, named
