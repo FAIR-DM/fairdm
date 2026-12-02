@@ -23,11 +23,11 @@
 /* One card holds the whole step. */
 .ob-panel__body { gap: 1.5rem; padding: 1.75rem; }
 @media (max-width: 40rem) { .ob-panel__body { padding: 1.25rem 1rem; } }
-.ob-panel__body > .ob-why { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); margin: .15rem 0 0; }
-.ob-actions { padding-top: .5rem; }
+.ob-panel__body > .ob-actions { padding-top: .5rem; }
 .ob-heading { display: flex; flex-direction: column; gap: .35rem; }
 .ob-heading h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 700; margin: 0; }
 .ob-heading p { margin: 0; color: color-mix(in oklab, var(--color-base-content) 80%, transparent); }
+.ob-why { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); margin: .15rem 0 0; }
 .ob-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
 .ob-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .ob-actions--end { justify-content: flex-end; }
@@ -70,3 +70,11 @@
 .ob-orcid { display: inline-flex; align-items: center; gap: .4rem; }
 .ob-orcid svg, .ob-orcid img { width: 1.1rem; height: 1.1rem; flex: none; }
 .btn .ob-orcid svg { width: 1.25rem; height: 1.25rem; }
+/* The ways to sign in and the email addresses on Your identity: rows of a name, a line under it and an action. */
+.ob-rows { display: flex; flex-direction: column; gap: 1rem; }
+.ob-rows--tight { gap: .5rem; }
+.ob-rows > .list-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .75rem; padding: 0; border-radius: 0; }
+.ob-rows > .list-row::after { display: none; }
+.ob-rows > .list-row > .list-col-grow { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.ob-row__name { font-weight: 600; overflow-wrap: anywhere; }
+.ob-row__meta { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }

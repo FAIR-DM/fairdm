@@ -14,7 +14,7 @@
   {% if card %}
     <p class="ob-why">{% translate "Your ORCID iD tells readers which records are yours, even if another researcher has your name. You sign in to ORCID to prove the iD is yours: the portal never asks you to type it." %}</p>
   {% else %}
-    <c-alert variant="info" soft><span>{% translate "Your ORCID iD tells readers which records are yours, even if another researcher has your name. It also proves at once that profiles credited to it are yours. You sign in to ORCID to link it: the portal never asks you to type it." %}</span></c-alert>
+    <p class="ob-why">{% translate "Your ORCID iD tells readers which records are yours, even if another researcher has your name. It also proves at once that profiles credited to it are yours. You sign in to ORCID to link it: the portal never asks you to type it." %}</p>
   {% endif %}
   <div class="ob-actions">
     <form method="post" action="{% provider_login_url 'orcid' %}" data-orcid-sign-in>

@@ -16,13 +16,13 @@
       <c-card border id="sign-in">
         <c-card.header title="{% trans 'Ways to sign in' %}" />
         <c-card.body>
-          <c-list>
+          <c-list class="ob-rows">
             <c-list.row>
               <div class="list-col-grow">
-                <div class="font-semibold">{% trans "Email and password" %}</div>
-                <div class="text-sm opacity-70">
+                <span class="ob-row__name">{% trans "Email and password" %}</span>
+                <span class="ob-row__meta">
                   {% if has_password %}{% trans "Set" %}{% else %}{% if orcid %}{% trans "No password: you sign in with ORCID." %}{% else %}{% trans "No password: you sign in with a linked account." %}{% endif %}{% endif %}
-                </div>
+                </span>
               </div>
               {% if has_password %}
                 <a class="btn btn-sm btn-ghost" href="{% url 'account_change_password' %}">{% trans "Change" %}</a>
@@ -33,42 +33,42 @@
             {% for account in other_accounts %}
               <c-list.row>
                 <div class="list-col-grow">
-                  <div class="font-semibold">{{ account.get_provider.name }}</div>
-                  <div class="text-sm opacity-70">{{ account }}</div>
+                  <span class="ob-row__name">{{ account.get_provider.name }}</span>
+                  <span class="ob-row__meta">{{ account }}</span>
                 </div>
                 <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Manage" %}</a>
               </c-list.row>
             {% endfor %}
           </c-list>
-          <p class="text-sm opacity-70">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on and you connect them." %}</p>
+          <p class="ob-small ob-muted">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on and you connect them." %}</p>
         </c-card.body>
       </c-card>
 
       <c-card border id="emails">
         <c-card.header title="{% trans 'Email addresses' %}" />
         <c-card.body>
-          <p class="text-sm opacity-70">{% trans "An email at your organization confirms that you work there. Only you and the portal's staff see your emails." %}</p>
-          <c-list>
+          <p class="ob-why">{% trans "An email at your organization confirms that you work there. Only you and the portal's staff see your emails." %}</p>
+          <c-list class="ob-rows ob-rows--tight">
             {% for row in email_rows %}
               <c-list.row>
                 <div class="list-col-grow">
-                  <div class="font-mono break-all">{{ row.email.email }}</div>
-                  <div class="flex flex-wrap items-center gap-2 text-sm opacity-70">
+                  <span class="ob-row__name ob-mono">{{ row.email.email }}</span>
+                  <span class="ob-row__meta">
                     {% if row.email.primary %}<c-badge size="sm" variant="primary" soft text="{% trans 'Main' %}" />{% endif %}
                     {% if row.email.verified %}<span>{% trans "Confirmed" %}</span>{% else %}<span>{% trans "Not confirmed" %}</span>{% endif %}
                     {% for organization in row.orgs %}<span data-organization="{{ organization.pk }}">{% blocktrans with name=organization.name %}Shows you work at {{ name }}{% endblocktrans %}</span>{% endfor %}
-                  </div>
+                  </span>
                 </div>
               </c-list.row>
             {% endfor %}
           </c-list>
-          <div class="flex flex-wrap gap-2 pt-2"><a class="btn" href="{% url 'account_email' %}">{% trans "Add or change emails" %}</a></div>
+          <div class="ob-actions"><a class="btn" href="{% url 'account_email' %}">{% trans "Add or change emails" %}</a></div>
         </c-card.body>
       </c-card>
 
       <c-card border id="identifier-rows">
         <c-card.body>
-          <form method="post" id="identifiers" class="flex flex-col gap-4" novalidate>
+          <form method="post" id="identifiers" class="ob-stack" novalidate>
             {% csrf_token %}
             {% if refused %}
               <div data-refused>
@@ -81,7 +81,7 @@
                                 description="{% trans "Published beside your ORCID iD in the metadata of every record that credits you. Add one only if you already have it." %}"
                                 add-label="{% trans "Add an identifier" %}"
                                 remove-label="{% trans "Remove this identifier" %}" />
-            <div class="flex justify-end"><button type="submit" class="btn btn-primary btn-sm">{% trans "Save identifiers" %}</button></div>
+            <div class="ob-actions ob-actions--end"><button type="submit" class="btn btn-primary btn-sm">{% trans "Save identifiers" %}</button></div>
           </form>
         </c-card.body>
       </c-card>
