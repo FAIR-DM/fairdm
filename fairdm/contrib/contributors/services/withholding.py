@@ -102,8 +102,9 @@ class Withholding:
             The person, with their details back and no withheld record.
 
         Raises:
-            WithholdingRefused: The name is not withheld, or an identifier's value is now
-                held by another profile, or the person holds an identifier of its type.
+            WithholdingRefused: The name is not withheld, an identifier's value is
+                now held by another profile, or the person holds an identifier
+                of its type.
         """
         with transaction.atomic():
             locked = Person.objects.select_for_update().get(pk=self.person.pk)

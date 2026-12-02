@@ -30,9 +30,9 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Args:
         identifier_pk: Primary key of the ``ContributorIdentifier``.
 
-    The contributor is read again under a lock before it is saved, and nothing is saved when
-    the identifier was removed meanwhile, so a sync that was running cannot write back what
-    a withholding took out.
+    The contributor is read again under a lock before it is saved, and nothing is
+    saved when the identifier was removed meanwhile, so a sync that was running
+    cannot write back what a withholding took out.
 
     Returns:
         True when the sync succeeded, False otherwise.

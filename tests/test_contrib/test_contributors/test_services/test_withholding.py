@@ -181,7 +181,7 @@ class TestRestore:
         ) == [ORCID_VALUE]
         assert not WithheldProfile.objects.filter(person=subject).exists()
 
-    def test_restoring_is_refused_and_changes_nothing_when_another_profile_holds_an_identifier(
+    def test_restoring_is_refused_when_another_profile_holds_an_identifier(
         self, subject, decider
     ):
         Withholding(subject).withhold(by=decider)
