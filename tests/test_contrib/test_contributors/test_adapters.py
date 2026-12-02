@@ -370,7 +370,9 @@ class TestSigningUpAsACreditedProfile:
         assert entry.method == "email"
         assert entry.success is True
 
-    def test_an_unconfirmed_take_over_changes_nothing_a_visitor_sees(self, client, db):
+    def test_an_unconfirmed_take_over_changes_nothing_a_visitor_sees(
+        self, client, db
+    ):
         invited = PersonFactory(
             email=self.address,
             is_claimed=False,
@@ -385,7 +387,9 @@ class TestSigningUpAsACreditedProfile:
         assert (invited.first_name, invited.last_name) == ("Carla", "Credited")
         assert invited.name == shown
 
-    def test_a_name_missing_from_the_profile_is_filled_from_the_form(self, client, db):
+    def test_a_name_missing_from_the_profile_is_filled_from_the_form(
+        self, client, db
+    ):
         invited = PersonFactory(
             email=self.address, is_claimed=False, first_name="", last_name=""
         )
@@ -395,7 +399,9 @@ class TestSigningUpAsACreditedProfile:
         invited.refresh_from_db()
         assert (invited.first_name, invited.last_name) == ("New", "Person")
 
-    def test_the_orcid_sign_up_form_treats_a_credited_address_as_taken(self, db):
+    def test_the_orcid_sign_up_form_treats_a_credited_address_as_taken(
+        self, db
+    ):
         PersonFactory(email=self.address, is_claimed=False)
         form = SocialSignupForm(
             data={

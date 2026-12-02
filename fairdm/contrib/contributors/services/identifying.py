@@ -15,7 +15,7 @@ from ..models import ContributorIdentifier
 
 
 class Identifying:
-    """Say which identifiers a person holds and keep their ORCID iD in step with allauth.
+    """Say which identifiers a person holds and keep ORCID in step with allauth.
 
     Args:
         person: The person whose identifiers are read and changed.

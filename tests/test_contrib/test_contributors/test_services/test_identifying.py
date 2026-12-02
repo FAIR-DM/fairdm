@@ -1,4 +1,4 @@
-"""Tests for ``Identifying``, the one place a person's identifiers are read and linked."""
+"""Tests for ``Identifying``, where a person's identifiers are read and linked."""
 
 import pytest
 from allauth.socialaccount.models import SocialAccount
