@@ -6,7 +6,11 @@ import pytest
 from allauth.account.models import EmailAddress
 from django.utils import timezone
 
-from fairdm.contrib.contributors.models import Affiliation, OrganizationRequest
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    OrganizationRequest,
+    Person,
+)
 from fairdm.contrib.contributors.services.managing import (
     Managing,
     ManagingRefused,
@@ -335,3 +339,440 @@ class TestPeopleWaiting:
             [],
             0,
         )
+
+
+def joined(**given):
+    return PersonFactory(is_claimed=True, **given)
+
+
+def state(affiliation):
+    row = Affiliation.objects.filter(pk=affiliation.pk).first()
+    return (row.type, row.end_date) if row else None
+
+
+def decision(request):
+    request.refresh_from_db()
+    return (request.status, request.decided_by, request.decided, request.decision_note)
+
+
+@pytest.fixture
+def owner(organization):
+    return manage(organization, joined(), Type.OWNER)
+
+
+@pytest.fixture
+def managing(organization, owner):
+    return Managing(organization, owner.person)
+
+
+class TestListAsMember:
+    def test_a_pending_person_becomes_a_current_member(self, organization, managing):
+        pending = manage(organization, joined(), Type.PENDING)
+
+        managing.list_as_member(pending)
+
+        assert state(pending) == (Type.MEMBER, None)
+        assert organization.has_member(pending.person)
+
+    @pytest.mark.parametrize(
+        ("kind", "end"), [(Type.MEMBER, None), (Type.PENDING, "2018")]
+    )
+    def test_only_a_current_pending_person_is_listed(
+        self, organization, managing, kind, end
+    ):
+        row = manage(organization, joined(), kind, end_date=end)
+        before = state(row)
+
+        with pytest.raises(ManagingRefused) as refused:
+            managing.list_as_member(row)
+
+        assert str(refused.value)
+        assert state(row) == before
+
+
+class TestDecline:
+    def test_a_pending_person_is_removed(self, organization, managing):
+        pending = manage(organization, joined(), Type.PENDING)
+
+        managing.decline(pending)
+
+        assert not Affiliation.objects.filter(pk=pending.pk).exists()
+
+    @pytest.mark.parametrize(
+        ("kind", "end"), [(Type.MEMBER, None), (Type.PENDING, "2018")]
+    )
+    def test_only_a_current_pending_person_is_declined(
+        self, organization, managing, kind, end
+    ):
+        row = manage(organization, joined(), kind, end_date=end)
+
+        with pytest.raises(ManagingRefused):
+            managing.decline(row)
+
+        assert state(row) == (kind, row.end_date)
+
+    def test_a_row_deleted_since_it_was_read_is_refused(self, organization, managing):
+        pending = manage(organization, joined(), Type.PENDING)
+        Affiliation.objects.filter(pk=pending.pk).delete()
+
+        with pytest.raises(ManagingRefused):
+            managing.decline(pending)
+
+
+class TestRemove:
+    @pytest.mark.parametrize("kind", [Type.MEMBER, Type.PENDING])
+    def test_a_member_or_a_pending_person_is_removed(
+        self, organization, managing, kind
+    ):
+        row = manage(organization, joined(), kind)
+
+        managing.remove(row)
+
+        assert not Affiliation.objects.filter(pk=row.pk).exists()
+
+    @pytest.mark.parametrize(
+        ("kind", "end"), [(Type.ADMIN, None), (Type.MEMBER, "2018")]
+    )
+    def test_a_manager_or_an_ended_member_is_not_removed(
+        self, organization, managing, kind, end
+    ):
+        row = manage(organization, joined(), kind, end_date=end)
+
+        with pytest.raises(ManagingRefused):
+            managing.remove(row)
+
+        assert state(row) == (kind, row.end_date)
+
+
+class TestMakeManager:
+    def test_a_member_who_has_joined_becomes_an_administrator(
+        self, organization, managing
+    ):
+        member = manage(organization, joined(), Type.MEMBER)
+
+        managing.make_manager(member)
+
+        assert state(member) == (Type.ADMIN, None)
+        assert organization.is_managed_by(member.person)
+
+    @pytest.mark.parametrize(
+        ("kind", "end"),
+        [(Type.PENDING, None), (Type.MEMBER, "2018"), (Type.ADMIN, None)],
+    )
+    def test_only_a_current_member_is_made_a_manager(
+        self, organization, managing, kind, end
+    ):
+        row = manage(organization, joined(), kind, end_date=end)
+
+        with pytest.raises(ManagingRefused):
+            managing.make_manager(row)
+
+        assert state(row) == (kind, row.end_date)
+
+    @pytest.mark.parametrize("profile", ["created_unclaimed", "deactivated"])
+    def test_a_person_who_cannot_sign_in_is_refused(
+        self, organization, managing, profile
+    ):
+        if profile == "created_unclaimed":
+            person = Person.objects.create_unclaimed("Ghost", "Profile")
+        else:
+            person = joined(is_active=False)
+        member = manage(organization, person, Type.MEMBER)
+
+        with pytest.raises(ManagingRefused):
+            managing.make_manager(member)
+
+        assert state(member) == (Type.MEMBER, None)
+
+
+class TestMakeMember:
+    def test_an_administrator_becomes_a_member_and_stays(self, organization, managing):
+        admin = manage(organization, joined(), Type.ADMIN)
+
+        managing.make_member(admin)
+
+        assert state(admin) == (Type.MEMBER, None)
+        assert not organization.is_managed_by(admin.person)
+
+    @pytest.mark.parametrize(
+        ("kind", "end"),
+        [(Type.MEMBER, None), (Type.PENDING, None), (Type.ADMIN, "2018")],
+    )
+    def test_only_a_current_administrator_is_made_a_member(
+        self, organization, managing, kind, end
+    ):
+        row = manage(organization, joined(), kind, end_date=end)
+
+        with pytest.raises(ManagingRefused):
+            managing.make_member(row)
+
+        assert state(row) == (kind, row.end_date)
+
+
+class TestHandOver:
+    def test_the_administrator_becomes_the_owner_and_the_owner_an_administrator(
+        self, organization, owner, managing
+    ):
+        admin = manage(organization, joined(), Type.ADMIN)
+        member = manage(organization, joined(), Type.MEMBER)
+        pending = manage(organization, joined(), Type.PENDING)
+
+        managing.hand_over(admin)
+
+        assert state(admin) == (Type.OWNER, None)
+        assert state(owner) == (Type.ADMIN, None)
+        assert organization.affiliations.owners().count() == 1
+        assert state(member) == (Type.MEMBER, None)
+        assert state(pending) == (Type.PENDING, None)
+
+    def test_only_the_owner_hands_ownership_on(self, organization, owner):
+        admin = manage(organization, joined(), Type.ADMIN)
+        other = manage(organization, joined(), Type.ADMIN)
+
+        with pytest.raises(ManagingRefused):
+            Managing(organization, admin.person).hand_over(other)
+
+        assert state(other) == (Type.ADMIN, None)
+        assert state(owner) == (Type.OWNER, None)
+
+    def test_an_ended_owner_cannot_hand_ownership_on(self, organization):
+        ended = manage(organization, joined(), Type.OWNER, end_date="2018")
+        admin = manage(organization, joined(), Type.ADMIN)
+
+        with pytest.raises(ManagingRefused):
+            Managing(organization, ended.person).hand_over(admin)
+
+        assert state(admin) == (Type.ADMIN, None)
+
+    @pytest.mark.parametrize(
+        ("kind", "end", "profile"),
+        [
+            (Type.MEMBER, None, "joined"),
+            (Type.PENDING, None, "joined"),
+            (Type.ADMIN, "2018", "joined"),
+            (Type.ADMIN, None, "unclaimed"),
+            (Type.ADMIN, None, "deactivated"),
+        ],
+    )
+    def test_the_target_must_be_a_current_administrator_who_can_be_owner(
+        self, organization, owner, managing, kind, end, profile
+    ):
+        person = {
+            "joined": lambda: joined(),
+            "unclaimed": lambda: Person.objects.create_unclaimed("Ghost", "Profile"),
+            "deactivated": lambda: joined(is_active=False),
+        }[profile]()
+        target = manage(organization, person, kind, end_date=end)
+
+        with pytest.raises(ManagingRefused) as refused:
+            managing.hand_over(target)
+
+        assert str(refused.value)
+        assert state(target) == (kind, target.end_date)
+        assert state(owner) == (Type.OWNER, None)
+
+
+MANAGER_ACTIONS = {
+    "list_as_member": Type.PENDING,
+    "decline": Type.PENDING,
+    "make_manager": Type.MEMBER,
+    "make_member": Type.ADMIN,
+    "remove": Type.MEMBER,
+    "hand_over": Type.ADMIN,
+}
+
+
+class TestEveryMethodRefuses:
+    @pytest.mark.parametrize("method", MANAGER_ACTIONS)
+    def test_a_row_of_another_organization_is_refused_and_nothing_changes(
+        self, managing, method
+    ):
+        kind = MANAGER_ACTIONS[method]
+        other = manage(OrganizationFactory(), joined(), kind)
+
+        with pytest.raises(ManagingRefused):
+            getattr(managing, method)(other)
+
+        assert state(other) == (kind, None)
+
+    @pytest.mark.parametrize("method", MANAGER_ACTIONS)
+    def test_the_acting_persons_own_row_is_refused(self, organization, owner, method):
+        kind = MANAGER_ACTIONS[method]
+        own = manage(organization, joined(), kind)
+
+        with pytest.raises(ManagingRefused):
+            getattr(Managing(organization, own.person), method)(own)
+
+        assert state(own) == (kind, None)
+
+    @pytest.mark.parametrize("method", MANAGER_ACTIONS)
+    def test_the_owners_row_is_refused(self, organization, owner, method):
+        acting = manage(organization, joined(), Type.ADMIN)
+
+        with pytest.raises(ManagingRefused):
+            getattr(Managing(organization, acting.person), method)(owner)
+
+        assert state(owner) == (Type.OWNER, None)
+
+    @pytest.mark.parametrize("method", ["list_as_member", "make_manager"])
+    def test_a_community_manager_who_manages_nothing_may_act(
+        self, organization, owner, method
+    ):
+        kind = MANAGER_ACTIONS[method]
+        row = manage(organization, joined(), kind)
+
+        getattr(Managing(organization, joined()), method)(row)
+
+        assert state(row)[0] != kind
+
+
+class TestApproveRequest:
+    def test_the_person_becomes_the_owner_when_there_is_none(
+        self, organization, person
+    ):
+        request = OrganizationRequestFactory(organization=organization)
+        before = timezone.now()
+
+        Managing(organization, person).approve_request(request)
+
+        row = organization.affiliations.get(person=request.person)
+        assert (row.type, row.end_date) == (Type.OWNER, None)
+        assert decision(request)[0] == Status.APPROVED
+        assert decision(request)[1] == person
+        assert decision(request)[2] >= before
+
+    def test_the_person_becomes_an_administrator_when_there_is_an_owner(
+        self, organization, managing
+    ):
+        request = OrganizationRequestFactory(organization=organization)
+
+        managing.approve_request(request)
+
+        row = organization.affiliations.get(person=request.person)
+        assert (row.type, row.end_date) == (Type.ADMIN, None)
+        assert organization.affiliations.owners().count() == 1
+
+    @pytest.mark.parametrize(
+        ("kind", "end", "after"),
+        [
+            (Type.PENDING, None, Type.ADMIN),
+            (Type.MEMBER, "2018", Type.ADMIN),
+            (Type.OWNER, "2018", Type.OWNER),
+        ],
+    )
+    def test_an_existing_affiliation_is_raised_and_no_second_is_added(
+        self, organization, managing, kind, end, after
+    ):
+        existing = manage(organization, joined(), kind, end_date=end)
+        request = OrganizationRequestFactory(
+            organization=organization, person=existing.person
+        )
+
+        managing.approve_request(request)
+
+        assert organization.affiliations.filter(person=existing.person).count() == 1
+        assert state(existing) == (after, None)
+
+    @pytest.mark.parametrize(
+        "given",
+        [
+            {"status": Status.APPROVED},
+            {"status": Status.DECLINED},
+            {"goes_to": Goes.COMMUNITY},
+            {"goes_to": Goes.DOMAIN},
+        ],
+    )
+    def test_only_a_waiting_request_to_the_managers_is_decided(
+        self, organization, managing, given
+    ):
+        request = OrganizationRequestFactory(organization=organization, **given)
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            managing.approve_request(request)
+
+        assert decision(request) == before
+        assert not organization.affiliations.filter(person=request.person).exists()
+
+
+class TestDeclineRequest:
+    def test_the_request_is_declined_and_the_person_gains_nothing(
+        self, organization, managing, owner
+    ):
+        request = OrganizationRequestFactory(organization=organization)
+        before = timezone.now()
+
+        managing.decline_request(request, note="Not now")
+
+        status, decider, decided, note = decision(request)
+        assert (status, decider, note) == (Status.DECLINED, owner.person, "Not now")
+        assert decided >= before
+        assert not organization.affiliations.filter(person=request.person).exists()
+
+    def test_the_note_is_optional(self, organization, managing):
+        request = OrganizationRequestFactory(organization=organization)
+
+        managing.decline_request(request)
+
+        assert decision(request)[3] == ""
+
+    @pytest.mark.parametrize(
+        "given",
+        [
+            {"status": Status.APPROVED},
+            {"status": Status.DECLINED},
+            {"goes_to": Goes.COMMUNITY},
+            {"goes_to": Goes.DOMAIN},
+        ],
+    )
+    def test_only_a_waiting_request_to_the_managers_is_decided(
+        self, organization, managing, given
+    ):
+        request = OrganizationRequestFactory(organization=organization, **given)
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            managing.decline_request(request, note="No")
+
+        assert decision(request) == before
+
+
+class TestRequestsRefused:
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_a_request_for_another_organization_is_refused(self, managing, method):
+        request = OrganizationRequestFactory(organization=OrganizationFactory())
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            getattr(managing, method)(request)
+
+        assert decision(request) == before
+        assert not Affiliation.objects.filter(person=request.person).exists()
+
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_the_acting_persons_own_request_is_refused(
+        self, organization, owner, method
+    ):
+        acting = joined()
+        request = OrganizationRequestFactory(organization=organization, person=acting)
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            getattr(Managing(organization, acting), method)(request)
+
+        assert decision(request) == before
+
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_a_request_of_the_owner_is_refused(
+        self, organization, owner, managing, method
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, person=owner.person
+        )
+        acting = manage(organization, joined(), Type.ADMIN)
+
+        with pytest.raises(ManagingRefused):
+            getattr(Managing(organization, acting.person), method)(request)
+
+        assert decision(request)[0] == Status.PENDING
+        assert state(owner) == (Type.OWNER, None)
