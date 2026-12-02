@@ -33,14 +33,13 @@ SOCIALACCOUNT_PROVIDERS = {
 
 Register your OAuth application at <https://orcid.org/developer-tools>.
 
-### 3. Generate Claim Links
+### 3. Send Invitations
 
 1. Navigate to **Admin > Community > Persons**
-2. Find the unclaimed Person profile
-3. Click "Generate Claim Link"
-4. Copy the claim URL and send it to the researcher (via email, etc.)
+2. Select the unclaimed Person profiles that hold an email address
+3. Choose the action "Send an invitation to the selected people"
 
-The link is valid for 7 days by default (override via `CLAIM_TOKEN_MAX_AGE` in seconds).
+Each address is emailed a link to a page that lists what the person is credited on. A profile that is claimed, deactivated or has no address is refused with a message. Answers to the invitation are listed under **Admin > Onboarding > Invitations**.
 
 ### 4. Merge Duplicate Profiles
 
@@ -139,13 +138,12 @@ result = merge_persons(person_keep=active_person, person_discard=unclaimed_perso
 3. Researcher verifies their email via the confirmation link
 4. Profile is automatically linked after verification
 
-### Token Claiming (Admin-Initiated)
+### Invitation (Admin-Initiated)
 
-1. Portal admin generates a claim link for an unclaimed profile
-2. Admin sends the link to the researcher
-3. Researcher clicks the link
-4. If already logged in: profile is linked immediately
-5. If not logged in: prompted to sign up or log in, then profile is linked
+1. Portal admin sends an invitation for an unclaimed profile that holds an email address
+2. The researcher opens the link from the email and chooses "This is me"
+3. allauth's sign-up opens with the address filled in and confirmed
+4. After signing up, the profile is claimed with its credits
 
 ---
 
