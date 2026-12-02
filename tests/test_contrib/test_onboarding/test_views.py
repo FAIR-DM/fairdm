@@ -397,7 +397,6 @@ class TestAboutStepOpens:
         assert [f.initial["url"] for f in links.forms] == [
             "example.org/a",
             "http://example.org/b",
-            "",
         ]
         assert links.max_num == 3
 

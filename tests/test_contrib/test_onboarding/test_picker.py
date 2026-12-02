@@ -35,6 +35,7 @@ def ror_record(ror_id, name):
         "shown_id": f"ror.org/{ror_id}",
         "name": name,
         "detail": "Education · Bremen, Germany",
+        "place": "Bremen, Germany",
         "domains": [],
     }
 
@@ -257,7 +258,7 @@ class TestRorGroup:
         assert counted == [person]
         row = context["ror"][0]
         assert row["name"] == "Bremen Institute"
-        assert row["detail"] == "Education · Bremen, Germany"
+        assert row["detail"] == "Bremen, Germany"
         assert row["initials"]
         assert query_of(row["url"]) == {
             "x": "1",
