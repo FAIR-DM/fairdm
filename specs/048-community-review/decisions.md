@@ -118,6 +118,8 @@ The claim admin's approve and decline actions, and the invitation admin's "mark 
 action, decided without an email, without the reason and without a second decision changing nothing.
 They are removed. The admin only lists claims, invitations and withheld profiles: adding, changing and deleting there are refused, so a decision cannot be made or undone outside the page.
 
+The tests of the removed claim and invitation admin actions in `tests/test_contrib/test_onboarding/test_admin.py` are removed with the actions. The test that the lists open stays, and the new tests assert the list-only behaviour.
+
 **ADR:** none — local to this feature, nothing downstream inherits it.
 
 ## D16. The page lists organization requests that go to the community
