@@ -463,7 +463,7 @@ class AffiliationsStepView(StepView):
             context = self.get_context_data(
                 error=_(
                     "Add where you work, or choose that you're not affiliated "
-                    "with an organisation."
+                    "with an organization."
                 )
             )
             return self.render_to_response(context, status=400)

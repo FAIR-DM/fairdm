@@ -370,7 +370,7 @@ class AffiliationDetailsForm(forms.Form):
     """
 
     type = forms.ChoiceField(
-        label=_("Type"),
+        label=_("Kind"),
         choices=OrganizationType.choices,
         initial=OrganizationType.OTHER,
     )

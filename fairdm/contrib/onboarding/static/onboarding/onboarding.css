@@ -63,3 +63,4 @@
 #name-form > .fieldset > .fieldset-legend, #name-form > .ob-grid-2 .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
 #name-form > .fieldset > .label, #name-form > .ob-grid-2 .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 #name-form > #div_id_single_name > .label { display: inline-flex; gap: .5rem; align-items: center; margin: 0; font-size: .85rem; color: inherit; }
+.ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }

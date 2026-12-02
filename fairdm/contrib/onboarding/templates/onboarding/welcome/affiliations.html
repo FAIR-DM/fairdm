@@ -44,11 +44,11 @@
     <c-onboarding.affiliation-search />
   </section>
 
-  <form method="post" {% if return_query %}action="{{ return_query }}"{% endif %} class="ob-actions">
+  <form method="post" {% if return_query %}action="{{ return_query }}"{% endif %} class="ob-actions ob-page-actions">
     {% csrf_token %}
     {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
     <span class="ob-spacer"></span>
-    {% if not has_affiliation %}<button type="submit" class="btn btn-ghost" name="action" value="independent">{% trans "I'm not affiliated with an organisation" %}</button>{% endif %}
+    {% if not has_affiliation %}<button type="submit" class="btn btn-ghost" name="action" value="independent">{% trans "I'm not affiliated with an organization" %}</button>{% endif %}
     <button type="submit" class="btn btn-primary" name="action" value="continue">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
   </form>
 {% endblock step %}
