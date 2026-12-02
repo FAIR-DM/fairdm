@@ -83,8 +83,9 @@ dependencies = [
     "django-cors-headers (>=4.7.0,<5.0.0)",
     "uncertainties (>=3.2.3,<4.0.0)",
     "django-flex-menus (>=0.4.6,<0.5)",
-    "django-mvp (>=0.42.0,<0.43.0)",
+    "django-mvp (>=0.45.2,<0.46.0)",
     "django-mvp-charts (>=0.3.0,<0.4.0)",
+    "django-mvp-tables (>=0.1.2,<0.2.0)",
     # The landing page is built from its page blocks (fairdm/templates/fairdm/landing.html).
     "daisy-cotton-ext (>=0.5.0,<0.6.0)",
     "pyecharts (>=2.1.0,<3.0.0)",
@@ -353,7 +354,7 @@ known_first_party = ["fairdm", "demo"]
 # Django packages whose distribution name differs from the name they are
 # imported under. Without this, deptry reads every one of them as declared but
 # never used.
-package_module_name_map = { django-environ = "environ", django-filter = "django_filters", django-import-export = "import_export", django-meta = "meta", django-model-utils = "model_utils", django-parler = "parler", django-pint = ["django_pint", "quantityfield"], django-solo = "solo", django-split-settings = "split_settings", django-auto-prefetch = "auto_prefetch", django-guardian = "guardian", django-polymorphic = "polymorphic", django-content-license = "licensing", django-flex-menus = "flex_menu", django-easy-icons = "easy_icons", django-mvp = "mvp", django-mvp-charts = "mvp_charts", django-mvp-compliance = "mvp_compliance", django-mvp-community = "mvp_community", django-object-preferences = "object_preferences", django-activity-stream = "actstream", django-hijack = "hijack", django-controlled-vocabularies = "controlled_vocabularies", django-literature = "literature", django-ordered-model = "ordered_model", django-taggit = "taggit", django-waffle = "waffle" }
+package_module_name_map = { django-environ = "environ", django-filter = "django_filters", django-import-export = "import_export", django-meta = "meta", django-model-utils = "model_utils", django-parler = "parler", django-pint = ["django_pint", "quantityfield"], django-solo = "solo", django-split-settings = "split_settings", django-auto-prefetch = "auto_prefetch", django-guardian = "guardian", django-polymorphic = "polymorphic", django-content-license = "licensing", django-flex-menus = "flex_menu", django-easy-icons = "easy_icons", django-mvp = "mvp", django-mvp-charts = "mvp_charts", django-mvp-tables = "mvp_tables", django-mvp-compliance = "mvp_compliance", django-mvp-community = "mvp_community", django-object-preferences = "object_preferences", django-activity-stream = "actstream", django-hijack = "hijack", django-controlled-vocabularies = "controlled_vocabularies", django-literature = "literature", django-ordered-model = "ordered_model", django-taggit = "taggit", django-waffle = "waffle" }
 
 [tool.deptry.per_rule_ignores]
 # DEP002 = declared but never imported. Django wires most of its moving parts

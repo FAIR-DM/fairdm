@@ -5,7 +5,7 @@ from __future__ import annotations
 from django.db.models import RestrictedError
 from django.utils.http import url_has_allowed_host_and_scheme
 from meta.views import MetadataMixin
-from mvp.integrations.django_tables.views import MVPTableView
+from mvp_tables.views import MVPTableView
 from mvp.views import (
     MVPCreateView,
     MVPDeleteView,
@@ -284,7 +284,7 @@ class FairDMDeleteView(MetadataMixin, MVPDeleteView):
 class FairDMTableView(MetadataMixin, MVPTableView):
     """Filtered table list page with AdminLTE layout and SEO metadata support.
 
-    Extends :class:`mvp.integrations.django_tables.views.MVPTableView` with
+    Extends :class:`mvp_tables.views.MVPTableView` with
     :class:`meta.views.MetadataMixin`. Use this when objects should be
     displayed in a rows-and-columns table (powered by ``django-tables2``)
     rather than as cards or custom list items.

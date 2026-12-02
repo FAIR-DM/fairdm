@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     # Account Center page win over the ones this package ships.
     "mvp_community",
     "actstream",
+    # Above mvp: the table page django-mvp used to ship.
+    "mvp_tables",
     "mvp",
     # Stores each person's preferences, which django-mvp's preferences page edits.
     "object_preferences",
