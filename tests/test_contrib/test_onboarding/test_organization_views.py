@@ -716,6 +716,31 @@ class TestTakeControl:
         request = OrganizationRequest.objects.get(person=person)
         assert (request.status, request.goes_to) == (Status.APPROVED, "domain")
 
+    def test_the_outcome_is_worded_from_the_request_the_service_returns(
+        self, client, person, example, monkeypatch
+    ):
+        confirm(person, "me@example.org")
+        join(example, Type.OWNER)
+        answered = OrganizationRequestFactory(
+            organization=example, person=person, goes_to="managers"
+        )
+        monkeypatch.setattr(
+            Managing,
+            "route_for",
+            lambda self, who: Route("domain", "me@example.org", []),
+        )
+        monkeypatch.setattr(
+            Managing,
+            "take_control",
+            lambda self, who, **given: answered,
+        )
+
+        response = self.go(signed_in(client, person), example)
+
+        assert response["Location"] == take_control_url(example)
+        assert [level for level, text in messages_of(response)] == ["success"]
+        assert "You now manage" not in messages_of(response)[0][1]
+
     def test_a_manager_is_not_offered_the_form(self, client, person, example):
         join(example, Type.ADMIN, person)
 

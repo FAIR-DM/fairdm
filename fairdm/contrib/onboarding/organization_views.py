@@ -378,22 +378,24 @@ class TakeControlView(LoginRequiredMixin, FairDMTemplateView):
         if not form.is_valid():
             return self.render_to_response(self.get_context_data(form=form))
         try:
-            managing.take_control(request.user, **form.cleaned_data)
+            asked = managing.take_control(request.user, **form.cleaned_data)
         except ManagingRefused as refused:
             messages.error(request, str(refused))
             return redirect(request.path)
-        if route.kind == "domain":
+        if asked.goes_to == OrganizationRequest.GoesTo.DOMAIN:
             messages.success(
                 request,
                 _(
                     "You now manage %(name)s's page. "
                     "Your email %(email)s showed you work there."
                 )
-                % {"name": self.organization.name, "email": route.email},
+                % {"name": self.organization.name, "email": asked.evidence_detail},
             )
             return redirect(people)
         who = (
-            _("its managers") if route.kind == "managers" else _("a community manager")
+            _("its managers")
+            if asked.goes_to == OrganizationRequest.GoesTo.MANAGERS
+            else _("a community manager")
         )
         messages.success(
             request,
