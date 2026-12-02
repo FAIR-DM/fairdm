@@ -49,6 +49,34 @@ def handle_email_confirmed(sender, request=None, email_address=None, **kwargs):
         logger.exception("claim_via_email failed for email %s", email)
 
 
+def claim_verified_sign_up(sender, request=None, user=None, **kwargs):
+    """Claim the profile a sign-up took over when its email was already verified.
+
+    An invitation opens allauth's sign-up with the invited address confirmed, so
+    allauth sends no ``email_confirmed``. A sign-up that took over a credited profile
+    and holds a verified address is claimed here, as the code would have claimed it.
+
+    Args:
+        sender: The signal sender.
+        request: The sign-up request.
+        user: The person who signed up.
+        **kwargs: Other signal arguments.
+
+    Returns:
+        None.
+    """
+    from allauth.account.models import EmailAddress
+
+    if user is None or user.is_claimed:
+        return
+    if not EmailAddress.objects.filter(user=user, verified=True).exists():
+        return
+    try:
+        claim_via_email(user)
+    except Exception:
+        logger.exception("claim_via_email failed for sign-up of %s", user.pk)
+
+
 def link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs):
     """Put a connected ORCID account's iD on its person's profile.
 

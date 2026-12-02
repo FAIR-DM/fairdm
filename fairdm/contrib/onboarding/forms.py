@@ -23,6 +23,8 @@ from fairdm.contrib.contributors.plugins.tab_people import split_name
 from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
 
+from .models import Invitation
+
 MAX_OTHER_NAMES = 10
 MAX_LINKS = 3
 """The most links a profile offers rows for. More already stored are kept."""
@@ -657,3 +659,38 @@ class ProfilesForm(forms.Form):
         """
         picked = set(self.cleaned_data["profiles"])
         return [c for pk, c in self.candidates.items() if pk in picked]
+
+
+class InvitationForm(forms.Form):
+    """What a person credited before they joined chooses to do about it.
+
+    Attributes:
+        JOIN: The answer that opens allauth's sign-up.
+    """
+
+    JOIN = "join"
+    NOT_ME = "not-me"
+    OBJECT = "object"
+
+    answer = forms.ChoiceField(
+        choices=[(JOIN, ""), (NOT_ME, ""), (OBJECT, "")],
+        label=_("Answer"),
+    )
+    objection = forms.ChoiceField(
+        choices=Invitation.Objection.choices,
+        required=False,
+        label=_("Why not?"),
+    )
+    note = forms.CharField(
+        required=False,
+        max_length=1000,
+        label=_("Anything we should know"),
+        widget=forms.Textarea(attrs={"rows": 2, "class": "textarea w-full"}),
+    )
+
+    def clean(self):
+        """Ask for the reason when the person asks not to be listed."""
+        cleaned = super().clean()
+        if cleaned.get("answer") == self.OBJECT and not cleaned.get("objection"):
+            self.add_error("objection", _("Choose why you would like not to be listed."))
+        return cleaned

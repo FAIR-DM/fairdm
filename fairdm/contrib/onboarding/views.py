@@ -11,6 +11,7 @@ from django.db.models import Case, F, Value, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from urllib.parse import urlencode
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views import View
@@ -29,6 +30,7 @@ from fairdm.contrib.contributors.services.registries import (
     Ror,
     count_search,
 )
+from fairdm.core.vocabularies import ORCID
 from fairdm.views import FairDMTemplateView
 
 from .forms import (
@@ -36,12 +38,13 @@ from .forms import (
     AffiliationDetailsForm,
     NameForm,
     OtherNameFormSet,
+    InvitationForm,
     ProfilesForm,
     identifier_formset,
     link_formset_class,
 )
-from .models import NAME_KEY, Onboarding, ProfileClaim
-from . import joining
+from . import invitations, joining
+from .models import NAME_KEY, Invitation, Onboarding, ProfileClaim
 from .picker import affiliation_results
 from .steps import STEPS
 
@@ -943,3 +946,78 @@ class FinishLaterView(LoginRequiredMixin, View):
             ),
         )
         return redirect("home")
+
+
+class InvitationView(View):
+    """The page an invitation's link opens: what the person is credited on, and three answers.
+
+    Setting up an account opens allauth's own sign-up with the invited address already
+    confirmed. The other two answers are recorded for a community manager.
+    """
+
+    template = "onboarding/join/invitation.html"
+
+    def context(self, invitation, form=None):
+        """Collect what the page shows.
+
+        Args:
+            invitation: The `Invitation` the link belongs to.
+            form: The bound form of a refused answer, if any.
+
+        Returns:
+            The template context.
+        """
+        profile = invitation.profile
+        return {
+            "invitation": invitation,
+            "profile": profile,
+            "credits": joining.credits_of(profile),
+            "affiliations": [
+                a.organization
+                for a in profile.affiliations.select_related("organization")
+            ],
+            "orcid": profile.identifiers.filter(type_id=ORCID)
+            .values_list("value", flat=True)
+            .first(),
+            "form": form or InvitationForm(),
+        }
+
+    def get(self, request, token):
+        """Show the invitation."""
+        invitation = get_object_or_404(Invitation, token=token)
+        return render(request, self.template, self.context(invitation))
+
+    def post(self, request, token):
+        """Take the person's answer."""
+        invitation = get_object_or_404(Invitation, token=token)
+        form = InvitationForm(request.POST)
+        if not form.is_valid():
+            return render(request, self.template, self.context(invitation, form))
+        choice = form.cleaned_data["answer"]
+        if choice == InvitationForm.JOIN:
+            if invitation.profile.is_claimed:
+                return render(request, self.template, self.context(invitation))
+            request.session["account_verified_email"] = invitation.email
+            return redirect(f"{reverse('account_signup')}?{urlencode({'email': invitation.email})}")
+        if choice == InvitationForm.NOT_ME:
+            invitations.answer(invitation, Invitation.Answer.NOT_ME)
+        else:
+            invitations.answer(
+                invitation,
+                Invitation.Answer.OBJECTED,
+                form.cleaned_data["objection"],
+                form.cleaned_data["note"],
+            )
+        return redirect("onboarding:invitation-answered", token=invitation.token)
+
+
+class InvitationAnsweredView(TemplateView):
+    """The thank-you page after a person says it is not them or asks not to be listed."""
+
+    template_name = "onboarding/join/invitation_answered.html"
+
+    def get_context_data(self, **kwargs):
+        """Add the invitation."""
+        context = super().get_context_data(**kwargs)
+        context["invitation"] = get_object_or_404(Invitation, token=kwargs["token"])
+        return context

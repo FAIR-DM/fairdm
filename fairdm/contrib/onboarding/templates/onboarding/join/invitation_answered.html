@@ -1,0 +1,16 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load i18n static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}{% translate "Thank you" %}{% endblock head_title %}
+{% block heading %}{% translate "Thank you" %}{% endblock heading %}
+{% block content %}
+  <div class="ob-stack">
+    {% if invitation.answer == "not-me" %}
+      <p style="margin:0">{% blocktranslate with inviter=invitation.invited_by.name|default:_("the person who credited you") %}We'll tell {{ inviter }} the email reached the wrong person, so they can correct the credit. We won't email you about it again.{% endblocktranslate %}</p>
+    {% else %}
+      <p style="margin:0">{% blocktranslate with email=invitation.email %}A community manager will hide your name on the portal's pages and email you at {{ email }} when it's done, usually within a week.{% endblocktranslate %}</p>
+      <p class="ob-small ob-muted" style="margin:0">{% translate "If one of the records already has a DOI, its published credit stays as it is." %}</p>
+    {% endif %}
+    <a class="link ob-small" href="{% url 'onboarding:invitation' token=invitation.token %}">{% translate "Back to the invitation" %}</a>
+  </div>
+{% endblock content %}

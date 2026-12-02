@@ -2,7 +2,7 @@
 
 import pytest
 from allauth.account.models import EmailAddress
-from allauth.account.signals import email_confirmed
+from allauth.account.signals import email_confirmed, user_signed_up
 from allauth.socialaccount.models import SocialAccount, SocialLogin
 from allauth.socialaccount.signals import (
     social_account_added,
@@ -27,6 +27,38 @@ def unclaimed_person_with_email(db):
 def confirm(email):
     address = EmailAddress(email=email)
     email_confirmed.send(sender=EmailAddress, request=None, email_address=address)
+
+
+class TestClaimVerifiedSignUp:
+    def test_a_sign_up_with_a_verified_address_claims_the_profile(
+        self, unclaimed_person_with_email, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        EmailAddress.objects.create(
+            user=unclaimed_person_with_email, email=EMAIL, verified=True, primary=True
+        )
+
+        user_signed_up.send(
+            sender=Person, request=None, user=unclaimed_person_with_email
+        )
+
+        unclaimed_person_with_email.refresh_from_db()
+        assert unclaimed_person_with_email.is_claimed is True
+
+    def test_a_sign_up_whose_address_is_not_verified_claims_nothing(
+        self, unclaimed_person_with_email, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        EmailAddress.objects.create(
+            user=unclaimed_person_with_email, email=EMAIL, verified=False, primary=True
+        )
+
+        user_signed_up.send(
+            sender=Person, request=None, user=unclaimed_person_with_email
+        )
+
+        unclaimed_person_with_email.refresh_from_db()
+        assert unclaimed_person_with_email.is_claimed is False
 
 
 class TestHandleEmailConfirmed:

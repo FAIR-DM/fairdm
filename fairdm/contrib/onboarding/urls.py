@@ -23,5 +23,15 @@ urlpatterns = [
     path("welcome/is-this-you/", views.ProfilesStepView.as_view(), name="profiles"),
     path("welcome/about-you/", views.AboutStepView.as_view(), name="about"),
     path("welcome/confirm/", views.ConfirmStepView.as_view(), name="confirm"),
+    path(
+        "invitation/<uuid:token>/",
+        views.InvitationView.as_view(),
+        name="invitation",
+    ),
+    path(
+        "invitation/<uuid:token>/thanks/",
+        views.InvitationAnsweredView.as_view(),
+        name="invitation-answered",
+    ),
     path("account-center/identity/", views.IdentityView.as_view(), name="identity"),
 ]

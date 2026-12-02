@@ -1,0 +1,11 @@
+{% load i18n %}
+<p>{% blocktranslate with name=profile.name %}Hello {{ name }},{% endblocktranslate %}</p>
+<p>{% if inviter %}{% blocktranslate %}<strong>{{ inviter }}</strong> credited you in {{ portal }}, a research data portal.{% endblocktranslate %}{% else %}{% blocktranslate %}You were credited in {{ portal }}, a research data portal.{% endblocktranslate %}{% endif %}</p>
+<ul>
+  {% for row in credits.rows %}<li>{{ row.kind }}: {{ row.name }}</li>{% endfor %}
+  {% if credits.hidden %}<li>{% blocktranslate count n=credits.hidden %}and {{ n }} more record that is not public yet{% plural %}and {{ n }} more records that are not public yet{% endblocktranslate %}</li>{% endif %}
+</ul>
+<p>{% translate "Your name is shown publicly with these records. This email address is seen only by the portal's staff." %}</p>
+<p><a href="{{ url }}">{% translate "See what you are credited on" %}</a></p>
+<p>{% translate "From there you can set up an account to look after your profile, say it is not you, or ask not to be listed." %}</p>
+<p>{% translate "If you do nothing, the credit stays as it is and we will not email you about it again." %}</p>

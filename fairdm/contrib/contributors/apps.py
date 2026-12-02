@@ -14,7 +14,7 @@ class ContributorsConfig(AppConfig):
 
     def ready(self):
         """Connect the receivers for claiming, the shipped portal roles and the weekly refresh."""
-        from allauth.account.signals import email_confirmed
+        from allauth.account.signals import email_confirmed, user_signed_up
         from allauth.socialaccount.signals import (
             social_account_added,
             social_account_removed,
@@ -28,12 +28,16 @@ class ContributorsConfig(AppConfig):
             seed_refresh_task,
         )
         from .signals import (
+            claim_verified_sign_up,
             handle_email_confirmed,
             link_orcid_on_connect,
             unlink_orcid_on_disconnect,
         )
 
         email_confirmed.connect(handle_email_confirmed)
+        user_signed_up.connect(
+            claim_verified_sign_up, dispatch_uid="contributors.claim_verified_sign_up"
+        )
         social_account_added.connect(
             link_orcid_on_connect, dispatch_uid="contributors.link_orcid_on_connect"
         )

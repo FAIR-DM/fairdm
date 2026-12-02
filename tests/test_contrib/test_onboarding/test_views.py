@@ -18,11 +18,13 @@ from django.urls import reverse
 from django.utils import timezone
 from django_cotton import render_component
 from PIL import Image
+from waffle.testutils import override_switch
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
+    Person,
 )
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
@@ -31,8 +33,8 @@ from fairdm.contrib.contributors.services.registries import (
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import picker, views
-from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contrib.onboarding import invitations, picker, views
+from fairdm.contrib.onboarding.models import Invitation, Onboarding
 from fairdm.contrib.onboarding.steps import STEPS
 from fairdm.core.vocabularies import (
     ISNI,
@@ -2831,3 +2833,116 @@ class TestProfilesStepJoins:
         response = client.post(reverse(PROFILES_URL), {})
 
         assert response.url == named.person.get_update_url()
+
+
+class TestInvitationPage:
+    """The page an invitation's link opens, and its answers."""
+
+    @pytest.fixture
+    def invitation(self, db):
+        profile = credited_profile("Lena", "Hoffmann", email="lena@example.com")
+        return Invitation.objects.create(
+            profile=profile, email="lena@example.com", invited_by=PersonFactory()
+        )
+
+    def url(self, invitation):
+        return reverse("onboarding:invitation", kwargs={"token": invitation.token})
+
+    def test_anyone_with_the_link_sees_the_credits_without_signing_in(
+        self, client, invitation
+    ):
+        response = client.get(self.url(invitation))
+
+        assert response.status_code == 200
+        assert len(response.context["credits"]["rows"]) + response.context["credits"]["hidden"] == 1
+
+    def test_setting_up_an_account_opens_sign_up_with_the_address_confirmed(
+        self, client, invitation
+    ):
+        response = client.post(self.url(invitation), {"answer": "join"})
+
+        assert response.url.startswith(reverse("account_signup"))
+        assert "email=lena%40example.com" in response.url
+        assert client.session["account_verified_email"] == "lena@example.com"
+
+    def test_saying_it_is_not_them_is_recorded(self, client, invitation):
+        response = client.post(self.url(invitation), {"answer": "not-me"})
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.NOT_ME
+        assert response.url == reverse(
+            "onboarding:invitation-answered", kwargs={"token": invitation.token}
+        )
+
+    def test_asking_not_to_be_listed_records_the_reason_and_note(
+        self, client, invitation
+    ):
+        client.post(
+            self.url(invitation),
+            {"answer": "object", "objection": "no-name", "note": "Please remove me."},
+        )
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.OBJECTED
+        assert (invitation.objection, invitation.note) == ("no-name", "Please remove me.")
+
+    def test_asking_not_to_be_listed_without_a_reason_records_nothing(
+        self, client, invitation
+    ):
+        response = client.post(self.url(invitation), {"answer": "object"})
+
+        invitation.refresh_from_db()
+        assert response.status_code == 200
+        assert invitation.answer == ""
+
+    def test_a_profile_that_has_since_been_claimed_cannot_be_set_up_again(
+        self, client, invitation
+    ):
+        Person.objects.filter(pk=invitation.profile.pk).update(is_claimed=True)
+
+        response = client.post(self.url(invitation), {"answer": "join"})
+
+        assert response.status_code == 200
+        assert "account_verified_email" not in client.session
+
+    def test_the_thank_you_page_opens(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        response = client.get(
+            reverse("onboarding:invitation-answered", kwargs={"token": invitation.token})
+        )
+
+        assert response.status_code == 200
+
+
+class TestSigningUpFromAnInvitation:
+    """The whole path: the link, allauth's sign-up, the profile claimed."""
+
+    def test_signing_up_claims_the_profile_without_a_code_and_records_the_answer(
+        self, client, db, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        profile = credited_profile("Lena", "Hoffmann", email="lena@example.com")
+        invitation = Invitation.objects.create(profile=profile, email="lena@example.com")
+        client.post(
+            reverse("onboarding:invitation", kwargs={"token": invitation.token}),
+            {"answer": "join"},
+        )
+
+        with override_switch("allow_signup", active=True):
+            client.post(
+                reverse("account_signup"),
+                {
+                    "email": "lena@example.com",
+                    "password1": "a-new-Passw0rd!",
+                    "password2": "a-new-Passw0rd!",
+                    "first_name": "Lena",
+                    "last_name": "Hoffmann",
+                },
+            )
+
+        profile.refresh_from_db()
+        invitation.refresh_from_db()
+        assert profile.is_claimed is True
+        assert profile.contributions.count() == 1
+        assert invitation.answer == Invitation.Answer.JOINED
