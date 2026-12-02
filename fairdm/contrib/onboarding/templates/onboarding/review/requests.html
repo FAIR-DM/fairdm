@@ -1,0 +1,45 @@
+{% extends "page_view.html" %}
+{% load i18n static %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
+{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack">
+    <c-card border id="claims">
+      <c-card.header title="{% trans 'Profiles people say are theirs' %}">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ claims|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for claim in claims %}
+        {% empty %}
+          <p class="ob-muted">{% trans "Nothing waiting." %}</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+
+    <c-card border id="requests">
+      <c-card.header title="{% trans 'Organisations nobody manages yet' %}">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ requests|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for request in requests %}
+        {% empty %}
+          <p class="ob-muted">{% trans "Nothing waiting." %}</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+
+    <c-card border id="answers">
+      <c-card.header title="{% trans 'People who answered an invitation' %}">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ answers|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% for answer in answers %}
+        {% empty %}
+          <p class="ob-muted">{% trans "Nothing waiting." %}</p>
+        {% endfor %}
+      </c-card.body>
+    </c-card>
+  </div>
+{% endblock page.content %}

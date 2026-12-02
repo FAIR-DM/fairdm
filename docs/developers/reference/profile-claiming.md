@@ -75,6 +75,12 @@ The helpers behind it: `fold(text)` lowers a name and strips accents and punctua
 
 The page offers three answers. **This is me: set up my account** puts the invited address in the session as `account_verified_email` and opens allauth's own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and `claim_verified_sign_up` claims it. **This isn't me** and **Don't list me** are stored with `answer`, which records them on the `Invitation` with the reason and a note, for a community manager. `InvitationForm` validates the answer: a reason is required when the person asks not to be listed. `masked(email)` returns the address with all but its first letter hidden, as the page shows it. `answer(invitation, answer, objection="", note="")` stores one.
 
+## What waits for a community manager
+
+`ProfileClaim.objects.waiting()` returns the claims that are pending, with the claimant and the profile fetched, oldest first. `Invitation.objects.waiting()` returns the invitations answered "this isn't me" or "don't list me" that no community manager has reviewed, with the profile and the sender fetched, oldest first. `OrganizationRequest.objects.waiting_for(decider)` returns the pending requests that go to `decider`, a value of `OrganizationRequest.GoesTo`, with the person and the organization fetched, oldest first.
+
+`ReviewRequestsView` in `fairdm.contrib.onboarding.review_views` shows the three at `review/requests/` (`onboarding:review-requests`) under **Requests to review** in the Community menu. It is open to active members of the Community Manager group. A visitor is sent to sign in, and anyone else, a superuser in no group included, gets a 403 on `GET` and on `POST`. A `POST` carries an `action` and a `pk`: the view answers 404 for a `pk` that is not a number or an action that is not a key of its `handlers`, and otherwise runs the method `handlers` names for the action and shows the page again.
+
 ## ORCID sign-in addresses
 
 `fairdm.conf.urls` routes `account-center/orcid/login/` to `orcid_login` and `account-center/orcid/login/callback/` to `orcid_callback`, ahead of allauth's own routes for those addresses. Both are allauth's views wrapped in `not_found_without_application(view)`, which turns `SocialApp.DoesNotExist` into a 404, so the addresses answer 404 until a portal configures an ORCID application.

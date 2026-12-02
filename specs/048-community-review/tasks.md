@@ -16,14 +16,14 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 1
 
-- [ ] T001 Tests: `ProfileClaimFactory` and `InvitationFactory` with their fixtures, and the three
+- [x] T001 Tests: `ProfileClaimFactory` and `InvitationFactory` with their fixtures, and the three
   `waiting()` manager methods (a request that goes to the managers not listed for the community, an
   answer that set up an account not listed, a decided row not listed); access to the page for a holder
   of the role, a superuser in no group, a holder of another role, an inactive holder and a visitor;
   a POST from a person without the role refused with nothing changed, and a posted pk that is not a
   number or an unknown action answered with a 404; the Community menu entry shown to a holder alone;
   the three parts, their counts and the empty message. They fail because none of it exists.
-- [ ] T002 The two factories, the three `waiting()` manager methods, `ReviewRequestsView` at
+- [x] T002 The two factories, the three `waiting()` manager methods, `ReviewRequestsView` at
   `review/requests/` with its `post` skeleton, its menu entry, the page template with its three parts
   and counts, and the stylesheet rules the page needs.
 
