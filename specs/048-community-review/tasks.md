@@ -31,7 +31,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 2
 
-- [ ] T003 [US1] Tests in `test_reviewing.py` for `claim_sides` (both sides' ORCID iDs, organizations
+- [x] T003 [US1] Tests in `test_reviewing.py` for `claim_sides` (both sides' ORCID iDs, organizations
   and emails, credits, the evidence from a verified email at an organization the profile is
   affiliated with or credited at, none from an unverified one or another domain), `approve_claim`
   (credits, identifiers, affiliations and emails moved, the profile gone, approved with who and when,
@@ -39,7 +39,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
   join leaving its failure entry in the claiming log and the claim waiting, a second decision),
   `decline_claim` (with and without a reason, the profile unchanged, the email carries the reason, a
   second decision), and a mail backend that raises leaving the claim decided.
-- [ ] T004 [US1] `fairdm/contrib/onboarding/reviewing.py` with `Reviewing` (claims methods) and
+- [x] T004 [US1] `fairdm/contrib/onboarding/reviewing.py` with `Reviewing` (claims methods) and
   `ReviewRefused`, the email templates, and the `last_login` refusal in `join_profile`.
 
 ### Group 3

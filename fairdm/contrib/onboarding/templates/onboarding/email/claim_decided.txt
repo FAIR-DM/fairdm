@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=claimant.name %}Hello {{ name }},{% endblocktranslate %}
+
+{% if approved %}{% blocktranslate with profile=profile_name %}A community manager of {{ portal }} has joined the profile "{{ profile }}" to your account. The records it was credited on, its identifiers, affiliations and email addresses are now part of your own profile.{% endblocktranslate %}{% else %}{% blocktranslate with profile=profile_name %}A community manager of {{ portal }} has looked at your claim on the profile "{{ profile }}" and has not joined it to your account. The profile is unchanged.{% endblocktranslate %}
+
+{% if reason %}{% translate "The reason they gave:" %}
+{{ reason }}{% else %}{% translate "They gave no reason." %}{% endif %}{% endif %}
+{% endautoescape %}

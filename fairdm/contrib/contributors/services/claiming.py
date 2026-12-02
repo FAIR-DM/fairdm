@@ -157,8 +157,8 @@ def join_profile(
         The account, now holding the profile's records.
 
     Raises:
-        ClaimingError: The profile is the account itself, is already claimed or is
-            deactivated.
+        ClaimingError: The profile is the account itself, is already claimed, has
+            signed in or is deactivated.
     """
     from django.db import transaction
 
@@ -174,7 +174,7 @@ def join_profile(
         locked = Person.objects.select_for_update().filter(pk=profile.pk).first()
         if locked is None:
             reason = "Person no longer exists."
-        elif locked.is_claimed:
+        elif locked.is_claimed or locked.last_login is not None:
             reason = "Person is already claimed."
         elif not locked.is_active:
             reason = "Person is banned (is_active=False)."

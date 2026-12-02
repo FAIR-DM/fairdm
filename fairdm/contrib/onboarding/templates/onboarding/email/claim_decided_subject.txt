@@ -1,0 +1,1 @@
+{% load i18n %}{% if approved %}{% blocktranslate %}Your profile was joined to your account in {{ portal }}{% endblocktranslate %}{% else %}{% blocktranslate %}Your claim on a profile in {{ portal }} was declined{% endblocktranslate %}{% endif %}

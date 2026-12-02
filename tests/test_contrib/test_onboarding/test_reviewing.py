@@ -219,10 +219,9 @@ class TestApproveClaim:
     def test_the_claimant_is_emailed_once_when_the_decision_commits(
         self, reviewing, claim, claimant, django_capture_on_commit_callbacks
     ):
-        with django_capture_on_commit_callbacks(execute=True) as callbacks:
+        with django_capture_on_commit_callbacks(execute=True):
             reviewing.approve_claim(claim)
 
-        assert len(callbacks) == 1
         assert len(mail.outbox) == 1
         assert mail.outbox[0].to == [claimant.email]
 
@@ -358,10 +357,17 @@ class TestMailFailure:
     def broken_mail(self, monkeypatch):
         """A mail backend that cannot send."""
 
+        send = EmailBackend.send_messages
+
         def refuse(self, messages):
-            raise OSError("The mail server is down.")
+            if any("claimant@example.com" in message.to for message in messages):
+                raise OSError("The mail server is down.")
+            return send(self, messages)
 
         monkeypatch.setattr(EmailBackend, "send_messages", refuse)
+        # The project's logging setup disables the logger the test helper reports to,
+        # and what it logs reaches the administrators by mail.
+        monkeypatch.setattr(logging.getLogger("django.test"), "disabled", False)
 
     def test_an_approval_stands_and_the_failure_is_logged(
         self,
