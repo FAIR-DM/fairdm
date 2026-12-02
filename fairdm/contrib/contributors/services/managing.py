@@ -10,7 +10,6 @@ from ..models import Affiliation, Organization, OrganizationRequest
 from .affiliating import Affiliating
 
 Type = Affiliation.MembershipType
-Goes = OrganizationRequest.GoesTo
 Evidence = OrganizationRequest.Evidence
 Status = OrganizationRequest.Status
 
@@ -155,7 +154,7 @@ class Managing:
                     organization=self.organization,
                     evidence=Evidence.EMAIL_DOMAIN if route.email else Evidence.WORD,
                     evidence_detail=route.email or "",
-                    goes_to=Goes(route.kind),
+                    goes_to=OrganizationRequest.GoesTo(route.kind),
                     position=position,
                     note=note,
                 )
@@ -187,7 +186,7 @@ class Managing:
         )
         requests = (
             self.organization.manage_requests.filter(
-                status=Status.PENDING, goes_to=Goes.MANAGERS
+                status=Status.PENDING, goes_to=OrganizationRequest.GoesTo.MANAGERS
             )
             .select_related("person")
             .order_by("created", "pk")

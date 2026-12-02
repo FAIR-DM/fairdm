@@ -80,7 +80,7 @@ Methods:
   (raising an existing affiliation, never adding a second) and records an approved request decided
   by their email. `managers` and `community` record a waiting request. A person who manages it, or
   who already has a request waiting, is refused.
-- `waiting_for(managers)`: the waiting affiliations and the waiting requests addressed to managers,
+- `people_waiting`: the waiting affiliations and the waiting requests addressed to managers,
   and their count.
 - `list_as_member(affiliation)`, `decline(affiliation)` (deletes it), `approve_request(request)`,
   `decline_request(request, note)`, `make_manager(affiliation)`,
