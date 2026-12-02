@@ -92,7 +92,8 @@ class TestIsOpen:
     @pytest.mark.parametrize(
         "change",
         [
-            {"answer": Invitation.Answer.NOT_ME},
+            {"answer": Invitation.Answer.JOINED},
+            {"answer": Invitation.Answer.NOT_ME, "reviewed": True},
             {"is_claimed": True},
             {"is_active": False},
             {"last_login": timezone.now()},
@@ -106,6 +107,15 @@ class TestIsOpen:
         invitation = Invitation.objects.get(pk=invitation.pk)
 
         assert invitations.is_open(invitation) is False
+
+    @pytest.mark.parametrize(
+        "answer", [Invitation.Answer.NOT_ME, Invitation.Answer.OBJECTED]
+    )
+    def test_an_answer_that_nobody_reviewed_leaves_it_open(self, invitation, answer):
+        Invitation.objects.filter(pk=invitation.pk).update(answer=answer)
+        invitation.refresh_from_db()
+
+        assert invitations.is_open(invitation) is True
 
     def test_it_closes_after_the_token_age(self, invitation, settings):
         settings.CLAIM_TOKEN_MAX_AGE = 60
@@ -124,6 +134,24 @@ class TestMasked:
 
 class TestAnswer:
     """Recording what the person chose."""
+
+    def test_it_replaces_an_answer_nobody_reviewed(self, credited):
+        invitation = Invitation.objects.create(
+            profile=credited,
+            email="lena@example.com",
+            answer=Invitation.Answer.OBJECTED,
+            objection=Invitation.Objection.OTHER,
+            note="Remove me.",
+        )
+
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        invitation.refresh_from_db()
+        assert (invitation.answer, invitation.objection, invitation.note) == (
+            Invitation.Answer.NOT_ME,
+            "",
+            "",
+        )
 
     def test_it_refuses_an_invitation_answered_already(self, credited):
         invitation = Invitation.objects.create(

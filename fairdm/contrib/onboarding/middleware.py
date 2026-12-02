@@ -5,6 +5,7 @@ from django.shortcuts import redirect
 from django.urls import Resolver404, resolve
 
 from .models import Onboarding
+from .steps import STEPS
 
 NAME_URL = "onboarding:name"
 
@@ -16,7 +17,8 @@ class OnboardingMiddleware:
     The account is held when `Onboarding.objects.is_held` says so, and it gets
     its record the first time it is held. The pages a person with no name still
     needs are decided from the route the address resolves to, never from a list
-    of address prefixes: the steps, every page whose view comes from allauth,
+    of address prefixes: the steps and the pages that belong to them, every page
+    whose view comes from allauth,
     the legal pages, the administration site, the language switch, the
     javascript catalogue and the API. Static and media files are told apart by
     their configured prefixes.
@@ -24,8 +26,10 @@ class OnboardingMiddleware:
     Add it to `MIDDLEWARE` after allauth's `AccountMiddleware`.
     """
 
-    open_namespaces = frozenset(
-        {"onboarding", "mvp_compliance", "admin", "api", "hijack"}
+    open_namespaces = frozenset({"mvp_compliance", "admin", "api", "hijack"})
+    open_onboarding_names = frozenset(
+        {step.url_name.partition(":")[2] for step in STEPS}
+        | {"index", "later", "invitation", "invitation-answered", "identity"}
     )
     open_url_names = frozenset({"set_language", "javascript-catalog"})
     open_url_name_prefixes = ("account_", "socialaccount_")
@@ -103,6 +107,10 @@ class OnboardingMiddleware:
         return (
             match.func.__module__.startswith("allauth.")
             or bool(self.open_namespaces.intersection(match.namespaces))
+            or (
+                "onboarding" in match.namespaces
+                and match.url_name in self.open_onboarding_names
+            )
             or match.url_name in self.open_url_names
             or str(match.url_name).startswith(self.open_url_name_prefixes)
         )

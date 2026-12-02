@@ -132,6 +132,19 @@ class TestClaimSides:
         assert credits == credits_of(profile)
         assert (len(credits["rows"]), credits["hidden"]) == (1, 1)
 
+    def test_a_public_project_is_listed_and_a_private_one_is_counted(
+        self, reviewing, claim, profile
+    ):
+        public = ProjectFactory(visibility=Visibility.PUBLIC)
+        private = ProjectFactory(visibility=Visibility.PRIVATE)
+        Contribution.add_to(profile, public)
+        Contribution.add_to(profile, private)
+
+        credits = reviewing.claim_sides(claim)["credits"]
+
+        assert [row["name"] for row in credits["rows"]] == [str(public)]
+        assert credits["hidden"] == 1
+
     def test_evidence_is_a_confirmed_email_at_each_organization_of_the_profile(
         self, reviewing, claim, claimant, profile
     ):

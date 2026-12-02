@@ -140,3 +140,23 @@ class TestOnboardingMiddlewareExceptions:
         response = client.get("/no/such/page/", **PAGE)
 
         assert not is_held_at_name(response)
+
+
+class TestOnboardingMiddlewareClosedPages:
+    """The pages of the onboarding app that are not steps wait for the name step."""
+
+    def test_the_pages_beyond_the_steps_send_a_held_account_to_the_name_step(
+        self, client, held
+    ):
+        addresses = [
+            reverse("onboarding:organization-manage"),
+            reverse("onboarding:review-requests"),
+        ]
+
+        kept_out = [
+            address
+            for address in addresses
+            if is_held_at_name(client.get(address, **PAGE))
+        ]
+
+        assert kept_out == addresses

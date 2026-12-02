@@ -22,7 +22,7 @@
             <p>{% blocktrans with name=organization.name %}Nobody manages {{ name }}'s page yet{% endblocktrans %}{% if domains %}{% blocktrans with domains=domains|join:", " %}, and none of your confirmed emails is at its domains ({{ domains }}){% endblocktrans %}{% endif %}.</p>
             {% if domains %}<p class="ob-small">{% trans "Quicker:" %} <a class="link" href="{% url 'onboarding:identity' %}#emails">{% blocktrans with domain=domains.0 %}confirm an email at {{ domain }}{% endblocktrans %}</a> {% trans "and it's yours straight away." %}</p>{% endif %}
           {% endif %}
-          <form method="post" class="ob-stack">
+          <form method="post" class="ob-stack ob-org-form">
             {% csrf_token %}
             {% crispy form %}
             <div class="ob-actions">

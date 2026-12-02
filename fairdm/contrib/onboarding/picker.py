@@ -195,7 +195,7 @@ class AffiliationPicker:
             {
                 "name": record["name"],
                 "initials": initials_of(record, True)[:3],
-                "detail": record["detail"],
+                "detail": record["place"],
                 "url": self.address(ror=ror),
             }
             for ror, record in ids.items()

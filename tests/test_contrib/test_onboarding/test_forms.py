@@ -189,6 +189,13 @@ class TestLinkFormSet:
         assert formset.max_num == 3
         assert len(formset.forms) == 1
 
+    def test_a_stored_link_leaves_no_extra_empty_row(self):
+        formset = link_formset_class(1)(
+            prefix="links", initial=[{"url": "https://example.org/lab"}]
+        )
+
+        assert len(formset.forms) == 1
+
     def test_three_stored_links_leave_no_extra_row(self):
         initial = [{"url": f"https://example.org/{i}"} for i in range(3)]
 

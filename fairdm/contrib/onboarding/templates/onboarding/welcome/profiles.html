@@ -7,7 +7,7 @@
     <h1>{% if candidates %}{% trans "Are any of these you?" %}{% else %}{% trans "Is anything here already yours?" %}{% endif %}</h1>
     <p>
       {% if form.needs_review %}{% trans "We found some unclaimed profiles in the portal that might be you. Select any profiles that belong to you and we'll have a community manager verify and associate these profiles with your account." %}
-      {% elif candidates %}{% trans "We found some unclaimed profiles in the portal credited to your ORCID iD or email. Select any that belong to you and they join your account straight away." %}
+      {% elif candidates %}{% if orcid_linked %}{% trans "We found some unclaimed profiles in the portal credited to your ORCID iD or email. Select any that belong to you and they join your account straight away." %}{% else %}{% trans "We found some unclaimed profiles in the portal credited to your email. Select any that belong to you and they join your account straight away." %}{% endif %}
       {% else %}{% trans "People are often credited on a record before they join. Joining that profile to yours makes the credits yours, so there is one of you in the portal." %}{% endif %}
       <a class="link" href="{{ claim_docs_url }}" target="_blank" rel="noopener">{% trans "Learn more" %}</a>
     </p>
@@ -39,7 +39,7 @@
     {% else %}
       <div class="ob-stack-sm">
         <p><strong>{% trans "Nothing in the portal is credited to you yet." %}</strong></p>
-        <p class="ob-muted">{% trans "We looked for your ORCID iD, email and name. Credits found later appear on your home page." %}</p>
+        <p class="ob-muted">{% if orcid_linked %}{% if other_names %}{% trans "We looked for your ORCID iD, email, your name and the other names you gave. Credits found later appear on your home page." %}{% else %}{% trans "We looked for your ORCID iD, email and your name. Credits found later appear on your home page." %}{% endif %}{% elif other_names %}{% trans "We looked for your email, your name and the other names you gave. Credits found later appear on your home page." %}{% else %}{% trans "We looked for your email and your name. Credits found later appear on your home page." %}{% endif %}</p>
       </div>
     {% endif %}
 

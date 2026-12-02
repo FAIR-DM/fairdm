@@ -10,7 +10,7 @@
     <c-alert variant="info" soft><span>{% trans "A university, institute or company belongs in the Research Organization Registry, so its ID can go into published metadata." %} <a class="link" href="https://ror.org/registry/" target="_blank" rel="noopener">{% trans "Ask ROR to add it" %}</a>. {% trans "Add it here meanwhile, and link it to ROR once it's there." %}</span></c-alert>
     <c-card border>
       <c-card.body>
-        <form method="post" class="ob-stack">
+        <form method="post" class="ob-stack ob-org-form">
           {% csrf_token %}
           {% crispy form %}
           <p class="ob-small">{% trans "You'll manage its page, and can add other managers." %}</p>

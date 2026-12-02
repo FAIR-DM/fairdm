@@ -319,9 +319,7 @@ class TestNameStepFields:
             assert field.label, name
             assert "optional" not in str(field.label).lower(), name
 
-    def test_the_required_marker_is_drawn_on_the_given_name_only(
-        self, client, nameless
-    ):
+    def test_no_required_marker_is_drawn_on_any_name(self, client, nameless):
         labels = {
             label["for"]: label.get_text()
             for label in page(client, reverse(NAME_URL)).find_all(
@@ -329,8 +327,7 @@ class TestNameStepFields:
             )
         }
 
-        assert "*" in labels["id_given_name"]
-        assert "*" not in labels["id_public_name"]
+        assert not [text for text in labels.values() if "*" in text]
         assert not [text for text in labels.values() if "optional" in text.lower()]
 
     def test_an_error_is_tied_to_its_field(self, client, nameless):
@@ -400,7 +397,6 @@ class TestAboutStepOpens:
         assert [f.initial["url"] for f in links.forms] == [
             "example.org/a",
             "http://example.org/b",
-            "",
         ]
         assert links.max_num == 3
 
@@ -568,11 +564,6 @@ class TestConfirmStepOpens:
 
         named.refresh_from_db()
         assert named.completed is None
-
-    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
-        response = client.get(reverse(CONFIRM_URL))
-
-        assert response.url == reverse(NAME_URL)
 
 
 class TestConfirmStepConfirms:
@@ -2700,11 +2691,6 @@ class TestProfilesStepOpens:
         assert response.context["back_url"] == reverse(IDENTIFIERS_URL)
         assert (response.context["number"], response.context["total"]) == (4, 6)
 
-    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
-        response = client.get(reverse(PROFILES_URL))
-
-        assert response.url == reverse(NAME_URL)
-
     def test_it_offers_a_matching_profile_as_a_card(self, client, named):
         profile = credited_profile("Lena", "Hoffmann")
         named.person.first_name, named.person.last_name = "Lena", "Hoffman"
@@ -2777,6 +2763,80 @@ class TestProfilesStepJoins:
             "We worked together.",
             profile,
         )
+
+    def test_joining_one_profile_says_one_profile_joined(
+        self, client, named, confirmed_email
+    ):
+        profile = credited_profile("Someone", "Else", email=confirmed_email)
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
+
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
+        assert messages == [
+            ("success", "1 profile joined to yours. Its credits are now yours.")
+        ]
+
+    def test_joining_several_profiles_says_how_many_joined(
+        self, client, named, confirmed_email
+    ):
+        EmailAddress.objects.create(
+            user=named.person, email="lena@example.com", verified=True
+        )
+        pks = [
+            str(credited_profile("Someone", name, email=email).pk)
+            for name, email in (
+                ("Else", confirmed_email),
+                ("Other", "lena@example.com"),
+            )
+        ]
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": pks})
+
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
+        assert messages == [
+            ("success", "2 profiles joined to yours. Their credits are now yours.")
+        ]
+
+    def test_asking_for_one_profile_says_a_manager_will_check_that_profile(
+        self, client, named
+    ):
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
+
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
+        assert messages == [
+            (
+                "info",
+                "A community manager will check that profile and tell you by email.",
+            )
+        ]
+
+    def test_asking_for_several_profiles_says_a_manager_will_check_these_profiles(
+        self, client, named
+    ):
+        pks = [
+            str(credited_profile(named.person.first_name, named.person.last_name).pk)
+            for _ in range(2)
+        ]
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": pks})
+
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
+        assert messages == [
+            (
+                "info",
+                "A community manager will check these profiles and tell you by email.",
+            )
+        ]
 
     def test_a_profile_that_is_not_selected_records_nothing_and_is_offered_again(
         self, client, named
@@ -2917,6 +2977,34 @@ class TestInvitationPage:
         assert "credits" not in page.context
         assert invitation.answer == Invitation.Answer.JOINED
 
+    def test_an_invitation_answered_not_me_is_shown_again_with_its_answer(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        page = client.get(self.url(invitation))
+
+        assert page.context["invitation"].answer == Invitation.Answer.NOT_ME
+        assert "credits" in page.context
+
+    def test_an_answer_nobody_reviewed_can_be_changed(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        client.post(
+            self.url(invitation), {"answer": "object", "objection": "no-name"}
+        )
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.OBJECTED
+
+    def test_a_reviewed_answer_closes_the_invitation(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+        Invitation.objects.filter(pk=invitation.pk).update(reviewed=True)
+
+        page = client.get(self.url(invitation))
+
+        assert "credits" not in page.context
+
     def test_a_profile_that_has_since_been_claimed_cannot_be_set_up_again(
         self, client, invitation
     ):
@@ -2926,6 +3014,19 @@ class TestInvitationPage:
 
         assert response.status_code == 200
         assert "account_verified_email" not in client.session
+
+    def test_the_thank_you_page_names_the_address_the_reply_goes_to(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.OBJECTED, "no-name")
+
+        response = client.get(
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
+        )
+
+        assert response.context["email"] == invitation.email
 
     def test_the_thank_you_page_opens(self, client, invitation):
         invitations.answer(invitation, Invitation.Answer.NOT_ME)
@@ -3004,3 +3105,18 @@ class TestInvitationSignUpIsBoundToTheInvitedAddress:
         other.refresh_from_db()
         assert other.is_claimed is False
         assert not other.has_usable_password()
+
+
+class TestStepsOpenForAPersonWithNoName:
+    """The is this you and confirm steps are shown before the name is saved."""
+
+    @pytest.mark.parametrize("url_name", [PROFILES_URL, CONFIRM_URL])
+    def test_the_step_is_shown(self, client, nameless, url_name):
+        assert client.get(reverse(url_name)).status_code == 200
+
+    @pytest.mark.parametrize("url_name", [PROFILES_URL, CONFIRM_URL])
+    def test_saving_the_step_goes_to_the_name_step(self, client, nameless, url_name):
+        response = client.post(reverse(url_name))
+
+        assert response.url == reverse(NAME_URL)
+        assert nameless.onboarding.completed is None
