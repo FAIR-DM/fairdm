@@ -558,7 +558,6 @@ class AffiliationDetailsForm(forms.Form):
         label=_("Department or group"),
         max_length=255,
         required=False,
-        help_text=_("For example, the section or group you work in."),
         widget=forms.TextInput(attrs={"placeholder": _("Section 4.3, Geochemistry")}),
     )
     start = PartialDateField(

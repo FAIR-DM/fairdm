@@ -687,6 +687,7 @@ class Ror:
             "shown_id": ror_id.removeprefix("https://"),
             "name": name,
             "detail": " · ".join(filter(None, [kind, where])),
+            "place": where,
             "domains": [d.lower() for d in item.get("domains") or []],
         }
 
