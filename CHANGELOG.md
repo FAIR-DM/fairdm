@@ -56,6 +56,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The organization pages and the review page wait for the name step, and is-this-you and confirm open before it.** A person who has not saved their name is sent to the name step from the Community menu pages, while `/welcome/is-this-you/` and `/welcome/confirm/` open for looking. Saving either still needs a name.
+- **An invitation answered "this isn't me" or "don't list me" stays readable until a community manager has reviewed it.** It shows what the person answered and when, with the answer buttons, and the answer can be changed. The thank-you page links back to the invitation.
+- **ORCID is written "ORCID" on the sign-in and sign-up button.** allauth names its provider "Orcid.org".
 - **A sign-up no longer takes over a profile whose name is withheld.** Signing up with the email of a withheld profile used to write the sign-up form's names onto it and, once the code was confirmed, mark it claimed. It now creates a separate account.
 - **Approving a claim whose profile can no longer be joined shows a translated sentence naming the profile** instead of the English text of the refusal. `WITHHELD_MESSAGE` is removed, because nothing reads it.
 - **The ORCID and ROR sync locks the contributor before it checks that the identifier is still there and that the profile is not withheld**, so a withholding that commits while the sync waits for the lock is no longer overwritten with registry data.
