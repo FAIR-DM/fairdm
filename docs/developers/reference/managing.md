@@ -27,7 +27,7 @@ This page lists `Managing`, the one place that decides who manages an organizati
 
 | `kind` | When |
 |---|---|
-| `manager` | The person has a current owner or administrator affiliation. An ended one does not count |
+| `manager` | The person is a {term}`manager`: they have a current owner or administrator affiliation. An ended one does not count |
 | `managers` | The organization has managers. The person's `email` is carried as evidence and never decides |
 | `domain` | Nobody manages the organization and the person has a verified address at one of its domains |
 | `community` | None of the above |

@@ -70,5 +70,5 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 7
 
-- [ ] T013 The seed command and its test, the users' guide, the developers' reference and the
+- [x] T013 The seed command and its test, the users' guide, the developers' reference and the
   glossary entry.
