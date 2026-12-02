@@ -4,9 +4,13 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from fairdm.contrib.contributors.services.identifying import Identifying
+
 from .steps import STEPS
 
 NAME_KEY = "name"
+IDENTIFIERS_KEY = "identifiers"
+IDENTIFIERS_LABEL = _("Link your ORCID iD")
 CONFIRM_LABEL = _("Confirm your profile")
 CONFIRM_URL_NAME = "onboarding:confirm"
 
@@ -57,17 +61,24 @@ class OnboardingManager(models.Manager):
             None when the person never started or has confirmed. Otherwise a
             dict with `parts` (the citable steps not yet done or skipped, then
             confirming, each a dict of `label` and `url_name`), `done` and
-            `total`.
+            `total`. The identifiers step is listed as linking an ORCID iD,
+            whether it was done or skipped, until the person has linked one.
         """
         record = self.filter(person=person).first()
         if record is None or record.completed is not None:
             return None
-        parts = [
-            {"label": step.label, "url_name": step.url_name}
-            for step in STEPS
-            if step.citable
-            and (step.key not in record.done or step.key in record.skipped)
-        ]
+        linked = Identifying(person).orcid() is not None
+        parts = []
+        for step in STEPS:
+            if not step.citable:
+                continue
+            if step.key == IDENTIFIERS_KEY:
+                if not linked:
+                    parts.append(
+                        {"label": IDENTIFIERS_LABEL, "url_name": step.url_name}
+                    )
+            elif step.key not in record.done or step.key in record.skipped:
+                parts.append({"label": step.label, "url_name": step.url_name})
         total = sum(step.citable for step in STEPS) + 1
         parts.append({"label": CONFIRM_LABEL, "url_name": CONFIRM_URL_NAME})
         return {"parts": parts, "done": total - len(parts), "total": total}

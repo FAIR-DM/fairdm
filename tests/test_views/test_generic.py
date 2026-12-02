@@ -669,7 +669,8 @@ class TestDashboard:
         assert setting_up == Onboarding.objects.status_for(record.person)
         assert setting_up["done"] == 2
         assert [part["url_name"] for part in setting_up["parts"]] == [
-            "onboarding:confirm"
+            "onboarding:identifiers",
+            "onboarding:confirm",
         ]
 
     def test_the_panel_is_in_the_context_only_while_parts_are_left(self):
@@ -678,7 +679,7 @@ class TestDashboard:
         with_parts = home_for(record.person).get_dashboard_context({})
         without = home_for(UserFactory()).get_dashboard_context({})
 
-        assert with_parts["dash"]["setting_up"]["total"] == 3
+        assert with_parts["dash"]["setting_up"]["total"] == 4
         assert "setting_up" not in without["dash"]
 
     def test_a_signed_in_page_is_named_the_dashboard(self):

@@ -1,0 +1,20 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n %}
+{% block step_title %}{% trans "Personal identifiers" %}{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</span>
+    <h1>{% trans "Personal identifiers" %}</h1>
+    <p>{% trans "They go into published metadata with your name, so a reader can tell you apart from anyone else with it." %}</p>
+  </div>
+
+  <c-onboarding.orcid-panel />
+
+  <form method="post" {% if return_query %}action="{{ return_query }}"{% endif %} class="ob-actions ob-page-actions">
+    {% csrf_token %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+    <span class="ob-spacer"></span>
+    <button type="submit" name="action" value="skip" class="btn btn-ghost">{% trans "Skip for now" %}</button>
+    <button type="submit" name="action" value="continue" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+  </form>
+{% endblock step %}

@@ -5,8 +5,10 @@ from allauth.socialaccount.models import SocialAccount, SocialApp
 from bs4 import BeautifulSoup
 from django.contrib.sites.models import Site
 from django.template.loader import render_to_string
+from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
+from django_cotton import render_component
 
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.contrib.onboarding.steps import STEPS
@@ -264,14 +266,15 @@ class TestOrcidPanel:
     def test_the_card_draws_the_date_and_an_unlink_link_to_the_connections_page(
         self, client, linked
     ):
-        html = render_to_string(
-            "cotton/onboarding/orcid_panel.html",
-            {
-                "card": True,
+        html = render_component(
+            RequestFactory().get("/"),
+            "onboarding.orcid-panel",
+            context={
                 "orcid": ORCID_ID,
                 "orcid_account": linked.person.socialaccount_set.get(),
                 "orcid_available": True,
             },
+            card=True,
         )
         soup = BeautifulSoup(html, "html.parser")
 
@@ -305,7 +308,7 @@ class TestConfirmStep:
 
         rows = soup.select("dl.ob-summary > div")
         flagged = [i for i, row in enumerate(rows) if row.has_attr("data-orcid-row")]
-        assert flagged == [2]
+        assert flagged == [3]
 
 
 class TestHomeList:

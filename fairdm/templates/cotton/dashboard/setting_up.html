@@ -12,6 +12,8 @@
           <a class="link" href="{% url part.url_name %}">{{ part.label }}</a>
           {% if part.url_name == "onboarding:name" %}
             <p class="dash-setup__why">{% translate "Every record you're credited on cites it." %}</p>
+          {% elif part.url_name == "onboarding:identifiers" %}
+            <p class="dash-setup__why">{% translate "Proves the profiles credited to your ORCID iD are yours, and puts it in the metadata of every record that credits you." %}</p>
           {% elif part.url_name == "onboarding:confirm" %}
             <p class="dash-setup__why">{% translate "Check what everyone sees on your profile, then confirm it." %}</p>
           {% endif %}

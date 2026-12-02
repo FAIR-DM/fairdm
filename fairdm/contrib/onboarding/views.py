@@ -1,5 +1,6 @@
 """The views of the steps a person goes through to set up their profile."""
 
+from allauth.socialaccount.adapter import get_adapter
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import SuspiciousOperation
@@ -19,6 +20,7 @@ from fairdm.contrib.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
@@ -42,6 +44,8 @@ LINKS_PREFIX = "links"
 """The prefix of the links' rows in the about step's form."""
 AFFILIATIONS_KEY = "affiliations"
 """The key of the where you work step."""
+IDENTIFIERS_KEY = "identifiers"
+"""The key of the personal identifiers step."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -556,6 +560,56 @@ class AffiliationsStepView(StepView):
         return organization
 
 
+class IdentityContext:
+    """Give a view's template the person's ORCID iD and whether one can be linked.
+
+    List it before the view class it extends, so that it adds to that view's context.
+    """
+
+    def get_context_data(self, **kwargs):
+        """Add `orcid`, `orcid_account` and `orcid_available` to the context.
+
+        `orcid_available` is False when the portal has no ORCID application, as
+        then no one can sign in to ORCID.
+        """
+        context = super().get_context_data(**kwargs)
+        identifying = Identifying(self.request.user)
+        context["orcid"] = identifying.orcid()
+        context["orcid_account"] = identifying.orcid_account()
+        context["orcid_available"] = bool(
+            get_adapter().list_apps(self.request, provider="orcid")
+        )
+        return context
+
+
+class IdentifiersStepView(IdentityContext, StepView):
+    """The personal identifiers step: linking an ORCID iD by signing in to ORCID.
+
+    Skipping and continuing both go on, the first marking the step as skipped.
+    Opening the step needs a name.
+    """
+
+    step_key = IDENTIFIERS_KEY
+    needs_name = True
+    template_name = "onboarding/welcome/identifiers.html"
+
+    def next_url(self):
+        """Return the editing page for a person who has finished setting up.
+
+        Returns:
+            The editing page when the person confirmed before, else the address
+            the frame gives.
+        """
+        if self.record.completed is not None:
+            return self.request.user.get_update_url()
+        return super().next_url()
+
+    def post(self, request, *args, **kwargs):
+        """Record the step as skipped or done and go on."""
+        self.record.mark(IDENTIFIERS_KEY, skipped=request.POST.get("action") == "skip")
+        return redirect(self.next_url())
+
+
 class AboutStepView(StepView):
     """The about you step: the profile image, a few lines and up to three links.
 
@@ -612,7 +666,7 @@ class AboutStepView(StepView):
         return redirect(self.next_url())
 
 
-class ConfirmStepView(StepView):
+class ConfirmStepView(IdentityContext, StepView):
     """The confirm step: what a visitor to the profile sees, and a way to confirm.
 
     Opening it needs a name. Confirming is a POST that records the time and

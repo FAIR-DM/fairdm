@@ -44,6 +44,12 @@ STEPS = (
         citable=True,
     ),
     Step(
+        key="identifiers",
+        label=_("Personal identifiers"),
+        url_name="onboarding:identifiers",
+        citable=True,
+    ),
+    Step(
         key="about",
         label=_("About you"),
         url_name="onboarding:about",

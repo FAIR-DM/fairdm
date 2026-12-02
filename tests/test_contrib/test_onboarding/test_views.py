@@ -36,6 +36,7 @@ NAME_URL = "onboarding:name"
 ABOUT_URL = "onboarding:about"
 CONFIRM_URL = "onboarding:confirm"
 AFFILIATIONS_URL = "onboarding:affiliations"
+IDENTIFIERS_URL = "onboarding:identifiers"
 GFZ = "04z8jg394"
 RECORDED_ROR = (
     Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
@@ -121,13 +122,14 @@ class TestNameStepOpens:
             False,
             False,
             False,
+            False,
         ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 4)
+        assert (response.context["number"], response.context["total"]) == (1, 5)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -344,13 +346,13 @@ class TestAboutStepOpens:
         response = client.get(reverse(ABOUT_URL))
 
         assert response.status_code == 200
-        assert response.context["back_url"] == reverse(AFFILIATIONS_URL)
-        assert (response.context["number"], response.context["total"]) == (3, 4)
+        assert response.context["back_url"] == reverse(IDENTIFIERS_URL)
+        assert (response.context["number"], response.context["total"]) == (4, 5)
 
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True, True, True]
+        assert [step["can_open"] for step in run] == [True, True, True, True, True]
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -534,7 +536,7 @@ class TestConfirmStepOpens:
     def test_it_counts_as_the_last_of_the_steps(self, client, named):
         response = client.get(reverse(CONFIRM_URL))
 
-        assert (response.context["number"], response.context["total"]) == (4, 4)
+        assert (response.context["number"], response.context["total"]) == (5, 5)
         assert response.context["back_url"] == reverse(ABOUT_URL)
 
     def test_a_get_records_nothing(self, client, named):
@@ -611,25 +613,26 @@ class TestStepsGoOnToConfirm:
         self, client, named
     ):
         named.mark("affiliations")
+        named.mark("identifiers")
         named.mark("about")
 
         response = client.get(reverse("onboarding:index"))
 
         assert response.url == reverse(CONFIRM_URL)
 
-    def test_the_run_lists_confirm_as_the_fourth_step(self, named):
+    def test_the_run_lists_confirm_as_the_fifth_step(self, named):
         run = named.run_of_steps("confirm")
 
         assert [step["url_name"] for step in run][-1] == CONFIRM_URL
         assert run[-1]["state"] == "current"
-        assert len(run) == 4
+        assert len(run) == 5
 
     def test_confirming_is_listed_once_in_what_is_left(self, named):
         status = Onboarding.objects.status_for(named.person)
 
         urls = [part["url_name"] for part in status["parts"]]
-        assert urls == [AFFILIATIONS_URL, CONFIRM_URL]
-        assert (status["done"], status["total"]) == (1, 3)
+        assert urls == [AFFILIATIONS_URL, IDENTIFIERS_URL, CONFIRM_URL]
+        assert (status["done"], status["total"]) == (1, 4)
 
 
 class TestChangeAndReturn:
@@ -745,7 +748,7 @@ class TestFrameRun:
     def test_the_narrow_bar_counts_the_steps(self, client, nameless):
         bar = page(client, reverse(NAME_URL)).select_one(".ob-steps-narrow progress")
 
-        assert (bar["value"], bar["max"]) == ("1", "4")
+        assert (bar["value"], bar["max"]) == ("1", "5")
 
 
 class TestNamePage:
@@ -801,7 +804,7 @@ class TestAboutPage:
     def test_back_leads_to_the_name_step(self, client, named):
         form = page(client, reverse(ABOUT_URL)).select_one("form#about-form")
 
-        assert hrefs(form) == [reverse(AFFILIATIONS_URL)]
+        assert hrefs(form) == [reverse(IDENTIFIERS_URL)]
 
     def test_the_form_posts_to_itself_unless_it_returns_to_confirm(self, client, named):
         assert (
@@ -824,6 +827,7 @@ class TestConfirmPage:
             f"{reverse(NAME_URL)}?next=confirm",
             f"{reverse(NAME_URL)}?next=confirm",
             f"{reverse(AFFILIATIONS_URL)}?next=confirm",
+            f"{reverse(IDENTIFIERS_URL)}?next=confirm",
             f"{reverse(ABOUT_URL)}?next=confirm",
         ]
 
@@ -853,7 +857,7 @@ class TestConfirmPage:
         person.links = ["https://example.org/lab"]
         person.save(update_fields=["profile", "links"])
 
-        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[3]
+        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[4]
 
         assert "—" not in about.select_one("dd").get_text()
         assert "https://example.org/lab" in about.select_one("dd").get_text()
@@ -918,7 +922,7 @@ class TestAffiliationsStepOpens:
         response = client.get(reverse(AFFILIATIONS_URL))
 
         assert response.status_code == 200
-        assert (response.context["number"], response.context["total"]) == (2, 4)
+        assert (response.context["number"], response.context["total"]) == (2, 5)
         soup = BeautifulSoup(response.content, "html.parser")
         assert soup.select_one("[data-contrib-affiliation-step] input[name=aq]")
         assert soup.select_one("#contrib-affiliation-results")
@@ -927,7 +931,7 @@ class TestAffiliationsStepOpens:
         response = client.get(reverse(AFFILIATIONS_URL))
 
         assert response.context["back_url"] == reverse(NAME_URL)
-        assert response.context["view"].next_url() == reverse(ABOUT_URL)
+        assert response.context["view"].next_url() == reverse(IDENTIFIERS_URL)
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(AFFILIATIONS_URL))
@@ -1388,7 +1392,7 @@ class TestAffiliationsStepContinues:
         response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
 
         assert response.status_code == 302
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(IDENTIFIERS_URL)
         named.refresh_from_db()
         assert "affiliations" in named.done
 
@@ -1435,7 +1439,7 @@ class TestAffiliationsStepContinues:
         response = client.post(reverse(AFFILIATIONS_URL), {"action": "independent"})
 
         assert response.status_code == 302
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(IDENTIFIERS_URL)
         named.refresh_from_db()
         assert named.independent is True
         assert "affiliations" in named.done
