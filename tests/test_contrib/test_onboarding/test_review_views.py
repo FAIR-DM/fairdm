@@ -183,6 +183,9 @@ class TestClaimsPart:
         assert private.name not in response.content.decode()
         (entry,) = response.context["claims"]
         assert entry["sides"]["credits"]["hidden"] == 1
+        listed = claims_part(response).select("ul.ob-credit-list li")
+        assert len(listed) == 1
+        assert "ob-muted" in listed[0]["class"]
 
     def test_an_email_at_an_organization_the_profile_is_credited_at_is_evidence(
         self, client, holder, waiting_claim
@@ -233,10 +236,15 @@ class TestClaimsPart:
     ):
         client.force_login(holder)
 
-        text = claims_part(client.get(URL)).get_text(" ")
+        part = claims_part(client.get(URL))
 
-        assert "\u2014" in text
-        assert "None" not in text
+        profile_side = part.select(".ob-grid-2 > div")[1]
+        assert [dd.get_text(strip=True) for dd in profile_side.select("dd")] == [
+            "\u2014"
+        ] * 3
+        assert profile_side.select("ul.ob-credit-list") == []
+        assert profile_side.select("p.ob-muted")[-1].get_text(strip=True) == "\u2014"
+        assert "None" not in part.get_text(" ")
 
 
 class TestDecideClaim:
@@ -360,10 +368,16 @@ class TestRequestsPart:
         asked.save()
         client.force_login(holder)
 
-        text = requests_part(client.get(URL)).get_text(" ")
+        part = requests_part(client.get(URL))
 
-        assert "\u2014" in text
-        assert "None" not in text
+        facts = [
+            span.get_text(strip=True) for span in part.select(".ob-row__meta span")
+        ]
+        assert facts[0] == "\u2014"
+        assert [n.get_text(strip=True) for n in part.select("span.ob-muted")] == [
+            "\u2014"
+        ]
+        assert "None" not in part.get_text(" ")
 
     def test_a_request_that_goes_to_the_managers_is_not_listed(self, client, holder):
         OrganizationRequestFactory(goes_to=OrganizationRequest.GoesTo.MANAGERS)
@@ -494,15 +508,21 @@ class TestAnswersPart:
         (posted,) = part.select('input[name="pk"]')
         assert posted["value"] == str(objected.pk)
 
-    def test_an_empty_value_shows_a_dash_and_never_none(
-        self, client, holder, said_not_me
-    ):
+    def test_an_empty_value_shows_a_dash_and_never_none(self, client, holder):
+        InvitationFactory(answer=Invitation.Answer.NOT_ME, invited_by=None)
         client.force_login(holder)
 
-        text = answers_part(client.get(URL)).get_text(" ")
+        part = answers_part(client.get(URL))
 
-        assert "\u2014" in text
-        assert "None" not in text
+        facts = [
+            span.get_text(strip=True) for span in part.select(".ob-row__meta span")
+        ]
+        assert "\u2014" in facts[0]
+        assert facts[1:] == ["\u2014", "\u2014"]
+        assert [n.get_text(strip=True) for n in part.select("span.ob-muted")] == [
+            "\u2014"
+        ]
+        assert "None" not in part.get_text(" ")
 
     def test_each_answer_kind_is_offered_only_the_actions_it_allows(
         self, client, holder, objected, said_not_me

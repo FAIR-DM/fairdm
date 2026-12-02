@@ -88,6 +88,12 @@ class TestSeedReviewRequests:
             claim = ProfileClaim.objects.get(profile_name=name)
             assert claim.profile.contributions.exists()
 
+    def test_the_invited_profiles_are_credited_on_a_record(self):
+        seed()
+
+        for invitation in Invitation.objects.waiting():
+            assert invitation.profile.contributions.exists()
+
     def test_only_the_first_claim_shows_the_claimant_at_the_organizations_domain(self):
         seed()
 
