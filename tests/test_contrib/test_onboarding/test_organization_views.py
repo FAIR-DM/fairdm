@@ -1,14 +1,28 @@
 """Tests for the views that manage an organization, through the test client."""
 
+import json
+from pathlib import Path
 from unittest import mock
 
 import pytest
+from allauth.account.models import EmailAddress
+from bs4 import BeautifulSoup
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
 from django.urls import reverse
 
-from fairdm.contrib.contributors.models import Affiliation, OrganizationRequest
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    Organization,
+    OrganizationRequest,
+)
 from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contrib.contributors.services.registries import (
+    RegistryUnavailable,
+    Ror,
+    SearchLimitReached,
+)
+from fairdm.contrib.onboarding import organization_views
 from fairdm.factories import (
     AffiliationFactory,
     OrganizationFactory,
@@ -328,3 +342,374 @@ class TestOverviewLink:
 
         page = BeautifulSoup(response.content.decode(), "html.parser")
         assert page.select(f"a[href='{people_url(organization)}']")
+
+
+GFZ = "04z8jg394"
+RECORDED_ROR = (
+    Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
+)
+HTMX = {"HX-Request": "true"}
+MANAGE_URL = "onboarding:organization-manage"
+
+
+def pick_url():
+    return reverse("onboarding:organization-pick")
+
+
+def take_control_url(organization):
+    return reverse(
+        "onboarding:organization-take-control", kwargs={"uuid": organization.uuid}
+    )
+
+
+def confirm(person, address, verified=True):
+    return EmailAddress.objects.create(
+        user=person, email=address, verified=verified, primary=False
+    )
+
+
+def soup_of(response):
+    return BeautifulSoup(response.content, "html.parser")
+
+
+@pytest.fixture
+def person():
+    return person_who_can_sign_in()
+
+
+@pytest.fixture
+def ror_says(monkeypatch):
+    """Make ROR answer a request for a record with the recorded one, or fail."""
+    asked = []
+
+    def say(outcome="recorded"):
+        def data(self, identifier):
+            asked.append(identifier)
+            if outcome == "unavailable":
+                raise RegistryUnavailable("down")
+            if self.identifier_in(identifier) is None or outcome is None:
+                return None
+            return json.loads(RECORDED_ROR.read_text())
+
+        monkeypatch.setattr(Ror, "data", data)
+        return asked
+
+    say()
+    return say
+
+
+@pytest.fixture
+def example(db):
+    """An organization whose registry record lists the domain example.org."""
+    return OrganizationFactory(synced_data={"domains": ["example.org"]})
+
+
+class TestVisitors:
+    """Every route of the organization pages sends a visitor to sign in."""
+
+    @pytest.fixture
+    def routes(self, example):
+        return [
+            reverse(MANAGE_URL),
+            pick_url() + f"?ror={GFZ}",
+            take_control_url(example),
+            people_url(example),
+        ]
+
+    def test_each_route_redirects_a_visitor_to_sign_in(self, client, routes):
+        for address in routes:
+            for method in (client.get, client.post):
+                response = method(address, headers=HTMX)
+
+                assert response.status_code == 302, address
+                assert "/login/" in response["Location"], address
+
+    def test_a_visitor_creates_nothing(self, client, routes, ror_says):
+        before = (
+            Organization.objects.count(),
+            OrganizationRequest.objects.count(),
+            Affiliation.objects.count(),
+        )
+
+        for address in routes:
+            client.get(address, headers=HTMX)
+            client.post(address, {"position": "Head"}, headers=HTMX)
+
+        assert before == (
+            Organization.objects.count(),
+            OrganizationRequest.objects.count(),
+            Affiliation.objects.count(),
+        )
+
+
+class TestManagePage:
+    def test_it_lists_what_the_person_manages_with_what_waits(
+        self, client, person, example
+    ):
+        join(example, Type.OWNER, person)
+        AffiliationFactory(organization=example, type=Type.PENDING)
+        OrganizationRequestFactory(organization=example)
+        OrganizationRequestFactory(
+            organization=example, goes_to=OrganizationRequest.GoesTo.COMMUNITY
+        )
+        join(OrganizationFactory(), Type.ADMIN, person)
+        ended = OrganizationFactory()
+        join(ended, Type.OWNER, person, end_date="2019")
+        join(OrganizationFactory(), Type.MEMBER, person)
+
+        response = signed_in(client, person).get(reverse(MANAGE_URL))
+
+        managed = {row["organization"]: row for row in response.context["managed"]}
+        assert len(managed) == 2
+        assert managed[example]["waiting"] == 2
+        assert managed[example]["affiliation"].type == Type.OWNER
+        assert ended not in managed
+
+    def test_it_lists_the_persons_requests_with_their_outcome(self, client, person):
+        waiting = OrganizationRequestFactory(person=person)
+        decided = OrganizationRequestFactory(
+            person=person, status=Status.DECLINED, decision_note="Not yet"
+        )
+        OrganizationRequestFactory()
+
+        response = signed_in(client, person).get(reverse(MANAGE_URL))
+
+        assert set(response.context["requests"]) == {waiting, decided}
+
+    def test_the_results_stage_answers_with_the_results_alone(
+        self, client, person, ror_says
+    ):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        response = signed_in(client, person).get(
+            reverse(MANAGE_URL), {"stage": "results", "aq": "wegener"}
+        )
+
+        soup = soup_of(response)
+        assert soup.select("[data-contrib-portal-organizations] button")
+        assert not soup.select("html")
+
+
+class TestPick:
+    def test_a_request_without_the_htmx_header_is_refused_and_adds_nothing(
+        self, client, person, ror_says
+    ):
+        response = signed_in(client, person).get(pick_url(), {"ror": GFZ})
+
+        assert response.status_code == 400
+        assert not Organization.objects.exists()
+
+    def test_a_portal_organization_leads_to_its_take_control_page(
+        self, client, person, example
+    ):
+        response = signed_in(client, person).get(
+            pick_url(), {"org": example.uuid}, headers=HTMX
+        )
+
+        assert response.status_code == 200
+        assert response["HX-Redirect"] == take_control_url(example)
+
+    def test_an_unknown_portal_organization_is_a_404(self, client, person):
+        response = signed_in(client, person).get(
+            pick_url(), {"org": "missing"}, headers=HTMX
+        )
+
+        assert response.status_code == 404
+
+    def test_a_registry_organization_is_added_once_and_led_to(
+        self, client, person, ror_says
+    ):
+        signed_in(client, person)
+
+        first = client.get(pick_url(), {"ror": GFZ}, headers=HTMX)
+        second = client.get(pick_url(), {"ror": GFZ}, headers=HTMX)
+
+        added = Organization.objects.get()
+        assert first["HX-Redirect"] == take_control_url(added)
+        assert second["HX-Redirect"] == first["HX-Redirect"]
+
+    @pytest.mark.parametrize("given", ["not a ror id", "../etc", ""])
+    def test_a_malformed_id_is_a_404_and_adds_nothing(
+        self, client, person, ror_says, given
+    ):
+        response = signed_in(client, person).get(
+            pick_url(), {"ror": given}, headers=HTMX
+        )
+
+        assert response.status_code == 404
+        assert not Organization.objects.exists()
+
+    def test_an_id_the_registry_does_not_hold_is_a_404(self, client, person, ror_says):
+        ror_says(None)
+
+        response = signed_in(client, person).get(pick_url(), {"ror": GFZ}, headers=HTMX)
+
+        assert response.status_code == 404
+        assert not Organization.objects.exists()
+
+    def test_a_registry_that_does_not_answer_shows_the_picker_again(
+        self, client, person, ror_says
+    ):
+        ror_says("unavailable")
+
+        response = signed_in(client, person).get(pick_url(), {"ror": GFZ}, headers=HTMX)
+
+        assert response.status_code == 200
+        assert "HX-Redirect" not in response
+        assert response.context["retry"] is True
+        assert soup_of(response).select_one("[data-retry]")
+        assert not Organization.objects.exists()
+
+    def test_a_person_past_the_search_limit_is_shown_the_picker_again(
+        self, client, person, ror_says, monkeypatch
+    ):
+        def refuse(user):
+            raise SearchLimitReached("too many")
+
+        monkeypatch.setattr(organization_views, "count_search", refuse)
+
+        response = signed_in(client, person).get(pick_url(), {"ror": GFZ}, headers=HTMX)
+
+        assert response.context["retry"] is True
+        assert not Organization.objects.exists()
+
+
+class TestTakeControl:
+    def go(self, client, organization, **given):
+        return client.post(take_control_url(organization), given)
+
+    def test_the_route_is_read_for_the_person(self, client, person, example):
+        confirm(person, "me@example.org")
+
+        response = signed_in(client, person).get(take_control_url(example))
+
+        assert response.status_code == 200
+        assert response.context["route"].kind == "domain"
+        assert response.context["route"].email == "me@example.org"
+
+    def test_an_email_at_the_domain_makes_the_person_owner_at_once(
+        self, client, person, example
+    ):
+        confirm(person, "me@example.org")
+
+        response = self.go(signed_in(client, person), example, position="Head")
+
+        assert response.status_code == 302
+        assert response["Location"] == people_url(example)
+        assert example.affiliations.owners().filter(person=person).exists()
+        decided = OrganizationRequest.objects.get(person=person)
+        assert decided.status == Status.APPROVED
+        assert decided.position == "Head"
+        assert [level for level, text in messages_of(response)] == ["success"]
+
+    def test_an_email_that_is_not_confirmed_does_not_decide(
+        self, client, person, example
+    ):
+        confirm(person, "me@example.org", verified=False)
+
+        response = self.go(signed_in(client, person), example)
+
+        request = OrganizationRequest.objects.get(person=person)
+        assert request.goes_to == "community"
+        assert not example.affiliations.managers().exists()
+        assert response["Location"] == take_control_url(example)
+
+    def test_with_managers_the_request_waits_for_them_and_the_page_says_so(
+        self, client, person, example
+    ):
+        join(example, Type.OWNER)
+        confirm(person, "me@example.org")
+
+        response = self.go(signed_in(client, person), example, note="I lead the lab")
+        page = client.get(response["Location"])
+
+        request = OrganizationRequest.objects.get(person=person)
+        assert (request.status, request.goes_to) == (Status.PENDING, "managers")
+        assert request.note == "I lead the lab"
+        assert not example.affiliations.managers().filter(person=person).exists()
+        assert page.context["pending"] == request
+
+    def test_with_no_managers_and_no_email_it_waits_for_a_community_manager(
+        self, client, person
+    ):
+        organization = OrganizationFactory()
+
+        self.go(signed_in(client, person), organization)
+
+        request = OrganizationRequest.objects.get(person=person)
+        assert (request.status, request.goes_to) == (Status.PENDING, "community")
+
+    def test_a_second_submit_sends_no_second_request(self, client, person, example):
+        join(example, Type.OWNER)
+        signed_in(client, person)
+
+        self.go(client, example)
+        response = self.go(client, example)
+
+        assert OrganizationRequest.objects.filter(person=person).count() == 1
+        assert messages_of(response)[-1][0] == "error"
+
+    def test_a_manager_who_opens_it_is_led_to_the_people_page(
+        self, client, person, example
+    ):
+        join(example, Type.ADMIN, person)
+
+        response = signed_in(client, person).get(take_control_url(example))
+
+        assert response.context["route"].kind == "manager"
+        links = [a["href"] for a in soup_of(response).select("a[href]")]
+        assert people_url(example) in links
+
+    def test_a_manager_who_posts_changes_nothing(self, client, person, example):
+        join(example, Type.ADMIN, person)
+
+        response = self.go(signed_in(client, person), example)
+
+        assert not OrganizationRequest.objects.exists()
+        assert response["Location"] == people_url(example)
+
+    def test_an_ended_manager_is_treated_as_not_managing(self, client, person, example):
+        join(example, Type.OWNER, person, end_date="2019")
+
+        response = signed_in(client, person).get(take_control_url(example))
+
+        assert response.context["route"].kind != "manager"
+
+    def test_a_part_with_no_registry_id_uses_its_parents_domains(
+        self, client, person, example
+    ):
+        part = OrganizationFactory(parent=example)
+        confirm(person, "me@example.org")
+
+        response = signed_in(client, person).get(take_control_url(part))
+
+        assert response.context["route"].kind == "domain"
+
+    def test_an_unknown_organization_is_a_404(self, client, person):
+        response = signed_in(client, person).get("/manage/organizations/missing/")
+
+        assert response.status_code == 404
+
+
+class TestGroupsWithin:
+    def test_the_people_page_lists_each_group_with_a_link_to_its_page(
+        self, client, example, owner_of_example
+    ):
+        part = OrganizationFactory(parent=example)
+
+        response = signed_in(client, owner_of_example).get(people_url(example))
+
+        links = [a["href"] for a in soup_of(response).select("a[href]")]
+        assert take_control_url(part) in links
+
+    def test_an_organization_with_no_groups_has_no_such_card(
+        self, client, example, owner_of_example
+    ):
+        response = signed_in(client, owner_of_example).get(people_url(example))
+
+        assert not soup_of(response).select("#groups")
+
+
+@pytest.fixture
+def owner_of_example(example):
+    return join(example, Type.OWNER).person
