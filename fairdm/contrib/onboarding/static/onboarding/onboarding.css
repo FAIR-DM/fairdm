@@ -41,6 +41,8 @@
 .ob-grid-2 { display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .ob-grid-2 { grid-template-columns: 1fr 1fr; } }
 .ob-stack { display: flex; flex-direction: column; gap: 1rem; }
+/* The review page keeps its parts to a readable width on a wide screen. */
+.ob-stack--page { max-width: 56rem; }
 .ob-muted { color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
 .ob-small { font-size: .85rem; }
 .ob-preview { border: 1px dashed var(--color-base-300); border-radius: var(--radius-box, .75rem); padding: .9rem 1rem; background: var(--color-base-100); }
@@ -88,6 +90,7 @@ fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-candidates [data-choice-row] > label > input { margin-top: .6rem; }
 .ob-candidates [data-choice-row] .font-semibold:empty { display: none; }
 /* A list of records, each with its kind before it. */
+.ob-claim { padding: .75rem 0; border-top: 1px solid var(--color-base-300); }
 .ob-credit-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .35rem; }
 .ob-credit-list li { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .ob-kind { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); min-width: 4.5rem; }

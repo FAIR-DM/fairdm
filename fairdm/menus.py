@@ -44,6 +44,22 @@ def is_signed_in(request, **kwargs):
     return bool(user and user.is_authenticated)
 
 
+def reviews_requests(request, **kwargs):
+    """Return whether the request's user holds the Community Manager role.
+
+    Args:
+        request: The current request.
+        **kwargs: Unused menu check keyword arguments.
+
+    Returns:
+        ``True`` when the user is an active Community Manager.
+    """
+    from fairdm.portal_roles import PortalRoles
+
+    user = getattr(request, "user", None)
+    return bool(user and PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER))
+
+
 def _can_reach_administration(request, **kwargs):
     """Return whether the request's user may open the administration interface.
 
@@ -124,6 +140,12 @@ AppMenu.extend(
                     view_name="onboarding:organization-manage",
                     check=is_signed_in,
                     extra_context={"icon": "organization"},
+                ),
+                MenuItem(
+                    name=_("Requests to review"),
+                    view_name="onboarding:review-requests",
+                    check=reviews_requests,
+                    extra_context={"icon": "member"},
                 ),
                 MenuItem(
                     name=_("Team"),

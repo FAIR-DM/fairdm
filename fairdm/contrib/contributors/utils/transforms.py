@@ -361,7 +361,9 @@ class CSLJSONTransform(BaseTransform):
         Returns:
             dict: CSL-JSON formatted author object
         """
-        if isinstance(contributor, Person):
+        if isinstance(contributor, Person) and (
+            contributor.given or contributor.family
+        ):
             data = {
                 "given": contributor.given or "",
                 "family": contributor.family or "",

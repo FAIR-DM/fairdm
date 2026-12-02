@@ -8,7 +8,13 @@ from django.contrib.messages import get_messages
 from django.test import RequestFactory
 from django.urls import reverse
 
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    Organization,
+    Person,
+    WithheldProfile,
+)
+from fairdm.factories import PersonFactory
 
 
 @pytest.mark.django_db
@@ -489,7 +495,6 @@ class TestMergeViewRequiresPermission:
         assert response.status_code == 200
 
 
-
 @pytest.mark.django_db
 class TestMergeViewAdmitsACommunityManager:
     def test_merge_view_proceeds_for_a_community_manager(
@@ -776,6 +781,7 @@ class TestContributorAdminSmoke:
         "organization": (200, 200, 200),
         "affiliation": (200, 200, 200),
         "claimingauditlog": (200, 403, 403),
+        "withheldprofile": (200, 403, 200),
     }
 
     def test_every_registered_page_answers_as_expected(
@@ -788,6 +794,7 @@ class TestContributorAdminSmoke:
             "organization": organization,
             "affiliation": affiliation,
             "claimingauditlog": audit_log_entry,
+            "withheldprofile": WithheldProfile.objects.create(person=PersonFactory()),
         }
         app_models = set(apps.get_app_config("contributors").get_models())
         registered = [model for model in admin.site._registry if model in app_models]

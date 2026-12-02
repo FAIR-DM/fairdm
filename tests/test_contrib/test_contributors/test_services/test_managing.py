@@ -823,3 +823,108 @@ class TestRequestsRefused:
 
         assert decision(request)[0] == Status.PENDING
         assert state(owner) == (Type.OWNER, None)
+
+
+class TestCommunityDecider:
+    def test_a_community_request_is_approved_as_owner_when_there_is_none(
+        self, organization, person
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.COMMUNITY
+        )
+        before = timezone.now()
+
+        Managing(organization, person).approve_request(request, decider=Goes.COMMUNITY)
+
+        row = organization.affiliations.get(person=request.person)
+        assert (row.type, row.end_date) == (Type.OWNER, None)
+        status, decided_by, decided, _note = decision(request)
+        assert (status, decided_by) == (Status.APPROVED, person)
+        assert decided >= before
+
+    def test_a_community_request_is_approved_as_administrator_otherwise(
+        self, organization, managing
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.COMMUNITY
+        )
+
+        managing.approve_request(request, decider=Goes.COMMUNITY)
+
+        row = organization.affiliations.get(person=request.person)
+        assert (row.type, row.end_date) == (Type.ADMIN, None)
+        assert organization.affiliations.owners().count() == 1
+
+    def test_an_existing_affiliation_is_raised_and_no_second_is_added(
+        self, organization, managing
+    ):
+        existing = manage(organization, joined(), Type.PENDING)
+        request = OrganizationRequestFactory(
+            organization=organization,
+            person=existing.person,
+            goes_to=Goes.COMMUNITY,
+        )
+
+        managing.approve_request(request, decider=Goes.COMMUNITY)
+
+        assert organization.affiliations.filter(person=existing.person).count() == 1
+        assert state(existing) == (Type.ADMIN, None)
+
+    def test_a_community_request_is_declined_with_no_reason(
+        self, organization, managing, owner
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.COMMUNITY
+        )
+
+        managing.decline_request(request, decider=Goes.COMMUNITY)
+
+        status, decided_by, decided, note = decision(request)
+        assert (status, decided_by, note) == (Status.DECLINED, owner.person, "")
+        assert decided is not None
+        assert not organization.affiliations.filter(person=request.person).exists()
+
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_a_request_waiting_for_the_managers_is_refused_to_the_community(
+        self, organization, managing, method
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.MANAGERS
+        )
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            getattr(managing, method)(request, decider=Goes.COMMUNITY)
+
+        assert decision(request) == before
+        assert not organization.affiliations.filter(person=request.person).exists()
+
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_a_community_request_is_refused_to_the_managers_by_default(
+        self, organization, managing, method
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.COMMUNITY
+        )
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused):
+            getattr(managing, method)(request)
+
+        assert decision(request) == before
+
+    @pytest.mark.parametrize("method", ["approve_request", "decline_request"])
+    def test_a_second_decision_is_refused_and_changes_nothing(
+        self, organization, managing, method
+    ):
+        request = OrganizationRequestFactory(
+            organization=organization, goes_to=Goes.COMMUNITY
+        )
+        managing.decline_request(request, decider=Goes.COMMUNITY)
+        before = decision(request)
+
+        with pytest.raises(ManagingRefused, match="That request is decided."):
+            getattr(managing, method)(request, decider=Goes.COMMUNITY)
+
+        assert decision(request) == before
+        assert not organization.affiliations.filter(person=request.person).exists()

@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import organization_views, views
+from . import organization_views, review_views, views
 
 app_name = "onboarding"
 
@@ -58,5 +58,10 @@ urlpatterns = [
         "manage/organizations/<str:uuid>/people/",
         organization_views.OrganizationPeopleView.as_view(),
         name="organization-people",
+    ),
+    path(
+        "review/requests/",
+        review_views.ReviewRequestsView.as_view(),
+        name="review-requests",
     ),
 ]

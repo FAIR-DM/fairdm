@@ -36,16 +36,24 @@ def find_duplicate_candidates(person: Person, threshold: float = 0.85) -> list[d
 
     Returns:
         ``{"person": Person, "score": float}`` dicts with a score from 0 to 1, highest
-        first. The person itself is excluded.
+        first. The person itself is excluded, and so is every profile with its name
+        withheld, since they all share one name.
     """
     from fairdm.contrib.contributors.models import Person as PersonModel
 
     query_name = (person.name or "").strip()
-    if not query_name:
+    if (
+        not query_name
+        or PersonModel.objects.filter(pk=person.pk, withheld__isnull=False).exists()
+    ):
         return []
 
     candidates: list[dict] = []
-    for candidate in PersonModel.objects.exclude(pk=person.pk).only("pk", "name"):
+    for candidate in (
+        PersonModel.objects.exclude(pk=person.pk)
+        .exclude(withheld__isnull=False)
+        .only("pk", "name")
+    ):
         candidate_name = (candidate.name or "").strip()
         if not candidate_name:
             continue

@@ -14,8 +14,8 @@ This page lists `Managing`, the one place that decides who manages an organizati
 | `has_waiting_request(person)` | `bool` | True when the person has a waiting request to manage the organization |
 | `list_as_member(affiliation)` | `Affiliation` | Makes a waiting person a member |
 | `decline(affiliation)` | `None` | Deletes a waiting person's affiliation |
-| `approve_request(request)` | `OrganizationRequest` | Approves a request to manage and raises the person |
-| `decline_request(request, note='')` | `OrganizationRequest` | Declines a request to manage, saving the note for the person |
+| `approve_request(request, decider=GoesTo.MANAGERS)` | `OrganizationRequest` | Approves a request to manage and raises the person |
+| `decline_request(request, note='', decider=GoesTo.MANAGERS)` | `OrganizationRequest` | Declines a request to manage, saving the note for the person |
 | `make_manager(affiliation)` | `Affiliation` | Makes a member an administrator |
 | `make_member(affiliation)` | `Affiliation` | Makes an administrator a member |
 | `remove(affiliation)` | `None` | Deletes a member's or a waiting person's affiliation |
@@ -76,11 +76,13 @@ Each method then has one precondition. An affiliation must be current, with no e
 | `make_member` | An administrator | The type becomes member and the affiliation is kept |
 | `remove` | A member or a pending person | The affiliation is deleted |
 | `hand_over` | An administrator, and `by` is the current owner | The administrator becomes the owner and the former owner an administrator, in one step |
-| `approve_request`, `decline_request` | A request that is pending and goes to the managers | The request records its status, who decided it and when, and for a decline the note |
+| `approve_request`, `decline_request` | A request that is pending and goes to `decider` | The request records its status, who decided it and when, and for a decline the note |
 
 `hand_over` calls `Organization.transfer_ownership`, so a person who has not joined or whose account is deactivated is refused with that method's sentence.
 
 Approving makes the person the owner when the organization has no current owner and an administrator otherwise. An existing affiliation of any type or state is raised, its end date cleared and the higher of its type and the new one kept, and none is added. Declining a request gives the person nothing.
+
+`decider` is a value of `OrganizationRequest.GoesTo` and names who is deciding. It defaults to `MANAGERS`, so the organization's own people page decides only the requests that go to its managers. The review page for community managers passes `COMMUNITY` through `Reviewing.decide_request`. A request that goes to another decider is refused with "That request is decided.", as is a second decision, and nothing changes.
 
 ```python
 managing = Managing(organization, by=owner)

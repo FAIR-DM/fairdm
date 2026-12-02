@@ -1,5 +1,7 @@
 """Tests for the contributor managers."""
 
+from datetime import timedelta
+
 import pytest
 
 from fairdm.contrib.contributors.choices import AccountState
@@ -499,3 +501,55 @@ class TestAffiliationManagersMethod:
 
         assert set(managers) == {owner, admin}
         assert not managers.filter(person=PersonFactory()).exists()
+
+
+class TestOrganizationRequestWaitingFor:
+    """``OrganizationRequest.objects.waiting_for()`` lists a decider's requests."""
+
+    @pytest.mark.django_db
+    def test_a_request_is_listed_for_who_it_goes_to_and_for_nobody_else(self):
+        from fairdm.contrib.contributors.models import OrganizationRequest
+        from fairdm.factories import OrganizationRequestFactory
+
+        goes_to = OrganizationRequest.GoesTo
+        for_community = OrganizationRequestFactory(goes_to=goes_to.COMMUNITY)
+        for_managers = OrganizationRequestFactory(goes_to=goes_to.MANAGERS)
+
+        assert list(OrganizationRequest.objects.waiting_for(goes_to.COMMUNITY)) == [
+            for_community
+        ]
+        assert list(OrganizationRequest.objects.waiting_for(goes_to.MANAGERS)) == [
+            for_managers
+        ]
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("status", ["approved", "declined"])
+    def test_a_decided_request_is_not_listed(self, status):
+        from fairdm.contrib.contributors.models import OrganizationRequest
+        from fairdm.factories import OrganizationRequestFactory
+
+        OrganizationRequestFactory(goes_to="community", status=status)
+
+        assert not OrganizationRequest.objects.waiting_for("community").exists()
+
+    @pytest.mark.django_db
+    def test_the_oldest_comes_first_and_the_people_come_with_it(
+        self, django_assert_num_queries
+    ):
+        from django.utils import timezone
+
+        from fairdm.contrib.contributors.models import OrganizationRequest
+        from fairdm.factories import OrganizationRequestFactory
+
+        newer = OrganizationRequestFactory(goes_to="community")
+        older = OrganizationRequestFactory(goes_to="community")
+        OrganizationRequest.objects.filter(pk=older.pk).update(
+            added=timezone.now() - timedelta(days=2)
+        )
+
+        requests = list(OrganizationRequest.objects.waiting_for("community"))
+
+        assert requests == [older, newer]
+        with django_assert_num_queries(0):
+            assert requests[0].person.name
+            assert requests[0].organization.name

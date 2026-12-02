@@ -36,8 +36,8 @@ def is_provider(name, sociallogin):
 def credited_profile(email):
     """Find the profile credited under an email before anyone joined with it.
 
-    A profile that is deactivated, claimed or has signed in is never returned, so
-    a sign-up cannot take it over.
+    A profile that is deactivated, claimed, has signed in or has its name withheld
+    is never returned, so a sign-up cannot take it over.
 
     Args:
         email: The address entered on the sign-up form.
@@ -52,6 +52,7 @@ def credited_profile(email):
         is_active=True,
         is_claimed=False,
         last_login__isnull=True,
+        withheld__isnull=True,
     ).first()
 
 

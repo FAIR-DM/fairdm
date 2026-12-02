@@ -51,6 +51,8 @@ Contributors:
 
 Onboarding:
     - OnboardingFactory - Create the record of a person who has started setting up
+    - ProfileClaimFactory - Create a claim by name alone that waits for review
+    - InvitationFactory - Create an invitation nobody has answered
 
 Relations:
     - SampleIdentifierFactory - Create sample identifiers
@@ -111,7 +113,7 @@ from .core import (
     SampleIdentifierFactory,
     SampleRelationFactory,
 )
-from .onboarding import OnboardingFactory
+from .onboarding import InvitationFactory, OnboardingFactory, ProfileClaimFactory
 
 __all__ = [
     "AffiliationFactory",
@@ -123,6 +125,7 @@ __all__ = [
     "DatasetFactory",
     "DatasetIdentifierFactory",
     "DatasetLiteratureRelationFactory",
+    "InvitationFactory",
     "LiteratureItemFactory",
     "MeasurementDateFactory",
     "MeasurementDescriptionFactory",
@@ -132,6 +135,7 @@ __all__ = [
     "OrganizationFactory",
     "OrganizationRequestFactory",
     "PersonFactory",
+    "ProfileClaimFactory",
     "ProjectDateFactory",
     "ProjectDescriptionFactory",
     "ProjectFactory",

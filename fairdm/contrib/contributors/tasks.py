@@ -4,6 +4,7 @@ import logging
 from datetime import timedelta
 
 from celery import shared_task
+from django.db import transaction
 from django.utils import timezone
 from requests.exceptions import RequestException
 
@@ -29,13 +30,19 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Args:
         identifier_pk: Primary key of the ``ContributorIdentifier``.
 
+    The contributor's row is locked first, and only then is the identifier checked
+    and the contributor checked for withheld details. A withholding commits either
+    before the lock is taken, so the sync sees it and saves nothing, or after the
+    sync has committed, so the withholding then clears what the sync wrote. A sync
+    that was running therefore never leaves registry data on a withheld profile.
+
     Returns:
         True when the sync succeeded, False otherwise.
 
     Raises:
         requests.RequestException: The request failed, so Celery retries it.
     """
-    from .models import ContributorIdentifier
+    from .models import Contributor, ContributorIdentifier, WithheldProfile
     from .services.registries import RegistryRateLimited, fetch_record
 
     try:
@@ -89,12 +96,23 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
         contributor.record_failed_fetch(f"{registry} has no record {identifier.value}.")
         return False
 
-    if registry == "ORCID":
-        apply_orcid_record(data, contributor)
-    else:
-        apply_ror_record(data, contributor)
-    contributor.record_fetch(data)
-    contributor.save()
+    with transaction.atomic():
+        contributor = Contributor.objects.select_for_update().get(pk=contributor.pk)
+        if (
+            not ContributorIdentifier.objects.filter(pk=identifier.pk).exists()
+            or WithheldProfile.objects.filter(person_id=contributor.pk).exists()
+        ):
+            logger.info(
+                f"{registry} {identifier.value} was removed or withheld during the sync"
+            )
+            return False
+        contributor = contributor.get_real_instance()
+        if registry == "ORCID":
+            apply_orcid_record(data, contributor)
+        else:
+            apply_ror_record(data, contributor)
+        contributor.record_fetch(data)
+        contributor.save()
     logger.info(f"Successfully synced {registry} {identifier.value}")
     return True
 
@@ -163,13 +181,15 @@ def refresh_all_contributors() -> int:
 def detect_duplicate_contributors() -> dict:
     """Group people who share a lowercased, trimmed name.
 
+    Profiles with their name withheld are left out, since they all share one name.
+
     Returns:
         A dict with ``groups_found`` and ``total_duplicates``.
     """
     from .models import Person
 
     duplicates = {}
-    persons = Person.objects.all().values("pk", "name", "email")
+    persons = Person.objects.filter(withheld__isnull=True).values("pk", "name", "email")
 
     for person in persons:
         normalized_name = person["name"].lower().strip()

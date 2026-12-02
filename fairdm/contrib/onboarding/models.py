@@ -208,6 +208,22 @@ class Onboarding(models.Model):
         return run
 
 
+class ProfileClaimManager(models.Manager):
+    """Queries about claims on profiles."""
+
+    def waiting(self):
+        """Return the claims that wait for a community manager, the oldest first.
+
+        Returns:
+            A queryset of pending claims with the claimant and the profile fetched.
+        """
+        return (
+            self.filter(status=ProfileClaim.Status.PENDING)
+            .select_related("claimant", "profile")
+            .order_by("created")
+        )
+
+
 class ProfileClaim(models.Model):
     """A person saying that a profile already in the portal is theirs.
 
@@ -302,6 +318,8 @@ class ProfileClaim(models.Model):
         help_text=_("What the community manager said about the decision."),
     )
 
+    objects = ProfileClaimManager()
+
     class Meta:
         ordering = ["-created"]
         verbose_name = _("profile claim")
@@ -310,6 +328,28 @@ class ProfileClaim(models.Model):
     def __str__(self):
         """Return who claimed which profile."""
         return f"{self.claimant} → {self.profile_name}"
+
+
+class InvitationManager(models.Manager):
+    """Queries about invitations and what people answered."""
+
+    def waiting(self):
+        """Return the answers a community manager has not yet dealt with.
+
+        These are the answers "this isn't me" and "don't list me" that no community
+        manager has reviewed, the oldest first.
+
+        Returns:
+            A queryset of invitations with the profile and the sender fetched.
+        """
+        return (
+            self.filter(
+                answer__in=[Invitation.Answer.NOT_ME, Invitation.Answer.OBJECTED],
+                reviewed=False,
+            )
+            .select_related("profile", "invited_by")
+            .order_by("created")
+        )
 
 
 class Invitation(models.Model):
@@ -402,6 +442,8 @@ class Invitation(models.Model):
         verbose_name=_("reviewed by"),
         help_text=_("The community manager who dealt with the answer."),
     )
+
+    objects = InvitationManager()
 
     class Meta:
         ordering = ["-created"]

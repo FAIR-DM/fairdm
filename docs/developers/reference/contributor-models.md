@@ -1,6 +1,6 @@
 # Contributor models
 
-This page lists the models, fields, managers, methods and helper modules of `fairdm.contrib.contributors` that describe people and organizations: `Contributor`, `Person`, `Organization`, `Affiliation`, `OrganizationRequest`, `Contribution` and `ContributorIdentifier`. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in [Contribution levels and record access](contribution-levels-and-record-access.md), the methods that change who is credited on a record, which are in [Crediting](crediting.md), or the claiming functions, which are in [Profile claiming](profile-claiming.md). The reasons behind the design are in [How contributor accounts and credits work](../../explanation/how-contributor-accounts-and-credits-work.md).
+This page lists the models, fields, managers, methods and helper modules of `fairdm.contrib.contributors` that describe people and organizations: `Contributor`, `Person`, `Organization`, `Affiliation`, `OrganizationRequest`, `Contribution`, `ContributorIdentifier` and `WithheldProfile`. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in [Contribution levels and record access](contribution-levels-and-record-access.md), the methods that change who is credited on a record, which are in [Crediting](crediting.md), or the claiming functions, which are in [Profile claiming](profile-claiming.md). The reasons behind the design are in [How contributor accounts and credits work](../../explanation/how-contributor-accounts-and-credits-work.md).
 
 Every class below is imported from `fairdm.contrib.contributors.models` unless a section says otherwise. The generated [Python API](python-api.md) holds the docstrings.
 
@@ -281,6 +281,32 @@ Two database constraints apply:
 | `decision_note` | `TextField` | Empty | What the decider adds for the person | Text |
 
 A person has at most one pending request for an organization: a `UniqueConstraint` on `person` and `organization` applies only while `status` is `pending`, so a decided request never blocks a new one. One index on `organization`, `status` and `goes_to` serves the lookup of an organization's waiting requests by who decides them.
+
+## WithheldProfile
+
+`WithheldProfile` holds the name and personal details of a person who asked not to be named. The person's own row keeps only the placeholder name, so every reader of a person, whether a page, a list, a search, a citation, the API or a metadata export, gives the placeholder. Nothing on a page, in the API or in an export reads this model. The admin lists it and never shows `details`.
+
+| Field | Type | Default | Meaning | Valid values |
+|---|---|---|---|---|
+| `person` | `OneToOneField` to the user model | Required | The person whose details are withheld. Reverse accessor `withheld`. Deleting the person deletes the record | A person |
+| `details` | `JSONField` | Empty dict | What the profile held: `name`, `first_name`, `last_name`, `alternative_names`, `profile`, `links`, `image` (the file name), `synced_data` and `identifiers` (a list of `type` and `value`) | Written by `Withholding` |
+| `added` | `DateTimeField` | Set once, on creation | When the details were withheld | Not set by hand |
+| `withheld_by` | `ForeignKey` to the user model | `None` | Who decided. Deleting that person leaves it empty. No reverse accessor | A person or `None` |
+
+### Withholding
+
+`Withholding(person)` is in `fairdm.contrib.contributors.services.withholding`. A refusal is a `WithholdingRefused`, an exception whose message is the sentence the person reads. `WITHHELD_NAME` is the translatable placeholder, "Name withheld".
+
+| Method | Returns | What it does |
+|---|---|---|
+| `withhold(by)` | `WithheldProfile` | In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, clears the name, first and last names, other names, biography, links, image reference and synced registry data, and sets the name to `WITHHELD_NAME`. Raises `WithholdingRefused`, changing nothing, when the person can sign in (`Person.can_sign_in()`) or the name is already withheld |
+| `restore()` | `Person` | Copies the details back, recreates the identifiers and deletes the `WithheldProfile`. Raises `WithholdingRefused`, changing nothing, when the name is not withheld or an identifier's value is now held by another profile |
+
+The credits, the email, the account state and the affiliations are not touched, so the person stays credited on every record under the placeholder. The image file stays on disk and only the reference goes. Recreating an identifier on restore queues a sync, as any new identifier does.
+
+A profile with its name withheld cannot be joined to an account with `join_profile` or merged with `merge_persons`, so its kept details are never deleted with the profile or copied into another person's other names. `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, because every withheld profile shares one name. See [Profile claiming](profile-claiming.md).
+
+The ORCID and ROR sync task reads the contributor again under a row lock before it saves and returns `False` without saving when the identifier it fetched for no longer exists, so a sync that was already running cannot write a withheld name back.
 
 ## Contribution
 

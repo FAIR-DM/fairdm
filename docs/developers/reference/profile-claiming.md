@@ -27,7 +27,7 @@ Both services mark the person claimed and active, save only `is_claimed` and `is
 | `claim_via_email(person)` | `Person` or `None` | Activates an unclaimed person after their email address is confirmed. Does nothing and returns `None` unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a signal handler can call it without checking. Raises `ClaimingError` when the person is already claimed or is deactivated |
 
 | `claim_via_token(token_string, user)` | `Person` | Validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile`. Raises `ClaimingError` for an invalid or expired token, a claimed or deactivated profile, or a profile that is the user. Nothing in the portal issues a token now |
-| `join_profile(account, profile, method, initiated_by=None)` | `Person` | Merges an unclaimed `profile` into the signed-in `account`, so the account ends up holding the profile's contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile's names go to the account's other names. The audit entry has `method`, and `initiated_by` defaults to the account. Raises `ClaimingError`, writing a failed entry, when the profile is the account, claimed or deactivated |
+| `join_profile(account, profile, method, initiated_by=None)` | `Person` | Merges an unclaimed `profile` into the signed-in `account`, so the account ends up holding the profile's contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile's names go to the account's other names. The audit entry has `method`, and `initiated_by` defaults to the account. Raises `ClaimingError`, writing a failed entry, when the profile is the account, claimed, signed in to, deactivated or has its name withheld (see [Contributor models](contributor-models.md#withholding)) |
 
 The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`. The "Is this you?" step calls `join_profile`. A portal that keeps the shipped adapter, handlers and step does not call them itself.
 
@@ -75,13 +75,19 @@ The helpers behind it: `fold(text)` lowers a name and strips accents and punctua
 
 The page offers three answers. **This is me: set up my account** puts the invited address in the session as `account_verified_email` and opens allauth's own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and `claim_verified_sign_up` claims it. **This isn't me** and **Don't list me** are stored with `answer`, which records them on the `Invitation` with the reason and a note, for a community manager. `InvitationForm` validates the answer: a reason is required when the person asks not to be listed. `masked(email)` returns the address with all but its first letter hidden, as the page shows it. `answer(invitation, answer, objection="", note="")` stores one.
 
+## What waits for a community manager
+
+`ProfileClaim.objects.waiting()` returns the claims that are pending, with the claimant and the profile fetched, oldest first. `Invitation.objects.waiting()` returns the invitations answered "this isn't me" or "don't list me" that no community manager has reviewed, with the profile and the sender fetched, oldest first. `OrganizationRequest.objects.waiting_for(decider)` returns the pending requests that go to `decider`, a value of `OrganizationRequest.GoesTo`, with the person and the organization fetched, oldest first.
+
+`ReviewRequestsView` in `fairdm.contrib.onboarding.review_views` shows the three at `review/requests/` (`onboarding:review-requests`) under **Requests to review** in the Community menu. It is open to active members of the Community Manager group. A visitor is sent to sign in, and anyone else, a superuser in no group included, gets a 403 on `GET` and on `POST`. A `POST` carries an `action` and a `pk`: the view answers 404 for a `pk` that is not a number or an action that is not a key of its `handlers`, and otherwise runs the method `handlers` names for the action and shows the page again.
+
 ## ORCID sign-in addresses
 
 `fairdm.conf.urls` routes `account-center/orcid/login/` to `orcid_login` and `account-center/orcid/login/callback/` to `orcid_callback`, ahead of allauth's own routes for those addresses. Both are allauth's views wrapped in `not_found_without_application(view)`, which turns `SocialApp.DoesNotExist` into a 404, so the addresses answer 404 until a portal configures an ORCID application.
 
 ## Merge service
 
-`merge_persons(person_keep, person_discard)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person.
+`merge_persons(person_keep, person_discard)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person, or when either has its name withheld, so the kept details are not deleted.
 
 What moves from the discarded person to the kept person:
 
@@ -99,7 +105,7 @@ The kept person is marked claimed and active, the sessions of the discarded pers
 
 ## Duplicate finder
 
-`find_duplicate_candidates(person, threshold=0.85)` returns a `list` of `{"person": Person, "score": float}`, highest score first. The score runs from 0 to 1 and is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" score alike. Only candidates with a score of at least `threshold` are returned. The person itself is excluded, and a person with an empty name gives an empty list. Nothing is stored. The administration page of an unclaimed person calls it.
+`find_duplicate_candidates(person, threshold=0.85)` returns a `list` of `{"person": Person, "score": float}`, highest score first. The score runs from 0 to 1 and is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" score alike. Only candidates with a score of at least `threshold` are returned. The person itself is excluded, and so is every profile with its name withheld, because they all share one name. A person with an empty name or a withheld name gives an empty list. Nothing is stored. The administration page of an unclaimed person calls it.
 
 ## ClaimingError
 
