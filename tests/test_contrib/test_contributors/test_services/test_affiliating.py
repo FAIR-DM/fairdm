@@ -190,6 +190,15 @@ class TestEnd:
         assert primary.is_primary is False
         assert other.is_primary is False
 
+    def test_an_ended_one_is_refused_and_keeps_its_until(self, somebody):
+        ended = AffiliationFactory(person=somebody, end_date="2019-03")
+
+        with pytest.raises(AffiliationRefused):
+            Affiliating(somebody).end(ended)
+
+        ended.refresh_from_db()
+        assert str(ended.end_date) == "2019-03"
+
     def test_an_owner_is_refused_and_keeps_everything(self, somebody):
         owner = AffiliationFactory(person=somebody, type=Type.OWNER, is_primary=True)
 

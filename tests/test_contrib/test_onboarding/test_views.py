@@ -18,7 +18,9 @@ from fairdm.contrib.contributors.services.registries import (
     Orcid,
     RegistryUnavailable,
     Ror,
+    SearchLimitReached,
 )
+from fairdm.contrib.onboarding import views
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.factories import (
@@ -1000,6 +1002,18 @@ class TestAffiliationsStepDetails:
         assert response.context["retry"] is True
         assert self.soup(response).select_one("[data-retry]")
 
+    def test_a_ror_pick_past_the_search_limit_asks_to_try_again(
+        self, client, named, ror_says, monkeypatch
+    ):
+        def refuse(user):
+            raise SearchLimitReached("too often")
+
+        monkeypatch.setattr(views, "count_search", refuse)
+
+        response = self.details(client, ror=GFZ)
+
+        assert response.context["retry"] is True
+
     def test_a_malformed_ror_id_is_never_asked_for(self, client, named, monkeypatch):
         def refuse(*args, **kwargs):
             raise AssertionError("ROR was asked")
@@ -1263,6 +1277,18 @@ class TestAffiliationsStepAddsByName:
         response = add(client, org_name="  ")
 
         assert response.status_code == 400
+        assert not named.person.affiliations.exists()
+
+    def test_a_name_too_long_for_an_organization_is_refused_in_place(
+        self, client, named
+    ):
+        longest = Organization._meta.get_field("name").max_length
+
+        response = add(client, **self.named_org(org_name="x" * (longest + 1)))
+
+        assert response.status_code == 200
+        assert response.context["form"].non_field_errors()
+        assert not Organization.objects.filter(name__startswith="xxx").exists()
         assert not named.person.affiliations.exists()
 
     def test_a_kind_that_is_not_one_is_refused_in_place(self, client, named):

@@ -14,11 +14,16 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from fairdm.contrib.contributors.models import Affiliation, Organization
+from fairdm.contrib.contributors.plugins.tab_base import initials_of
 from fairdm.contrib.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
-from fairdm.contrib.contributors.services.registries import RegistryUnavailable, Ror
+from fairdm.contrib.contributors.services.registries import (
+    RegistryUnavailable,
+    Ror,
+    count_search,
+)
 
 from .forms import (
     AboutForm,
@@ -319,10 +324,11 @@ class AffiliationsStepView(StepView):
             identifier: The ROR ID given in the request.
 
         Returns:
-            The record, or None when the ID is malformed, ROR has no such record or
-            ROR could not be asked.
+            The record, or None when the ID is malformed, ROR has no such record, ROR
+            could not be asked or the person has asked too often this minute.
         """
         try:
+            count_search(self.request.user)
             return Ror().fetch(identifier)
         except RegistryUnavailable:
             return None
@@ -394,7 +400,7 @@ class AffiliationsStepView(StepView):
             "name": name,
             "form": form,
             "return_query": self.return_query(),
-            "initials": Organization(name=shown).get_initials()[:3],
+            "initials": initials_of({"name": shown}, True)[:3],
             "foot": {
                 "back": self.here() + "&stage=search",
                 "submit": _("Add"),
@@ -489,6 +495,14 @@ class AffiliationsStepView(StepView):
             return self.retry()
         form = self.form_for(data, new_org=bool(name))
         if not form.is_valid():
+            return self.details(data, form)
+        longest = Organization._meta.get_field("name").max_length
+        if len(name) > longest:
+            form.add_error(
+                None,
+                _("The name is longer than %(longest)d characters.")
+                % {"longest": longest},
+            )
             return self.details(data, form)
         try:
             organization = self.affiliate(form, organization, record, name)

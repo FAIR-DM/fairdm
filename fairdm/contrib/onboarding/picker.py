@@ -11,7 +11,10 @@ from django.db.models import Q
 from django.utils.translation import gettext as _
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
-from fairdm.contrib.contributors.plugins.tab_base import affiliation_choices
+from fairdm.contrib.contributors.plugins.tab_base import (
+    affiliation_choices,
+    initials_of,
+)
 from fairdm.contrib.contributors.plugins.tab_people import PORTAL_RESULTS
 from fairdm.contrib.contributors.services.registries import (
     Orcid,
@@ -51,15 +54,6 @@ class AffiliationPicker:
             **picked: What the pick carries, such as ``org`` or ``ror``.
         """
         return self.here + "&" + urlencode({"stage": "details", **picked})
-
-    @staticmethod
-    def initials_of(name):
-        """Return the three letters an organization's avatar shows.
-
-        Args:
-            name: The organization's name.
-        """
-        return Organization(name=name).get_initials()[:3]
 
     @staticmethod
     def held_rors(organizations):
@@ -125,7 +119,7 @@ class AffiliationPicker:
             rows.append(
                 {
                     **entry,
-                    "initials": self.initials_of(entry["name"]),
+                    "initials": initials_of({"name": entry["name"]}, True)[:3],
                     "url": self.address(**picked),
                 }
             )
@@ -184,7 +178,7 @@ class AffiliationPicker:
         return [
             {
                 "name": record["name"],
-                "initials": self.initials_of(record["name"]),
+                "initials": initials_of(record, True)[:3],
                 "detail": record["detail"],
                 "url": self.address(ror=ror),
             }
@@ -223,7 +217,7 @@ class AffiliationPicker:
         ):
             context["new_row"] = {
                 "name": self.query,
-                "initials": self.initials_of(self.query),
+                "initials": initials_of({"name": self.query}, True)[:3],
                 "organization": True,
                 "detail": _(
                     "Not in the portal or ROR. Add it by name, such as a research "

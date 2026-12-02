@@ -175,10 +175,12 @@ class Affiliating:
             affiliation: The affiliation to end.
 
         Raises:
-            AffiliationRefused: It is not the person's, or it is an owner's, which has
-                to be handed on first.
+            AffiliationRefused: It is not the person's, it has already ended, or it is
+                an owner's, which has to be handed on first.
         """
         self.require_changeable(affiliation, _("end"))
+        if affiliation.end_date is not None:
+            raise AffiliationRefused(_("This affiliation has already ended."))
         affiliation.end_date = str(timezone.now().year)
         affiliation.is_primary = False
         affiliation.save()
