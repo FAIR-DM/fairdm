@@ -60,8 +60,9 @@ As a person credited on a record by someone else, I receive an email that lists 
 4. **Given** the person signs up from the invitation, **When** the sign-up completes, **Then** the sign-up is the profile, which is claimed with its credits and written to the claiming log, the invitation records that the person joined, and the person arrives on the first step of setting up their profile
 5. **Given** the invitation page, **When** the person chooses "This isn't me", **Then** the answer is recorded for a community manager and the person is thanked and told they will not be emailed again
 6. **Given** the invitation page, **When** the person chooses "Don't list me" and gives a reason (they did not take part, they do not want their name shown, or something else) and optionally a note, **Then** the answer, reason and note are recorded for a community manager, and a choice without a reason is refused with the form shown again
-7. **Given** the profile has been claimed since the invitation was sent, **When** the person chooses "This is me", **Then** no sign-up opens and the page is shown again
-8. **Given** a profile that is claimed, deactivated or has no email address, **When** a community manager tries to invite it, **Then** no invitation is made and the manager is told why
+7. **Given** the invitation was answered, the profile has been claimed, deactivated or signed in to, or the invitation is older than `CLAIM_TOKEN_MAX_AGE`, **When** anyone opens the link or answers, **Then** a closed page shows no profile, credits or address and no answer is recorded
+8. **Given** an invitation was answered through allauth's sign-up with the invited address verified, **When** the visitor changes the email on the sign-up form, **Then** no profile is taken over and the sign-up creates a new person
+9. **Given** a profile that is claimed, deactivated or has no email address, **When** a community manager tries to invite it, **Then** no invitation is made and the manager is told why
 
 The claim views and templates of the earlier claim link, and the administration page that generated it, are removed. The claiming service function that validates a signed token (`claim_via_token`) stays for a portal's own code.
 

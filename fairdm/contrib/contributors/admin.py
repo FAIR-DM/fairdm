@@ -1,5 +1,7 @@
 """Admin for contributors, affiliations, claiming and the claiming audit log."""
 
+from smtplib import SMTPException
+
 from allauth.account.models import EmailAddress
 from django import forms
 from django.contrib import admin, messages
@@ -406,7 +408,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         for person in queryset:
             try:
                 invite(person, request.user, request)
-            except InvitationRefused as refusal:
+            except (InvitationRefused, SMTPException, OSError) as refusal:
                 self.message_user(
                     request, f"{person}: {refusal}", level=messages.WARNING
                 )

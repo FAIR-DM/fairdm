@@ -6,6 +6,7 @@ import logging
 
 from django.conf import settings
 
+from fairdm.contrib.contributors.exceptions import ClaimingError
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.services.claiming import claim_via_email
 from fairdm.contrib.contributors.services.identifying import Identifying
@@ -54,7 +55,7 @@ def claim_verified_sign_up(sender, request=None, user=None, **kwargs):
 
     An invitation opens allauth's sign-up with the invited address confirmed, so
     allauth sends no ``email_confirmed``. A sign-up that took over a credited profile
-    and holds a verified address is claimed here, as the code would have claimed it.
+    and holds that address verified is claimed here, as the code would have claimed it.
 
     Args:
         sender: The signal sender.
@@ -69,12 +70,14 @@ def claim_verified_sign_up(sender, request=None, user=None, **kwargs):
 
     if user is None or user.is_claimed:
         return
-    if not EmailAddress.objects.filter(user=user, verified=True).exists():
+    if not EmailAddress.objects.filter(
+        user=user, verified=True, email__iexact=user.email
+    ).exists():
         return
     try:
         claim_via_email(user)
-    except Exception:
-        logger.exception("claim_via_email failed for sign-up of %s", user.pk)
+    except ClaimingError:
+        logger.warning("claim_via_email refused the sign-up of %s", user.pk)
 
 
 def link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs):

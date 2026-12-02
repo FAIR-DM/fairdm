@@ -55,6 +55,26 @@ def credited_profile(email):
     ).first()
 
 
+def profile_to_take_over(request, email):
+    """Find the profile a sign-up with this email takes over.
+
+    When the session already holds a verified address, as it does after an invitation,
+    only that address takes a profile over, so a visitor cannot change the form's email
+    to take over another profile.
+
+    Args:
+        request: The sign-up request.
+        email: The address entered on the sign-up form.
+
+    Returns:
+        The profile, or None.
+    """
+    verified = request.session.get("account_verified_email")
+    if verified and (email or "").strip().lower() != verified.lower():
+        return None
+    return credited_profile(email)
+
+
 class AccountAdapter(DefaultAccountAdapter):
     """Account adapter that opens signup by switch, invitation and verified email."""
 
@@ -83,7 +103,7 @@ class AccountAdapter(DefaultAccountAdapter):
         Returns:
             The profile being taken over, or an unsaved new person.
         """
-        credited = credited_profile(request.POST.get("email"))
+        credited = profile_to_take_over(request, request.POST.get("email"))
         if credited is not None:
             return credited
         user = super().new_user(request)

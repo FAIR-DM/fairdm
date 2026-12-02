@@ -5,9 +5,6 @@
 {% block heading %}{% blocktranslate with portal=page_config.brand.text %}You're credited in {{ portal }}{% endblocktranslate %}{% endblock heading %}
 {% block content %}
   <div class="ob-stack">
-    {% if invitation.answer %}
-      <c-alert variant="info" soft><span>{% blocktranslate with date=invitation.answered|date:"j F Y" answer=invitation.get_answer_display|lower %}You answered this on {{ date }}: {{ answer }}.{% endblocktranslate %}{% if invitation.answer == "joined" %} <a class="link" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>{% endif %}</span></c-alert>
-    {% endif %}
     <p style="margin:0">{% blocktranslate with inviter=invitation.invited_by.name|default:_("Someone") name=profile.name count n=credits.rows|length|add:credits.hidden %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} record:{% plural %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} records:{% endblocktranslate %}</p>
     <c-onboarding.credit-list :credits="credits" />
     <c-collapse title="{% translate 'What the portal holds about you, and who can see it' %}" arrow class="bg-base-200">
@@ -15,7 +12,7 @@
         <dt>{% translate "Everyone" %}</dt>
         <dd>{% translate "Your name" %}{% if affiliations %}, {{ affiliations|join:", " }} {% translate "as where you work" %}{% endif %}{% if orcid %}, {% translate "your ORCID iD" %}{% endif %}, {% translate "and your credit on the records above." %}</dd>
         <dt>{% translate "Only the portal's staff" %}</dt>
-        <dd>{% blocktranslate with email=invitation.email %}The email this was sent to, {{ email }}.{% endblocktranslate %}</dd>
+        <dd>{% blocktranslate %}The email this was sent to, {{ email }}.{% endblocktranslate %}</dd>
         <dt>{% translate "Where it came from" %}</dt>
         <dd>{% blocktranslate with inviter=invitation.invited_by.name|default:_("A contributor") date=invitation.created|date:"j F Y" %}{{ inviter }} added it on {{ date }} when crediting you.{% endblocktranslate %}</dd>
         <dt>{% translate "Why" %}</dt>

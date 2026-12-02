@@ -18,6 +18,7 @@ from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
+from fairdm.contrib.contributors.exceptions import ClaimingError
 from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.contrib.contributors.plugins.tab_base import initials_of
 from fairdm.contrib.contributors.services.affiliating import (
@@ -725,7 +726,15 @@ class ProfilesStepView(StepView):
         joined = asked = 0
         for candidate in form.chosen():
             if candidate.strong:
-                joining.join(request.user, candidate)
+                try:
+                    joining.join(request.user, candidate)
+                except ClaimingError:
+                    messages.error(
+                        request,
+                        _("%(name)s can no longer be joined to your profile.")
+                        % {"name": candidate.profile.name},
+                    )
+                    continue
                 joined += 1
             else:
                 joining.ask(request.user, candidate, form.cleaned_data["note"])
@@ -971,6 +980,7 @@ class InvitationView(View):
         profile = invitation.profile
         return {
             "invitation": invitation,
+            "email": invitations.masked(invitation.email),
             "profile": profile,
             "credits": joining.credits_of(profile),
             "affiliations": [
@@ -983,21 +993,31 @@ class InvitationView(View):
             "form": form or InvitationForm(),
         }
 
+    closed_template = "onboarding/join/invitation_closed.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Keep the secret in the address out of the Referer header."""
+        response = super().dispatch(request, *args, **kwargs)
+        response["Referrer-Policy"] = "no-referrer"
+        return response
+
     def get(self, request, token):
-        """Show the invitation."""
+        """Show the invitation, or say it is closed."""
         invitation = get_object_or_404(Invitation, token=token)
+        if not invitations.is_open(invitation):
+            return render(request, self.closed_template)
         return render(request, self.template, self.context(invitation))
 
     def post(self, request, token):
         """Take the person's answer."""
         invitation = get_object_or_404(Invitation, token=token)
+        if not invitations.is_open(invitation):
+            return render(request, self.closed_template)
         form = InvitationForm(request.POST)
         if not form.is_valid():
             return render(request, self.template, self.context(invitation, form))
         choice = form.cleaned_data["answer"]
         if choice == InvitationForm.JOIN:
-            if invitation.profile.is_claimed:
-                return render(request, self.template, self.context(invitation))
             request.session["account_verified_email"] = invitation.email
             return redirect(
                 f"{reverse('account_signup')}?{urlencode({'email': invitation.email})}"
@@ -1019,8 +1039,16 @@ class InvitationAnsweredView(TemplateView):
 
     template_name = "onboarding/join/invitation_answered.html"
 
+    def dispatch(self, request, *args, **kwargs):
+        """Keep the secret in the address out of the Referer header."""
+        response = super().dispatch(request, *args, **kwargs)
+        response["Referrer-Policy"] = "no-referrer"
+        return response
+
     def get_context_data(self, **kwargs):
-        """Add the invitation."""
+        """Add the invitation and its masked address."""
         context = super().get_context_data(**kwargs)
-        context["invitation"] = get_object_or_404(Invitation, token=kwargs["token"])
+        invitation = get_object_or_404(Invitation, token=kwargs["token"])
+        context["invitation"] = invitation
+        context["email"] = invitations.masked(invitation.email)
         return context

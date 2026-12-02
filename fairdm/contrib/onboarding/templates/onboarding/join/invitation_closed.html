@@ -1,0 +1,11 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load i18n static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}{% translate "This invitation is closed" %}{% endblock head_title %}
+{% block heading %}{% translate "This invitation is closed" %}{% endblock heading %}
+{% block content %}
+  <div class="ob-stack">
+    <p style="margin:0">{% translate "It was answered, it has expired, or the profile it was for now belongs to an account. If you want to set up an account, sign up with this email address, or write to the portal's staff." %}</p>
+    <a class="link ob-small" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
+  </div>
+{% endblock content %}

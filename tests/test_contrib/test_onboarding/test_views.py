@@ -2895,6 +2895,24 @@ class TestInvitationPage:
         assert response.status_code == 200
         assert invitation.answer == ""
 
+    def test_the_page_never_names_the_whole_address(self, client, invitation):
+        response = client.get(self.url(invitation))
+
+        assert "lena@example.com" not in response.content.decode()
+        assert response["Referrer-Policy"] == "no-referrer"
+
+    def test_an_answered_invitation_shows_nothing_and_cannot_be_answered_again(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.JOINED)
+
+        page = client.get(self.url(invitation))
+        client.post(self.url(invitation), {"answer": "not-me"})
+
+        invitation.refresh_from_db()
+        assert "credits" not in page.context
+        assert invitation.answer == Invitation.Answer.JOINED
+
     def test_a_profile_that_has_since_been_claimed_cannot_be_set_up_again(
         self, client, invitation
     ):
@@ -2946,3 +2964,35 @@ class TestSigningUpFromAnInvitation:
         assert profile.is_claimed is True
         assert profile.contributions.count() == 1
         assert invitation.answer == Invitation.Answer.JOINED
+
+
+class TestInvitationSignUpIsBoundToTheInvitedAddress:
+    """The verified address an invitation stashes takes over only its own profile."""
+
+    def test_changing_the_email_on_the_form_takes_over_no_other_profile(
+        self, client, db, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        mine = credited_profile("Mine", "Invited", email="mine@example.com")
+        other = credited_profile("Other", "Person", email="other@example.com")
+        invitation = Invitation.objects.create(profile=mine, email="mine@example.com")
+        client.post(
+            reverse("onboarding:invitation", kwargs={"token": invitation.token}),
+            {"answer": "join"},
+        )
+
+        with override_switch("allow_signup", active=True):
+            client.post(
+                reverse("account_signup"),
+                {
+                    "email": "other@example.com",
+                    "password1": "a-new-Passw0rd!",
+                    "password2": "a-new-Passw0rd!",
+                    "first_name": "Attacker",
+                    "last_name": "Name",
+                },
+            )
+
+        other.refresh_from_db()
+        assert other.is_claimed is False
+        assert not other.has_usable_password()

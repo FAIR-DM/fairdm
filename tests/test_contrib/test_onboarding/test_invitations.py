@@ -1,7 +1,10 @@
 """Tests for inviting a credited profile and recording its answer."""
 
+from datetime import timedelta
+
 import pytest
 from django.core import mail
+from django.utils import timezone
 from django.test import RequestFactory
 
 from fairdm.contrib.contributors.models import Contribution, Person
@@ -75,7 +78,60 @@ class TestInvite:
             invitations.invite(profile, None, request_from_a_manager)
 
 
+class TestIsOpen:
+    """Whether an invitation can still be answered."""
+
+    @pytest.fixture
+    def invitation(self, credited):
+        return Invitation.objects.create(profile=credited, email="lena@example.com")
+
+    def test_a_new_invitation_is_open(self, invitation):
+        assert invitations.is_open(invitation) is True
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            {"answer": Invitation.Answer.NOT_ME},
+            {"is_claimed": True},
+            {"is_active": False},
+            {"last_login": timezone.now()},
+        ],
+    )
+    def test_it_closes_once_answered_or_the_profile_is_taken(self, invitation, change):
+        if "answer" in change:
+            Invitation.objects.filter(pk=invitation.pk).update(**change)
+        else:
+            Person.objects.filter(pk=invitation.profile.pk).update(**change)
+        invitation = Invitation.objects.get(pk=invitation.pk)
+
+        assert invitations.is_open(invitation) is False
+
+    def test_it_closes_after_the_token_age(self, invitation, settings):
+        settings.CLAIM_TOKEN_MAX_AGE = 60
+        Invitation.objects.filter(pk=invitation.pk).update(
+            created=timezone.now() - timedelta(seconds=61)
+        )
+        invitation.refresh_from_db()
+
+        assert invitations.is_open(invitation) is False
+
+
+class TestMasked:
+    def test_it_keeps_the_first_letter_and_the_domain(self):
+        assert invitations.masked("lena@example.org") == "l…@example.org"
+
+
 class TestAnswer:
+    """Recording what the person chose."""
+
+    def test_it_refuses_an_invitation_answered_already(self, credited):
+        invitation = Invitation.objects.create(
+            profile=credited, email="lena@example.com", answer=Invitation.Answer.JOINED
+        )
+
+        with pytest.raises(invitations.InvitationRefused):
+            invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
     """Recording what the person chose."""
 
     def test_it_records_the_answer_the_reason_and_when(self, credited):

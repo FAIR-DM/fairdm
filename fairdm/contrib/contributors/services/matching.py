@@ -82,7 +82,7 @@ def name_parts(name: str) -> tuple[str, str]:
         The first given name and the family name, either empty when the name lacks it.
     """
     if "," in name:
-        family, _comma, given = name.partition(",")
+        family, given = name.partition(",")[::2]
     else:
         *given_words, family = name.split() or [""]
         given = " ".join(given_words)

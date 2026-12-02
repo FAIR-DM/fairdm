@@ -161,43 +161,51 @@ def join_profile(
     from django.db import transaction
 
     from fairdm.contrib.contributors.exceptions import ClaimingError
+    from fairdm.contrib.contributors.models import Person
     from fairdm.contrib.contributors.services.merge import merge_persons
     from fairdm.contrib.contributors.utils.audit import log_claiming_event
 
     if profile.pk == account.pk:
         raise ClaimingError("A profile cannot be joined to itself.")
 
-    reason = ""
-    if profile.is_claimed:
-        reason = "Person is already claimed."
-    elif not profile.is_active:
-        reason = "Person is banned (is_active=False)."
+    with transaction.atomic():
+        locked = Person.objects.select_for_update().filter(pk=profile.pk).first()
+        if locked is None:
+            reason = "Person no longer exists."
+        elif locked.is_claimed:
+            reason = "Person is already claimed."
+        elif not locked.is_active:
+            reason = "Person is banned (is_active=False)."
+        else:
+            reason = ""
+        if not reason:
+            others = list(account.alternative_names or [])
+            for name in (locked.name, *(locked.alternative_names or [])):
+                if name and name != account.name and name not in others:
+                    others.append(name)
+            merge_persons(
+                account,
+                locked,
+                method=method,
+                initiated_by=initiated_by or account,
+            )
+            account.refresh_from_db()
+            account.alternative_names = others
+            account.save(update_fields=["alternative_names"])
     if reason:
         log_claiming_event(
             method=method,
-            source=profile,
+            source=locked,
             target=None,
             initiated_by=initiated_by or account,
             success=False,
             failure_reason=reason,
         )
         raise ClaimingError(
-            "This profile has already been claimed."
-            if profile.is_claimed
-            else "This profile is banned and cannot be claimed."
+            "This profile is banned and cannot be claimed."
+            if locked is not None and not locked.is_active and not locked.is_claimed
+            else "This profile has already been claimed."
         )
-
-    with transaction.atomic():
-        others = list(account.alternative_names or [])
-        for name in (profile.name, *(profile.alternative_names or [])):
-            if name and name != account.name and name not in others:
-                others.append(name)
-        merge_persons(
-            account, profile, method=method, initiated_by=initiated_by or account
-        )
-        account.refresh_from_db()
-        account.alternative_names = others
-        account.save(update_fields=["alternative_names"])
     return account
 
 
