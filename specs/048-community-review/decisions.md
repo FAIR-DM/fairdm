@@ -94,6 +94,8 @@ Deciding a claim, deciding an organization request and acting on an invitation a
 things a community manager sets out to do, each with its own outcome for a different person. The
 email to the claimant, the evidence alert and the refusals are scenarios under them.
 
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
 ## D14. Withholding moves the details out of the profile, and the profile keeps a placeholder
 
 Every reader of a person (pages, lists, search, citations, citation downloads, the API, the DataCite
@@ -110,7 +112,7 @@ details and joining would copy the placeholder into another person's other names
 leaves withheld profiles out. The sync task does not write a withheld name back. Restoring refuses
 when another profile now holds one of the identifiers.
 
-**ADR:** docs/adr/ is decided at the end of the build.
+**ADR:** docs/adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md
 
 ## D15. The page replaces the admin as the place a decision is made
 
