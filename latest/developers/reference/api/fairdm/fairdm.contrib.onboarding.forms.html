@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -430,6 +431,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.link_formset_class"><code class="docutils literal notranslate"><span class="pre">link_formset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm"><code class="docutils literal notranslate"><span class="pre">IdentifierForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.type"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.type</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.value"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.value</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.clean"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.clean()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.get_form_kwargs()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.rows()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierFormSet"><code class="docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.identifier_formset"><code class="docutils literal notranslate"><span class="pre">identifier_formset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.city</span></code></a></li>
@@ -476,6 +491,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.BaseLinkFormSet" title="fairdm.contrib.onboarding.forms.BaseLinkFormSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></a></p></td>
 <td><p>The rows of the links on a person’s profile.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm" title="fairdm.contrib.onboarding.forms.IdentifierForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifierForm</span></code></a></p></td>
+<td><p>One identifier besides ORCID: its type and its value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet" title="fairdm.contrib.onboarding.forms.BaseIdentifierFormSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></a></p></td>
+<td><p>The rows of a person’s other identifiers, one at most of each type.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm" title="fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a></p></td>
 <td><p>The details of one place the person works.</p></td>
 </tr>
@@ -493,6 +514,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.link_formset_class" title="fairdm.contrib.onboarding.forms.link_formset_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_formset_class</span></code></a></p></td>
 <td><p>Return the links formset class for a person with <code class="docutils literal notranslate"><span class="pre">count</span></code> links stored.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.identifier_formset" title="fairdm.contrib.onboarding.forms.identifier_formset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identifier_formset</span></code></a></p></td>
+<td><p>Return the rows of the person’s other identifiers.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -508,6 +532,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The most links a profile offers rows for. More already stored are kept.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.OtherNameFormSet" title="fairdm.contrib.onboarding.forms.OtherNameFormSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierFormSet" title="fairdm.contrib.onboarding.forms.IdentifierFormSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code></a></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -777,6 +804,102 @@ A formset class.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.IdentifierForm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentifierForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: IdentifierForm" href="#fairdm.contrib.onboarding.forms.IdentifierForm" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
+<p>One identifier besides ORCID: its type and its value.</p>
+<p>A row with neither is ignored. A value is refused when it is not in the format
+of its type, or when another contributor or organization holds it. The cleaned
+value is the one that is stored.</p>
+<p>Args:
+*args: Passed to <code class="docutils literal notranslate"><span class="pre">Form</span></code>.
+person: The person who gives the identifier. Their own identifiers do not
+count as held by another.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">Form</span></code>.</p>
+<p>Attributes:
+person: The person who gives the identifier.
+helper: The crispy helper, which draws no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.IdentifierForm.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" aria-label="Link to this definition: type" href="#fairdm.contrib.onboarding.forms.IdentifierForm.type" title="Link to this definition">¶</a></dt>
+<dd><p>‘ChoiceField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.IdentifierForm.value">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" aria-label="Link to this definition: value" href="#fairdm.contrib.onboarding.forms.IdentifierForm.value" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.IdentifierForm.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.contrib.onboarding.forms.IdentifierForm.clean" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a half-filled row, a value in the wrong format or one already held.</p>
+<p>Returns:
+The cleaned data, with the value in the way it is stored.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.BaseIdentifierFormSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BaseIdentifierFormSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: BaseIdentifierFormSet" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.BaseFormSet</span></code></p>
+<p>The rows of a person’s other identifiers, one at most of each type.</p>
+<p>Args:
+*args: Passed to <code class="docutils literal notranslate"><span class="pre">BaseFormSet</span></code>.
+person: The person whose identifiers the rows are, passed to every row.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">BaseFormSet</span></code>.</p>
+<p>Attributes:
+person: The person whose identifiers the rows are.</p>
+<p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs">
+<span class="sig-name descname"><span class="pre">get_form_kwargs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_form_kwargs" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs" title="Link to this definition">¶</a></dt>
+<dd><p>Pass the person to every row, the empty form included.</p>
+<p>Args:
+index: The position of the row, or None for the empty form.</p>
+<p>Returns:
+The keyword arguments of the row.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a second row of a type, on the second row.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows">
+<span class="sig-name descname"><span class="pre">rows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: rows" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows" title="Link to this definition">¶</a></dt>
+<dd><p>Return the type and stored value of every row that is kept and not empty.</p>
+<p>Returns:
+A list of <code class="docutils literal notranslate"><span class="pre">(type,</span> <span class="pre">value)</span></code> pairs. Call it on a valid formset.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.IdentifierFormSet">
+<span class="sig-name descname"><span class="pre">IdentifierFormSet</span></span><a class="headerlink" aria-label="Link to this definition: IdentifierFormSet" href="#fairdm.contrib.onboarding.forms.IdentifierFormSet" title="Link to this definition">¶</a></dt>
+<dd><p>‘formset_factory(…)’</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.identifier_formset">
+<span class="sig-name descname"><span class="pre">identifier_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: identifier_formset" href="#fairdm.contrib.onboarding.forms.identifier_formset" title="Link to this definition">¶</a></dt>
+<dd><p>Return the rows of the person’s other identifiers.</p>
+<p>Args:
+person: The person whose identifiers the rows are.
+data: Posted data, or None for the rows as stored.</p>
+<p>Returns:
+A bound formset when data is given. Otherwise an unbound one with a row for
+each ResearcherID and ISNI the person holds, or one empty row when there
+are none.</p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AffiliationDetailsForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_org</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: AffiliationDetailsForm" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
@@ -914,6 +1037,20 @@ The cleaned data.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.link_formset_class"><code class="docutils literal notranslate"><span class="pre">link_formset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm"><code class="docutils literal notranslate"><span class="pre">IdentifierForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.type"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.type</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.value"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.value</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierForm.clean"><code class="docutils literal notranslate"><span class="pre">IdentifierForm.clean()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.get_form_kwargs()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet.rows()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.IdentifierFormSet"><code class="docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.identifier_formset"><code class="docutils literal notranslate"><span class="pre">identifier_formset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.city</span></code></a></li>

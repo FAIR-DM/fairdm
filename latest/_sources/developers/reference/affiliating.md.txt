@@ -8,7 +8,7 @@ This page lists `Affiliating`, the one place a person's affiliations to organiza
 
 | Method | Returns | What it does |
 |---|---|---|
-| `has_confirmed_email_at(organization)` | `bool` | True when one of the person's verified email addresses is at one of `organization.domains()`. The whole host is compared in lower case, and it matches a domain exactly or as a subdomain, so `user@mail.example.org` is at `example.org` while `user@evil-example.org` and `user@example.org.evil.net` are not |
+| `has_confirmed_email_at(organization)` | `bool` | True when one of the person's verified email addresses is at one of `organization.domains()`, as `Organization.has_email_at` decides |
 | `create_organization(name, kind, city, *, department='', start='', end='', primary=False)` | `Organization` | Makes an organization the portal does not hold and the person's affiliation to it of owner type, together or not at all. The affiliation takes the primary rule of `affiliate`. Raises `AffiliationRefused`, making nothing, when `end` is given, because a new organization has no past owner |
 | `affiliate(organization, *, department, start, end, primary)` | `Affiliation` | Adds the organization to the person's affiliations. It is of member type when the person has a verified email address at the organization or nobody else manages it, and pending otherwise. It is primary when the person has no current affiliation or `primary` is set, and never when it has ended. `start` and `end` are partial dates (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), empty for none. Raises `AffiliationRefused`, changing nothing, when the person already has an affiliation to the organization |
 | `end(affiliation)` | `None` | Sets Until to the current year and clears primary. No other affiliation becomes primary. Raises `AffiliationRefused` for owner type and for an affiliation that has already ended |
@@ -22,6 +22,8 @@ This page lists `Affiliating`, the one place a person's affiliations to organiza
 `AffiliationQuerySet.managers()` returns the current owner and administrator affiliations of an organization. The caller leaves out the person adding with `.exclude(person=...)`. An ended affiliation is not a manager.
 
 ## Domains
+
+`Organization.has_email_at(address, domains=None)` says whether an email address is at the organization. The whole host is compared in lower case, and it matches a domain exactly or as a subdomain, so `user@mail.example.org` is at `example.org` while `user@evil-example.org` and `user@example.org.evil.net` are not. A caller that checks several addresses passes the domains it has read, so they are read once. Without them, the method reads `domains()`.
 
 `Organization.domains()` returns the internet domains whose email addresses belong to the organization, in lower case. They are ROR's, read from the organization's stored ROR record. An organization that holds a ROR ID and has no stored record asks ROR once and keeps the record. When ROR cannot be asked, no domains are returned and nothing is stored. Only an organization that holds no ROR ID takes the domains of the organization it is part of.
 

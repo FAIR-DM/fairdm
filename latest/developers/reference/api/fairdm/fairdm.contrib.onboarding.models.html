@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -384,6 +385,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.NAME_KEY"><code class="docutils literal notranslate"><span class="pre">NAME_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_KEY"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_LABEL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.CONFIRM_LABEL"><code class="docutils literal notranslate"><span class="pre">CONFIRM_LABEL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.CONFIRM_URL_NAME"><code class="docutils literal notranslate"><span class="pre">CONFIRM_URL_NAME</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.OnboardingManager"><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -452,6 +455,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.models.NAME_KEY" title="fairdm.contrib.onboarding.models.NAME_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NAME_KEY</span></code></a></p></td>
 <td></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_KEY" title="fairdm.contrib.onboarding.models.IDENTIFIERS_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL" title="fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IDENTIFIERS_LABEL</span></code></a></p></td>
+<td></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.models.CONFIRM_LABEL" title="fairdm.contrib.onboarding.models.CONFIRM_LABEL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CONFIRM_LABEL</span></code></a></p></td>
 <td></td>
 </tr>
@@ -468,6 +477,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.NAME_KEY">
 <span class="sig-name descname"><span class="pre">NAME_KEY</span></span><a class="headerlink" aria-label="Link to this definition: NAME_KEY" href="#fairdm.contrib.onboarding.models.NAME_KEY" title="Link to this definition">¶</a></dt>
 <dd><p>‘name’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.IDENTIFIERS_KEY">
+<span class="sig-name descname"><span class="pre">IDENTIFIERS_KEY</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIERS_KEY" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_KEY" title="Link to this definition">¶</a></dt>
+<dd><p>‘identifiers’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL">
+<span class="sig-name descname"><span class="pre">IDENTIFIERS_LABEL</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIERS_LABEL" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
 </dd></dl>
 
 <dl class="py data">
@@ -520,7 +541,8 @@ person: The person to describe.</p>
 None when the person never started or has confirmed. Otherwise a
 dict with <code class="docutils literal notranslate"><span class="pre">parts</span></code> (the citable steps not yet done or skipped, then
 confirming, each a dict of <code class="docutils literal notranslate"><span class="pre">label</span></code> and <code class="docutils literal notranslate"><span class="pre">url_name</span></code>), <code class="docutils literal notranslate"><span class="pre">done</span></code> and
-<code class="docutils literal notranslate"><span class="pre">total</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">total</span></code>. The identifiers step is listed as linking an ORCID iD,
+whether it was done or skipped, until the person has linked one.</p>
 </dd></dl>
 
 </dd></dl>
@@ -682,6 +704,8 @@ A list of dicts with <code class="docutils literal notranslate"><span class="pre
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.NAME_KEY"><code class="docutils literal notranslate"><span class="pre">NAME_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_KEY"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_LABEL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.CONFIRM_LABEL"><code class="docutils literal notranslate"><span class="pre">CONFIRM_LABEL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.CONFIRM_URL_NAME"><code class="docutils literal notranslate"><span class="pre">CONFIRM_URL_NAME</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.models.OnboardingManager"><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

@@ -19,6 +19,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
     :summary:
     ```
+* - {py:obj}`link_orcid_on_connect <fairdm.contrib.contributors.signals.link_orcid_on_connect>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.link_orcid_on_connect
+    :summary:
+    ```
+* - {py:obj}`unlink_orcid_on_disconnect <fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
+    :summary:
+    ```
 ````
 
 ### Data
@@ -49,5 +57,19 @@
 :canonical: fairdm.contrib.contributors.signals.handle_email_confirmed
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
+```
+````
+
+````{py:function} link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.link_orcid_on_connect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.link_orcid_on_connect
+```
+````
+
+````{py:function} unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
 ```
 ````

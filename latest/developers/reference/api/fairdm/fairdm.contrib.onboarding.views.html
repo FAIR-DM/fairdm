@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -386,6 +387,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.OTHER_NAMES_PREFIX"><code class="docutils literal notranslate"><span class="pre">OTHER_NAMES_PREFIX</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.LINKS_PREFIX"><code class="docutils literal notranslate"><span class="pre">LINKS_PREFIX</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AFFILIATIONS_KEY"><code class="docutils literal notranslate"><span class="pre">AFFILIATIONS_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IDENTIFIERS_KEY"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ABOUT_KEY"><code class="docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.CONFIRM_KEY"><code class="docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.RETURN_PARAM"><code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code></a></li>
@@ -442,6 +444,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AffiliationsStepView.affiliate"><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView.affiliate()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext"><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentityContext.get_context_data()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.step_key"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.step_key</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.needs_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.template_name"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.next_url"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.next_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.post"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.post()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView"><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView.step_key"><code class="docutils literal notranslate"><span class="pre">AboutStepView.step_key</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView.needs_name"><code class="docutils literal notranslate"><span class="pre">AboutStepView.needs_name</span></code></a></li>
@@ -457,6 +472,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.template_name"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.template_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.get_context_data"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.get_context_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.post"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.post()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView"><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.template_name"><code class="docutils literal notranslate"><span class="pre">IdentityView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.page_title"><code class="docutils literal notranslate"><span class="pre">IdentityView.page_title</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.page_lead"><code class="docutils literal notranslate"><span class="pre">IdentityView.page_lead</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.email_rows"><code class="docutils literal notranslate"><span class="pre">IdentityView.email_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentityView.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.post"><code class="docutils literal notranslate"><span class="pre">IdentityView.post()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.FinishLaterView"><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -494,13 +518,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.AffiliationsStepView" title="fairdm.contrib.onboarding.views.AffiliationsStepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code></a></p></td>
 <td><p>The where you work step: the person picks an organization and says what they do.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext" title="fairdm.contrib.onboarding.views.IdentityContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentityContext</span></code></a></p></td>
+<td><p>Give a view’s template the person’s ORCID iD and whether one can be linked.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView" title="fairdm.contrib.onboarding.views.IdentifiersStepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code></a></p></td>
+<td><p>The personal identifiers step: an ORCID iD, and a ResearcherID and ISNI.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView" title="fairdm.contrib.onboarding.views.AboutStepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AboutStepView</span></code></a></p></td>
 <td><p>The about you step: the profile image, a few lines and up to three links.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView" title="fairdm.contrib.onboarding.views.ConfirmStepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConfirmStepView</span></code></a></p></td>
 <td><p>The confirm step: what a visitor to the profile sees, and a way to confirm.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.FinishLaterView" title="fairdm.contrib.onboarding.views.FinishLaterView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentityView" title="fairdm.contrib.onboarding.views.IdentityView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentityView</span></code></a></p></td>
+<td><p>Your identity: how a person signs in, their emails and other identifiers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.FinishLaterView" title="fairdm.contrib.onboarding.views.FinishLaterView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a></p></td>
 <td><p>Leave the steps to pick them up again from the home page.</p></td>
 </tr>
 </tbody>
@@ -520,16 +553,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.AFFILIATIONS_KEY" title="fairdm.contrib.onboarding.views.AFFILIATIONS_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AFFILIATIONS_KEY</span></code></a></p></td>
 <td><p>The key of the where you work step.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.ABOUT_KEY" title="fairdm.contrib.onboarding.views.ABOUT_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.IDENTIFIERS_KEY" title="fairdm.contrib.onboarding.views.IDENTIFIERS_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></p></td>
+<td><p>The key of the personal identifiers step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.ABOUT_KEY" title="fairdm.contrib.onboarding.views.ABOUT_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code></a></p></td>
 <td><p>The key of the about you step.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.CONFIRM_KEY" title="fairdm.contrib.onboarding.views.CONFIRM_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.CONFIRM_KEY" title="fairdm.contrib.onboarding.views.CONFIRM_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code></a></p></td>
 <td><p>The key of the confirm step.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.RETURN_PARAM" title="fairdm.contrib.onboarding.views.RETURN_PARAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.RETURN_PARAM" title="fairdm.contrib.onboarding.views.RETURN_PARAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code></a></p></td>
 <td><p>The query parameter that sends a person back to where they came from.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.RETURN_VALUES" title="fairdm.contrib.onboarding.views.RETURN_VALUES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RETURN_VALUES</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.views.RETURN_VALUES" title="fairdm.contrib.onboarding.views.RETURN_VALUES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RETURN_VALUES</span></code></a></p></td>
 <td><p>The values of <code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code> that are followed; any other is ignored.</p></td>
 </tr>
 </tbody>
@@ -557,6 +593,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="sig-name descname"><span class="pre">AFFILIATIONS_KEY</span></span><a class="headerlink" aria-label="Link to this definition: AFFILIATIONS_KEY" href="#fairdm.contrib.onboarding.views.AFFILIATIONS_KEY" title="Link to this definition">¶</a></dt>
 <dd><p>‘affiliations’</p>
 <p>The key of the where you work step.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IDENTIFIERS_KEY">
+<span class="sig-name descname"><span class="pre">IDENTIFIERS_KEY</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIERS_KEY" href="#fairdm.contrib.onboarding.views.IDENTIFIERS_KEY" title="Link to this definition">¶</a></dt>
+<dd><p>‘identifiers’</p>
+<p>The key of the personal identifiers step.</p>
 </dd></dl>
 
 <dl class="py data">
@@ -964,6 +1007,80 @@ RegistryUnavailable: The ROR record could not be used.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityContext">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentityContext</span></span><a class="headerlink" aria-label="Link to this definition: IdentityContext" href="#fairdm.contrib.onboarding.views.IdentityContext" title="Link to this definition">¶</a></dt>
+<dd><p>Give a view’s template the person’s ORCID iD and whether one can be linked.</p>
+<p>List it before the view class it extends, so that it adds to that view’s context.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityContext.get_context_data">
+<span class="sig-name descname"><span class="pre">get_context_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_context_data" href="#fairdm.contrib.onboarding.views.IdentityContext.get_context_data" title="Link to this definition">¶</a></dt>
+<dd><p>Add <code class="docutils literal notranslate"><span class="pre">orcid</span></code>, <code class="docutils literal notranslate"><span class="pre">orcid_account</span></code> and <code class="docutils literal notranslate"><span class="pre">orcid_available</span></code> to the context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">orcid_available</span></code> is False when the portal has no ORCID application, as
+then no one can sign in to ORCID.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentifiersStepView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: IdentifiersStepView" href="#fairdm.contrib.onboarding.views.IdentifiersStepView" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext" title="fairdm.contrib.onboarding.views.IdentityContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.IdentityContext</span></code></a>, <a class="reference internal" href="#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.StepView</span></code></a></p>
+<p>The personal identifiers step: an ORCID iD, and a ResearcherID and ISNI.</p>
+<p>Skipping saves nothing and marks the step skipped. Continuing saves the rows
+of other identifiers and marks the step done, also when there are none.
+Opening the step needs a name.</p>
+<p class="rubric">Initialization</p>
+<p>Constructor. Called in the URLconf; can contain helpful extra
+keyword arguments, and other things.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.step_key">
+<span class="sig-name descname"><span class="pre">step_key</span></span><a class="headerlink" aria-label="Link to this definition: step_key" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.step_key" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name">
+<span class="sig-name descname"><span class="pre">needs_name</span></span><a class="headerlink" aria-label="Link to this definition: needs_name" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name" title="Link to this definition">¶</a></dt>
+<dd><p>True</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.template_name">
+<span class="sig-name descname"><span class="pre">template_name</span></span><a class="headerlink" aria-label="Link to this definition: template_name" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.template_name" title="Link to this definition">¶</a></dt>
+<dd><p>‘onboarding/welcome/identifiers.html’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.next_url">
+<span class="sig-name descname"><span class="pre">next_url</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: next_url" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.next_url" title="Link to this definition">¶</a></dt>
+<dd><p>Return the editing page for a person who has finished setting up.</p>
+<p>Returns:
+The editing page when the person confirmed before, else the address
+the frame gives.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data">
+<span class="sig-name descname"><span class="pre">get_context_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_context_data" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data" title="Link to this definition">¶</a></dt>
+<dd><p>Add <code class="docutils literal notranslate"><span class="pre">ids</span></code>, the rows of the person’s other identifiers, and <code class="docutils literal notranslate"><span class="pre">refused</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentifiersStepView.post">
+<span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: post" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.post" title="Link to this definition">¶</a></dt>
+<dd><p>Skip the step, or save the rows and go on, or show the page again.</p>
+<p>A post without the rows saves nothing and leaves what the person holds.</p>
+<p>Args:
+request: The request.
+*args: Passed on.
+**kwargs: Passed on.</p>
+<p>Returns:
+A redirect, or the page again when a row is refused.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.AboutStepView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AboutStepView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: AboutStepView" href="#fairdm.contrib.onboarding.views.AboutStepView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.StepView</span></code></a></p>
@@ -1019,7 +1136,7 @@ The formset.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.ConfirmStepView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ConfirmStepView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ConfirmStepView" href="#fairdm.contrib.onboarding.views.ConfirmStepView" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.StepView</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext" title="fairdm.contrib.onboarding.views.IdentityContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.IdentityContext</span></code></a>, <a class="reference internal" href="#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.StepView</span></code></a></p>
 <p>The confirm step: what a visitor to the profile sees, and a way to confirm.</p>
 <p>Opening it needs a name. Confirming is a POST that records the time and
 changes nothing on the person.</p>
@@ -1054,6 +1171,65 @@ keyword arguments, and other things.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.ConfirmStepView.post">
 <span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: post" href="#fairdm.contrib.onboarding.views.ConfirmStepView.post" title="Link to this definition">¶</a></dt>
 <dd><p>Record that the person confirmed and go to the dashboard.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentityView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: IdentityView" href="#fairdm.contrib.onboarding.views.IdentityView" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.auth.mixins.LoginRequiredMixin</span></code>, <a class="reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext" title="fairdm.contrib.onboarding.views.IdentityContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.views.IdentityContext</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMTemplateView</span></code></p>
+<p>Your identity: how a person signs in, their emails and other identifiers.</p>
+<p>The page is in the Account Center. Signing in and emails are changed on
+allauth’s own pages; the rows of other identifiers are saved here. It acts
+only on the signed-in person.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.template_name">
+<span class="sig-name descname"><span class="pre">template_name</span></span><a class="headerlink" aria-label="Link to this definition: template_name" href="#fairdm.contrib.onboarding.views.IdentityView.template_name" title="Link to this definition">¶</a></dt>
+<dd><p>‘onboarding/identity/identity.html’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.page_title">
+<span class="sig-name descname"><span class="pre">page_title</span></span><a class="headerlink" aria-label="Link to this definition: page_title" href="#fairdm.contrib.onboarding.views.IdentityView.page_title" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.page_lead">
+<span class="sig-name descname"><span class="pre">page_lead</span></span><a class="headerlink" aria-label="Link to this definition: page_lead" href="#fairdm.contrib.onboarding.views.IdentityView.page_lead" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.email_rows">
+<span class="sig-name descname"><span class="pre">email_rows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: email_rows" href="#fairdm.contrib.onboarding.views.IdentityView.email_rows" title="Link to this definition">¶</a></dt>
+<dd><p>Return the person’s email addresses with where each shows they work.</p>
+<p>Each current organization’s domains are read once, however many addresses
+the person has.</p>
+<p>Returns:
+One dict per address, the primary one first, with the <code class="docutils literal notranslate"><span class="pre">email</span></code> row and
+<code class="docutils literal notranslate"><span class="pre">orgs</span></code>, the current organizations a confirmed address is at.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.get_context_data">
+<span class="sig-name descname"><span class="pre">get_context_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_context_data" href="#fairdm.contrib.onboarding.views.IdentityView.get_context_data" title="Link to this definition">¶</a></dt>
+<dd><p>Add the ways to sign in, the email rows and the identifier rows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.views.IdentityView.post">
+<span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: post" href="#fairdm.contrib.onboarding.views.IdentityView.post" title="Link to this definition">¶</a></dt>
+<dd><p>Save the rows of other identifiers, or show the page with what is wrong.</p>
+<p>Args:
+request: The request.
+*args: Passed on.
+**kwargs: Passed on.</p>
+<p>Returns:
+A redirect to the rows once saved, or the page again, with what was
+typed, when a row is refused.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1112,6 +1288,7 @@ keyword arguments, and other things.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.OTHER_NAMES_PREFIX"><code class="docutils literal notranslate"><span class="pre">OTHER_NAMES_PREFIX</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.LINKS_PREFIX"><code class="docutils literal notranslate"><span class="pre">LINKS_PREFIX</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AFFILIATIONS_KEY"><code class="docutils literal notranslate"><span class="pre">AFFILIATIONS_KEY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IDENTIFIERS_KEY"><code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ABOUT_KEY"><code class="docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.CONFIRM_KEY"><code class="docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.RETURN_PARAM"><code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code></a></li>
@@ -1168,6 +1345,19 @@ keyword arguments, and other things.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AffiliationsStepView.affiliate"><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView.affiliate()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext"><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityContext.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentityContext.get_context_data()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.step_key"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.step_key</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.needs_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.template_name"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.next_url"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.next_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentifiersStepView.post"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView.post()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView"><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView.step_key"><code class="docutils literal notranslate"><span class="pre">AboutStepView.step_key</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.AboutStepView.needs_name"><code class="docutils literal notranslate"><span class="pre">AboutStepView.needs_name</span></code></a></li>
@@ -1183,6 +1373,15 @@ keyword arguments, and other things.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.template_name"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.template_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.get_context_data"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.get_context_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.ConfirmStepView.post"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView.post()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView"><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.template_name"><code class="docutils literal notranslate"><span class="pre">IdentityView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.page_title"><code class="docutils literal notranslate"><span class="pre">IdentityView.page_title</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.page_lead"><code class="docutils literal notranslate"><span class="pre">IdentityView.page_lead</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.email_rows"><code class="docutils literal notranslate"><span class="pre">IdentityView.email_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.get_context_data"><code class="docutils literal notranslate"><span class="pre">IdentityView.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.IdentityView.post"><code class="docutils literal notranslate"><span class="pre">IdentityView.post()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.views.FinishLaterView"><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

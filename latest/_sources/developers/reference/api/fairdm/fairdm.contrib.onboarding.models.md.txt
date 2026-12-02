@@ -35,6 +35,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.NAME_KEY
     :summary:
     ```
+* - {py:obj}`IDENTIFIERS_KEY <fairdm.contrib.onboarding.models.IDENTIFIERS_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_KEY
+    :summary:
+    ```
+* - {py:obj}`IDENTIFIERS_LABEL <fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
+    :summary:
+    ```
 * - {py:obj}`CONFIRM_LABEL <fairdm.contrib.onboarding.models.CONFIRM_LABEL>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_LABEL
     :summary:
@@ -53,6 +61,26 @@
    'name'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.models.NAME_KEY
+```
+
+````
+
+````{py:data} IDENTIFIERS_KEY
+:canonical: fairdm.contrib.onboarding.models.IDENTIFIERS_KEY
+:value: >
+   'identifiers'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_KEY
+```
+
+````
+
+````{py:data} IDENTIFIERS_LABEL
+:canonical: fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
 ```
 
 ````

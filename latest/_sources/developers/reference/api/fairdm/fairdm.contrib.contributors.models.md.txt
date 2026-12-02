@@ -1323,6 +1323,14 @@ Bases: {py:obj}`fairdm.contrib.contributors.models.Contributor`
 
 ````
 
+````{py:method} has_email_at(address, domains=None)
+:canonical: fairdm.contrib.contributors.models.Organization.has_email_at
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Organization.has_email_at
+```
+
+````
+
 ````{py:property} lat
 :canonical: fairdm.contrib.contributors.models.Organization.lat
 

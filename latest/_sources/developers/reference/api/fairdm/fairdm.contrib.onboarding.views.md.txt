@@ -31,12 +31,24 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView
     :summary:
     ```
+* - {py:obj}`IdentityContext <fairdm.contrib.onboarding.views.IdentityContext>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityContext
+    :summary:
+    ```
+* - {py:obj}`IdentifiersStepView <fairdm.contrib.onboarding.views.IdentifiersStepView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView
+    :summary:
+    ```
 * - {py:obj}`AboutStepView <fairdm.contrib.onboarding.views.AboutStepView>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AboutStepView
     :summary:
     ```
 * - {py:obj}`ConfirmStepView <fairdm.contrib.onboarding.views.ConfirmStepView>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ConfirmStepView
+    :summary:
+    ```
+* - {py:obj}`IdentityView <fairdm.contrib.onboarding.views.IdentityView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView
     :summary:
     ```
 * - {py:obj}`FinishLaterView <fairdm.contrib.onboarding.views.FinishLaterView>`
@@ -61,6 +73,10 @@
     ```
 * - {py:obj}`AFFILIATIONS_KEY <fairdm.contrib.onboarding.views.AFFILIATIONS_KEY>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AFFILIATIONS_KEY
+    :summary:
+    ```
+* - {py:obj}`IDENTIFIERS_KEY <fairdm.contrib.onboarding.views.IDENTIFIERS_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IDENTIFIERS_KEY
     :summary:
     ```
 * - {py:obj}`ABOUT_KEY <fairdm.contrib.onboarding.views.ABOUT_KEY>`
@@ -109,6 +125,16 @@
    'affiliations'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AFFILIATIONS_KEY
+```
+
+````
+
+````{py:data} IDENTIFIERS_KEY
+:canonical: fairdm.contrib.onboarding.views.IDENTIFIERS_KEY
+:value: >
+   'identifiers'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IDENTIFIERS_KEY
 ```
 
 ````
@@ -561,6 +587,92 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
 
 `````
 
+`````{py:class} IdentityContext
+:canonical: fairdm.contrib.onboarding.views.IdentityContext
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityContext
+```
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentityContext.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityContext.get_context_data
+```
+
+````
+
+`````
+
+`````{py:class} IdentifiersStepView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView
+
+Bases: {py:obj}`fairdm.contrib.onboarding.views.IdentityContext`, {py:obj}`fairdm.contrib.onboarding.views.StepView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.__init__
+```
+
+````{py:attribute} step_key
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.step_key
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.step_key
+```
+
+````
+
+````{py:attribute} needs_name
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.needs_name
+```
+
+````
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.template_name
+:value: >
+   'onboarding/welcome/identifiers.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.template_name
+```
+
+````
+
+````{py:method} next_url()
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.next_url
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.next_url
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentifiersStepView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView.post
+```
+
+````
+
+`````
+
 `````{py:class} AboutStepView(**kwargs)
 :canonical: fairdm.contrib.onboarding.views.AboutStepView
 
@@ -634,7 +746,7 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
 `````{py:class} ConfirmStepView(**kwargs)
 :canonical: fairdm.contrib.onboarding.views.ConfirmStepView
 
-Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
+Bases: {py:obj}`fairdm.contrib.onboarding.views.IdentityContext`, {py:obj}`fairdm.contrib.onboarding.views.StepView`
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ConfirmStepView
 ```
@@ -687,6 +799,76 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
 :canonical: fairdm.contrib.onboarding.views.ConfirmStepView.post
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ConfirmStepView.post
+```
+
+````
+
+`````
+
+`````{py:class} IdentityView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentityView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.contrib.onboarding.views.IdentityContext`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.views.IdentityView.template_name
+:value: >
+   'onboarding/identity/identity.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.template_name
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.contrib.onboarding.views.IdentityView.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.page_title
+```
+
+````
+
+````{py:attribute} page_lead
+:canonical: fairdm.contrib.onboarding.views.IdentityView.page_lead
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.page_lead
+```
+
+````
+
+````{py:method} email_rows()
+:canonical: fairdm.contrib.onboarding.views.IdentityView.email_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.email_rows
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentityView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.IdentityView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentityView.post
 ```
 
 ````

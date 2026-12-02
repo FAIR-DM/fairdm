@@ -14,6 +14,7 @@
 :maxdepth: 1
 
 fairdm.contrib.contributors.services.matching
+fairdm.contrib.contributors.services.identifying
 fairdm.contrib.contributors.services.registries
 fairdm.contrib.contributors.services.crediting
 fairdm.contrib.contributors.services.claiming

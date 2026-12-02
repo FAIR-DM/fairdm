@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.contributors.signals.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,,,, Data:,, logger,,,,, API:" />
-<meta name="description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,,,, Data:,, logger,,,,, API:" />
+<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, link_orcid_on_connect, Put a connected O..." />
+<meta name="description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, link_orcid_on_connect, Put a connected O..." />
 
     <title>fairdm.contrib.contributors.signals &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -385,6 +386,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -405,6 +408,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed" title="fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handle_email_confirmed</span></code></a></p></td>
 <td><p>Claim the unclaimed person whose email was just confirmed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect" title="fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_orcid_on_connect</span></code></a></p></td>
+<td><p>Put a connected ORCID account’s iD on its person’s profile.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect" title="fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect</span></code></a></p></td>
+<td><p>Take a removed ORCID account’s iD off its person’s profile.</p></td>
 </tr>
 </tbody>
 </table>
@@ -444,6 +453,34 @@ email_address: The confirmed email address.
 None.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.signals.link_orcid_on_connect">
+<span class="sig-name descname"><span class="pre">link_orcid_on_connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sociallogin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: link_orcid_on_connect" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect" title="Link to this definition">¶</a></dt>
+<dd><p>Put a connected ORCID account’s iD on its person’s profile.</p>
+<p>Acts on the login’s own user, never the request’s: <code class="docutils literal notranslate"><span class="pre">request</span></code> is None when an
+ORCID sign-in claims an unclaimed profile.</p>
+<p>Args:
+sender: The signal sender.
+request: The current request, or None.
+sociallogin: The social login that was connected.
+**kwargs: Other signal arguments.</p>
+<p>Returns:
+None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect">
+<span class="sig-name descname"><span class="pre">unlink_orcid_on_disconnect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socialaccount</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: unlink_orcid_on_disconnect" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect" title="Link to this definition">¶</a></dt>
+<dd><p>Take a removed ORCID account’s iD off its person’s profile.</p>
+<p>Args:
+sender: The signal sender.
+request: The current request, or None.
+socialaccount: The account allauth removed.
+**kwargs: Other signal arguments.</p>
+<p>Returns:
+None.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -475,6 +512,8 @@ None.</p>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a></li>
 </ul>
 </li>
 </ul>

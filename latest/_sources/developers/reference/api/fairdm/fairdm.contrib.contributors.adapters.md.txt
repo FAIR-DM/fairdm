@@ -159,6 +159,22 @@ Bases: {py:obj}`allauth.socialaccount.adapter.DefaultSocialAccountAdapter`
 
 ````
 
+````{py:method} refuse_connect(request, sociallogin, message)
+:canonical: fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect
+```
+
+````
+
+````{py:method} guard_connect(request, sociallogin)
+:canonical: fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect
+```
+
+````
+
 ````{py:method} pre_social_login(request, sociallogin)
 :canonical: fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login
 

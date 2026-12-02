@@ -39,6 +39,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet
     :summary:
     ```
+* - {py:obj}`IdentifierForm <fairdm.contrib.onboarding.forms.IdentifierForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm
+    :summary:
+    ```
+* - {py:obj}`BaseIdentifierFormSet <fairdm.contrib.onboarding.forms.BaseIdentifierFormSet>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet
+    :summary:
+    ```
 * - {py:obj}`AffiliationDetailsForm <fairdm.contrib.onboarding.forms.AffiliationDetailsForm>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm
     :summary:
@@ -59,6 +67,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.link_formset_class
     :summary:
     ```
+* - {py:obj}`identifier_formset <fairdm.contrib.onboarding.forms.identifier_formset>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.identifier_formset
+    :summary:
+    ```
 ````
 
 ### Data
@@ -77,6 +89,10 @@
     ```
 * - {py:obj}`OtherNameFormSet <fairdm.contrib.onboarding.forms.OtherNameFormSet>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameFormSet
+    :summary:
+    ```
+* - {py:obj}`IdentifierFormSet <fairdm.contrib.onboarding.forms.IdentifierFormSet>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierFormSet
     :summary:
     ```
 ````
@@ -416,6 +432,107 @@ Bases: {py:obj}`django.forms.BaseFormSet`
 :canonical: fairdm.contrib.onboarding.forms.link_formset_class
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.link_formset_class
+```
+````
+
+`````{py:class} IdentifierForm(*args, person=None, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.IdentifierForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm.__init__
+```
+
+````{py:attribute} type
+:canonical: fairdm.contrib.onboarding.forms.IdentifierForm.type
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm.type
+```
+
+````
+
+````{py:attribute} value
+:canonical: fairdm.contrib.onboarding.forms.IdentifierForm.value
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm.value
+```
+
+````
+
+````{py:method} clean()
+:canonical: fairdm.contrib.onboarding.forms.IdentifierForm.clean
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierForm.clean
+```
+
+````
+
+`````
+
+`````{py:class} BaseIdentifierFormSet(*args, person=None, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.BaseIdentifierFormSet
+
+Bases: {py:obj}`django.forms.BaseFormSet`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.__init__
+```
+
+````{py:method} get_form_kwargs(index)
+:canonical: fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.get_form_kwargs
+```
+
+````
+
+````{py:method} clean()
+:canonical: fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.clean
+```
+
+````
+
+````{py:method} rows()
+:canonical: fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseIdentifierFormSet.rows
+```
+
+````
+
+`````
+
+````{py:data} IdentifierFormSet
+:canonical: fairdm.contrib.onboarding.forms.IdentifierFormSet
+:value: >
+   'formset_factory(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.IdentifierFormSet
+```
+
+````
+
+````{py:function} identifier_formset(person, data=None)
+:canonical: fairdm.contrib.onboarding.forms.identifier_formset
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.identifier_formset
 ```
 ````
 

@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -531,6 +532,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.has_email_at"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lon"><code class="docutils literal notranslate"><span class="pre">Organization.lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.Meta"><code class="docutils literal notranslate"><span class="pre">Organization.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -1778,6 +1780,23 @@ none.</p>
 The domains in lower case, an empty list when there are none.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Organization.has_email_at">
+<span class="sig-name descname"><span class="pre">has_email_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">domains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_email_at" href="#fairdm.contrib.contributors.models.Organization.has_email_at" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether an email address is at the organization.</p>
+<p>The address is at the organization when its whole host, in lower case, is
+one of the organization’s domains or ends with a dot and one of them, so
+<code class="docutils literal notranslate"><span class="pre">user&#64;mail.example.org</span></code> is at <code class="docutils literal notranslate"><span class="pre">example.org</span></code> while <code class="docutils literal notranslate"><span class="pre">user&#64;evil-example.org</span></code>
+and <code class="docutils literal notranslate"><span class="pre">user&#64;example.org.evil.net</span></code> are not.</p>
+<p>Args:
+address: The email address.
+domains: The organization’s domains when the caller has read them
+already, so that a loop over addresses reads them once. Read from
+<code class="docutils literal notranslate"><span class="pre">domains()</span></code> when None.</p>
+<p>Returns:
+True when the address is at one of the organization’s domains.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Organization.lat">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lat</span></span><a class="headerlink" aria-label="Link to this definition: lat" href="#fairdm.contrib.contributors.models.Organization.lat" title="Link to this definition">¶</a></dt>
@@ -2608,6 +2627,7 @@ details: Extra structured details.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.has_email_at"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lon"><code class="docutils literal notranslate"><span class="pre">Organization.lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.Meta"><code class="docutils literal notranslate"><span class="pre">Organization.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

@@ -103,6 +103,14 @@
   - ```{autodoc2-docstring} fairdm.core.vocabularies.CROSSREF_FUNDER_ID
     :summary:
     ```
+* - {py:obj}`RESEARCHER_ID <fairdm.core.vocabularies.RESEARCHER_ID>`
+  - ```{autodoc2-docstring} fairdm.core.vocabularies.RESEARCHER_ID
+    :summary:
+    ```
+* - {py:obj}`PERSON_IDENTIFIER_TYPES <fairdm.core.vocabularies.PERSON_IDENTIFIER_TYPES>`
+  - ```{autodoc2-docstring} fairdm.core.vocabularies.PERSON_IDENTIFIER_TYPES
+    :summary:
+    ```
 * - {py:obj}`CREATOR <fairdm.core.vocabularies.CREATOR>`
   - ```{autodoc2-docstring} fairdm.core.vocabularies.CREATOR
     :summary:
@@ -299,6 +307,26 @@
    None
 
 ```{autodoc2-docstring} fairdm.core.vocabularies.CROSSREF_FUNDER_ID
+```
+
+````
+
+````{py:data} RESEARCHER_ID
+:canonical: fairdm.core.vocabularies.RESEARCHER_ID
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.vocabularies.RESEARCHER_ID
+```
+
+````
+
+````{py:data} PERSON_IDENTIFIER_TYPES
+:canonical: fairdm.core.vocabularies.PERSON_IDENTIFIER_TYPES
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.core.vocabularies.PERSON_IDENTIFIER_TYPES
 ```
 
 ````

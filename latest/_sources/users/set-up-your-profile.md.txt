@@ -1,6 +1,6 @@
 # How to set up your profile
 
-This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
+This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, your ORCID iD and other identifiers, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
 
 ## Before you start
 
@@ -58,6 +58,32 @@ When your list is empty, select **I'm not affiliated with an organisation**. The
 
 Open your own editing page. The notice at the top says where your organizations are managed and links to the step. Selecting **Continue** there returns you to your editing page. Once you have confirmed your profile, the step always returns you there.
 
+## Link your ORCID iD
+
+This step is not required. You can skip it and come back to it later.
+
+Your ORCID iD tells readers which records are yours, even when another researcher has your name. You prove it is yours by signing in to ORCID, so the portal never asks you to type it.
+
+1. On the step headed **Personal identifiers**, select **Sign in to ORCID to link it**.
+2. Sign in to ORCID and allow the portal to read your iD. You return to the step, which now shows your iD as a link to your ORCID record and a **Linked** mark.
+3. Select **Continue**.
+
+If you have no ORCID iD, select **No ORCID iD? Register for free** to make one at orcid.org, then come back and sign in. When the portal has no ORCID application, the step says that ORCID cannot be linked and offers no sign-in.
+
+### Add other identifiers
+
+Below your ORCID iD, the step lists other identifiers that are published beside it. You can give one **ResearcherID** and one **ISNI**.
+
+1. Under **Other identifiers**, choose the kind in the first box and type the identifier in the second.
+2. Select **Add an identifier** for the second kind. Once both kinds have a row, there is nothing more to add.
+3. Select **Continue**. Select **Remove this identifier** on a row to take it off your profile.
+
+A ResearcherID looks like `A-1234-2008`. An ISNI has sixteen digits, the last of which may be an X, and you may type it with or without spaces, as in `0000 0001 2345 6789`. Letters can be upper or lower case.
+
+The step shows the page again with the problem beside the row, and saves nothing, when a row has a kind and no identifier or the other way round, when the identifier is not in the format, when you give two of one kind, or when another profile in the portal already holds the identifier. A row you leave empty is ignored. **Skip for now** saves nothing from the rows, and leaves the identifiers you already have as they are.
+
+Select **Skip for now** to go on without linking. **Back** returns you to where you work. Until you link an iD, the **Finish onboarding** panel on the home page lists **Link your ORCID iD**, even after you continued or skipped the step. Once it is linked, the panel no longer lists it.
+
 ## Say something about you
 
 This step is not required. You can skip it and come back to it later.
@@ -69,11 +95,11 @@ This step is not required. You can skip it and come back to it later.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
 
-Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to where you work. Select **Continue** or **Skip for now** to go on to confirming.
+Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your ORCID iD. Select **Continue** or **Skip for now** to go on to confirming.
 
 ## Confirm your profile
 
-The last step shows what everyone sees on your profile: your name, your other names, where you work, the lines about you and your links. Where you work lists your current organizations, with your primary one marked when you have more than one. A part you left empty shows a dash.
+The last step shows what everyone sees on your profile: your name, your other names, where you work, your ORCID iD, your other identifiers, the lines about you and your links. Where you work lists your current organizations, with your primary one marked when you have more than one. Your ORCID iD shows as a link to your ORCID record, or as **Not linked** with a **Link** link to the step. Other identifiers lists each one with its kind. A part you left empty shows a dash.
 
 1. Check each part.
 2. To change one, select **Change** beside it. The step opens, and when you save it or skip it you come straight back to this step.

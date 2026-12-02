@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="management-commands.html">Management commands</a></li>
@@ -401,7 +402,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_confirmed_email_at(organization)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>True when one of the person’s verified email addresses is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>. The whole host is compared in lower case, and it matches a domain exactly or as a subdomain, so <code class="docutils literal notranslate"><span class="pre">user&#64;mail.example.org</span></code> is at <code class="docutils literal notranslate"><span class="pre">example.org</span></code> while <code class="docutils literal notranslate"><span class="pre">user&#64;evil-example.org</span></code> and <code class="docutils literal notranslate"><span class="pre">user&#64;example.org.evil.net</span></code> are not</p></td>
+<td><p>True when one of the person’s verified email addresses is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>, as <code class="docutils literal notranslate"><span class="pre">Organization.has_email_at</span></code> decides</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_organization(name,</span> <span class="pre">kind,</span> <span class="pre">city,</span> <span class="pre">*,</span> <span class="pre">department='',</span> <span class="pre">start='',</span> <span class="pre">end='',</span> <span class="pre">primary=False)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
@@ -434,6 +435,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="domains">
 <h2>Domains<a class="headerlink" aria-label="Link to this heading: Domains" href="#domains" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at(address,</span> <span class="pre">domains=None)</span></code> says whether an email address is at the organization. The whole host is compared in lower case, and it matches a domain exactly or as a subdomain, so <code class="docutils literal notranslate"><span class="pre">user&#64;mail.example.org</span></code> is at <code class="docutils literal notranslate"><span class="pre">example.org</span></code> while <code class="docutils literal notranslate"><span class="pre">user&#64;evil-example.org</span></code> and <code class="docutils literal notranslate"><span class="pre">user&#64;example.org.evil.net</span></code> are not. A caller that checks several addresses passes the domains it has read, so they are read once. Without them, the method reads <code class="docutils literal notranslate"><span class="pre">domains()</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code> returns the internet domains whose email addresses belong to the organization, in lower case. They are ROR’s, read from the organization’s stored ROR record. An organization that holds a ROR ID and has no stored record asks ROR once and keeps the record. When ROR cannot be asked, no domains are returned and nothing is stored. Only an organization that holds no ROR ID takes the domains of the organization it is part of.</p>
 </section>
 <section id="department">

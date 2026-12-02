@@ -289,6 +289,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../entrance-pages.html">Entrance pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../form-and-filter-mixins.html">Form and filter mixins</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../identifying.html">Identifying</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
@@ -398,6 +399,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_signup_form_initial_data"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.get_signup_form_initial_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_db_user_by_orcid"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.get_db_user_by_orcid()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.refuse_connect()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.guard_connect()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.pre_social_login()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.save_user"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.save_user()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.populate_user"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.populate_user()</span></code></a></li>
@@ -562,9 +565,39 @@ The profile, or None when no identifier row matches.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect">
+<span class="sig-name descname"><span class="pre">refuse_connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sociallogin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: refuse_connect" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect" title="Link to this definition">¶</a></dt>
+<dd><p>Stop a connect with a message and send the person back where they started.</p>
+<p>Args:
+request: The callback request.
+sociallogin: The social login being connected.
+message: The sentence the person reads.</p>
+<p>Raises:
+ImmediateHttpResponse: Always, with the redirect.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect">
+<span class="sig-name descname"><span class="pre">guard_connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sociallogin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: guard_connect" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect" title="Link to this definition">¶</a></dt>
+<dd><p>Keep a signed-in person’s ORCID connect from claiming another profile.</p>
+<p>Refuses the connect when a claimed profile of someone else holds the iD, or when
+the person already has an ORCID account of another iD. When the account is the
+person’s own, puts its iD on the profile, as allauth sends no signal for an
+account that already exists. Anything else is left to allauth, which links the
+account to the person.</p>
+<p>Args:
+request: The callback request, whose user is the signed-in person.
+sociallogin: The ORCID social login being connected.</p>
+<p>Raises:
+ImmediateHttpResponse: When the connect is refused.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login">
 <span class="sig-name descname"><span class="pre">pre_social_login</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sociallogin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: pre_social_login" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login" title="Link to this definition">¶</a></dt>
 <dd><p>Claim an unclaimed profile that already holds the signing-in ORCID iD.</p>
+<p>A signed-in person connecting ORCID claims nothing: the connect is guarded and
+allauth links the account to them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -625,6 +658,8 @@ The profile, or None when no identifier row matches.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_signup_form_initial_data"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.get_signup_form_initial_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_db_user_by_orcid"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.get_db_user_by_orcid()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.refuse_connect"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.refuse_connect()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.guard_connect"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.guard_connect()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.pre_social_login()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.save_user"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.save_user()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.populate_user"><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.populate_user()</span></code></a></li>
