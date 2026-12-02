@@ -770,7 +770,7 @@ class IdentityView(LoginRequiredMixin, IdentityContext, FairDMTemplateView):
 
         Returns:
             One dict per address, the primary one first, with the ``email`` row and
-            ``orgs``, the current organizations the address is at.
+            ``orgs``, the current organizations a confirmed address is at.
         """
         organizations = [
             affiliation.organization
@@ -787,7 +787,8 @@ class IdentityView(LoginRequiredMixin, IdentityContext, FairDMTemplateView):
                 "orgs": [
                     organization
                     for organization in organizations
-                    if organization.has_email_at(email.email, domains[organization.pk])
+                    if email.verified
+                    and organization.has_email_at(email.email, domains[organization.pk])
                 ],
             }
             for email in EmailAddress.objects.filter(user=self.request.user).order_by(

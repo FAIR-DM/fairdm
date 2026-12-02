@@ -2520,6 +2520,18 @@ class TestEmailAddresses(IdentityPage):
         assert soup.select_one(f'#emails [data-organization="{organization.pk}"]')
         assert soup.select_one(f'#emails [data-organization="{elsewhere.pk}"]') is None
 
+    def test_an_unconfirmed_address_shows_no_organization(self, client, person):
+        organization = OrganizationFactory(synced_data={"domains": ["example.org"]})
+        AffiliationFactory(person=person, organization=organization)
+        confirm(person, "me@example.org", verified=False, primary=True)
+
+        response, soup = open_identity(client)
+
+        (row,) = response.context["email_rows"]
+        assert row["orgs"] == []
+        shown = soup.select_one(f'#emails [data-organization="{organization.pk}"]')
+        assert shown is None
+
     def test_an_ended_affiliation_shows_nothing(self, client, person):
         organization = OrganizationFactory(synced_data={"domains": ["example.org"]})
         AffiliationFactory(
