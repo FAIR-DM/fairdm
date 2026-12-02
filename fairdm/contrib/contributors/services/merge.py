@@ -40,10 +40,19 @@ def merge_persons(
         The updated ``person_keep``.
 
     Raises:
-        ClaimingError: Both arguments are the same person.
+        ClaimingError: Both arguments are the same person, or either has its name
+            withheld.
     """
+    from fairdm.contrib.contributors.models import WithheldProfile
+
     if person_keep.pk == person_discard.pk:
         raise ClaimingError("Cannot merge a Person with itself.")
+    if WithheldProfile.objects.filter(
+        person__in=[person_keep.pk, person_discard.pk]
+    ).exists():
+        raise ClaimingError(
+            "A profile with its name withheld cannot be merged, so its details stay."
+        )
 
     with transaction.atomic():
         _reassign_contributions(person_keep, person_discard)

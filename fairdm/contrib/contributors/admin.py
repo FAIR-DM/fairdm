@@ -23,6 +23,7 @@ from .models import (
     ContributorIdentifier,
     Organization,
     Person,
+    WithheldProfile,
 )
 from .resources import PersonResource
 
@@ -789,4 +790,29 @@ class ClaimingAuditLogAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         """Never allow deleting an entry."""
+        return False
+
+
+@admin.register(WithheldProfile)
+class WithheldProfileAdmin(admin.ModelAdmin):
+    """Read-only list of the profiles whose name is withheld, who decided and when.
+
+    The details name the person, so they are never shown.
+    """
+
+    list_display = ["person", "withheld_by", "created"]
+    fields = ["person", "withheld_by", "created"]
+    readonly_fields = fields
+    ordering = ["-created"]
+
+    def has_add_permission(self, request):
+        """Never allow adding a record."""
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        """Never allow changing a record."""
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        """Never allow deleting a record."""
         return False

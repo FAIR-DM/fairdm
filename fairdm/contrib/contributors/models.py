@@ -2354,6 +2354,59 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
         transaction.on_commit(dispatch)
 
 
+class WithheldProfile(models.Model):
+    """The details of a person who asked not to be named, kept apart from the profile.
+
+    The profile itself holds only the placeholder name, so every reader of a person gives
+    the placeholder. Nothing here is shown to a visitor.
+
+    Attributes:
+        person: The person whose details are withheld.
+        details: The name, first and last names, other names, biography, links, image
+            name, synced registry data and personal identifiers the profile held.
+        created: When the details were withheld.
+        withheld_by: The person who decided, empty when they have been deleted.
+    """
+
+    person = models.OneToOneField(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="withheld",
+        verbose_name=_("person"),
+        help_text=_("The person whose name and details are withheld."),
+    )
+    details = models.JSONField(
+        _("details"),
+        default=dict,
+        help_text=_(
+            "The values the profile held before they were withheld. They name the "
+            "person, so they are never shown."
+        ),
+    )
+    created = models.DateTimeField(
+        _("withheld"),
+        auto_now_add=True,
+        help_text=_("When the name and details were withheld."),
+    )
+    withheld_by = models.ForeignKey(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("withheld by"),
+        help_text=_("The person who decided to withhold the name."),
+    )
+
+    class Meta:
+        verbose_name = _("withheld profile")
+        verbose_name_plural = _("withheld profiles")
+
+    def __str__(self):
+        """Return the placeholder name, never the withheld details."""
+        return str(self.person)
+
+
 class ClaimMethod(models.TextChoices):
     """The ways a profile can be claimed."""
 

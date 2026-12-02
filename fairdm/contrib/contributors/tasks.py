@@ -4,6 +4,7 @@ import logging
 from datetime import timedelta
 
 from celery import shared_task
+from django.db import transaction
 from django.utils import timezone
 from requests.exceptions import RequestException
 
@@ -29,13 +30,17 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Args:
         identifier_pk: Primary key of the ``ContributorIdentifier``.
 
+    The contributor is read again under a lock before it is saved, and nothing is saved when
+    the identifier was removed meanwhile, so a sync that was running cannot write back what
+    a withholding took out.
+
     Returns:
         True when the sync succeeded, False otherwise.
 
     Raises:
         requests.RequestException: The request failed, so Celery retries it.
     """
-    from .models import ContributorIdentifier
+    from .models import Contributor, ContributorIdentifier
     from .services.registries import RegistryRateLimited, fetch_record
 
     try:
@@ -89,12 +94,18 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
         contributor.record_failed_fetch(f"{registry} has no record {identifier.value}.")
         return False
 
-    if registry == "ORCID":
-        apply_orcid_record(data, contributor)
-    else:
-        apply_ror_record(data, contributor)
-    contributor.record_fetch(data)
-    contributor.save()
+    with transaction.atomic():
+        if not ContributorIdentifier.objects.filter(pk=identifier.pk).exists():
+            logger.info(f"{registry} {identifier.value} was removed during the sync")
+            return False
+        contributor = Contributor.objects.select_for_update().get(pk=contributor.pk)
+        contributor = contributor.get_real_instance()
+        if registry == "ORCID":
+            apply_orcid_record(data, contributor)
+        else:
+            apply_ror_record(data, contributor)
+        contributor.record_fetch(data)
+        contributor.save()
     logger.info(f"Successfully synced {registry} {identifier.value}")
     return True
 
@@ -163,13 +174,15 @@ def refresh_all_contributors() -> int:
 def detect_duplicate_contributors() -> dict:
     """Group people who share a lowercased, trimmed name.
 
+    Profiles with their name withheld are left out, since they all share one name.
+
     Returns:
         A dict with ``groups_found`` and ``total_duplicates``.
     """
     from .models import Person
 
     duplicates = {}
-    persons = Person.objects.all().values("pk", "name", "email")
+    persons = Person.objects.filter(withheld__isnull=True).values("pk", "name", "email")
 
     for person in persons:
         normalized_name = person["name"].lower().strip()

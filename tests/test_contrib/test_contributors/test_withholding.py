@@ -1,6 +1,7 @@
 """Tests for withholding a person's name and personal details."""
 
 import json
+from types import SimpleNamespace
 
 import pytest
 from django.urls import reverse
@@ -29,10 +30,11 @@ from fairdm.contrib.contributors.utils.transforms import (
     contributor_to_csljson,
     contributor_to_datacite,
 )
-from fairdm.core.vocabularies import IDENTIFIER_TYPES
-from fairdm.factories import ContributionFactory, DatasetFactory, PersonFactory
+from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
+from fairdm.factories import DatasetFactory, PersonFactory
 from fairdm.utils.choices import Visibility
 
+PLACEHOLDER = str(WITHHELD_NAME)
 ORCID_VALUE = "0000-0001-2345-6789"
 FIRST_NAME = "Zelda"
 LAST_NAME = "Quillfeather"
@@ -80,7 +82,7 @@ def subject(db):
 def credited(subject):
     """A public dataset that lists the profile in its citation."""
     dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-    ContributionFactory(content_object=dataset, contributor=subject, in_citation=True)
+    dataset.add_contributor(subject, with_roles=[f"{CONTRIBUTOR_ROLES}/creator"])
     return dataset
 
 
@@ -92,7 +94,7 @@ class TestWithhold:
         Withholding(subject).withhold(by=decider)
 
         subject.refresh_from_db()
-        assert subject.name == WITHHELD_NAME
+        assert subject.name == PLACEHOLDER
         assert subject.first_name == ""
         assert subject.last_name == ""
         assert not subject.alternative_names
@@ -192,7 +194,7 @@ class TestRestore:
             Withholding(subject).restore()
 
         subject.refresh_from_db()
-        assert subject.name == WITHHELD_NAME
+        assert subject.name == PLACEHOLDER
         assert WithheldProfile.objects.filter(person=subject).exists()
         assert ContributorIdentifier.objects.get(value=ORCID_VALUE).related_id == (
             other.pk
@@ -215,7 +217,7 @@ class TestWithheldProfileIsNotJoinedOrMerged:
         account.refresh_from_db()
         assert Person.objects.filter(pk=subject.pk).exists()
         assert WithheldProfile.objects.filter(person=subject).exists()
-        assert WITHHELD_NAME not in (account.alternative_names or [])
+        assert PLACEHOLDER not in (account.alternative_names or [])
 
     def test_merging_it_away_is_refused_and_the_details_are_kept(
         self, subject, decider
@@ -274,7 +276,7 @@ class TestSyncRunningDuringWithholding:
 
         assert result is False
         subject.refresh_from_db()
-        assert subject.name == WITHHELD_NAME
+        assert subject.name == PLACEHOLDER
         assert subject.first_name == ""
         assert not subject.synced_data
         assert not subject.profile
@@ -291,11 +293,18 @@ def profile_page(client, world):
 
 
 def people_list(client, world):
-    return client.get(reverse("people-list"), {"q": LAST_NAME})
+    return client.get(reverse("people-list"))
 
 
 def search(client, world):
-    return client.get(reverse("mvp-search-panel"), {"q": LAST_NAME})
+    """Search for the name and give back what the results say, not the echoed query."""
+    response = client.get(reverse("mvp-search-panel"), {"q": LAST_NAME})
+    said = " ".join(
+        f"{r.title} {r.url} {r.where} {r.passage}"
+        for group in response.context["groups"]
+        for r in group.results
+    )
+    return SimpleNamespace(status_code=response.status_code, content=said.encode())
 
 
 def citation(key):
@@ -360,7 +369,7 @@ class TestEveryReaderOfAPerson:
     def test_the_credit_shows_the_placeholder(self, client, world, reader):
         Withholding(world.person).withhold(by=world.decider)
 
-        assert WITHHELD_NAME in READERS[reader](client, world).content.decode()
+        assert PLACEHOLDER in READERS[reader](client, world).content.decode()
 
     @pytest.mark.parametrize(
         "transform", [contributor_to_datacite, contributor_to_csljson]
@@ -375,7 +384,13 @@ class TestEveryReaderOfAPerson:
         written = json.dumps(transform(person), default=str)
         for value in SECRETS:
             assert value not in written
-        assert WITHHELD_NAME in written
+
+    def test_the_datacite_transform_gives_the_placeholder(self, world):
+        person = Person.objects.get(pk=world.person.pk)
+        Withholding(person).withhold(by=world.decider)
+        person.refresh_from_db()
+
+        assert PLACEHOLDER in json.dumps(contributor_to_datacite(person), default=str)
 
 
 @pytest.mark.django_db

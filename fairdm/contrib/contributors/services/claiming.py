@@ -7,6 +7,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+WITHHELD_MESSAGE = "This profile's name is withheld, so it cannot be joined."
+"""What a person is told when the profile they try to join has its name withheld."""
+
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin
 
@@ -158,12 +161,12 @@ def join_profile(
 
     Raises:
         ClaimingError: The profile is the account itself, is already claimed, has
-            signed in or is deactivated.
+            signed in, is deactivated or has its name withheld.
     """
     from django.db import transaction
 
     from fairdm.contrib.contributors.exceptions import ClaimingError
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contrib.contributors.models import Person, WithheldProfile
     from fairdm.contrib.contributors.services.merge import merge_persons
     from fairdm.contrib.contributors.utils.audit import log_claiming_event
 
@@ -178,6 +181,8 @@ def join_profile(
             reason = "Person is already claimed."
         elif not locked.is_active:
             reason = "Person is banned (is_active=False)."
+        elif WithheldProfile.objects.filter(person=locked).exists():
+            reason = "Person's name is withheld."
         else:
             reason = ""
         if not reason:
@@ -203,6 +208,11 @@ def join_profile(
             success=False,
             failure_reason=reason,
         )
+        if (
+            locked is not None
+            and WithheldProfile.objects.filter(person=locked).exists()
+        ):
+            raise ClaimingError(WITHHELD_MESSAGE)
         raise ClaimingError(
             "This profile is banned and cannot be claimed."
             if locked is not None and not locked.is_active and not locked.is_claimed

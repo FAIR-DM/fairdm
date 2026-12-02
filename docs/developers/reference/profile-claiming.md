@@ -27,7 +27,7 @@ Both services mark the person claimed and active, save only `is_claimed` and `is
 | `claim_via_email(person)` | `Person` or `None` | Activates an unclaimed person after their email address is confirmed. Does nothing and returns `None` unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a signal handler can call it without checking. Raises `ClaimingError` when the person is already claimed or is deactivated |
 
 | `claim_via_token(token_string, user)` | `Person` | Validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile`. Raises `ClaimingError` for an invalid or expired token, a claimed or deactivated profile, or a profile that is the user. Nothing in the portal issues a token now |
-| `join_profile(account, profile, method, initiated_by=None)` | `Person` | Merges an unclaimed `profile` into the signed-in `account`, so the account ends up holding the profile's contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile's names go to the account's other names. The audit entry has `method`, and `initiated_by` defaults to the account. Raises `ClaimingError`, writing a failed entry, when the profile is the account, claimed or deactivated |
+| `join_profile(account, profile, method, initiated_by=None)` | `Person` | Merges an unclaimed `profile` into the signed-in `account`, so the account ends up holding the profile's contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile's names go to the account's other names. The audit entry has `method`, and `initiated_by` defaults to the account. Raises `ClaimingError`, writing a failed entry, when the profile is the account, claimed, deactivated or has its name withheld (see [Contributor models](contributor-models.md#withholding)) |
 
 The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`. The "Is this you?" step calls `join_profile`. A portal that keeps the shipped adapter, handlers and step does not call them itself.
 
@@ -87,7 +87,7 @@ The page offers three answers. **This is me: set up my account** puts the invite
 
 ## Merge service
 
-`merge_persons(person_keep, person_discard)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person.
+`merge_persons(person_keep, person_discard)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person, or when either has its name withheld, so the kept details are not deleted.
 
 What moves from the discarded person to the kept person:
 
@@ -105,7 +105,7 @@ The kept person is marked claimed and active, the sessions of the discarded pers
 
 ## Duplicate finder
 
-`find_duplicate_candidates(person, threshold=0.85)` returns a `list` of `{"person": Person, "score": float}`, highest score first. The score runs from 0 to 1 and is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" score alike. Only candidates with a score of at least `threshold` are returned. The person itself is excluded, and a person with an empty name gives an empty list. Nothing is stored. The administration page of an unclaimed person calls it.
+`find_duplicate_candidates(person, threshold=0.85)` returns a `list` of `{"person": Person, "score": float}`, highest score first. The score runs from 0 to 1 and is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" score alike. Only candidates with a score of at least `threshold` are returned. The person itself is excluded, and so is every profile with its name withheld, because they all share one name. A person with an empty name or a withheld name gives an empty list. Nothing is stored. The administration page of an unclaimed person calls it.
 
 ## ClaimingError
 

@@ -74,14 +74,14 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 6
 
-- [ ] T011 [US3] Tests in `test_withholding.py`: the details moved and restored, restore refused when
+- [x] T011 [US3] Tests in `test_withholding.py`: the details moved and restored, restore refused when
   an identifier's value is held by another profile, the credit kept, withholding refused for a
   profile somebody can sign in to and one already withheld, a withheld profile refused by
   `join_profile` and `merge_persons` with its details kept, left out of duplicate detection, a sync
   that loaded the contributor before the withholding not writing it back, and the name, other names,
   biography, links and identifiers absent from the record page, the profile page, the people list and
   search, the citation and its downloads, the API and the DataCite and CSL transforms.
-- [ ] T012 [US3] `WithheldProfile` with migration `0032`, `Withholding`, the refusals in
+- [x] T012 [US3] `WithheldProfile` with migration `0032`, `Withholding`, the refusals in
   `join_profile` and `merge_persons`, the duplicate detection and sync task changes, and the
   read-only admin. `makemigrations --check` is clean.
 
