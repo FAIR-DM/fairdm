@@ -11,6 +11,7 @@ from django.urls import reverse
 from mvp.menus import AppMenu
 
 from fairdm.contrib.contributors.models import (
+    Affiliation,
     Contribution,
     OrganizationRequest,
     Person,
@@ -294,6 +295,157 @@ class TestDecideClaim:
         shown = [str(message) for message in response.context["messages"]]
         assert shown == ["That claim is already decided."]
         assert mail.outbox == []
+
+
+def requests_part(response):
+    """Return the requests card of a rendered page."""
+    return BeautifulSoup(response.content, "html.parser").find(id="requests")
+
+
+@pytest.fixture
+def asked(db):
+    """A request to manage an organization nobody manages, for the community."""
+    return OrganizationRequestFactory(
+        goes_to=OrganizationRequest.GoesTo.COMMUNITY,
+        position="Head of data",
+        note="I run the data office.",
+    )
+
+
+class TestRequestsPart:
+    def test_a_request_for_the_community_shows_who_where_and_what_they_say(
+        self, client, holder, asked
+    ):
+        client.force_login(holder)
+
+        part = requests_part(client.get(URL))
+
+        text = part.get_text(" ")
+        assert asked.person.name in text
+        assert asked.organization.name in text
+        assert asked.position in text
+        assert asked.note in text
+        (posted,) = part.select('input[name="pk"]')
+        assert posted["value"] == str(asked.pk)
+
+    def test_a_request_with_an_email_at_its_domains_shows_the_address(
+        self, client, holder, asked
+    ):
+        client.force_login(holder)
+
+        part = requests_part(client.get(URL))
+
+        (evidence,) = part.select("[data-evidence]")
+        assert evidence["data-evidence"] == "email"
+        assert asked.evidence_detail in evidence.get_text()
+
+    def test_a_request_with_no_email_at_its_domains_says_so(
+        self, client, holder, asked
+    ):
+        asked.evidence = OrganizationRequest.Evidence.WORD
+        asked.evidence_detail = ""
+        asked.save()
+        client.force_login(holder)
+
+        part = requests_part(client.get(URL))
+
+        (evidence,) = part.select("[data-evidence]")
+        assert evidence["data-evidence"] == "none"
+        assert "None" not in part.get_text(" ")
+
+    def test_an_empty_value_shows_a_dash_and_never_none(self, client, holder, asked):
+        asked.position = ""
+        asked.note = ""
+        asked.save()
+        client.force_login(holder)
+
+        text = requests_part(client.get(URL)).get_text(" ")
+
+        assert "\u2014" in text
+        assert "None" not in text
+
+    def test_a_request_that_goes_to_the_managers_is_not_listed(self, client, holder):
+        OrganizationRequestFactory(goes_to=OrganizationRequest.GoesTo.MANAGERS)
+        client.force_login(holder)
+
+        part = requests_part(client.get(URL))
+
+        assert part.select('input[name="pk"]') == []
+
+
+class TestDecideRequest:
+    def test_approving_makes_the_person_a_manager_and_returns_to_the_page(
+        self, client, holder, asked
+    ):
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "approve-request", "pk": asked.pk})
+
+        assert (response.status_code, response.url) == (302, URL)
+        asked.refresh_from_db()
+        assert asked.status == OrganizationRequest.Status.APPROVED
+        assert asked.organization.affiliations.filter(
+            person=asked.person, type__gte=Affiliation.MembershipType.ADMIN
+        ).exists()
+
+    def test_declining_grants_nothing_and_returns_to_the_page(
+        self, client, holder, asked
+    ):
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "decline-request", "pk": asked.pk})
+
+        assert (response.status_code, response.url) == (302, URL)
+        asked.refresh_from_db()
+        assert asked.status == OrganizationRequest.Status.DECLINED
+        assert not asked.organization.affiliations.filter(person=asked.person).exists()
+
+    def test_a_decided_request_leaves_the_list(self, client, holder, asked):
+        client.force_login(holder)
+
+        client.post(URL, {"action": "approve-request", "pk": asked.pk})
+
+        assert client.get(URL).context["requests"].count() == 0
+
+    def test_a_request_that_was_decided_is_refused_and_changes_nothing(
+        self, client, holder, asked
+    ):
+        asked.status = OrganizationRequest.Status.DECLINED
+        asked.save()
+        client.force_login(holder)
+
+        response = client.post(
+            URL, {"action": "approve-request", "pk": asked.pk}, follow=True
+        )
+
+        asked.refresh_from_db()
+        assert asked.status == OrganizationRequest.Status.DECLINED
+        assert not asked.organization.affiliations.filter(person=asked.person).exists()
+        shown = [str(message) for message in response.context["messages"]]
+        assert shown == ["That request is decided."]
+
+    @pytest.mark.parametrize("action", ["approve-request", "decline-request"])
+    def test_a_request_for_the_managers_is_refused_and_changes_nothing(
+        self, client, holder, action
+    ):
+        request = OrganizationRequestFactory(
+            goes_to=OrganizationRequest.GoesTo.MANAGERS
+        )
+        client.force_login(holder)
+
+        client.post(URL, {"action": action, "pk": request.pk})
+
+        request.refresh_from_db()
+        assert request.status == OrganizationRequest.Status.PENDING
+
+    @pytest.mark.parametrize("action", ["approve-request", "decline-request"])
+    def test_a_pk_that_is_no_number_or_no_request_is_a_404(
+        self, client, holder, action
+    ):
+        client.force_login(holder)
+
+        assert client.post(URL, {"action": action, "pk": "x"}).status_code == 404
+        assert client.post(URL, {"action": action, "pk": "999999"}).status_code == 404
 
 
 class TestPost:
