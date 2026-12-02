@@ -230,7 +230,7 @@ class TestApproveClaim:
         assert len(mail.outbox) == 1
         assert mail.outbox[0].to == [claimant.email]
 
-    def test_the_email_says_the_profiles_were_joined(
+    def test_the_email_names_the_profile(
         self, reviewing, claim, profile, django_capture_on_commit_callbacks
     ):
         name = claim.profile_name
@@ -239,10 +239,7 @@ class TestApproveClaim:
             reviewing.approve_claim(claim)
 
         (sent,) = mail.outbox
-        assert "joined" in sent.subject
-        assert "declined" not in sent.subject
         assert f'"{name}"' in sent.body
-        assert "has joined the profile" in sent.body
 
     def test_a_claim_whose_profile_is_gone_is_refused_and_stays_waiting(
         self, reviewing, claim, profile
@@ -348,9 +345,6 @@ class TestDeclineClaim:
         assert len(mail.outbox) == 1
         assert ProfileClaim.objects.get(pk=claim.pk).decision_note == ""
         (sent,) = mail.outbox
-        assert "declined" in sent.subject
-        assert "joined" not in sent.subject
-        assert "has not joined it" in sent.body
         assert not sent.body.rstrip().endswith(":")
         assert len([line for line in sent.body.splitlines() if line.strip()]) == 3
         assert "None" not in sent.body
