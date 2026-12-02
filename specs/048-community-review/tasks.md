@@ -103,3 +103,18 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
   `EmailAddress`).
 - [x] T016 Documentation: the users' guide section, the developers' reference page, and the line in
   `onboarding-steps.md` that tells readers to decide a claim in the admin.
+
+## Phase 6: Review fixes
+
+### Group 9
+
+- [ ] T018 [US3] A sign-up never takes over a withheld profile, with a test that fails without the filter.
+- [ ] T019 Documentation fixes: the `decline_claim` argument name, the users' guide's rule for which
+  requests reach the page, the join refusals listed for a profile that has signed in, and a stage
+  code removed from `plan.md`.
+- [ ] T020 The review page shows a translated refusal sentence, the tests of refusals assert the
+  message level and the unchanged state instead of the wording, and the inactive-holder test fails
+  when the role check ignores `is_active`.
+- [ ] T021 [US3] The sync task takes the lock before it checks the identifier and the withheld state,
+  `WithheldProfile` keeps one creation timestamp, and the decisions record that a claim keeps the
+  name it was made against.
