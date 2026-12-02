@@ -15,6 +15,7 @@ from fairdm.contrib.contributors.models import (
     ClaimMethod,
     Contribution,
     ContributorIdentifier,
+    OrganizationRequest,
     Person,
 )
 from fairdm.contrib.onboarding.joining import credits_of
@@ -25,6 +26,7 @@ from fairdm.factories import (
     ContributorIdentifierFactory,
     DatasetFactory,
     OrganizationFactory,
+    OrganizationRequestFactory,
     PersonFactory,
     ProfileClaimFactory,
     ProjectFactory,
@@ -408,3 +410,78 @@ class TestMailFailure:
             ProfileClaim.Status.DECLINED
         )
         assert any(record.levelno >= logging.ERROR for record in caplog.records)
+
+
+class TestDecideRequest:
+    @pytest.fixture
+    def asked(self, db):
+        """A request to manage an organization nobody manages, waiting for the community."""
+        return OrganizationRequestFactory(goes_to=OrganizationRequest.GoesTo.COMMUNITY)
+
+    def test_approving_makes_the_person_the_owner_and_records_the_decision(
+        self, reviewing, manager, asked
+    ):
+        before = timezone.now()
+
+        reviewing.decide_request(asked, approve=True)
+
+        asked.refresh_from_db()
+        row = asked.organization.affiliations.get(person=asked.person)
+        assert (row.type, row.end_date) == (Affiliation.MembershipType.OWNER, None)
+        assert asked.status == OrganizationRequest.Status.APPROVED
+        assert asked.decided_by == manager
+        assert asked.decided >= before
+
+    def test_approving_makes_an_administrator_when_there_is_an_owner(
+        self, reviewing, asked
+    ):
+        AffiliationFactory(
+            organization=asked.organization,
+            type=Affiliation.MembershipType.OWNER,
+        )
+
+        reviewing.decide_request(asked, approve=True)
+
+        row = asked.organization.affiliations.get(person=asked.person)
+        assert row.type == Affiliation.MembershipType.ADMIN
+
+    def test_declining_grants_nothing_and_records_the_decision(
+        self, reviewing, manager, asked
+    ):
+        reviewing.decide_request(asked, approve=False)
+
+        asked.refresh_from_db()
+        assert asked.status == OrganizationRequest.Status.DECLINED
+        assert asked.decided_by == manager
+        assert asked.decided is not None
+        assert asked.decision_note == ""
+        assert not asked.organization.affiliations.filter(person=asked.person).exists()
+
+    @pytest.mark.parametrize("approve", [True, False])
+    def test_a_request_that_goes_to_the_managers_is_refused(self, reviewing, approve):
+        request = OrganizationRequestFactory(
+            goes_to=OrganizationRequest.GoesTo.MANAGERS
+        )
+
+        with pytest.raises(ReviewRefused):
+            reviewing.decide_request(request, approve=approve)
+
+        request.refresh_from_db()
+        assert request.status == OrganizationRequest.Status.PENDING
+        assert request.decided_by is None
+
+    @pytest.mark.parametrize("approve", [True, False])
+    def test_a_second_decision_is_refused_and_changes_nothing(
+        self, reviewing, asked, approve
+    ):
+        reviewing.decide_request(asked, approve=False)
+        asked.refresh_from_db()
+        decided, decided_by = asked.decided, asked.decided_by
+
+        with pytest.raises(ReviewRefused, match="That request is decided."):
+            reviewing.decide_request(asked, approve=approve)
+
+        asked.refresh_from_db()
+        assert asked.status == OrganizationRequest.Status.DECLINED
+        assert (asked.decided, asked.decided_by) == (decided, decided_by)
+        assert not asked.organization.affiliations.filter(person=asked.person).exists()
