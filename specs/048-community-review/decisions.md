@@ -93,3 +93,49 @@ em dash for an empty value.
 Deciding a claim, deciding an organization request and acting on an invitation answer are three
 things a community manager sets out to do, each with its own outcome for a different person. The
 email to the claimant, the evidence alert and the refusals are scenarios under them.
+
+## D14. Withholding moves the details out of the profile, and the profile keeps a placeholder
+
+Every reader of a person (pages, lists, search, citations, citation downloads, the API, the DataCite
+and CSL transforms, a publication addon reading the metadata) takes the name from the profile row.
+A check in each would leave the next reader unprotected. Withholding therefore copies the name,
+first and last names, other names, biography, links, image, synced registry data and personal
+identifiers into a `WithheldProfile` record, deletes the identifiers and clears the rest on the
+profile, and gives the profile the placeholder name "Name withheld". Credits stay because the
+contribution rows are untouched. Restoring copies the details back, so the decision can be undone.
+The email, the account state and the affiliations are not part of the name and stay.
+
+**ADR:** docs/adr/ is decided at the end of the build.
+
+## D15. The page replaces the admin as the place a decision is made
+
+The claim admin's approve and decline actions, and the invitation admin's "mark as dealt with"
+action, decided without an email, without the reason and without a second decision changing nothing.
+They are removed. The admin still lists claims and invitations, read-only.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## D16. The page lists organization requests that go to the community
+
+`Managing.approve_request` and `decline_request` decide the requests that go to an organization's
+managers and refuse the rest. They take which decider the request must be waiting for, so the page
+decides the requests that go to the community through the same method and the same standing rules.
+The organization's own people page still lists only the ones that go to its managers.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## D17. Withholding refuses a profile somebody can sign in to
+
+A person who objected may have been claimed another way before the community manager acts. Clearing
+the name of an account in use would damage it, so withholding refuses such a profile and the answer
+can only be kept or dealt with.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## D18. The page's credits are what a profile page lists
+
+`credits_of` lists the records a visitor may open and counts the rest. A Community Manager holds no
+right to open a record that is not public, so the same list is the answer to "which credits does the
+community manager see" (spec clarification, D9).
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
