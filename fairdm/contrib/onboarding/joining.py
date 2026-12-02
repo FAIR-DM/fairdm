@@ -38,10 +38,17 @@ def credits_of(profile):
         model = contribution.content_type.model_class()
         manager = getattr(model, "_default_manager", None)
         queryset = manager.all() if manager is not None else None
-        if queryset is None or not hasattr(queryset, "visible_to"):
+        if queryset is None:
             hidden += 1
             continue
-        record = queryset.visible_to(None).filter(pk=contribution.object_id).first()
+        if hasattr(queryset, "visible_to"):
+            queryset = queryset.visible_to(None)
+        elif hasattr(queryset, "get_visible"):
+            queryset = queryset.get_visible()
+        else:
+            hidden += 1
+            continue
+        record = queryset.filter(pk=contribution.object_id).first()
         if record is None:
             hidden += 1
             continue
