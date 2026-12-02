@@ -18,7 +18,7 @@ class Command(BaseCommand):
         environment = apps.get_app_config("fairdm").resolved_environment()
         if environment not in NON_PRODUCTION_ENVIRONMENTS:
             raise CommandError(
-                f"Refusing to seed development data: the resolved environment {environment!r} "
-                "is not a development one."
+                "Refusing to seed development data: the resolved environment "
+                f"{environment!r} is not a development one."
             )
         OrganizationManagementSeed(stdout=self.stdout).run()

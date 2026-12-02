@@ -1,17 +1,20 @@
 """Seed every state of managing an organization, specification 047.
 
-Development only. Signs in through ``regular.user`` at ``example.com``, password ``password``.
-Safe to run twice: it removes what it created before creating it again.
+Development only. Signs in through ``regular.user`` at ``example.com``, password
+``password``. Safe to run twice: it removes what it created before creating it again.
 
-- An organization ``regular.user`` owns, with an administrator, an ordinary member, a person
-  waiting to be listed as a member, a person waiting to manage it and a group within it.
-- An organization with a registry identifier and domains and no manager, where ``regular.user``
-  has a verified address at its domain, so taking control makes them its owner.
-- An organization with managers where ``regular.user`` belongs nowhere and has no address, so a
-  request goes to its managers.
-- An organization with no managers and no domains, so a request goes to a community manager.
-- Two organizations with managers, where ``regular.user`` has a request waiting at one and a
-  declined one at the other.
+- An organization ``regular.user`` owns, with an administrator, an ordinary member, a
+  person waiting to be listed as a member, a person waiting to manage it and a group
+  within it.
+- An organization with a registry identifier and domains and no manager, where
+  ``regular.user`` has a verified address at its domain, so taking control makes them
+  its owner.
+- An organization with managers where ``regular.user`` belongs nowhere and has no
+  address, so a request goes to its managers.
+- An organization with no managers and no domains, so a request goes to a community
+  manager.
+- Two organizations with managers, where ``regular.user`` has a request waiting at one
+  and a declined one at the other.
 """
 
 from allauth.account.models import EmailAddress
@@ -70,7 +73,7 @@ def address(key):
 
 
 class OrganizationManagementSeed:
-    """Create the organizations, people, requests and addresses behind every managing state."""
+    """Create the organizations, people, requests and addresses behind each state."""
 
     def __init__(self, stdout):
         """Keep the stream the addresses are written to.
@@ -82,7 +85,7 @@ class OrganizationManagementSeed:
 
     @transaction.atomic
     def run(self):
-        """Remove what an earlier run created, then create every state and print its address."""
+        """Remove what an earlier run created, then create every state."""
         regular = example_accounts()["regular.user"]
         self.remove(regular)
         people = {
@@ -104,7 +107,7 @@ class OrganizationManagementSeed:
         Managing(owned).take_control(
             people["asking"],
             position="Postdoctoral researcher",
-            note="I run the field team's data and would like to help look after the page.",
+            note="I run the field team's data and would like to help look after it.",
         )
 
         gfz = OrganizationFactory(
@@ -165,11 +168,11 @@ class OrganizationManagementSeed:
 
     @staticmethod
     def remove(regular):
-        """Delete what an earlier run created: the organizations, the people and the address.
+        """Delete what an earlier run created: organizations, people and the address.
 
         Args:
-            regular: The ``regular.user`` account, whose request and affiliations go with the
-                organizations and whose own account stays.
+            regular: The ``regular.user`` account, whose request and affiliations go
+                with the organizations and whose own account stays.
         """
         Organization.objects.filter(name__in=ORGANIZATIONS).delete()
         EmailAddress.objects.filter(user=regular, email=GFZ_ADDRESS).delete()

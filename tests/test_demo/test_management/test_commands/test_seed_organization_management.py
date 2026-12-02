@@ -1,4 +1,4 @@
-"""Tests for the ``seed_organization_management`` command: development data for managing organizations."""
+"""Tests for the ``seed_organization_management`` command: its development data."""
 
 import pytest
 from allauth.account.models import EmailAddress
@@ -30,7 +30,7 @@ def seed():
 
 
 def counts():
-    """What the command leaves behind: organizations, people, affiliations, requests and addresses."""
+    """What the command leaves behind: organizations, people, requests, addresses."""
     return {
         "organizations": sorted(Organization.objects.values_list("name", flat=True)),
         "people": Person.objects.count(),
@@ -41,7 +41,7 @@ def counts():
 
 
 def route(name):
-    """Return the kind of route ``regular.user`` takes to manage the organization called ``name``."""
+    """Return the route ``regular.user`` takes to manage the organization ``name``."""
     regular = Person.objects.get(email=REGULAR)
     return Managing(Organization.objects.get(name=name)).route_for(regular).kind
 
