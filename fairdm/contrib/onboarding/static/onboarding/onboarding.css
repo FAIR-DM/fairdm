@@ -105,6 +105,8 @@ form.ob-stack > .fieldset, form.ob-stack .ob-grid-2 > .fieldset { display: flex;
 form.ob-stack .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
 form.ob-stack .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 form.ob-stack .ob-quiet > .label { display: none; }
+/* The comment to a community manager keeps the form pack's own label and help text. */
+form.ob-stack .ob-plain .fieldset, form.ob-stack .ob-plain .fieldset-legend, form.ob-stack .ob-plain .fieldset > .label { all: revert-layer; }
 .ob-field { display: flex; flex-direction: column; gap: .3rem; }
 .ob-field > label { font-weight: 600; font-size: .95rem; }
 /* The organization search: nothing shows until a name is typed, then a bordered card for each result. */

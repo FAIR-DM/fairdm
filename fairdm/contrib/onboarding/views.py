@@ -15,6 +15,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -715,6 +716,7 @@ class ProfilesStepView(StepView):
                 "joined": claims.filter(status=ProfileClaim.Status.APPROVED),
                 "pending": claims.filter(status=ProfileClaim.Status.PENDING),
                 "orcid_linked": Identifying(person).orcid_account() is not None,
+                "other_names": bool(person.alternative_names),
                 "claim_docs_url": CLAIM_DOCS_URL,
             }
         )
@@ -743,12 +745,22 @@ class ProfilesStepView(StepView):
                 asked += 1
         if joined:
             messages.success(
-                request, _("Joined to your profile. Its credits are now yours.")
+                request,
+                ngettext(
+                    "%(count)d profile joined to yours. Its credits are now yours.",
+                    "%(count)d profiles joined to yours. Their credits are now yours.",
+                    joined,
+                )
+                % {"count": joined},
             )
         if asked:
             messages.info(
                 request,
-                _("A community manager will check the profiles you asked for."),
+                ngettext(
+                    "A community manager will check that profile and tell you by email.",
+                    "A community manager will check these profiles and tell you by email.",
+                    asked,
+                ),
             )
         self.record.mark(PROFILES_KEY)
         return redirect(self.next_url())
