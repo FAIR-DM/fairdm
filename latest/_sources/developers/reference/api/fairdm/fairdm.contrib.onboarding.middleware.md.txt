@@ -67,6 +67,16 @@
 
 ````
 
+````{py:attribute} open_onboarding_names
+:canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_onboarding_names
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_onboarding_names
+```
+
+````
+
 ````{py:attribute} open_url_names
 :canonical: fairdm.contrib.onboarding.middleware.OnboardingMiddleware.open_url_names
 :value: >

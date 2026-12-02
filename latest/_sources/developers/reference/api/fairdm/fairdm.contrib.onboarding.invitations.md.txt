@@ -23,6 +23,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.send
     :summary:
     ```
+* - {py:obj}`can_change_answer <fairdm.contrib.onboarding.invitations.can_change_answer>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.can_change_answer
+    :summary:
+    ```
 * - {py:obj}`is_open <fairdm.contrib.onboarding.invitations.is_open>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.is_open
     :summary:
@@ -66,6 +70,13 @@ Bases: {py:obj}`ValueError`
 :canonical: fairdm.contrib.onboarding.invitations.send
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.send
+```
+````
+
+````{py:function} can_change_answer(invitation)
+:canonical: fairdm.contrib.onboarding.invitations.can_change_answer
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.can_change_answer
 ```
 ````
 

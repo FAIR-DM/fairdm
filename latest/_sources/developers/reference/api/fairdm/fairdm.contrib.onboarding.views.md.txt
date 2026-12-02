@@ -253,6 +253,16 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.
 
 ````
 
+````{py:attribute} shown_without_name
+:canonical: fairdm.contrib.onboarding.views.StepView.shown_without_name
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.StepView.shown_without_name
+```
+
+````
+
 ````{py:attribute} record
 :canonical: fairdm.contrib.onboarding.views.StepView.record
 :value: >
@@ -747,6 +757,16 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
 
 ````
 
+````{py:attribute} shown_without_name
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.shown_without_name
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.shown_without_name
+```
+
+````
+
 ````{py:attribute} template_name
 :canonical: fairdm.contrib.onboarding.views.ProfilesStepView.template_name
 :value: >
@@ -891,6 +911,16 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.IdentityContext`, {py:obj}`faird
    True
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ConfirmStepView.needs_name
+```
+
+````
+
+````{py:attribute} shown_without_name
+:canonical: fairdm.contrib.onboarding.views.ConfirmStepView.shown_without_name
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ConfirmStepView.shown_without_name
 ```
 
 ````
