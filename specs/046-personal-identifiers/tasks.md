@@ -19,7 +19,7 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 1
 
-- [ ] T001 [US1] Tests: `test_identifying.py` for `normalise`, `holder_of`, `orcid`, `link_orcid`
+- [x] T001 [US1] Tests: `test_identifying.py` for `normalise`, `holder_of`, `orcid`, `link_orcid`
   and `unlink_orcid`, the adapter's connect guard in `test_adapters.py` with the `orcid` provider,
   and the receivers in `test_signals.py`, as plan.md "Tests" lists them. They fail because the code
   does not exist.
@@ -30,12 +30,12 @@ public name, no test of text content or design preferences, translatable strings
   and the iD goes on the profile; a second ORCID account of another iD is refused (D16); the
   sign-in of an unclaimed profile still claims it with the receivers connected; `normalise`
   refuses non-ASCII digits and a trailing newline.
-- [ ] T002 [US1] `RESEARCHER_ID` and `PERSON_IDENTIFIER_TYPES` in
+- [x] T002 [US1] `RESEARCHER_ID` and `PERSON_IDENTIFIER_TYPES` in
   `fairdm/core/vocabularies.py`, and `fairdm/contrib/contributors/services/identifying.py` with
   `Identifying` with its `FORMATS`, `normalise` and `holder_of` as members.
-- [ ] T003 [US1] The guard in `SocialAccountAdapter.pre_social_login` and the two receivers in
+- [x] T003 [US1] The guard in `SocialAccountAdapter.pre_social_login` and the two receivers in
   `fairdm/contrib/contributors/signals.py`, connected in `ready()`. The tests go green.
-- [ ] T013 [US1] Documentation: a developer reference page for `Identifying` and the
+- [x] T013 [US1] Documentation: a developer reference page for `Identifying` and the
   `CHANGELOG.md` entry.
 
 ### Group 2
