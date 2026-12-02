@@ -50,6 +50,11 @@ STEPS = (
         citable=True,
     ),
     Step(
+        key="profiles",
+        label=_("Is this you?"),
+        url_name="onboarding:profiles",
+    ),
+    Step(
         key="about",
         label=_("About you"),
         url_name="onboarding:about",

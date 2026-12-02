@@ -78,3 +78,16 @@
 .ob-rows > .list-row > .list-col-grow { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
 .ob-row__name { font-weight: 600; overflow-wrap: anywhere; }
 .ob-row__meta { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+/* "Is this you?": each card is the contributor row, with how it matched beneath. The widget's empty name line is dropped, because the row names the profile. */
+.ob-candidate { display: flex; flex-direction: column; gap: .5rem; }
+.ob-candidate__badges { display: flex; flex-wrap: wrap; gap: .25rem; }
+fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ob-stack-sm { display: flex; flex-direction: column; gap: .5rem; }
+.ob-label { font-weight: 600; font-size: .95rem; }
+.ob-candidates [data-choice-row] > label { align-items: flex-start; padding: 1rem; }
+.ob-candidates [data-choice-row] > label > input { margin-top: .6rem; }
+.ob-candidates [data-choice-row] .font-semibold:empty { display: none; }
+/* A list of records, each with its kind before it. */
+.ob-credit-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+.ob-credit-list li { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.ob-kind { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); min-width: 4.5rem; }

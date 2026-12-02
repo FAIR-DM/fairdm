@@ -23,6 +23,7 @@ from fairdm.contrib.contributors.services.affiliating import (
     AffiliationRefused,
 )
 from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contrib.contributors.services.matching import candidates_for
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
@@ -35,10 +36,12 @@ from .forms import (
     AffiliationDetailsForm,
     NameForm,
     OtherNameFormSet,
+    ProfilesForm,
     identifier_formset,
     link_formset_class,
 )
-from .models import NAME_KEY, Onboarding
+from .models import NAME_KEY, Onboarding, ProfileClaim
+from . import joining
 from .picker import affiliation_results
 from .steps import STEPS
 
@@ -50,6 +53,12 @@ AFFILIATIONS_KEY = "affiliations"
 """The key of the where you work step."""
 IDENTIFIERS_KEY = "identifiers"
 """The key of the personal identifiers step."""
+PROFILES_KEY = "profiles"
+"""The key of the is this you step."""
+CLAIM_DOCS_URL = (
+    "https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html"
+)
+"""The page that explains how a profile is claimed."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -647,6 +656,87 @@ class IdentifiersStepView(IdentityContext, StepView):
             else:
                 return redirect(self.next_url())
         return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
+
+
+class ProfilesStepView(StepView):
+    """The is this you step: the unclaimed profiles that may be the person's.
+
+    Profiles that matched by ORCID iD or a confirmed email join the person at once. A
+    profile that matched only by name becomes a claim for a community manager. Profiles
+    not selected record nothing and are offered again later. Skipping marks the step
+    skipped. Opening the step needs a name.
+    """
+
+    step_key = PROFILES_KEY
+    needs_name = True
+    template_name = "onboarding/welcome/profiles.html"
+
+    def next_url(self):
+        """Return the editing page for a person who has finished setting up.
+
+        Returns:
+            The editing page when the person confirmed before, else the address
+            the frame gives.
+        """
+        if self.record.completed is not None:
+            return self.request.user.get_update_url()
+        return super().next_url()
+
+    def candidates(self):
+        """Find the profiles to offer: those the person has not already decided.
+
+        Returns:
+            The `Candidate` list, strongest evidence first.
+        """
+        decided = ProfileClaim.objects.filter(
+            claimant=self.request.user, profile__isnull=False
+        ).values_list("profile_id", flat=True)
+        return candidates_for(self.request.user, exclude=decided)
+
+    def get_context_data(self, **kwargs):
+        """Add the form, the cards, the profiles already joined or waiting and ORCID."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        form = context.setdefault("form", ProfilesForm(candidates=self.candidates()))
+        claims = ProfileClaim.objects.filter(claimant=person)
+        context.update(
+            {
+                "candidates": list(form.candidates.values()),
+                "joined": claims.filter(status=ProfileClaim.Status.APPROVED),
+                "pending": claims.filter(status=ProfileClaim.Status.PENDING),
+                "orcid_linked": Identifying(person).orcid_account() is not None,
+                "claim_docs_url": CLAIM_DOCS_URL,
+            }
+        )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Skip the step, or join and ask for the selected profiles, or show it again."""
+        if request.POST.get("action") == "skip":
+            self.record.mark(PROFILES_KEY, skipped=True)
+            return redirect(self.next_url())
+        form = ProfilesForm(request.POST, candidates=self.candidates())
+        if not form.is_valid():
+            return self.render_to_response(self.get_context_data(form=form))
+        joined = asked = 0
+        for candidate in form.chosen():
+            if candidate.strong:
+                joining.join(request.user, candidate)
+                joined += 1
+            else:
+                joining.ask(request.user, candidate, form.cleaned_data["note"])
+                asked += 1
+        if joined:
+            messages.success(
+                request, _("Joined to your profile. Its credits are now yours.")
+            )
+        if asked:
+            messages.info(
+                request,
+                _("A community manager will check the profiles you asked for."),
+            )
+        self.record.mark(PROFILES_KEY)
+        return redirect(self.next_url())
 
 
 class AboutStepView(StepView):

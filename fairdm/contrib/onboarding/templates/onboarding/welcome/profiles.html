@@ -1,0 +1,66 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n crispy_forms_filters %}
+{% block step_title %}{% trans "Is this you?" %}{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }} · can be skipped{% endblocktrans %}</span>
+    <h1>{% if candidates %}{% trans "Are any of these you?" %}{% else %}{% trans "Is anything here already yours?" %}{% endif %}</h1>
+    <p>
+      {% if form.needs_review %}{% trans "We found some unclaimed profiles in the portal that might be you. Select any profiles that belong to you and we'll have a community manager verify and associate these profiles with your account." %}
+      {% elif candidates %}{% trans "We found some unclaimed profiles in the portal credited to your ORCID iD or email. Select any that belong to you and they join your account straight away." %}
+      {% else %}{% trans "People are often credited on a record before they join. Joining that profile to yours makes the credits yours, so there is one of you in the portal." %}{% endif %}
+      <a class="link" href="{{ claim_docs_url }}" target="_blank" rel="noopener">{% trans "Learn more" %}</a>
+    </p>
+  </div>
+
+  <form method="post"
+        {% if return_query %}action="{{ return_query }}"{% endif %}
+        id="profiles-form"
+        class="ob-stack"
+        novalidate>
+    {% csrf_token %}
+    {% if candidates %}
+      {{ form.media }}
+      <fieldset class="ob-stack-sm ob-candidates">
+        <legend class="ob-label">{{ form.profiles.label }}</legend>
+        {{ form.profiles }}
+      </fieldset>
+      {% if form.needs_review %}
+        {% if not orcid_linked %}
+          <c-alert variant="info" soft icon="info" role="status" class="items-start">
+            <div>
+              <h2 class="text-sm font-semibold">{% trans "Link your ORCID iD to skip the check" %}</h2>
+              <p class="text-sm">{% trans "A profile credited to your ORCID iD joins your account straight away." %} <a class="link" href="{% url 'onboarding:identifiers' %}">{% trans "Link your ORCID iD" %}</a></p>
+            </div>
+          </c-alert>
+        {% endif %}
+        {{ form.note|as_crispy_field }}
+      {% endif %}
+    {% else %}
+      <div class="ob-stack-sm">
+        <p><strong>{% trans "Nothing in the portal is credited to you yet." %}</strong></p>
+        <p class="ob-muted">{% trans "We looked for your ORCID iD, email and name. Credits found later appear on your home page." %}</p>
+      </div>
+    {% endif %}
+
+    {% if pending or joined %}
+      <section class="ob-section">
+        {% if joined %}
+          <h2 class="ob-section__title">{% trans "Joined to your profile" %}</h2>
+          <ul class="ob-credit-list">{% for claim in joined %}<li>{{ claim.profile_name }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if pending %}
+          <h2 class="ob-section__title">{% trans "Waiting for a community manager" %}</h2>
+          <ul class="ob-credit-list">{% for claim in pending %}<li>{{ claim.profile_name }} <span class="ob-muted ob-small">· {% blocktrans with date=claim.created|date:"j M" %}asked {{ date }}{% endblocktrans %}</span></li>{% endfor %}</ul>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <div class="ob-actions">
+      {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+      <span class="ob-spacer"></span>
+      <button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>{% trans "Skip for now" %}</button>
+      <button type="submit" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+    </div>
+  </form>
+{% endblock step %}
