@@ -720,9 +720,16 @@ class ConfirmStepView(IdentityContext, StepView):
         """Add the person whose profile is shown and their current organizations."""
         context = super().get_context_data(**kwargs)
         context["person"] = self.request.user
+        held = list(Identifying(self.request.user).other_identifiers())
         context["identifiers"] = [
-            (Identifying.FORMATS[row.type_id]["label"], row.value)
-            for row in Identifying(self.request.user).other_identifiers()
+            (Identifying.FORMATS[row.type_id]["label"], row.value) for row in held
+        ]
+        context["identifiers_shown"] = [
+            (
+                Identifying.FORMATS[row.type_id]["label"],
+                Identifying.shown(row.type_id, row.value),
+            )
+            for row in held
         ]
         context["organizations"] = (
             self.request.user.affiliations.filter(end_date__isnull=True)

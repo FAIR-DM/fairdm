@@ -67,6 +67,22 @@ class Identifying:
         return None
 
     @staticmethod
+    def shown(type_, value):
+        """Write a stored value the way a reader is shown it.
+
+        Args:
+            type_: The identifier type.
+            value: The value as stored.
+
+        Returns:
+            An ISNI in four groups of four characters, which is how it is printed, and
+            any other value as it is.
+        """
+        if type_ == ISNI and len(value) == 16:
+            return " ".join(value[i : i + 4] for i in range(0, 16, 4))
+        return value
+
+    @staticmethod
     def holder_of(type_, value, exclude=None):
         """Find the identifier that holds a value, in any identifier model.
 

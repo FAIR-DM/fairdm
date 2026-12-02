@@ -87,6 +87,19 @@ class TestNormalise:
         assert Identifying.normalise(type_, typed) is None
 
 
+class TestShown:
+    """How a stored identifier is shown to a reader."""
+
+    def test_an_isni_is_shown_in_four_groups_of_four(self):
+        assert Identifying.shown(ISNI, "0000000123456789") == "0000 0001 2345 6789"
+
+    def test_an_isni_ending_in_x_keeps_its_x(self):
+        assert Identifying.shown(ISNI, "000000012150090X") == "0000 0001 2150 090X"
+
+    def test_a_researcher_id_is_shown_as_stored(self):
+        assert Identifying.shown(RESEARCHER_ID, "A-1234-2008") == "A-1234-2008"
+
+
 class TestHolderOf:
     def test_a_value_nobody_holds_has_no_holder(self, somebody):
         assert Identifying.holder_of(ORCID, ORCID_ID) is None
