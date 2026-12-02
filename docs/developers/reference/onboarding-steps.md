@@ -1,6 +1,6 @@
 # Onboarding steps
 
-This page describes the steps a person goes through to set up their profile after joining: the `Step` dataclass and the `STEPS` tuple in `fairdm.contrib.onboarding.steps`, the order the six steps run in, and the record that remembers where a person is. It does not describe the screens, which are in the user guide.
+This page describes the steps a person goes through to set up their profile after joining: the `Step` dataclass and the `STEPS` tuple in `fairdm.contrib.onboarding.steps`, the order the steps run in, and the record that remembers where a person is. It does not describe the screens, which are in the user guide.
 
 ## Step
 
@@ -32,7 +32,7 @@ The agreed order of all six steps is:
 | 5 | `about` | About you | This app |
 | 6 | `confirm` | Confirm your profile | This app |
 
-`STEPS` holds only the steps whose views are installed. It holds `name`, `affiliations`, `about` and `confirm`, so the frame shows four steps and `confirm` is step 4. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+`STEPS` holds only the steps whose views are installed. It holds `name`, `affiliations`, `identifiers`, `about` and `confirm`, so the frame shows five steps and `confirm` is step 5. `identifiers` is citable and can be skipped, and sits after `affiliations` and before `about`. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
 
 ## Onboarding
 
@@ -61,7 +61,7 @@ The agreed order of all six steps is:
 |---|---|
 | `start(person)` | The person's record, created the first time |
 | `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
-| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label` and a `url_name`), `done` and `total` |
+| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label` and a `url_name`), `done` and `total`. The `identifiers` step is listed as "Link your ORCID iD" for as long as the person has no linked ORCID iD (`Identifying(person).orcid()` is None), whether the step was done or skipped, and is not listed once an iD is linked |
 
 ## Views and forms
 
@@ -73,8 +73,10 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done, which is the confirm step once every other step is done |
 | `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
 | `AffiliationsStepView` | `/welcome/where-you-work/`. Opens only for a person with a name. A GET draws the organization picker. `stage=results`, `stage=search` and `stage=details` return the picker's parts alone for htmx, the last for the organization picked by `org` (a portal organization's ID), `ror` (a ROR ID, always fetched from ROR) or `org_name` (a new organization), with `start`, `end` and `department` starting the form. A POST with `action=add` validates `AffiliationDetailsForm` and makes the affiliation through `Affiliating`, then sends htmx back to the step. A refused form is returned with what was entered. Each ROR fetch counts against the person's search limit. A ROR pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. A new organization's name longer than an `Organization` name allows is refused in place. A POST with `action=continue` records the step and goes on, and `action=independent` records that the person works at no organization (`Onboarding.independent`) and goes on. A POST with `action=primary`, `ended` or `remove` changes one listed affiliation through `Affiliating`. Continue with neither an affiliation nor `independent` returns the page with status 400. For a person who has confirmed, the step goes on to the editing page. Back goes to the name step. The service is described in [Affiliating](affiliating.md) |
-| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the where you work step |
-| `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the person's current organizations (the primary one marked when there is more than one, `organizations` in the context, and a line for `independent`), the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
+| `IdentityContext` | A mixin for a step's view, listed before the view class it extends. It adds `orcid` (the person's linked ORCID iD, or None), `orcid_account` (the allauth account behind it, or None) and `orcid_available` (False when the portal has no ORCID application, as nobody can then sign in to ORCID) to the context |
+| `IdentifiersStepView` | `/welcome/personal-identifiers/`. Opens only for a person with a name. A GET draws the `c-onboarding.orcid-panel` component: the linked iD as a link to orcid.org, or the reason to link one and a POST form that starts allauth's connect flow for ORCID and returns to the step, or a line saying ORCID cannot be linked when the portal has no ORCID application. A POST with `action=skip` records the step as skipped, and any other POST records it as done. Both go on to `next_url()`, which for a person who has confirmed is the editing page. Back goes to the where you work step |
+| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the personal identifiers step |
+| `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the person's current organizations (the primary one marked when there is more than one, `organizations` in the context, and a line for `independent`), the ORCID iD as a link to orcid.org or "Not linked" with a link to the identifiers step, the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
 | `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
@@ -89,6 +91,8 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `RETURN_PARAM` | The query parameter that sends a person back to where they came from, `next` |
 | `RETURN_VALUES` | The values of `RETURN_PARAM` that are followed: `confirm`, the confirm step, and `profile`, the person's editing page. Each is compared with the query and never used as an address, so any other value, including an address, is ignored. The step's form posts to the same query, and so does Back, so the way back survives a refused form and Skip |
 | `CONFIRM_KEY` | The key of the confirm step, `confirm` |
+
+`IdentityContext` is also on `ConfirmStepView`, which reads `orcid` for its ORCID row.
 
 `StepView.return_value()` returns `confirm` or `profile` when the step was opened from there, else None, and `StepView.return_query()` returns the query string the form posts to, empty when there is none.
 
