@@ -1,6 +1,23 @@
 """Tests for the fuzzy name matching service."""
 
 import pytest
+from allauth.account.models import EmailAddress
+from allauth.socialaccount.models import SocialAccount
+
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    ContributorIdentifier,
+    Organization,
+    Person,
+)
+from fairdm.contrib.contributors.services.matching import (
+    Candidate,
+    candidates_for,
+    name_match,
+)
+from fairdm.core.vocabularies import ORCID
+from fairdm.factories import PersonFactory
+
 
 
 @pytest.fixture
@@ -98,3 +115,125 @@ class TestFindDuplicateCandidates:
         unique_person = PersonFactory(name="Qxzrptlm Bvnwzxqk")
         candidates = find_duplicate_candidates(unique_person)
         assert candidates == []
+
+
+ORCID_ID = "0000-0002-1825-0097"
+
+
+def unclaimed(first_name, last_name, email=None):
+    profile = Person.objects.create_unclaimed(first_name=first_name, last_name=last_name)
+    if email:
+        Person.objects.filter(pk=profile.pk).update(email=email)
+        profile.refresh_from_db()
+    return profile
+
+
+@pytest.fixture
+def person(db):
+    return PersonFactory(
+        first_name="Lena", last_name="Hoffman", is_claimed=True, is_active=True
+    )
+
+
+class TestNameMatch:
+    @pytest.mark.parametrize(
+        ("mine", "theirs", "expected"),
+        [
+            ("Jonas Weber", "jonas weber", "exact"),
+            ("Chloé Martin", "Chloe Martin", "exact"),
+            ("Weber, Jonas", "Jonas Weber", "exact"),
+            ("Lena Hoffman", "Lena Hoffmann", "exact"),
+            ("Lena Hoffman", "L. Hoffmann", "loose"),
+            ("Lena M. Hoffmann", "L. Hoffmann", "loose"),
+            ("Lena Hoffman", "Lukas Hoffmann", None),
+            ("Lena Hoffman", "Lena Hoffmannn", None),
+            ("Lena Hoffman", "Lena Schulz", None),
+            ("Lena Hoffman", "K. Hoffmann", None),
+        ],
+    )
+    def test_how_two_names_match(self, mine, theirs, expected):
+        assert name_match(mine, theirs) == expected
+
+
+class TestCandidatesFor:
+    def test_an_orcid_id_match_comes_before_a_name_match(self, person):
+        by_name = unclaimed(first_name="Lena", last_name="Hoffmann")
+        by_orcid = unclaimed(first_name="Someone", last_name="Else")
+        ContributorIdentifier.objects.create(
+            related=by_orcid, type_id=ORCID, value=ORCID_ID
+        )
+        SocialAccount.objects.create(user=person, provider="orcid", uid=ORCID_ID)
+
+        found = candidates_for(person)
+
+        assert [(c.profile, c.evidence) for c in found] == [
+            (by_orcid, Candidate.ORCID),
+            (by_name, Candidate.NAME),
+        ]
+
+    def test_a_confirmed_email_matches_and_an_unconfirmed_one_does_not(self, person):
+        held = unclaimed(first_name="Other", last_name="Name", email="held@example.org")
+        unproved = unclaimed(
+            first_name="Else", last_name="Where", email="unproved@example.org"
+        )
+        EmailAddress.objects.create(
+            user=person, email="held@example.org", verified=True, primary=True
+        )
+        EmailAddress.objects.create(
+            user=person, email="unproved@example.org", verified=False
+        )
+
+        found = candidates_for(person)
+
+        assert [(c.profile, c.evidence) for c in found] == [(held, Candidate.EMAIL)]
+        assert unproved not in [c.profile for c in found]
+
+    def test_only_unclaimed_active_profiles_that_never_signed_in_are_offered(
+        self, person
+    ):
+        offered = unclaimed(first_name="Lena", last_name="Hoffmann")
+        for state in (
+            {"is_claimed": True},
+            {"is_active": False},
+            {"last_login": "2026-01-01T00:00:00Z"},
+        ):
+            other = unclaimed(first_name="Lena", last_name="Hoffmann")
+            Person.objects.filter(pk=other.pk).update(**state)
+
+        assert [c.profile for c in candidates_for(person)] == [offered]
+
+    def test_a_profile_credited_at_the_persons_organization_comes_first(self, person):
+        elsewhere = unclaimed(first_name="Lena", last_name="Hoffmann")
+        here = unclaimed(first_name="Lena", last_name="Hoffmann")
+        organization = Organization.objects.create(name="GFZ")
+        Affiliation.objects.create(person=person, organization=organization)
+        Affiliation.objects.create(person=here, organization=organization)
+
+        found = candidates_for(person)
+
+        assert [c.profile for c in found] == [here, elsewhere]
+        assert [c.same_organization for c in found] == [True, False]
+
+    def test_the_exact_name_comes_before_a_loose_one(self, person):
+        loose = unclaimed(first_name="L.", last_name="Hoffmann")
+        exact = unclaimed(first_name="Lena", last_name="Hoffmann")
+
+        assert [c.profile for c in candidates_for(person)] == [exact, loose]
+
+    def test_a_person_is_not_offered_themselves(self, person):
+        assert candidates_for(person) == []
+
+    def test_another_name_the_person_published_under_matches(self, person):
+        profile = unclaimed(first_name="Lena", last_name="Meier")
+        person.alternative_names = ["Lena Meier"]
+        person.save()
+
+        assert [c.profile for c in candidates_for(person)] == [profile]
+
+    def test_an_excluded_profile_is_not_offered(self, person):
+        decided = unclaimed(first_name="Lena", last_name="Hoffmann")
+        offered = unclaimed(first_name="Lena", last_name="Hoffmann")
+
+        found = candidates_for(person, exclude=[decided.pk])
+
+        assert [c.profile for c in found] == [offered]
