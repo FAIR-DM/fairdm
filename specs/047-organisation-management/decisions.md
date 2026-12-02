@@ -130,3 +130,27 @@ already reads them for people adding where they work.
 "confirmed email" in one portal would give two answers to the same question.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D16. A part takes its parent's domains only when it holds no registry identifier
+
+**Ambiguity.** FR-005 and US1.4 say an organization takes its parent's domains "when it has none".
+`Organization.domains()` on `main` (FS-045, its D3) does that only for an organization with no
+registry identifier, and an identifier whose record lists no domains has none.
+
+**Chosen.** This feature reads domains through `Organization.domains()` as it is, and FR-005 and
+US1.4 are corrected to say "holds no registry identifier".
+
+**Why.** One rule for which domains count, here and where people say where they work.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D17. Design review answers
+
+The people page fetches every posted row within its own organization. `Managing` is built for the
+acting person, locks the organization row, and each method has one stated condition. Raising an
+affiliation clears its end date. The pick refuses a request without the htmx header. The parent value
+is validated. The request model has a factory and one index and no admin listing. The people page is
+built before the pages that lead to it. Django's `URLField` already adds `https://`, so no rule of
+ours does.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

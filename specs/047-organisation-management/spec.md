@@ -83,8 +83,7 @@ where each request went.
 3. **Given** an organization nobody manages and a person with a confirmed email at one of its
    domains, **When** they take control, **Then** they become its owner at once, the request is
    recorded as decided by their email, and they are taken to its people.
-4. **Given** an organization without registry domains of its own that is part of another
-   organization, **When** a person's confirmed email is at one of the parent's domains, **Then**
+4. **Given** an organization with no registry identifier that is part of another organization, **When** a person's confirmed email is at one of the parent's domains, **Then**
    it counts as an email at the organization's domain.
 5. **Given** an organization with managers, **When** a person asks to manage it, **Then** the
    request waits for those managers, who see the person's position, note and any email of theirs
@@ -226,8 +225,7 @@ owner.
 - **FR-004**: Taking control MUST follow the evidence: owner at once when nobody manages the
   organization and the person has a confirmed email at one of its domains; a request to its
   managers when it has managers; a request to a community manager otherwise. (US1)
-- **FR-005**: An organization's domains MUST be the registry's list for it, and its parent's when
-  it has none. (US1)
+- **FR-005**: An organization's domains MUST be the registry's list for it, and its parent's when it holds no registry identifier. (US1)
 - **FR-006**: A request to manage MUST record the person, the organization, the evidence, who it
   goes to, the person's position, their note, its status, and who decided it and when. (US1, US2)
 - **FR-007**: A person MUST NOT have two requests waiting for the same organization. (US1)
