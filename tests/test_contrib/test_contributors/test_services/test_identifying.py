@@ -310,3 +310,15 @@ class TestSaveOtherIdentifiers:
             )
 
         assert held_by(somebody) == {ISNI: "0000000123456789"}
+
+    def test_an_isni_another_holds_with_spaces_is_refused_by_the_service(
+        self, somebody
+    ):
+        ContributorIdentifierFactory(
+            related=OrganizationFactory(), type=ISNI, value="0000 0001 2345 6789"
+        )
+
+        with pytest.raises(ValidationError):
+            Identifying(somebody).save_other_identifiers([(ISNI, "0000000123456789")])
+
+        assert held_by(somebody) == {}

@@ -187,21 +187,24 @@ class Identifying:
                 already in the way it is stored.
 
         Raises:
-            ValidationError: When another profile holds one of the values. Nothing
-                is saved.
+            ValidationError: When another profile holds one of the values, in any
+                identifier table and, for an ISNI, in either spelling. Nothing is
+                saved.
         """
         given = dict(rows)
+        refused = _("Another profile in the portal already holds one of these.")
         try:
             with transaction.atomic():
+                for type_, value in given.items():
+                    if self.holder_of(type_, value, exclude=self.person) is not None:
+                        raise ValidationError(refused)
                 self.other_identifiers().exclude(type_id__in=given).delete()
                 for type_, value in given.items():
                     ContributorIdentifier.objects.update_or_create(
                         related=self.person, type_id=type_, defaults={"value": value}
                     )
         except IntegrityError as error:
-            raise ValidationError(
-                _("Another profile in the portal already holds one of these.")
-            ) from error
+            raise ValidationError(refused) from error
 
     def unlink_orcid(self, account):
         """Take the iD of an unlinked ORCID account off the person's profile.
