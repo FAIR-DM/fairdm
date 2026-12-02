@@ -72,7 +72,6 @@ def send(invitation, request):
         render_to_string("onboarding/email/invitation.txt", context),
         None,
         [invitation.email],
-        html_message=render_to_string("onboarding/email/invitation.html", context),
     )
 
 

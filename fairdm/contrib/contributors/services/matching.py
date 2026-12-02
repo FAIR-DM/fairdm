@@ -166,7 +166,7 @@ class Candidate:
     def rank(self) -> int:
         """Where the evidence sorts: lower is stronger."""
         if self.evidence == self.NAME:
-            return 2 if self.match == EXACT else 3
+            return 2
         return 0 if self.evidence == self.ORCID else 1
 
     @property

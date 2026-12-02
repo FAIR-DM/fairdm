@@ -215,11 +215,18 @@ class TestCandidatesFor:
         assert [c.profile for c in found] == [here, elsewhere]
         assert [c.same_organization for c in found] == [True, False]
 
-    def test_the_exact_name_comes_before_a_loose_one(self, person):
-        loose = unclaimed(first_name="L.", last_name="Hoffmann")
+    def test_an_exact_and_a_loose_name_are_ordered_by_organization_then_name(
+        self, person
+    ):
+        organization = Organization.objects.create(name="GFZ")
+        Affiliation.objects.create(person=person, organization=organization)
         exact = unclaimed(first_name="Lena", last_name="Hoffmann")
+        loose = unclaimed(first_name="L.", last_name="Hoffmann")
+        Affiliation.objects.create(person=loose, organization=organization)
 
-        assert [c.profile for c in candidates_for(person)] == [exact, loose]
+        found = candidates_for(person)
+
+        assert [c.profile for c in found] == [loose, exact]
 
     def test_a_person_is_not_offered_themselves(self, person):
         assert candidates_for(person) == []

@@ -1,6 +1,6 @@
 {% load i18n %}{% blocktranslate with name=profile.name %}Hello {{ name }},{% endblocktranslate %}
 
-{% if inviter %}{% blocktranslate %}{{ inviter }} credited you in {{ portal }}, a research data portal.{% endblocktranslate %}{% else %}{% blocktranslate %}You were credited in {{ portal }}, a research data portal.{% endblocktranslate %}{% endif %}
+{% with n=credits.rows|length|add:credits.hidden %}{% if inviter %}{% blocktranslate count n=n %}{{ inviter }} has credited you on {{ n }} record in {{ portal }}, a research data portal:{% plural %}{{ inviter }} has credited you on {{ n }} records in {{ portal }}, a research data portal:{% endblocktranslate %}{% else %}{% blocktranslate count n=n %}You were credited on {{ n }} record in {{ portal }}, a research data portal:{% plural %}You were credited on {{ n }} records in {{ portal }}, a research data portal:{% endblocktranslate %}{% endif %}{% endwith %}
 
 {% for row in credits.rows %}- {{ row.kind }}: {{ row.name }}
 {% endfor %}{% if credits.hidden %}{% blocktranslate count n=credits.hidden %}and {{ n }} more record that is not public yet{% plural %}and {{ n }} more records that are not public yet{% endblocktranslate %}
@@ -12,4 +12,4 @@
 
 {% translate "From there you can set up an account to look after your profile, tell us it isn't you, or ask not to be listed." %}
 
-{% translate "If you do nothing, the credit stays and we won't email you about it again." %}
+{% if inviter %}{% blocktranslate %}You're getting this because {{ inviter }} gave this address when crediting you. If you do nothing, the credit stays and we won't email you about it again.{% endblocktranslate %}{% else %}{% translate "If you do nothing, the credit stays and we won't email you about it again." %}{% endif %}

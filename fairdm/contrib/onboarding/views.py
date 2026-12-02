@@ -668,8 +668,8 @@ class ProfilesStepView(StepView):
 
     Profiles that matched by ORCID iD or a confirmed email join the person at once. A
     profile that matched only by name becomes a claim for a community manager. Profiles
-    not selected record nothing and are offered again later. Skipping marks the step
-    skipped. Opening the step needs a name.
+    not selected record nothing and are offered again later. Opening the step needs
+    a name.
     """
 
     step_key = PROFILES_KEY
@@ -716,10 +716,7 @@ class ProfilesStepView(StepView):
         return context
 
     def post(self, request, *args, **kwargs):
-        """Skip the step, or join and ask for the selected profiles, or show again."""
-        if request.POST.get("action") == "skip":
-            self.record.mark(PROFILES_KEY, skipped=True)
-            return redirect(self.next_url())
+        """Join and ask for the selected profiles, or show the step again."""
         form = ProfilesForm(request.POST, candidates=self.candidates())
         if not form.is_valid():
             return self.render_to_response(self.get_context_data(form=form))

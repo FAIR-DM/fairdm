@@ -53,6 +53,7 @@ STEPS = (
         key="profiles",
         label=_("Is this you?"),
         url_name="onboarding:profiles",
+        skippable=False,
     ),
     Step(
         key="about",
@@ -61,7 +62,7 @@ STEPS = (
     ),
     Step(
         key="confirm",
-        label=_("Confirm your profile"),
+        label=_("Confirm"),
         url_name="onboarding:confirm",
         required=True,
         skippable=False,

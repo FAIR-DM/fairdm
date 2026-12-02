@@ -2812,22 +2812,19 @@ class TestProfilesStepJoins:
         named.refresh_from_db()
         assert "profiles" not in named.done
 
-    def test_skipping_records_the_step_as_skipped_and_nothing_else(
-        self, client, named
-    ):
+    def test_a_skip_post_does_not_skip_the_step(self, client, named):
         from fairdm.contrib.onboarding.models import ProfileClaim
 
         profile = credited_profile(named.person.first_name, named.person.last_name)
 
-        response = client.post(
+        client.post(
             reverse(PROFILES_URL),
             {"action": "skip", "profiles": [str(profile.pk)]},
         )
 
         named.refresh_from_db()
-        assert response.url == reverse(ABOUT_URL)
-        assert {"profiles"} <= set(named.done) & set(named.skipped)
-        assert not ProfileClaim.objects.exists()
+        assert "profiles" not in named.skipped
+        assert ProfileClaim.objects.filter(claimant=named.person).count() == 1
 
     def test_a_person_who_finished_setting_up_goes_to_their_editing_page(
         self, client, named

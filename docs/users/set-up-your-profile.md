@@ -96,7 +96,7 @@ A profile is listed when it holds the ORCID iD you linked, when it holds an emai
 
 A profile that matched by your ORCID iD or a confirmed email is joined to your account at once, and a message says so. A profile that matched only by name waits for a community manager, and a message says so. Profiles you leave unselected are not recorded, and the step lists them again if you open it later. When nothing matches, the step says so and you continue.
 
-Select **Skip for now** to go on without choosing. **Back** returns you to your identifiers.
+**Back** returns you to your identifiers.
 
 ## Say something about you
 
