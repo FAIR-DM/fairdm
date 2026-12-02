@@ -11,6 +11,5 @@
       <p style="margin:0">{% blocktranslate %}A community manager will hide your name on the portal's pages and email you at {{ email }} when it's done, usually within a week.{% endblocktranslate %}</p>
       <p class="ob-small ob-muted" style="margin:0">{% translate "If one of the records already has a DOI, its published credit stays as it is." %}</p>
     {% endif %}
-    <a class="link ob-small" href="{% url 'onboarding:invitation' token=invitation.token %}">{% translate "Back to the invitation" %}</a>
   </div>
 {% endblock content %}
