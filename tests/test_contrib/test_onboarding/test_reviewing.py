@@ -8,7 +8,6 @@ from allauth.socialaccount.models import SocialAccount
 from django.core import mail
 from django.core.mail.backends.locmem import EmailBackend
 from django.utils import timezone
-from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -20,6 +19,7 @@ from fairdm.contrib.contributors.models import (
 )
 from fairdm.contrib.onboarding.joining import credits_of
 from fairdm.contrib.onboarding.models import ProfileClaim
+from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
