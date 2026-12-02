@@ -52,16 +52,12 @@ MVP_CONFIG = {
         "default": "fairdm",
         "dark": "fairdm-dark",
     },
+    # django-mvp's own shell, with two additions: a visitor can drag the sidebar wider or
+    # narrower, and the header carries the site search before its theme and language
+    # buttons.
     "layout": {
-        "sidebar": {
-            "title": "FairDM",
-            "collapse": "icons",
-        },
-        # The sidebar drawer already carries the login and theme controls, so the default
-        # navbar copies would double them. Below the sidebar's breakpoint the header
-        # shows the site's name beside its icon, and the dock carries the sidebar
-        # toggle.
-        "navbar": {"end": [], "mobile": {"site_name": True}},
+        "sidebar": {"resizable": True},
+        "navbar": {"end": ["mvp.actions.search"]},
     },
     # Installable as an app. The colour is the `fairdm` theme's header, and the images
     # are `fairdm/static/brand/pwa/`, drawn from `brand/icon.svg` by
