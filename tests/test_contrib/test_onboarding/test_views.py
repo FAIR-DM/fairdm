@@ -1846,11 +1846,15 @@ class TestStatusFor:
 
         assert IDENTIFIERS_URL in self.urls(named.person)
 
-    def test_the_part_is_one_of_the_citable_total(self, named):
+    def test_a_person_with_no_iD_who_did_affiliations_has_two_of_four_done(
+        self, named
+    ):
+        named.mark("affiliations")
+
         status = Onboarding.objects.status_for(named.person)
 
-        assert status["total"] == sum(step.citable for step in STEPS) + 1
-        assert len(status["parts"]) == status["total"] - status["done"]
+        assert self.urls(named.person) == [IDENTIFIERS_URL, CONFIRM_URL]
+        assert (status["done"], status["total"]) == (2, 4)
 
 
 class TestStepOpens:
