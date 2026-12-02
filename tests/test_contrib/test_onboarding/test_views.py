@@ -2556,7 +2556,9 @@ class TestIdentifierRowsSave(IdentityPage):
     def test_valid_rows_are_saved_with_a_message_and_a_redirect_to_the_rows(
         self, client, person
     ):
-        response = client.post(reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008")))
+        response = client.post(
+            reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008"))
+        )
 
         assert response.status_code == 302
         assert response.url == reverse(IDENTITY_URL) + "#identifiers"
@@ -2569,7 +2571,9 @@ class TestIdentifierRowsSave(IdentityPage):
             related=other, type_id=RESEARCHER_ID, value="A-1234-2008"
         )
 
-        response = client.post(reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008")))
+        response = client.post(
+            reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008"))
+        )
         soup = BeautifulSoup(response.content, "html.parser")
 
         assert response.status_code == 200
@@ -2589,7 +2593,9 @@ class TestIdentifierRowsSave(IdentityPage):
             refuse,
         )
 
-        response = client.post(reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008")))
+        response = client.post(
+            reverse(IDENTITY_URL), rows_post((RESEARCHER_ID, "A-1234-2008"))
+        )
         soup = BeautifulSoup(response.content, "html.parser")
 
         assert response.status_code == 200
