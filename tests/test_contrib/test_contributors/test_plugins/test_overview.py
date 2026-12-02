@@ -455,9 +455,7 @@ class TestPersonOverview:
         claimed_person.save()
 
         response, _ = get_page(claimed_person.get_absolute_url())
-        _, page = get_page(
-            claimed_person.get_absolute_url(), viewer=claimed_person
-        )
+        _, page = get_page(claimed_person.get_absolute_url(), viewer=claimed_person)
 
         # The signed-in shell names its own user by email, so the page's
         # content is what is checked for that viewer.
