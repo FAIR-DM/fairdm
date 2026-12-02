@@ -31,6 +31,8 @@ which is the collection a contributor identifier's type is limited to, so storin
 vocabulary change. Adding ISNI to the published person collection is left as a later decision for
 the maintainer.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D2: Linking from a signed-in account never claims another profile
 
 On `main`, `SocialAccountAdapter.pre_social_login` claims an unclaimed profile holding the ORCID iD
@@ -41,12 +43,16 @@ an identifier value is unique and the profile is evidence for "Is this you?", wh
 moves the identifier across when the person joins it. The prototype never reached this path,
 because its ORCID sign-in used allauth's test provider, which the adapter does not treat as ORCID.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D3: An iD held by a claimed profile refuses the link
 
 A claimed profile holding the iD belongs to someone with an account, and the identifier cannot be
 on two profiles. Linking the account anyway would show the iD as linked on a profile that does
 not carry it. The link is refused with a message, and the person is left to contact the portal's
 staff. Allauth already refuses an ORCID account linked to another account.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D4: An unproved ORCID iD is replaced by a proved one
 
@@ -55,12 +61,16 @@ only when it was proved by signing in, as the prototype does. Linking the same i
 identifier, and linking a different one replaces it, since a profile holds one identifier of each
 type and the proved one is the person's.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D5: Unlinking takes the iD off the profile
 
 The pages say the ORCID iD is linked by signing in, never typed. Keeping it on the profile after the
 account is unlinked would leave an iD no one can show was proved, and the pages would say it is
 not linked while credits still carried it. Unlinking removes it. Allauth's own refusal to unlink
 the only way to sign in still applies.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D6: ISNI is stored without spaces
 
@@ -69,10 +79,14 @@ groups. A value typed either way is accepted and stored without spaces, and the 
 another profile holds compares without spaces, so the same ISNI can never be stored twice in two
 spellings. ResearcherID and ISNI letters are stored in upper case.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D7: Saving the rows changes only ResearcherID and ISNI
 
 A profile can hold identifiers of other types, written by an administrator or an import. The rows
 offer only ResearcherID and ISNI, and saving them changes only those two, as the prototype does.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D8: No ORCID application, no sign-in
 
@@ -80,11 +94,15 @@ On `main` the ORCID sign-in addresses answer 404 when no application is configur
 leads to a 404 is worse than none, so the step and Your identity say ORCID cannot be linked on this
 portal. The other identifiers work as usual.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D9: The step counts as answered when the person continues
 
 Only the name is required in setting up. Continuing from this step answers it, whether or not
 anything was linked or added. The home page's list keeps linking an ORCID iD as left until one is
 linked, as the prototype's list does, because the iD is what makes a person citable without doubt.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D10: Three stories
 
@@ -93,11 +111,15 @@ different ways (signing in to ORCID against typing a value). Looking over how on
 emails one holds is a third. Developers gain nothing new to configure: other sign-in providers are
 allauth settings that already exist, so there is no developer story.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D11: The identifier rows are a form of their own, not the existing UserIdentifierForm
 
 `UserIdentifierForm` on `main` is a model form over the person collection and no view uses it. It
 would offer the ORCID iD as a typed type, which this feature forbids. Whether the build adapts it or
 replaces it is the plan's call. The behaviour required is FR-010 to FR-014.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D12: The ways to sign in and the emails are `c-list` rows, not `c-contributor.row`
 
