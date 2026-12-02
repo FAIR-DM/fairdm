@@ -2600,14 +2600,17 @@ class TestIdentifierRowsSave(IdentityPage):
         other = PersonFactory()
 
         client.post(
-            reverse(IDENTITY_URL), rows_post((ISNI, "0000000121032683"), person=str(other.pk))
+            reverse(IDENTITY_URL),
+            rows_post((ISNI, "0000000121032683"), person=str(other.pk)),
         )
 
         assert held_by(person) == {ISNI: "0000000121032683"}
         assert held_by(other) == {}
 
     def test_a_signed_out_post_saves_nothing(self, client, db):
-        response = client.post(reverse(IDENTITY_URL), rows_post((ISNI, "0000000121032683")))
+        response = client.post(
+            reverse(IDENTITY_URL), rows_post((ISNI, "0000000121032683"))
+        )
 
         assert response.status_code == 302
         assert ContributorIdentifier.objects.filter(type_id=ISNI).count() == 0
