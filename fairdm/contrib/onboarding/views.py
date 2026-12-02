@@ -1,6 +1,8 @@
 """The views of the steps a person goes through to set up their profile."""
 
+from allauth.account.models import EmailAddress
 from allauth.socialaccount.adapter import get_adapter
+from allauth.socialaccount.models import SocialAccount
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import SuspiciousOperation, ValidationError
@@ -26,6 +28,7 @@ from fairdm.contrib.contributors.services.registries import (
     Ror,
     count_search,
 )
+from fairdm.views import FairDMTemplateView
 
 from .forms import (
     AboutForm,
@@ -735,6 +738,93 @@ class ConfirmStepView(IdentityContext, StepView):
             self.record.save(update_fields=["completed"])
         messages.success(request, _("Thank you. Your profile is set up."))
         return redirect("home")
+
+
+class IdentityView(LoginRequiredMixin, IdentityContext, FairDMTemplateView):
+    """Your identity: how a person signs in, their emails and other identifiers.
+
+    The page is in the Account Center. Signing in and emails are changed on
+    allauth's own pages; the rows of other identifiers are saved here. It acts
+    only on the signed-in person.
+    """
+
+    template_name = "onboarding/identity/identity.html"
+    page_title = _("Your identity")
+    page_lead = _(
+        "How you sign in, your email addresses and the identifiers that go "
+        "into published metadata with your name."
+    )
+
+    def email_rows(self):
+        """Return the person's email addresses with where each shows they work.
+
+        Each current organization's domains are read once, however many addresses
+        the person has.
+
+        Returns:
+            One dict per address, the primary one first, with the ``email`` row and
+            ``orgs``, the current organizations the address is at.
+        """
+        organizations = [
+            affiliation.organization
+            for affiliation in self.request.user.affiliations.current()
+            .select_related("organization")
+            .order_by("organization__name")
+        ]
+        domains = {
+            organization.pk: organization.domains() for organization in organizations
+        }
+        return [
+            {
+                "email": email,
+                "orgs": [
+                    organization
+                    for organization in organizations
+                    if organization.has_email_at(email.email, domains[organization.pk])
+                ],
+            }
+            for email in EmailAddress.objects.filter(user=self.request.user).order_by(
+                "-primary", "email"
+            )
+        ]
+
+    def get_context_data(self, **kwargs):
+        """Add the ways to sign in, the email rows and the identifier rows."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        orcid_account = context["orcid_account"]
+        context.setdefault("ids", identifier_formset(person))
+        context.setdefault("refused", [])
+        context["has_password"] = person.has_usable_password()
+        context["other_accounts"] = SocialAccount.objects.filter(user=person).exclude(
+            pk=getattr(orcid_account, "pk", None)
+        )
+        context["email_rows"] = self.email_rows()
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Save the rows of other identifiers, or show the page with what is wrong.
+
+        Args:
+            request: The request.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect to the rows once saved, or the page again, with what was
+            typed, when a row is refused.
+        """
+        ids = identifier_formset(request.user, request.POST)
+        refused = []
+        if ids.is_valid():
+            try:
+                Identifying(request.user).save_other_identifiers(ids.rows())
+            except ValidationError as error:
+                refused = error.messages
+            else:
+                messages.success(request, _("Your identifiers are saved."))
+                return redirect(reverse("onboarding:identity") + "#identifiers")
+        return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
 
 
 class FinishLaterView(LoginRequiredMixin, View):

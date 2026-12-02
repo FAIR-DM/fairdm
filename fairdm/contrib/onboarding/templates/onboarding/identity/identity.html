@@ -1,0 +1,90 @@
+{% extends "mvp/account/base.html" %}
+{% load i18n static %}
+{% comment %}
+  Your identity, in the Account Center: the ORCID iD, the ways to sign in, the email
+  addresses and the rows of other identifiers. A way to sign in proves it is you, an
+  identifier goes into published metadata, an email reaches you and can show where you
+  work. Signing in and emails are changed on allauth's own pages.
+{% endcomment %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block account.content %}
+  <c-mvp.page>
+    <c-mvp.page.title :title="page.title_args.title" :lead="page.title_args.lead" />
+    <div class="flex flex-col gap-4">
+      <c-onboarding.orcid-panel card />
+
+      <c-card border id="sign-in">
+        <c-card.header title="{% trans 'Ways to sign in' %}" />
+        <c-card.body>
+          <c-list>
+            <c-list.row>
+              <div class="list-col-grow">
+                <div class="font-semibold">{% trans "Email and password" %}</div>
+                <div class="text-sm opacity-70">
+                  {% if has_password %}{% trans "Set" %}{% else %}{% if orcid %}{% trans "No password: you sign in with ORCID." %}{% else %}{% trans "No password: you sign in with a linked account." %}{% endif %}{% endif %}
+                </div>
+              </div>
+              {% if has_password %}
+                <a class="btn btn-sm btn-ghost" href="{% url 'account_change_password' %}">{% trans "Change" %}</a>
+              {% else %}
+                <a class="btn btn-sm btn-ghost" href="{% url 'account_set_password' %}">{% trans "Set a password" %}</a>
+              {% endif %}
+            </c-list.row>
+            {% for account in other_accounts %}
+              <c-list.row>
+                <div class="list-col-grow">
+                  <div class="font-semibold">{{ account.get_provider.name }}</div>
+                  <div class="text-sm opacity-70">{{ account }}</div>
+                </div>
+                <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Manage" %}</a>
+              </c-list.row>
+            {% endfor %}
+          </c-list>
+          <p class="text-sm opacity-70">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on and you connect them." %}</p>
+        </c-card.body>
+      </c-card>
+
+      <c-card border id="emails">
+        <c-card.header title="{% trans 'Email addresses' %}" />
+        <c-card.body>
+          <p class="text-sm opacity-70">{% trans "An email at your organization confirms that you work there. Only you and the portal's staff see your emails." %}</p>
+          <c-list>
+            {% for row in email_rows %}
+              <c-list.row>
+                <div class="list-col-grow">
+                  <div class="font-mono break-all">{{ row.email.email }}</div>
+                  <div class="flex flex-wrap items-center gap-2 text-sm opacity-70">
+                    {% if row.email.primary %}<c-badge size="sm" variant="primary" soft text="{% trans 'Main' %}" />{% endif %}
+                    {% if row.email.verified %}<span>{% trans "Confirmed" %}</span>{% else %}<span>{% trans "Not confirmed" %}</span>{% endif %}
+                    {% for organization in row.orgs %}<span data-organization="{{ organization.pk }}">{% blocktrans with name=organization.name %}Shows you work at {{ name }}{% endblocktrans %}</span>{% endfor %}
+                  </div>
+                </div>
+              </c-list.row>
+            {% endfor %}
+          </c-list>
+          <div class="flex flex-wrap gap-2 pt-2"><a class="btn" href="{% url 'account_email' %}">{% trans "Add or change emails" %}</a></div>
+        </c-card.body>
+      </c-card>
+
+      <c-card border id="identifier-rows">
+        <c-card.body>
+          <form method="post" id="identifiers" class="flex flex-col gap-4" novalidate>
+            {% csrf_token %}
+            {% if refused %}
+              <div data-refused>
+                <c-alert variant="error" icon="error" only>{% for message in refused %}{{ message }}{% endfor %}</c-alert>
+              </div>
+            {% endif %}
+            <c-mvp.form.formset :formset="ids"
+                                layout="tabular"
+                                title="{% trans "Other identifiers" %}"
+                                description="{% trans "Published beside your ORCID iD in the metadata of every record that credits you. Add one only if you already have it." %}"
+                                add-label="{% trans "Add an identifier" %}"
+                                remove-label="{% trans "Remove this identifier" %}" />
+            <div class="flex justify-end"><button type="submit" class="btn btn-primary btn-sm">{% trans "Save identifiers" %}</button></div>
+          </form>
+        </c-card.body>
+      </c-card>
+    </div>
+  </c-mvp.page>
+{% endblock account.content %}

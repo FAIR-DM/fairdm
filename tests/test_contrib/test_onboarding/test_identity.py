@@ -139,6 +139,7 @@ class TestWaysToSignIn:
     def test_without_a_password_it_leads_to_set_one(self, client, person):
         person.set_unusable_password()
         person.save()
+        client.force_login(person)
 
         response, soup = open_page(client)
 
