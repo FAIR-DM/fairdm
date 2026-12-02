@@ -23,17 +23,20 @@
 /* One card holds the whole step. */
 .ob-panel__body { gap: 1.5rem; padding: 1.75rem; }
 @media (max-width: 40rem) { .ob-panel__body { padding: 1.25rem 1rem; } }
-.ob-panel__body > .ob-actions { padding-top: .5rem; }
+.ob-panel__body > .ob-why { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); margin: .15rem 0 0; }
+.ob-actions { padding-top: .5rem; }
 .ob-heading { display: flex; flex-direction: column; gap: .35rem; }
 .ob-heading h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 700; margin: 0; }
 .ob-heading p { margin: 0; color: color-mix(in oklab, var(--color-base-content) 80%, transparent); }
 .ob-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
 .ob-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.ob-actions--end { justify-content: flex-end; }
 .ob-actions .ob-spacer { flex: 1; }
 /* When the buttons wrap on a phone, the step's main button keeps to the right. */
 .ob-actions > .btn-primary:last-child { margin-inline-start: auto; }
 .ob-main .fieldset [id$="_error"] p { color: var(--color-error); font-size: .875rem; line-height: 1.5; margin: 0; }
 .ob-section { display: flex; flex-direction: column; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-base-300); }
+.ob-section__head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .ob-section__title { font-size: 1.05rem; font-weight: 600; margin: 0; }
 .ob-grid-2 { display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .ob-grid-2 { grid-template-columns: 1fr 1fr; } }
@@ -64,3 +67,6 @@
 #name-form > .fieldset > .label, #name-form > .ob-grid-2 .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 #name-form > #div_id_single_name > .label { display: inline-flex; gap: .5rem; align-items: center; margin: 0; font-size: .85rem; color: inherit; }
 .ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }
+.ob-orcid { display: inline-flex; align-items: center; gap: .4rem; }
+.ob-orcid svg, .ob-orcid img { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn .ob-orcid svg { width: 1.25rem; height: 1.25rem; }

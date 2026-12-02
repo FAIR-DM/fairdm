@@ -1,0 +1,22 @@
+{# @description The person's ORCID iD: the iD as a link to orcid.org once linked, else why to link it and a button that signs in to ORCID to prove it. Reads orcid, orcid_account and orcid_available from the page. #}
+{# @prop card:bool | default:"false" | description:"Draw it as the bordered card of the identity page. Off, it is a plain section of a step, with no card inside the step's card." #}
+{% load i18n socialaccount %}
+<c-vars card="" />
+{% if card %}
+  <c-card border id="orcid">
+    <c-card.header title="{% translate 'ORCID iD' %}">
+      <c-slot name="badges">{% if orcid %}<c-badge size="sm" variant="success" soft text="{% translate 'Linked' %}" />{% elif orcid_available %}<c-badge size="sm" soft text="{% translate 'Recommended' %}" />{% endif %}</c-slot>
+    </c-card.header>
+    <c-card.body>
+      <c-onboarding.orcid-body card />
+    </c-card.body>
+  </c-card>
+{% else %}
+  <section class="ob-section" id="orcid">
+    <div class="ob-section__head">
+      <h2 class="ob-section__title">{% translate "ORCID iD" %}</h2>
+      {% if orcid %}<c-badge size="sm" variant="success" soft text="{% translate 'Linked' %}" />{% elif orcid_available %}<c-badge size="sm" soft text="{% translate 'Recommended' %}" />{% endif %}
+    </div>
+    <c-onboarding.orcid-body />
+  </section>
+{% endif %}
