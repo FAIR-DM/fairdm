@@ -3,13 +3,19 @@
 import re
 
 from allauth.socialaccount.models import SocialAccount
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Value
 from django.db.models.functions import Replace
 from django.utils.translation import gettext_lazy as _
 
 from fairdm.core.abstract import AbstractIdentifier
-from fairdm.core.vocabularies import ISNI, ORCID, RESEARCHER_ID
+from fairdm.core.vocabularies import (
+    ISNI,
+    ORCID,
+    PERSON_IDENTIFIER_TYPES,
+    RESEARCHER_ID,
+)
 
 from ..models import ContributorIdentifier
 
@@ -141,6 +147,45 @@ class Identifying:
                     own.save(update_fields=["value"])
         except IntegrityError:
             return
+
+    def other_identifiers(self):
+        """Return the person's identifiers of the offered types.
+
+        Returns:
+            A queryset of the person's ``ContributorIdentifier`` rows whose type is
+            offered, in the order the types are offered.
+        """
+        return ContributorIdentifier.objects.filter(
+            related=self.person, type_id__in=PERSON_IDENTIFIER_TYPES
+        ).order_by("type_id")
+
+    def save_other_identifiers(self, rows):
+        """Leave the person holding exactly the given identifiers of the offered types.
+
+        An identifier of a type given is updated or created, and one of an offered
+        type not given is deleted, in one transaction. A type that is not offered is
+        never touched.
+
+        Args:
+            rows: ``(type, value)`` pairs, one for each type, with the value
+                already in the way it is stored.
+
+        Raises:
+            ValidationError: When another profile holds one of the values. Nothing
+                is saved.
+        """
+        given = dict(rows)
+        try:
+            with transaction.atomic():
+                self.other_identifiers().exclude(type_id__in=given).delete()
+                for type_, value in given.items():
+                    ContributorIdentifier.objects.update_or_create(
+                        related=self.person, type_id=type_, defaults={"value": value}
+                    )
+        except IntegrityError as error:
+            raise ValidationError(
+                _("Another profile in the portal already holds one of these.")
+            ) from error
 
     def unlink_orcid(self, account):
         """Take the iD of an unlinked ORCID account off the person's profile.

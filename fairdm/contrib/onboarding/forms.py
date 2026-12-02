@@ -13,6 +13,8 @@ from mvp_forms.widgets import CharactersLeftTextarea, ImageInput, PartialDateInp
 from fairdm.contrib.contributors.choices import OrganizationType
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
+from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
 
 MAX_OTHER_NAMES = 10
 MAX_LINKS = 3
@@ -351,6 +353,168 @@ def link_formset_class(count):
         max_num=max(MAX_LINKS, count),
         validate_max=True,
     )
+
+
+class IdentifierForm(forms.Form):
+    """One identifier besides ORCID: its type and its value.
+
+    A row with neither is ignored. A value is refused when it is not in the format
+    of its type, or when another contributor or organization holds it. The cleaned
+    value is the one that is stored.
+
+    Args:
+        *args: Passed to `Form`.
+        person: The person who gives the identifier. Their own identifiers do not
+            count as held by another.
+        **kwargs: Passed to `Form`.
+
+    Attributes:
+        person: The person who gives the identifier.
+        helper: The crispy helper, which draws no `form` tag.
+    """
+
+    type = forms.ChoiceField(
+        label=_("Type"),
+        required=False,
+        choices=[("", _("Choose a type"))]
+        + [
+            (type_, Identifying.FORMATS[type_]["label"])
+            for type_ in PERSON_IDENTIFIER_TYPES
+        ],
+    )
+    value = forms.CharField(
+        label=_("Identifier"),
+        required=False,
+        max_length=100,
+        widget=forms.TextInput(attrs={"spellcheck": "false", "autocomplete": "off"}),
+    )
+
+    def __init__(self, *args, person=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.person = person
+        self.helper = FormHelper()
+        self.helper.form_tag = False
+        self.helper.label_class = "sm:sr-only"
+
+    def clean(self):
+        """Refuse a half-filled row, a value in the wrong format or one already held.
+
+        Returns:
+            The cleaned data, with the value in the way it is stored.
+        """
+        cleaned = super().clean()
+        if self.errors.get("type") or cleaned.get("DELETE"):
+            return cleaned
+        type_, typed = cleaned.get("type"), (cleaned.get("value") or "").strip()
+        if not type_ and not typed:
+            return cleaned
+        if not type_:
+            self.add_error("type", _("Choose what kind of identifier this is."))
+            return cleaned
+        if not typed:
+            self.add_error("value", _("Enter the identifier, or remove this row."))
+            return cleaned
+        known = Identifying.FORMATS[type_]
+        stored = Identifying.normalise(type_, typed)
+        if stored is None:
+            self.add_error(
+                "value",
+                _("That is not in the %(label)s format, such as %(example)s.") % known,
+            )
+        elif Identifying.holder_of(type_, stored, exclude=self.person) is not None:
+            self.add_error(
+                "value",
+                _("Another profile in the portal already holds that %(label)s.")
+                % known,
+            )
+        else:
+            cleaned["value"] = stored
+        return cleaned
+
+
+class BaseIdentifierFormSet(BaseFormSet):
+    """The rows of a person's other identifiers, one at most of each type.
+
+    Args:
+        *args: Passed to `BaseFormSet`.
+        person: The person whose identifiers the rows are, passed to every row.
+        **kwargs: Passed to `BaseFormSet`.
+
+    Attributes:
+        person: The person whose identifiers the rows are.
+    """
+
+    def __init__(self, *args, person=None, **kwargs):
+        self.person = person
+        super().__init__(*args, **kwargs)
+
+    def get_form_kwargs(self, index):
+        """Pass the person to every row, the empty form included.
+
+        Args:
+            index: The position of the row, or None for the empty form.
+
+        Returns:
+            The keyword arguments of the row.
+        """
+        return {**super().get_form_kwargs(index), "person": self.person}
+
+    def clean(self):
+        """Refuse a second row of a type, on the second row."""
+        seen = set()
+        for form in self.forms:
+            data = getattr(form, "cleaned_data", {})
+            type_ = data.get("type")
+            if data.get("DELETE") or not type_ or not data.get("value"):
+                continue
+            if type_ in seen:
+                form.add_error(
+                    "type", _("You have already given an identifier of this type.")
+                )
+            seen.add(type_)
+
+    def rows(self):
+        """Return the type and stored value of every row that is kept and not empty.
+
+        Returns:
+            A list of ``(type, value)`` pairs. Call it on a valid formset.
+        """
+        return [
+            (data["type"], data["value"])
+            for data in (form.cleaned_data for form in self.forms)
+            if data.get("type") and data.get("value") and not data.get("DELETE")
+        ]
+
+
+IdentifierFormSet = formset_factory(
+    IdentifierForm,
+    formset=BaseIdentifierFormSet,
+    extra=0,
+    can_delete=True,
+    max_num=len(PERSON_IDENTIFIER_TYPES),
+    validate_max=True,
+)
+
+
+def identifier_formset(person, data=None):
+    """Return the rows of the person's other identifiers.
+
+    Args:
+        person: The person whose identifiers the rows are.
+        data: Posted data, or None for the rows as stored.
+
+    Returns:
+        A bound formset when data is given. Otherwise an unbound one with a row for
+        each ResearcherID and ISNI the person holds, or one empty row when there
+        are none.
+    """
+    if data is not None:
+        return IdentifierFormSet(data, prefix="ids", person=person)
+    held = [
+        {"type": row.type_id, "value": row.value}
+        for row in Identifying(person).other_identifiers()
+    ]
+    return IdentifierFormSet(prefix="ids", person=person, initial=held or [{}])
 
 
 class AffiliationDetailsForm(forms.Form):

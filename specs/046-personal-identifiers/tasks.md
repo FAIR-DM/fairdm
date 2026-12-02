@@ -61,11 +61,11 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 3
 
-- [ ] T007 [US2] Tests: `test_forms.py` for `IdentifierForm` and its formset (every refusal in
+- [x] T007 [US2] Tests: `test_forms.py` for `IdentifierForm` and its formset (every refusal in
   FR-012, formats and case in FR-013, the starting empty row, the add limit) and
   `save_other_identifiers` in `test_identifying.py`. They fail because the code does not exist.
   A row posted with the ORCID iD type is refused and nothing is saved.
-- [ ] T008 [US2] `IdentifierForm`, `BaseIdentifierFormSet`, `IdentifierFormSet`,
+- [x] T008 [US2] `IdentifierForm`, `BaseIdentifierFormSet`, `IdentifierFormSet`,
   `identifier_formset` and `Identifying.save_other_identifiers`. The tests go green.
 
 ### Group 4
