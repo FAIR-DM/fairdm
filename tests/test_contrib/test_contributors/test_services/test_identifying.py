@@ -2,6 +2,7 @@
 
 import pytest
 from allauth.socialaccount.models import SocialAccount
+from django.core.exceptions import ValidationError
 
 from fairdm.contrib.contributors.models import ContributorIdentifier
 from fairdm.contrib.contributors.services.identifying import Identifying
@@ -233,3 +234,66 @@ class TestUnlinkOrcid:
         Identifying(somebody).unlink_orcid(account)
 
         assert orcid_values(other) == [ORCID_ID]
+
+
+def held_by(person):
+    return dict(
+        ContributorIdentifier.objects.filter(related=person).values_list(
+            "type_id", "value"
+        )
+    )
+
+
+class TestSaveOtherIdentifiers:
+    def test_a_type_not_held_is_created(self, somebody):
+        Identifying(somebody).save_other_identifiers([(RESEARCHER_ID, "A-1234-2008")])
+
+        assert held_by(somebody) == {RESEARCHER_ID: "A-1234-2008"}
+
+    def test_a_type_held_takes_the_new_value(self, somebody):
+        hold(somebody, "A-1234-2008", RESEARCHER_ID)
+
+        Identifying(somebody).save_other_identifiers([(RESEARCHER_ID, "B-1234-2008")])
+
+        assert held_by(somebody) == {RESEARCHER_ID: "B-1234-2008"}
+        assert ContributorIdentifier.objects.filter(related=somebody).count() == 1
+
+    def test_an_offered_type_not_given_is_removed(self, somebody):
+        hold(somebody, "A-1234-2008", RESEARCHER_ID)
+        hold(somebody, "0000000123456789", ISNI)
+
+        Identifying(somebody).save_other_identifiers([(ISNI, "0000000123456789")])
+
+        assert held_by(somebody) == {ISNI: "0000000123456789"}
+
+    def test_no_rows_removes_every_offered_type(self, somebody):
+        hold(somebody, "A-1234-2008", RESEARCHER_ID)
+        hold(somebody, "0000000123456789", ISNI)
+
+        Identifying(somebody).save_other_identifiers([])
+
+        assert held_by(somebody) == {}
+
+    def test_a_type_that_is_not_offered_is_left_alone(self, somebody):
+        hold(somebody, ORCID_ID)
+
+        Identifying(somebody).save_other_identifiers(
+            [(RESEARCHER_ID, "A-1234-2008"), (ISNI, "0000000123456789")]
+        )
+
+        assert held_by(somebody) == {
+            ORCID: ORCID_ID,
+            RESEARCHER_ID: "A-1234-2008",
+            ISNI: "0000000123456789",
+        }
+
+    def test_a_value_another_holds_is_refused_and_nothing_changes(self, somebody):
+        hold(PersonFactory(), "B-1234-2008", RESEARCHER_ID)
+        hold(somebody, "0000000123456789", ISNI)
+
+        with pytest.raises(ValidationError):
+            Identifying(somebody).save_other_identifiers(
+                [(RESEARCHER_ID, "B-1234-2008"), (ISNI, "0000000123456780")]
+            )
+
+        assert held_by(somebody) == {ISNI: "0000000123456789"}

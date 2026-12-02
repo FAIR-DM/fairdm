@@ -6,12 +6,20 @@ from django.utils import timezone
 from fairdm.contrib.onboarding.forms import (
     AboutForm,
     AffiliationDetailsForm,
+    IdentifierForm,
+    IdentifierFormSet,
     LinkForm,
     NameForm,
     OtherNameFormSet,
+    identifier_formset,
     link_formset_class,
 )
-from fairdm.factories import PersonFactory
+from fairdm.core.vocabularies import ISNI, ORCID, RESEARCHER_ID
+from fairdm.factories import (
+    ContributorIdentifierFactory,
+    OrganizationFactory,
+    PersonFactory,
+)
 
 pytestmark = pytest.mark.django_db
 
@@ -320,3 +328,208 @@ class TestAffiliationDetailsFormFields:
 
         assert not form.is_valid()
         assert "department" in form.errors
+
+
+def identifier_data(rows, initial=0, prefix="ids"):
+    """Return posted identifier rows, each a (type, value) pair."""
+    data = {
+        f"{prefix}-TOTAL_FORMS": str(len(rows)),
+        f"{prefix}-INITIAL_FORMS": str(initial),
+    }
+    for i, (type_, value) in enumerate(rows):
+        data[f"{prefix}-{i}-type"] = type_
+        data[f"{prefix}-{i}-value"] = value
+    return data
+
+
+class TestIdentifierForm:
+    """One other identifier a person gives."""
+
+    @pytest.fixture
+    def person(self):
+        return PersonFactory()
+
+    def test_a_row_with_neither_type_nor_value_is_ignored(self, person):
+        form = IdentifierForm({"type": "", "value": ""}, person=person)
+
+        assert form.is_valid()
+
+    def test_the_types_offered_are_researcher_id_and_isni_never_orcid(self, person):
+        form = IdentifierForm(person=person)
+
+        offered = {value for value, _label in form.fields["type"].choices if value}
+        assert offered == {RESEARCHER_ID, ISNI}
+
+    def test_a_posted_orcid_type_is_refused_on_the_type(self, person):
+        form = IdentifierForm(
+            {"type": ORCID, "value": "0000-0002-1825-0097"}, person=person
+        )
+
+        assert not form.is_valid()
+        assert "type" in form.errors
+
+    def test_a_type_without_a_value_is_refused_on_the_value(self, person):
+        form = IdentifierForm({"type": ISNI, "value": ""}, person=person)
+
+        assert not form.is_valid()
+        assert "value" in form.errors
+
+    def test_a_value_without_a_type_is_refused_on_the_type(self, person):
+        form = IdentifierForm({"type": "", "value": "A-1234-2008"}, person=person)
+
+        assert not form.is_valid()
+        assert "type" in form.errors
+
+    @pytest.mark.parametrize(
+        ("type_", "value", "example"),
+        [
+            (RESEARCHER_ID, "A-123-2008", "A-1234-2008"),
+            (ISNI, "0000 0001 2345", "0000 0001 2345 6789"),
+        ],
+    )
+    def test_a_value_outside_its_format_is_refused_naming_the_example(
+        self, person, type_, value, example
+    ):
+        form = IdentifierForm({"type": type_, "value": value}, person=person)
+
+        assert not form.is_valid()
+        assert example in str(form.errors["value"])
+
+    @pytest.mark.parametrize(
+        ("type_", "typed", "stored"),
+        [
+            (RESEARCHER_ID, " a-1234-2008 ", "A-1234-2008"),
+            (ISNI, "0000 0001 2345 6789", "0000000123456789"),
+            (ISNI, "000000012345678x", "000000012345678X"),
+        ],
+    )
+    def test_a_value_is_cleaned_to_the_way_it_is_stored(
+        self, person, type_, typed, stored
+    ):
+        form = IdentifierForm({"type": type_, "value": typed}, person=person)
+
+        assert form.is_valid()
+        assert form.cleaned_data["value"] == stored
+
+    def test_what_was_typed_is_shown_again_when_the_row_is_refused(self, person):
+        form = IdentifierForm({"type": RESEARCHER_ID, "value": "a-12"}, person=person)
+
+        assert not form.is_valid()
+        assert form["value"].value() == "a-12"
+
+    def test_a_value_another_person_holds_is_refused_on_the_value(self, person):
+        ContributorIdentifierFactory(
+            related=PersonFactory(), type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        form = IdentifierForm(
+            {"type": RESEARCHER_ID, "value": "a-1234-2008"}, person=person
+        )
+
+        assert not form.is_valid()
+        assert "value" in form.errors
+
+    def test_a_value_an_organization_holds_is_refused_on_the_value(self, person):
+        ContributorIdentifierFactory(
+            related=OrganizationFactory(), type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        form = IdentifierForm(
+            {"type": RESEARCHER_ID, "value": "A-1234-2008"}, person=person
+        )
+
+        assert not form.is_valid()
+        assert "value" in form.errors
+
+    @pytest.mark.parametrize("held", ["0000000123456789", "0000 0001 2345 6789"])
+    @pytest.mark.parametrize("typed", ["0000000123456789", "0000 0001 2345 6789"])
+    def test_an_isni_another_holds_is_found_whichever_way_either_is_written(
+        self, person, held, typed
+    ):
+        ContributorIdentifierFactory(related=PersonFactory(), type=ISNI, value=held)
+
+        form = IdentifierForm({"type": ISNI, "value": typed}, person=person)
+
+        assert not form.is_valid()
+        assert "value" in form.errors
+
+    def test_the_persons_own_value_is_not_refused_as_held(self, person):
+        ContributorIdentifierFactory(
+            related=person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        form = IdentifierForm(
+            {"type": RESEARCHER_ID, "value": "A-1234-2008"}, person=person
+        )
+
+        assert form.is_valid()
+
+
+class TestIdentifierFormSet:
+    """The rows of a person's other identifiers."""
+
+    @pytest.fixture
+    def person(self):
+        return PersonFactory()
+
+    def test_a_person_with_none_starts_with_one_empty_row(self, person):
+        formset = identifier_formset(person)
+
+        assert len(formset.forms) == 1
+        assert formset.forms[0].initial == {}
+
+    def test_the_held_identifiers_are_the_rows_and_orcid_is_not(self, person):
+        ContributorIdentifierFactory(
+            related=person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+        ContributorIdentifierFactory(
+            related=person, type=ORCID, value="0000-0002-1825-0097"
+        )
+
+        formset = identifier_formset(person)
+
+        assert [form.initial for form in formset.forms] == [
+            {"type": RESEARCHER_ID, "value": "A-1234-2008"}
+        ]
+
+    def test_no_row_can_be_added_past_the_number_of_types(self, person):
+        rows = [(RESEARCHER_ID, "A-1234-2008"), (ISNI, "0000000123456789")]
+        assert identifier_formset(person, identifier_data(rows)).is_valid()
+
+        rows.append(("", ""))
+        assert not identifier_formset(person, identifier_data(rows)).is_valid()
+
+    def test_a_second_row_of_a_type_is_refused_on_the_second_row(self, person):
+        rows = [(RESEARCHER_ID, "A-1234-2008"), (RESEARCHER_ID, "B-1234-2008")]
+
+        formset = identifier_formset(person, identifier_data(rows))
+
+        assert not formset.is_valid()
+        assert not formset.forms[0].errors
+        assert formset.forms[1].errors
+
+    def test_rows_lists_the_kept_pairs_in_their_stored_form(self, person):
+        rows = [(RESEARCHER_ID, "a-1234-2008"), ("", ""), (ISNI, "0000 0001 2345 6789")]
+        data = identifier_data(rows)
+        data["ids-2-DELETE"] = "on"
+
+        formset = identifier_formset(person, data)
+
+        assert formset.is_valid()
+        assert formset.rows() == [(RESEARCHER_ID, "A-1234-2008")]
+
+    def test_a_row_deleted_does_not_count_as_a_second_of_its_type(self, person):
+        rows = [(RESEARCHER_ID, "A-1234-2008"), (RESEARCHER_ID, "B-1234-2008")]
+        data = identifier_data(rows)
+        data["ids-0-DELETE"] = "on"
+
+        formset = identifier_formset(person, data)
+
+        assert formset.is_valid()
+        assert formset.rows() == [(RESEARCHER_ID, "B-1234-2008")]
+
+    def test_the_empty_form_knows_the_person(self, person):
+        assert identifier_formset(person).empty_form.person == person
+
+    def test_the_formset_allows_one_row_for_each_type(self):
+        assert IdentifierFormSet.max_num == 2
