@@ -1,14 +1,21 @@
 """Tests for the setting-up record and the rules the manager holds."""
 
+from datetime import timedelta
+
 import pytest
 from allauth.account.signals import user_signed_up
 from django.utils import timezone
 
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.onboarding import models
-from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.steps import STEPS, Step
-from fairdm.factories import OnboardingFactory, PersonFactory
+from fairdm.factories import (
+    InvitationFactory,
+    OnboardingFactory,
+    PersonFactory,
+    ProfileClaimFactory,
+)
 
 pytestmark = pytest.mark.django_db
 
@@ -201,3 +208,92 @@ class TestRouteOfJoining:
         )
 
         assert person.onboarding.route == Onboarding.Route.ORCID
+
+
+class TestClaimAndInvitationFactories:
+    """The two factories build rows the models accept."""
+
+    def test_a_claim_is_valid_and_waits(self, profile_claim):
+        profile_claim.full_clean()
+
+        assert profile_claim.status == ProfileClaim.Status.PENDING
+        assert profile_claim.profile is not None
+
+    def test_an_invitation_is_valid_and_unanswered(self, invitation):
+        invitation.full_clean()
+
+        assert invitation.answer == ""
+        assert invitation.reviewed is False
+
+
+class TestProfileClaimWaiting:
+    """``ProfileClaim.objects.waiting()`` lists the claims nobody has decided."""
+
+    def test_a_pending_claim_is_waiting(self, profile_claim):
+        assert list(ProfileClaim.objects.waiting()) == [profile_claim]
+
+    @pytest.mark.parametrize(
+        "status", [ProfileClaim.Status.APPROVED, ProfileClaim.Status.DECLINED]
+    )
+    def test_a_decided_claim_is_not_waiting(self, status):
+        ProfileClaimFactory(status=status)
+
+        assert not ProfileClaim.objects.waiting().exists()
+
+    def test_the_oldest_comes_first(self):
+        newer = ProfileClaimFactory()
+        older = ProfileClaimFactory()
+        ProfileClaim.objects.filter(pk=older.pk).update(
+            created=timezone.now() - timedelta(days=2)
+        )
+
+        assert list(ProfileClaim.objects.waiting()) == [older, newer]
+
+    def test_the_people_are_fetched_with_the_claims(
+        self, profile_claim, django_assert_num_queries
+    ):
+        claims = list(ProfileClaim.objects.waiting())
+
+        with django_assert_num_queries(0):
+            claims[0].claimant.name
+            claims[0].profile.name
+
+
+class TestInvitationWaiting:
+    """``Invitation.objects.waiting()`` lists answers a community manager has not seen."""
+
+    @pytest.mark.parametrize(
+        "answer", [Invitation.Answer.NOT_ME, Invitation.Answer.OBJECTED]
+    )
+    def test_an_answer_that_needs_a_look_is_waiting(self, answer):
+        waiting = InvitationFactory(answer=answer)
+
+        assert list(Invitation.objects.waiting()) == [waiting]
+
+    @pytest.mark.parametrize("answer", [Invitation.Answer.JOINED, ""])
+    def test_an_answer_that_set_up_an_account_or_none_is_not_waiting(self, answer):
+        InvitationFactory(answer=answer)
+
+        assert not Invitation.objects.waiting().exists()
+
+    def test_a_reviewed_answer_is_not_waiting(self):
+        InvitationFactory(answer=Invitation.Answer.OBJECTED, reviewed=True)
+
+        assert not Invitation.objects.waiting().exists()
+
+    def test_the_oldest_comes_first(self):
+        newer = InvitationFactory(answer=Invitation.Answer.NOT_ME)
+        older = InvitationFactory(answer=Invitation.Answer.NOT_ME)
+        Invitation.objects.filter(pk=older.pk).update(
+            created=timezone.now() - timedelta(days=2)
+        )
+
+        assert list(Invitation.objects.waiting()) == [older, newer]
+
+    def test_the_people_are_fetched_with_the_answers(self, django_assert_num_queries):
+        InvitationFactory(answer=Invitation.Answer.NOT_ME)
+        answers = list(Invitation.objects.waiting())
+
+        with django_assert_num_queries(0):
+            answers[0].profile.name
+            answers[0].invited_by

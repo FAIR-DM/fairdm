@@ -47,6 +47,7 @@ from .managers import (
     AffiliationManager,
     ContributionManager,
     OrganizationQuerySet,
+    OrganizationRequestManager,
     UserManager,
 )
 from .profiles import language_names, link_host
@@ -1492,6 +1493,8 @@ class OrganizationRequest(models.Model):
         blank=True,
         help_text=_("What the person who decided adds for the person who asked."),
     )
+
+    objects = OrganizationRequestManager()
 
     class Meta:
         verbose_name = _("organization request")

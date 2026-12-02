@@ -339,3 +339,23 @@ class ContributionQuerySet(OrderedModelQuerySet):
 
 class ContributionManager(OrderedModelManager.from_queryset(ContributionQuerySet)):
     """Manager for the Contribution model, with the ordered-model methods and the ``ContributionQuerySet`` filters."""
+
+
+class OrganizationRequestManager(models.Manager):
+    """Queries about requests to manage an organization."""
+
+    def waiting_for(self, decider):
+        """Return the requests that wait for one kind of decider, the oldest first.
+
+        Args:
+            decider: Who decides, a value of ``OrganizationRequest.GoesTo``.
+
+        Returns:
+            A queryset of pending requests with the person and the organization
+            fetched.
+        """
+        return (
+            self.filter(status="pending", goes_to=decider)
+            .select_related("person", "organization")
+            .order_by("added")
+        )
