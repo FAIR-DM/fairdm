@@ -26,9 +26,9 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 2
 
-- [ ] T003 [US1] Tests: `test_managing.py` for `route_for`, `take_control` (every route, the existing affiliation raised with its end date cleared so `is_managed_by()` is true afterwards, a second waiting request, a person who already manages it, an ended
+- [x] T003 [US1] Tests: `test_managing.py` for `route_for`, `take_control` (every route, the existing affiliation raised with its end date cleared so `is_managed_by()` is true afterwards, a second waiting request, a person who already manages it, an ended
   manager) and `waiting_for`.
-- [ ] T004 [US1] `fairdm/contrib/contributors/services/managing.py` with `ManagingRefused`, `Managing`,
+- [x] T004 [US1] `fairdm/contrib/contributors/services/managing.py` with `ManagingRefused`, `Managing`,
   `route_for`, `take_control` and `waiting_for`.
 
 ## Phase 3: User Story 2 — An organization's managers look after its people (P1)

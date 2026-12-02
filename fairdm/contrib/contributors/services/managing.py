@@ -1,0 +1,226 @@
+"""The one place who manages an organization is decided."""
+
+from typing import NamedTuple
+
+from django.db import IntegrityError, transaction
+from django.utils import timezone
+from django.utils.translation import gettext as _
+
+from ..models import Affiliation, Organization, OrganizationRequest
+from .affiliating import Affiliating
+
+Type = Affiliation.MembershipType
+Goes = OrganizationRequest.GoesTo
+Evidence = OrganizationRequest.Evidence
+Status = OrganizationRequest.Status
+
+
+class ManagingRefused(Exception):
+    """Signal that a change to who manages an organization is not allowed.
+
+    The message is the sentence the person reads, in their language, so a page shows it
+    as it is.
+    """
+
+
+class Route(NamedTuple):
+    """Where a person's wish to manage an organization goes.
+
+    Attributes:
+        kind: ``manager`` when the person already manages it, ``managers`` when its
+            managers decide, ``domain`` when the person's address at its domain makes
+            them the owner, ``community`` when a community manager decides.
+        email: The person's verified address at the organization's domains, or None.
+            With ``managers`` it is evidence only and never decides.
+        managers: The organization's current owner and administrator affiliations.
+    """
+
+    kind: str
+    email: str | None
+    managers: object
+
+
+class Waiting(NamedTuple):
+    """What waits for an organization's managers to decide.
+
+    Attributes:
+        affiliations: The current pending affiliations, oldest first.
+        requests: The waiting requests that go to the managers, oldest first.
+    """
+
+    affiliations: object
+    requests: object
+
+    @property
+    def count(self):
+        """Return how many people wait, the affiliations and requests together."""
+        return len(self.affiliations) + len(self.requests)
+
+
+class Managing:
+    """Decide who manages one organization.
+
+    Every method that writes locks the organization's row first and reads the route
+    again inside the transaction, so two people acting together get one answer.
+
+    Args:
+        organization: The organization.
+        by: The person acting, none when nobody acts.
+
+    Attributes:
+        organization: The organization.
+        by: The person acting.
+    """
+
+    def __init__(self, organization, by=None):
+        self.organization = organization
+        self.by = by
+
+    def route_for(self, person):
+        """Say where the person's wish to manage the organization goes.
+
+        The order is: the person already manages it, there are managers, the person
+        has a verified address at its domains, and otherwise the community.
+
+        Args:
+            person: The person who wants to manage it.
+
+        Returns:
+            A ``Route``.
+        """
+        managers = self.organization.affiliations.managers().select_related("person")
+        email = Affiliating(person).confirmed_email_at(self.organization)
+        if any(affiliation.person_id == person.pk for affiliation in managers):
+            kind = "manager"
+        elif managers:
+            kind = "managers"
+        elif email:
+            kind = "domain"
+        else:
+            kind = "community"
+        return Route(kind, email, managers)
+
+    def has_waiting_request(self, person):
+        """Say whether the person has a request to manage the organization waiting.
+
+        Args:
+            person: The person.
+
+        Returns:
+            True when one is waiting.
+        """
+        return OrganizationRequest.objects.filter(
+            person=person, organization=self.organization, status=Status.PENDING
+        ).exists()
+
+    def take_control(self, person, position="", note=""):
+        """Follow the route: make the person owner or record a waiting request.
+
+        On the ``domain`` route the person becomes the owner, an existing affiliation
+        of any type or state being raised, and the request is recorded as approved by
+        their address. On the others a waiting request is recorded and no affiliation
+        changes.
+
+        Args:
+            person: The person who wants to manage the organization.
+            position: Their role at the organization.
+            note: What they add for whoever decides.
+
+        Returns:
+            The recorded request.
+
+        Raises:
+            ManagingRefused: The person already manages it or has a request waiting.
+                Nothing is saved.
+        """
+        try:
+            with transaction.atomic():
+                self.lock()
+                route = self.route_for(person)
+                if route.kind == "manager":
+                    raise ManagingRefused(
+                        _("You already manage %(organization)s.")
+                        % {"organization": self.organization}
+                    )
+                if self.has_waiting_request(person):
+                    raise ManagingRefused(
+                        _(
+                            "You already have a request to manage %(organization)s "
+                            "waiting."
+                        )
+                        % {"organization": self.organization}
+                    )
+                request = OrganizationRequest(
+                    person=person,
+                    organization=self.organization,
+                    evidence=Evidence.EMAIL_DOMAIN if route.email else Evidence.WORD,
+                    evidence_detail=route.email or "",
+                    goes_to=Goes(route.kind),
+                    position=position,
+                    note=note,
+                )
+                if route.kind == "domain":
+                    self.raise_affiliation(person, Type.OWNER)
+                    request.status = Status.APPROVED
+                    request.decided_by = person
+                    request.decided = timezone.now()
+                request.save()
+                return request
+        except IntegrityError as error:
+            raise ManagingRefused(
+                _("You already have a request to manage %(organization)s waiting.")
+                % {"organization": self.organization}
+            ) from error
+
+    def people_waiting(self):
+        """Return what waits for the organization's managers.
+
+        Returns:
+            A ``Waiting`` of the current pending affiliations and the waiting requests
+            that go to the managers, each oldest first, with a ``count``.
+        """
+        affiliations = (
+            self.organization.affiliations.current()
+            .filter(type=Type.PENDING)
+            .select_related("person")
+            .order_by("pk")
+        )
+        requests = (
+            self.organization.manage_requests.filter(
+                status=Status.PENDING, goes_to=Goes.MANAGERS
+            )
+            .select_related("person")
+            .order_by("created", "pk")
+        )
+        return Waiting(list(affiliations), list(requests))
+
+    def lock(self):
+        """Lock the organization's row until the surrounding transaction ends.
+
+        Call it inside ``transaction.atomic()``.
+        """
+        Organization.objects.select_for_update(of=("self",)).get(
+            pk=self.organization.pk
+        )
+
+    def raise_affiliation(self, person, kind):
+        """Give the person an affiliation of at least the type, current.
+
+        An existing affiliation, of any type or state, has its end date cleared and
+        keeps the higher of its type and ``kind``. Otherwise one is made.
+
+        Args:
+            person: The person.
+            kind: The type to give, from ``Affiliation.MembershipType``.
+
+        Returns:
+            The affiliation.
+        """
+        affiliation, made = Affiliation.objects.get_or_create(
+            person=person, organization=self.organization, defaults={"type": kind}
+        )
+        if not made:
+            affiliation.end_date = None
+            affiliation.type = max(affiliation.type, kind)
+            affiliation.save()
+        return affiliation

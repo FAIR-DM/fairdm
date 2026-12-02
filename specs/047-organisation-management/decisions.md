@@ -154,3 +154,18 @@ built before the pages that lead to it. Django's `URLField` already adds `https:
 ours does.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D18. The people the managers wait for is `people_waiting()`
+
+**Chosen.** `Managing.people_waiting()` returns the current pending affiliations and the waiting
+requests that go to managers, oldest first, as a named result with a `count`, in place of the
+`waiting_for(managers)` the plan sketches. The route's `managers` come from
+`AffiliationQuerySet.managers()`, and the waiting request check is the public
+`has_waiting_request(person)`, so a test can show that the database constraint is a refusal too.
+
+**Why.** The managers are the organization's own, so the method takes no argument, and the people
+page needs the one result for its list and its count.
+
+**Revisit if.** The people page needs the waiting people for a different set of managers.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
