@@ -96,3 +96,4 @@ public name, no test of text content or design preferences, translatable strings
 - [x] T026 [US1] Ending an ended affiliation is refused, a too-long name is refused in place, the ROR lookups count against the search limit, and one initials rule serves the step.
 - [x] T027 [US1] The step says when ROR cannot be searched, and the two reference pages are accurate.
 - [x] T028 [US1] The browser test for setting up a profile goes through the where-you-work step.
+- [x] T029 [US1] The confirm page's line for no organization reads "Not affiliated with an organization".
