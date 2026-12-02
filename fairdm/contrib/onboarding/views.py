@@ -757,8 +757,10 @@ class ProfilesStepView(StepView):
             messages.info(
                 request,
                 ngettext(
-                    "A community manager will check that profile and tell you by email.",
-                    "A community manager will check these profiles and tell you by email.",
+                    "A community manager will check that profile "
+                    "and tell you by email.",
+                    "A community manager will check these profiles "
+                    "and tell you by email.",
                     asked,
                 ),
             )

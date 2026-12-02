@@ -2771,7 +2771,9 @@ class TestProfilesStepJoins:
 
         response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
 
-        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
         assert messages == [
             ("success", "1 profile joined to yours. Its credits are now yours.")
         ]
@@ -2784,12 +2786,17 @@ class TestProfilesStepJoins:
         )
         pks = [
             str(credited_profile("Someone", name, email=email).pk)
-            for name, email in (("Else", confirmed_email), ("Other", "lena@example.com"))
+            for name, email in (
+                ("Else", confirmed_email),
+                ("Other", "lena@example.com"),
+            )
         ]
 
         response = client.post(reverse(PROFILES_URL), {"profiles": pks})
 
-        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
         assert messages == [
             ("success", "2 profiles joined to yours. Their credits are now yours.")
         ]
@@ -2801,7 +2808,9 @@ class TestProfilesStepJoins:
 
         response = client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
 
-        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
         assert messages == [
             (
                 "info",
@@ -2819,7 +2828,9 @@ class TestProfilesStepJoins:
 
         response = client.post(reverse(PROFILES_URL), {"profiles": pks})
 
-        messages = [(m.level_tag, m.message) for m in get_messages(response.wsgi_request)]
+        messages = [
+            (m.level_tag, m.message) for m in get_messages(response.wsgi_request)
+        ]
         assert messages == [
             (
                 "info",
