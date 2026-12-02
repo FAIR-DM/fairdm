@@ -124,7 +124,7 @@ The rows are drawn with the `c-onboarding.person-row` component: a `person` for 
 
 Repeated rows are drawn with `c-onboarding.organization-row`: an `organization` for the avatar and name, an optional `href` that makes the name a link, a `meta` slot for the line of facts and an `actions` slot.
 
-`organization_results(person, query, here, parent=False)` in `fairdm.contrib.onboarding.picker` builds the context of the picker's results: the person's own organizations, the portal's matches and the registry's. `registry_id_of(organization)` in `organization_views` returns the organization's registry ID, or an empty string when it holds none.
+`organization_results(person, query, here, parent=False)` in `fairdm.contrib.onboarding.picker` builds the context of the picker's results: the person's own organizations, the portal's matches and the registry's. `registry_id_of(organization)` in `organization_views` returns the organization's registry ID, or `None` when it holds none.
 
 ## Adding an organization
 
