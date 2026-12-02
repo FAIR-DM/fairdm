@@ -98,6 +98,6 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 6
 
-- [ ] T017 [US3] The browser test for setting up a profile goes through the new step.
+- [x] T017 [US3] The browser test for setting up a profile goes through the new step.
 - [ ] T018 [US3] The delivered screens match the prototype's look where a reader sees a
   difference.

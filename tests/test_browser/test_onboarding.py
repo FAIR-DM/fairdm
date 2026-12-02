@@ -10,6 +10,7 @@ from django.urls import reverse
 from playwright.sync_api import expect
 
 from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.core.vocabularies import RESEARCHER_ID
 from fairdm.factories import PersonFactory
 from tests.conftest import requires_browser, wait_until_still
 
@@ -62,10 +63,26 @@ class TestSettingUpAProfile:
         assert nameless_person.alternative_names == ["Lena Meyer"]
 
         page.get_by_role("button", name=re.compile("^I'm not affiliated")).click()
+        expect(page).to_have_url(live_server.url + reverse("onboarding:identifiers"))
+
+        expect(page.locator("#orcid")).to_be_visible()
+        identifiers = page.locator("form#identifiers")
+        id_rows = identifiers.locator('[x-data^="mvpFormsetRow"]').locator(
+            "visible=true"
+        )
+        expect(id_rows).to_have_count(1)
+        identifiers.get_by_role("button", name=re.compile("^Add")).click()
+        expect(id_rows).to_have_count(2)
+        id_rows.last.locator('select[name$="-type"]').select_option(RESEARCHER_ID)
+        id_rows.last.locator('input[name$="-value"]').fill("A-1234-2008")
+        identifiers.locator('button[name="action"][value="continue"]').click()
         expect(page).to_have_url(live_server.url + reverse("onboarding:about"))
 
         page.get_by_role("button", name=re.compile("^Skip")).click()
         expect(page).to_have_url(live_server.url + reverse("onboarding:confirm"))
+        listed = page.locator("[data-identifiers-row] [data-identifier]")
+        expect(listed).to_have_count(1)
+        expect(listed).to_contain_text("A-1234-2008")
         page.locator("form.ob-actions").get_by_role("button").last.click()
 
         expect(page).to_have_url(live_server.url + "/")
