@@ -27,6 +27,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.NameStepView
     :summary:
     ```
+* - {py:obj}`AffiliationsStepView <fairdm.contrib.onboarding.views.AffiliationsStepView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView
+    :summary:
+    ```
 * - {py:obj}`AboutStepView <fairdm.contrib.onboarding.views.AboutStepView>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AboutStepView
     :summary:
@@ -55,6 +59,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.LINKS_PREFIX
     :summary:
     ```
+* - {py:obj}`AFFILIATIONS_KEY <fairdm.contrib.onboarding.views.AFFILIATIONS_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AFFILIATIONS_KEY
+    :summary:
+    ```
 * - {py:obj}`ABOUT_KEY <fairdm.contrib.onboarding.views.ABOUT_KEY>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ABOUT_KEY
     :summary:
@@ -67,8 +75,8 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.RETURN_PARAM
     :summary:
     ```
-* - {py:obj}`RETURN_VALUE <fairdm.contrib.onboarding.views.RETURN_VALUE>`
-  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.RETURN_VALUE
+* - {py:obj}`RETURN_VALUES <fairdm.contrib.onboarding.views.RETURN_VALUES>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.RETURN_VALUES
     :summary:
     ```
 ````
@@ -91,6 +99,16 @@
    'links'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.LINKS_PREFIX
+```
+
+````
+
+````{py:data} AFFILIATIONS_KEY
+:canonical: fairdm.contrib.onboarding.views.AFFILIATIONS_KEY
+:value: >
+   'affiliations'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AFFILIATIONS_KEY
 ```
 
 ````
@@ -125,12 +143,12 @@
 
 ````
 
-````{py:data} RETURN_VALUE
-:canonical: fairdm.contrib.onboarding.views.RETURN_VALUE
+````{py:data} RETURN_VALUES
+:canonical: fairdm.contrib.onboarding.views.RETURN_VALUES
 :value: >
-   'confirm'
+   ('confirm', 'profile')
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.views.RETURN_VALUE
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.RETURN_VALUES
 ```
 
 ````
@@ -203,10 +221,10 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.
 
 ````
 
-````{py:method} returns_to_confirm()
-:canonical: fairdm.contrib.onboarding.views.StepView.returns_to_confirm
+````{py:method} return_value()
+:canonical: fairdm.contrib.onboarding.views.StepView.return_value
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.views.StepView.returns_to_confirm
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.StepView.return_value
 ```
 
 ````
@@ -315,6 +333,228 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
 :canonical: fairdm.contrib.onboarding.views.NameStepView.post
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.NameStepView.post
+```
+
+````
+
+`````
+
+`````{py:class} AffiliationsStepView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView
+
+Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.__init__
+```
+
+````{py:attribute} step_key
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.step_key
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.step_key
+```
+
+````
+
+````{py:attribute} needs_name
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.needs_name
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.needs_name
+```
+
+````
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.template_name
+:value: >
+   'onboarding/welcome/affiliations.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.template_name
+```
+
+````
+
+````{py:attribute} results_template
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.results_template
+:value: >
+   'cotton/contributor/tab/affiliation_results.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.results_template
+```
+
+````
+
+````{py:attribute} search_template
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.search_template
+:value: >
+   'cotton/onboarding/affiliation_search.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.search_template
+```
+
+````
+
+````{py:attribute} details_template
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.details_template
+:value: >
+   'cotton/onboarding/affiliation_details.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.details_template
+```
+
+````
+
+````{py:attribute} changes
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.changes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.changes
+```
+
+````
+
+````{py:method} next_url()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.next_url
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.next_url
+```
+
+````
+
+````{py:method} here()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.here
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.here
+```
+
+````
+
+````{py:method} picker_context()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.picker_context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.picker_context
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.get_context_data
+```
+
+````
+
+````{py:method} listed()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.listed
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.listed
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.get
+```
+
+````
+
+````{py:method} retry()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.retry
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.retry
+```
+
+````
+
+````{py:method} ror_record(identifier)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.ror_record
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.ror_record
+```
+
+````
+
+````{py:method} pick(data)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.pick
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.pick
+```
+
+````
+
+````{py:method} form_for(data=None, *, new_org, initial=None)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.form_for
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.form_for
+```
+
+````
+
+````{py:method} details(data, form=None)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.details
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.details
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.post
+```
+
+````
+
+````{py:method} change(verb, pk)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.change
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.change
+```
+
+````
+
+````{py:method} answer_independent()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.answer_independent
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.answer_independent
+```
+
+````
+
+````{py:method} go_on()
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.go_on
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.go_on
+```
+
+````
+
+````{py:method} add(data)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.add
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.add
+```
+
+````
+
+````{py:method} affiliate(form, organization, record, name)
+:canonical: fairdm.contrib.onboarding.views.AffiliationsStepView.affiliate
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.AffiliationsStepView.affiliate
 ```
 
 ````

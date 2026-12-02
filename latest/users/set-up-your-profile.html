@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="users/set-up-your-profile.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, confirming your profile, and leavin..." />
-<meta name="description" content="This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, confirming your profile, and leavin..." />
+<meta property="og:description" content="This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, about you, confirming your pro..." />
+<meta name="description" content="This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, about you, confirming your pro..." />
 
     <title>How to set up your profile &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -289,6 +289,14 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#give-your-name">Give your name</a></li>
+<li><a class="daisy-toc-link reference internal" href="#say-where-you-work">Say where you work</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#add-an-organization">Add an organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#change-an-organization">Change an organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-an-organization-waits">When an organization waits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#work-at-no-organization">Work at no organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#come-back-to-the-step">Come back to the step</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#say-something-about-you">Say something about you</a></li>
 <li><a class="daisy-toc-link reference internal" href="#confirm-your-profile">Confirm your profile</a></li>
 <li><a class="daisy-toc-link reference internal" href="#finish-later">Finish later</a></li>
@@ -302,7 +310,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="how-to-set-up-your-profile">
 <h1>How to set up your profile<a class="headerlink" aria-label="Link to this heading: How to set up your profile" href="#how-to-set-up-your-profile" title="Link to this heading">¶</a></h1>
-<p>This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.</p>
+<p>This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You must be signed in. The steps open at <code class="docutils literal notranslate"><span class="pre">/welcome/</span></code>, which takes you to the first step you have not done.</p>
@@ -320,6 +328,49 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Given names are required, and so is a family name unless you ticked <strong>I have only one name</strong>. A field left empty is marked with the reason beside it, and nothing is stored until the step is complete. Everything you typed is still there.</p>
 <p>When you open the step again, it shows what you stored. Each other name is split at its last space into a given name and a family name.</p>
 </section>
+<section id="say-where-you-work">
+<h2>Say where you work<a class="headerlink" aria-label="Link to this heading: Say where you work" href="#say-where-you-work" title="Link to this heading">¶</a></h2>
+<p>Your organizations go into your credits with their ROR ID, so a reader can tell which institution the work came from. The step is headed <strong>Where do you work?</strong>, and it opens once you have given your name.</p>
+<section id="add-an-organization">
+<h3>Add an organization<a class="headerlink" aria-label="Link to this heading: Add an organization" href="#add-an-organization" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Under <strong>Find your organization</strong>, type part of its name. The list narrows as you type.</p></li>
+<li><p>Pick the organization from the list. It comes from one of four places:</p>
+<ul class="simple">
+<li><p><strong>Your ORCID record.</strong> If you have linked an ORCID iD, the organizations on it are listed first, and picking one starts the details with its dates and department.</p></li>
+<li><p><strong>The portal.</strong> Organizations the portal already holds.</p></li>
+<li><p><strong>ROR.</strong> After three characters, the Research Organization Registry is searched too. An organization the portal does not hold is marked <strong>New</strong>, and picking it adds it to the portal.</p></li>
+<li><p><strong>Its name.</strong> If nothing matches, the name you typed is offered as a new organization. You are asked for its type and city.</p></li>
+</ul>
+</li>
+<li><p>Fill in the details. <strong>Department or group</strong> says where in the organization you work. <strong>Since</strong> and <strong>Until</strong> take a year, or a year and month, or a full date, and may not be in the future. Leave <strong>Until</strong> empty if you still work there. Tick <strong>Make it my primary organization</strong> to make it the one that stands first. Your first organization is primary without ticking.</p></li>
+<li><p>Select <strong>Add</strong>. The organization is listed under <strong>Your organizations</strong>, and <strong>Add another</strong> adds more.</p></li>
+</ol>
+<p>You cannot add an organization twice. A problem with the details is marked beside the field, and what you typed is still there.</p>
+</section>
+<section id="change-an-organization">
+<h3>Change an organization<a class="headerlink" aria-label="Link to this heading: Change an organization" href="#change-an-organization" title="Link to this heading">¶</a></h3>
+<p>Each organization has a menu.</p>
+<ul class="simple">
+<li><p><strong>Make it my main one</strong> makes it the primary organization.</p></li>
+<li><p><strong>I no longer work here</strong> records the current year as <strong>Until</strong> and leaves it listed as ended. Ending your primary organization leaves you with no primary one.</p></li>
+<li><p><strong>Remove</strong> takes it out of your list. The organization stays in the portal.</p></li>
+</ul>
+<p>You cannot end or remove an organization you own, which is the case for an organization you added yourself that nobody has taken over. Hand it to someone else first.</p>
+</section>
+<section id="when-an-organization-waits">
+<h3>When an organization waits<a class="headerlink" aria-label="Link to this heading: When an organization waits" href="#when-an-organization-waits" title="Link to this heading">¶</a></h3>
+<p>An organization is confirmed at once when you have a verified email address at one of its domains, or when nobody else looks after it. Otherwise it is listed under your organizations, but it does not appear on your public profile or in credits until one of the organization’s owners or administrators confirms you. You see these organizations on your own pages, and nobody else does.</p>
+</section>
+<section id="work-at-no-organization">
+<h3>Work at no organization<a class="headerlink" aria-label="Link to this heading: Work at no organization" href="#work-at-no-organization" title="Link to this heading">¶</a></h3>
+<p>When your list is empty, select <strong>I’m not affiliated with an organisation</strong>. The step is then done. You cannot select <strong>Continue</strong> with neither an organization nor that answer. Adding an organization later clears the answer.</p>
+</section>
+<section id="come-back-to-the-step">
+<h3>Come back to the step<a class="headerlink" aria-label="Link to this heading: Come back to the step" href="#come-back-to-the-step" title="Link to this heading">¶</a></h3>
+<p>Open your own editing page. The notice at the top says where your organizations are managed and links to the step. Selecting <strong>Continue</strong> there returns you to your editing page. Once you have confirmed your profile, the step always returns you there.</p>
+</section>
+</section>
 <section id="say-something-about-you">
 <h2>Say something about you<a class="headerlink" aria-label="Link to this heading: Say something about you" href="#say-something-about-you" title="Link to this heading">¶</a></h2>
 <p>This step is not required. You can skip it and come back to it later.</p>
@@ -330,11 +381,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Select <strong>Continue</strong>.</p></li>
 </ol>
 <p>Links must be secure. An address that starts with <code class="docutils literal notranslate"><span class="pre">http://</span></code>, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with <code class="docutils literal notranslate"><span class="pre">http://</span></code> earlier, it shows in full, and you change it to <code class="docutils literal notranslate"><span class="pre">https://</span></code> before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.</p>
-<p>Select <strong>Skip for now</strong> to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. <strong>Back</strong> returns you to your name. Select <strong>Continue</strong> or <strong>Skip for now</strong> to go on to confirming.</p>
+<p>Select <strong>Skip for now</strong> to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. <strong>Back</strong> returns you to where you work. Select <strong>Continue</strong> or <strong>Skip for now</strong> to go on to confirming.</p>
 </section>
 <section id="confirm-your-profile">
 <h2>Confirm your profile<a class="headerlink" aria-label="Link to this heading: Confirm your profile" href="#confirm-your-profile" title="Link to this heading">¶</a></h2>
-<p>The last step shows what everyone sees on your profile: your name, your other names, the lines about you and your links. A part you left empty shows a dash.</p>
+<p>The last step shows what everyone sees on your profile: your name, your other names, where you work, the lines about you and your links. Where you work lists your current organizations, with your primary one marked when you have more than one. A part you left empty shows a dash.</p>
 <ol class="arabic simple">
 <li><p>Check each part.</p></li>
 <li><p>To change one, select <strong>Change</strong> beside it. The step opens, and when you save it or skip it you come straight back to this step.</p></li>
@@ -385,6 +436,14 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#give-your-name">Give your name</a></li>
+<li><a class="daisy-toc-link reference internal" href="#say-where-you-work">Say where you work</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#add-an-organization">Add an organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#change-an-organization">Change an organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-an-organization-waits">When an organization waits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#work-at-no-organization">Work at no organization</a></li>
+<li><a class="daisy-toc-link reference internal" href="#come-back-to-the-step">Come back to the step</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#say-something-about-you">Say something about you</a></li>
 <li><a class="daisy-toc-link reference internal" href="#confirm-your-profile">Confirm your profile</a></li>
 <li><a class="daisy-toc-link reference internal" href="#finish-later">Finish later</a></li>

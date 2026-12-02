@@ -1099,6 +1099,16 @@ Bases: {py:obj}`fairdm.db.models.IntegerChoices`
 
 ````
 
+````{py:attribute} department
+:canonical: fairdm.contrib.contributors.models.Affiliation.department
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Affiliation.department
+```
+
+````
+
 `````{py:class} Meta
 :canonical: fairdm.contrib.contributors.models.Affiliation.Meta
 
@@ -1301,6 +1311,14 @@ Bases: {py:obj}`fairdm.contrib.contributors.models.Contributor`
    'PointField(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.models.Organization.location
+```
+
+````
+
+````{py:method} domains()
+:canonical: fairdm.contrib.contributors.models.Organization.domains
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Organization.domains
 ```
 
 ````

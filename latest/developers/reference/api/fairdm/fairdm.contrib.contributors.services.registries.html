@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../configuration.html">Configuration</a></li>
@@ -415,6 +416,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.profile"><code class="docutils literal notranslate"><span class="pre">Orcid.profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.AFFILIATION_SECTIONS"><code class="docutils literal notranslate"><span class="pre">Orcid.AFFILIATION_SECTIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.affiliations"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.date_of"><code class="docutils literal notranslate"><span class="pre">Orcid.date_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.ror_for"><code class="docutils literal notranslate"><span class="pre">Orcid.ror_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.affiliations_from"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations_from()</span></code></a></li>
 </ul>
@@ -427,6 +429,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.results_from"><code class="docutils literal notranslate"><span class="pre">Ror.results_from()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.record_of"><code class="docutils literal notranslate"><span class="pre">Ror.record_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.fetch"><code class="docutils literal notranslate"><span class="pre">Ror.fetch()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.data"><code class="docutils literal notranslate"><span class="pre">Ror.data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.whole_record"><code class="docutils literal notranslate"><span class="pre">Ror.whole_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.known"><code class="docutils literal notranslate"><span class="pre">Ror.known()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.profile"><code class="docutils literal notranslate"><span class="pre">Ror.profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.EXTERNAL_IDS"><code class="docutils literal notranslate"><span class="pre">Ror.EXTERNAL_IDS</span></code></a></li>
@@ -840,7 +844,20 @@ orcid_id: The bare ORCID iD.</p>
 <p>Returns:
 One dictionary per organization, current ones first, then the most recently
 ended: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> (its ROR ID, or an empty string when none could be
-found) and <code class="docutils literal notranslate"><span class="pre">current</span></code>. Empty when ORCID could not be reached.</p>
+found), <code class="docutils literal notranslate"><span class="pre">current</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial date strings, <code class="docutils literal notranslate"><span class="pre">YYYY</span></code>,
+<code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>, empty when ORCID gives none) and
+<code class="docutils literal notranslate"><span class="pre">department</span></code>. Empty when ORCID could not be reached.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Orcid.date_of">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">date_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">date</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: date_of" href="#fairdm.contrib.contributors.services.registries.Orcid.date_of" title="Link to this definition">¶</a></dt>
+<dd><p>Write an ORCID date as a partial date string.</p>
+<p>Args:
+date: ORCID’s <code class="docutils literal notranslate"><span class="pre">year</span></code>, <code class="docutils literal notranslate"><span class="pre">month</span></code> and <code class="docutils literal notranslate"><span class="pre">day</span></code> values, or None.</p>
+<p>Returns:
+<code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code> as precisely as ORCID gives it, an
+empty string when it gives no year.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -862,7 +879,8 @@ body: The decoded answer.</p>
 <p>Returns:
 One dictionary per entry: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> of the
 identifier ORCID gives (<code class="docutils literal notranslate"><span class="pre">ror</span></code> holds the bare ROR ID itself when that is
-the source), <code class="docutils literal notranslate"><span class="pre">current</span></code>, the <code class="docutils literal notranslate"><span class="pre">year</span></code> it ended and the section’s <code class="docutils literal notranslate"><span class="pre">rank</span></code>.</p>
+the source), <code class="docutils literal notranslate"><span class="pre">current</span></code>, the <code class="docutils literal notranslate"><span class="pre">year</span></code> it ended, the section’s <code class="docutils literal notranslate"><span class="pre">rank</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">department</span></code> (see :meth:<code class="docutils literal notranslate"><span class="pre">affiliations</span></code>).</p>
 </dd></dl>
 
 </dd></dl>
@@ -872,8 +890,8 @@ the source), <code class="docutils literal notranslate"><span class="pre">curren
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ror</span></span><a class="headerlink" aria-label="Link to this definition: Ror" href="#fairdm.contrib.contributors.services.registries.Ror" title="Link to this definition">¶</a></dt>
 <dd><p>Search ROR for organizations, fetch one record, and make a profile from it.</p>
 <p>A record is a dictionary with <code class="docutils literal notranslate"><span class="pre">id</span></code> (the ROR address), <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the address
-without its scheme), <code class="docutils literal notranslate"><span class="pre">name</span></code> (ROR’s display name) and <code class="docutils literal notranslate"><span class="pre">detail</span></code> (its kind and
-where it is).</p>
+without its scheme), <code class="docutils literal notranslate"><span class="pre">name</span></code> (ROR’s display name), <code class="docutils literal notranslate"><span class="pre">detail</span></code> (its kind and
+where it is) and <code class="docutils literal notranslate"><span class="pre">domains</span></code> (the internet domains ROR lists, in lower case).</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Ror.SEARCH">
 <span class="sig-name descname"><span class="pre">SEARCH</span></span><a class="headerlink" aria-label="Link to this definition: SEARCH" href="#fairdm.contrib.contributors.services.registries.Ror.SEARCH" title="Link to this definition">¶</a></dt>
@@ -947,6 +965,34 @@ RegistryUnavailable: ROR could not be asked or answered badly.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Ror.data">
+<span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: data" href="#fairdm.contrib.contributors.services.registries.Ror.data" title="Link to this definition">¶</a></dt>
+<dd><p>Fetch one organization’s record as ROR gives it.</p>
+<p>An identifier that is not in the form of a ROR ID is refused before any request
+is made. The answer is kept like every other, so <code class="docutils literal notranslate"><span class="pre">fetch</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> for one
+ID ask ROR once.</p>
+<p>Args:
+identifier: The bare ROR ID, or its address.</p>
+<p>Returns:
+The decoded record, whatever its status, or None when the identifier is
+malformed or ROR has no such record.</p>
+<p>Raises:
+RegistryUnavailable: ROR could not be asked or answered badly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Ror.whole_record">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">whole_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: whole_record" href="#fairdm.contrib.contributors.services.registries.Ror.whole_record" title="Link to this definition">¶</a></dt>
+<dd><p>Accept an answer as the record, refusing one that is not an object.</p>
+<p>Args:
+body: The decoded answer.</p>
+<p>Returns:
+The answer.</p>
+<p>Raises:
+TypeError: The answer is not an object, so <code class="docutils literal notranslate"><span class="pre">ask</span></code> reports it unreadable.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Ror.known">
 <span class="sig-name descname"><span class="pre">known</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: known" href="#fairdm.contrib.contributors.services.registries.Ror.known" title="Link to this definition">¶</a></dt>
 <dd><p>Find the organization the portal already holds under the record’s ROR ID.</p>
@@ -960,11 +1006,15 @@ The organization, or None.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.registries.Ror.profile">
 <span class="sig-name descname"><span class="pre">profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: profile" href="#fairdm.contrib.contributors.services.registries.Ror.profile" title="Link to this definition">¶</a></dt>
 <dd><p>Return the organization the portal holds under the ID, or make one.</p>
-<p>An organization made here has the name and the ID.</p>
+<p>A new organization is made from ROR’s whole record, so it has its display name,
+other names and acronyms, place, links, ROR ID and the record itself.</p>
 <p>Args:
 record: A record from <code class="docutils literal notranslate"><span class="pre">search</span></code> or <code class="docutils literal notranslate"><span class="pre">fetch</span></code>.</p>
 <p>Returns:
 The organization.</p>
+<p>Raises:
+RegistryUnavailable: The organization is not held and ROR could not be asked
+for its record.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1060,6 +1110,7 @@ RegistryUnavailable: ROR could not be asked or answered badly.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.profile"><code class="docutils literal notranslate"><span class="pre">Orcid.profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.AFFILIATION_SECTIONS"><code class="docutils literal notranslate"><span class="pre">Orcid.AFFILIATION_SECTIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.affiliations"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.date_of"><code class="docutils literal notranslate"><span class="pre">Orcid.date_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.ror_for"><code class="docutils literal notranslate"><span class="pre">Orcid.ror_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Orcid.affiliations_from"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations_from()</span></code></a></li>
 </ul>
@@ -1072,6 +1123,8 @@ RegistryUnavailable: ROR could not be asked or answered badly.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.results_from"><code class="docutils literal notranslate"><span class="pre">Ror.results_from()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.record_of"><code class="docutils literal notranslate"><span class="pre">Ror.record_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.fetch"><code class="docutils literal notranslate"><span class="pre">Ror.fetch()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.data"><code class="docutils literal notranslate"><span class="pre">Ror.data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.whole_record"><code class="docutils literal notranslate"><span class="pre">Ror.whole_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.known"><code class="docutils literal notranslate"><span class="pre">Ror.known()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.profile"><code class="docutils literal notranslate"><span class="pre">Ror.profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.registries.Ror.EXTERNAL_IDS"><code class="docutils literal notranslate"><span class="pre">Ror.EXTERNAL_IDS</span></code></a></li>

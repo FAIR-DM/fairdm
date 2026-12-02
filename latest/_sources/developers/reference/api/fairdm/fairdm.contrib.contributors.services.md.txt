@@ -17,5 +17,6 @@ fairdm.contrib.contributors.services.matching
 fairdm.contrib.contributors.services.registries
 fairdm.contrib.contributors.services.crediting
 fairdm.contrib.contributors.services.claiming
+fairdm.contrib.contributors.services.affiliating
 fairdm.contrib.contributors.services.merge
 ```

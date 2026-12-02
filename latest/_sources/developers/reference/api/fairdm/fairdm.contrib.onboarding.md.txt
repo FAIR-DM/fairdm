@@ -18,6 +18,7 @@ fairdm.contrib.onboarding.signals
 fairdm.contrib.onboarding.urls
 fairdm.contrib.onboarding.middleware
 fairdm.contrib.onboarding.steps
+fairdm.contrib.onboarding.picker
 fairdm.contrib.onboarding.views
 fairdm.contrib.onboarding.apps
 fairdm.contrib.onboarding.forms

@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../configuration.html">Configuration</a></li>
@@ -405,6 +406,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.current"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.current()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.past"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.past()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.owners"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.owners()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.managers"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.managers()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationManager"><code class="docutils literal notranslate"><span class="pre">AffiliationManager</span></code></a></li>
@@ -639,6 +641,17 @@ type OWNER. An ended OWNER affiliation confers no ownership.</p>
 Current affiliations with type OWNER.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.managers.AffiliationQuerySet.managers">
+<span class="sig-name descname"><span class="pre">managers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: managers" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.managers" title="Link to this definition">¶</a></dt>
+<dd><p>Filter to the current affiliations that can manage the organization.</p>
+<p>These are the current owners (see :meth:<code class="docutils literal notranslate"><span class="pre">owners</span></code>) and the current
+administrators. A caller that asks who could vouch for a person leaves that
+person out.</p>
+<p>Returns:
+Current affiliations of type OWNER or ADMIN.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -777,6 +790,7 @@ Contributions whose contributor is an <code class="docutils literal notranslate"
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.current"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.current()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.past"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.past()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.owners"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.owners()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationQuerySet.managers"><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.managers()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.managers.AffiliationManager"><code class="docutils literal notranslate"><span class="pre">AffiliationManager</span></code></a></li>

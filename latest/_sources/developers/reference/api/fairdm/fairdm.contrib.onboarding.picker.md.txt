@@ -1,0 +1,150 @@
+# {py:mod}`fairdm.contrib.onboarding.picker`
+
+```{py:module} fairdm.contrib.onboarding.picker
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AffiliationPicker <fairdm.contrib.onboarding.picker.AffiliationPicker>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`affiliation_results <fairdm.contrib.onboarding.picker.affiliation_results>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.affiliation_results
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ROR_MIN_CHARACTERS <fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS
+    :summary:
+    ```
+* - {py:obj}`ROR_ADDRESS <fairdm.contrib.onboarding.picker.ROR_ADDRESS>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_ADDRESS
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} ROR_MIN_CHARACTERS
+:canonical: fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS
+:value: >
+   3
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS
+```
+
+````
+
+````{py:data} ROR_ADDRESS
+:canonical: fairdm.contrib.onboarding.picker.ROR_ADDRESS
+:value: >
+   'https://ror.org/{}'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_ADDRESS
+```
+
+````
+
+`````{py:class} AffiliationPicker(person, query, here)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.__init__
+```
+
+````{py:method} address(**picked)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.address
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.address
+```
+
+````
+
+````{py:method} held_rors(organizations)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.held_rors
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.held_rors
+```
+
+````
+
+````{py:method} who(entry)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.who
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.who
+```
+
+````
+
+````{py:method} orcid_rows()
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.orcid_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.orcid_rows
+```
+
+````
+
+````{py:method} portal_rows(orcid)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.portal_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.portal_rows
+```
+
+````
+
+````{py:method} ror_rows(orcid)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.ror_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.ror_rows
+```
+
+````
+
+````{py:method} context()
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.context
+```
+
+````
+
+`````
+
+````{py:function} affiliation_results(person, query, here)
+:canonical: fairdm.contrib.onboarding.picker.affiliation_results
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.affiliation_results
+```
+````

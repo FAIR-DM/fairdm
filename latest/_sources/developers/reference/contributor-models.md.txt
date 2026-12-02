@@ -179,6 +179,7 @@ An anonymous visitor, a superuser and the holder of any other portal role get no
 | `from_ror(ror)` | `Organization` | Creates or updates an organization from a ROR record through `RORTransform.update_or_create`. A new ROR identifier queues its own sync after the transaction commits |
 | `get_memberships()` | Queryset | The organization's affiliations with `person` loaded |
 | `get_current_memberships()` | `list` of `Affiliation` | Verified affiliations with no end date, the owner first, then administrators, then members, each group by name |
+| `domains()` | `list` of `str` | The internet domains ROR lists for the organization, in lower case, read from `synced_data["domains"]`. An organization with a ROR identifier and no stored record asks ROR once and keeps the record; when ROR cannot be asked it returns `[]` and stores nothing. Only an organization with no ROR identifier takes its parent's domains |
 | `owner()` | `Person` or `None` | The person with a current owner affiliation |
 | `has_member(user)` | `bool` | Whether the user has a current affiliation of member or above. A visitor is never a member |
 | `is_managed_by(user)` | `bool` | Whether the user has a current affiliation of administrator or owner. A portal role does not count |
@@ -228,6 +229,7 @@ A stored django-guardian grant of this permission is never consulted. Setting `e
 | `is_primary` | `BooleanField` | `False` | Whether this is the person's primary affiliation | `True` or `False` |
 | `start_date` | `PartialDateField` | `None` | When the affiliation began | A year, a year and month, or a full date, as in [Model fields](model-fields.md) |
 | `end_date` | `PartialDateField` | `None` | When it ended. Empty means current | As `start_date` |
+| `department` | `CharField(max_length=255)` | `""` | The department or group, for this organization only | Text, may be empty |
 
 `Affiliation.MembershipType` has four values. Each includes the rights of the ones before it, so they compare as integers.
 
@@ -255,6 +257,7 @@ Two database constraints apply:
 | `past()` | Queryset | Affiliations with an end date |
 | `primary()` | `Affiliation` or `None` | The affiliation marked primary. Cannot be chained further |
 | `owners()` | Queryset | Current affiliations of type `OWNER`. The one definition of ownership |
+| `managers()` | Queryset | Current affiliations of type `OWNER` or `ADMIN`. Leave out one person with `.exclude(person=...)` to ask who else could vouch for them |
 
 ## Contribution
 

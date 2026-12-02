@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../configuration.html">Configuration</a></li>
@@ -503,6 +504,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.is_primary"><code class="docutils literal notranslate"><span class="pre">Affiliation.is_primary</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.start_date"><code class="docutils literal notranslate"><span class="pre">Affiliation.start_date</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.end_date"><code class="docutils literal notranslate"><span class="pre">Affiliation.end_date</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.department"><code class="docutils literal notranslate"><span class="pre">Affiliation.department</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta.verbose_name_plural</span></code></a></li>
@@ -528,6 +530,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.city"><code class="docutils literal notranslate"><span class="pre">Organization.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lon"><code class="docutils literal notranslate"><span class="pre">Organization.lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.Meta"><code class="docutils literal notranslate"><span class="pre">Organization.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -1535,7 +1538,8 @@ organization: The organisation.
 type: The verification state and role, from 0 to 3.
 is_primary: Whether this is the person’s primary affiliation for citation.
 start_date: When the affiliation began, with variable precision.
-end_date: When it ended. Null means it is still active.</p>
+end_date: When it ended. Null means it is still active.
+department: The department or group within the organization, free text.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Affiliation.objects">
@@ -1615,6 +1619,12 @@ end_date: When it ended. Null means it is still active.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Affiliation.end_date">
 <span class="sig-name descname"><span class="pre">end_date</span></span><a class="headerlink" aria-label="Link to this definition: end_date" href="#fairdm.contrib.contributors.models.Affiliation.end_date" title="Link to this definition">¶</a></dt>
 <dd><p>‘PartialDateField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Affiliation.department">
+<span class="sig-name descname"><span class="pre">department</span></span><a class="headerlink" aria-label="Link to this definition: department" href="#fairdm.contrib.contributors.models.Affiliation.department" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
 </dd></dl>
 
 <dl class="py class">
@@ -1752,6 +1762,20 @@ location: The point where the organisation is, in WGS 84.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Organization.location">
 <span class="sig-name descname"><span class="pre">location</span></span><a class="headerlink" aria-label="Link to this definition: location" href="#fairdm.contrib.contributors.models.Organization.location" title="Link to this definition">¶</a></dt>
 <dd><p>‘PointField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Organization.domains">
+<span class="sig-name descname"><span class="pre">domains</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: domains" href="#fairdm.contrib.contributors.models.Organization.domains" title="Link to this definition">¶</a></dt>
+<dd><p>Return the internet domains whose email addresses belong to the organization.</p>
+<p>The domains are ROR’s, read from the stored record. An organization that holds
+a ROR ID and has no stored record asks ROR once and keeps the record. When ROR
+cannot be asked, no domains are returned and nothing is stored. Only an
+organization that holds no ROR ID takes its parent’s domains: a part of a
+larger body shares its addresses, while a ROR ID whose record lists none has
+none.</p>
+<p>Returns:
+The domains in lower case, an empty list when there are none.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -2557,6 +2581,7 @@ details: Extra structured details.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.is_primary"><code class="docutils literal notranslate"><span class="pre">Affiliation.is_primary</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.start_date"><code class="docutils literal notranslate"><span class="pre">Affiliation.start_date</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.end_date"><code class="docutils literal notranslate"><span class="pre">Affiliation.end_date</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.department"><code class="docutils literal notranslate"><span class="pre">Affiliation.department</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Affiliation.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Affiliation.Meta.verbose_name_plural</span></code></a></li>
@@ -2582,6 +2607,7 @@ details: Extra structured details.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.city"><code class="docutils literal notranslate"><span class="pre">Organization.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.lon"><code class="docutils literal notranslate"><span class="pre">Organization.lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.Meta"><code class="docutils literal notranslate"><span class="pre">Organization.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

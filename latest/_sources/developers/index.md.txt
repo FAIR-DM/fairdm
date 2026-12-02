@@ -93,6 +93,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 
 ## Reference
 
+- [Affiliating](reference/affiliating.md)
 - [Base views](reference/base-views.md)
 - [Components](reference/components.md)
 - [Configuration](reference/configuration.md)
@@ -238,6 +239,7 @@ how-to/write-a-custom-form-or-filter-for-a-measurement-type
 :hidden:
 :caption: Reference
 
+reference/affiliating
 reference/base-views
 reference/components
 reference/configuration

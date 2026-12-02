@@ -321,7 +321,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Adding a match makes a profile from the registry’s record as the portal fetched it, or as it fetched it within the last five minutes.</p>
 <ul class="simple">
 <li><p>A person made this way has the name and the ORCID iD, is active, and has no email address, an unusable password and no account. That is a ghost. Anyone who later signs in with that ORCID iD claims the profile. See <a class="reference internal" href="../../explanation/how-a-profile-is-claimed.html"><span class="std std-doc">How a profile is claimed</span></a>.</p></li>
-<li><p>An organization made this way has its name and its ROR ID.</p></li>
+<li><p>An organization made this way has what ROR’s record gives: its name, its other names and acronyms (so a search by any of them finds it), its city and country, its links, its ROR ID and the record itself, including the internet domains ROR lists for it.</p></li>
 <li><p>A person entered by hand is made the same way, without the identifier. The page does not ask for an address, so such a person cannot be reached by email until they claim the profile.</p></li>
 </ul>
 <p>The identifier is saved on the profile, and saving it queues the usual background sync with the registry. That sync fills in the rest of the profile and needs a worker. Without a worker the profile keeps the name and the identifier. The account states are described in <a class="reference internal" href="../../explanation/how-contributor-accounts-and-credits-work.html"><span class="std std-doc">How contributor accounts and credits work</span></a>.</p>

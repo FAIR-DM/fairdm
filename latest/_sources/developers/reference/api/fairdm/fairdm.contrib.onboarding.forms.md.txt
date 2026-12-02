@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.BaseLinkFormSet
     :summary:
     ```
+* - {py:obj}`AffiliationDetailsForm <fairdm.contrib.onboarding.forms.AffiliationDetailsForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -414,3 +418,87 @@ Bases: {py:obj}`django.forms.BaseFormSet`
 ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.link_formset_class
 ```
 ````
+
+`````{py:class} AffiliationDetailsForm(*args, new_org=False, first=False, **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.__init__
+```
+
+````{py:attribute} type
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type
+```
+
+````
+
+````{py:attribute} city
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city
+```
+
+````
+
+````{py:attribute} department
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department
+```
+
+````
+
+````{py:attribute} start
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start
+:value: >
+   'PartialDateField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start
+```
+
+````
+
+````{py:attribute} end
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end
+:value: >
+   'PartialDateField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end
+```
+
+````
+
+````{py:attribute} main
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main
+```
+
+````
+
+````{py:method} clean()
+:canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean
+```
+
+````
+
+`````

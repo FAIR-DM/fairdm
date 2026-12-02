@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="configuration.html">Configuration</a></li>
@@ -379,6 +380,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#onboarding">Onboarding</a></li>
 <li><a class="daisy-toc-link reference internal" href="#views-and-forms">Views and forms</a></li>
 <li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware">OnboardingMiddleware</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
 </ul>
 </nav>
           </details>
@@ -455,7 +457,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p>2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">affiliations</span></code></p></td>
 <td><p>Where you work</p></td>
-<td><p>The organisations feature</p></td>
+<td><p>This app</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">identifiers</span></code></p></td>
@@ -480,7 +482,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">STEPS</span></code> holds only the steps whose views are installed. It holds <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">about</span></code> and <code class="docutils literal notranslate"><span class="pre">confirm</span></code>, so the frame shows three steps and <code class="docutils literal notranslate"><span class="pre">confirm</span></code> is step 3. <code class="docutils literal notranslate"><span class="pre">confirm</span></code> is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its <code class="docutils literal notranslate"><span class="pre">Step</span></code> to the tuple at its place in this order, so the steps it sits between keep their order and every later step’s number moves up by one. The <code class="docutils literal notranslate"><span class="pre">url_name</span></code> of each listed step must reverse, because the run of steps links to every one of them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">STEPS</span></code> holds only the steps whose views are installed. It holds <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">affiliations</span></code>, <code class="docutils literal notranslate"><span class="pre">about</span></code> and <code class="docutils literal notranslate"><span class="pre">confirm</span></code>, so the frame shows four steps and <code class="docutils literal notranslate"><span class="pre">confirm</span></code> is step 4. <code class="docutils literal notranslate"><span class="pre">confirm</span></code> is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its <code class="docutils literal notranslate"><span class="pre">Step</span></code> to the tuple at its place in this order, so the steps it sits between keep their order and every later step’s number moves up by one. The <code class="docutils literal notranslate"><span class="pre">url_name</span></code> of each listed step must reverse, because the run of steps links to every one of them.</p>
 </section>
 <section id="onboarding">
 <h2>Onboarding<a class="headerlink" aria-label="Link to this heading: Onboarding" href="#onboarding" title="Link to this heading">¶</a></h2>
@@ -512,6 +514,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">single_name</span></code></p></td>
 <td><p>The person said they have only one name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent</span></code></p></td>
+<td><p>The person said they work at no organization. Adding an organization or continuing with one clears it</p></td>
 </tr>
 </tbody>
 </table>
@@ -567,7 +572,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StepView</span></code></p></td>
-<td><p>The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step’s number, the address of Back, the query the form posts to and the address the step goes on to. <code class="docutils literal notranslate"><span class="pre">next_url()</span></code> is the confirm step when the step was opened with <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, otherwise the next step in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>, and the confirm step after the last</p></td>
+<td><p>The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step’s number, the address of Back, the query the form posts to and the address the step goes on to. <code class="docutils literal notranslate"><span class="pre">next_url()</span></code> is the person’s editing page when the step was opened with <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, the confirm step when it was opened with <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, otherwise the next step in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>, and the confirm step after the last</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/welcome/</span></code>. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done, which is the confirm step once every other step is done</p></td>
@@ -575,26 +580,32 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NameStepView</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/welcome/name/</span></code>. Shows <code class="docutils literal notranslate"><span class="pre">NameForm</span></code> and the other names, and stores them on the person</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/about-you/</span></code>. Shows <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code> and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with <code class="docutils literal notranslate"><span class="pre">action=skip</span></code> stores nothing, records the step as skipped and goes on. Back goes to the name step</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/where-you-work/</span></code>. Opens only for a person with a name. A GET draws the organization picker. <code class="docutils literal notranslate"><span class="pre">stage=results</span></code>, <code class="docutils literal notranslate"><span class="pre">stage=search</span></code> and <code class="docutils literal notranslate"><span class="pre">stage=details</span></code> return the picker’s parts alone for htmx, the last for the organization picked by <code class="docutils literal notranslate"><span class="pre">org</span></code> (a portal organization’s ID), <code class="docutils literal notranslate"><span class="pre">ror</span></code> (a ROR ID, always fetched from ROR) or <code class="docutils literal notranslate"><span class="pre">org_name</span></code> (a new organization), with <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">department</span></code> starting the form. A POST with <code class="docutils literal notranslate"><span class="pre">action=add</span></code> validates <code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code> and makes the affiliation through <code class="docutils literal notranslate"><span class="pre">Affiliating</span></code>, then sends htmx back to the step. A refused form is returned with what was entered. Each ROR fetch counts against the person’s search limit. A ROR pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. A new organization’s name longer than an <code class="docutils literal notranslate"><span class="pre">Organization</span></code> name allows is refused in place. A POST with <code class="docutils literal notranslate"><span class="pre">action=continue</span></code> records the step and goes on, and <code class="docutils literal notranslate"><span class="pre">action=independent</span></code> records that the person works at no organization (<code class="docutils literal notranslate"><span class="pre">Onboarding.independent</span></code>) and goes on. A POST with <code class="docutils literal notranslate"><span class="pre">action=primary</span></code>, <code class="docutils literal notranslate"><span class="pre">ended</span></code> or <code class="docutils literal notranslate"><span class="pre">remove</span></code> changes one listed affiliation through <code class="docutils literal notranslate"><span class="pre">Affiliating</span></code>. Continue with neither an affiliation nor <code class="docutils literal notranslate"><span class="pre">independent</span></code> returns the page with status 400. For a person who has confirmed, the step goes on to the editing page. Back goes to the name step. The service is described in <a class="reference internal" href="affiliating.html"><span class="std std-doc">Affiliating</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/confirm/</span></code>. Shows the public name, the other names, the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records <code class="docutils literal notranslate"><span class="pre">completed</span></code> once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/about-you/</span></code>. Shows <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code> and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with <code class="docutils literal notranslate"><span class="pre">action=skip</span></code> stores nothing, records the step as skipped and goes on. Back goes to the where you work step</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/confirm/</span></code>. Shows the public name, the other names, the person’s current organizations (the primary one marked when there is more than one, <code class="docutils literal notranslate"><span class="pre">organizations</span></code> in the context, and a line for <code class="docutils literal notranslate"><span class="pre">independent</span></code>), the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records <code class="docutils literal notranslate"><span class="pre">completed</span></code> once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/welcome/later/</span></code>, POST only. Goes home with a message for a person who has a name, otherwise back to the name step</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NameForm</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NameForm</span></code></p></td>
 <td><p>A given name, a family name, a checkbox for having one name only, and the public name</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></p></td>
 <td><p>One other name as a given name and a family name</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></p></td>
 <td><p>The rows of <code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code>, built on <code class="docutils literal notranslate"><span class="pre">BaseOtherNameFormSet</span></code>, which fills the rows from the stored other names and joins each pair back into the stored string. It allows ten rows and refuses a post of more</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">join_names(given,</span> <span class="pre">family)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">join_names(given,</span> <span class="pre">family)</span></code></p></td>
 <td><p>The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></p></td>
+<td><p>The details of one place the person works: department, Since and Until (partial dates that may not be in the future, Until not before Since at each date’s precision) and whether it is the primary organization, which is left out for a person with no current affiliation. An organization added by name also asks its type and city</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></p></td>
 <td><p>A model form on <code class="docutils literal notranslate"><span class="pre">Person</span></code> with the profile image and the biography (up to 1500 characters)</p></td>
@@ -612,10 +623,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The number of link rows offered, 3</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code></p></td>
-<td><p>The query parameter that sends a person back to the confirm step, <code class="docutils literal notranslate"><span class="pre">next</span></code></p></td>
+<td><p>The query parameter that sends a person back to where they came from, <code class="docutils literal notranslate"><span class="pre">next</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RETURN_VALUE</span></code></p></td>
-<td><p>The one value of <code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code> that is followed, <code class="docutils literal notranslate"><span class="pre">confirm</span></code>. Any other value, including an address, is ignored. The step’s form posts to <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, so the way back survives a refused form and Skip</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RETURN_VALUES</span></code></p></td>
+<td><p>The values of <code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code> that are followed: <code class="docutils literal notranslate"><span class="pre">confirm</span></code>, the confirm step, and <code class="docutils literal notranslate"><span class="pre">profile</span></code>, the person’s editing page. Each is compared with the query and never used as an address, so any other value, including an address, is ignored. The step’s form posts to the same query, and so does Back, so the way back survives a refused form and Skip</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code></p></td>
 <td><p>The key of the confirm step, <code class="docutils literal notranslate"><span class="pre">confirm</span></code></p></td>
@@ -623,7 +634,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">StepView.returns_to_confirm()</span></code> says whether the step was opened from the confirm step, and <code class="docutils literal notranslate"><span class="pre">StepView.return_query()</span></code> returns the query string the form posts to, empty when it was not.</p>
+<p><code class="docutils literal notranslate"><span class="pre">StepView.return_value()</span></code> returns <code class="docutils literal notranslate"><span class="pre">confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">profile</span></code> when the step was opened from there, else None, and <code class="docutils literal notranslate"><span class="pre">StepView.return_query()</span></code> returns the query string the form posts to, empty when there is none.</p>
 </section>
 <section id="onboardingmiddleware">
 <h2>OnboardingMiddleware<a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware" href="#onboardingmiddleware" title="Link to this heading">¶</a></h2>
@@ -671,6 +682,46 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">NAME_URL</span></code> is the URL name the middleware redirects to, <code class="docutils literal notranslate"><span class="pre">onboarding:name</span></code>.</p>
 </section>
+<section id="the-organization-picker">
+<h2>The organization picker<a class="headerlink" aria-label="Link to this heading: The organization picker" href="#the-organization-picker" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.picker</span></code> builds what the picker on the “Where you work” step lists. <code class="docutils literal notranslate"><span class="pre">affiliation_results(person,</span> <span class="pre">query,</span> <span class="pre">here)</span></code> returns the context of the Contributors tab’s <code class="docutils literal notranslate"><span class="pre">affiliation_results.html</span></code> component for one person and one search. <code class="docutils literal notranslate"><span class="pre">here</span></code> is the step’s address with a query in it, which each row’s address extends.</p>
+<p><code class="docutils literal notranslate"><span class="pre">AffiliationPicker(person,</span> <span class="pre">query,</span> <span class="pre">here)</span></code> is the class behind it, and <code class="docutils literal notranslate"><span class="pre">context()</span></code> returns the same dictionary.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">query</span></code></p></td>
+<td><p>What was typed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orcid</span></code></p></td>
+<td><p>The organizations on the person’s ORCID record that they do not have, narrowed by the query, each with its dates and department in its address. An entry with no ROR ID leads to the portal organization of that name when there is one, and is added by name otherwise. Empty when the person has no valid ORCID iD</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orcid_label</span></code></p></td>
+<td><p>The heading of the ORCID group</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">others</span></code></p></td>
+<td><p>The portal’s organizations the person does not have, as <code class="docutils literal notranslate"><span class="pre">(organization,</span> <span class="pre">address)</span></code>, narrowed by name and other names</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ror</span></code></p></td>
+<td><p>The active organizations ROR finds that the portal does not hold under their ROR ID, each marked New. Only when three or more characters were typed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ror_unavailable</span></code></p></td>
+<td><p>True when ROR could not be asked, or the person reached the search limit. The results show a line saying so, and the rest of the context is still there</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pick_icon</span></code></p></td>
+<td><p>The icon at the end of each row, <code class="docutils literal notranslate"><span class="pre">plus</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">new_row</span></code></p></td>
+<td><p>The typed name offered as a new organization, when no listed organization carries it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pick.html</span></code> takes an optional <code class="docutils literal notranslate"><span class="pre">icon</span></code>, and <code class="docutils literal notranslate"><span class="pre">affiliation_results.html</span></code> takes the optional <code class="docutils literal notranslate"><span class="pre">orcid_label</span></code>, <code class="docutils literal notranslate"><span class="pre">pick_icon</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> and <code class="docutils literal notranslate"><span class="pre">ror_unavailable</span></code>. The Contributors tab passes none of them and draws as before.</p>
+</section>
 </section>
 
 
@@ -699,6 +750,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#onboarding">Onboarding</a></li>
 <li><a class="daisy-toc-link reference internal" href="#views-and-forms">Views and forms</a></li>
 <li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware">OnboardingMiddleware</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
 </ul>
 
 </nav></div>

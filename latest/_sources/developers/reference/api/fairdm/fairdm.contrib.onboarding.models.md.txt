@@ -231,6 +231,16 @@ Bases: {py:obj}`django.db.models.TextChoices`
 
 ````
 
+````{py:attribute} independent
+:canonical: fairdm.contrib.onboarding.models.Onboarding.independent
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding.independent
+```
+
+````
+
 ````{py:attribute} objects
 :canonical: fairdm.contrib.onboarding.models.Onboarding.objects
 :value: >

@@ -233,6 +233,14 @@ Bases: {py:obj}`django.db.models.QuerySet`
 
 ````
 
+````{py:method} managers()
+:canonical: fairdm.contrib.contributors.managers.AffiliationQuerySet.managers
+
+```{autodoc2-docstring} fairdm.contrib.contributors.managers.AffiliationQuerySet.managers
+```
+
+````
+
 `````
 
 ````{py:class} AffiliationManager

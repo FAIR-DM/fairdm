@@ -371,6 +371,15 @@ Bases: {py:obj}`fairdm.contrib.contributors.services.registries.RegistryUnavaila
 
 ````
 
+````{py:method} date_of(date)
+:canonical: fairdm.contrib.contributors.services.registries.Orcid.date_of
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.registries.Orcid.date_of
+```
+
+````
+
 ````{py:method} ror_for(source, value)
 :canonical: fairdm.contrib.contributors.services.registries.Orcid.ror_for
 :staticmethod:
@@ -452,6 +461,23 @@ Bases: {py:obj}`fairdm.contrib.contributors.services.registries.RegistryUnavaila
 :canonical: fairdm.contrib.contributors.services.registries.Ror.fetch
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.registries.Ror.fetch
+```
+
+````
+
+````{py:method} data(identifier)
+:canonical: fairdm.contrib.contributors.services.registries.Ror.data
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.registries.Ror.data
+```
+
+````
+
+````{py:method} whole_record(body)
+:canonical: fairdm.contrib.contributors.services.registries.Ror.whole_record
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.registries.Ror.whole_record
 ```
 
 ````

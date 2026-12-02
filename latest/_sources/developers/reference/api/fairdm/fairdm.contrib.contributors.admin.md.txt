@@ -363,7 +363,7 @@ Bases: {py:obj}`django.contrib.admin.StackedInline`
 ````{py:attribute} fields
 :canonical: fairdm.contrib.contributors.admin.AffiliationInline.fields
 :value: >
-   [('organization', 'type', 'is_primary')]
+   [('organization', 'type', 'is_primary'), 'department']
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.AffiliationInline.fields
 ```

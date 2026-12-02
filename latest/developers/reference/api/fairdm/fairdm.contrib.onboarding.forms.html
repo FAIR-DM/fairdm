@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../configuration.html">Configuration</a></li>
@@ -429,6 +430,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.link_formset_class"><code class="docutils literal notranslate"><span class="pre">link_formset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.type</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.city</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.department</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.start</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.end</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.main</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.clean()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -464,6 +475,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.BaseLinkFormSet" title="fairdm.contrib.onboarding.forms.BaseLinkFormSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></a></p></td>
 <td><p>The rows of the links on a person’s profile.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm" title="fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a></p></td>
+<td><p>The details of one place the person works.</p></td>
 </tr>
 </tbody>
 </table>
@@ -762,6 +776,68 @@ count: The number of links stored on the person.</p>
 A formset class.</p>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AffiliationDetailsForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_org</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: AffiliationDetailsForm" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
+<p>The details of one place the person works.</p>
+<p>A department or group, when the person started and stopped, and whether it is
+their primary organization. An organization added by name also asks its type and
+city. The dates are partial, as ORCID’s are, and may not be in the future.</p>
+<p>Args:
+*args: Passed to <code class="docutils literal notranslate"><span class="pre">Form</span></code>.
+new_org: Whether the organization is added by name, which asks its type and
+city.
+first: Whether the person has no current affiliation, which leaves out the
+question of the primary organization.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">Form</span></code>.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" aria-label="Link to this definition: type" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type" title="Link to this definition">¶</a></dt>
+<dd><p>‘ChoiceField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city">
+<span class="sig-name descname"><span class="pre">city</span></span><a class="headerlink" aria-label="Link to this definition: city" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department">
+<span class="sig-name descname"><span class="pre">department</span></span><a class="headerlink" aria-label="Link to this definition: department" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start">
+<span class="sig-name descname"><span class="pre">start</span></span><a class="headerlink" aria-label="Link to this definition: start" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start" title="Link to this definition">¶</a></dt>
+<dd><p>‘PartialDateField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end">
+<span class="sig-name descname"><span class="pre">end</span></span><a class="headerlink" aria-label="Link to this definition: end" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end" title="Link to this definition">¶</a></dt>
+<dd><p>‘PartialDateField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main">
+<span class="sig-name descname"><span class="pre">main</span></span><a class="headerlink" aria-label="Link to this definition: main" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main" title="Link to this definition">¶</a></dt>
+<dd><p>‘BooleanField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse an Until that is before Since, at the precision of each date.</p>
+<p>Returns:
+The cleaned data.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -838,6 +914,16 @@ A formset class.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.link_formset_class"><code class="docutils literal notranslate"><span class="pre">link_formset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.type"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.type</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.city"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.city</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.department"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.department</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.start"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.start</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.end</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.main</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.clean()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

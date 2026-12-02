@@ -275,6 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/use-a-controlled-vocabulary-in-a-model.html">How to use a controlled vocabulary in a model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/use-a-sample-form-in-a-view.html">How to use a sample form in a view</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/write-a-custom-form-or-filter-for-a-measurement-type.html">How to write a custom form or filter for a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliating.html">Affiliating</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="base-views.html">Base views</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="components.html">Components</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="configuration.html">Configuration</a></li>
@@ -988,67 +989,71 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code></p></td>
 <td><p>Verified affiliations with no end date, the owner first, then administrators, then members, each group by name</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">owner()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domains()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>The internet domains ROR lists for the organization, in lower case, read from <code class="docutils literal notranslate"><span class="pre">synced_data[&quot;domains&quot;]</span></code>. An organization with a ROR identifier and no stored record asks ROR once and keeps the record; when ROR cannot be asked it returns <code class="docutils literal notranslate"><span class="pre">[]</span></code> and stores nothing. Only an organization with no ROR identifier takes its parent’s domains</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">owner()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>The person with a current owner affiliation</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_member(user)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_member(user)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
 <td><p>Whether the user has a current affiliation of member or above. A visitor is never a member</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_managed_by(user)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_managed_by(user)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
 <td><p>Whether the user has a current affiliation of administrator or owner. A portal role does not count</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
 <td><p>See <a class="reference internal" href="#who-may-edit-a-profile">Who may edit a profile</a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transfer_ownership(new_owner)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transfer_ownership(new_owner)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>Demotes every current owner to administrator and makes <code class="docutils literal notranslate"><span class="pre">new_owner</span></code> the owner, in one transaction. See below</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">set</span></code> of ids</p></td>
 <td><p>The primary keys of every organization beneath this one, at any depth. Empty before the first save</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">parent</span></code> (or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">siblings</span></code> (the parent’s sub-organizations by name, this one included, empty without a parent) and <code class="docutils literal notranslate"><span class="pre">children</span></code> (the direct sub-organizations by name)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></td>
 <td><p>Queryset</p></td>
 <td><p>The public projects the organization owns or is credited on, none twice</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></td>
 <td><p>Queryset</p></td>
 <td><p>The public datasets the organization is credited on or that sit in its projects, none twice. A dataset in a private project is left out</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></td>
 <td><p>Queryset</p></td>
 <td><p>The records of <code class="docutils literal notranslate"><span class="pre">Contributor.get_associated_records</span></code> and those of every dataset in a project the organization owns</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
 <td><p>A flag for each of <code class="docutils literal notranslate"><span class="pre">ror</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span></code> (needs a city and a country), <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>The city and country</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> property</p></td>
 <td><p>The type and place joined by a middle dot, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td><p>The leading acronym when the name starts with one (<code class="docutils literal notranslate"><span class="pre">&quot;GFZ</span> <span class="pre">Helmholtz</span> <span class="pre">Centre&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">&quot;GFZ&quot;</span></code>), else up to two capital letters</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>A GeoJSON feature for <code class="docutils literal notranslate"><span class="pre">location</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">icon()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">icon()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;organization&quot;</span></code></p></td>
 </tr>
@@ -1123,6 +1128,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>When it ended. Empty means current</p></td>
 <td><p>As <code class="docutils literal notranslate"><span class="pre">start_date</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">department</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(max_length=255)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The department or group, for this organization only</p></td>
+<td><p>Text, may be empty</p></td>
 </tr>
 </tbody>
 </table>
@@ -1199,6 +1210,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">owners()</span></code></p></td>
 <td><p>Queryset</p></td>
 <td><p>Current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code>. The one definition of ownership</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">managers()</span></code></p></td>
+<td><p>Queryset</p></td>
+<td><p>Current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> or <code class="docutils literal notranslate"><span class="pre">ADMIN</span></code>. Leave out one person with <code class="docutils literal notranslate"><span class="pre">.exclude(person=...)</span></code> to ask who else could vouch for them</p></td>
 </tr>
 </tbody>
 </table>
