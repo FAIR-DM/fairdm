@@ -254,7 +254,7 @@ class OrganizationPickView(LoginRequiredMixin, View):
                 record or the ID is malformed.
         """
         if request.headers.get("HX-Request") != "true":
-            return HttpResponseBadRequest("This is asked for by the picker.")
+            return HttpResponseBadRequest(_("This is asked for by the picker."))
         if request.GET.get("org"):
             organization = get_object_or_404(Organization, uuid=request.GET["org"])
         else:
