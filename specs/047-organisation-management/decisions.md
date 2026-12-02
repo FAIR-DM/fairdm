@@ -66,3 +66,67 @@ nobody has joined. Nobody can sign in to such a profile, so it cannot manage any
 
 Everything here is something a person does on the site. There is no setting or extension point a
 developer configures, so the spec has three site-user stories and none for a developer.
+
+## D11. Where each part lives
+
+**Ambiguity.** The planning notes ask where the prototype's organization pages land.
+
+**Chosen.** The model and the service that changes who manages an organization are in
+`fairdm.contrib.contributors`, beside `Affiliating`, because they are about organizations and their
+affiliations. The pages, their addresses and the picker's other use are in `fairdm.contrib.onboarding`,
+because the picker and the page frame are there and the community review (FS-048) sits beside them.
+The Manage menu on an organization's page links to the people page by name, as the contributors
+app already links to the setting-up steps.
+
+**Why.** Contributors cannot import onboarding, and onboarding already imports contributors.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D12. The unrouted creation view and form are removed
+
+**Ambiguity.** `OrganizationCreateView` and `OrganizationCreateForm` exist on `main` and nothing
+routes to them.
+
+**Chosen.** The new form replaces them, and they are deleted with their tests when nothing else
+reads them.
+
+**Why.** Two forms that add an organization would drift apart, and the service FR-017 asks for is
+the one place that adds one.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D13. A picked row leads on by an htmx redirect
+
+**Ambiguity.** The picker's rows are buttons that fetch a fragment and swap it in. The manage page
+needs a row to open another page, and a row for a registry organization to add it first.
+
+**Chosen.** A row asks the server for its address. For a portal organization the server answers
+with an `HX-Redirect` to its page for taking control. For a registry organization it adds the
+organization from the registry's record, which is idempotent, then answers the same way. On the form
+that adds an organization, a row asks for a fragment that holds the chosen parent in a hidden field
+and a link to choose again.
+
+**Why.** It reuses the picker's markup and wiring as they are, which is what FR-002 asks.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D14. One request to manage waits at a time
+
+**Chosen.** A partial unique constraint allows one waiting request for a person and an organization.
+The service refuses a second one with a message before the database does.
+
+**Why.** FR-007, and a constraint holds when two requests arrive together.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D15. A confirmed email is a verified one
+
+**Ambiguity.** The prototype also counts the account's own email address, confirmed or not.
+
+**Chosen.** Only addresses allauth has verified count, as `Affiliating.has_confirmed_email_at`
+already reads them for people adding where they work.
+
+**Why.** An address nobody confirmed proves nothing about who holds it, and two readings of
+"confirmed email" in one portal would give two answers to the same question.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

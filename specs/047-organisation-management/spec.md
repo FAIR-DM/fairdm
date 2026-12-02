@@ -299,9 +299,11 @@ owner.
 
 ## Assumptions
 
-- A confirmed email is one allauth has verified, or the account's own email, as the prototype
-  reads it.
+- A confirmed email is one allauth has verified, the same reading that decides whether a person
+  adding where they work is listed as a member at once. An address that only appears on the
+  account, with no confirmation, does not count.
 - The registry's domain list for an organization is read once and kept with the organization's
-  synced data.
+  synced data, and an organization with no registry identifier takes its parent's. Saying where
+  you work already reads it this way, and this feature reads it the same way.
 - The development data gives one organization an owner with a pending member and a request to
   manage it, as the prototype's seed does.
