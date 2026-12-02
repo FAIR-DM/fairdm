@@ -800,10 +800,10 @@ class WithheldProfileAdmin(admin.ModelAdmin):
     The details name the person, so they are never shown.
     """
 
-    list_display = ["person", "withheld_by", "created"]
-    fields = ["person", "withheld_by", "created"]
+    list_display = ["person", "withheld_by", "added"]
+    fields = ["person", "withheld_by", "added"]
     readonly_fields = fields
-    ordering = ["-created"]
+    ordering = ["-added"]
 
     def has_add_permission(self, request):
         """Never allow adding a record."""

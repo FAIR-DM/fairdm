@@ -290,7 +290,7 @@ A person has at most one pending request for an organization: a `UniqueConstrain
 |---|---|---|---|---|
 | `person` | `OneToOneField` to the user model | Required | The person whose details are withheld. Reverse accessor `withheld`. Deleting the person deletes the record | A person |
 | `details` | `JSONField` | Empty dict | What the profile held: `name`, `first_name`, `last_name`, `alternative_names`, `profile`, `links`, `image` (the file name), `synced_data` and `identifiers` (a list of `type` and `value`) | Written by `Withholding` |
-| `created` | `DateTimeField` | Set once, on creation | When the details were withheld | Not set by hand |
+| `added` | `DateTimeField` | Set once, on creation | When the details were withheld | Not set by hand |
 | `withheld_by` | `ForeignKey` to the user model | `None` | Who decided. Deleting that person leaves it empty. No reverse accessor | A person or `None` |
 
 ### Withholding

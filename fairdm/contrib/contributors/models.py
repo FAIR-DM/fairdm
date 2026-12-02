@@ -2364,7 +2364,7 @@ class WithheldProfile(models.Model):
         person: The person whose details are withheld.
         details: The name, first and last names, other names, biography, links, image
             name, synced registry data and personal identifiers the profile held.
-        created: When the details were withheld.
+        added: When the details were withheld.
         withheld_by: The person who decided, empty when they have been deleted.
     """
 
@@ -2382,11 +2382,6 @@ class WithheldProfile(models.Model):
             "The values the profile held before they were withheld. They name the "
             "person, so they are never shown."
         ),
-    )
-    created = models.DateTimeField(
-        _("withheld"),
-        auto_now_add=True,
-        help_text=_("When the name and details were withheld."),
     )
     withheld_by = models.ForeignKey(
         to=settings.AUTH_USER_MODEL,

@@ -115,6 +115,6 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 - [x] T020 The review page shows a translated refusal sentence, the tests of refusals assert the
   message level and the unchanged state instead of the wording, and the inactive-holder test fails
   when the role check ignores `is_active`.
-- [ ] T021 [US3] The sync task takes the lock before it checks the identifier and the withheld state,
+- [x] T021 [US3] The sync task takes the lock before it checks the identifier and the withheld state,
   `WithheldProfile` keeps one creation timestamp, and the decisions record that a claim keeps the
   name it was made against.

@@ -136,6 +136,9 @@ details and joining would copy the placeholder into another person's other names
 leaves withheld profiles out. The sync task does not write a withheld name back. Restoring refuses
 when another profile now holds one of the identifiers.
 
+A claim keeps the name and summary it was made against, because the claimant saw that name when
+they chose the profile. Withholding does not rewrite claim snapshots.
+
 **ADR:** docs/adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md
 
 ## D15. The page replaces the admin as the place a decision is made
