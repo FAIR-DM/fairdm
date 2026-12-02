@@ -19,7 +19,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 - [ ] T001 Tests: the request's constraint in `test_models.py`, `confirmed_email_at` and the
   extended `create_organization` in `test_affiliating.py`. They fail because the code does not
   exist.
-- [ ] T002 `OrganizationRequest` with its migration `0031`, its admin listing, and the extended
+- [ ] T002 `OrganizationRequest` with its migration `0031`, its factory, and the extended
   `Affiliating` (`confirmed_email_at`, `create_organization` with a parent, a website and a
   description). `makemigrations --check` is clean.
 
