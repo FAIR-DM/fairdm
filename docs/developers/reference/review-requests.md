@@ -28,6 +28,24 @@ Each decision locks the claim, re-reads its status inside the lock and saves onl
 
 `ReviewRefused` is raised, with `ManagingRefused`'s sentence, when the request goes to the organization's managers or was decided already, and nothing changes. See [Managing](managing.md) for the `decider` parameter.
 
+## Deciding an answer to an invitation
+
+`Reviewing(by)` decides the answers people gave to an invitation, each on a re-read of the invitation row that is locked for the decision and saved with `update_fields=["reviewed", "reviewed_by"]`.
+
+| Method | Applies to | What it does |
+|---|---|---|
+| `withhold(invitation)` | `Invitation.Answer.OBJECTED` | Withholds the profile's name through `Withholding(profile).withhold(by)` and records the answer as reviewed and by whom, in one transaction |
+| `keep(invitation)` | `Invitation.Answer.OBJECTED` | Records the answer as reviewed and by whom, and changes nothing else |
+| `deal_with(invitation)` | `Invitation.Answer.NOT_ME` | Records the answer as reviewed and by whom, and changes nothing else. A wrong credit is removed or moved on the record by the people who manage it |
+
+`ReviewRefused` is raised, and nothing changes, when the answer was reviewed already, when it is not the kind the method applies to, and, for `withhold`, when somebody can sign in to the profile or its name is already withheld. The sentence is `WithholdingRefused`'s in those two cases.
+
+## Answers on the page
+
+`withhold-name`, `keep-profile` and `deal-with` in `ReviewRequestsView.handlers` call the three methods. The invitation is fetched by `pk` alone, so an answer reviewed in the meantime reaches the service, which refuses it with "That answer is already decided.", shown as an error. A decision redirects to the page and the answer leaves the list.
+
+The context's `answers` is `Invitation.objects.waiting()`. Each row is drawn by `c-onboarding.person-row` with the profile, what the person answered, who credited them, when, why they objected and what they wrote, and an em dash for each empty value. A "this isn't me" answer offers only the button for `deal-with`, and an objection offers `withhold-name` and `keep-profile`.
+
 ## Requests on the page
 
 `approve-request` and `decline-request` in `ReviewRequestsView.handlers` call `Reviewing(request.user).decide_request(request, True)` and `(…, False)`. Decline is a plain button with no reason. The request is fetched by `pk` alone, so a request decided in the meantime, or one that goes to the managers, reaches the service, which refuses it with a sentence the page shows as an error. A decision redirects to the page and the request leaves the list.

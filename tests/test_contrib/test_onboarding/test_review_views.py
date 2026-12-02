@@ -570,7 +570,7 @@ class TestDecideAnswer:
         self, client, holder, objected, action
     ):
         client.force_login(holder)
-        client.post(URL, {"action": "keep-profile", "pk": objected.pk})
+        client.post(URL, {"action": "keep-profile", "pk": objected.pk}, follow=True)
 
         response = client.post(URL, {"action": action, "pk": objected.pk}, follow=True)
 

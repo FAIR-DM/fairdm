@@ -37,6 +37,9 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
         "decline-claim": "decline_claim",
         "approve-request": "approve_request",
         "decline-request": "decline_request",
+        "withhold-name": "withhold_name",
+        "keep-profile": "keep_profile",
+        "deal-with": "deal_with",
     }
 
     def test_func(self):
@@ -171,3 +174,66 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
         else:
             text = _("Declined. %(person)s does not manage %(organization)s.") % values
         messages.success(request, text)
+
+    def withhold_name(self, request, pk):
+        """Withhold the name of the person who asked not to be listed and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the invitation.
+        """
+        invitation = get_object_or_404(Invitation, pk=pk)
+        self.decide_answer(
+            request,
+            Reviewing(request.user).withhold,
+            invitation,
+            _("%(person)s's name is withheld."),
+        )
+
+    def keep_profile(self, request, pk):
+        """Leave the profile as it is and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the invitation.
+        """
+        invitation = get_object_or_404(Invitation, pk=pk)
+        self.decide_answer(
+            request,
+            Reviewing(request.user).keep,
+            invitation,
+            _("%(person)s's profile is kept as it is."),
+        )
+
+    def deal_with(self, request, pk):
+        """Mark the answer dealt with and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the invitation.
+        """
+        invitation = get_object_or_404(Invitation, pk=pk)
+        self.decide_answer(
+            request,
+            Reviewing(request.user).deal_with,
+            invitation,
+            _("The answer from %(person)s is dealt with."),
+        )
+
+    def decide_answer(self, request, decide, invitation, success):
+        """Run a decision on an answer and tell the manager how it went.
+
+        Args:
+            request: The current request.
+            decide: The `Reviewing` method that makes the decision.
+            invitation: The `Invitation` decided.
+            success: The sentence shown when it worked, with ``%(person)s`` for the
+                name of the profile as the manager saw it.
+        """
+        person = invitation.profile.name
+        try:
+            decide(invitation)
+        except ReviewRefused as refused:
+            messages.error(request, str(refused))
+        else:
+            messages.success(request, success % {"person": person})

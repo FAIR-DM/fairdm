@@ -18,10 +18,14 @@ from fairdm.contrib.contributors.services.affiliating import Affiliating
 from fairdm.contrib.contributors.services.claiming import join_profile
 from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contrib.contributors.services.withholding import (
+    Withholding,
+    WithholdingRefused,
+)
 from fairdm.contrib.identity.models import Identity
 
 from .joining import credits_of
-from .models import ProfileClaim
+from .models import Invitation, ProfileClaim
 
 
 class ReviewRefused(ValueError):
@@ -237,6 +241,93 @@ class Reviewing:
             return managing.decline_request(request, decider=decider)
         except ManagingRefused as error:
             raise ReviewRefused(str(error)) from error
+
+    def lock_answer(self, invitation, answers):
+        """Read an answer again under a lock and check it can be decided.
+
+        Must be called inside a transaction.
+
+        Args:
+            invitation: The `Invitation` the manager acted on, however old.
+            answers: The answer kinds the decision applies to.
+
+        Returns:
+            The invitation as it stands now.
+
+        Raises:
+            ReviewRefused: The answer is reviewed already, or is not one of the kinds
+                the decision applies to.
+        """
+        locked = (
+            Invitation.objects.select_for_update()
+            .select_related("profile")
+            .get(pk=invitation.pk)
+        )
+        if locked.reviewed:
+            raise ReviewRefused(_("That answer is already decided."))
+        if locked.answer not in answers:
+            raise ReviewRefused(_("That decision does not apply to this answer."))
+        return locked
+
+    def record_review(self, invitation):
+        """Record that this manager dealt with an answer.
+
+        Args:
+            invitation: The locked `Invitation`.
+        """
+        invitation.reviewed = True
+        invitation.reviewed_by = self.by
+        invitation.save(update_fields=["reviewed", "reviewed_by"])
+
+    def withhold(self, invitation):
+        """Withhold the name of a person who asked not to be listed.
+
+        The profile's name and details are withheld and the answer records who
+        reviewed it, in one transaction.
+
+        Args:
+            invitation: The `Invitation` with the answer ``OBJECTED``.
+
+        Raises:
+            ReviewRefused: The answer is reviewed already or is not an objection,
+                somebody can sign in to the profile, or its name is already
+                withheld. Nothing is changed.
+        """
+        with transaction.atomic():
+            locked = self.lock_answer(invitation, [Invitation.Answer.OBJECTED])
+            try:
+                Withholding(locked.profile).withhold(self.by)
+            except WithholdingRefused as error:
+                raise ReviewRefused(str(error)) from error
+            self.record_review(locked)
+
+    def keep(self, invitation):
+        """Leave the profile of a person who asked not to be listed as it is.
+
+        Args:
+            invitation: The `Invitation` with the answer ``OBJECTED``.
+
+        Raises:
+            ReviewRefused: The answer is reviewed already or is not an objection.
+                Nothing is changed.
+        """
+        with transaction.atomic():
+            self.record_review(
+                self.lock_answer(invitation, [Invitation.Answer.OBJECTED])
+            )
+
+    def deal_with(self, invitation):
+        """Mark the answer "this isn't me" as dealt with and change nothing else.
+
+        Args:
+            invitation: The `Invitation` with the answer ``NOT_ME``.
+
+        Raises:
+            ReviewRefused: The answer is reviewed already or is not a "not me".
+                Nothing is changed.
+        """
+        with transaction.atomic():
+            self.record_review(self.lock_answer(invitation, [Invitation.Answer.NOT_ME]))
 
     def notify(self, claim, reason):
         """Email the claimant what was decided about their claim.
