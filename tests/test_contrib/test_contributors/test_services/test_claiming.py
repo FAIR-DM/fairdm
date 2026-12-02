@@ -254,6 +254,26 @@ class TestJoinProfile:
         assert ClaimingAuditLog.objects.latest("timestamp").success is False
         assert Person.objects.filter(pk=other.pk).exists()
 
+    def test_an_unclaimed_profile_that_has_signed_in_is_refused_and_logged(
+        self, db, unclaimed_person, claimed_person
+    ):
+        from django.utils import timezone
+
+        from fairdm.contrib.contributors.models import ClaimMethod
+        from fairdm.contrib.contributors.services.claiming import join_profile
+
+        Person.objects.filter(pk=unclaimed_person.pk).update(last_login=timezone.now())
+
+        with pytest.raises(ClaimingError, match="already been claimed"):
+            join_profile(claimed_person, unclaimed_person, ClaimMethod.ADMIN_MERGE)
+
+        log = ClaimingAuditLog.objects.latest("timestamp")
+        assert (log.success, log.failure_reason) == (
+            False,
+            "Person is already claimed.",
+        )
+        assert Person.objects.filter(pk=unclaimed_person.pk).exists()
+
     def test_a_profile_cannot_join_itself(self, db, claimed_person):
         from fairdm.contrib.contributors.models import ClaimMethod
         from fairdm.contrib.contributors.services.claiming import join_profile
