@@ -21,7 +21,6 @@ from ..models import (
     ORCID_PATTERN,
     ROR_PATTERN,
     ContributorIdentifier,
-    Organization,
     Person,
 )
 from ..utils.transforms import RORTransform
@@ -492,7 +491,9 @@ class Orcid:
         Returns:
             One dictionary per organization, current ones first, then the most recently
             ended: ``name``, ``ror`` (its ROR ID, or an empty string when none could be
-            found) and ``current``. Empty when ORCID could not be reached.
+            found), ``current``, ``start`` and ``end`` (partial date strings, ``YYYY``,
+            ``YYYY-MM`` or ``YYYY-MM-DD``, empty when ORCID gives none) and
+            ``department``. Empty when ORCID could not be reached.
         """
         try:
             found = ask(
@@ -510,9 +511,35 @@ class Orcid:
                 continue
             seen |= keys
             rows.append(
-                {"name": entry["name"], "ror": ror, "current": entry["current"]}
+                {
+                    "name": entry["name"],
+                    "ror": ror,
+                    "current": entry["current"],
+                    "start": entry["start"],
+                    "end": entry["end"],
+                    "department": entry["department"],
+                }
             )
         return rows
+
+    @staticmethod
+    def date_of(date):
+        """Write an ORCID date as a partial date string.
+
+        Args:
+            date: ORCID's ``year``, ``month`` and ``day`` values, or None.
+
+        Returns:
+            ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD`` as precisely as ORCID gives it, an
+            empty string when it gives no year.
+        """
+        parts = []
+        for name in ("year", "month", "day"):
+            value = ((date or {}).get(name) or {}).get("value")
+            if not value:
+                break
+            parts.append(value)
+        return "-".join(parts) if parts and len(parts[0]) == 4 else ""
 
     @staticmethod
     def ror_for(source, value):
@@ -539,7 +566,8 @@ class Orcid:
         Returns:
             One dictionary per entry: ``name``, ``source`` and ``value`` of the
             identifier ORCID gives (``ror`` holds the bare ROR ID itself when that is
-            the source), ``current``, the ``year`` it ended and the section's ``rank``.
+            the source), ``current``, the ``year`` it ended, the section's ``rank``, and
+            ``start``, ``end`` and ``department`` (see :meth:`affiliations`).
         """
         found = []
         for rank, section in enumerate(self.AFFILIATION_SECTIONS):
@@ -565,6 +593,9 @@ class Orcid:
                             "current": not ended,
                             "year": int(((ended.get("year") or {}).get("value")) or 0),
                             "rank": rank,
+                            "start": self.date_of(entry.get("start-date")),
+                            "end": self.date_of(ended),
+                            "department": entry.get("department-name") or "",
                         }
                     )
         return found
@@ -574,8 +605,8 @@ class Ror:
     """Search ROR for organizations, fetch one record, and make a profile from it.
 
     A record is a dictionary with ``id`` (the ROR address), ``shown_id`` (the address
-    without its scheme), ``name`` (ROR's display name) and ``detail`` (its kind and
-    where it is).
+    without its scheme), ``name`` (ROR's display name), ``detail`` (its kind and
+    where it is) and ``domains`` (the internet domains ROR lists, in lower case).
     """
 
     SEARCH = "https://api.ror.org/v2/organizations"
@@ -656,6 +687,7 @@ class Ror:
             "shown_id": ror_id.removeprefix("https://"),
             "name": name,
             "detail": " · ".join(filter(None, [kind, where])),
+            "domains": [d.lower() for d in item.get("domains") or []],
         }
 
     def fetch(self, identifier):
@@ -674,10 +706,54 @@ class Ror:
         Raises:
             RegistryUnavailable: ROR could not be asked or answered badly.
         """
+        data = self.data(identifier)
+        if data is None:
+            return None
+        try:
+            return self.record_of(data)
+        except (KeyError, TypeError, AttributeError, IndexError) as error:
+            raise RegistryUnavailable(
+                f"{self.RECORD} answered in an unexpected form"
+            ) from error
+
+    def data(self, identifier):
+        """Fetch one organization's record as ROR gives it.
+
+        An identifier that is not in the form of a ROR ID is refused before any request
+        is made. The answer is kept like every other, so ``fetch`` and ``data`` for one
+        ID ask ROR once.
+
+        Args:
+            identifier: The bare ROR ID, or its address.
+
+        Returns:
+            The decoded record, whatever its status, or None when the identifier is
+            malformed or ROR has no such record.
+
+        Raises:
+            RegistryUnavailable: ROR could not be asked or answered badly.
+        """
         ror_id = self.identifier_in(identifier)
         if ror_id is None:
             return None
-        return ask(self.RECORD.format(ror_id), self.record_of, missing_ok=True)
+        return ask(self.RECORD.format(ror_id), self.whole_record, missing_ok=True)
+
+    @staticmethod
+    def whole_record(body):
+        """Accept an answer as the record, refusing one that is not an object.
+
+        Args:
+            body: The decoded answer.
+
+        Returns:
+            The answer.
+
+        Raises:
+            TypeError: The answer is not an object, so ``ask`` reports it unreadable.
+        """
+        if not isinstance(body, dict):
+            raise TypeError("a ROR record is an object")
+        return body
 
     def known(self, record):
         """Find the organization the portal already holds under the record's ROR ID.
@@ -701,21 +777,26 @@ class Ror:
     def profile(self, record):
         """Return the organization the portal holds under the ID, or make one.
 
-        An organization made here has the name and the ID.
+        A new organization is made from ROR's whole record, so it has its display name,
+        other names and acronyms, place, links, ROR ID and the record itself.
 
         Args:
             record: A record from ``search`` or ``fetch``.
 
         Returns:
             The organization.
+
+        Raises:
+            RegistryUnavailable: The organization is not held and ROR could not be asked
+                for its record.
         """
         with transaction.atomic():
             organization = self.known(record)
             if organization is None:
-                organization = Organization.objects.create(name=record["name"])
-                organization.identifiers.create(
-                    type_id=ROR, value=self.identifier_in(record["id"])
-                )
+                data = self.data(record["id"])
+                if data is None:
+                    raise RegistryUnavailable(f"ROR has no record {record['id']}")
+                organization = RORTransform().import_data(data)
             return organization
 
     EXTERNAL_IDS = {"FUNDREF": "fundref", "GRID": "grid", "RINGGOLD": "ringgold"}

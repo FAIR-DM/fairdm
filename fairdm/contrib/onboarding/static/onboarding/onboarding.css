@@ -33,9 +33,12 @@
 /* When the buttons wrap on a phone, the step's main button keeps to the right. */
 .ob-actions > .btn-primary:last-child { margin-inline-start: auto; }
 .ob-main .fieldset [id$="_error"] p { color: var(--color-error); font-size: .875rem; line-height: 1.5; margin: 0; }
+.ob-section { display: flex; flex-direction: column; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-base-300); }
+.ob-section__title { font-size: 1.05rem; font-weight: 600; margin: 0; }
 .ob-grid-2 { display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .ob-grid-2 { grid-template-columns: 1fr 1fr; } }
 .ob-stack { display: flex; flex-direction: column; gap: 1rem; }
+.ob-muted { color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
 .ob-small { font-size: .85rem; }
 .ob-preview { border: 1px dashed var(--color-base-300); border-radius: var(--radius-box, .75rem); padding: .9rem 1rem; background: var(--color-base-100); }
 .ob-preview dt { font-size: .8rem; font-weight: 600; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
@@ -60,3 +63,4 @@
 #name-form > .fieldset > .fieldset-legend, #name-form > .ob-grid-2 .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
 #name-form > .fieldset > .label, #name-form > .ob-grid-2 .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 #name-form > #div_id_single_name > .label { display: inline-flex; gap: .5rem; align-items: center; margin: 0; font-size: .85rem; color: inherit; }
+.ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }

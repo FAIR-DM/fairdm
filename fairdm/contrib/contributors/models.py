@@ -1229,6 +1229,7 @@ class Affiliation(models.Model):
         is_primary: Whether this is the person's primary affiliation for citation.
         start_date: When the affiliation began, with variable precision.
         end_date: When it ended. Null means it is still active.
+        department: The department or group within the organization, free text.
     """
 
     objects = AffiliationManager()  # type: ignore[var-annotated]
@@ -1294,6 +1295,13 @@ class Affiliation(models.Model):
         ),
         null=True,
         blank=True,
+    )
+
+    department = models.CharField(
+        _("department"),
+        max_length=255,
+        blank=True,
+        help_text=_("The department or group, for this organization only."),
     )
 
     class Meta:
@@ -1444,6 +1452,42 @@ class Organization(Contributor):
         null=True,
         blank=True,
     )
+
+    def domains(self):
+        """Return the internet domains whose email addresses belong to the organization.
+
+        The domains are ROR's, read from the stored record. An organization that holds
+        a ROR ID and has no stored record asks ROR once and keeps the record. When ROR
+        cannot be asked, no domains are returned and nothing is stored. Only an
+        organization that holds no ROR ID takes its parent's domains: a part of a
+        larger body shares its addresses, while a ROR ID whose record lists none has
+        none.
+
+        Returns:
+            The domains in lower case, an empty list when there are none.
+        """
+        from .services.registries import RegistryUnavailable, Ror
+
+        if self.synced_data is None or "domains" not in self.synced_data:
+            held = self.identifiers.filter(type_id=ROR).first()
+            if held is None:
+                return self.parent.domains() if self.parent_id else []
+            try:
+                record = Ror().data(held.value)
+            except RegistryUnavailable:
+                return []
+            if record is None:
+                return []
+            self.record_fetch(record)
+            self.save(
+                update_fields=[
+                    "synced_data",
+                    "last_synced",
+                    "sync_status",
+                    "sync_error",
+                ]
+            )
+        return [domain.lower() for domain in self.synced_data.get("domains") or []]
 
     @property
     def lat(self):

@@ -1,22 +1,46 @@
 """Tests for the steps' frame, the name step, finishing later and the index."""
 
 import io
+import json
+from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
 from django.contrib.messages import get_messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+from django.utils import timezone
 from PIL import Image
 
+from fairdm.contrib.contributors.models import Affiliation, Organization
+from fairdm.contrib.contributors.services import registries
+from fairdm.contrib.contributors.services.registries import (
+    Orcid,
+    RegistryUnavailable,
+    Ror,
+    SearchLimitReached,
+)
+from fairdm.contrib.onboarding import picker, views
 from fairdm.contrib.onboarding.models import Onboarding
-from fairdm.factories import PersonFactory
+from fairdm.core.vocabularies import ORCID, ROR
+from fairdm.factories import (
+    AffiliationFactory,
+    ContributorIdentifierFactory,
+    OrganizationFactory,
+    PersonFactory,
+)
 
 pytestmark = pytest.mark.django_db
 
 NAME_URL = "onboarding:name"
 ABOUT_URL = "onboarding:about"
 CONFIRM_URL = "onboarding:confirm"
+AFFILIATIONS_URL = "onboarding:affiliations"
+GFZ = "04z8jg394"
+RECORDED_ROR = (
+    Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
+)
+HTMX = {"HX-Request": "true"}
 
 
 @pytest.fixture
@@ -96,13 +120,14 @@ class TestNameStepOpens:
         assert [step["can_open"] for step in run if step["state"] != "current"] == [
             False,
             False,
+            False,
         ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 3)
+        assert (response.context["number"], response.context["total"]) == (1, 4)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -138,7 +163,7 @@ class TestNameStepSaves:
         assert nameless.alternative_names == ["Lena Meyer"]
         assert nameless.onboarding.done == ["name"]
         assert response.status_code == 302
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(AFFILIATIONS_URL)
 
     def test_a_public_name_is_kept_when_given(self, client, nameless):
         client.post(reverse(NAME_URL), name_post(public_name="Dr L. Hoffmann"))
@@ -313,19 +338,19 @@ def about_post(**changes):
 class TestAboutStepOpens:
     """Opening the about step."""
 
-    def test_a_named_person_can_open_it_and_back_goes_to_the_name_step(
+    def test_a_named_person_can_open_it_and_back_goes_to_the_step_before(
         self, client, named
     ):
         response = client.get(reverse(ABOUT_URL))
 
         assert response.status_code == 200
-        assert response.context["back_url"] == reverse(NAME_URL)
-        assert (response.context["number"], response.context["total"]) == (2, 3)
+        assert response.context["back_url"] == reverse(AFFILIATIONS_URL)
+        assert (response.context["number"], response.context["total"]) == (3, 4)
 
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True, True]
+        assert [step["can_open"] for step in run] == [True, True, True, True]
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -509,7 +534,7 @@ class TestConfirmStepOpens:
     def test_it_counts_as_the_last_of_the_steps(self, client, named):
         response = client.get(reverse(CONFIRM_URL))
 
-        assert (response.context["number"], response.context["total"]) == (3, 3)
+        assert (response.context["number"], response.context["total"]) == (4, 4)
         assert response.context["back_url"] == reverse(ABOUT_URL)
 
     def test_a_get_records_nothing(self, client, named):
@@ -585,25 +610,26 @@ class TestStepsGoOnToConfirm:
     def test_the_index_sends_a_person_with_every_step_done_to_confirm(
         self, client, named
     ):
+        named.mark("affiliations")
         named.mark("about")
 
         response = client.get(reverse("onboarding:index"))
 
         assert response.url == reverse(CONFIRM_URL)
 
-    def test_the_run_lists_confirm_as_the_third_step(self, named):
+    def test_the_run_lists_confirm_as_the_fourth_step(self, named):
         run = named.run_of_steps("confirm")
 
         assert [step["url_name"] for step in run][-1] == CONFIRM_URL
         assert run[-1]["state"] == "current"
-        assert len(run) == 3
+        assert len(run) == 4
 
     def test_confirming_is_listed_once_in_what_is_left(self, named):
         status = Onboarding.objects.status_for(named.person)
 
         urls = [part["url_name"] for part in status["parts"]]
-        assert urls == [CONFIRM_URL]
-        assert (status["done"], status["total"]) == (1, 2)
+        assert urls == [AFFILIATIONS_URL, CONFIRM_URL]
+        assert (status["done"], status["total"]) == (1, 3)
 
 
 class TestChangeAndReturn:
@@ -645,7 +671,7 @@ class TestChangeAndReturn:
             reverse(NAME_URL), name_post(), QUERY_STRING=f"next={value}"
         )
 
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(AFFILIATIONS_URL)
 
 
 def page(client, url):
@@ -719,7 +745,7 @@ class TestFrameRun:
     def test_the_narrow_bar_counts_the_steps(self, client, nameless):
         bar = page(client, reverse(NAME_URL)).select_one(".ob-steps-narrow progress")
 
-        assert (bar["value"], bar["max"]) == ("1", "3")
+        assert (bar["value"], bar["max"]) == ("1", "4")
 
 
 class TestNamePage:
@@ -775,7 +801,7 @@ class TestAboutPage:
     def test_back_leads_to_the_name_step(self, client, named):
         form = page(client, reverse(ABOUT_URL)).select_one("form#about-form")
 
-        assert hrefs(form) == [reverse(NAME_URL)]
+        assert hrefs(form) == [reverse(AFFILIATIONS_URL)]
 
     def test_the_form_posts_to_itself_unless_it_returns_to_confirm(self, client, named):
         assert (
@@ -797,6 +823,7 @@ class TestConfirmPage:
         assert hrefs(summary) == [
             f"{reverse(NAME_URL)}?next=confirm",
             f"{reverse(NAME_URL)}?next=confirm",
+            f"{reverse(AFFILIATIONS_URL)}?next=confirm",
             f"{reverse(ABOUT_URL)}?next=confirm",
         ]
 
@@ -826,7 +853,7 @@ class TestConfirmPage:
         person.links = ["https://example.org/lab"]
         person.save(update_fields=["profile", "links"])
 
-        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[2]
+        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[3]
 
         assert "—" not in about.select_one("dd").get_text()
         assert "https://example.org/lab" in about.select_one("dd").get_text()
@@ -842,3 +869,888 @@ class TestConfirmingTwice:
         client.post(reverse(CONFIRM_URL))
 
         assert Onboarding.objects.get(pk=named.pk).completed == first
+
+
+@pytest.fixture
+def ror_says(monkeypatch):
+    """Make ROR answer a request for a record with the recorded one, or fail."""
+
+    def say(outcome="recorded"):
+        def data(self, identifier):
+            if outcome == "unavailable":
+                raise RegistryUnavailable("down")
+            if self.identifier_in(identifier) is None or outcome is None:
+                return None
+            return json.loads(RECORDED_ROR.read_text())
+
+        monkeypatch.setattr(Ror, "data", data)
+
+    say()
+    return say
+
+
+def date_parts(**dates):
+    """Return the posted parts of partial dates given as ISO text, by field name."""
+    data = {}
+    for name, value in dates.items():
+        year, month, day = [*value.split("-"), "", ""][:3]
+        data |= {f"{name}_year": year, f"{name}_month": month, f"{name}_day": day}
+    return data
+
+
+def add_post(**changes):
+    """Return valid data for adding an organization by its portal ID, with changes."""
+    dates = {name: changes.pop(name, "") for name in ("start", "end")}
+    return {"action": "add", "department": "", **changes, **date_parts(**dates)}
+
+
+def add(client, **changes):
+    """Post the add action as htmx does, and return the response."""
+    return client.post(reverse(AFFILIATIONS_URL), add_post(**changes), headers=HTMX)
+
+
+def affiliation_to(person, organization):
+    return Affiliation.objects.get(person=person, organization=organization)
+
+
+class TestAffiliationsStepOpens:
+    def test_it_is_the_second_step_and_draws_the_picker_open(self, client, named):
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert response.status_code == 200
+        assert (response.context["number"], response.context["total"]) == (2, 4)
+        soup = BeautifulSoup(response.content, "html.parser")
+        assert soup.select_one("[data-contrib-affiliation-step] input[name=aq]")
+        assert soup.select_one("#contrib-affiliation-results")
+
+    def test_back_leads_to_the_name_step_and_about_follows(self, client, named):
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert response.context["back_url"] == reverse(NAME_URL)
+        assert response.context["view"].next_url() == reverse(ABOUT_URL)
+
+    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert response.status_code == 302
+        assert response.url == reverse(NAME_URL)
+
+    def test_a_visitor_is_sent_to_sign_in(self, client, db):
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert response.status_code == 302
+        assert "login" in response.url
+
+    def test_the_stages_return_the_pickers_parts_without_the_frame(self, client, named):
+        organization = OrganizationFactory(name="Zebra Lab")
+        url = reverse(AFFILIATIONS_URL) + "?x=1"
+
+        results = client.get(url, {"x": "1", "stage": "results", "aq": "Zebra"})
+        search = client.get(url, {"x": "1", "stage": "search"})
+
+        assert str(organization.uuid) in results.content.decode()
+        assert b"<html" not in results.content
+        soup = BeautifulSoup(search.content, "html.parser")
+        assert soup.select_one("input[name=aq][hx-get]")
+        assert b"<html" not in search.content
+
+    def test_the_search_asks_for_the_results_of_this_step(self, client, named):
+        response = client.get(reverse(AFFILIATIONS_URL), {"stage": "search"})
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        asked = soup.select_one("input[name=aq]")["hx-get"]
+        assert asked.startswith(reverse(AFFILIATIONS_URL))
+        assert asked.endswith("&stage=results")
+
+
+class TestAffiliationsStepDetails:
+    def details(self, client, **picked):
+        return client.get(reverse(AFFILIATIONS_URL), {"stage": "details", **picked})
+
+    def soup(self, response):
+        return BeautifulSoup(response.content, "html.parser")
+
+    def test_a_portal_organization_is_carried_by_its_uuid(self, client, named):
+        organization = OrganizationFactory()
+
+        response = self.details(client, org=organization.uuid)
+
+        soup = self.soup(response)
+        assert soup.select_one(f"input[name=org][value='{organization.uuid}']")
+        assert "type" not in response.context["form"].fields
+
+    def test_an_unknown_organization_is_not_found(self, client, named):
+        assert self.details(client, org="not-a-uuid").status_code == 404
+        assert self.details(client, org="missing").status_code == 404
+
+    def test_a_ror_pick_is_fetched_and_carried_by_its_id(self, client, named, ror_says):
+        response = self.details(client, ror=GFZ)
+
+        soup = self.soup(response)
+        assert soup.select_one("input[name=ror]")["value"].endswith(GFZ)
+        assert "type" not in response.context["form"].fields
+
+    @pytest.mark.parametrize("outcome", ["unavailable", None])
+    def test_a_ror_pick_that_cannot_be_fetched_asks_to_try_again(
+        self, client, named, ror_says, outcome
+    ):
+        ror_says(outcome)
+
+        response = self.details(client, ror=GFZ)
+
+        assert response.status_code == 200
+        assert response.context["retry"] is True
+        assert self.soup(response).select_one("[data-retry]")
+
+    def test_a_ror_pick_past_the_search_limit_asks_to_try_again(
+        self, client, named, ror_says, monkeypatch
+    ):
+        def refuse(user):
+            raise SearchLimitReached("too often")
+
+        monkeypatch.setattr(views, "count_search", refuse)
+
+        response = self.details(client, ror=GFZ)
+
+        assert response.context["retry"] is True
+
+    def test_a_malformed_ror_id_is_never_asked_for(self, client, named, monkeypatch):
+        def refuse(*args, **kwargs):
+            raise AssertionError("ROR was asked")
+
+        monkeypatch.setattr(registries, "ask", refuse)
+
+        response = self.details(client, ror="not a ror id")
+
+        assert response.context["retry"] is True
+
+    def test_a_name_asks_for_the_type_and_city(self, client, named):
+        response = self.details(client, org_name="Open Lab")
+
+        soup = self.soup(response)
+        assert soup.select_one("input[name=org_name][value='Open Lab']")
+        assert {"type", "city"} <= set(response.context["form"].fields)
+        assert response.context["form"]["type"].value() == "other"
+
+    def test_the_details_of_an_orcid_pick_start_the_form(self, client, named, ror_says):
+        response = self.details(
+            client, ror=GFZ, start="2019-05", end="2021", department="Geology"
+        )
+
+        form = response.context["form"]
+        assert form["start"].value() == "2019-05"
+        assert form["end"].value() == "2021"
+        assert form["department"].value() == "Geology"
+
+    def test_a_first_affiliation_is_not_asked_whether_it_is_primary(
+        self, client, named
+    ):
+        organization = OrganizationFactory()
+        assert (
+            "main"
+            not in self.details(client, org=organization.uuid).context["form"].fields
+        )
+
+        AffiliationFactory(person=named.person, organization=OrganizationFactory())
+
+        assert (
+            "main" in self.details(client, org=organization.uuid).context["form"].fields
+        )
+
+
+class TestAffiliationsStepKeepsTheWayBack:
+    def test_the_details_form_posts_to_the_step_with_its_query(self, client, named):
+        organization = OrganizationFactory()
+
+        response = client.get(
+            reverse(AFFILIATIONS_URL),
+            {"stage": "details", "org": organization.uuid, "next": "confirm"},
+        )
+
+        posted = BeautifulSoup(response.content, "html.parser").select_one(
+            "form#ob-affiliation-add"
+        )["hx-post"]
+        assert posted == f"{reverse(AFFILIATIONS_URL)}?next=confirm"
+
+    def test_adding_through_the_details_form_returns_to_the_step_with_the_query(
+        self, client, named
+    ):
+        organization = OrganizationFactory()
+        details = client.get(
+            reverse(AFFILIATIONS_URL),
+            {"stage": "details", "org": organization.uuid, "next": "confirm"},
+        )
+        posted = BeautifulSoup(details.content, "html.parser").select_one(
+            "form#ob-affiliation-add"
+        )["hx-post"]
+
+        response = client.post(posted, add_post(org=organization.uuid), headers=HTMX)
+
+        assert response["HX-Redirect"] == f"{reverse(AFFILIATIONS_URL)}?next=confirm"
+
+
+class TestAffiliationsStepAddsAPortalOrganization:
+    def test_the_first_affiliation_is_a_primary_member_and_goes_back_to_the_step(
+        self, client, named
+    ):
+        organization = OrganizationFactory()
+
+        response = add(
+            client,
+            org=organization.uuid,
+            department="Geochemistry",
+            start="2019",
+            end="",
+        )
+
+        assert response.status_code == 200
+        assert response.content == b""
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        affiliation = affiliation_to(named.person, organization)
+        assert affiliation.type == Affiliation.MembershipType.MEMBER
+        assert affiliation.is_primary is True
+        assert affiliation.department == "Geochemistry"
+        assert str(affiliation.start_date) == "2019"
+        assert len(get_messages(response.wsgi_request)) == 1
+
+    def test_an_organization_with_managers_holds_it_pending(self, client, named):
+        organization = OrganizationFactory()
+        AffiliationFactory(
+            organization=organization, type=Affiliation.MembershipType.OWNER
+        )
+
+        add(client, org=organization.uuid)
+
+        affiliation = affiliation_to(named.person, organization)
+        assert affiliation.type == Affiliation.MembershipType.PENDING
+
+    def test_a_later_affiliation_is_not_primary_unless_asked(self, client, named):
+        first = AffiliationFactory(person=named.person, is_primary=True)
+        second, third = OrganizationFactory(), OrganizationFactory()
+
+        add(client, org=second.uuid)
+        add(client, org=third.uuid, main="on")
+
+        assert affiliation_to(named.person, second).is_primary is False
+        assert affiliation_to(named.person, third).is_primary is True
+        first.refresh_from_db()
+        assert first.is_primary is False
+
+    def test_an_organization_the_person_already_has_is_refused_in_place(
+        self, client, named
+    ):
+        organization = OrganizationFactory()
+        AffiliationFactory(person=named.person, organization=organization)
+
+        response = add(client, org=organization.uuid, department="Again")
+
+        assert response.status_code == 200
+        assert "HX-Redirect" not in response
+        assert response.context["form"].non_field_errors()
+        assert named.person.affiliations.count() == 1
+
+    def test_an_unknown_organization_is_not_found(self, client, named):
+        response = add(client, org="not-a-uuid")
+
+        assert response.status_code == 404
+
+
+class TestAffiliationsStepAddsAnOrcidEntryWithoutRor:
+    @pytest.fixture
+    def orcid_holds(self, named, monkeypatch):
+        """Give the person an ORCID iD whose record lists one entry with no ROR ID."""
+        ContributorIdentifierFactory(
+            related=named.person, type=ORCID, value="0000-0002-1825-0097"
+        )
+
+        def hold(name, **dates):
+            entry = {"name": name, "ror": "", "current": True, "start": "", "end": ""}
+            entry |= {"department": "", **dates}
+            monkeypatch.setattr(Orcid, "affiliations", lambda self, orcid_id: [entry])
+
+        return hold
+
+    def row_url(self, client):
+        results = client.get(reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results"})
+        soup = BeautifulSoup(results.content, "html.parser")
+        return soup.select_one("[data-contrib-orcid-affiliation]")["hx-get"]
+
+    def test_the_group_is_headed_by_the_label_the_step_gives_it(
+        self, client, named, orcid_holds
+    ):
+        orcid_holds("Open Lab")
+
+        response = client.get(reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results"})
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        row = soup.select_one("[data-contrib-orcid-affiliation]")
+        group = row.find_parent("ul")
+        assert group["aria-label"] == response.context["orcid_label"]
+
+    def test_adding_it_makes_no_organization_when_the_portal_holds_the_name(
+        self, client, named, orcid_holds
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+        orcid_holds("Alfred Wegener Institute", start="2018", end="2020")
+        before = Organization.objects.count()
+        details = client.get(self.row_url(client))
+        picked = BeautifulSoup(details.content, "html.parser").select_one(
+            "input[name=org]"
+        )["value"]
+
+        response = add(client, org=picked, start="2018", end="2020")
+
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        assert Organization.objects.count() == before
+        assert str(affiliation_to(named.person, held).end_date) == "2020"
+
+
+class TestAffiliationsStepSaysWhenRorCannotBeSearched:
+    def results(self, client):
+        response = client.get(
+            reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results", "aq": "bremen"}
+        )
+        return BeautifulSoup(response.content, "html.parser")
+
+    def test_a_failed_search_is_marked_and_a_search_that_worked_is_not(
+        self, client, named, monkeypatch
+    ):
+        monkeypatch.setattr(picker, "count_search", lambda user: None)
+        monkeypatch.setattr(
+            Ror, "search", lambda self, term: {"results": [], "more": False}
+        )
+        assert not self.results(client).select("[data-ror-unavailable]")
+
+        def refuse(user):
+            raise SearchLimitReached("too often")
+
+        monkeypatch.setattr(picker, "count_search", refuse)
+
+        assert len(self.results(client).select("[data-ror-unavailable]")) == 1
+
+
+class TestAffiliationsStepAddsFromRor:
+    def test_the_record_is_fetched_and_the_person_is_not_its_owner(
+        self, client, named, ror_says
+    ):
+        response = add(client, ror=GFZ, department="Section 4.3")
+
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        organization = Organization.objects.get(identifiers__value__endswith=GFZ)
+        affiliation = affiliation_to(named.person, organization)
+        assert affiliation.type == Affiliation.MembershipType.MEMBER
+        assert affiliation.department == "Section 4.3"
+        assert not organization.affiliations.owners().exists()
+
+    def test_the_organization_the_portal_holds_under_the_id_is_used(
+        self, client, named, ror_says
+    ):
+        held = OrganizationFactory()
+        ContributorIdentifierFactory(
+            related=held, type=ROR, value=f"https://ror.org/{GFZ}"
+        )
+
+        add(client, ror=GFZ)
+
+        assert affiliation_to(named.person, held)
+        assert (
+            Organization.objects.filter(identifiers__value__endswith=GFZ).count() == 1
+        )
+
+    @pytest.mark.parametrize("outcome", ["unavailable", None])
+    def test_a_record_that_cannot_be_fetched_adds_nothing(
+        self, client, named, ror_says, outcome
+    ):
+        ror_says(outcome)
+        before = Organization.objects.count()
+
+        response = add(client, ror=GFZ)
+
+        assert response.status_code == 200
+        assert response.context["retry"] is True
+        assert "HX-Redirect" not in response
+        assert Organization.objects.count() == before
+        assert not named.person.affiliations.exists()
+
+    def test_a_malformed_id_adds_nothing(self, client, named, ror_says):
+        response = add(client, ror="https://evil.example/x")
+
+        assert response.context["retry"] is True
+        assert not named.person.affiliations.exists()
+
+
+class TestAffiliationsStepAddsByName:
+    def named_org(self, **changes):
+        return {
+            "org_name": "Open Lab",
+            "type": "nonprofit",
+            "city": "Potsdam",
+            **changes,
+        }
+
+    def test_the_person_owns_the_new_organization(self, client, named):
+        response = add(client, **self.named_org(department="Data", start="2018"))
+
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        organization = Organization.objects.get(name="Open Lab")
+        assert (organization.type, organization.city) == ("nonprofit", "Potsdam")
+        affiliation = affiliation_to(named.person, organization)
+        assert affiliation.type == Affiliation.MembershipType.OWNER
+        assert affiliation.is_primary is True
+        assert (affiliation.department, str(affiliation.start_date)) == ("Data", "2018")
+
+    def test_an_ended_affiliation_to_a_new_organization_is_refused_on_until(
+        self, client, named
+    ):
+        response = add(client, **self.named_org(start="2018", end="2020"))
+
+        assert response.status_code == 200
+        assert "end" in response.context["form"].errors
+        assert not Organization.objects.filter(name="Open Lab").exists()
+        assert not named.person.affiliations.exists()
+
+    def test_no_name_is_a_bad_request(self, client, named):
+        response = add(client, org_name="  ")
+
+        assert response.status_code == 400
+        assert not named.person.affiliations.exists()
+
+    def test_a_name_too_long_for_an_organization_is_refused_in_place(
+        self, client, named
+    ):
+        longest = Organization._meta.get_field("name").max_length
+
+        response = add(client, **self.named_org(org_name="x" * (longest + 1)))
+
+        assert response.status_code == 200
+        assert response.context["form"].non_field_errors()
+        assert not Organization.objects.filter(name__startswith="xxx").exists()
+        assert not named.person.affiliations.exists()
+
+    def test_a_kind_that_is_not_one_is_refused_in_place(self, client, named):
+        response = add(client, **self.named_org(type="spaceship"))
+
+        assert response.status_code == 200
+        assert "type" in response.context["form"].errors
+        assert not Organization.objects.filter(name="Open Lab").exists()
+
+
+class TestAffiliationsStepRefusesTheForm:
+    @pytest.fixture
+    def organization(self):
+        return OrganizationFactory()
+
+    def test_a_future_date_is_refused_with_what_was_entered_kept(
+        self, client, named, organization
+    ):
+        future = str(timezone.localdate().year + 1)
+
+        response = add(
+            client, org=organization.uuid, department="Geology", start=future
+        )
+
+        assert response.status_code == 200
+        assert "HX-Redirect" not in response
+        form = response.context["form"]
+        assert "start" in form.errors
+        assert form["department"].value() == "Geology"
+        soup = BeautifulSoup(response.content, "html.parser")
+        assert soup.select_one(f"input[name=org][value='{organization.uuid}']")
+        assert not named.person.affiliations.exists()
+
+    def test_until_before_since_is_refused_on_until(self, client, named, organization):
+        response = add(client, org=organization.uuid, start="2020-06", end="2019")
+
+        assert response.status_code == 200
+        assert list(response.context["form"].errors) == ["end"]
+        assert not named.person.affiliations.exists()
+
+    def test_until_in_the_same_year_as_a_since_to_the_month_is_accepted(
+        self, client, named, organization
+    ):
+        response = add(client, org=organization.uuid, start="2020-06", end="2020")
+
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        affiliation = affiliation_to(named.person, organization)
+        assert (str(affiliation.start_date), str(affiliation.end_date)) == (
+            "2020-06",
+            "2020",
+        )
+        assert affiliation.is_primary is False
+
+
+class TestAffiliationsStepContinues:
+    def test_continue_with_an_affiliation_marks_the_step_done_and_goes_to_the_next(
+        self, client, named
+    ):
+        AffiliationFactory(person=named.person)
+
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.status_code == 302
+        assert response.url == reverse(ABOUT_URL)
+        named.refresh_from_db()
+        assert "affiliations" in named.done
+
+    def test_continue_with_no_affiliation_and_no_answer_shows_the_page_again(
+        self, client, named
+    ):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.status_code == 400
+        assert response.context["error"]
+        assert response.templates[0].name == "onboarding/welcome/affiliations.html"
+        named.refresh_from_db()
+        assert "affiliations" not in named.done
+
+    def test_a_pending_affiliation_counts_for_continue(self, client, named):
+        AffiliationFactory(person=named.person, type=Affiliation.MembershipType.PENDING)
+
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.status_code == 302
+
+    def test_continue_with_an_affiliation_clears_independent(self, client, named):
+        named.independent = True
+        named.save()
+        AffiliationFactory(person=named.person)
+
+        client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        named.refresh_from_db()
+        assert named.independent is False
+
+    def test_continue_keeps_the_way_back_to_the_confirm_step(self, client, named):
+        AffiliationFactory(person=named.person)
+
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=confirm", {"action": "continue"}
+        )
+
+        assert response.url == reverse(CONFIRM_URL)
+
+    def test_independent_sets_the_answer_marks_the_step_and_goes_on(
+        self, client, named
+    ):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "independent"})
+
+        assert response.status_code == 302
+        assert response.url == reverse(ABOUT_URL)
+        named.refresh_from_db()
+        assert named.independent is True
+        assert "affiliations" in named.done
+
+    def test_the_independent_button_is_offered_only_with_no_affiliation(
+        self, client, named
+    ):
+        def offers_independent():
+            html = client.get(reverse(AFFILIATIONS_URL)).content.decode()
+            soup = BeautifulSoup(html, "html.parser")
+            return bool(soup.select('button[name="action"][value="independent"]'))
+
+        assert offers_independent() is True
+
+        AffiliationFactory(person=named.person)
+
+        assert offers_independent() is False
+
+    def test_adding_an_organization_clears_independent(self, client, named):
+        named.independent = True
+        named.save()
+
+        add(client, org=OrganizationFactory().uuid)
+
+        named.refresh_from_db()
+        assert named.independent is False
+
+    def test_an_unknown_action_changes_nothing(self, client, named):
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "explode"})
+
+        assert response.status_code == 302
+        named.refresh_from_db()
+        assert "affiliations" not in named.done
+
+    def test_a_person_without_a_name_cannot_add(self, client, nameless):
+        organization = OrganizationFactory()
+
+        response = add(client, org=organization.uuid)
+
+        assert response.url == reverse(NAME_URL)
+        assert not nameless.affiliations.exists()
+
+
+def action_values(response):
+    """Return the values of the actions the page offers, in page order."""
+    soup = BeautifulSoup(response.content, "html.parser")
+    return [
+        button["value"]
+        for button in soup.select("button[form=ob-affiliation-actions][name=action]")
+    ]
+
+
+def act(client, action, affiliation, query=""):
+    """Post one of the list's actions on an affiliation."""
+    return client.post(
+        reverse(AFFILIATIONS_URL) + query, {"action": f"{action}:{affiliation.pk}"}
+    )
+
+
+class TestAffiliationsStepLists:
+    def test_the_rows_are_primary_first_then_current_then_ended_by_name(
+        self, client, named
+    ):
+        person = named.person
+        ended = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Aaa ended"),
+            end_date="2021",
+        )
+        other = AffiliationFactory(
+            person=person, organization=OrganizationFactory(name="Zzz current")
+        )
+        pending = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Bbb pending"),
+            type=Affiliation.MembershipType.PENDING,
+        )
+        primary = AffiliationFactory(
+            person=person,
+            organization=OrganizationFactory(name="Mmm primary"),
+            is_primary=True,
+        )
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        rows = [a.pk for a in response.context["affiliations"]]
+        assert rows == [primary.pk, pending.pk, other.pk, ended.pk]
+
+    def test_the_list_holds_only_the_persons_own(self, client, named):
+        AffiliationFactory()
+        mine = AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert [a.pk for a in response.context["affiliations"]] == [mine.pk]
+
+    def test_a_current_affiliation_that_is_not_primary_offers_all_three(
+        self, client, named
+    ):
+        AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert f"primary:{other.pk}" in action_values(response)
+        assert f"ended:{other.pk}" in action_values(response)
+        assert f"remove:{other.pk}" in action_values(response)
+
+    def test_the_primary_offers_end_and_remove_but_not_make_primary(
+        self, client, named
+    ):
+        primary = AffiliationFactory(person=named.person, is_primary=True)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert action_values(response) == [
+            f"ended:{primary.pk}",
+            f"remove:{primary.pk}",
+        ]
+
+    def test_an_ended_affiliation_offers_only_remove(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2021")
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        assert action_values(response) == [f"remove:{ended.pk}"]
+
+    def test_the_primary_is_marked_and_no_other_row_is(self, client, named):
+        AffiliationFactory(person=named.person, is_primary=True)
+        AffiliationFactory(person=named.person)
+
+        response = client.get(reverse(AFFILIATIONS_URL))
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        assert len(soup.select("[data-primary-affiliation]")) == 1
+
+    def test_the_section_leads_the_search_with_add_another_only_with_rows(
+        self, client, named
+    ):
+        empty = client.get(reverse(AFFILIATIONS_URL))
+        AffiliationFactory(person=named.person)
+        listed = client.get(reverse(AFFILIATIONS_URL))
+
+        assert not BeautifulSoup(empty.content, "html.parser").select(
+            "#ob-affiliation-actions"
+        )
+        assert BeautifulSoup(listed.content, "html.parser").select(
+            "#ob-affiliation-actions"
+        )
+
+
+class TestAffiliationsStepActions:
+    def test_make_primary_moves_the_mark_and_keeps_the_way_back(self, client, named):
+        old = AffiliationFactory(person=named.person, is_primary=True)
+        new = AffiliationFactory(person=named.person)
+
+        response = act(client, "primary", new, "?next=confirm")
+
+        assert response.status_code == 302
+        assert response.url == reverse(AFFILIATIONS_URL) + "?next=confirm"
+        old.refresh_from_db()
+        new.refresh_from_db()
+        assert (old.is_primary, new.is_primary) == (False, True)
+
+    def test_end_records_the_current_year_and_leaves_none_primary(self, client, named):
+        primary = AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person)
+
+        act(client, "ended", primary)
+
+        primary.refresh_from_db()
+        other.refresh_from_db()
+        assert primary.end_date.year == timezone.now().year
+        assert primary.is_primary is False
+        assert other.is_primary is False
+
+    def test_remove_deletes_the_affiliation_and_keeps_the_organization(
+        self, client, named
+    ):
+        affiliation = AffiliationFactory(person=named.person)
+
+        act(client, "remove", affiliation)
+
+        assert not Affiliation.objects.filter(pk=affiliation.pk).exists()
+        assert Organization.objects.filter(pk=affiliation.organization.pk).exists()
+
+    @pytest.mark.parametrize("action", ["ended", "remove"])
+    def test_an_owner_is_refused_with_a_message_and_nothing_changes(
+        self, client, named, action
+    ):
+        owner = AffiliationFactory(
+            person=named.person, type=Affiliation.MembershipType.OWNER
+        )
+
+        response = act(client, action, owner)
+
+        assert response.status_code == 302
+        owner.refresh_from_db()
+        assert owner.end_date is None
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["error"]
+
+    def test_an_ended_affiliation_cannot_be_made_primary(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2021")
+
+        response = act(client, "primary", ended)
+
+        ended.refresh_from_db()
+        assert ended.is_primary is False
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["error"]
+
+    @pytest.mark.parametrize("action", ["primary", "ended", "remove"])
+    def test_another_persons_affiliation_is_not_found_and_unchanged(
+        self, client, named, action
+    ):
+        theirs = AffiliationFactory()
+
+        response = act(client, action, theirs)
+
+        assert response.status_code == 404
+        theirs.refresh_from_db()
+        assert (theirs.end_date, theirs.is_primary) == (None, False)
+
+
+class TestReturnToTheEditingPage:
+    """A step opened from the editing page returns to it."""
+
+    def test_continuing_with_next_profile_goes_to_the_editing_page(self, client, named):
+        AffiliationFactory(person=named.person)
+
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=profile", {"action": "continue"}
+        )
+
+        assert response.url == named.person.get_update_url()
+
+    def test_the_independent_answer_with_next_profile_goes_to_the_editing_page(
+        self, client, named
+    ):
+        response = client.post(
+            reverse(AFFILIATIONS_URL) + "?next=profile", {"action": "independent"}
+        )
+
+        assert response.url == named.person.get_update_url()
+
+    def test_a_person_who_finished_setting_up_goes_to_the_editing_page(
+        self, client, named
+    ):
+        named.completed = named.started
+        named.save(update_fields=["completed"])
+        AffiliationFactory(person=named.person)
+
+        response = client.post(reverse(AFFILIATIONS_URL), {"action": "continue"})
+
+        assert response.url == named.person.get_update_url()
+
+    def test_the_form_and_back_keep_the_query(self, client, named):
+        response = client.get(reverse(AFFILIATIONS_URL) + "?next=profile")
+
+        assert response.context["back_url"] == f"{reverse(NAME_URL)}?next=profile"
+        assert 'action="?next=profile"' in response.content.decode()
+
+    def test_the_form_has_no_profile_query_without_it(self, client, named):
+        html = client.get(reverse(AFFILIATIONS_URL)).content.decode()
+
+        assert "next=profile" not in html
+
+
+class TestConfirmPageOrganizations:
+    """The where you work line of the confirm page."""
+
+    def row(self, client):
+        return page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[2]
+
+    def test_each_current_organization_is_listed_and_the_primary_is_marked(
+        self, client, named
+    ):
+        main = AffiliationFactory(person=named.person, is_primary=True)
+        other = AffiliationFactory(person=named.person, is_primary=False)
+
+        row = self.row(client)
+
+        listed = [li.get_text() for li in row.select("dd [data-organization]")]
+        assert len(listed) == 2
+        assert main.organization.name in listed[0]
+        assert other.organization.name in listed[1]
+        assert len(row.select("[data-primary]")) == 1
+        assert main.organization.name in row.select_one("[data-primary]").parent.text
+
+    def test_the_primary_is_not_marked_when_it_is_the_only_one(self, client, named):
+        AffiliationFactory(person=named.person, is_primary=True)
+
+        row = self.row(client)
+
+        assert len(row.select("dd [data-organization]")) == 1
+        assert not row.select("[data-primary]")
+
+    def test_an_ended_affiliation_is_not_listed(self, client, named):
+        ended = AffiliationFactory(person=named.person, end_date="2020")
+
+        row = self.row(client)
+
+        assert ended.organization.name not in row.get_text()
+
+    def test_a_dash_stands_for_no_organization(self, client, named):
+        row = self.row(client)
+
+        assert row.select_one("dd").get_text(strip=True) == "—"
+
+    def test_independent_is_marked_and_none_is_not(self, client, named):
+        assert not self.row(client).select("[data-independent]")
+
+        named.independent = True
+        named.save(update_fields=["independent"])
+
+        assert len(self.row(client).select("dd [data-independent]")) == 1
+
+    def test_the_change_link_returns_to_the_confirm_step(self, client, named):
+        assert hrefs(self.row(client)) == [f"{reverse(AFFILIATIONS_URL)}?next=confirm"]

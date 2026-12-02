@@ -474,3 +474,28 @@ class TestContributionKinds:
             list(Contribution.objects.for_entity(dataset).people())
         with django_assert_num_queries(1):
             list(Contribution.objects.for_entity(dataset).organizations())
+
+
+class TestAffiliationManagersMethod:
+    @pytest.mark.django_db
+    def test_managers_are_current_owners_and_administrators_only(self, db):
+        from fairdm.factories import (
+            AffiliationFactory,
+            OrganizationFactory,
+            PersonFactory,
+        )
+
+        types = Affiliation.MembershipType
+        org = OrganizationFactory()
+        owner = AffiliationFactory(organization=org, type=types.OWNER)
+        admin = AffiliationFactory(organization=org, type=types.ADMIN)
+        AffiliationFactory(organization=org, type=types.MEMBER)
+        AffiliationFactory(organization=org, type=types.PENDING)
+        AffiliationFactory(organization=org, type=types.ADMIN, end_date="2020")
+        AffiliationFactory(organization=org, type=types.OWNER, end_date="2020")
+        AffiliationFactory(organization=OrganizationFactory(), type=types.OWNER)
+
+        managers = org.affiliations.managers()
+
+        assert set(managers) == {owner, admin}
+        assert not managers.filter(person=PersonFactory()).exists()

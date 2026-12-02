@@ -1,9 +1,11 @@
 """Tests for the name form and the other names formset."""
 
 import pytest
+from django.utils import timezone
 
 from fairdm.contrib.onboarding.forms import (
     AboutForm,
+    AffiliationDetailsForm,
     LinkForm,
     NameForm,
     OtherNameFormSet,
@@ -232,3 +234,89 @@ class TestAboutForm:
 
     def test_it_has_only_the_image_and_the_biography(self):
         assert list(AboutForm().fields) == ["image", "profile"]
+
+
+def date_parts(**dates):
+    """Return the posted parts of partial dates given as ISO text, by field name."""
+    data = {}
+    for name, value in dates.items():
+        year, month, day = [*value.split("-"), "", ""][:3]
+        data |= {f"{name}_year": year, f"{name}_month": month, f"{name}_day": day}
+    return data
+
+
+class TestAffiliationDetailsFormDates:
+    """The dates may not be in the future, and Until may not precede Since."""
+
+    @staticmethod
+    def form(**dates):
+        return AffiliationDetailsForm(date_parts(**dates), new_org=False, first=False)
+
+    @pytest.mark.parametrize("field", ["start", "end"])
+    def test_a_year_that_has_not_come_is_refused(self, field):
+        form = self.form(**{field: str(timezone.localdate().year + 1)})
+
+        assert not form.is_valid()
+        assert field in form.errors
+
+    @pytest.mark.parametrize("field", ["start", "end"])
+    def test_this_year_is_accepted(self, field):
+        form = self.form(**{field: str(timezone.localdate().year)})
+
+        assert form.is_valid()
+
+    @pytest.mark.parametrize(
+        ("start", "end", "refused"),
+        [
+            ("2020-06", "2019", True),
+            ("2020-06-15", "2020-06-14", True),
+            ("2020-06", "2020", False),
+            ("2020", "2020-03", False),
+            ("2019", "2020", False),
+        ],
+    )
+    def test_until_is_compared_with_since_at_their_precision(self, start, end, refused):
+        form = self.form(start=start, end=end)
+
+        assert form.is_valid() is not refused
+        assert ("end" in form.errors) is refused
+
+    def test_the_dates_may_be_left_out(self):
+        form = self.form()
+
+        assert form.is_valid()
+        assert form.cleaned_data["start"] == ""
+        assert form.cleaned_data["end"] == ""
+
+
+class TestAffiliationDetailsFormFields:
+    """Which fields the form carries."""
+
+    def test_type_and_city_are_asked_for_a_new_organization_only(self):
+        new = AffiliationDetailsForm(new_org=True, first=False)
+        known = AffiliationDetailsForm(new_org=False, first=False)
+
+        assert {"type", "city"} <= set(new.fields)
+        assert not {"type", "city"} & set(known.fields)
+        assert new.fields["type"].initial == "other"
+
+    def test_the_type_is_one_of_the_organization_types(self):
+        form = AffiliationDetailsForm({"type": "spaceship"}, new_org=True, first=False)
+
+        assert not form.is_valid()
+        assert "type" in form.errors
+
+    def test_primary_is_not_asked_of_a_first_affiliation(self):
+        first = AffiliationDetailsForm(new_org=False, first=True)
+        later = AffiliationDetailsForm(new_org=False, first=False)
+
+        assert "main" not in first.fields
+        assert "main" in later.fields
+
+    def test_the_department_is_limited_to_255_characters(self):
+        form = AffiliationDetailsForm(
+            {"department": "x" * 256}, new_org=False, first=False
+        )
+
+        assert not form.is_valid()
+        assert "department" in form.errors

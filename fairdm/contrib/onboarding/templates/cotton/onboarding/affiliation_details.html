@@ -1,0 +1,43 @@
+{# @description The organization picked in the where you work step, and the little the portal asks about it. Swapped in for the picker; Back brings the picker back. Reads organization, record (a ROR record), name, initials, form and foot from the page. #}
+{% load i18n crispy_forms_tags %}
+<div id="contrib-sheet-step" class="contrib-step">
+  <form method="post" id="ob-affiliation-add" class="ob-stack" hx-post="{{ request.path }}{{ return_query }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="add">
+    {% if organization %}
+      <input type="hidden" name="org" value="{{ organization.uuid }}">
+      <c-list><c-contributor.row :contributor="organization" /></c-list>
+    {% elif record %}
+      <input type="hidden" name="ror" value="{{ record.id }}">
+      <ul class="contrib-picks"><li><div class="contrib-pick">
+        <c-mvp.avatar alt="" size="sm" placeholder="{{ initials }}" shape="rounded-box" variant="base-300" only />
+        <span class="contrib-pick-text"><span class="contrib-pick-name">{{ record.name }}</span></span>
+        <span class="badge badge-sm badge-success flex-none">{% translate "New" %}</span>
+      </div></li></ul>
+    {% else %}
+      <input type="hidden" name="org_name" value="{{ name }}">
+      <ul class="contrib-picks"><li><div class="contrib-pick">
+        <c-mvp.avatar alt="" size="sm" placeholder="{{ initials }}" shape="rounded-box" variant="base-300" only />
+        <span class="contrib-pick-text"><span class="contrib-pick-name">{{ name }}</span></span>
+        <span class="badge badge-sm badge-success flex-none">{% translate "New" %}</span>
+      </div></li></ul>
+      <div class="ob-grid-2">
+        {{ form.type|as_crispy_field }}
+        {{ form.city|as_crispy_field }}
+      </div>
+      <p class="ob-small ob-muted">{% translate "You'll look after its page in the portal until you hand it to someone else." %}</p>
+    {% endif %}
+    {% if form.non_field_errors %}
+      <c-alert variant="error" soft role="alert">
+        {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+      </c-alert>
+    {% endif %}
+    {{ form.department|as_crispy_field }}
+    <div class="ob-grid-2">
+      {{ form.start|as_crispy_field }}
+      {{ form.end|as_crispy_field }}
+    </div>
+    {% if form.main %}{{ form.main|as_crispy_field }}{% endif %}
+  </form>
+  <c-contributor.tab.foot />
+</div>

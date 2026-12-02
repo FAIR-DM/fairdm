@@ -1,0 +1,25 @@
+{# @description The organization picker of the where you work step: the search kept at the top and the results open under it from the start. Picking a row swaps in the details. Reads here (the step's address with a query in it), query, retry and what the results component reads from the page. #}
+{% load i18n %}
+<div id="contrib-sheet-step" class="contrib-step" data-contrib-affiliation-step>
+  {% if retry %}
+    <c-alert variant="error" soft data-retry role="alert"><span>{% translate "ROR did not answer. Try again in a moment." %}</span></c-alert>
+  {% endif %}
+  <div class="flex flex-col gap-2 pb-1">
+    <label class="input contrib-search w-full">
+      <c-icon name="search" aria-hidden="true" />
+      <input type="search"
+             name="aq"
+             value="{{ query }}"
+             autocomplete="off"
+             placeholder="{% translate "Search organizations" %}"
+             aria-label="{% translate "Search organizations" %}"
+             hx-get="{{ here }}&stage=results"
+             hx-trigger="input changed delay:250ms, search"
+             hx-target="#contrib-affiliation-results"
+             hx-swap="innerHTML">
+    </label>
+  </div>
+  <div id="contrib-affiliation-results" aria-live="polite">
+    <c-contributor.tab.affiliation-results />
+  </div>
+</div>

@@ -1,10 +1,11 @@
-{# @description The organizations to pick as someone's affiliation: from their ORCID record, from their profile, then the portal's; the typed name as a New row. Reads orcid, theirs, others, query and new_row from the page. #}
+{# @description The organizations to pick as someone's affiliation: from their ORCID record, from their profile, then the portal's; the typed name as a New row. Reads orcid, theirs, others, ror, query and new_row from the page, and optionally orcid_label (the ORCID group's heading), pick_icon (the icon at the end of each row) and ror_unavailable (shows that ROR could not be searched). #}
 {% load i18n %}
+{% translate "From their ORCID record" as their_orcid %}{% firstof orcid_label their_orcid as orcid_heading %}
 {% if orcid %}
-  <p class="contrib-group">{% translate "From their ORCID record" %}</p>
-  <ul class="contrib-picks" aria-label="{% translate "From their ORCID record" %}">
+  <p class="contrib-group">{{ orcid_heading }}</p>
+  <ul class="contrib-picks" aria-label="{{ orcid_heading }}">
     {% for entry in orcid %}
-      <c-contributor.tab.pick url="{{ entry.url }}" name="{{ entry.name }}" :current="entry.current" data-contrib-orcid-affiliation>
+      <c-contributor.tab.pick url="{{ entry.url }}" name="{{ entry.name }}" :current="entry.current" icon="{{ pick_icon }}" data-contrib-orcid-affiliation>
         <c-slot name="avatar"><c-mvp.avatar alt="" size="sm" placeholder="{{ entry.initials }}" shape="rounded-box" variant="base-300" only /></c-slot>
       </c-contributor.tab.pick>
     {% endfor %}
@@ -24,7 +25,7 @@
   {% if orcid or theirs %}<p class="contrib-group">{% translate "Other organizations" %}</p>{% endif %}
   <ul class="contrib-picks" aria-label="{% translate "Organizations in the portal" %}" data-contrib-portal-organizations>
     {% for org, url in others %}
-      <c-contributor.tab.pick url="{{ url }}" name="{{ org.name }}" sub="{% if org.city or org.country %}{{ org.city }}{% if org.city and org.country %}, {% endif %}{{ org.country.name }}{% endif %}">
+      <c-contributor.tab.pick url="{{ url }}" name="{{ org.name }}" icon="{{ pick_icon }}" sub="{% if org.city or org.country %}{{ org.city }}{% if org.city and org.country %}, {% endif %}{{ org.country.name }}{% endif %}">
         <c-slot name="avatar"><c-contributor.avatar :contributor="org" size="sm" /></c-slot>
       </c-contributor.tab.pick>
     {% endfor %}
@@ -32,4 +33,15 @@
 {% elif not orcid and not theirs %}
   <p class="contrib-none">{% if query %}{% blocktranslate %}No organization called “{{ query }}” is in the portal.{% endblocktranslate %}{% else %}{% translate "The portal has no organizations yet." %}{% endif %}</p>
 {% endif %}
+{% if ror %}
+  <p class="contrib-group">{% translate "From the Research Organization Registry" %}</p>
+  <ul class="contrib-picks" aria-label="{% translate "Organizations found in ROR" %}" data-contrib-ror-organizations>
+    {% for record in ror %}
+      <c-contributor.tab.pick url="{{ record.url }}" name="{{ record.name }}" sub="{{ record.detail }}" badge="{% translate "New" %}">
+        <c-slot name="avatar"><c-mvp.avatar alt="" size="sm" placeholder="{{ record.initials }}" shape="rounded-box" variant="base-300" only /></c-slot>
+      </c-contributor.tab.pick>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% if ror_unavailable %}<p class="contrib-none" data-ror-unavailable>{% translate "ROR could not be searched just now. Try again in a moment." %}</p>{% endif %}
 {% if new_row %}<c-contributor.tab.new-row />{% endif %}

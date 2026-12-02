@@ -1,0 +1,54 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n static %}
+{% block step_title %}{% trans "Where you work" %}{% endblock %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'contributors/tab.css' %}" />
+{% endblock styles %}
+{% block step %}
+  {{ details_media }}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}</span>
+    <h1>{% trans "Where do you work?" %}</h1>
+    <p>{% trans "Your organizations go into your credits with their ROR ID, so a reader can tell which institution the work came from." %}</p>
+  </div>
+
+  {% if error %}<c-alert variant="error" soft role="alert"><span>{{ error }}</span></c-alert>{% endif %}
+
+  {% if affiliations %}
+    <section class="ob-section">
+      <h2 class="ob-section__title">{% trans "Your organizations" %}</h2>
+      <form method="post" id="ob-affiliation-actions">{% csrf_token %}</form>
+      <c-list>
+        {% for affiliation in affiliations %}
+          <c-contributor.row :contributor="affiliation.organization">
+            <c-slot name="actions">
+              {% if affiliation.is_primary %}<span class="tooltip" data-tip="{% trans "Your main organization" %}" data-primary-affiliation><c-icon name="star_filled" class="text-primary" aria-label="{% trans "Your main organization" %}" /></span>{% endif %}
+              <c-mvp.dropdown halign="end">
+                <c-slot name="button"><c-button tabindex="0" role="button" size="sm" ghost icon="menu_vertical" aria-label="{% blocktrans with name=affiliation.organization.name %}Change {{ name }}{% endblocktrans %}" only /></c-slot>
+                <c-menu aria-label="{% blocktrans with name=affiliation.organization.name %}Change {{ name }}{% endblocktrans %}" class="w-56">
+                  {% if not affiliation.is_primary and not affiliation.end_date %}<c-menu.item text="{% trans "Make it my main one" %}" type="submit" form="ob-affiliation-actions" name="action" value="primary:{{ affiliation.pk }}" />{% endif %}
+                  {% if not affiliation.end_date %}<c-menu.item text="{% trans "I no longer work here" %}" type="submit" form="ob-affiliation-actions" name="action" value="ended:{{ affiliation.pk }}" />{% endif %}
+                  <c-menu.item text="{% trans "Remove" %}" type="submit" form="ob-affiliation-actions" name="action" value="remove:{{ affiliation.pk }}" class="text-error" />
+                </c-menu>
+              </c-mvp.dropdown>
+            </c-slot>
+          </c-contributor.row>
+        {% endfor %}
+      </c-list>
+    </section>
+  {% endif %}
+
+  <section class="ob-section">
+    <h2 class="ob-section__title">{% if affiliations %}{% trans "Add another" %}{% else %}{% trans "Find your organization" %}{% endif %}</h2>
+    <c-onboarding.affiliation-search />
+  </section>
+
+  <form method="post" {% if return_query %}action="{{ return_query }}"{% endif %} class="ob-actions ob-page-actions">
+    {% csrf_token %}
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+    <span class="ob-spacer"></span>
+    {% if not has_affiliation %}<button type="submit" class="btn btn-ghost" name="action" value="independent">{% trans "I'm not affiliated with an organization" %}</button>{% endif %}
+    <button type="submit" class="btn btn-primary" name="action" value="continue">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+  </form>
+{% endblock step %}

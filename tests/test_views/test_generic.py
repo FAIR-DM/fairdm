@@ -662,23 +662,23 @@ class TestDashboard:
         assert home_for(record.person).get_setting_up() is None
 
     def test_a_person_with_parts_left_is_given_what_the_record_reports(self):
-        record = OnboardingFactory(done=["name"])
+        record = OnboardingFactory(done=["name", "affiliations"])
 
         setting_up = home_for(record.person).get_setting_up()
 
         assert setting_up == Onboarding.objects.status_for(record.person)
-        assert setting_up["done"] == 1
+        assert setting_up["done"] == 2
         assert [part["url_name"] for part in setting_up["parts"]] == [
             "onboarding:confirm"
         ]
 
     def test_the_panel_is_in_the_context_only_while_parts_are_left(self):
-        record = OnboardingFactory(done=["name"])
+        record = OnboardingFactory(done=["name", "affiliations"])
 
         with_parts = home_for(record.person).get_dashboard_context({})
         without = home_for(UserFactory()).get_dashboard_context({})
 
-        assert with_parts["dash"]["setting_up"]["total"] == 2
+        assert with_parts["dash"]["setting_up"]["total"] == 3
         assert "setting_up" not in without["dash"]
 
     def test_a_signed_in_page_is_named_the_dashboard(self):

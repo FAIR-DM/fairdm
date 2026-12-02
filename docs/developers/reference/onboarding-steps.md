@@ -26,13 +26,13 @@ The agreed order of all six steps is:
 | Order | `key` | Label | Delivered by |
 |---|---|---|---|
 | 1 | `name` | Your name | This app |
-| 2 | `affiliations` | Where you work | The organisations feature |
+| 2 | `affiliations` | Where you work | This app |
 | 3 | `identifiers` | Personal identifiers | The identifiers feature |
 | 4 | `is_this_you` | Is this you? | The profile-claiming feature |
 | 5 | `about` | About you | This app |
 | 6 | `confirm` | Confirm your profile | This app |
 
-`STEPS` holds only the steps whose views are installed. It holds `name`, `about` and `confirm`, so the frame shows three steps and `confirm` is step 3. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
+`STEPS` holds only the steps whose views are installed. It holds `name`, `affiliations`, `about` and `confirm`, so the frame shows four steps and `confirm` is step 4. `confirm` is required, cannot be skipped and is not citable, so the dashboard counts it once, as its own part, and never as a citable step. A feature that delivers one of the others adds its `Step` to the tuple at its place in this order, so the steps it sits between keep their order and every later step's number moves up by one. The `url_name` of each listed step must reverse, because the run of steps links to every one of them.
 
 ## Onboarding
 
@@ -47,6 +47,7 @@ The agreed order of all six steps is:
 | `done` | The keys of the steps the person finished or skipped |
 | `skipped` | The keys of the steps the person skipped. A skipped step is also in `done` |
 | `single_name` | The person said they have only one name |
+| `independent` | The person said they work at no organization. Adding an organization or continuing with one clears it |
 
 | Method or property | What it returns |
 |---|---|
@@ -68,26 +69,28 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 
 | Name | What it is |
 |---|---|
-| `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back, the query the form posts to and the address the step goes on to. `next_url()` is the confirm step when the step was opened with `?next=confirm`, otherwise the next step in `STEPS`, and the confirm step after the last |
+| `StepView` | The base of every step. It needs a signed-in person, starts their record and gives the frame the run of steps, the step's number, the address of Back, the query the form posts to and the address the step goes on to. `next_url()` is the person's editing page when the step was opened with `?next=profile`, the confirm step when it was opened with `?next=confirm`, otherwise the next step in `STEPS`, and the confirm step after the last |
 | `StepsIndexView` | `/welcome/`. Goes to the dashboard for a person who has confirmed, otherwise to the first step not done, which is the confirm step once every other step is done |
 | `NameStepView` | `/welcome/name/`. Shows `NameForm` and the other names, and stores them on the person |
-| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the name step |
-| `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
+| `AffiliationsStepView` | `/welcome/where-you-work/`. Opens only for a person with a name. A GET draws the organization picker. `stage=results`, `stage=search` and `stage=details` return the picker's parts alone for htmx, the last for the organization picked by `org` (a portal organization's ID), `ror` (a ROR ID, always fetched from ROR) or `org_name` (a new organization), with `start`, `end` and `department` starting the form. A POST with `action=add` validates `AffiliationDetailsForm` and makes the affiliation through `Affiliating`, then sends htmx back to the step. A refused form is returned with what was entered. Each ROR fetch counts against the person's search limit. A ROR pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. A new organization's name longer than an `Organization` name allows is refused in place. A POST with `action=continue` records the step and goes on, and `action=independent` records that the person works at no organization (`Onboarding.independent`) and goes on. A POST with `action=primary`, `ended` or `remove` changes one listed affiliation through `Affiliating`. Continue with neither an affiliation nor `independent` returns the page with status 400. For a person who has confirmed, the step goes on to the editing page. Back goes to the name step. The service is described in [Affiliating](affiliating.md) |
+| `AboutStepView` | `/welcome/about-you/`. Shows `AboutForm` and the links, and stores the image, the biography and the links on the person. It sends a person who has no name to the name step. A POST with `action=skip` stores nothing, records the step as skipped and goes on. Back goes to the where you work step |
+| `ConfirmStepView` | `/welcome/confirm/`. Shows the public name, the other names, the person's current organizations (the primary one marked when there is more than one, `organizations` in the context, and a line for `independent`), the biography and the links, an em dash for each empty value, and a link to change each part. It sends a person who has no name to the name step. A POST records `completed` once, adds a success message and goes to the dashboard. It changes nothing on the person. Back goes to the about step |
 | `FinishLaterView` | `/welcome/later/`, POST only. Goes home with a message for a person who has a name, otherwise back to the name step |
 | `NameForm` | A given name, a family name, a checkbox for having one name only, and the public name |
 | `OtherNameForm` | One other name as a given name and a family name |
 | `OtherNameFormSet` | The rows of `OtherNameForm`, built on `BaseOtherNameFormSet`, which fills the rows from the stored other names and joins each pair back into the stored string. It allows ten rows and refuses a post of more |
 | `join_names(given, family)` | The two names with a space between, leaving out an empty one. It gives the stored public name and each stored other name |
+| `AffiliationDetailsForm` | The details of one place the person works: department, Since and Until (partial dates that may not be in the future, Until not before Since at each date's precision) and whether it is the primary organization, which is left out for a person with no current affiliation. An organization added by name also asks its type and city |
 | `AboutForm` | A model form on `Person` with the profile image and the biography (up to 1500 characters) |
 | `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |
 | `BaseLinkFormSet` | The rows of `LinkForm`. `links()` returns the address of every row that is kept and not empty |
 | `link_formset_class(count)` | The links formset class for a person with `count` links stored. It allows `max(3, count)` rows and refuses a posted row beyond that, so a profile with more than three links keeps all of them and no row can be added past the third |
 | `MAX_LINKS` | The number of link rows offered, 3 |
-| `RETURN_PARAM` | The query parameter that sends a person back to the confirm step, `next` |
-| `RETURN_VALUE` | The one value of `RETURN_PARAM` that is followed, `confirm`. Any other value, including an address, is ignored. The step's form posts to `?next=confirm`, so the way back survives a refused form and Skip |
+| `RETURN_PARAM` | The query parameter that sends a person back to where they came from, `next` |
+| `RETURN_VALUES` | The values of `RETURN_PARAM` that are followed: `confirm`, the confirm step, and `profile`, the person's editing page. Each is compared with the query and never used as an address, so any other value, including an address, is ignored. The step's form posts to the same query, and so does Back, so the way back survives a refused form and Skip |
 | `CONFIRM_KEY` | The key of the confirm step, `confirm` |
 
-`StepView.returns_to_confirm()` says whether the step was opened from the confirm step, and `StepView.return_query()` returns the query string the form posts to, empty when it was not.
+`StepView.return_value()` returns `confirm` or `profile` when the step was opened from there, else None, and `StepView.return_query()` returns the query string the form posts to, empty when there is none.
 
 ## OnboardingMiddleware
 
@@ -112,3 +115,22 @@ An address whose view comes from allauth (a module name starting with `allauth.`
 | `is_open(request)` | True for an address a held account may open |
 
 `NAME_URL` is the URL name the middleware redirects to, `onboarding:name`.
+
+## The organization picker
+
+`fairdm.contrib.onboarding.picker` builds what the picker on the "Where you work" step lists. `affiliation_results(person, query, here)` returns the context of the Contributors tab's `affiliation_results.html` component for one person and one search. `here` is the step's address with a query in it, which each row's address extends.
+
+`AffiliationPicker(person, query, here)` is the class behind it, and `context()` returns the same dictionary.
+
+| Key | What it holds |
+|---|---|
+| `query` | What was typed |
+| `orcid` | The organizations on the person's ORCID record that they do not have, narrowed by the query, each with its dates and department in its address. An entry with no ROR ID leads to the portal organization of that name when there is one, and is added by name otherwise. Empty when the person has no valid ORCID iD |
+| `orcid_label` | The heading of the ORCID group |
+| `others` | The portal's organizations the person does not have, as `(organization, address)`, narrowed by name and other names |
+| `ror` | The active organizations ROR finds that the portal does not hold under their ROR ID, each marked New. Only when three or more characters were typed |
+| `ror_unavailable` | True when ROR could not be asked, or the person reached the search limit. The results show a line saying so, and the rest of the context is still there |
+| `pick_icon` | The icon at the end of each row, `plus` |
+| `new_row` | The typed name offered as a new organization, when no listed organization carries it |
+
+`pick.html` takes an optional `icon`, and `affiliation_results.html` takes the optional `orcid_label`, `pick_icon`, `ror` and `ror_unavailable`. The Contributors tab passes none of them and draws as before.

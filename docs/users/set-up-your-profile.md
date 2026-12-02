@@ -1,6 +1,6 @@
 # How to set up your profile
 
-This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
+This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
 
 ## Before you start
 
@@ -19,6 +19,45 @@ Given names are required, and so is a family name unless you ticked **I have onl
 
 When you open the step again, it shows what you stored. Each other name is split at its last space into a given name and a family name.
 
+## Say where you work
+
+Your organizations go into your credits with their ROR ID, so a reader can tell which institution the work came from. The step is headed **Where do you work?**, and it opens once you have given your name.
+
+### Add an organization
+
+1. Under **Find your organization**, type part of its name. The list narrows as you type.
+2. Pick the organization from the list. It comes from one of four places:
+    - **Your ORCID record.** If you have linked an ORCID iD, the organizations on it are listed first, and picking one starts the details with its dates and department.
+    - **The portal.** Organizations the portal already holds.
+    - **ROR.** After three characters, the Research Organization Registry is searched too. An organization the portal does not hold is marked **New**, and picking it adds it to the portal.
+    - **Its name.** If nothing matches, the name you typed is offered as a new organization. You are asked for its type and city.
+3. Fill in the details. **Department or group** says where in the organization you work. **Since** and **Until** take a year, or a year and month, or a full date, and may not be in the future. Leave **Until** empty if you still work there. Tick **Make it my primary organization** to make it the one that stands first. Your first organization is primary without ticking.
+4. Select **Add**. The organization is listed under **Your organizations**, and **Add another** adds more.
+
+You cannot add an organization twice. A problem with the details is marked beside the field, and what you typed is still there.
+
+### Change an organization
+
+Each organization has a menu.
+
+- **Make it my main one** makes it the primary organization.
+- **I no longer work here** records the current year as **Until** and leaves it listed as ended. Ending your primary organization leaves you with no primary one.
+- **Remove** takes it out of your list. The organization stays in the portal.
+
+You cannot end or remove an organization you own, which is the case for an organization you added yourself that nobody has taken over. Hand it to someone else first.
+
+### When an organization waits
+
+An organization is confirmed at once when you have a verified email address at one of its domains, or when nobody else looks after it. Otherwise it is listed under your organizations, but it does not appear on your public profile or in credits until one of the organization's owners or administrators confirms you. You see these organizations on your own pages, and nobody else does.
+
+### Work at no organization
+
+When your list is empty, select **I'm not affiliated with an organisation**. The step is then done. You cannot select **Continue** with neither an organization nor that answer. Adding an organization later clears the answer.
+
+### Come back to the step
+
+Open your own editing page. The notice at the top says where your organizations are managed and links to the step. Selecting **Continue** there returns you to your editing page. Once you have confirmed your profile, the step always returns you there.
+
 ## Say something about you
 
 This step is not required. You can skip it and come back to it later.
@@ -30,11 +69,11 @@ This step is not required. You can skip it and come back to it later.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
 
-Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your name. Select **Continue** or **Skip for now** to go on to confirming.
+Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to where you work. Select **Continue** or **Skip for now** to go on to confirming.
 
 ## Confirm your profile
 
-The last step shows what everyone sees on your profile: your name, your other names, the lines about you and your links. A part you left empty shows a dash.
+The last step shows what everyone sees on your profile: your name, your other names, where you work, the lines about you and your links. Where you work lists your current organizations, with your primary one marked when you have more than one. A part you left empty shows a dash.
 
 1. Check each part.
 2. To change one, select **Change** beside it. The step opens, and when you save it or skip it you come straight back to this step.

@@ -228,6 +228,25 @@ class AffiliationQuerySet(models.QuerySet):
 
         return self.current().filter(type=Affiliation.MembershipType.OWNER)
 
+    def managers(self):
+        """Filter to the current affiliations that can manage the organization.
+
+        These are the current owners (see :meth:`owners`) and the current
+        administrators. A caller that asks who could vouch for a person leaves that
+        person out.
+
+        Returns:
+            Current affiliations of type OWNER or ADMIN.
+        """
+        from fairdm.contrib.contributors.models import Affiliation
+
+        return self.current().filter(
+            type__in=[
+                Affiliation.MembershipType.OWNER,
+                Affiliation.MembershipType.ADMIN,
+            ]
+        )
+
 
 class AffiliationManager(models.Manager.from_queryset(AffiliationQuerySet)):
     """Manager for the Affiliation model, exposing the ``AffiliationQuerySet`` filters.
