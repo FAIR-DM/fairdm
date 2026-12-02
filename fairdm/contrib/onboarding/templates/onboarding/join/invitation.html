@@ -5,6 +5,9 @@
 {% block heading %}{% blocktranslate with portal=page_config.brand.text %}You're credited in {{ portal }}{% endblocktranslate %}{% endblock heading %}
 {% block content %}
   <div class="ob-stack">
+    {% if invitation.answer %}
+      <c-alert variant="info" soft><span>{% blocktranslate with date=invitation.answered|date:"j F Y" answer=invitation.get_answer_display|lower %}You answered this on {{ date }}: {{ answer }}.{% endblocktranslate %}</span></c-alert>
+    {% endif %}
     <p style="margin:0">{% blocktranslate with inviter=invitation.invited_by.name|default:_("Someone") name=profile.name count n=credits.rows|length|add:credits.hidden %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} record:{% plural %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} records:{% endblocktranslate %}</p>
     <c-onboarding.credit-list :credits="credits" />
     <c-collapse title="{% translate 'What the portal holds about you, and who can see it' %}" arrow class="bg-base-200">

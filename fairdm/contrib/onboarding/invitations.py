@@ -75,11 +75,28 @@ def send(invitation, request):
     )
 
 
+def can_change_answer(invitation):
+    """Say whether an invitation's answer, if it has one, may still be replaced.
+
+    Args:
+        invitation: The `Invitation` to check.
+
+    Returns:
+        True for an unanswered invitation, and for one answered "this isn't me" or
+        "don't list me" that no community manager has reviewed.
+    """
+    return not invitation.answer or (
+        invitation.answer != Invitation.Answer.JOINED and not invitation.reviewed
+    )
+
+
 def is_open(invitation):
     """Say whether an invitation can still be answered.
 
-    It is closed once answered, once the profile is claimed, deactivated or has
-    signed in, and once ``CLAIM_TOKEN_MAX_AGE`` seconds have passed since it was sent.
+    An answer of "this isn't me" or "don't list me" can be changed until a community
+    manager has dealt with it. The invitation is closed once it was set up as an
+    account or reviewed, once the profile is claimed, deactivated or has signed in,
+    and once ``CLAIM_TOKEN_MAX_AGE`` seconds have passed since it was sent.
 
     Args:
         invitation: The `Invitation` to check.
@@ -90,7 +107,7 @@ def is_open(invitation):
     profile = invitation.profile
     max_age = timedelta(seconds=getattr(settings, "CLAIM_TOKEN_MAX_AGE", 604800))
     return (
-        not invitation.answer
+        can_change_answer(invitation)
         and not profile.is_claimed
         and profile.is_active
         and profile.last_login is None
@@ -121,9 +138,9 @@ def answer(invitation, answer, objection="", note=""):
         note: What the person told a community manager.
 
     Raises:
-        InvitationRefused: The invitation was answered already.
+        InvitationRefused: The invitation was set up as an account or reviewed.
     """
-    if invitation.answer:
+    if not can_change_answer(invitation):
         raise InvitationRefused(_("This invitation was answered already."))
     invitation.answer = answer
     invitation.objection = objection

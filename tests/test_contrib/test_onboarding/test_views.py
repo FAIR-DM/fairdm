@@ -2907,6 +2907,34 @@ class TestInvitationPage:
         assert "credits" not in page.context
         assert invitation.answer == Invitation.Answer.JOINED
 
+    def test_an_invitation_answered_not_me_is_shown_again_with_its_answer(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        page = client.get(self.url(invitation))
+
+        assert page.context["invitation"].answer == Invitation.Answer.NOT_ME
+        assert "credits" in page.context
+
+    def test_an_answer_nobody_reviewed_can_be_changed(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        client.post(
+            self.url(invitation), {"answer": "object", "objection": "no-name"}
+        )
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.OBJECTED
+
+    def test_a_reviewed_answer_closes_the_invitation(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+        Invitation.objects.filter(pk=invitation.pk).update(reviewed=True)
+
+        page = client.get(self.url(invitation))
+
+        assert "credits" not in page.context
+
     def test_a_profile_that_has_since_been_claimed_cannot_be_set_up_again(
         self, client, invitation
     ):
