@@ -8,7 +8,9 @@ details of the affiliation.
 from urllib.parse import urlencode
 
 from django.db.models import Q
+from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
 from fairdm.contrib.contributors.plugins.tab_base import (
@@ -28,6 +30,20 @@ ROR_MIN_CHARACTERS = 3
 """The fewest characters typed before ROR is asked."""
 
 ROR_ADDRESS = "https://ror.org/{}"
+
+MANAGE_PICKER = {
+    "label": gettext_lazy("Organisation"),
+    "placeholder": gettext_lazy("University, institute or research group"),
+    "organizations": True,
+}
+"""What the search of the page that finds an organization to manage reads."""
+
+PARENT_PICKER = {
+    "label": gettext_lazy("Part of"),
+    "placeholder": gettext_lazy("The university or institute it belongs to"),
+    "organizations": True,
+}
+"""What the search of the parent of a new organization reads."""
 
 
 class AffiliationPicker:
@@ -242,3 +258,149 @@ def affiliation_results(person, query, here):
         :meth:`AffiliationPicker.context`.
     """
     return AffiliationPicker(person, query, here).context()
+
+
+def new_organization_address():
+    """Return the address of the page that adds an organization."""
+    return reverse("onboarding:organization-new")
+
+
+class OrganizationPicker(AffiliationPicker):
+    """Build the results of the picker that finds an organization to manage.
+
+    It is the affiliation picker without the ORCID group and without a group of the
+    person's own organizations: those are listed with every other one, so a person can
+    open one they manage. Each portal row leads to the pick address of its
+    organization and each registry row to the pick address of its registry ID.
+
+    Args:
+        person: The signed-in person.
+        query: What they typed, or an empty string.
+        here: The address of the page that holds the picker.
+        parent: Whether the rows choose the parent of a new organization, each asking
+            the page that adds one for the chosen-parent fragment.
+    """
+
+    def __init__(self, person, query, here="", parent=False):
+        super().__init__(person, query, here)
+        self.parent = parent
+        self.portal = Organization.objects.order_by("name")
+
+    def address(self, **picked):
+        """Return the address a row leads to.
+
+        Args:
+            **picked: What the row carries: ``org``, ``ror`` or ``org_name``.
+
+        Returns:
+            The address of the page that adds an organization for a new one, of the
+            parent fragment when choosing a parent, else of the pick.
+        """
+        if "org_name" in picked:
+            query = urlencode({"name": picked["org_name"]})
+            return f"{new_organization_address()}?{query}"
+        if self.parent:
+            chosen = (
+                f"org:{picked['org']}" if "org" in picked else f"ror:{picked['ror']}"
+            )
+            query = urlencode({"stage": "parent", "parent": chosen})
+            return f"{new_organization_address()}?{query}"
+        return f"{reverse('onboarding:organization-pick')}?{urlencode(picked)}"
+
+    def orcid_rows(self):
+        """Return no rows: this picker does not read the person's ORCID record.
+
+        Returns:
+            An empty list.
+        """
+        return []
+
+    def portal_rows(self, orcid):
+        """Return the portal's organizations the typed name finds, none before typing.
+
+        Args:
+            orcid: The ORCID group's rows, which this picker never has.
+
+        Returns:
+            A list of ``(organization, address)``, empty until something is typed.
+        """
+        if not self.query:
+            return []
+        return super().portal_rows(orcid)
+
+    def facts_of(self, organization):
+        """Return the line of facts under a portal organization's name.
+
+        Args:
+            organization: The portal organization.
+
+        Returns:
+            Its place, its kind, what it is part of, its other names and, unless the
+            rows choose a parent, whether it has managers, joined with a dot.
+        """
+        place = ", ".join(
+            filter(None, [organization.city, getattr(organization.country, "name", "")])
+        )
+        facts = [place, organization.get_type_display()]
+        if organization.parent_id:
+            facts.append(_("part of %(parent)s") % {"parent": organization.parent.name})
+        if organization.alternative_names:
+            others = ", ".join(organization.alternative_names)
+            facts.append(_("also %(names)s") % {"names": others})
+        if not self.parent:
+            facts.append(
+                _("has managers")
+                if self.has_managers(organization)
+                else _("nobody manages it yet")
+            )
+        return " · ".join(filter(None, facts))
+
+    @staticmethod
+    def has_managers(organization):
+        """Say whether an organization has someone who manages its page.
+
+        Args:
+            organization: The portal organization.
+        """
+        return organization.affiliations.managers().exists()
+
+    def context(self):
+        """Return the context of ``organization_results.html`` for the search.
+
+        Returns:
+            The affiliation picker's context, with ``portal`` (a dictionary for each
+            portal row: ``organization``, ``url``, ``facts`` and ``managed``, which
+            is None when the rows choose a parent), ``pick_label`` and a ``new_row``
+            only when the rows do not choose a parent.
+        """
+        context = super().context()
+        context["pick_icon"] = "chevron-right"
+        context["pick_label"] = _("Choose") if self.parent else _("Open")
+        context["portal"] = [
+            {
+                "organization": org,
+                "url": url,
+                "facts": self.facts_of(org),
+                "managed": None if self.parent else self.has_managers(org),
+            }
+            for org, url in context["others"]
+        ]
+        if self.parent:
+            context.pop("new_row", None)
+        return context
+
+
+def organization_results(person, query, here, parent=False):
+    """Return the context of the organization picker's results.
+
+    Args:
+        person: The signed-in person.
+        query: What they typed in the search, or an empty string.
+        here: The address of the page that holds the picker.
+        parent: Whether the rows choose the parent of a new organization.
+
+    Returns:
+        The context of ``affiliation_results.html``; see
+        :meth:`OrganizationPicker.context`.
+    """
+    return OrganizationPicker(person, query, here, parent=parent).context()

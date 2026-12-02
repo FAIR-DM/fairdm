@@ -3,7 +3,9 @@
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from django.urls import reverse
 
+from fairdm.contrib.contributors.models import Affiliation
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
     Orcid,
@@ -347,3 +349,138 @@ class TestContext:
         context = affiliation_results(person, "lab", HERE)
 
         assert context["query"] == "lab"
+
+
+def new_address():
+    return reverse("onboarding:organization-new")
+
+
+def organization_results(person, query, **options):
+    return picker.organization_results(person, query, HERE, **options)
+
+
+class TestOrganizationPicker:
+    def test_it_has_no_orcid_group_and_never_asks_orcid(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        asked = orcid_says(orcid_row("Open Lab"))
+
+        context = organization_results(with_orcid, "")
+
+        assert context["orcid"] == []
+        assert asked == []
+
+    def test_the_persons_own_organizations_are_listed_with_the_others(
+        self, person, ror_says
+    ):
+        own = OrganizationFactory(name="Own Institute")
+        AffiliationFactory(person=person, organization=own)
+        other = OrganizationFactory(name="Other Institute")
+
+        context = organization_results(person, "institute")
+
+        assert set(names_of(context["others"])) >= {own.name, other.name}
+        assert not context.get("theirs")
+
+    def test_a_portal_row_leads_to_the_pick_address_of_its_organization(
+        self, person, ror_says
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        context = organization_results(person, "wegener")
+
+        address = context["others"][0][1]
+        assert urlsplit(address).path == reverse("onboarding:organization-pick")
+        assert query_of(address) == {"org": str(held.uuid)}
+
+    def test_a_registry_row_leads_to_the_pick_address_with_the_registry_id(
+        self, person, ror_says
+    ):
+        ror_says(ror_record("04z8jg394", "GFZ Helmholtz Centre"))
+
+        context = organization_results(person, "gfz")
+
+        address = context["ror"][0]["url"]
+        assert urlsplit(address).path == reverse("onboarding:organization-pick")
+        assert query_of(address) == {"ror": "04z8jg394"}
+
+    def test_a_name_that_matches_nothing_gets_a_new_row_with_the_name(
+        self, person, ror_says
+    ):
+        context = organization_results(person, "Open Water Lab")
+
+        address = context["new_row"]["url"]
+        assert urlsplit(address).path == new_address()
+        assert query_of(address) == {"name": "Open Water Lab"}
+
+    def test_a_name_the_portal_holds_gets_no_new_row(self, person, ror_says):
+        OrganizationFactory(name="Open Water Lab")
+
+        context = organization_results(person, "Open Water Lab")
+
+        assert "new_row" not in context
+
+    def test_with_the_parent_option_rows_ask_for_the_chosen_parent(
+        self, person, ror_says
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+        ror_says(ror_record("04z8jg394", "Alfred Wegener Centre"))
+
+        context = organization_results(person, "alfred", parent=True)
+
+        portal = context["others"][0][1]
+        registry = context["ror"][0]["url"]
+        assert urlsplit(portal).path == new_address()
+        assert query_of(portal) == {"stage": "parent", "parent": f"org:{held.uuid}"}
+        assert query_of(registry) == {"stage": "parent", "parent": "ror:04z8jg394"}
+        assert "new_row" not in context
+
+
+class TestOrganizationPickerBeforeTyping:
+    def test_nothing_is_listed_until_something_is_typed(self, person, ror_says):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        context = organization_results(person, "")
+
+        assert context["others"] == []
+        assert context["portal"] == []
+        assert context["ror"] == []
+        assert "new_row" not in context
+
+
+class TestOrganizationPickerPortalRows:
+    def test_a_row_says_whether_the_organization_has_managers(self, person, ror_says):
+        managed = OrganizationFactory(name="Wegener Managed")
+        AffiliationFactory(organization=managed, type=Affiliation.MembershipType.OWNER)
+        OrganizationFactory(name="Wegener Unmanaged")
+
+        context = organization_results(person, "wegener")
+
+        assert {
+            row["organization"].name: row["managed"] for row in context["portal"]
+        } == {
+            "Wegener Managed": True,
+            "Wegener Unmanaged": False,
+        }
+
+    def test_a_row_carries_the_address_of_its_pick(self, person, ror_says):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        context = organization_results(person, "wegener")
+
+        row = context["portal"][0]
+        assert row["organization"] == held
+        assert query_of(row["url"]) == {"org": str(held.uuid)}
+
+    def test_a_row_names_what_makes_the_query_match(self, person, ror_says):
+        parent = OrganizationFactory(name="Helmholtz Association")
+        OrganizationFactory(
+            name="Alfred Wegener Institute",
+            parent=parent,
+            alternative_names=["AWI Bremerhaven"],
+        )
+
+        facts = organization_results(person, "awi")["portal"][0]["facts"]
+
+        assert "AWI Bremerhaven" in facts
+        assert "Helmholtz Association" in facts

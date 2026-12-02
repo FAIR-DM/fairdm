@@ -1,0 +1,67 @@
+{% extends "page_view.html" %}
+{% load i18n static %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
+  <link rel="stylesheet" href="{% static 'contributors/tab.css' %}" />
+{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack">
+    {% if managed %}
+      <c-card border id="managed">
+        <c-card.header title="{% trans 'Organisations you manage' %}" />
+        <c-card.body>
+          <c-list class="ob-rows">
+            {% for row in managed %}
+              <c-onboarding.organization-row :organization="row.organization" href="{% url 'onboarding:organization-people' uuid=row.organization.uuid %}">
+                <c-slot name="meta">
+                  <span>{% if row.affiliation.type == 3 %}{% trans "Owner" %}{% else %}{% trans "Manager" %}{% endif %}</span>
+                  {% if row.ror %}<span>ROR {{ row.ror }}</span>{% endif %}
+                  {% if row.waiting %}<span><strong>{% blocktrans with count=row.waiting %}{{ count }} waiting for you{% endblocktrans %}</strong></span>{% endif %}
+                </c-slot>
+              </c-onboarding.organization-row>
+            {% endfor %}
+          </c-list>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    {% if requests %}
+      <c-card border id="requests">
+        <c-card.header title="{% trans 'Your requests' %}" />
+        <c-card.body>
+          <c-list class="ob-rows">
+            {% for request in requests %}
+              <c-onboarding.organization-row :organization="request.organization">
+                <c-slot name="meta">
+                  <span>{% if request.status == "pending" %}{% trans "Waiting" %}{% else %}{{ request.get_status_display }}{% endif %}</span>
+                  <span>{% if request.status == "pending" %}{% if request.goes_to == "managers" %}{% trans "With its managers" %}{% else %}{% trans "With the community" %}{% endif %}{% else %}{{ request.decided|date:"j M Y"|default:"—" }}{% endif %}</span>
+                  {% if request.decision_note %}<span>“{{ request.decision_note }}”</span>{% endif %}
+                </c-slot>
+              </c-onboarding.organization-row>
+            {% endfor %}
+          </c-list>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    <c-card border id="find">
+      <c-card.header title="{% trans 'Find an organisation' %}" />
+      <c-card.body>
+        <p class="ob-why">{% trans "Searches the portal and the Research Organization Registry. Choose one to see how you can manage its page." %}</p>
+        <c-onboarding.affiliation-search :label="picker.label" :placeholder="picker.placeholder" :organizations="picker.organizations" />
+      </c-card.body>
+    </c-card>
+
+    <c-card border id="how">
+      <c-card.body>
+        <p class="ob-label">{% trans "How control is decided" %}</p>
+        <ul class="ob-tasks">
+          <li><span class="ob-tick" aria-hidden="true">1</span><div><strong>{% trans "An email at one of its domains" %}</strong><p class="ob-small ob-muted">{% trans "If nobody manages it yet and you've confirmed an email at a domain ROR lists for it, it's yours straight away." %}</p></div></li>
+          <li><span class="ob-tick" aria-hidden="true">2</span><div><strong>{% trans "Its managers" %}</strong><p class="ob-small ob-muted">{% trans "If it has managers, they decide." %}</p></div></li>
+          <li><span class="ob-tick" aria-hidden="true">3</span><div><strong>{% trans "A community manager" %}</strong><p class="ob-small ob-muted">{% trans "Otherwise a community manager checks your request." %}</p></div></li>
+        </ul>
+      </c-card.body>
+    </c-card>
+  </div>
+{% endblock page.content %}

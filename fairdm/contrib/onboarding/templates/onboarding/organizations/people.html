@@ -1,0 +1,109 @@
+{% extends "page_view.html" %}
+{% load i18n static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack">
+    {% if joining or asking %}
+      <c-card border id="waiting">
+        <c-card.header title="{% trans 'Waiting for you' %}" />
+        <c-card.body>
+          <c-list class="ob-rows">
+            {% for row in joining %}
+              <c-onboarding.person-row :person="row.affiliation.person" name="{{ row.affiliation.person.name }}">
+                <c-slot name="meta">
+                  <span>{% trans "Says they work here" %}</span>
+                  {% if row.email %}<span>{% blocktrans with email=row.email %}Email {{ email }} is at its domain{% endblocktrans %}</span>{% else %}<span>{% trans "No email at its domains" %}</span>{% endif %}
+                </c-slot>
+                <c-slot name="actions">
+                  <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
+                    <input type="hidden" name="aff" value="{{ row.affiliation.pk }}">
+                    <button class="btn btn-sm btn-primary" name="action" value="list-join">{% trans "List as a member" %}</button>
+                    <button class="btn btn-sm btn-ghost" name="action" value="decline-join">{% trans "Don't list" %}</button>
+                  </form>
+                </c-slot>
+              </c-onboarding.person-row>
+            {% endfor %}
+            {% for request in asking %}
+              <c-onboarding.person-row :person="request.person" name="{% blocktrans with name=request.person.name %}{{ name }} asks to manage the page{% endblocktrans %}">
+                <c-slot name="meta">
+                  {% if request.position %}<span>{{ request.position }}</span>{% endif %}
+                  {% if request.evidence_detail %}<span>{% blocktrans with email=request.evidence_detail %}Email {{ email }}{% endblocktrans %}</span>{% endif %}
+                  <span>{{ request.added|date:"j M" }}</span>
+                </c-slot>
+                {% if request.note %}<span class="ob-small">“{{ request.note }}”</span>{% endif %}
+                <c-slot name="actions">
+                  <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
+                    <input type="hidden" name="req" value="{{ request.pk }}">
+                    <button class="btn btn-sm btn-primary" name="action" value="approve-manage">{% trans "Make a manager" %}</button>
+                    <button class="btn btn-sm btn-ghost" name="action" value="decline-manage">{% trans "Decline" %}</button>
+                  </form>
+                </c-slot>
+              </c-onboarding.person-row>
+            {% endfor %}
+          </c-list>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+
+    <c-card border id="managers">
+      <c-card.header title="{% trans 'Managers' %}" />
+      <c-card.body>
+        <c-list class="ob-rows">
+          {% for affiliation in managers %}
+            <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}{% if affiliation.person == request.user %} ({% trans 'you' %}){% endif %}">
+              <c-slot name="meta"><span>{% if affiliation.type == 3 %}{% trans "Owner" %}{% else %}{% trans "Manager" %}{% endif %}</span></c-slot>
+              {% if affiliation.type != 3 and affiliation.person != request.user %}
+                <c-slot name="actions">
+                  <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
+                    <input type="hidden" name="aff" value="{{ affiliation.pk }}">
+                    <button class="btn btn-sm btn-ghost" name="action" value="make-member">{% trans "Make a member" %}</button>
+                    {% if can_hand_over %}<button class="btn btn-sm btn-ghost" name="action" value="transfer">{% trans "Hand ownership over" %}</button>{% endif %}
+                  </form>
+                </c-slot>
+              {% endif %}
+            </c-onboarding.person-row>
+          {% endfor %}
+        </c-list>
+        <p class="ob-small ob-muted">{% trans "The owner can hand ownership to another manager. Managers confirm who works here and keep the page's details right." %}</p>
+      </c-card.body>
+    </c-card>
+
+    <c-card border id="members">
+      <c-card.header title="{% trans 'Members' %}">
+        <c-slot name="badges"><c-badge size="sm" soft text="{{ members|length }}" /></c-slot>
+      </c-card.header>
+      <c-card.body>
+        {% if members %}
+          <c-list class="ob-rows">
+            {% for affiliation in members %}
+              <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}">
+                <c-slot name="actions">
+                  <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
+                    <input type="hidden" name="aff" value="{{ affiliation.pk }}">
+                    {% if affiliation.person.can_sign_in %}<button class="btn btn-sm btn-ghost" name="action" value="make-manager">{% trans "Make a manager" %}</button>{% endif %}
+                    <button class="btn btn-sm btn-ghost" name="action" value="remove">{% trans "Remove" %}</button>
+                  </form>
+                </c-slot>
+              </c-onboarding.person-row>
+            {% endfor %}
+          </c-list>
+        {% else %}
+          <p class="ob-muted">{% blocktrans with name=organization.name %}Nobody else is listed yet. People who add {{ name }} as where they work appear here, straight away if their email is at its domain.{% endblocktrans %}</p>
+        {% endif %}
+      </c-card.body>
+    </c-card>
+
+    {% if groups %}
+      <c-card border id="groups">
+        <c-card.header title="{% trans 'Groups within it' %}" />
+        <c-card.body>
+          <div class="ob-rows">
+            {% for group in groups %}
+              <div><a class="link" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}">{{ group.name }}</a></div>
+            {% endfor %}
+          </div>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+  </div>
+{% endblock page.content %}

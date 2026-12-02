@@ -111,6 +111,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Legal documents](reference/legal-documents.md)
 - [Location fields](reference/location-fields.md)
 - [Management commands](reference/management-commands.md)
+- [Managing](reference/managing.md)
 - [Measurement model](reference/measurement-model.md)
 - [Model configuration](reference/model-configuration.md)
 - [Model fields](reference/model-fields.md)
@@ -258,6 +259,7 @@ reference/identifying
 reference/legal-documents
 reference/location-fields
 reference/management-commands
+reference/managing
 reference/measurement-model
 reference/model-configuration
 reference/model-fields
