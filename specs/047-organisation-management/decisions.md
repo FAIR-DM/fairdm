@@ -11,6 +11,8 @@ with a current affiliation". The spec uses "manager" for that pair and adds no m
 "Make a manager" sets the affiliation type to administrator. The glossary should gain the word
 "manager" with this meaning when the feature is built.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D2. Any manager makes managers, only the owner hands ownership on
 
 The issue says managers make managers and the owner hands ownership on. The prototype lets any
@@ -19,11 +21,15 @@ the owner write an administrator affiliation (`manage_organization` is owner-onl
 follows the issue and the prototype. The admin's stricter rule is left as it is: this feature does
 not change the admin.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D3. Owner or administrator on approval
 
 The prototype's `approve_request` makes the person owner when the organization has none and
 administrator otherwise. Taking control by email is open only when nobody manages the organization,
 so it always makes an owner. Kept as the prototype has it.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D4. Declining or removing someone removes their affiliation
 
@@ -33,11 +39,15 @@ behaviour: the affiliation goes, and the person can add the organization again, 
 managers once more. The alternative, ending the affiliation, would put a false end date on the
 person's record.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D5. No email when a request is decided
 
 The prototype promises an email but sends none, and no prototype screen or existing page covers it.
 The outcome shows in the person's list of requests. Emailing it is left out and named under the
 spec's boundary.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D6. Community managers can act on the people page, except handing ownership on
 
@@ -45,11 +55,15 @@ The prototype opens the people page to community managers, and `main` already le
 organization's profile (`Organization.is_editable_by()`). Handing ownership on stays with the owner,
 as the prototype's own check has it.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D7. Requests waiting for a community manager are recorded, not decided, here
 
 The issue sends them to a community manager. The page where a community manager decides them is
 https://github.com/FAIR-DM/fairdm/issues/788's. This feature records the request and shows it as
 waiting.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D8. Hand ownership only to another manager
 
@@ -57,15 +71,21 @@ waiting.
 The prototype offers the action only on manager rows and says the owner hands ownership to another
 manager. The spec follows the prototype. The model's own checks stay as they are.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D9. Members who have not joined cannot be made managers
 
 The prototype hides the action for them, and `transfer_ownership()` already refuses a profile
 nobody has joined. Nobody can sign in to such a profile, so it cannot manage anything.
 
+**ADR:** none — local to this feature, nothing downstream inherits it
+
 ## D10. No developer story
 
 Everything here is something a person does on the site. There is no setting or extension point a
 developer configures, so the spec has three site-user stories and none for a developer.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
 
 ## D11. Where each part lives
 
