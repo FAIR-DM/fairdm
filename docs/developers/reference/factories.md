@@ -73,6 +73,7 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 | `OrganizationFactory` | `Organization` | The fields of `ContributorFactory` | Nothing |
 | `ContributorIdentifierFactory` | `ContributorIdentifier` | `type` (`ORCID`), `value` (a unique sequence) | `related`, the contributor that holds it |
 | `AffiliationFactory` | `Affiliation` | `person` (a new person), `organization` (a new organization), `type` (the plain member level), `start_date` (`2020`), no end date | Nothing |
+| `OrganizationRequestFactory` | `OrganizationRequest` | `person` (a new person), `organization` (a new organization), `evidence` (an email address at the organization), `evidence_detail` (a numbered address), `goes_to` (the organization's managers), `status` (pending) | Nothing |
 | `ContributionFactory` | `Contribution` | `contributor` (a new person), the credited object (a new project) | Nothing. Pass `content_object=<record>` to credit another record, and `level=` to give the person a level on it |
 | `OnboardingFactory` | `Onboarding` | `person` (a new person). The record starts with no step done and nothing confirmed | Nothing. Pass `person=` for a person you made |
 

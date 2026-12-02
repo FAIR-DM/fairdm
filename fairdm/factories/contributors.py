@@ -4,7 +4,8 @@ These factory_boy factories create test instances of the contributors app's
 models: the account (``UserFactory``), the two
 concrete contributor types (``PersonFactory``, ``OrganizationFactory``) and
 the generic base (``ContributorFactory``), an organisation membership
-(``AffiliationFactory``), and a credit linking a contributor to a research
+(``AffiliationFactory``), a request to manage an organisation
+(``OrganizationRequestFactory``), and a credit linking a contributor to a research
 object (``ContributionFactory``). Layout matches ``fairdm.factories.core``:
 one class per model, defaults that satisfy ``full_clean()`` with no further
 arguments, and every factory re-exported from ``fairdm.factories``.
@@ -23,6 +24,7 @@ from fairdm.contrib.contributors.models import (
     Contributor,
     ContributorIdentifier,
     Organization,
+    OrganizationRequest,
     Person,
 )
 from fairdm.core.vocabularies import ORCID
@@ -155,6 +157,23 @@ class AffiliationFactory(DjangoModelFactory):
     organization = SubFactory(OrganizationFactory)
     type = Affiliation.MembershipType.MEMBER
     start_date = "2020"
+
+
+class OrganizationRequestFactory(DjangoModelFactory):
+    """Factory for creating OrganizationRequest instances.
+
+    Defaults to a waiting request that gives an address at the organization and goes
+    to its managers.
+    """
+
+    class Meta:
+        model = OrganizationRequest
+
+    person = SubFactory(PersonFactory)
+    organization = SubFactory(OrganizationFactory)
+    evidence = OrganizationRequest.Evidence.EMAIL_DOMAIN
+    evidence_detail = factory.Sequence(lambda n: f"requester{n}@example.org")
+    goes_to = OrganizationRequest.GoesTo.MANAGERS
 
 
 class ContributionFactory(DjangoModelFactory):

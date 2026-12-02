@@ -45,6 +45,7 @@ Contributors:
     - UserFactory - Create User instances
     - PersonFactory - Create Person contributor instances
     - OrganizationFactory - Create Organization contributor instances
+    - OrganizationRequestFactory - Create requests to manage an organization
     - ContributorFactory - Generic contributor factory
     - ContributorIdentifierFactory - Create contributor identifiers (ORCID, ROR, ...)
 
@@ -85,6 +86,7 @@ from .contributors import (
     ContributorFactory,
     ContributorIdentifierFactory,
     OrganizationFactory,
+    OrganizationRequestFactory,
     PersonFactory,
     UserFactory,
 )
@@ -128,6 +130,7 @@ __all__ = [
     "MeasurementIdentifierFactory",
     "OnboardingFactory",
     "OrganizationFactory",
+    "OrganizationRequestFactory",
     "PersonFactory",
     "ProjectDateFactory",
     "ProjectDescriptionFactory",

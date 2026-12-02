@@ -44,13 +44,37 @@ class Affiliating:
         Returns:
             True when one of the person's verified addresses is at the organization.
         """
+        return self.confirmed_email_at(organization) is not None
+
+    def confirmed_email_at(self, organization):
+        """Return the person's first verified address at the organization.
+
+        The address is compared as ``has_confirmed_email_at`` describes. Addresses the
+        person has not verified never count.
+
+        Args:
+            organization: The organization, whose ``domains()`` are compared.
+
+        Returns:
+            The address, or None when none of the verified ones is at the
+            organization.
+        """
         domains = organization.domains()
         if not domains:
-            return False
-        addresses = EmailAddress.objects.filter(
-            user=self.person, verified=True
-        ).values_list("email", flat=True)
-        return any(organization.has_email_at(address, domains) for address in addresses)
+            return None
+        addresses = (
+            EmailAddress.objects.filter(user=self.person, verified=True)
+            .order_by("pk")
+            .values_list("email", flat=True)
+        )
+        return next(
+            (
+                address
+                for address in addresses
+                if organization.has_email_at(address, domains)
+            ),
+            None,
+        )
 
     def create_organization(
         self,
@@ -58,6 +82,9 @@ class Affiliating:
         kind,
         city,
         *,
+        parent=None,
+        website="",
+        profile="",
         department="",
         start="",
         end="",
@@ -73,6 +100,10 @@ class Affiliating:
             name: The organization's name.
             kind: One of the organization types.
             city: The city it is in.
+            parent: The organization it is part of, none for a top-level one.
+            website: Its web address, empty for none. It is stored as the only entry
+                of the organization's links.
+            profile: A description of it, empty for none.
             department: The department or group there, empty for none.
             start: When the person began, as ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``,
                 empty for unknown.
@@ -95,7 +126,14 @@ class Affiliating:
             )
         with transaction.atomic():
             first = not self.person.affiliations.current().exists()
-            organization = Organization.objects.create(name=name, type=kind, city=city)
+            organization = Organization.objects.create(
+                name=name,
+                type=kind,
+                city=city,
+                parent=parent,
+                profile=profile,
+                links=[website] if website else [],
+            )
             Affiliation.objects.create(
                 person=self.person,
                 organization=organization,

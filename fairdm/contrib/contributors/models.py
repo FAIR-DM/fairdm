@@ -1372,6 +1372,157 @@ class Affiliation(models.Model):
 OrganizationMember = Affiliation
 
 
+class OrganizationRequest(models.Model):
+    """A person's request to manage an organization, waiting for somebody to decide it.
+
+    Attributes:
+        person: The person asking.
+        organization: The organization they ask to manage.
+        evidence: What the person gives as proof, an address at the organization's
+            domain or a word.
+        evidence_detail: The address or the word.
+        goes_to: Who decides the request: the organization's managers, the community
+            or the owner of the domain.
+        position: The person's role at the organization, free text.
+        note: What the person adds for whoever decides.
+        status: Whether the request waits, is approved or is declined.
+        created: When the request was made.
+        decided_by: The person who decided it, empty while it waits or when they have
+            been deleted.
+        decided: When it was decided.
+        decision_note: What the decider adds for the person.
+    """
+
+    class Evidence(models.TextChoices):
+        """What a person gives as proof that they should manage an organization."""
+
+        EMAIL_DOMAIN = "email-domain", _("An email address at the organization")
+        WORD = "word", _("My word")
+
+    class GoesTo(models.TextChoices):
+        """Who decides a request."""
+
+        MANAGERS = "managers", _("The organization's managers")
+        COMMUNITY = "community", _("The community")
+        DOMAIN = "domain", _("The owner of the email domain")
+
+    class Status(models.TextChoices):
+        """Where a request stands."""
+
+        PENDING = "pending", _("Pending")
+        APPROVED = "approved", _("Approved")
+        DECLINED = "declined", _("Declined")
+
+    person = models.ForeignKey(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="organization_requests",
+        verbose_name=_("person"),
+        help_text=_("The person who asks to manage the organization."),
+    )
+
+    organization = models.ForeignKey(
+        to="contributors.Organization",
+        on_delete=models.CASCADE,
+        related_name="manage_requests",
+        verbose_name=_("organization"),
+        help_text=_("The organization the person asks to manage."),
+    )
+
+    evidence = models.CharField(
+        _("evidence"),
+        max_length=16,
+        choices=Evidence,
+        help_text=_("What the person gives as proof that they should manage it."),
+    )
+
+    evidence_detail = models.CharField(
+        _("evidence detail"),
+        max_length=255,
+        blank=True,
+        help_text=_("The email address the person gives as proof, empty for a word."),
+    )
+
+    goes_to = models.CharField(
+        _("goes to"),
+        max_length=16,
+        choices=GoesTo,
+        help_text=_("Who decides the request."),
+    )
+
+    position = models.CharField(
+        _("position"),
+        max_length=255,
+        blank=True,
+        help_text=_("The person's role at the organization."),
+    )
+
+    note = models.TextField(
+        _("note"),
+        blank=True,
+        help_text=_("What the person adds for whoever decides the request."),
+    )
+
+    status = models.CharField(
+        _("status"),
+        max_length=16,
+        choices=Status,
+        default=Status.PENDING,
+        help_text=_("Whether the request waits, is approved or is declined."),
+    )
+
+    created = models.DateTimeField(
+        _("created"),
+        auto_now_add=True,
+        help_text=_("When the request was made."),
+    )
+
+    decided_by = models.ForeignKey(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("decided by"),
+        help_text=_("The person who decided the request."),
+    )
+
+    decided = models.DateTimeField(
+        _("decided"),
+        null=True,
+        blank=True,
+        help_text=_("When the request was decided."),
+    )
+
+    decision_note = models.TextField(
+        _("decision note"),
+        blank=True,
+        help_text=_("What the person who decided adds for the person who asked."),
+    )
+
+    class Meta:
+        verbose_name = _("organization request")
+        verbose_name_plural = _("organization requests")
+        ordering = ["-created"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["person", "organization"],
+                condition=models.Q(status="pending"),
+                name="unique_pending_request_per_person_and_organization",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["organization", "status", "goes_to"],
+                name="orgrequest_org_status_goes_idx",
+            ),
+        ]
+
+    def __str__(self):
+        """Return the person and the organization."""
+        return f"{self.person} - {self.organization}"
+
+
 class Organization(Contributor):
     """A contributor that represents a group of people, such as a university, institute, company or agency.
 
