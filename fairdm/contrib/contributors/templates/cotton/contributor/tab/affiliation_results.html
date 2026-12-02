@@ -1,4 +1,4 @@
-{# @description The organizations to pick as someone's affiliation: from their ORCID record, from their profile, then the portal's; the typed name as a New row. Reads orcid, theirs, others, ror, query and new_row from the page, and optionally orcid_label (the ORCID group's heading) and pick_icon (the icon at the end of each row). #}
+{# @description The organizations to pick as someone's affiliation: from their ORCID record, from their profile, then the portal's; the typed name as a New row. Reads orcid, theirs, others, ror, query and new_row from the page, and optionally orcid_label (the ORCID group's heading), pick_icon (the icon at the end of each row) and ror_unavailable (shows that ROR could not be searched). #}
 {% load i18n %}
 {% translate "From their ORCID record" as their_orcid %}{% firstof orcid_label their_orcid as orcid_heading %}
 {% if orcid %}
@@ -43,4 +43,5 @@
     {% endfor %}
   </ul>
 {% endif %}
+{% if ror_unavailable %}<p class="contrib-none" data-ror-unavailable>{% translate "ROR could not be searched just now. Try again in a moment." %}</p>{% endif %}
 {% if new_row %}<c-contributor.tab.new-row />{% endif %}

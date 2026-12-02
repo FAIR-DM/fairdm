@@ -20,7 +20,7 @@ from fairdm.contrib.contributors.services.registries import (
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import views
+from fairdm.contrib.onboarding import picker, views
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.factories import (
@@ -1175,6 +1175,18 @@ class TestAffiliationsStepAddsAnOrcidEntryWithoutRor:
         soup = BeautifulSoup(results.content, "html.parser")
         return soup.select_one("[data-contrib-orcid-affiliation]")["hx-get"]
 
+    def test_the_group_is_headed_by_the_label_the_step_gives_it(
+        self, client, named, orcid_holds
+    ):
+        orcid_holds("Open Lab")
+
+        response = client.get(reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results"})
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        row = soup.select_one("[data-contrib-orcid-affiliation]")
+        group = row.find_parent("ul")
+        assert group["aria-label"] == response.context["orcid_label"]
+
     def test_adding_it_makes_no_organization_when_the_portal_holds_the_name(
         self, client, named, orcid_holds
     ):
@@ -1191,6 +1203,30 @@ class TestAffiliationsStepAddsAnOrcidEntryWithoutRor:
         assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
         assert Organization.objects.count() == before
         assert str(affiliation_to(named.person, held).end_date) == "2020"
+
+
+class TestAffiliationsStepSaysWhenRorCannotBeSearched:
+    def results(self, client):
+        response = client.get(
+            reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results", "aq": "bremen"}
+        )
+        return BeautifulSoup(response.content, "html.parser")
+
+    def test_a_failed_search_is_marked_and_a_search_that_worked_is_not(
+        self, client, named, monkeypatch
+    ):
+        monkeypatch.setattr(picker, "count_search", lambda user: None)
+        monkeypatch.setattr(
+            Ror, "search", lambda self, term: {"results": [], "more": False}
+        )
+        assert not self.results(client).select("[data-ror-unavailable]")
+
+        def refuse(user):
+            raise SearchLimitReached("too often")
+
+        monkeypatch.setattr(picker, "count_search", refuse)
+
+        assert len(self.results(client).select("[data-ror-unavailable]")) == 1
 
 
 class TestAffiliationsStepAddsFromRor:
@@ -1708,13 +1744,13 @@ class TestConfirmPageOrganizations:
 
         assert row.select_one("dd").get_text(strip=True) == "—"
 
-    def test_independent_is_told_apart_from_none(self, client, named):
+    def test_independent_is_marked_and_none_is_not(self, client, named):
+        assert not self.row(client).select("[data-independent]")
+
         named.independent = True
         named.save(update_fields=["independent"])
 
-        row = self.row(client)
-
-        assert row.select_one("dd").get_text(strip=True) != "—"
+        assert len(self.row(client).select("dd [data-independent]")) == 1
 
     def test_the_change_link_returns_to_the_confirm_step(self, client, named):
         assert hrefs(self.row(client)) == [f"{reverse(AFFILIATIONS_URL)}?next=confirm"]

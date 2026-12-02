@@ -94,4 +94,4 @@ public name, no test of text content or design preferences, translatable strings
 - [x] T024 [US1] The page buttons are hidden while the details form is open, and labels and spelling match the prototype.
 - [x] T025 [US1] The way back after adding an organization is kept, and an ORCID entry with no ROR ID offers the portal organization of that name.
 - [x] T026 [US1] Ending an ended affiliation is refused, a too-long name is refused in place, the ROR lookups count against the search limit, and one initials rule serves the step.
-- [ ] T027 [US1] The step says when ROR cannot be searched, and the two reference pages are accurate.
+- [x] T027 [US1] The step says when ROR cannot be searched, and the two reference pages are accurate.

@@ -48,7 +48,7 @@ You cannot end or remove an organization you own, which is the case for an organ
 
 ### When an organization waits
 
-An organization is confirmed at once when you have a verified email address at one of its domains, or when nobody else looks after it. Otherwise it is listed as pending until one of the organization's owners or administrators confirms you. You see your pending organizations on your own pages, and nobody else does.
+An organization is confirmed at once when you have a verified email address at one of its domains, or when nobody else looks after it. Otherwise it is listed under your organizations, but it does not appear on your public profile or in credits until one of the organization's owners or administrators confirms you. You see these organizations on your own pages, and nobody else does.
 
 ### Work at no organization
 

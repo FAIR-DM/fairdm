@@ -347,5 +347,3 @@ class TestContext:
         context = affiliation_results(person, "lab", HERE)
 
         assert context["query"] == "lab"
-        assert context["pick_icon"] == "plus"
-        assert context["orcid_label"]

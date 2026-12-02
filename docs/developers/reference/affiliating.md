@@ -9,11 +9,11 @@ This page lists `Affiliating`, the one place a person's affiliations to organiza
 | Method | Returns | What it does |
 |---|---|---|
 | `has_confirmed_email_at(organization)` | `bool` | True when one of the person's verified email addresses is at one of `organization.domains()`. The whole host is compared in lower case, and it matches a domain exactly or as a subdomain, so `user@mail.example.org` is at `example.org` while `user@evil-example.org` and `user@example.org.evil.net` are not |
-| `create_organization(name, kind, city)` | `Organization` | Makes an organization the portal does not hold and the person's affiliation to it of owner type, together or not at all |
+| `create_organization(name, kind, city, *, department='', start='', end='', primary=False)` | `Organization` | Makes an organization the portal does not hold and the person's affiliation to it of owner type, together or not at all. The affiliation takes the primary rule of `affiliate`. Raises `AffiliationRefused`, making nothing, when `end` is given, because a new organization has no past owner |
 | `affiliate(organization, *, department, start, end, primary)` | `Affiliation` | Adds the organization to the person's affiliations. It is of member type when the person has a verified email address at the organization or nobody else manages it, and pending otherwise. It is primary when the person has no current affiliation or `primary` is set, and never when it has ended. `start` and `end` are partial dates (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), empty for none. Raises `AffiliationRefused`, changing nothing, when the person already has an affiliation to the organization |
-| `end(affiliation)` | `None` | Sets Until to the current year and clears primary. No other affiliation becomes primary. Raises `AffiliationRefused` for owner type |
+| `end(affiliation)` | `None` | Sets Until to the current year and clears primary. No other affiliation becomes primary. Raises `AffiliationRefused` for owner type and for an affiliation that has already ended |
 | `remove(affiliation)` | `None` | Deletes the affiliation and leaves the organization. Raises `AffiliationRefused` for owner type |
-| `make_primary(affiliation)` | `None` | Makes a current affiliation the person's only primary one |
+| `make_primary(affiliation)` | `None` | Makes a current affiliation the person's only primary one. Raises `AffiliationRefused` for an ended affiliation |
 
 `end`, `remove` and `make_primary` also refuse an affiliation that is not the person's.
 
