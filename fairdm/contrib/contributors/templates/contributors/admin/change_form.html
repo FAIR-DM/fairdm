@@ -35,10 +35,6 @@
                    class="button"
                    style="background:#ccc;
                           color:#333">{% trans "Dismiss" %}</a>
-                &nbsp;
-                <a href="{% url 'admin:contributors_person_claim_link' entry.person.pk %}"
-                   class="button"
-                   target="_blank">{% trans "Claim via Token" %}</a>
               </td>
             </tr>
           {% endfor %}
