@@ -1,5 +1,7 @@
 """The views of the steps a person goes through to set up their profile."""
 
+from urllib.parse import urlencode
+
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.adapter import get_adapter
 from allauth.socialaccount.models import SocialAccount
@@ -11,7 +13,6 @@ from django.db.models import Case, F, Value, When
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from urllib.parse import urlencode
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views import View
@@ -33,17 +34,17 @@ from fairdm.contrib.contributors.services.registries import (
 from fairdm.core.vocabularies import ORCID
 from fairdm.views import FairDMTemplateView
 
+from . import invitations, joining
 from .forms import (
     AboutForm,
     AffiliationDetailsForm,
+    InvitationForm,
     NameForm,
     OtherNameFormSet,
-    InvitationForm,
     ProfilesForm,
     identifier_formset,
     link_formset_class,
 )
-from . import invitations, joining
 from .models import NAME_KEY, Invitation, Onboarding, ProfileClaim
 from .picker import affiliation_results
 from .steps import STEPS
@@ -998,7 +999,9 @@ class InvitationView(View):
             if invitation.profile.is_claimed:
                 return render(request, self.template, self.context(invitation))
             request.session["account_verified_email"] = invitation.email
-            return redirect(f"{reverse('account_signup')}?{urlencode({'email': invitation.email})}")
+            return redirect(
+                f"{reverse('account_signup')}?{urlencode({'email': invitation.email})}"
+            )
         if choice == InvitationForm.NOT_ME:
             invitations.answer(invitation, Invitation.Answer.NOT_ME)
         else:

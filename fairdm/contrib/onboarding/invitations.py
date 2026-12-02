@@ -38,12 +38,12 @@ def invite(profile, invited_by, request):
     invitation = Invitation.objects.create(
         profile=profile, email=profile.email, invited_by=invited_by
     )
-    credits = credits_of(profile)
+    listed = credits_of(profile)
     context = {
         "invitation": invitation,
         "profile": profile,
         "inviter": invited_by.name if invited_by else "",
-        "credits": credits,
+        "credits": listed,
         "portal": fairdm(request)["page_config"]["brand"]["text"],
         "url": request.build_absolute_uri(
             reverse("onboarding:invitation", kwargs={"token": invitation.token})

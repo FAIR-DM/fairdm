@@ -31,9 +31,9 @@ def credits_of(profile):
     """
     rows = []
     hidden = 0
-    contributions = profile.contributions.select_related("content_type").prefetch_related(
-        "roles"
-    )
+    contributions = profile.contributions.select_related(
+        "content_type"
+    ).prefetch_related("roles")
     for contribution in contributions:
         model = contribution.content_type.model_class()
         manager = getattr(model, "_default_manager", None)

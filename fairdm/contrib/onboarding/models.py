@@ -286,7 +286,9 @@ class ProfileClaim(models.Model):
         on_delete=models.SET_NULL,
         related_name="+",
         verbose_name=_("decided by"),
-        help_text=_("The community manager who decided the claim. Empty for a join at once."),
+        help_text=_(
+            "The community manager who decided the claim. Empty for a join at once."
+        ),
     )
     decided = models.DateTimeField(
         null=True,
@@ -364,7 +366,9 @@ class Invitation(models.Model):
         choices=Answer.choices,
         blank=True,
         verbose_name=_("answer"),
-        help_text=_("What the person did with the invitation. Empty until they answer."),
+        help_text=_(
+            "What the person did with the invitation. Empty until they answer."
+        ),
     )
     answered = models.DateTimeField(
         null=True,

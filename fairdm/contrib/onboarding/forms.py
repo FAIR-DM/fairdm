@@ -6,8 +6,8 @@ from django import forms
 from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
 from django.template.loader import render_to_string
-from django.utils.safestring import mark_safe
 from django.utils import timezone
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.fields import PartialDateField
 from mvp_forms.widgets import (
@@ -642,8 +642,10 @@ class ProfilesForm(forms.Form):
             columns=1,
             mark="start",
             descriptions={
-                pk: mark_safe(  # noqa: S308 - the card's own template escapes its values
-                    render_to_string("onboarding/partials/candidate_card.html", {"c": c})
+                pk: mark_safe(
+                    render_to_string(
+                        "onboarding/partials/candidate_card.html", {"c": c}
+                    )
                 )
                 for pk, c in self.candidates.items()
             },
@@ -692,5 +694,7 @@ class InvitationForm(forms.Form):
         """Ask for the reason when the person asks not to be listed."""
         cleaned = super().clean()
         if cleaned.get("answer") == self.OBJECT and not cleaned.get("objection"):
-            self.add_error("objection", _("Choose why you would like not to be listed."))
+            self.add_error(
+                "objection", _("Choose why you would like not to be listed.")
+            )
         return cleaned
