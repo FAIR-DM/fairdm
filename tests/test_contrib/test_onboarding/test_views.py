@@ -2248,15 +2248,17 @@ class TestIdentifiersStepRefuses:
 
 
 class TestIdentifiersStepCapsTheRows:
-    def test_fifty_posted_rows_build_no_more_forms_than_there_are_types(
+    def test_fifty_posted_rows_are_refused_without_building_fifty_forms(
         self, client, named
     ):
         rows = [(RESEARCHER_ID, f"A-{number:04d}-2008") for number in range(50)]
 
         response = client.post(reverse(IDENTIFIERS_URL), rows_post(*rows))
 
-        assert len(response.context["ids"].forms) == len(PERSON_IDENTIFIER_TYPES)
-        assert len(held_by(named.person)) <= len(PERSON_IDENTIFIER_TYPES)
+        ids = response.context["ids"]
+        assert len(ids.forms) <= len(PERSON_IDENTIFIER_TYPES) + 1
+        assert not ids.is_valid()
+        assert held_by(named.person) == {}
 
 
 class TestIdentifiersStepSkips:

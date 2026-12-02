@@ -492,7 +492,7 @@ IdentifierFormSet = formset_factory(
     extra=0,
     can_delete=True,
     max_num=len(PERSON_IDENTIFIER_TYPES),
-    absolute_max=len(PERSON_IDENTIFIER_TYPES),
+    absolute_max=len(PERSON_IDENTIFIER_TYPES) + 1,
     validate_max=True,
 )
 
