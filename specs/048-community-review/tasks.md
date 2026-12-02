@@ -118,3 +118,9 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 - [x] T021 [US3] The sync task takes the lock before it checks the identifier and the withheld state,
   `WithheldProfile` keeps one creation timestamp, and the decisions record that a claim keeps the
   name it was made against.
+
+### Group 10
+
+- [ ] T022 [US1] The review page keeps the prototype's content width at desktop width.
+- [ ] T023 [US3] The answers part uses the prototype's button labels, row labels, objection labels and
+  date format.
