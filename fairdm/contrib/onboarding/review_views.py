@@ -35,6 +35,8 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
     handlers = {
         "approve-claim": "approve_claim",
         "decline-claim": "decline_claim",
+        "approve-request": "approve_request",
+        "decline-request": "decline_request",
     }
 
     def test_func(self):
@@ -130,3 +132,42 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
                 _("Declined. %(claimant)s is emailed the decision.")
                 % {"claimant": claim.claimant.name},
             )
+
+    def approve_request(self, request, pk):
+        """Make the person a manager of the organization and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the organization request.
+        """
+        self.decide_request(request, pk, approve=True)
+
+    def decline_request(self, request, pk):
+        """Decline the request, granting nothing, and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the organization request.
+        """
+        self.decide_request(request, pk, approve=False)
+
+    def decide_request(self, request, pk, approve):
+        """Decide the request as the community and tell the manager how it went.
+
+        Args:
+            request: The current request.
+            pk: The pk of the organization request.
+            approve: True to approve it, False to decline it.
+        """
+        asked = get_object_or_404(OrganizationRequest, pk=pk)
+        try:
+            Reviewing(request.user).decide_request(asked, approve)
+        except ReviewRefused as refused:
+            messages.error(request, str(refused))
+            return
+        values = {"person": asked.person.name, "organization": asked.organization.name}
+        if approve:
+            text = _("%(person)s now manages %(organization)s.") % values
+        else:
+            text = _("Declined. %(person)s does not manage %(organization)s.") % values
+        messages.success(request, text)

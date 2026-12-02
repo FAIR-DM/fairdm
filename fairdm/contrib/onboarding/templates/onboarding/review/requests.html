@@ -51,10 +51,32 @@
         <c-slot name="badges"><c-badge size="sm" soft text="{{ requests|length }}" /></c-slot>
       </c-card.header>
       <c-card.body>
-        {% for request in requests %}
-        {% empty %}
+        {% if requests %}
+          <c-list class="ob-rows">
+            {% for asked in requests %}
+              <c-onboarding.person-row :person="asked.person" name="{% blocktrans with person=asked.person.name organization=asked.organization.name %}{{ person }} → {{ organization }}{% endblocktrans %}">
+                <c-slot name="meta">
+                  <span>{{ asked.position|default:"—" }}</span>
+                  {% if asked.evidence_detail %}
+                    <span data-evidence="email">{% blocktrans with email=asked.evidence_detail %}Email {{ email }}{% endblocktrans %}</span>
+                  {% else %}
+                    <span data-evidence="none">{% trans "No email at its domains" %}</span>
+                  {% endif %}
+                </c-slot>
+                {% if asked.note %}<span class="ob-small">“{{ asked.note }}”</span>{% else %}<span class="ob-small ob-muted">—</span>{% endif %}
+                <c-slot name="actions">
+                  <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
+                    <input type="hidden" name="pk" value="{{ asked.pk }}">
+                    <button class="btn btn-sm btn-primary" name="action" value="approve-request">{% trans "Approve" %}</button>
+                    <button class="btn btn-sm btn-ghost" name="action" value="decline-request">{% trans "Decline" %}</button>
+                  </form>
+                </c-slot>
+              </c-onboarding.person-row>
+            {% endfor %}
+          </c-list>
+        {% else %}
           <p class="ob-muted">{% trans "Nothing waiting." %}</p>
-        {% endfor %}
+        {% endif %}
       </c-card.body>
     </c-card>
 

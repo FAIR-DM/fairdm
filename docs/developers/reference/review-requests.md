@@ -28,6 +28,12 @@ Each decision locks the claim, re-reads its status inside the lock and saves onl
 
 `ReviewRefused` is raised, with `ManagingRefused`'s sentence, when the request goes to the organization's managers or was decided already, and nothing changes. See [Managing](managing.md) for the `decider` parameter.
 
+## Requests on the page
+
+`approve-request` and `decline-request` in `ReviewRequestsView.handlers` call `Reviewing(request.user).decide_request(request, True)` and `(…, False)`. Decline is a plain button with no reason. The request is fetched by `pk` alone, so a request decided in the meantime, or one that goes to the managers, reaches the service, which refuses it with a sentence the page shows as an error. A decision redirects to the page and the request leaves the list.
+
+The context's `requests` is the queryset `OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.COMMUNITY)`. Each row is drawn by `c-onboarding.person-row` with the person, the organization, the position and the note, and a `data-evidence` marker that reads `email` when the person gave an address at the organization's domains and `none` when they gave only their word.
+
 ## Claims on the page
 
 `ReviewRequestsView.handlers` maps each posted `action` to the view method that carries it out, and the post takes the row's `pk` from the form. `approve-claim` calls `Reviewing(request.user).approve_claim` and `decline-claim` calls `decline_claim` with the `reason` field of `DeclineForm` (`fairdm.contrib.onboarding.review_forms`), which is optional and emailed to the claimant. The claim is fetched with no filter on its status, so a claim decided in the meantime reaches the service, which refuses it with a sentence the page shows as an error.

@@ -64,10 +64,10 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 5
 
-- [ ] T009 [US2] Tests in `test_review_views.py`: the request's person, organization, position, note
+- [x] T009 [US2] Tests in `test_review_views.py`: the request's person, organization, position, note
   and "no email at its domains", approve and decline through the page, a request that goes to the
   managers not listed, a second decision.
-- [ ] T010 [US2] The requests part of the page drawn with `c-onboarding.person-row`, and the `post`
+- [x] T010 [US2] The requests part of the page drawn with `c-onboarding.person-row`, and the `post`
   actions `approve-request` and `decline-request`.
 
 ## Phase 4: User Story 3 — A community manager acts on a person's answer to an invitation (P2)
