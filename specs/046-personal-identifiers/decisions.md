@@ -141,3 +141,16 @@ connections page. The same iD again is allowed and links nothing new. Spec.md ca
 clarification.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D17: The ORCID panel is two components, and its tests sit in their own file
+
+Cotton components are never included with `{% include %}`, and the panel's card and plain forms
+differ only in their wrapper. The wrapper is `c-onboarding.orcid-panel` and the inside is
+`c-onboarding.orcid-body`, which both draw. The prototype's `ob-why--plain` has no rule in its
+stylesheet, so the card's explanation uses `ob-why` alone. The new step's tests are in
+`tests/test_contrib/test_onboarding/test_identifiers.py` rather than `test_views.py`, so the
+shared test files change only where step numbers moved.
+
+**Revisit if:** a design for the identity page needs the card's explanation to look different.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

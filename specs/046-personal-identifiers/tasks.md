@@ -40,21 +40,21 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 2
 
-- [ ] T004 [US1] Tests: the step in `test_views.py` (opens, needs a name, shows linked and not
+- [x] T004 [US1] Tests: the step in `test_views.py` (opens, needs a name, shows linked and not
   linked and no-application states, skip, continue, return with `?next=`), `STEPS` numbering in
   `test_models.py`, the home list's ORCID part, the confirm step's ORCID row, and the panel in
   `test_templates.py`. They fail because the code does not exist.
   The panel's not-linked sign-in submits to the ORCID login address with `process=connect` and
   `next` the page's own path.
-- [ ] T005 [US1] The `identifiers` step in `STEPS`, `Onboarding.status_for`, `IdentityContext`,
+- [x] T005 [US1] The `identifiers` step in `STEPS`, `Onboarding.status_for`, `IdentityContext`,
   `IdentifiersStepView` with its URL, and the confirm step's context.
-- [ ] T006 [US1] The ORCID panel component, `welcome/identifiers.html` with the ORCID section,
+- [x] T006 [US1] The ORCID panel component, `welcome/identifiers.html` with the ORCID section,
   the `.ob-orcid`, `.ob-why--plain` and `.ob-actions--end` rules, the home list's line on why and
   the confirm step's ORCID iD row. The nine existing tests whose step numbers or listed parts change are each edited to the new
   expected value, none loosened: the step-number and total assertions in `test_views.py` and
   `test_models.py`, and the dashboard's counts. The tests go
   green.
-- [ ] T014 [US1] Documentation: the new step in `docs/developers/reference/onboarding-steps.md`
+- [x] T014 [US1] Documentation: the new step in `docs/developers/reference/onboarding-steps.md`
   and linking an ORCID iD in `docs/users/set-up-your-profile.md`.
 
 ## Phase 2: User Story 2 — A person adds their other identifiers (P2)
