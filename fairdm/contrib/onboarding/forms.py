@@ -618,8 +618,8 @@ class ProfilesForm(forms.Form):
         required=False,
         max_length=1000,
         help_text=_(
-            "No one can claim a profile without showing it is theirs. That stops "
-            "fraud and abuse."
+            "We can't let anyone claim a profile, so show a community manager "
+            "that these are truly yours. It stops fraud and abuse."
         ),
         widget=CharactersLeftTextarea(
             attrs={

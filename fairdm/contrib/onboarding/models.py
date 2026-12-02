@@ -325,8 +325,8 @@ class Invitation(models.Model):
     class Objection(models.TextChoices):
         """Why a person asked not to be listed."""
 
-        WRONG_CREDIT = "wrong-credit", _("They did not take part in this work")
-        NO_NAME = "no-name", _("They took part but do not want their name shown")
+        WRONG_CREDIT = "wrong-credit", _("I didn't take part in this work")
+        NO_NAME = "no-name", _("I took part, but I don't want my name shown")
         OTHER = "other", _("Something else")
 
     token = models.UUIDField(

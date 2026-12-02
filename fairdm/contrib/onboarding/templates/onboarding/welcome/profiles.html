@@ -30,7 +30,7 @@
           <c-alert variant="info" soft icon="info" role="status" class="items-start">
             <div>
               <h2 class="text-sm font-semibold">{% trans "Link your ORCID iD to skip the check" %}</h2>
-              <p class="text-sm">{% trans "A profile credited to your ORCID iD joins your account straight away." %} <a class="link" href="{% url 'onboarding:identifiers' %}">{% trans "Link your ORCID iD" %}</a></p>
+              <p class="text-sm">{% trans "A profile credited to your ORCID iD joins your account straight away." %} <a class="link" href="{% url 'onboarding:identifiers' %}">{% trans "Link your ORCID iD" %}</a>{% trans ", now or later from Your identity." %}</p>
             </div>
           </c-alert>
         {% endif %}

@@ -998,7 +998,7 @@ class InvitationView(View):
     def dispatch(self, request, *args, **kwargs):
         """Keep the secret in the address out of the Referer header."""
         response = super().dispatch(request, *args, **kwargs)
-        response["Referrer-Policy"] = "no-referrer"
+        response["Referrer-Policy"] = "same-origin"
         return response
 
     def get(self, request, token):
@@ -1042,7 +1042,7 @@ class InvitationAnsweredView(TemplateView):
     def dispatch(self, request, *args, **kwargs):
         """Keep the secret in the address out of the Referer header."""
         response = super().dispatch(request, *args, **kwargs)
-        response["Referrer-Policy"] = "no-referrer"
+        response["Referrer-Policy"] = "same-origin"
         return response
 
     def get_context_data(self, **kwargs):

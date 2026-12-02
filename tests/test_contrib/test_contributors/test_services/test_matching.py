@@ -19,7 +19,6 @@ from fairdm.core.vocabularies import ORCID
 from fairdm.factories import PersonFactory
 
 
-
 @pytest.fixture
 def john_smith(db):
     from fairdm.factories import PersonFactory

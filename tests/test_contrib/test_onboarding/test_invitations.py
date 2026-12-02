@@ -5,7 +5,6 @@ from datetime import timedelta
 import pytest
 from django.core import mail
 from django.utils import timezone
-from django.test import RequestFactory
 
 from fairdm.contrib.contributors.models import Contribution, Person
 from fairdm.contrib.onboarding import invitations

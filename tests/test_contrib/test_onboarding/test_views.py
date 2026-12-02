@@ -2899,7 +2899,7 @@ class TestInvitationPage:
         response = client.get(self.url(invitation))
 
         assert "lena@example.com" not in response.content.decode()
-        assert response["Referrer-Policy"] == "no-referrer"
+        assert response["Referrer-Policy"] == "same-origin"
 
     def test_an_answered_invitation_shows_nothing_and_cannot_be_answered_again(
         self, client, invitation

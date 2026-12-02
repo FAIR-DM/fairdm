@@ -7,9 +7,9 @@
 {% endif %}
 {% translate "Your name is shown publicly with these records. This email address is seen only by the portal's staff." %}
 
-{% translate "See what you are credited on:" %}
+{% translate "See what you're credited on:" %}
 {{ url }}
 
-{% translate "From there you can set up an account to look after your profile, say it is not you, or ask not to be listed." %}
+{% translate "From there you can set up an account to look after your profile, tell us it isn't you, or ask not to be listed." %}
 
-{% translate "If you do nothing, the credit stays as it is and we will not email you about it again." %}
+{% translate "If you do nothing, the credit stays and we won't email you about it again." %}
