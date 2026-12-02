@@ -87,3 +87,24 @@ managing = Managing(organization, by=owner)
 managing.list_as_member(pending_affiliation)
 managing.hand_over(administrator_affiliation)
 ```
+
+## The people page
+
+`OrganizationPeopleView` in `fairdm.contrib.onboarding.organization_views` draws the people of one organization at `manage/organizations/<uuid>/people/`, named `onboarding:organization-people`. The organization is found by its `uuid`, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom `Organization.is_editable_by` is false gets a 403.
+
+The page posts one `action` with the primary key of the row it acts on, an affiliation as `aff` or a request as `req`. The row is fetched among the organization's own, so another organization's row is a 404. The page posts no membership type.
+
+| `action` | Field | `Managing` method |
+|---|---|---|
+| `list-join` | `aff` | `list_as_member` |
+| `decline-join` | `aff` | `decline` |
+| `make-member` | `aff` | `make_member` |
+| `make-manager` | `aff` | `make_manager` |
+| `transfer` | `aff` | `hand_over` |
+| `remove` | `aff` | `remove` |
+| `approve-manage` | `req` | `approve_request` |
+| `decline-manage` | `req` | `decline_request` |
+
+A change that is made shows a success message. A `ManagingRefused` shows its sentence as an error. Either way the page redirects to itself. The hand-over button is drawn only for the organization's current owner, and a transfer posted by anyone else is refused by `hand_over`.
+
+The rows are drawn with the `c-onboarding.person-row` component: a `person` for the avatar, a `name`, a `meta` slot for the line of facts, an `actions` slot for the buttons, and the default slot for anything beneath.

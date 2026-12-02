@@ -996,7 +996,7 @@ class TestOrganizationOverview:
             datasets.context["object_list"]
         )
 
-    def test_the_menus_only_enabled_entry_links_to_the_editing_page(
+    def test_the_menus_enabled_entries_link_to_the_editing_page_and_the_people_page(
         self, get_page, keeper_world
     ):
         organization = keeper_world.organization
@@ -1008,9 +1008,12 @@ class TestOrganizationOverview:
         disabled = _management_menu(page)
         menu = disabled[0].find_parent("ul")
         entries = menu.find_all("li", recursive=False)
-        assert len(disabled) == len(entries) - 1
+        assert len(disabled) == len(entries) - 2
         assert [a["href"] for a in menu.select("a[href]")] == [
-            organization.get_update_url()
+            organization.get_update_url(),
+            reverse(
+                "onboarding:organization-people", kwargs={"uuid": organization.uuid}
+            ),
         ]
         assert menu.select("button:not([disabled])") == []
         assert response.context["can_edit"] is True

@@ -169,3 +169,20 @@ page needs the one result for its list and its count.
 **Revisit if.** The people page needs the waiting people for a different set of managers.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D19. The people page's rows are a component of their own
+
+**Chosen.** The rows of the people page are drawn by `c-onboarding.person-row`, a `c-list.row`
+with `c-contributor.avatar`, the name, a line of facts and the buttons at the end, as the identity
+page draws its rows. `c-contributor.row` is not used. The page posts `make-member` and
+`make-manager` as actions of their own in place of the prototype's `role` action with a value, and
+the success message of each action is written by the view, because `Managing` returns only
+refusals.
+
+**Why.** `c-contributor.row` draws the avatar, name and affiliation of the contributor and takes no
+line of facts, and the page needs "Says they work here", the email's standing, dates and notes
+under each name. A posted type value is never read.
+
+**Revisit if.** `c-contributor.row` gains a slot for a line of facts.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

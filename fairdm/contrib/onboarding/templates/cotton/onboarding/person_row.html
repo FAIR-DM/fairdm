@@ -1,0 +1,16 @@
+{# @description One person of an organization's people page: their avatar, name and a line of facts, with the buttons that act on them at the end. Use it inside a c-list. #}
+{# @prop person:text | description:"The Person drawn as the row's avatar." #}
+{# @prop name:text | description:"The text of the row's heading, usually the person's name." #}
+{# @slot:meta <span>Says they work here</span> — Short facts on the line under the name. #}
+{# @slot:actions <form method="post">…</form> — The buttons at the end of the row. #}
+{# @slot:default <span class="ob-small">A note the person left.</span> — Anything under the facts. #}
+<c-vars person name />
+<c-list.row class="items-start">
+  <c-contributor.avatar :contributor="person" size="sm" />
+  <div class="list-col-grow flex flex-col gap-1">
+    <span class="ob-row__name">{{ name }}</span>
+    {% if meta %}<span class="ob-row__meta">{{ meta }}</span>{% endif %}
+    {{ slot }}
+  </div>
+  {% if actions %}<div class="ob-row__end">{{ actions }}</div>{% endif %}
+</c-list.row>

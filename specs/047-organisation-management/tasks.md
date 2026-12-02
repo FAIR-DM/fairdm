@@ -42,9 +42,9 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 5
 
-- [ ] T009 [US2] Tests: a posted affiliation and a posted request of another organization are a 404 with nothing changed; access to the people page (manager, community manager, member, visitor),
+- [x] T009 [US2] Tests: a posted affiliation and a posted request of another organization are a 404 with nothing changed; access to the people page (manager, community manager, member, visitor),
   each action through the page, the groups listed, and the overview's Manage menu link.
-- [ ] T010 [US2] `OrganizationPeopleView`, the ported `people.html` with its components and the
+- [x] T010 [US2] `OrganizationPeopleView`, the ported `people.html` with its components and the
   overview's "Manage members" link.
 
 ### Group 3

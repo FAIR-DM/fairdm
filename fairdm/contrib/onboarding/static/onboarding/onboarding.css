@@ -91,3 +91,4 @@ fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-credit-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .35rem; }
 .ob-credit-list li { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .ob-kind { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); min-width: 4.5rem; }
+.ob-row__end { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }

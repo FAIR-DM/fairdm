@@ -61,7 +61,7 @@
     <c-mvp.dropdown halign="end" text="{% translate 'Manage' %}" icon="edit" size="sm" content_class="w-56">
       <c-menu class="w-full">
         <c-menu.item href="{{ update_url }}" icon="edit" text="{% translate 'Edit details' %}" />
-        <li class="menu-disabled" title="{% translate 'Coming soon' %}"><span><c-icon name="member" aria-hidden="true" />{% translate "Manage members" %}</span></li>
+        <c-menu.item href="{% url 'onboarding:organization-people' uuid=organization.uuid %}" icon="member" text="{% translate 'Manage members' %}" />
         <li class="menu-disabled" title="{% translate 'Coming soon' %}"><span><c-icon name="import" aria-hidden="true" />{% translate "Update from ROR" %}</span></li>
       </c-menu>
     </c-mvp.dropdown>
