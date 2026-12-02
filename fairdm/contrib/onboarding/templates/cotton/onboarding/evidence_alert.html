@@ -1,0 +1,12 @@
+{# @description A success alert with a title, for a confirmed email address at an organization the claimed profile is credited at. #}
+{# @prop name:text | description:"The claimant's name." #}
+{# @prop email:text | description:"The confirmed email address." #}
+{# @prop organization:text | description:"The organization's name." #}
+<c-vars name email organization />
+{% load i18n %}
+<c-alert variant="success" soft icon="success" role="status" class="items-start">
+  <div>
+    <h3 class="text-sm font-semibold">{% blocktrans %}Confirmed email at {{ organization }}{% endblocktrans %}</h3>
+    <p class="text-sm">{% blocktrans %}{{ name }} has confirmed {{ email }}, an address at {{ organization }}'s domain. The profile is credited at {{ organization }}, which goes a long way to showing it is theirs.{% endblocktrans %}</p>
+  </div>
+</c-alert>

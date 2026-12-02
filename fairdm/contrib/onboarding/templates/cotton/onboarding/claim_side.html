@@ -1,0 +1,17 @@
+{# @description One side of a claim on the review page: who it is and what the portal knows of them. An empty value is drawn as a dash. #}
+{# @prop label:text | description:"The small heading over the side, such as who asked." #}
+{# @prop name:text | description:"The person's name." #}
+{# @prop side:dict | description:"The `orcid`, `organizations` and `emails` that `Reviewing.side` returns." #}
+{# @slot:default <ul class="ob-credit-list">…</ul> — What goes under the facts, such as the profile's credits. #}
+<c-vars label name side />
+{% load i18n %}
+<div class="ob-stack-sm">
+  <p class="ob-eyebrow">{{ label }}</p>
+  <p class="ob-row__name">{{ name }}</p>
+  <dl class="ob-small ob-muted">
+    <div><dt class="inline">{% trans "ORCID iD" %}:</dt> <dd class="inline">{{ side.orcid|default:"—" }}</dd></div>
+    <div><dt class="inline">{% trans "Organisations" %}:</dt> <dd class="inline">{{ side.organizations|join:", "|default:"—" }}</dd></div>
+    <div><dt class="inline">{% trans "Emails" %}:</dt> <dd class="inline">{{ side.emails|join:", "|default:"—" }}</dd></div>
+  </dl>
+  {{ slot }}
+</div>

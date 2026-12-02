@@ -21,3 +21,11 @@ Each list is a method on the model's manager, oldest first: `ProfileClaimManager
 `Reviewing(by)` in `fairdm.contrib.onboarding.reviewing` carries a community manager's decisions. `claim_sides(claim)` returns both sides of a claim for comparison, `approve_claim(claim)` joins the claimed profile into the claimant's through the join service and `decline_claim(claim, note="")` refuses it, with an optional reason.
 
 Each decision locks the claim, re-reads its status inside the lock and saves only the decision fields, so a second decision changes nothing. The claimant is emailed once the decision is committed, and a mail failure is logged and never undoes the decision. `ReviewRefused` is raised, after the transaction is left, when the claim was already decided or the profile cannot be joined any more. Both decision methods act on a re-read of the row, so a caller that needs the new status fetches the claim again.
+
+## Claims on the page
+
+`ReviewRequestsView.handlers` maps each posted `action` to the view method that carries it out, and the post takes the row's `pk` from the form. `approve-claim` calls `Reviewing(request.user).approve_claim` and `decline-claim` calls `decline_claim` with the `reason` field of `DeclineForm` (`fairdm.contrib.onboarding.review_forms`), which is optional and emailed to the claimant. The claim is fetched with no filter on its status, so a claim decided in the meantime reaches the service, which refuses it with a sentence the page shows as an error.
+
+The context's `claims` is a list with one dict for each waiting claim: `claim`, `sides`, from `Reviewing.claim_sides`, and `form`, a `DeclineForm`. Each side is drawn by `c-onboarding.claim-side`, the credits by `c-onboarding.credit-list` and each pair in `sides["evidence"]` by `c-onboarding.evidence-alert`.
+
+The admin lists claims and invitations only: `ProfileClaimAdmin` and `InvitationAdmin` offer no action and refuse add, change and delete, so a decision is made on this page and nowhere else.

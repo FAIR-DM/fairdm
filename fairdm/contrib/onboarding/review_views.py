@@ -1,8 +1,9 @@
 """The page where a community manager reviews what is waiting for them."""
 
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.http import Http404
-from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404, redirect
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -11,6 +12,8 @@ from fairdm.portal_roles import PortalRoles
 from fairdm.views import FairDMTemplateView
 
 from .models import Invitation, ProfileClaim
+from .review_forms import DeclineForm
+from .reviewing import Reviewing, ReviewRefused
 
 
 class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplateView):
@@ -29,7 +32,10 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
         "People asking to join a profile that matches only by name, to manage an "
         "organisation nobody manages yet, or not to be listed."
     )
-    handlers = {}
+    handlers = {
+        "approve-claim": "approve_claim",
+        "decline-claim": "decline_claim",
+    }
 
     def test_func(self):
         """Allow a person who holds the Community Manager role."""
@@ -42,8 +48,18 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
     def get_context_data(self, **kwargs):
         """Add the claims, the requests and the answers that wait."""
         context = super().get_context_data(**kwargs)
+        reviewing = Reviewing(self.request.user)
         context.update(
-            claims=ProfileClaim.objects.waiting(),
+            claims=[
+                {
+                    "claim": claim,
+                    "sides": reviewing.claim_sides(claim),
+                    "form": DeclineForm(
+                        initial={"pk": claim.pk}, auto_id=f"decline-{claim.pk}-%s"
+                    ),
+                }
+                for claim in ProfileClaim.objects.waiting()
+            ],
             requests=OrganizationRequest.objects.waiting_for(
                 OrganizationRequest.GoesTo.COMMUNITY
             ),
@@ -74,3 +90,43 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
             raise Http404
         getattr(self, self.handlers[action])(request, pk)
         return redirect(request.path)
+
+    def approve_claim(self, request, pk):
+        """Join the claimed profile to the claimant and tell the manager how it went.
+
+        Args:
+            request: The current request.
+            pk: The pk of the claim.
+        """
+        claim = get_object_or_404(ProfileClaim, pk=pk)
+        try:
+            Reviewing(request.user).approve_claim(claim)
+        except ReviewRefused as refused:
+            messages.error(request, str(refused))
+        else:
+            messages.success(
+                request,
+                _("%(profile)s is joined to %(claimant)s's profile.")
+                % {"profile": claim.profile_name, "claimant": claim.claimant.name},
+            )
+
+    def decline_claim(self, request, pk):
+        """Decline the claim with the reason the manager gave and say so.
+
+        Args:
+            request: The current request.
+            pk: The pk of the claim.
+        """
+        claim = get_object_or_404(ProfileClaim, pk=pk)
+        form = DeclineForm(request.POST)
+        reason = form.cleaned_data["reason"] if form.is_valid() else ""
+        try:
+            Reviewing(request.user).decline_claim(claim, reason)
+        except ReviewRefused as refused:
+            messages.error(request, str(refused))
+        else:
+            messages.success(
+                request,
+                _("Declined. %(claimant)s is emailed the decision.")
+                % {"claimant": claim.claimant.name},
+            )

@@ -44,11 +44,11 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 3
 
-- [ ] T005 [US1] Tests in `test_review_views.py`: the claim's sides and evidence alert on the page, a
+- [x] T005 [US1] Tests in `test_review_views.py`: the claim's sides and evidence alert on the page, a
   credit on a record that is not public not named, approve and decline through the page, the second
   decision shown as already decided, and the claim admin offering no action and refusing add, change
   and delete. The three tests of the removed admin actions are deleted by name.
-- [ ] T006 [US1] The claims part of the page and its components, `DeclineForm`, the `post` actions
+- [x] T006 [US1] The claims part of the page and its components, `DeclineForm`, the `post` actions
   `approve-claim` and `decline-claim`, the removal of the claim admin's actions and its read-only
   permissions.
 
