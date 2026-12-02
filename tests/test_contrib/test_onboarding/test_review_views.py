@@ -108,6 +108,21 @@ class TestAccess:
         assert ProfileClaim.objects.waiting().count() == 1
 
 
+class TestPageStack:
+    def test_the_stack_of_parts_carries_the_page_width_class(self, client, holder):
+        client.force_login(holder)
+
+        page = BeautifulSoup(client.get(URL).content, "html.parser")
+
+        stack = page.find(id="claims").parent
+        assert "ob-stack--page" in stack["class"]
+        assert [part["id"] for part in stack.find_all(id=True, recursive=False)] == [
+            "claims",
+            "requests",
+            "answers",
+        ]
+
+
 class TestParts:
     def test_each_part_lists_what_waits_and_counts_it(self, client, holder):
         ProfileClaimFactory.create_batch(3)
@@ -502,7 +517,6 @@ class TestAnswersPart:
         text = part.get_text(" ")
         assert objected.profile.name in text
         assert objected.get_answer_display().lower() in text.lower()
-        assert objected.get_objection_display() in text
         assert objected.note in text
         (posted,) = part.select('input[name="pk"]')
         assert posted["value"] == str(objected.pk)

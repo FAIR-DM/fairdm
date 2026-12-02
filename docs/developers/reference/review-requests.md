@@ -44,7 +44,7 @@ Each decision locks the claim, re-reads its status inside the lock and saves onl
 
 `withhold-name`, `keep-profile` and `deal-with` in `ReviewRequestsView.handlers` call the three methods. The invitation is fetched by `pk` alone, so an answer reviewed in the meantime reaches the service, which refuses it with "That answer is already decided.", shown as an error. A decision redirects to the page and the answer leaves the list.
 
-The context's `answers` is `Invitation.objects.waiting()`. Each row is drawn by `c-onboarding.person-row` with the profile, what the person answered, who credited them, when, why they objected and what they wrote, and an em dash for each empty value. A "this isn't me" answer offers only the button for `deal-with`, and an objection offers `withhold-name` and `keep-profile`.
+The context's `answers` is `Invitation.objects.waiting()`. Each row is drawn by `c-onboarding.person-row` with the profile, what the person answered, who credited them, the day they answered (`j M`, for example 2 Dec), why they objected and what they wrote, and an em dash for each empty value. The reason is worded by the template from the objection's value: "Didn't take part", "Took part, wants no name shown" or "Something else". A "this isn't me" answer offers only the button for `deal-with`, labelled "Dealt with", and an objection offers `withhold-name`, labelled "Withhold their name", and `keep-profile`, labelled "Keep as it is".
 
 ## Requests on the page
 

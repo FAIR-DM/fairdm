@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
 {% endblock styles %}
 {% block page.content %}
-  <div class="ob-stack">
+  <div class="ob-stack ob-stack--page">
     <c-card border id="claims">
       <c-card.header title="{% trans 'Profiles people say are theirs' %}">
         <c-slot name="badges"><c-badge size="sm" soft text="{{ claims|length }}" /></c-slot>
@@ -84,21 +84,21 @@
         {% if answers %}
           <c-list class="ob-rows">
             {% for answer in answers %}
-              <c-onboarding.person-row :person="answer.profile" name="{% blocktrans with person=answer.profile.name answer=answer.get_answer_display %}{{ person }}: {{ answer }}{% endblocktrans %}">
+              <c-onboarding.person-row :person="answer.profile" name="{% blocktrans with person=answer.profile.name answer=answer.get_answer_display|lower %}{{ person }}: {{ answer }}{% endblocktrans %}">
                 <c-slot name="meta">
                   <span>{% blocktrans with sender=answer.invited_by.name|default:"—" %}Credited by {{ sender }}{% endblocktrans %}</span>
-                  <span>{{ answer.answered|date:"j M Y"|default:"—" }}</span>
-                  <span>{{ answer.get_objection_display|default:"—" }}</span>
+                  <span>{{ answer.answered|date:"j M"|default:"—" }}</span>
+                  <span>{% if answer.objection == "wrong-credit" %}{% trans "Didn't take part" %}{% elif answer.objection == "no-name" %}{% trans "Took part, wants no name shown" %}{% elif answer.objection %}{% trans "Something else" %}{% else %}—{% endif %}</span>
                 </c-slot>
                 {% if answer.note %}<span class="ob-small">“{{ answer.note }}”</span>{% else %}<span class="ob-small ob-muted">—</span>{% endif %}
                 <c-slot name="actions">
                   <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
                     <input type="hidden" name="pk" value="{{ answer.pk }}">
                     {% if answer.answer == "objected" %}
-                      <button class="btn btn-sm btn-primary" name="action" value="withhold-name">{% trans "Withhold the name" %}</button>
-                      <button class="btn btn-sm btn-ghost" name="action" value="keep-profile">{% trans "Keep the profile" %}</button>
+                      <button class="btn btn-sm btn-primary" name="action" value="withhold-name">{% trans "Withhold their name" %}</button>
+                      <button class="btn btn-sm btn-ghost" name="action" value="keep-profile">{% trans "Keep as it is" %}</button>
                     {% else %}
-                      <button class="btn btn-sm btn-ghost" name="action" value="deal-with">{% trans "Deal with it" %}</button>
+                      <button class="btn btn-sm btn-ghost" name="action" value="deal-with">{% trans "Dealt with" %}</button>
                     {% endif %}
                   </form>
                 </c-slot>

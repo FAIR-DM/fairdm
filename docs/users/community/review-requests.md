@@ -32,16 +32,16 @@ You cannot decide your own request. If you asked to manage an organization, anot
 
 ## People who answered an invitation
 
-When someone is credited on a record before they join, the portal can invite them. This part lists the answers that need a person to look at them. It shows who answered, what they answered, who credited them, when, why they objected and what they wrote.
+When someone is credited on a record before they join, the portal can invite them. This part lists the answers that need a person to look at them. It shows who answered, what they answered, who credited them, the day they answered (for example 2 Dec), why they objected and what they wrote. The reason reads **Didn't take part**, **Took part, wants no name shown** or **Something else**.
 
 There are two kinds of answer.
 
-- **Asked not to be listed.** The buttons are **Withhold the name** and **Keep the profile**.
-- **Said it isn't them.** The only button is **Deal with it**.
+- **asked not to be listed.** The buttons are **Withhold their name** and **Keep as it is**.
+- **said it isn't them.** The only button is **Dealt with**.
 
-**Withhold the name** replaces the profile's name with **Name withheld** on every page, list, search, citation and export, and keeps the profile's other details safe in the portal's own data. The profile's credits stay. The portal refuses when somebody can sign in to the profile, because that person can change their own details, and when the name is already withheld. **Keep the profile** records that you looked at the answer and changes nothing else.
+**Withhold their name** replaces the profile's name with **Name withheld** on every page, list, search, citation and export, and keeps the profile's other details safe in the portal's own data. The profile's credits stay. The portal refuses when somebody can sign in to the profile, because that person can change their own details, and when the name is already withheld. **Keep as it is** records that you looked at the answer and changes nothing else.
 
-**Deal with it** records that you looked at the answer and changes nothing else, because the wrong credit is removed or moved on the record by the people who manage it. Tell them if you can.
+**Dealt with** records that you looked at the answer and changes nothing else, because the wrong credit is removed or moved on the record by the people who manage it. Tell them if you can.
 
 Nobody is emailed about an answer, and the answer leaves the list once you decide it.
 

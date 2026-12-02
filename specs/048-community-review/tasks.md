@@ -121,6 +121,6 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 10
 
-- [ ] T022 [US1] The review page keeps the prototype's content width at desktop width.
-- [ ] T023 [US3] The answers part uses the prototype's button labels, row labels, objection labels and
+- [x] T022 [US1] The review page keeps the prototype's content width at desktop width.
+- [x] T023 [US3] The answers part uses the prototype's button labels, row labels, objection labels and
   date format.
