@@ -25,7 +25,7 @@ from fairdm.core.vocabularies import ROR
 from fairdm.views import FairDMTemplateView
 
 from .organization_forms import NewOrganizationForm, TakeControlForm
-from .picker import organization_results
+from .picker import MANAGE_PICKER, PARENT_PICKER, organization_results
 
 Type = Affiliation.MembershipType
 
@@ -56,7 +56,7 @@ class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):
     """
 
     template_name = "onboarding/organizations/manage.html"
-    results_template = "cotton/contributor/tab/affiliation_results.html"
+    results_template = "cotton/onboarding/organization_results.html"
     page_lead = gettext_lazy(
         "Look after an organisation's page in the portal: who belongs to it, and who "
         "else may manage it."
@@ -75,6 +75,7 @@ class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):
         query = self.request.GET.get("aq", "")
         return {
             "here": self.here(),
+            "picker": MANAGE_PICKER,
             **organization_results(self.request.user, query, self.here()),
         }
 
@@ -125,7 +126,7 @@ class NewOrganizationView(LoginRequiredMixin, FairDMTemplateView):
     """
 
     template_name = "onboarding/organizations/new.html"
-    results_template = "cotton/contributor/tab/affiliation_results.html"
+    results_template = "cotton/onboarding/organization_results.html"
     search_template = "cotton/onboarding/affiliation_search.html"
     chosen_template = "cotton/onboarding/parent_chosen.html"
     page_lead = gettext_lazy(
@@ -151,8 +152,17 @@ class NewOrganizationView(LoginRequiredMixin, FairDMTemplateView):
         return {
             "here": self.here(),
             "retry": retry,
+            "picker": PARENT_PICKER,
             **organization_results(self.request.user, query, self.here(), parent=True),
         }
+
+    def search_context(self, retry=False):
+        """Return what the picker component reads when it is drawn on its own.
+
+        Args:
+            retry: Whether to ask the person to try the registry again.
+        """
+        return {**PARENT_PICKER, **self.picker_context(retry=retry)}
 
     def get_form(self, data=None):
         """Return the form, with the searched name filled in on a first visit.
@@ -178,7 +188,7 @@ class NewOrganizationView(LoginRequiredMixin, FairDMTemplateView):
         if stage == "results":
             return render(request, self.results_template, self.picker_context())
         if stage == "search":
-            return render(request, self.search_template, self.picker_context())
+            return render(request, self.search_template, self.search_context())
         if stage == "parent":
             return self.chosen_parent()
         return super().get(request, *args, **kwargs)
@@ -194,7 +204,7 @@ class NewOrganizationView(LoginRequiredMixin, FairDMTemplateView):
         chosen = form.chosen_parent(self.request.GET.get("parent", ""))
         if chosen is None:
             return render(
-                self.request, self.search_template, self.picker_context(retry=True)
+                self.request, self.search_template, self.search_context(retry=True)
             )
         return render(
             self.request,
@@ -294,6 +304,7 @@ class OrganizationPickView(LoginRequiredMixin, View):
         here = reverse("onboarding:organization-manage") + "?x=1"
         context = {
             "here": here,
+            **MANAGE_PICKER,
             **organization_results(self.request.user, "", here),
             "retry": True,
         }
@@ -395,15 +406,11 @@ class TakeControlView(LoginRequiredMixin, FairDMTemplateView):
         who = (
             _("its managers")
             if asked.goes_to == OrganizationRequest.GoesTo.MANAGERS
-            else _("a community manager")
+            else _("the community")
         )
         messages.success(
             request,
-            _(
-                "Your request is with %(who)s. "
-                "You'll see the answer under Your requests on Manage an organisation."
-            )
-            % {"who": who},
+            _("Your request is with %(who)s.") % {"who": who},
         )
         return redirect(request.path)
 
@@ -440,7 +447,7 @@ class OrganizationPeopleView(
     request_actions = {
         "approve-manage": (
             "approve_request",
-            gettext_lazy("%(person)s can now manage the page."),
+            gettext_lazy("%(person)s can now manage %(organization)s's page."),
         ),
         "decline-manage": (
             "decline_request",
@@ -554,5 +561,8 @@ class OrganizationPeopleView(
         except ManagingRefused as refused:
             messages.error(request, str(refused))
         else:
-            messages.success(request, done % {"person": person})
+            messages.success(
+                request,
+                done % {"person": person, "organization": self.organization.name},
+            )
         return redirect(request.path)

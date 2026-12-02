@@ -4,7 +4,7 @@
 {# @slot:meta <span>Owner</span> — Short facts on the line under the name. #}
 {# @slot:actions <a class="btn btn-sm">Open</a> — The buttons at the end of the row. #}
 {# @slot:default <span class="ob-small">A note.</span> — Anything under the facts. #}
-<c-vars organization href />
+<c-vars organization href meta="" actions="" />
 <c-list.row class="items-start">
   <c-contributor.avatar :contributor="organization" size="sm" />
   <div class="list-col-grow flex flex-col gap-1">

@@ -1,0 +1,45 @@
+{# @description The results of the search for an organization on the pages that manage one: nothing until a name is typed, then the portal's organizations with their facts, the registry's, and a link to add the typed name. Reads query, portal, ror, ror_unavailable, new_row and pick_label from the page. #}
+{% load i18n %}
+{% if query %}
+  {% if portal %}
+    <p class="ob-results__heading">{% translate "Already in the portal" %}</p>
+    <ul class="ob-results" aria-label="{% translate "Organisations in the portal" %}" data-contrib-portal-organizations>
+      {% for row in portal %}
+        <li>
+          <button type="button" class="ob-result" hx-get="{{ row.url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
+            <c-contributor.avatar :contributor="row.organization" size="sm" />
+            <span class="ob-result__main">
+              <span class="ob-result__name">{{ row.organization.name }}</span>
+              {% if row.facts %}<span class="ob-result__meta">{{ row.facts }}</span>{% endif %}
+            </span>
+            <span class="btn btn-sm btn-ghost" aria-hidden="true">{{ pick_label }}</span>
+          </button>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if ror %}
+    <p class="ob-results__heading">{% translate "From the Research Organization Registry" %}</p>
+    <ul class="ob-results" aria-label="{% translate "Organisations found in ROR" %}" data-contrib-ror-organizations>
+      {% for record in ror %}
+        <li>
+          <button type="button" class="ob-result" hx-get="{{ record.url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
+            <c-mvp.avatar alt="" size="sm" placeholder="{{ record.initials }}" shape="rounded-box" variant="base-300" only />
+            <span class="ob-result__main">
+              <span class="ob-result__name">{{ record.name }}</span>
+              {% if record.detail %}<span class="ob-result__meta">{{ record.detail }}</span>{% endif %}
+            </span>
+            <span class="btn btn-sm btn-ghost" aria-hidden="true">{{ pick_label }}</span>
+          </button>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if ror_unavailable %}<p class="ob-small ob-muted" data-ror-unavailable>{% translate "The Research Organization Registry isn't answering, so only organisations already in the portal are shown." %}</p>{% endif %}
+  {% if not portal and not ror %}
+    <p class="ob-small">{% if ror_unavailable %}{% blocktranslate %}Nothing called “{{ query }}” in the portal.{% endblocktranslate %}{% else %}{% blocktranslate %}Nothing called “{{ query }}” in the portal or in ROR.{% endblocktranslate %}{% endif %}</p>
+  {% endif %}
+  {% if new_row %}
+    <p class="ob-small ob-muted">{% translate "Not listed?" %} <a class="link" href="{{ new_row.url }}" data-contrib-new-row>{% blocktranslate with name=new_row.name %}Add “{{ name }}” to the portal{% endblocktranslate %}</a></p>
+  {% endif %}
+{% endif %}

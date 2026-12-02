@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 from django.urls import reverse
 
+from fairdm.contrib.contributors.models import Affiliation
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
     Orcid,
@@ -376,7 +377,7 @@ class TestOrganizationPicker:
         AffiliationFactory(person=person, organization=own)
         other = OrganizationFactory(name="Other Institute")
 
-        context = organization_results(person, "")
+        context = organization_results(person, "institute")
 
         assert set(names_of(context["others"])) >= {own.name, other.name}
         assert not context.get("theirs")
@@ -433,3 +434,53 @@ class TestOrganizationPicker:
         assert query_of(portal) == {"stage": "parent", "parent": f"org:{held.uuid}"}
         assert query_of(registry) == {"stage": "parent", "parent": "ror:04z8jg394"}
         assert "new_row" not in context
+
+
+class TestOrganizationPickerBeforeTyping:
+    def test_nothing_is_listed_until_something_is_typed(self, person, ror_says):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        context = organization_results(person, "")
+
+        assert context["others"] == []
+        assert context["portal"] == []
+        assert context["ror"] == []
+        assert "new_row" not in context
+
+
+class TestOrganizationPickerPortalRows:
+    def test_a_row_says_whether_the_organization_has_managers(self, person, ror_says):
+        managed = OrganizationFactory(name="Wegener Managed")
+        AffiliationFactory(organization=managed, type=Affiliation.MembershipType.OWNER)
+        OrganizationFactory(name="Wegener Unmanaged")
+
+        context = organization_results(person, "wegener")
+
+        assert {
+            row["organization"].name: row["managed"] for row in context["portal"]
+        } == {
+            "Wegener Managed": True,
+            "Wegener Unmanaged": False,
+        }
+
+    def test_a_row_carries_the_address_of_its_pick(self, person, ror_says):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+
+        context = organization_results(person, "wegener")
+
+        row = context["portal"][0]
+        assert row["organization"] == held
+        assert query_of(row["url"]) == {"org": str(held.uuid)}
+
+    def test_a_row_names_what_makes_the_query_match(self, person, ror_says):
+        parent = OrganizationFactory(name="Helmholtz Association")
+        OrganizationFactory(
+            name="Alfred Wegener Institute",
+            parent=parent,
+            alternative_names=["AWI Bremerhaven"],
+        )
+
+        facts = organization_results(person, "awi")["portal"][0]["facts"]
+
+        assert "AWI Bremerhaven" in facts
+        assert "Helmholtz Association" in facts

@@ -4,7 +4,7 @@
 {# @slot:meta <span>Says they work here</span> — Short facts on the line under the name. #}
 {# @slot:actions <form method="post">…</form> — The buttons at the end of the row. #}
 {# @slot:default <span class="ob-small">A note the person left.</span> — Anything under the facts. #}
-<c-vars person name />
+<c-vars person name meta="" actions="" />
 <c-list.row class="items-start">
   <c-contributor.avatar :contributor="person" size="sm" />
   <div class="list-col-grow flex flex-col gap-1">

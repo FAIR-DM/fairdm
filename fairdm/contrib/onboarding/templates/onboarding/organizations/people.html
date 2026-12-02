@@ -26,8 +26,8 @@
             {% for request in asking %}
               <c-onboarding.person-row :person="request.person" name="{% blocktrans with name=request.person.name %}{{ name }} asks to manage the page{% endblocktrans %}">
                 <c-slot name="meta">
-                  <span>{{ request.position|default:"—" }}</span>
-                  <span>{% blocktrans with email=request.evidence_detail|default:"—" %}Email {{ email }}{% endblocktrans %}</span>
+                  {% if request.position %}<span>{{ request.position }}</span>{% endif %}
+                  {% if request.evidence_detail %}<span>{% blocktrans with email=request.evidence_detail %}Email {{ email }}{% endblocktrans %}</span>{% endif %}
                   <span>{{ request.added|date:"j M" }}</span>
                 </c-slot>
                 {% if request.note %}<span class="ob-small">“{{ request.note }}”</span>{% endif %}
@@ -77,10 +77,6 @@
           <c-list class="ob-rows">
             {% for affiliation in members %}
               <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}">
-                <c-slot name="meta">
-                  {% if affiliation.start_date or affiliation.end_date %}<span>{{ affiliation.start_date|default:"—" }}–{{ affiliation.end_date|default:_("now") }}</span>{% endif %}
-                  {% if not affiliation.person.can_sign_in %}<span>{% trans "Hasn't joined the portal" %}</span>{% endif %}
-                </c-slot>
                 <c-slot name="actions">
                   <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
                     <input type="hidden" name="aff" value="{{ affiliation.pk }}">
@@ -101,11 +97,11 @@
       <c-card border id="groups">
         <c-card.header title="{% trans 'Groups within it' %}" />
         <c-card.body>
-          <c-list class="ob-rows">
+          <div class="ob-rows">
             {% for group in groups %}
-              <c-onboarding.organization-row :organization="group" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}" />
+              <div><a class="link" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}">{{ group.name }}</a></div>
             {% endfor %}
-          </c-list>
+          </div>
         </c-card.body>
       </c-card>
     {% endif %}

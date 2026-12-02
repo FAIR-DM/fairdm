@@ -9,7 +9,9 @@ from allauth.account.models import EmailAddress
 from bs4 import BeautifulSoup
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
+from django.test import RequestFactory
 from django.urls import resolve, reverse
+from django_cotton import render_component
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -1038,4 +1040,101 @@ class TestNewOrganizationPage:
         )
 
         rows = soup_of(response).select("[data-contrib-new-row]")
-        assert [row["hx-get"] for row in rows] == [f"{new_url()}?name=Open+Water+Lab"]
+        assert [row["href"] for row in rows] == [f"{new_url()}?name=Open+Water+Lab"]
+
+
+class TestPickersBeforeTyping:
+    def test_the_manage_pickers_results_are_empty_until_a_name_is_typed(
+        self, client, person, ror_says
+    ):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        page = soup_of(signed_in(client, person).get(reverse(MANAGE_URL)))
+
+        assert page.select_one("#contrib-affiliation-results")
+        assert not page.select(
+            "#contrib-affiliation-results li, #contrib-affiliation-results button"
+        )
+        assert not page.select("[data-contrib-portal-organizations]")
+
+    def test_the_new_pages_parent_picker_is_empty_until_a_name_is_typed(
+        self, client, person, ror_says
+    ):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        page = soup_of(signed_in(client, person).get(new_url()))
+
+        assert not page.select("[data-contrib-portal-organizations]")
+
+    def test_a_typed_name_lists_the_portal_rows_and_the_link_to_add_it(
+        self, client, person, ror_says
+    ):
+        OrganizationFactory(name="Alfred Wegener Institute")
+
+        response = signed_in(client, person).get(
+            reverse(MANAGE_URL), {"stage": "results", "aq": "wegener"}
+        )
+
+        page = soup_of(response)
+        assert len(page.select("[data-contrib-portal-organizations] button")) == 1
+        assert page.select_one("[data-contrib-new-row]")
+
+
+class TestPeoplePageRows:
+    def test_a_group_row_shows_no_python_object(
+        self, client, example, owner_of_example
+    ):
+        OrganizationFactory(parent=example)
+
+        response = signed_in(client, owner_of_example).get(people_url(example))
+
+        assert " object at 0x" not in response.content.decode()
+
+    def test_a_request_without_an_email_has_no_email_part(
+        self, client, example, owner_of_example
+    ):
+        OrganizationRequestFactory(
+            organization=example, position="Postdoc", evidence_detail=""
+        )
+
+        page = soup_of(signed_in(client, owner_of_example).get(people_url(example)))
+
+        facts = page.select("#waiting .ob-row__meta span")
+        assert [
+            fact.get_text().strip() for fact in facts if "Email" in fact.get_text()
+        ] == []
+        assert len(facts) == 2
+
+    def test_a_request_with_an_email_has_it_on_its_line(
+        self, client, example, owner_of_example
+    ):
+        OrganizationRequestFactory(
+            organization=example, position="Postdoc", evidence_detail="a@example.org"
+        )
+
+        page = soup_of(signed_in(client, owner_of_example).get(people_url(example)))
+
+        assert len(page.select("#waiting .ob-row__meta span")) == 3
+
+
+class TestAffiliationSearchComponent:
+    def render(self, **attributes):
+        request = RequestFactory().get("/")
+        html = render_component(
+            request, "onboarding.affiliation-search", here="/x/?x=1", **attributes
+        )
+        return BeautifulSoup(html, "html.parser")
+
+    def test_without_parameters_it_keeps_its_own_label_and_placeholder(self):
+        search = self.render().select_one("input[name=aq]")
+
+        assert search["placeholder"] == "Search organizations"
+        assert search["aria-label"] == "Search organizations"
+
+    def test_the_label_and_placeholder_can_be_given(self):
+        page = self.render(label="Organisation", placeholder="Institute")
+
+        search = page.select_one("input[name=aq]")
+        label = page.select_one(f"label[for={search['id']}]")
+        assert search["placeholder"] == "Institute"
+        assert label.get_text().strip() == "Organisation"

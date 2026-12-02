@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from django.db.models import Q
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
 from fairdm.contrib.contributors.plugins.tab_base import (
@@ -29,6 +30,20 @@ ROR_MIN_CHARACTERS = 3
 """The fewest characters typed before ROR is asked."""
 
 ROR_ADDRESS = "https://ror.org/{}"
+
+MANAGE_PICKER = {
+    "label": gettext_lazy("Organisation"),
+    "placeholder": gettext_lazy("University, institute or research group"),
+    "organizations": True,
+}
+"""What the search of the page that finds an organization to manage reads."""
+
+PARENT_PICKER = {
+    "label": gettext_lazy("Part of"),
+    "placeholder": gettext_lazy("The university or institute it belongs to"),
+    "organizations": True,
+}
+"""What the search of the parent of a new organization reads."""
 
 
 class AffiliationPicker:
@@ -300,18 +315,78 @@ class OrganizationPicker(AffiliationPicker):
         """
         return []
 
-    def context(self):
-        """Return the context of ``affiliation_results.html`` for the search.
+    def portal_rows(self, orcid):
+        """Return the portal's organizations the typed name finds, none before typing.
+
+        Args:
+            orcid: The ORCID group's rows, which this picker never has.
 
         Returns:
-            The affiliation picker's context, with a ``new_row`` only when the rows
-            do not choose a parent.
+            A list of ``(organization, address)``, empty until something is typed.
+        """
+        if not self.query:
+            return []
+        return super().portal_rows(orcid)
+
+    def facts_of(self, organization):
+        """Return the line of facts under a portal organization's name.
+
+        Args:
+            organization: The portal organization.
+
+        Returns:
+            Its place, its kind, what it is part of, its other names and, unless the
+            rows choose a parent, whether it has managers, joined with a dot.
+        """
+        place = ", ".join(
+            filter(None, [organization.city, getattr(organization.country, "name", "")])
+        )
+        facts = [place, organization.get_type_display()]
+        if organization.parent_id:
+            facts.append(_("part of %(parent)s") % {"parent": organization.parent.name})
+        if organization.alternative_names:
+            others = ", ".join(organization.alternative_names)
+            facts.append(_("also %(names)s") % {"names": others})
+        if not self.parent:
+            facts.append(
+                _("has managers")
+                if self.has_managers(organization)
+                else _("nobody manages it yet")
+            )
+        return " · ".join(filter(None, facts))
+
+    @staticmethod
+    def has_managers(organization):
+        """Say whether an organization has someone who manages its page.
+
+        Args:
+            organization: The portal organization.
+        """
+        return organization.affiliations.managers().exists()
+
+    def context(self):
+        """Return the context of ``organization_results.html`` for the search.
+
+        Returns:
+            The affiliation picker's context, with ``portal`` (a dictionary for each
+            portal row: ``organization``, ``url``, ``facts`` and ``managed``, which
+            is None when the rows choose a parent), ``pick_label`` and a ``new_row``
+            only when the rows do not choose a parent.
         """
         context = super().context()
         context["pick_icon"] = "chevron-right"
-        row = context.get("new_row")
-        if row and self.parent:
-            del context["new_row"]
+        context["pick_label"] = _("Choose") if self.parent else _("Open")
+        context["portal"] = [
+            {
+                "organization": org,
+                "url": url,
+                "facts": self.facts_of(org),
+                "managed": None if self.parent else self.has_managers(org),
+            }
+            for org, url in context["others"]
+        ]
+        if self.parent:
+            context.pop("new_row", None)
         return context
 
 

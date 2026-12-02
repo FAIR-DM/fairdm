@@ -53,8 +53,8 @@ When a search or filter matches nothing, the heading reads **No organizations ma
 Signed-in people find the page under **Community**, **Manage an organisation**. Anyone who is not signed in is sent to sign in first.
 
 1. Under **Organisations you manage**, see each organization where you are a {term}`manager`, meaning you own or administer it, whether you are its **Owner** or a **Manager**, its ROR ID and how many people and requests are waiting for you. Select a name to open its people page.
-2. Under **Your requests**, see each request you made, where it stands, who it is with while it waits, and the date and the note of the answer once it is decided.
-3. Under **Find an organisation**, type a name. The results come from the portal and from the Research Organization Registry. Choose one. An organization the registry lists but the portal does not hold is added to the portal when you choose it.
+2. Under **Your requests**, see each request you made, where it stands (**Waiting** until it is decided), who it is with while it waits, and the date and the note of the answer once it is decided.
+3. Under **Find an organisation**, type a name. Nothing is listed until you type. The results come from the portal, under **Already in the portal**, each with its place, its kind, what it is part of, its other names and whether it has managers, and from the Research Organization Registry. Choose one. An organization the registry lists but the portal does not hold is added to the portal when you choose it.
 4. The page that opens says how control is decided for you:
    - **Your email shows you work here.** Nobody manages the organization and you have confirmed an email address at one of its domains. Select **Manage** and you are its owner at once, and you land on its people page. An organization that is part of a larger one with no registry ID of its own uses the larger one's domains.
    - **Ask its managers.** The organization has managers. Add your position and a note, and select **Send the request**. They decide, and your email at its domains, if you have one, is shown to them as evidence only.
@@ -65,9 +65,9 @@ An organization's people page also lists the groups within it, each leading to i
 
 ## Add an organization that nobody holds
 
-When you search under **Find an organisation** for a name that neither the portal nor the Research Organization Registry holds, the results end with a row for that name marked **New**. A university, institute or company belongs in the registry, so that its ID can go into published metadata. The page links to the registry's form for asking it to add one. A research group or lab can be added here.
+When you search under **Find an organisation** for a name that neither the portal nor the Research Organization Registry holds, the results end with the line **Not listed?** and a link, **Add “name” to the portal**. A university, institute or company belongs in the registry, so that its ID can go into published metadata. The page links to the registry's form for asking it to add one. A research group or lab can be added here.
 
-1. Choose the **New** row. **Add an organisation** opens with the name you searched for filled in.
+1. Select **Add “name” to the portal**. **Add an organisation** opens with the name you searched for filled in.
 2. Check the **Name**, and choose its **Kind**. Both are required, marked with an asterisk.
 3. Under **Part of**, search for the organization it belongs to, in the portal or in the registry, and choose a row. The chosen parent is shown with **Choose again**. Its email domains show who works there, so members can be confirmed by their email. Leave it empty for an organization that is not part of another.
 4. Add its **City**, its **Website** (typed with or without `https://`) and a short **About it** if you wish.

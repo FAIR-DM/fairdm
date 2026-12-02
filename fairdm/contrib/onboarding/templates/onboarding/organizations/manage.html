@@ -16,7 +16,7 @@
               <c-onboarding.organization-row :organization="row.organization" href="{% url 'onboarding:organization-people' uuid=row.organization.uuid %}">
                 <c-slot name="meta">
                   <span>{% if row.affiliation.type == 3 %}{% trans "Owner" %}{% else %}{% trans "Manager" %}{% endif %}</span>
-                  <span>{% if row.ror %}ROR {{ row.ror }}{% else %}{% trans "Not in the Research Organization Registry" %}{% endif %}</span>
+                  {% if row.ror %}<span>ROR {{ row.ror }}</span>{% endif %}
                   {% if row.waiting %}<span><strong>{% blocktrans with count=row.waiting %}{{ count }} waiting for you{% endblocktrans %}</strong></span>{% endif %}
                 </c-slot>
               </c-onboarding.organization-row>
@@ -34,8 +34,8 @@
             {% for request in requests %}
               <c-onboarding.organization-row :organization="request.organization">
                 <c-slot name="meta">
-                  <span>{{ request.get_status_display }}</span>
-                  <span>{% if request.status == "pending" %}{% blocktrans with who=request.get_goes_to_display|lower %}With {{ who }}{% endblocktrans %}{% else %}{{ request.decided|date:"j M Y"|default:"—" }}{% endif %}</span>
+                  <span>{% if request.status == "pending" %}{% trans "Waiting" %}{% else %}{{ request.get_status_display }}{% endif %}</span>
+                  <span>{% if request.status == "pending" %}{% if request.goes_to == "managers" %}{% trans "With its managers" %}{% else %}{% trans "With the community" %}{% endif %}{% else %}{{ request.decided|date:"j M Y"|default:"—" }}{% endif %}</span>
                   {% if request.decision_note %}<span>“{{ request.decision_note }}”</span>{% endif %}
                 </c-slot>
               </c-onboarding.organization-row>
@@ -49,7 +49,7 @@
       <c-card.header title="{% trans 'Find an organisation' %}" />
       <c-card.body>
         <p class="ob-why">{% trans "Searches the portal and the Research Organization Registry. Choose one to see how you can manage its page." %}</p>
-        <c-onboarding.affiliation-search />
+        <c-onboarding.affiliation-search :label="picker.label" :placeholder="picker.placeholder" :organizations="picker.organizations" />
       </c-card.body>
     </c-card>
 

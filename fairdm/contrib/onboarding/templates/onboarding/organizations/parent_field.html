@@ -1,7 +1,11 @@
 {% load i18n %}
 <div class="ob-field">
-  <p class="ob-label">{{ field.label }}</p>
-  {% if chosen %}<c-onboarding.parent-chosen />{% else %}<c-onboarding.affiliation-search />{% endif %}
+  {% if chosen %}
+    <p class="ob-label">{{ field.label }}</p>
+    <c-onboarding.parent-chosen />
+  {% else %}
+    <c-onboarding.affiliation-search :label="picker.label" :placeholder="picker.placeholder" :organizations="picker.organizations" />
+  {% endif %}
   {% if field.errors %}<p class="ob-small text-error" role="alert">{{ field.errors|join:" " }}</p>{% endif %}
   <p class="ob-why">{{ field.help_text }}</p>
 </div>
