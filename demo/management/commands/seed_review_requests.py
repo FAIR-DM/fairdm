@@ -1,4 +1,4 @@
-"""Development data for the page where a community manager reviews requests (specification 048).
+"""Development data for the page where a community manager reviews requests.
 
 DJANGO_ENV=development python manage.py seed_review_requests
 

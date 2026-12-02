@@ -1,14 +1,17 @@
-"""Seed every state of the page where a community manager reviews requests, specification 048.
+"""Seed every state of the page where a community manager reviews requests.
 
-Development only. Signs in through ``community-manager.user`` at ``example.com``, password
-``password``. Safe to run twice: it removes what it created before creating it again.
+Development only. Signs in through ``community-manager.user`` at ``example.com``,
+password ``password``. Safe to run twice: it removes what it created before creating
+it again.
 
-- A claim on a profile by name alone, where the claimant has a verified address at the domain
-  of an organization the profile is credited at, so the page shows that evidence.
+- A claim on a profile by name alone, where the claimant has a verified address at
+  the domain of an organization the profile is credited at, so the page shows that
+  evidence.
 - A claim on a profile by name alone, where the claimant has no such address.
-- A request to manage an organization nobody manages, with no domains to check an address
-  against, so it goes to the community.
-- Two answers to an invitation: one asking not to be listed and one saying it isn't them.
+- A request to manage an organization nobody manages, with no domains to check an
+  address against, so it goes to the community.
+- Two answers to an invitation: one asking not to be listed and one saying it
+  isn't them.
 
 Every claimed or invited profile is credited on a public dataset.
 """
@@ -190,7 +193,9 @@ class ReviewRequestsSeed:
 
     @staticmethod
     def remove():
-        """Delete what an earlier run created: people, organizations, records and addresses.
+        """Delete what an earlier run created.
+
+        That is the people, organizations, records and addresses.
 
         The community manager's account stays.
         """
