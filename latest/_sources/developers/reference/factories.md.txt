@@ -76,6 +76,8 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 | `OrganizationRequestFactory` | `OrganizationRequest` | `person` (a new person), `organization` (a new organization), `evidence` (an email address at the organization), `evidence_detail` (a numbered address), `goes_to` (the organization's managers), `status` (pending) | Nothing |
 | `ContributionFactory` | `Contribution` | `contributor` (a new person), the credited object (a new project) | Nothing. Pass `content_object=<record>` to credit another record, and `level=` to give the person a level on it |
 | `OnboardingFactory` | `Onboarding` | `person` (a new person). The record starts with no step done and nothing confirmed | Nothing. Pass `person=` for a person you made |
+| `ProfileClaimFactory` | `ProfileClaim` | `claimant` (a new person), `profile` (a new person), `profile_name` (the profile's name), `evidence` (the same name), `status` (pending) | Nothing |
+| `InvitationFactory` | `Invitation` | `profile` (a new person), `email` (a numbered address), `invited_by` (a new person). The invitation is unanswered and not reviewed | Nothing. Pass `answer=` for an answered one |
 
 - `Person` has no username. A person signs in by email.
 - `PersonFactory` builds a new person on each call because the email is a sequence. Passing an `email` that already exists returns that person instead of creating a second one.

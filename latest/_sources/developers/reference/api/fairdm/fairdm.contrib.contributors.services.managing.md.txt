@@ -47,6 +47,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Status
     :summary:
     ```
+* - {py:obj}`GoesTo <fairdm.contrib.contributors.services.managing.GoesTo>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.GoesTo
+    :summary:
+    ```
 ````
 
 ### API
@@ -77,6 +81,16 @@
    None
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Status
+```
+
+````
+
+````{py:data} GoesTo
+:canonical: fairdm.contrib.contributors.services.managing.GoesTo
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.GoesTo
 ```
 
 ````
@@ -240,10 +254,10 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````
 
-````{py:method} awaits_managers(request)
-:canonical: fairdm.contrib.contributors.services.managing.Managing.awaits_managers
+````{py:method} awaits(request, decider)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.awaits
 
-```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.awaits_managers
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.awaits
 ```
 
 ````
@@ -272,7 +286,7 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````
 
-````{py:method} approve_request(request)
+````{py:method} approve_request(request, decider=GoesTo.MANAGERS)
 :canonical: fairdm.contrib.contributors.services.managing.Managing.approve_request
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.approve_request
@@ -280,7 +294,7 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````
 
-````{py:method} decline_request(request, note='')
+````{py:method} decline_request(request, note='', decider=GoesTo.MANAGERS)
 :canonical: fairdm.contrib.contributors.services.managing.Managing.decline_request
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.decline_request

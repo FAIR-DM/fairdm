@@ -43,6 +43,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.managers.ContributionManager
     :summary:
     ```
+* - {py:obj}`OrganizationRequestManager <fairdm.contrib.contributors.managers.OrganizationRequestManager>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.managers.OrganizationRequestManager
+    :summary:
+    ```
 ````
 
 ### API
@@ -326,3 +330,21 @@ Bases: {py:obj}`OrderedModelManager.from_queryset`\({py:obj}`ContributionQuerySe
 ```
 
 ````
+
+`````{py:class} OrganizationRequestManager
+:canonical: fairdm.contrib.contributors.managers.OrganizationRequestManager
+
+Bases: {py:obj}`django.db.models.Manager`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.managers.OrganizationRequestManager
+```
+
+````{py:method} waiting_for(decider)
+:canonical: fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for
+
+```{autodoc2-docstring} fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for
+```
+
+````
+
+`````

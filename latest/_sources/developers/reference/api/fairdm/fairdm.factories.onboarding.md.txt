@@ -19,6 +19,14 @@
   - ```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory
     :summary:
     ```
+* - {py:obj}`ProfileClaimFactory <fairdm.factories.onboarding.ProfileClaimFactory>`
+  - ```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory
+    :summary:
+    ```
+* - {py:obj}`InvitationFactory <fairdm.factories.onboarding.InvitationFactory>`
+  - ```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory
+    :summary:
+    ```
 ````
 
 ### API
@@ -55,6 +63,142 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
    'SubFactory(...)'
 
 ```{autodoc2-docstring} fairdm.factories.onboarding.OnboardingFactory.person
+```
+
+````
+
+``````
+
+``````{py:class} ProfileClaimFactory
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory
+
+Bases: {py:obj}`factory.django.DjangoModelFactory`
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory
+```
+
+`````{py:class} Meta
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.Meta
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.Meta.model
+```
+
+````
+
+`````
+
+````{py:attribute} claimant
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.claimant
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.claimant
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.profile
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.profile
+```
+
+````
+
+````{py:attribute} profile_name
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.profile_name
+:value: >
+   'SelfAttribute(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.profile_name
+```
+
+````
+
+````{py:attribute} evidence
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.evidence
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.evidence
+```
+
+````
+
+````{py:attribute} status
+:canonical: fairdm.factories.onboarding.ProfileClaimFactory.status
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.onboarding.ProfileClaimFactory.status
+```
+
+````
+
+``````
+
+``````{py:class} InvitationFactory
+:canonical: fairdm.factories.onboarding.InvitationFactory
+
+Bases: {py:obj}`factory.django.DjangoModelFactory`
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory
+```
+
+`````{py:class} Meta
+:canonical: fairdm.factories.onboarding.InvitationFactory.Meta
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.factories.onboarding.InvitationFactory.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory.Meta.model
+```
+
+````
+
+`````
+
+````{py:attribute} profile
+:canonical: fairdm.factories.onboarding.InvitationFactory.profile
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory.profile
+```
+
+````
+
+````{py:attribute} email
+:canonical: fairdm.factories.onboarding.InvitationFactory.email
+:value: >
+   'Sequence(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory.email
+```
+
+````
+
+````{py:attribute} invited_by
+:canonical: fairdm.factories.onboarding.InvitationFactory.invited_by
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.onboarding.InvitationFactory.invited_by
 ```
 
 ````

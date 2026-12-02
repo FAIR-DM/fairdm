@@ -609,16 +609,24 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ``{"person": Person, "score": float}`` dicts with a score from 0 to 1, highest</span>
-<span class="sd">        first. The person itself is excluded.</span>
+<span class="sd">        first. The person itself is excluded, and so is every profile with its name</span>
+<span class="sd">        withheld, since they all share one name.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span> <span class="k">as</span> <span class="n">PersonModel</span>
 
     <span class="n">query_name</span> <span class="o">=</span> <span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">query_name</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="n">query_name</span>
+        <span class="ow">or</span> <span class="n">PersonModel</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">withheld__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="p">):</span>
         <span class="k">return</span> <span class="p">[]</span>
 
     <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">PersonModel</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">only</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="n">PersonModel</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">withheld__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">only</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span>
+    <span class="p">):</span>
         <span class="n">candidate_name</span> <span class="o">=</span> <span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">candidate_name</span><span class="p">:</span>
             <span class="k">continue</span>

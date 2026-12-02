@@ -736,13 +736,13 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        The account, now holding the profile's records.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        ClaimingError: The profile is the account itself, is already claimed or is</span>
-<span class="sd">            deactivated.</span>
+<span class="sd">        ClaimingError: The profile is the account itself, is already claimed, has</span>
+<span class="sd">            signed in, is deactivated or has its name withheld.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span><span class="p">,</span> <span class="n">WithheldProfile</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.merge</span><span class="w"> </span><span class="kn">import</span> <span class="n">merge_persons</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_claiming_event</span>
 
@@ -753,10 +753,12 @@ window.runMermaid = runMermaid;</script>
         <span class="n">locked</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">locked</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person no longer exists."</span>
-        <span class="k">elif</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span> <span class="ow">or</span> <span class="n">locked</span><span class="o">.</span><span class="n">last_login</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is already claimed."</span>
         <span class="k">elif</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is banned (is_active=False)."</span>
+        <span class="k">elif</span> <span class="n">WithheldProfile</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">locked</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person's name is withheld."</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">reason</span><span class="p">:</span>

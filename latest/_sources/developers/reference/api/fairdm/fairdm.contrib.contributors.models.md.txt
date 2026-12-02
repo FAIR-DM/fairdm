@@ -43,6 +43,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.models.ContributorIdentifier
     :summary:
     ```
+* - {py:obj}`WithheldProfile <fairdm.contrib.contributors.models.WithheldProfile>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile
+    :summary:
+    ```
 * - {py:obj}`ClaimMethod <fairdm.contrib.contributors.models.ClaimMethod>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.models.ClaimMethod
     :summary:
@@ -1457,6 +1461,16 @@ Bases: {py:obj}`fairdm.db.models.TextChoices`
 
 ````
 
+````{py:attribute} objects
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.objects
+:value: >
+   'OrganizationRequestManager(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.objects
+```
+
+````
+
 `````{py:class} Meta
 :canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta
 
@@ -2173,6 +2187,80 @@ Bases: {py:obj}`django_lifecycle.mixins.LifecycleModelMixin`, {py:obj}`fairdm.co
 ````
 
 `````
+
+``````{py:class} WithheldProfile(*args, **kwargs)
+:canonical: fairdm.contrib.contributors.models.WithheldProfile
+
+Bases: {py:obj}`fairdm.db.models.Model`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.__init__
+```
+
+````{py:attribute} person
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.person
+:value: >
+   'OneToOneField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.person
+```
+
+````
+
+````{py:attribute} details
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.details
+:value: >
+   'JSONField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.details
+```
+
+````
+
+````{py:attribute} withheld_by
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.withheld_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.withheld_by
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.Meta
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.Meta
+```
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.Meta.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.Meta.verbose_name
+```
+
+````
+
+````{py:attribute} verbose_name_plural
+:canonical: fairdm.contrib.contributors.models.WithheldProfile.Meta.verbose_name_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.WithheldProfile.Meta.verbose_name_plural
+```
+
+````
+
+`````
+
+``````
 
 `````{py:class} ClaimMethod(*args, **kwds)
 :canonical: fairdm.contrib.contributors.models.ClaimMethod

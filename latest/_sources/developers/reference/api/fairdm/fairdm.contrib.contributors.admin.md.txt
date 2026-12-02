@@ -71,6 +71,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin
     :summary:
     ```
+* - {py:obj}`WithheldProfileAdmin <fairdm.contrib.contributors.admin.WithheldProfileAdmin>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -1224,6 +1228,86 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 :canonical: fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin.has_delete_permission
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin.has_delete_permission
+```
+
+````
+
+`````
+
+`````{py:class} WithheldProfileAdmin(model, admin_site)
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin
+
+Bases: {py:obj}`django.contrib.admin.ModelAdmin`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.__init__
+```
+
+````{py:attribute} list_display
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.list_display
+:value: >
+   ['person', 'withheld_by', 'added']
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.list_display
+```
+
+````
+
+````{py:attribute} fields
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.fields
+:value: >
+   ['person', 'withheld_by', 'added']
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.fields
+```
+
+````
+
+````{py:attribute} readonly_fields
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.readonly_fields
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.readonly_fields
+```
+
+````
+
+````{py:attribute} ordering
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.ordering
+:value: >
+   ['-added']
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.ordering
+```
+
+````
+
+````{py:method} has_add_permission(request)
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_add_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_add_permission
+```
+
+````
+
+````{py:method} has_change_permission(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_change_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_change_permission
+```
+
+````
+
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_delete_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_delete_permission
 ```
 
 ````

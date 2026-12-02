@@ -14,18 +14,21 @@
 :maxdepth: 1
 
 fairdm.contrib.onboarding.models
-fairdm.contrib.onboarding.signals
-fairdm.contrib.onboarding.joining
-fairdm.contrib.onboarding.invitations
-fairdm.contrib.onboarding.urls
-fairdm.contrib.onboarding.middleware
-fairdm.contrib.onboarding.steps
-fairdm.contrib.onboarding.menus
-fairdm.contrib.onboarding.admin
-fairdm.contrib.onboarding.picker
-fairdm.contrib.onboarding.views
-fairdm.contrib.onboarding.organization_views
-fairdm.contrib.onboarding.apps
-fairdm.contrib.onboarding.organization_forms
 fairdm.contrib.onboarding.forms
+fairdm.contrib.onboarding.organization_forms
+fairdm.contrib.onboarding.views
+fairdm.contrib.onboarding.middleware
+fairdm.contrib.onboarding.admin
+fairdm.contrib.onboarding.review_forms
+fairdm.contrib.onboarding.review_views
+fairdm.contrib.onboarding.reviewing
+fairdm.contrib.onboarding.signals
+fairdm.contrib.onboarding.steps
+fairdm.contrib.onboarding.organization_views
+fairdm.contrib.onboarding.urls
+fairdm.contrib.onboarding.picker
+fairdm.contrib.onboarding.apps
+fairdm.contrib.onboarding.menus
+fairdm.contrib.onboarding.invitations
+fairdm.contrib.onboarding.joining
 ```

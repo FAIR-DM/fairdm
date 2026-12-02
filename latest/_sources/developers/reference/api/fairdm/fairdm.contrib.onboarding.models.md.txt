@@ -23,8 +23,16 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding
     :summary:
     ```
+* - {py:obj}`ProfileClaimManager <fairdm.contrib.onboarding.models.ProfileClaimManager>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaimManager
+    :summary:
+    ```
 * - {py:obj}`ProfileClaim <fairdm.contrib.onboarding.models.ProfileClaim>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim
+    :summary:
+    ```
+* - {py:obj}`InvitationManager <fairdm.contrib.onboarding.models.InvitationManager>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.InvitationManager
     :summary:
     ```
 * - {py:obj}`Invitation <fairdm.contrib.onboarding.models.Invitation>`
@@ -341,6 +349,24 @@ Bases: {py:obj}`django.db.models.TextChoices`
 
 ``````
 
+`````{py:class} ProfileClaimManager
+:canonical: fairdm.contrib.onboarding.models.ProfileClaimManager
+
+Bases: {py:obj}`django.db.models.Manager`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaimManager
+```
+
+````{py:method} waiting()
+:canonical: fairdm.contrib.onboarding.models.ProfileClaimManager.waiting
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaimManager.waiting
+```
+
+````
+
+`````
+
 ``````{py:class} ProfileClaim(*args, **kwargs)
 :canonical: fairdm.contrib.onboarding.models.ProfileClaim
 
@@ -557,6 +583,16 @@ Bases: {py:obj}`django.db.models.TextChoices`
 
 ````
 
+````{py:attribute} objects
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.objects
+:value: >
+   'ProfileClaimManager(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.objects
+```
+
+````
+
 `````{py:class} Meta
 :canonical: fairdm.contrib.onboarding.models.ProfileClaim.Meta
 
@@ -596,6 +632,24 @@ Bases: {py:obj}`django.db.models.TextChoices`
 `````
 
 ``````
+
+`````{py:class} InvitationManager
+:canonical: fairdm.contrib.onboarding.models.InvitationManager
+
+Bases: {py:obj}`django.db.models.Manager`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.InvitationManager
+```
+
+````{py:method} waiting()
+:canonical: fairdm.contrib.onboarding.models.InvitationManager.waiting
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.InvitationManager.waiting
+```
+
+````
+
+`````
 
 ``````{py:class} Invitation(*args, **kwargs)
 :canonical: fairdm.contrib.onboarding.models.Invitation
@@ -809,6 +863,16 @@ Bases: {py:obj}`django.db.models.TextChoices`
    'ForeignKey(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.reviewed_by
+```
+
+````
+
+````{py:attribute} objects
+:canonical: fairdm.contrib.onboarding.models.Invitation.objects
+:value: >
+   'InvitationManager(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.objects
 ```
 
 ````

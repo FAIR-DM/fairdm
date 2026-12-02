@@ -1,0 +1,60 @@
+# {py:mod}`fairdm.contrib.onboarding.review_forms`
+
+```{py:module} fairdm.contrib.onboarding.review_forms
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DeclineForm <fairdm.contrib.onboarding.review_forms.DeclineForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms.DeclineForm
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} DeclineForm(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.review_forms.DeclineForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms.DeclineForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms.DeclineForm.__init__
+```
+
+````{py:attribute} pk
+:canonical: fairdm.contrib.onboarding.review_forms.DeclineForm.pk
+:value: >
+   'IntegerField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms.DeclineForm.pk
+```
+
+````
+
+````{py:attribute} reason
+:canonical: fairdm.contrib.onboarding.review_forms.DeclineForm.reason
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_forms.DeclineForm.reason
+```
+
+````
+
+`````

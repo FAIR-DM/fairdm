@@ -81,20 +81,36 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 
 ````
 
-````{py:method} mark_reviewed(request, queryset)
-:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed
+````{py:attribute} actions
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.actions
+:value: >
+   None
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.actions
 ```
 
 ````
 
-````{py:attribute} actions
-:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.actions
-:value: >
-   ['mark_reviewed']
+````{py:method} has_add_permission(request)
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.actions
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission
+```
+
+````
+
+````{py:method} has_change_permission(request, obj=None)
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission
+```
+
+````
+
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission
 ```
 
 ````
@@ -158,41 +174,33 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 ````{py:attribute} actions
 :canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions
 :value: >
-   ['approve', 'decline']
+   None
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions
 ```
 
 ````
 
-````{py:method} get_actions(request)
-:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions
+````{py:method} has_add_permission(request)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission
 ```
 
 ````
 
-````{py:method} approve(request, queryset)
-:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve
+````{py:method} has_change_permission(request, obj=None)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission
 ```
 
 ````
 
-````{py:method} decline(request, queryset)
-:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission
 
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline
-```
-
-````
-
-````{py:method} decide(request, claim, status)
-:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide
-
-```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission
 ```
 
 ````

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.onboarding.admin.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Admin for the answers a community manager decides: invitations and profile claims. Module Contents: Classes:,, InvitationAdmin, Invitations sent to credited profiles, with what each person answered..." />
-<meta name="description" content="Admin for the answers a community manager decides: invitations and profile claims. Module Contents: Classes:,, InvitationAdmin, Invitations sent to credited profiles, with what each person answered..." />
+<meta property="og:description" content="Admin lists of invitations and profile claims, decided on the review page. Module Contents: Classes:,, InvitationAdmin, Invitations sent to credited profiles, with what each person answered.,, Prof..." />
+<meta name="description" content="Admin lists of invitations and profile claims, decided on the review page. Module Contents: Classes:,, InvitationAdmin, Invitations sent to credited profiles, with what each person answered.,, Prof..." />
 
     <title>fairdm.contrib.onboarding.admin &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -58,8 +58,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.onboarding.picker" href="fairdm.contrib.onboarding.picker.html" />
-    <link rel="prev" title="fairdm.contrib.onboarding.menus" href="fairdm.contrib.onboarding.menus.html" /> 
+    <link rel="next" title="fairdm.contrib.onboarding.review_forms" href="fairdm.contrib.onboarding.review_forms.html" />
+    <link rel="prev" title="fairdm.contrib.onboarding.middleware" href="fairdm.contrib.onboarding.middleware.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -294,6 +294,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../review-requests.html">Review requests</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -319,27 +320,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../registry.html">The registry</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -389,8 +390,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.list_filter"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.list_filter</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.search_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.readonly_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.mark_reviewed()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.actions"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.actions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -399,10 +402,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.search_fields"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.search_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.readonly_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.actions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.get_actions()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.approve()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.decline()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.decide()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -416,7 +418,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="module-fairdm.contrib.onboarding.admin">
 <span id="fairdm-contrib-onboarding-admin"></span><h1><a class="reference internal" href="#module-fairdm.contrib.onboarding.admin" title="fairdm.contrib.onboarding.admin"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.admin</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.onboarding.admin" href="#module-fairdm.contrib.onboarding.admin" title="Link to this heading">¶</a></h1>
-<p>Admin for the answers a community manager decides: invitations and profile claims.</p>
+<p>Admin lists of invitations and profile claims, decided on the review page.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
@@ -427,7 +429,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Invitations sent to credited profiles, with what each person answered.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin" title="fairdm.contrib.onboarding.admin.ProfileClaimAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProfileClaimAdmin</span></code></a></p></td>
-<td><p>Claims made in the “Is this you?” step, for a community manager to decide.</p></td>
+<td><p>Claims made in the “Is this you?” step, listed for reading.</p></td>
 </tr>
 </tbody>
 </table>
@@ -465,19 +467,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dd><p>(‘token’, ‘profile’, ‘email’, ‘invited_by’, ‘created’, ‘answered’)</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed">
-<span class="sig-name descname"><span class="pre">mark_reviewed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: mark_reviewed" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed" title="Link to this definition">¶</a></dt>
-<dd><p>Record that the selected answers were dealt with, and by whom.</p>
-<p>Args:
-request: The current request.
-queryset: The selected invitations.</p>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.InvitationAdmin.actions">
 <span class="sig-name descname"><span class="pre">actions</span></span><a class="headerlink" aria-label="Link to this definition: actions" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.actions" title="Link to this definition">¶</a></dt>
-<dd><p>[‘mark_reviewed’]</p>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission">
+<span class="sig-name descname"><span class="pre">has_add_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_add_permission" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: invitations are made by the invitation flow only.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission">
+<span class="sig-name descname"><span class="pre">has_change_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_change_permission" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: answers are dealt with on the review page.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission">
+<span class="sig-name descname"><span class="pre">has_delete_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_delete_permission" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: an invitation is a record of what was asked.</p>
 </dd></dl>
 
 </dd></dl>
@@ -486,9 +497,8 @@ queryset: The selected invitations.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProfileClaimAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProfileClaimAdmin" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.ModelAdmin</span></code></p>
-<p>Claims made in the “Is this you?” step, for a community manager to decide.</p>
-<p>Deciding needs the permission to change people, as merging does, because joining
-a profile destroys its record.</p>
+<p>Claims made in the “Is this you?” step, listed for reading.</p>
+<p>A community manager decides them on the review page.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.list_display">
@@ -517,41 +527,25 @@ a profile destroys its record.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions">
 <span class="sig-name descname"><span class="pre">actions</span></span><a class="headerlink" aria-label="Link to this definition: actions" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions" title="Link to this definition">¶</a></dt>
-<dd><p>[‘approve’, ‘decline’]</p>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions">
-<span class="sig-name descname"><span class="pre">get_actions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_actions" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions" title="Link to this definition">¶</a></dt>
-<dd><p>Offer the decisions only to people who may change people.</p>
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission">
+<span class="sig-name descname"><span class="pre">has_add_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_add_permission" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: claims are made in the “Is this you?” step only.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve">
-<span class="sig-name descname"><span class="pre">approve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: approve" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve" title="Link to this definition">¶</a></dt>
-<dd><p>Join each pending claim’s profile to its claimant and record the decision.</p>
-<p>Args:
-request: The current request.
-queryset: The selected claims.</p>
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission">
+<span class="sig-name descname"><span class="pre">has_change_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_change_permission" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: claims are decided on the review page.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline">
-<span class="sig-name descname"><span class="pre">decline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: decline" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline" title="Link to this definition">¶</a></dt>
-<dd><p>Decline each pending claim and record the decision.</p>
-<p>Args:
-request: The current request.
-queryset: The selected claims.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide">
-<span class="sig-name descname"><span class="pre">decide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">claim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: decide" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide" title="Link to this definition">¶</a></dt>
-<dd><p>Store a decision on a claim.</p>
-<p>Args:
-request: The current request.
-claim: The <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> decided.
-status: The <code class="docutils literal notranslate"><span class="pre">ProfileClaim.Status</span></code> it gets.</p>
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission">
+<span class="sig-name descname"><span class="pre">has_delete_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_delete_permission" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse: a claim is a record of what was decided.</p>
 </dd></dl>
 
 </dd></dl>
@@ -564,12 +558,12 @@ status: The <code class="docutils literal notranslate"><span class="pre">Profile
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contrib.onboarding.menus.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.contrib.onboarding.middleware.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.menus</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.middleware</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.onboarding.picker.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.picker</span></code></span></span>
+              <a href="fairdm.contrib.onboarding.review_forms.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.review_forms</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -589,8 +583,10 @@ status: The <code class="docutils literal notranslate"><span class="pre">Profile
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.list_filter"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.list_filter</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.search_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.readonly_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.mark_reviewed()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.actions"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.actions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_add_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.InvitationAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">InvitationAdmin.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -599,10 +595,9 @@ status: The <code class="docutils literal notranslate"><span class="pre">Profile
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.search_fields"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.search_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.readonly_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.actions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.get_actions()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.approve()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.decline()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.decide()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_add_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.admin.ProfileClaimAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">ProfileClaimAdmin.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 </ul>
