@@ -104,7 +104,7 @@ This step is not required. You can skip it and come back to it later.
 
 1. On the step headed **About you**, select the circle under **Profile image** to choose a picture. Use a JPEG, PNG or WebP file.
 2. Under **A few lines about you**, write what you work on and the methods or regions you know best. A count of the characters left appears as you near the limit of 1500.
-3. Under **Links**, one empty row is ready for your website, lab page or a social account. Select **Add a link** for another, up to three in all. Type the address after the `https://` that is already there, or paste a whole address that starts with `https://`. Select the remove control of a row to drop it.
+3. Under **Links**, your saved links are listed. With none saved, one empty row is ready for your website, lab page or a social account. Select **Add a link** for another, up to three in all. Type the address after the `https://` that is already there, or paste a whole address that starts with `https://`. Select the remove control of a row to drop it.
 4. Select **Continue**.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.

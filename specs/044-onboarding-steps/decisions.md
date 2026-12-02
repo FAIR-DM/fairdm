@@ -282,15 +282,15 @@ can use it. No assertion of an existing test changes.
 
 **ADR:** none — a test layout change
 
-## D22. The links list opens with one empty row, and the name step draws the public name last
+## D22. The links list opens with one empty row only when none is stored, and the name step draws the public name last
 
-**Decision.** The links formset is built with `extra=1`, so the about step opens with one empty
-row after the stored links, as the prototype's does. `max_num` stays the larger of three and the
-number stored and `validate_max` stays on, so the extra row is only offered while the total stays
+**Decision.** The links formset is built with `extra=1` when no link is stored and `extra=0`
+otherwise, so the about step opens with one empty row only for a person with no links, as the
+prototype's does. `max_num` stays the larger of three and the
+number stored and `validate_max` stays on, so a row can be added only while the total stays
 within the most rows. On the name step the public name is drawn by a second crispy helper
 (`public_name_helper`, with no form tag and no second form token) after the explanation and the
-live preview, so the order is the prototype's. The two tests that counted the rows of an
-untouched links list now expect the one empty row.
+live preview, so the order is the prototype's.
 
 **Why.** A person sees an address field ready to fill instead of having to find "Add a link"
 first, and the screens read as the prototype's. A saved empty row stores nothing, because a row
@@ -301,10 +301,9 @@ stored links.
 
 **ADR:** none — local to the about and name steps
 
-The link rows are drawn by the formset row, which draws each field through `as_crispy_field`.
-That filter reads the helper's `field_template` and not its layout, so the `https://` before the
-address is drawn by a field template (`onboarding/fields/https_field.html`) and not by
-`PrependedText`, which only a layout applies.
+The `https://` before each address is drawn by `PrependedText` in the link form's helper layout.
+django-mvp draws a row whose helper sets a layout through that layout, stacked, with the row's
+remove control above it.
 
 ## D23. The setting-up panel follows the prototype's title, padding and a line under each row
 

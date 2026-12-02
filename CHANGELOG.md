@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The about you step reads as designed.** The profile image's neighbour fields carry no help text: the biography shows its hint as a placeholder, and a link has a text input with the `https://` drawn by the form helper's `PrependedText`, so `onboarding/fields/https_field.html` is removed. The links list opens with one empty row only for a person with no link saved.
 - **The admin only lists profile claims and invitations.** `ProfileClaimAdmin` and `InvitationAdmin` offer no action and refuse add, change and delete, and the claim approve and decline actions and the invitation's mark-as-dealt-with action are removed, because a decision made there sent no email and could be made twice. Decide claims on the review page.
 - **The invitation replaces the claim link.** The pages that confirmed a claim token (`ClaimProfileView`, `ClaimProfileConfirmView` and their templates), the administration action "Generate claim link for selected Person", its page and the "Claim via Token" button on the duplicates panel are removed, along with the documentation, specification and tests that named them. `claim_via_token`, `generate_claim_token` and the `CLAIM_TOKEN_*` settings stay for a portal's own code.
 - **The unrouted `OrganizationCreateView` and `OrganizationCreateForm` are removed.** Nothing led to them, and adding an organization is now done by `NewOrganizationForm`, which saves through `Affiliating.create_organization`.

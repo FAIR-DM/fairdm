@@ -1,5 +1,6 @@
 """The forms of the steps a person goes through to set up their profile."""
 
+from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
@@ -251,11 +252,15 @@ class AboutForm(forms.ModelForm):
         label=_("A few lines about you"),
         required=False,
         max_length=1500,
-        help_text=_(
-            "What you work on, and the methods or regions you know best. "
-            "Shown on your public profile."
+        widget=CharactersLeftTextarea(
+            attrs={
+                "rows": 5,
+                "placeholder": _(
+                    "What you work on, and the methods or regions you know best"
+                ),
+            },
+            show_from=300,
         ),
-        widget=CharactersLeftTextarea(attrs={"rows": 5}, show_from=300),
     )
 
     class Meta:
@@ -282,12 +287,12 @@ class LinkForm(forms.Form):
     """One link on the person's profile, always a secure web address.
 
     A bare address is stored with `https://` in front. A stored address shows
-    without the `https://` the field's template draws before it, in a row of a
+    without the `https://` the helper's layout draws before it, in a row of a
     formset as well as on its own.
 
     Attributes:
         helper: The crispy helper, which draws no `form` tag and draws the field
-            with `https://` before it.
+            with `https://` before it, as `PrependedText`.
     """
 
     url = forms.URLField(
@@ -295,11 +300,11 @@ class LinkForm(forms.Form):
         required=False,
         max_length=500,
         assume_scheme="https",
-        help_text=_("Your website, lab page or a social account."),
-        widget=forms.URLInput(
+        widget=forms.TextInput(
             attrs={
-                "class": "join-item",
+                "inputmode": "url",
                 "autocomplete": "url",
+                "spellcheck": "false",
                 "placeholder": _("mypersonalwebsite.com"),
             }
         ),
@@ -320,7 +325,7 @@ class LinkForm(forms.Form):
         self.initial["url"] = stored.removeprefix("https://")
         self.helper = FormHelper()
         self.helper.form_tag = False
-        self.helper.field_template = "onboarding/fields/https_field.html"
+        self.helper.layout = Layout(PrependedText("url", "https://"))
         self.helper.label_class = "sm:sr-only"
 
 
@@ -344,9 +349,9 @@ def link_formset_class(count):
     """Return the links formset class for a person with `count` links stored.
 
     The set offers up to three rows, and as many as are stored when there are
-    more, so none of them is lost. It opens with one empty row after the stored
-    links, as long as that stays within the most rows. No row can be added past
-    that.
+    more, so none of them is lost. With no link stored it opens with one empty
+    row. Otherwise it shows the stored links only, and "Add a link" adds a row
+    up to the most rows.
 
     Args:
         count: The number of links stored on the person.
@@ -357,7 +362,7 @@ def link_formset_class(count):
     return formset_factory(
         LinkForm,
         formset=BaseLinkFormSet,
-        extra=1,
+        extra=0 if count else 1,
         can_delete=True,
         max_num=max(MAX_LINKS, count),
         validate_max=True,
