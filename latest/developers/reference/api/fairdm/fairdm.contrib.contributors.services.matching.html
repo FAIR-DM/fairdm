@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Fuzzy name matching that finds potential duplicate people. Module Contents: Functions:,, find_duplicate_candidates, Find people whose names closely match this person’s name.,,,, API:" />
-<meta name="description" content="Fuzzy name matching that finds potential duplicate people. Module Contents: Functions:,, find_duplicate_candidates, Find people whose names closely match this person’s name.,,,, API:" />
+<meta property="og:description" content="Matching that finds duplicate people and the profiles that may be a person’s own. Module Contents: Classes:,, Candidate, A profile that may be the person’s, and why.,,,, Functions:,, find_duplicate..." />
+<meta name="description" content="Matching that finds duplicate people and the profiles that may be a person’s own. Module Contents: Classes:,, Candidate, A profile that may be the person’s, and why.,,,, Functions:,, find_duplicate..." />
 
     <title>fairdm.contrib.contributors.services.matching &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -382,9 +382,34 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.EXACT"><code class="docutils literal notranslate"><span class="pre">EXACT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.LOOSE"><code class="docutils literal notranslate"><span class="pre">LOOSE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.find_duplicate_candidates"><code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.name_parts"><code class="docutils literal notranslate"><span class="pre">name_parts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.name_match"><code class="docutils literal notranslate"><span class="pre">name_match()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.names_of"><code class="docutils literal notranslate"><span class="pre">names_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate"><code class="docutils literal notranslate"><span class="pre">Candidate</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.ORCID"><code class="docutils literal notranslate"><span class="pre">Candidate.ORCID</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.EMAIL"><code class="docutils literal notranslate"><span class="pre">Candidate.EMAIL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.NAME"><code class="docutils literal notranslate"><span class="pre">Candidate.NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.profile"><code class="docutils literal notranslate"><span class="pre">Candidate.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.evidence"><code class="docutils literal notranslate"><span class="pre">Candidate.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.match"><code class="docutils literal notranslate"><span class="pre">Candidate.match</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.same_organization"><code class="docutils literal notranslate"><span class="pre">Candidate.same_organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.organization"><code class="docutils literal notranslate"><span class="pre">Candidate.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.strong"><code class="docutils literal notranslate"><span class="pre">Candidate.strong</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.rank"><code class="docutils literal notranslate"><span class="pre">Candidate.rank</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.badges"><code class="docutils literal notranslate"><span class="pre">Candidate.badges</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.main_organization"><code class="docutils literal notranslate"><span class="pre">main_organization()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.organizations_of"><code class="docutils literal notranslate"><span class="pre">organizations_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.candidates_for"><code class="docutils literal notranslate"><span class="pre">candidates_for()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -396,9 +421,20 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="module-fairdm.contrib.contributors.services.matching">
 <span id="fairdm-contrib-contributors-services-matching"></span><h1><a class="reference internal" href="#module-fairdm.contrib.contributors.services.matching" title="fairdm.contrib.contributors.services.matching"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.matching</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.contributors.services.matching" href="#module-fairdm.contrib.contributors.services.matching" title="Link to this heading">¶</a></h1>
-<p>Fuzzy name matching that finds potential duplicate people.</p>
+<p>Matching that finds duplicate people and the profiles that may be a person’s own.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate" title="fairdm.contrib.contributors.services.matching.Candidate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Candidate</span></code></a></p></td>
+<td><p>A profile that may be the person’s, and why.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="functions">
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
@@ -406,12 +442,65 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.find_duplicate_candidates" title="fairdm.contrib.contributors.services.matching.find_duplicate_candidates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_duplicate_candidates</span></code></a></p></td>
 <td><p>Find people whose names closely match this person’s name.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.fold" title="fairdm.contrib.contributors.services.matching.fold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fold</span></code></a></p></td>
+<td><p>Write a name in lower case, without accents and without punctuation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.name_parts" title="fairdm.contrib.contributors.services.matching.name_parts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name_parts</span></code></a></p></td>
+<td><p>Split a name into its first given name and its family name, folded.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.name_match" title="fairdm.contrib.contributors.services.matching.name_match"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name_match</span></code></a></p></td>
+<td><p>Say how a name matches another.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.names_of" title="fairdm.contrib.contributors.services.matching.names_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">names_of</span></code></a></p></td>
+<td><p>List the names a person may be written under.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.main_organization" title="fairdm.contrib.contributors.services.matching.main_organization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">main_organization</span></code></a></p></td>
+<td><p>Name where a profile works.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.organizations_of" title="fairdm.contrib.contributors.services.matching.organizations_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">organizations_of</span></code></a></p></td>
+<td><p>Collect the organizations a profile works at or is credited at.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.candidates_for" title="fairdm.contrib.contributors.services.matching.candidates_for"><code class="xref py py-obj docutils literal notranslate"><span class="pre">candidates_for</span></code></a></p></td>
+<td><p>Find the unclaimed profiles that may be this person’s.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.EXACT" title="fairdm.contrib.contributors.services.matching.EXACT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXACT</span></code></a></p></td>
+<td><p>A name that is the same after folding accents and case, or whose family names
+are one letter apart while the given names are the same written out.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.LOOSE" title="fairdm.contrib.contributors.services.matching.LOOSE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOOSE</span></code></a></p></td>
+<td><p>A name whose family names are one letter apart or the same and whose first given
+names share an initial, one side being only an initial.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.EXACT">
+<span class="sig-name descname"><span class="pre">EXACT</span></span><a class="headerlink" aria-label="Link to this definition: EXACT" href="#fairdm.contrib.contributors.services.matching.EXACT" title="Link to this definition">¶</a></dt>
+<dd><p>‘exact’</p>
+<p>A name that is the same after folding accents and case, or whose family names
+are one letter apart while the given names are the same written out.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.LOOSE">
+<span class="sig-name descname"><span class="pre">LOOSE</span></span><a class="headerlink" aria-label="Link to this definition: LOOSE" href="#fairdm.contrib.contributors.services.matching.LOOSE" title="Link to this definition">¶</a></dt>
+<dd><p>‘loose’</p>
+<p>A name whose family names are one letter apart or the same and whose first given
+names share an initial, one side being only an initial.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.find_duplicate_candidates">
 <span class="sig-name descname"><span class="pre">find_duplicate_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.85</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#find_duplicate_candidates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: find_duplicate_candidates" href="#fairdm.contrib.contributors.services.matching.find_duplicate_candidates" title="Link to this definition">¶</a></dt>
@@ -424,6 +513,166 @@ threshold: Minimum similarity score between 0 and 1.</p>
 <p>Returns:
 <code class="docutils literal notranslate"><span class="pre">{&quot;person&quot;:</span> <span class="pre">Person,</span> <span class="pre">&quot;score&quot;:</span> <span class="pre">float}</span></code> dicts with a score from 0 to 1, highest
 first. The person itself is excluded.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.fold">
+<span class="sig-name descname"><span class="pre">fold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#fold"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: fold" href="#fairdm.contrib.contributors.services.matching.fold" title="Link to this definition">¶</a></dt>
+<dd><p>Write a name in lower case, without accents and without punctuation.</p>
+<p>Args:
+text: The name.</p>
+<p>Returns:
+The name’s words, joined by single spaces.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.name_parts">
+<span class="sig-name descname"><span class="pre">name_parts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#name_parts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: name_parts" href="#fairdm.contrib.contributors.services.matching.name_parts" title="Link to this definition">¶</a></dt>
+<dd><p>Split a name into its first given name and its family name, folded.</p>
+<p>Args:
+name: <code class="docutils literal notranslate"><span class="pre">Family,</span> <span class="pre">Given</span> <span class="pre">names</span></code> or <code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">names</span> <span class="pre">Family</span></code>.</p>
+<p>Returns:
+The first given name and the family name, either empty when the name lacks it.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.name_match">
+<span class="sig-name descname"><span class="pre">name_match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theirs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#name_match"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: name_match" href="#fairdm.contrib.contributors.services.matching.name_match" title="Link to this definition">¶</a></dt>
+<dd><p>Say how a name matches another.</p>
+<p>Two names are exact when they are the same after folding accents, case and word
+order, or when the family names are one letter apart and the first given names are
+the same. They are loose when the family names are within one letter and the first
+given names share an initial, one side being only an initial. Two different
+written-out given names never match.</p>
+<p>Args:
+mine: One name.
+theirs: The other name.</p>
+<p>Returns:
+<code class="docutils literal notranslate"><span class="pre">EXACT</span></code>, <code class="docutils literal notranslate"><span class="pre">LOOSE</span></code> or None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.names_of">
+<span class="sig-name descname"><span class="pre">names_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#names_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: names_of" href="#fairdm.contrib.contributors.services.matching.names_of" title="Link to this definition">¶</a></dt>
+<dd><p>List the names a person may be written under.</p>
+<p>Args:
+person: The person.</p>
+<p>Returns:
+The public name, <code class="docutils literal notranslate"><span class="pre">Family,</span> <span class="pre">Given</span></code> from the name parts, and the other names.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Candidate</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#Candidate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: Candidate" href="#fairdm.contrib.contributors.services.matching.Candidate" title="Link to this definition">¶</a></dt>
+<dd><p>A profile that may be the person’s, and why.</p>
+<p>Attributes:
+profile: The unclaimed profile.
+evidence: <code class="docutils literal notranslate"><span class="pre">ORCID</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL</span></code> or <code class="docutils literal notranslate"><span class="pre">NAME</span></code>.
+match: For a name, <code class="docutils literal notranslate"><span class="pre">EXACT</span></code> or <code class="docutils literal notranslate"><span class="pre">LOOSE</span></code>. None for the other evidence.
+same_organization: Whether the profile is credited at one of the person’s
+organizations.
+organization: The name of the profile’s main organization, or “”.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.ORCID">
+<span class="sig-name descname"><span class="pre">ORCID</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: ORCID" href="#fairdm.contrib.contributors.services.matching.Candidate.ORCID" title="Link to this definition">¶</a></dt>
+<dd><p>‘orcid’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.EMAIL">
+<span class="sig-name descname"><span class="pre">EMAIL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: EMAIL" href="#fairdm.contrib.contributors.services.matching.Candidate.EMAIL" title="Link to this definition">¶</a></dt>
+<dd><p>‘email’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.NAME">
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: NAME" href="#fairdm.contrib.contributors.services.matching.Candidate.NAME" title="Link to this definition">¶</a></dt>
+<dd><p>‘name’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.profile">
+<span class="sig-name descname"><span class="pre">profile</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span><a class="headerlink" aria-label="Link to this definition: profile" href="#fairdm.contrib.contributors.services.matching.Candidate.profile" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.evidence">
+<span class="sig-name descname"><span class="pre">evidence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" aria-label="Link to this definition: evidence" href="#fairdm.contrib.contributors.services.matching.Candidate.evidence" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.match">
+<span class="sig-name descname"><span class="pre">match</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" aria-label="Link to this definition: match" href="#fairdm.contrib.contributors.services.matching.Candidate.match" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.same_organization">
+<span class="sig-name descname"><span class="pre">same_organization</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" aria-label="Link to this definition: same_organization" href="#fairdm.contrib.contributors.services.matching.Candidate.same_organization" title="Link to this definition">¶</a></dt>
+<dd><p>False</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.organization">
+<span class="sig-name descname"><span class="pre">organization</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;Multiline-String&gt;</span></span><a class="headerlink" aria-label="Link to this definition: organization" href="#fairdm.contrib.contributors.services.matching.Candidate.organization" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.strong">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">strong</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" aria-label="Link to this definition: strong" href="#fairdm.contrib.contributors.services.matching.Candidate.strong" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the profile joins at once, without a community manager’s check.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.rank">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rank</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" aria-label="Link to this definition: rank" href="#fairdm.contrib.contributors.services.matching.Candidate.rank" title="Link to this definition">¶</a></dt>
+<dd><p>Where the evidence sorts: lower is stronger.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.Candidate.badges">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">badges</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: badges" href="#fairdm.contrib.contributors.services.matching.Candidate.badges" title="Link to this definition">¶</a></dt>
+<dd><p>The text and colour of each badge naming how the profile matched.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.main_organization">
+<span class="sig-name descname"><span class="pre">main_organization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#main_organization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: main_organization" href="#fairdm.contrib.contributors.services.matching.main_organization" title="Link to this definition">¶</a></dt>
+<dd><p>Name where a profile works.</p>
+<p>Args:
+profile: The profile.</p>
+<p>Returns:
+Its main current organization, else the one it is most often credited at,
+else “”.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.organizations_of">
+<span class="sig-name descname"><span class="pre">organizations_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#organizations_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: organizations_of" href="#fairdm.contrib.contributors.services.matching.organizations_of" title="Link to this definition">¶</a></dt>
+<dd><p>Collect the organizations a profile works at or is credited at.</p>
+<p>Args:
+profile: The profile.</p>
+<p>Returns:
+The primary keys of the organizations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.matching.candidates_for">
+<span class="sig-name descname"><span class="pre">candidates_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate" title="fairdm.contrib.contributors.services.matching.Candidate"><span class="pre">fairdm.contrib.contributors.services.matching.Candidate</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/matching.html#candidates_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: candidates_for" href="#fairdm.contrib.contributors.services.matching.candidates_for" title="Link to this definition">¶</a></dt>
+<dd><p>Find the unclaimed profiles that may be this person’s.</p>
+<p>A profile matches by the ORCID iD the person signed in with, then by an email the
+person confirmed, then by name. It is offered once, under its strongest evidence. A
+profile that is claimed, deactivated or has signed in is never offered.</p>
+<p>Args:
+person: The person looking for their profiles.
+exclude: Primary keys of profiles not to offer, such as ones already decided.</p>
+<p>Returns:
+The candidates, strongest evidence first and, within that, those credited at one
+of the person’s organizations first.</p>
 </dd></dl>
 
 </section>
@@ -452,9 +701,34 @@ first. The person itself is excluded.</p>
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.EXACT"><code class="docutils literal notranslate"><span class="pre">EXACT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.LOOSE"><code class="docutils literal notranslate"><span class="pre">LOOSE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.find_duplicate_candidates"><code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.fold"><code class="docutils literal notranslate"><span class="pre">fold()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.name_parts"><code class="docutils literal notranslate"><span class="pre">name_parts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.name_match"><code class="docutils literal notranslate"><span class="pre">name_match()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.names_of"><code class="docutils literal notranslate"><span class="pre">names_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate"><code class="docutils literal notranslate"><span class="pre">Candidate</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.ORCID"><code class="docutils literal notranslate"><span class="pre">Candidate.ORCID</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.EMAIL"><code class="docutils literal notranslate"><span class="pre">Candidate.EMAIL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.NAME"><code class="docutils literal notranslate"><span class="pre">Candidate.NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.profile"><code class="docutils literal notranslate"><span class="pre">Candidate.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.evidence"><code class="docutils literal notranslate"><span class="pre">Candidate.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.match"><code class="docutils literal notranslate"><span class="pre">Candidate.match</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.same_organization"><code class="docutils literal notranslate"><span class="pre">Candidate.same_organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.organization"><code class="docutils literal notranslate"><span class="pre">Candidate.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.strong"><code class="docutils literal notranslate"><span class="pre">Candidate.strong</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.rank"><code class="docutils literal notranslate"><span class="pre">Candidate.rank</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.Candidate.badges"><code class="docutils literal notranslate"><span class="pre">Candidate.badges</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.main_organization"><code class="docutils literal notranslate"><span class="pre">main_organization()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.organizations_of"><code class="docutils literal notranslate"><span class="pre">organizations_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.matching.candidates_for"><code class="docutils literal notranslate"><span class="pre">candidates_for()</span></code></a></li>
 </ul>
 </li>
 </ul>

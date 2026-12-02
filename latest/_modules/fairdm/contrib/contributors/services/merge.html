@@ -588,7 +588,12 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="merge_persons">
 <a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.merge.html#fairdm.contrib.contributors.services.merge.merge_persons">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">merge_persons</span><span class="p">(</span><span class="n">person_keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">person_discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">merge_persons</span><span class="p">(</span>
+    <span class="n">person_keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span>
+    <span class="n">person_discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">initiated_by</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Merge ``person_discard`` into ``person_keep`` in one atomic transaction.</span>
 
 <span class="sd">    The kept person receives the discarded person's unique contributions, identifiers,</span>
@@ -600,6 +605,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Args:</span>
 <span class="sd">        person_keep: The person that survives.</span>
 <span class="sd">        person_discard: The person that is deleted.</span>
+<span class="sd">        method: The ``ClaimMethod`` written to the claiming log. Defaults to an</span>
+<span class="sd">            administrator's merge.</span>
+<span class="sd">        initiated_by: The person who asked for the merge, for the claiming log.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The updated ``person_keep``.</span>
@@ -623,9 +631,10 @@ window.runMermaid = runMermaid;</script>
         <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_claiming_event</span>
 
         <span class="n">log_claiming_event</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="n">ClaimMethod</span><span class="o">.</span><span class="n">ADMIN_MERGE</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="n">method</span> <span class="ow">or</span> <span class="n">ClaimMethod</span><span class="o">.</span><span class="n">ADMIN_MERGE</span><span class="p">,</span>
             <span class="n">source</span><span class="o">=</span><span class="n">person_discard</span><span class="p">,</span>
             <span class="n">target</span><span class="o">=</span><span class="n">person_keep</span><span class="p">,</span>
+            <span class="n">initiated_by</span><span class="o">=</span><span class="n">initiated_by</span><span class="p">,</span>
             <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">details</span><span class="o">=</span><span class="p">{</span>
                 <span class="s2">"kept_pk"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">person_keep</span><span class="o">.</span><span class="n">pk</span><span class="p">),</span>

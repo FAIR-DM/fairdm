@@ -51,6 +51,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm
     :summary:
     ```
+* - {py:obj}`ProfilesForm <fairdm.contrib.onboarding.forms.ProfilesForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm
+    :summary:
+    ```
+* - {py:obj}`InvitationForm <fairdm.contrib.onboarding.forms.InvitationForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -614,6 +622,134 @@ Bases: {py:obj}`django.forms.Form`
 :canonical: fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean
+```
+
+````
+
+`````
+
+`````{py:class} ProfilesForm(*args, candidates=(), **kwargs)
+:canonical: fairdm.contrib.onboarding.forms.ProfilesForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm.__init__
+```
+
+````{py:attribute} profiles
+:canonical: fairdm.contrib.onboarding.forms.ProfilesForm.profiles
+:value: >
+   'MultipleChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm.profiles
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.onboarding.forms.ProfilesForm.note
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm.note
+```
+
+````
+
+````{py:method} chosen()
+:canonical: fairdm.contrib.onboarding.forms.ProfilesForm.chosen
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.ProfilesForm.chosen
+```
+
+````
+
+`````
+
+`````{py:class} InvitationForm(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, label_suffix=None, empty_permitted=False, field_order=None, use_required_attribute=None, renderer=None, bound_field_class=None)
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.__init__
+```
+
+````{py:attribute} JOIN
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.JOIN
+:value: >
+   'join'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.JOIN
+```
+
+````
+
+````{py:attribute} NOT_ME
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME
+:value: >
+   'not-me'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME
+```
+
+````
+
+````{py:attribute} OBJECT
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.OBJECT
+:value: >
+   'object'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.OBJECT
+```
+
+````
+
+````{py:attribute} answer
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.answer
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.answer
+```
+
+````
+
+````{py:attribute} objection
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.objection
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.objection
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.note
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.note
+```
+
+````
+
+````{py:method} clean()
+:canonical: fairdm.contrib.onboarding.forms.InvitationForm.clean
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.InvitationForm.clean
 ```
 
 ````

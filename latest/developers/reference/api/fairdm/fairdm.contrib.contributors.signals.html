@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.contributors.signals.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, link_orcid_on_connect, Put a connected O..." />
-<meta name="description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, link_orcid_on_connect, Put a connected O..." />
+<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, claim_verified_sign_up, Claim the profil..." />
+<meta name="description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, claim_verified_sign_up, Claim the profil..." />
 
     <title>fairdm.contrib.contributors.signals &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -386,6 +386,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.claim_verified_sign_up"><code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a></li>
 </ul>
@@ -409,10 +410,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed" title="fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handle_email_confirmed</span></code></a></p></td>
 <td><p>Claim the unclaimed person whose email was just confirmed.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect" title="fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_orcid_on_connect</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.claim_verified_sign_up" title="fairdm.contrib.contributors.signals.claim_verified_sign_up"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claim_verified_sign_up</span></code></a></p></td>
+<td><p>Claim the profile a sign-up took over when its email was already verified.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect" title="fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">link_orcid_on_connect</span></code></a></p></td>
 <td><p>Put a connected ORCID account’s iD on its person’s profile.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect" title="fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect" title="fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect</span></code></a></p></td>
 <td><p>Take a removed ORCID account’s iD off its person’s profile.</p></td>
 </tr>
 </tbody>
@@ -448,6 +452,22 @@ person has that email. A claiming failure is logged, not raised.</p>
 sender: The signal sender.
 request: The current request.
 email_address: The confirmed email address.
+**kwargs: Other signal arguments.</p>
+<p>Returns:
+None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.signals.claim_verified_sign_up">
+<span class="sig-name descname"><span class="pre">claim_verified_sign_up</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: claim_verified_sign_up" href="#fairdm.contrib.contributors.signals.claim_verified_sign_up" title="Link to this definition">¶</a></dt>
+<dd><p>Claim the profile a sign-up took over when its email was already verified.</p>
+<p>An invitation opens allauth’s sign-up with the invited address confirmed, so
+allauth sends no <code class="docutils literal notranslate"><span class="pre">email_confirmed</span></code>. A sign-up that took over a credited profile
+and holds that address verified is claimed here, as the code would have claimed it.</p>
+<p>Args:
+sender: The signal sender.
+request: The sign-up request.
+user: The person who signed up.
 **kwargs: Other signal arguments.</p>
 <p>Returns:
 None.</p>
@@ -512,6 +532,7 @@ None.</p>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.claim_verified_sign_up"><code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a></li>
 </ul>

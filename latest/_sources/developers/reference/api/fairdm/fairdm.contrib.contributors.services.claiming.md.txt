@@ -23,6 +23,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.services.claiming.claim_via_email
     :summary:
     ```
+* - {py:obj}`join_profile <fairdm.contrib.contributors.services.claiming.join_profile>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.claiming.join_profile
+    :summary:
+    ```
 * - {py:obj}`claim_via_token <fairdm.contrib.contributors.services.claiming.claim_via_token>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.services.claiming.claim_via_token
     :summary:
@@ -42,6 +46,13 @@
 :canonical: fairdm.contrib.contributors.services.claiming.claim_via_email
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.claiming.claim_via_email
+```
+````
+
+````{py:function} join_profile(account: fairdm.contrib.contributors.models.Person, profile: fairdm.contrib.contributors.models.Person, method: str, initiated_by: fairdm.contrib.contributors.models.Person | None = None) -> fairdm.contrib.contributors.models.Person
+:canonical: fairdm.contrib.contributors.services.claiming.join_profile
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.claiming.join_profile
 ```
 ````
 

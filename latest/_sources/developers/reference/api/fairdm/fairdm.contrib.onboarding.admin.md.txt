@@ -1,0 +1,200 @@
+# {py:mod}`fairdm.contrib.onboarding.admin`
+
+```{py:module} fairdm.contrib.onboarding.admin
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`InvitationAdmin <fairdm.contrib.onboarding.admin.InvitationAdmin>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin
+    :summary:
+    ```
+* - {py:obj}`ProfileClaimAdmin <fairdm.contrib.onboarding.admin.ProfileClaimAdmin>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} InvitationAdmin(model, admin_site)
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin
+
+Bases: {py:obj}`django.contrib.admin.ModelAdmin`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.__init__
+```
+
+````{py:attribute} list_display
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.list_display
+:value: >
+   ('profile', 'email', 'invited_by', 'created', 'answer', 'reviewed')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.list_display
+```
+
+````
+
+````{py:attribute} list_filter
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.list_filter
+:value: >
+   ('answer', 'reviewed')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.list_filter
+```
+
+````
+
+````{py:attribute} search_fields
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields
+:value: >
+   ('profile__name', 'email')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields
+```
+
+````
+
+````{py:attribute} readonly_fields
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.readonly_fields
+:value: >
+   ('token', 'profile', 'email', 'invited_by', 'created', 'answered')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.readonly_fields
+```
+
+````
+
+````{py:method} mark_reviewed(request, queryset)
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.mark_reviewed
+```
+
+````
+
+````{py:attribute} actions
+:canonical: fairdm.contrib.onboarding.admin.InvitationAdmin.actions
+:value: >
+   ['mark_reviewed']
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.InvitationAdmin.actions
+```
+
+````
+
+`````
+
+`````{py:class} ProfileClaimAdmin(model, admin_site)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin
+
+Bases: {py:obj}`django.contrib.admin.ModelAdmin`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.__init__
+```
+
+````{py:attribute} list_display
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.list_display
+:value: >
+   ('claimant', 'profile_name', 'evidence', 'status', 'created')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.list_display
+```
+
+````
+
+````{py:attribute} list_filter
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.list_filter
+:value: >
+   ('evidence', 'status')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.list_filter
+```
+
+````
+
+````{py:attribute} search_fields
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.search_fields
+:value: >
+   ('claimant__name', 'profile_name')
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.search_fields
+```
+
+````
+
+````{py:attribute} readonly_fields
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.readonly_fields
+:value: >
+   ('claimant', 'profile', 'profile_name', 'profile_summary', 'evidence', 'note', 'status', 'created', ...
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.readonly_fields
+```
+
+````
+
+````{py:attribute} actions
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions
+:value: >
+   ['approve', 'decline']
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.actions
+```
+
+````
+
+````{py:method} get_actions(request)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.get_actions
+```
+
+````
+
+````{py:method} approve(request, queryset)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.approve
+```
+
+````
+
+````{py:method} decline(request, queryset)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decline
+```
+
+````
+
+````{py:method} decide(request, claim, status)
+:canonical: fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.admin.ProfileClaimAdmin.decide
+```
+
+````
+
+`````

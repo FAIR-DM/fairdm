@@ -378,6 +378,8 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#claiming-services">Claiming services</a></li>
 <li><a class="daisy-toc-link reference internal" href="#adapters-and-handlers">Adapters and handlers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finding-the-profiles-that-may-be-a-persons">Finding the profiles that may be a person’s</a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitations">Invitations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#orcid-sign-in-addresses">ORCID sign-in addresses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#merge-service">Merge service</a></li>
 <li><a class="daisy-toc-link reference internal" href="#duplicate-finder">Duplicate finder</a></li>
@@ -403,30 +405,39 @@ commentsRunWhenDOMLoaded(addUtterances);
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.claiming</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code>, <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code>, <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code>, <code class="docutils literal notranslate"><span class="pre">claim_via_token</span></code>, <code class="docutils literal notranslate"><span class="pre">join_profile</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.merge</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">merge_persons</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.matching</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">candidates_for</span></code>, <code class="docutils literal notranslate"><span class="pre">Candidate</span></code>, <code class="docutils literal notranslate"><span class="pre">name_match</span></code>, <code class="docutils literal notranslate"><span class="pre">fold</span></code>, <code class="docutils literal notranslate"><span class="pre">name_parts</span></code>, <code class="docutils literal notranslate"><span class="pre">names_of</span></code>, <code class="docutils literal notranslate"><span class="pre">main_organization</span></code>, <code class="docutils literal notranslate"><span class="pre">organizations_of</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.utils.audit</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.invitations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invite</span></code>, <code class="docutils literal notranslate"><span class="pre">answer</span></code>, <code class="docutils literal notranslate"><span class="pre">masked</span></code>, <code class="docutils literal notranslate"><span class="pre">InvitationRefused</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.joining</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">credits_of</span></code>, <code class="docutils literal notranslate"><span class="pre">join</span></code>, <code class="docutils literal notranslate"><span class="pre">ask</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.forms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.utils.audit</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">log_claiming_event</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.exceptions</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.exceptions</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.adapters</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.adapters</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter</span></code>, <code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter</span></code>, <code class="docutils literal notranslate"><span class="pre">is_provider</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.signals</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.signals</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed</span></code>, <code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.views.orcid</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.views.orcid</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">orcid_login</span></code>, <code class="docutils literal notranslate"><span class="pre">orcid_callback</span></code>, <code class="docutils literal notranslate"><span class="pre">not_found_without_application</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ClaimMethod</span></code>, <code class="docutils literal notranslate"><span class="pre">ClaimingAuditLog</span></code></p></td>
 </tr>
 </tbody>
@@ -454,7 +465,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The adapter and the signal handler call these. A portal that keeps the shipped adapter and handler does not call them itself.</p>
+<p>| <code class="docutils literal notranslate"><span class="pre">claim_via_token(token_string,</span> <span class="pre">user)</span></code> | <code class="docutils literal notranslate"><span class="pre">Person</span></code> | Validates a signed token from <code class="docutils literal notranslate"><span class="pre">generate_claim_token</span></code> and joins the profile it names to <code class="docutils literal notranslate"><span class="pre">user</span></code> with <code class="docutils literal notranslate"><span class="pre">join_profile</span></code>. Raises <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code> for an invalid or expired token, a claimed or deactivated profile, or a profile that is the user. Nothing in the portal issues a token now |
+| <code class="docutils literal notranslate"><span class="pre">join_profile(account,</span> <span class="pre">profile,</span> <span class="pre">method,</span> <span class="pre">initiated_by=None)</span></code> | <code class="docutils literal notranslate"><span class="pre">Person</span></code> | Merges an unclaimed <code class="docutils literal notranslate"><span class="pre">profile</span></code> into the signed-in <code class="docutils literal notranslate"><span class="pre">account</span></code>, so the account ends up holding the profile’s contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile’s names go to the account’s other names. The audit entry has <code class="docutils literal notranslate"><span class="pre">method</span></code>, and <code class="docutils literal notranslate"><span class="pre">initiated_by</span></code> defaults to the account. Raises <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code>, writing a failed entry, when the profile is the account, claimed or deactivated |</p>
+<p>The adapter and the signal handlers call <code class="docutils literal notranslate"><span class="pre">claim_via_orcid</span></code> and <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code>. The “Is this you?” step calls <code class="docutils literal notranslate"><span class="pre">join_profile</span></code>. A portal that keeps the shipped adapter, handlers and step does not call them itself.</p>
 </section>
 <section id="adapters-and-handlers">
 <h2>Adapters and handlers<a class="headerlink" aria-label="Link to this heading: Adapters and handlers" href="#adapters-and-handlers" title="Link to this heading">¶</a></h2>
@@ -487,14 +500,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.get_signup_redirect_url(request)</span></code></p></td>
 <td><p>The address of the name step, <code class="docutils literal notranslate"><span class="pre">onboarding:name</span></code>, which is where a new account goes first</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">credited_profile(email)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile_to_take_over(request,</span> <span class="pre">email)</span></code></p></td>
+<td><p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.adapters</span></code>. <code class="docutils literal notranslate"><span class="pre">credited_profile(email)</span></code> unless the session holds a verified address (<code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code>) that differs from <code class="docutils literal notranslate"><span class="pre">email</span></code>, then None. It stops a visitor changing the sign-up form’s email after an invitation to take over another profile. <code class="docutils literal notranslate"><span class="pre">new_user</span></code> and the sign-up form use it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">credited_profile(email)</span></code></p></td>
 <td><p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.adapters</span></code>. The profile that was credited under the email before anyone joined with it, matched without regard to case, or None. A deactivated profile, a claimed one and one that has signed in are never returned</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email(value)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email(value)</span></code></p></td>
 <td><p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.account</span></code>. Accepts an email <code class="docutils literal notranslate"><span class="pre">credited_profile</span></code> finds, which allauth would refuse as taken</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup(request)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup(request)</span></code></p></td>
 <td><p>False when the <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> switch is off. True when the session holds a verified email address (<code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code>). Otherwise true unless <code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code> is set</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up(sender,</span> <span class="pre">request=None,</span> <span class="pre">user=None,</span> <span class="pre">**kwargs)</span></code></p></td>
+<td><p>Connected to allauth’s <code class="docutils literal notranslate"><span class="pre">user_signed_up</span></code> signal. Claims the person with <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code> when they are unclaimed and hold a verified address. Only an address equal to the profile’s own counts. A sign-up that took over a credited profile through an invitation reaches here, because allauth sends no <code class="docutils literal notranslate"><span class="pre">email_confirmed</span></code> for an address the session already holds as verified</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed(sender,</span> <span class="pre">request=None,</span> <span class="pre">email_address=None,</span> <span class="pre">**kwargs)</span></code></p></td>
 <td><p>Connected to allauth’s <code class="docutils literal notranslate"><span class="pre">email_confirmed</span></code> signal. Does nothing unless <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. Finds the unclaimed person with the confirmed address and calls <code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code>. A failure is logged and not raised</p></td>
@@ -502,6 +521,43 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+</section>
+<section id="finding-the-profiles-that-may-be-a-persons">
+<h2>Finding the profiles that may be a person’s<a class="headerlink" aria-label="Link to this heading: Finding the profiles that may be a person’s" href="#finding-the-profiles-that-may-be-a-persons" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">candidates_for(person,</span> <span class="pre">exclude=())</span></code> returns the <code class="docutils literal notranslate"><span class="pre">Candidate</span></code> of each unclaimed, active profile that may be the person’s, strongest evidence first. A profile matches when it holds an ORCID identifier equal to the <code class="docutils literal notranslate"><span class="pre">uid</span></code> of the person’s linked ORCID account, when it holds an email the person has confirmed, or when <code class="docutils literal notranslate"><span class="pre">name_match</span></code> accepts a name of the profile against a name of the person (the name and each other name of both). Profiles credited at one of the person’s organizations come before the rest of the same strength. <code class="docutils literal notranslate"><span class="pre">exclude</span></code> names profiles to leave out.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Member of <code class="docutils literal notranslate"><span class="pre">Candidate</span></code></p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">Person</span></code> that may be the person’s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evidence</span></code></p></td>
+<td><p>The kinds of match: <code class="docutils literal notranslate"><span class="pre">Candidate.ORCID</span></code>, <code class="docutils literal notranslate"><span class="pre">Candidate.EMAIL</span></code> or <code class="docutils literal notranslate"><span class="pre">Candidate.NAME</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">strong</span></code></p></td>
+<td><p>True when the ORCID iD or a confirmed email matched, which is proof enough to join at once</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">badges</span></code></p></td>
+<td><p>The text and variant of one badge for each kind of match</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
+<td><p>The profile’s main organization, for the card</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">name_match(a,</span> <span class="pre">b)</span></code> returns <code class="docutils literal notranslate"><span class="pre">EXACT</span></code> when the two names are the same after folding accents and case, <code class="docutils literal notranslate"><span class="pre">LOOSE</span></code> when the family names differ by one letter (Levenshtein distance 1) and the given names agree, either the same or one of them only an initial, and <code class="docutils literal notranslate"><span class="pre">None</span></code> otherwise. Two different given names written out never match.</p>
+<p>The helpers behind it: <code class="docutils literal notranslate"><span class="pre">fold(text)</span></code> lowers a name and strips accents and punctuation, <code class="docutils literal notranslate"><span class="pre">name_parts(name)</span></code> returns its first given name and family name folded, and <code class="docutils literal notranslate"><span class="pre">names_of(person)</span></code> lists a person’s name and other names. <code class="docutils literal notranslate"><span class="pre">main_organization(profile)</span></code> gives the organization a card shows, and <code class="docutils literal notranslate"><span class="pre">organizations_of(profile)</span></code> is the set of organizations the profile is credited at.</p>
+<p><code class="docutils literal notranslate"><span class="pre">credits_of(profile)</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.joining</span></code> lists what a profile is credited on, as the rows the cards and the invitation page show with a count of the records hidden from the viewer. <code class="docutils literal notranslate"><span class="pre">summary_of(profile)</span></code> writes the records a profile is credited on, one per line, whoever may see them, for the record of a claim. <code class="docutils literal notranslate"><span class="pre">join(person,</span> <span class="pre">candidate)</span></code> joins a strong match through <code class="docutils literal notranslate"><span class="pre">join_profile</span></code> at once and <code class="docutils literal notranslate"><span class="pre">ask(person,</span> <span class="pre">candidate,</span> <span class="pre">note)</span></code> records a <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> for a community manager when the match is by name only.</p>
+</section>
+<section id="invitations">
+<h2>Invitations<a class="headerlink" aria-label="Link to this heading: Invitations" href="#invitations" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">invite(profile,</span> <span class="pre">invited_by,</span> <span class="pre">request)</span></code> creates an <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> for an unclaimed, active profile that holds an email, and emails that address a link to <code class="docutils literal notranslate"><span class="pre">/invitation/&lt;token&gt;/</span></code> with what the profile is credited on. It raises <code class="docutils literal notranslate"><span class="pre">InvitationRefused</span></code> for a claimed or deactivated profile or one with no email. The administration page of people offers it as the action <strong>Send an invitation to the selected people</strong>. The page lists only records anyone can see and counts the others, so the link never names private work, and it shows the address with all but its first letter hidden. The page closes, showing nothing, once the invitation is answered, once the profile is claimed, deactivated or has signed in, and <code class="docutils literal notranslate"><span class="pre">CLAIM_TOKEN_MAX_AGE</span></code> seconds after it was sent (<code class="docutils literal notranslate"><span class="pre">is_open</span></code>). Its responses carry <code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">same-origin</span></code>.</p>
+<p>The page offers three answers. <strong>This is me: set up my account</strong> puts the invited address in the session as <code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code> and opens allauth’s own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and <code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up</span></code> claims it. <strong>This isn’t me</strong> and <strong>Don’t list me</strong> are stored with <code class="docutils literal notranslate"><span class="pre">answer</span></code>, which records them on the <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> with the reason and a note, for a community manager. <code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code> validates the answer: a reason is required when the person asks not to be listed. <code class="docutils literal notranslate"><span class="pre">masked(email)</span></code> returns the address with all but its first letter hidden, as the page shows it. <code class="docutils literal notranslate"><span class="pre">answer(invitation,</span> <span class="pre">answer,</span> <span class="pre">objection=&quot;&quot;,</span> <span class="pre">note=&quot;&quot;)</span></code> stores one.</p>
 </section>
 <section id="orcid-sign-in-addresses">
 <h2>ORCID sign-in addresses<a class="headerlink" aria-label="Link to this heading: ORCID sign-in addresses" href="#orcid-sign-in-addresses" title="Link to this heading">¶</a></h2>
@@ -574,12 +630,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Email Verification</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">claim_via_email</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ADMIN_MERGE</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TOKEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+<td><p>Claim Token Link</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_via_token</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ADMIN_MERGE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">admin_merge</span></code></p></td>
 <td><p>Admin-Initiated Merge</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">merge_persons</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ADMIN_MANUAL</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ADMIN_MANUAL</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">admin_manual</span></code></p></td>
 <td><p>Admin Manual Activation</p></td>
 <td><p>Nothing in FairDM. Available to your own code</p></td>
@@ -721,6 +782,8 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#claiming-services">Claiming services</a></li>
 <li><a class="daisy-toc-link reference internal" href="#adapters-and-handlers">Adapters and handlers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finding-the-profiles-that-may-be-a-persons">Finding the profiles that may be a person’s</a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitations">Invitations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#orcid-sign-in-addresses">ORCID sign-in addresses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#merge-service">Merge service</a></li>
 <li><a class="daisy-toc-link reference internal" href="#duplicate-finder">Duplicate finder</a></li>

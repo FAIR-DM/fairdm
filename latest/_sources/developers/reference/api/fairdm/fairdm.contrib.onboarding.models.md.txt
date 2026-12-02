@@ -23,6 +23,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Onboarding
     :summary:
     ```
+* - {py:obj}`ProfileClaim <fairdm.contrib.onboarding.models.ProfileClaim>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim
+    :summary:
+    ```
+* - {py:obj}`Invitation <fairdm.contrib.onboarding.models.Invitation>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation
+    :summary:
+    ```
 ````
 
 ### Data
@@ -330,5 +338,517 @@ Bases: {py:obj}`django.db.models.TextChoices`
 ```
 
 ````
+
+``````
+
+``````{py:class} ProfileClaim(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim
+
+Bases: {py:obj}`django.db.models.Model`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.__init__
+```
+
+`````{py:class} Evidence(*args, **kwds)
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Evidence
+
+Bases: {py:obj}`django.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Evidence
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Evidence.__init__
+```
+
+````{py:attribute} ORCID
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Evidence.ORCID
+:value: >
+   ('orcid',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Evidence.ORCID
+```
+
+````
+
+````{py:attribute} EMAIL
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Evidence.EMAIL
+:value: >
+   ('email',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Evidence.EMAIL
+```
+
+````
+
+````{py:attribute} NAME
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Evidence.NAME
+:value: >
+   ('name',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Evidence.NAME
+```
+
+````
+
+`````
+
+`````{py:class} Status(*args, **kwds)
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Status
+
+Bases: {py:obj}`django.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Status
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Status.__init__
+```
+
+````{py:attribute} PENDING
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Status.PENDING
+:value: >
+   ('pending',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Status.PENDING
+```
+
+````
+
+````{py:attribute} APPROVED
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Status.APPROVED
+:value: >
+   ('approved',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Status.APPROVED
+```
+
+````
+
+````{py:attribute} DECLINED
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Status.DECLINED
+:value: >
+   ('declined',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Status.DECLINED
+```
+
+````
+
+`````
+
+````{py:attribute} claimant
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.claimant
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.claimant
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.profile
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.profile
+```
+
+````
+
+````{py:attribute} profile_name
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.profile_name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.profile_name
+```
+
+````
+
+````{py:attribute} profile_summary
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.profile_summary
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.profile_summary
+```
+
+````
+
+````{py:attribute} evidence
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.evidence
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.evidence
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.note
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.note
+```
+
+````
+
+````{py:attribute} status
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.status
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.status
+```
+
+````
+
+````{py:attribute} created
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.created
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.created
+```
+
+````
+
+````{py:attribute} decided_by
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.decided_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.decided_by
+```
+
+````
+
+````{py:attribute} decided
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.decided
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.decided
+```
+
+````
+
+````{py:attribute} decision_note
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.decision_note
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.decision_note
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Meta
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Meta
+```
+
+````{py:attribute} ordering
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Meta.ordering
+:value: >
+   ['-created']
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Meta.ordering
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Meta.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Meta.verbose_name
+```
+
+````
+
+````{py:attribute} verbose_name_plural
+:canonical: fairdm.contrib.onboarding.models.ProfileClaim.Meta.verbose_name_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.ProfileClaim.Meta.verbose_name_plural
+```
+
+````
+
+`````
+
+``````
+
+``````{py:class} Invitation(*args, **kwargs)
+:canonical: fairdm.contrib.onboarding.models.Invitation
+
+Bases: {py:obj}`django.db.models.Model`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.__init__
+```
+
+`````{py:class} Answer(*args, **kwds)
+:canonical: fairdm.contrib.onboarding.models.Invitation.Answer
+
+Bases: {py:obj}`django.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Answer
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Answer.__init__
+```
+
+````{py:attribute} JOINED
+:canonical: fairdm.contrib.onboarding.models.Invitation.Answer.JOINED
+:value: >
+   ('joined',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Answer.JOINED
+```
+
+````
+
+````{py:attribute} NOT_ME
+:canonical: fairdm.contrib.onboarding.models.Invitation.Answer.NOT_ME
+:value: >
+   ('not-me',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Answer.NOT_ME
+```
+
+````
+
+````{py:attribute} OBJECTED
+:canonical: fairdm.contrib.onboarding.models.Invitation.Answer.OBJECTED
+:value: >
+   ('objected',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Answer.OBJECTED
+```
+
+````
+
+`````
+
+`````{py:class} Objection(*args, **kwds)
+:canonical: fairdm.contrib.onboarding.models.Invitation.Objection
+
+Bases: {py:obj}`django.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Objection
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Objection.__init__
+```
+
+````{py:attribute} WRONG_CREDIT
+:canonical: fairdm.contrib.onboarding.models.Invitation.Objection.WRONG_CREDIT
+:value: >
+   ('wrong-credit',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Objection.WRONG_CREDIT
+```
+
+````
+
+````{py:attribute} NO_NAME
+:canonical: fairdm.contrib.onboarding.models.Invitation.Objection.NO_NAME
+:value: >
+   ('no-name',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Objection.NO_NAME
+```
+
+````
+
+````{py:attribute} OTHER
+:canonical: fairdm.contrib.onboarding.models.Invitation.Objection.OTHER
+:value: >
+   ('other',)
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Objection.OTHER
+```
+
+````
+
+`````
+
+````{py:attribute} token
+:canonical: fairdm.contrib.onboarding.models.Invitation.token
+:value: >
+   'UUIDField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.token
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.onboarding.models.Invitation.profile
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.profile
+```
+
+````
+
+````{py:attribute} email
+:canonical: fairdm.contrib.onboarding.models.Invitation.email
+:value: >
+   'EmailField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.email
+```
+
+````
+
+````{py:attribute} invited_by
+:canonical: fairdm.contrib.onboarding.models.Invitation.invited_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.invited_by
+```
+
+````
+
+````{py:attribute} created
+:canonical: fairdm.contrib.onboarding.models.Invitation.created
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.created
+```
+
+````
+
+````{py:attribute} answer
+:canonical: fairdm.contrib.onboarding.models.Invitation.answer
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.answer
+```
+
+````
+
+````{py:attribute} answered
+:canonical: fairdm.contrib.onboarding.models.Invitation.answered
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.answered
+```
+
+````
+
+````{py:attribute} objection
+:canonical: fairdm.contrib.onboarding.models.Invitation.objection
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.objection
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.onboarding.models.Invitation.note
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.note
+```
+
+````
+
+````{py:attribute} reviewed
+:canonical: fairdm.contrib.onboarding.models.Invitation.reviewed
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.reviewed
+```
+
+````
+
+````{py:attribute} reviewed_by
+:canonical: fairdm.contrib.onboarding.models.Invitation.reviewed_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.reviewed_by
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.onboarding.models.Invitation.Meta
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Meta
+```
+
+````{py:attribute} ordering
+:canonical: fairdm.contrib.onboarding.models.Invitation.Meta.ordering
+:value: >
+   ['-created']
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Meta.ordering
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.onboarding.models.Invitation.Meta.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Meta.verbose_name
+```
+
+````
+
+````{py:attribute} verbose_name_plural
+:canonical: fairdm.contrib.onboarding.models.Invitation.Meta.verbose_name_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.Invitation.Meta.verbose_name_plural
+```
+
+````
+
+`````
 
 ``````

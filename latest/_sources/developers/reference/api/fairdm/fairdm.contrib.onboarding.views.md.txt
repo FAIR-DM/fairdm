@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IdentifiersStepView
     :summary:
     ```
+* - {py:obj}`ProfilesStepView <fairdm.contrib.onboarding.views.ProfilesStepView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView
+    :summary:
+    ```
 * - {py:obj}`AboutStepView <fairdm.contrib.onboarding.views.AboutStepView>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.AboutStepView
     :summary:
@@ -53,6 +57,14 @@
     ```
 * - {py:obj}`FinishLaterView <fairdm.contrib.onboarding.views.FinishLaterView>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.FinishLaterView
+    :summary:
+    ```
+* - {py:obj}`InvitationView <fairdm.contrib.onboarding.views.InvitationView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView
+    :summary:
+    ```
+* - {py:obj}`InvitationAnsweredView <fairdm.contrib.onboarding.views.InvitationAnsweredView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView
     :summary:
     ```
 ````
@@ -77,6 +89,14 @@
     ```
 * - {py:obj}`IDENTIFIERS_KEY <fairdm.contrib.onboarding.views.IDENTIFIERS_KEY>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IDENTIFIERS_KEY
+    :summary:
+    ```
+* - {py:obj}`PROFILES_KEY <fairdm.contrib.onboarding.views.PROFILES_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.PROFILES_KEY
+    :summary:
+    ```
+* - {py:obj}`CLAIM_DOCS_URL <fairdm.contrib.onboarding.views.CLAIM_DOCS_URL>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.views.CLAIM_DOCS_URL
     :summary:
     ```
 * - {py:obj}`ABOUT_KEY <fairdm.contrib.onboarding.views.ABOUT_KEY>`
@@ -135,6 +155,26 @@
    'identifiers'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.IDENTIFIERS_KEY
+```
+
+````
+
+````{py:data} PROFILES_KEY
+:canonical: fairdm.contrib.onboarding.views.PROFILES_KEY
+:value: >
+   'profiles'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.PROFILES_KEY
+```
+
+````
+
+````{py:data} CLAIM_DOCS_URL
+:canonical: fairdm.contrib.onboarding.views.CLAIM_DOCS_URL
+:value: >
+   'https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.CLAIM_DOCS_URL
 ```
 
 ````
@@ -673,6 +713,84 @@ Bases: {py:obj}`fairdm.contrib.onboarding.views.IdentityContext`, {py:obj}`faird
 
 `````
 
+`````{py:class} ProfilesStepView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView
+
+Bases: {py:obj}`fairdm.contrib.onboarding.views.StepView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.__init__
+```
+
+````{py:attribute} step_key
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.step_key
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.step_key
+```
+
+````
+
+````{py:attribute} needs_name
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.needs_name
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.needs_name
+```
+
+````
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.template_name
+:value: >
+   'onboarding/welcome/profiles.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.template_name
+```
+
+````
+
+````{py:method} next_url()
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.next_url
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.next_url
+```
+
+````
+
+````{py:method} candidates()
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.candidates
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.candidates
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.ProfilesStepView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.ProfilesStepView.post
+```
+
+````
+
+`````
+
 `````{py:class} AboutStepView(**kwargs)
 :canonical: fairdm.contrib.onboarding.views.AboutStepView
 
@@ -903,6 +1021,116 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.
 :canonical: fairdm.contrib.onboarding.views.FinishLaterView.post
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.FinishLaterView.post
+```
+
+````
+
+`````
+
+`````{py:class} InvitationView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationView
+
+Bases: {py:obj}`django.views.View`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.__init__
+```
+
+````{py:attribute} template
+:canonical: fairdm.contrib.onboarding.views.InvitationView.template
+:value: >
+   'onboarding/join/invitation.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.template
+```
+
+````
+
+````{py:method} context(invitation, form=None)
+:canonical: fairdm.contrib.onboarding.views.InvitationView.context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.context
+```
+
+````
+
+````{py:attribute} closed_template
+:canonical: fairdm.contrib.onboarding.views.InvitationView.closed_template
+:value: >
+   'onboarding/join/invitation_closed.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.closed_template
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationView.dispatch
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.dispatch
+```
+
+````
+
+````{py:method} get(request, token)
+:canonical: fairdm.contrib.onboarding.views.InvitationView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.get
+```
+
+````
+
+````{py:method} post(request, token)
+:canonical: fairdm.contrib.onboarding.views.InvitationView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationView.post
+```
+
+````
+
+`````
+
+`````{py:class} InvitationAnsweredView(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView
+
+Bases: {py:obj}`django.views.generic.TemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView.template_name
+:value: >
+   'onboarding/join/invitation_answered.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.template_name
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView.dispatch
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.dispatch
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.get_context_data
 ```
 
 ````

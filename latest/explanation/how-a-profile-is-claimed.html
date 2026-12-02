@@ -223,6 +223,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#signing-in-with-orcid">Signing in with ORCID</a></li>
 <li><a class="daisy-toc-link reference internal" href="#confirming-an-email-address">Confirming an email address</a></li>
+<li><a class="daisy-toc-link reference internal" href="#saying-which-profiles-are-yours-while-setting-up">Saying which profiles are yours while setting up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#answering-an-invitation">Answering an invitation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#merging-into-an-existing-account">Merging into an existing account</a></li>
 </ul>
 </li>
@@ -261,6 +263,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Signing up with that address reaches this route. The sign-up becomes the profile instead of creating a second account, and the portal emails a code to the address. The profile stays unclaimed, and its password is the one chosen at sign-up, but nobody can sign in to it until the code is entered. Entering the code confirms the address and claims the profile, and the claim is written to the audit log. Until the code is entered the sign-up changes nothing a visitor to the profile sees: the names stored on the profile stay as they are, and a name the profile lacks is filled from the form. The person corrects their name at the name step after entering the code. Someone who does not hold the address never receives the code, so the sign-up gives them nothing. The email an ORCID sign-up asks for never takes a profile over: the address is treated as taken.</p>
 <p>Only a profile that is active, unclaimed and has never been signed in to is taken over this way. For any other profile the portal treats the address as taken, as for any account, and a person in that position asks an administrator to merge the records, as described below.</p>
 </section>
+<section id="saying-which-profiles-are-yours-while-setting-up">
+<h3>Saying which profiles are yours while setting up<a class="headerlink" aria-label="Link to this heading: Saying which profiles are yours while setting up" href="#saying-which-profiles-are-yours-while-setting-up" title="Link to this heading">¶</a></h3>
+<p>The “Is this you?” step lists the profiles that may be yours: those that hold your ORCID iD, those that hold an email address you confirmed, and those whose name matches yours. A profile found by your ORCID iD or a confirmed email is proof enough, so choosing it joins it to your account at once with the merge service, and your account ends up holding its credits. The account is the record that survives, because it holds the login. A profile found only by name is not proof, because two people can share a name, so choosing it files a claim with your comment for a community manager to decide. Profiles you do not choose record nothing.</p>
+</section>
+<section id="answering-an-invitation">
+<h3>Answering an invitation<a class="headerlink" aria-label="Link to this heading: Answering an invitation" href="#answering-an-invitation" title="Link to this heading">¶</a></h3>
+<p>Someone who credits a person by email can have the portal send that person an invitation. The email lists what the person was credited on, and its page offers three answers: set up an account, say it is not them, or ask not to be listed with a reason. Setting up an account opens the ordinary sign-up with the address already filled in and confirmed, because the invitation reached it. The sign-up becomes the profile and claims it without a second code. The other two answers go to a community manager. The invitation replaces the claim link that used to be issued from the administration.</p>
+</section>
 <section id="merging-into-an-existing-account">
 <h3>Merging into an existing account<a class="headerlink" aria-label="Link to this heading: Merging into an existing account" href="#merging-into-an-existing-account" title="Link to this heading">¶</a></h3>
 <p>Sometimes a person has already registered by the time anyone notices the imported profile, or the same researcher appears twice in the portal. An administrator who holds the right to change people merges the two records. They choose the record to discard and the one to keep. The kept record is marked claimed and active, and the discarded record is deleted.</p>
@@ -290,6 +300,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><a class="reference internal" href="../developers/reference/profile-claiming.html"><span class="std std-doc">Profile claiming</span></a> lists the functions and exceptions.</p></li>
 <li><p><a class="reference internal" href="../administrators/reference/claiming-audit-log.html"><span class="std std-doc">Claiming audit logs</span></a> describes the log an administrator reads.</p></li>
 <li><p><a class="reference internal" href="../administrators/how-to/merge-two-person-records.html"><span class="std std-doc">How to merge two person records</span></a> walks through a merge.</p></li>
+<li><p><a class="reference internal" href="../users/set-up-your-profile.html"><span class="std std-doc">How to set up your profile</span></a> describes the “Is this you?” step.</p></li>
 <li><p><a class="reference internal" href="../users/account/claim-your-profile-with-orcid.html"><span class="std std-doc">How to claim your profile with ORCID</span></a> is the user guide for the first route.</p></li>
 <li><p><a class="reference internal" href="../developers/reference/settings.html"><span class="std std-doc">Settings</span></a> lists the settings that affect claiming.</p></li>
 </ul>
@@ -322,6 +333,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#signing-in-with-orcid">Signing in with ORCID</a></li>
 <li><a class="daisy-toc-link reference internal" href="#confirming-an-email-address">Confirming an email address</a></li>
+<li><a class="daisy-toc-link reference internal" href="#saying-which-profiles-are-yours-while-setting-up">Saying which profiles are yours while setting up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#answering-an-invitation">Answering an invitation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#merging-into-an-existing-account">Merging into an existing account</a></li>
 </ul>
 </li>

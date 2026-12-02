@@ -1,0 +1,91 @@
+# {py:mod}`fairdm.contrib.onboarding.invitations`
+
+```{py:module} fairdm.contrib.onboarding.invitations
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`invite <fairdm.contrib.onboarding.invitations.invite>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.invite
+    :summary:
+    ```
+* - {py:obj}`send <fairdm.contrib.onboarding.invitations.send>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.send
+    :summary:
+    ```
+* - {py:obj}`is_open <fairdm.contrib.onboarding.invitations.is_open>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.is_open
+    :summary:
+    ```
+* - {py:obj}`masked <fairdm.contrib.onboarding.invitations.masked>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.masked
+    :summary:
+    ```
+* - {py:obj}`answer <fairdm.contrib.onboarding.invitations.answer>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.answer
+    :summary:
+    ```
+````
+
+### API
+
+````{py:exception} InvitationRefused()
+:canonical: fairdm.contrib.onboarding.invitations.InvitationRefused
+
+Bases: {py:obj}`ValueError`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.InvitationRefused
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.InvitationRefused.__init__
+```
+
+````
+
+````{py:function} invite(profile, invited_by, request)
+:canonical: fairdm.contrib.onboarding.invitations.invite
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.invite
+```
+````
+
+````{py:function} send(invitation, request)
+:canonical: fairdm.contrib.onboarding.invitations.send
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.send
+```
+````
+
+````{py:function} is_open(invitation)
+:canonical: fairdm.contrib.onboarding.invitations.is_open
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.is_open
+```
+````
+
+````{py:function} masked(email)
+:canonical: fairdm.contrib.onboarding.invitations.masked
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.masked
+```
+````
+
+````{py:function} answer(invitation, answer, objection='', note='')
+:canonical: fairdm.contrib.onboarding.invitations.answer
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.invitations.answer
+```
+````

@@ -455,6 +455,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.clean()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm"><code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.profiles"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.profiles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.note"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.chosen"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.chosen()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm"><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.JOIN"><code class="docutils literal notranslate"><span class="pre">InvitationForm.JOIN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME"><code class="docutils literal notranslate"><span class="pre">InvitationForm.NOT_ME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.OBJECT"><code class="docutils literal notranslate"><span class="pre">InvitationForm.OBJECT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.answer"><code class="docutils literal notranslate"><span class="pre">InvitationForm.answer</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.objection"><code class="docutils literal notranslate"><span class="pre">InvitationForm.objection</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.note"><code class="docutils literal notranslate"><span class="pre">InvitationForm.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.clean"><code class="docutils literal notranslate"><span class="pre">InvitationForm.clean()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -499,6 +515,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm" title="fairdm.contrib.onboarding.forms.AffiliationDetailsForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a></p></td>
 <td><p>The details of one place the person works.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm" title="fairdm.contrib.onboarding.forms.ProfilesForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProfilesForm</span></code></a></p></td>
+<td><p>The profiles that may be the person’s, one selectable card each, and one comment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm" title="fairdm.contrib.onboarding.forms.InvitationForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InvitationForm</span></code></a></p></td>
+<td><p>What a person credited before they joined chooses to do about it.</p></td>
 </tr>
 </tbody>
 </table>
@@ -961,6 +983,91 @@ The cleaned data.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.ProfilesForm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProfilesForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProfilesForm" href="#fairdm.contrib.onboarding.forms.ProfilesForm" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
+<p>The profiles that may be the person’s, one selectable card each, and one comment.</p>
+<p>The comment is for the community manager who checks the profiles that matched only
+by name.</p>
+<p>Attributes:
+candidates: The <code class="docutils literal notranslate"><span class="pre">Candidate</span></code> of each card, by the profile’s primary key as text.
+needs_review: Whether any card matched only by name.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.ProfilesForm.profiles">
+<span class="sig-name descname"><span class="pre">profiles</span></span><a class="headerlink" aria-label="Link to this definition: profiles" href="#fairdm.contrib.onboarding.forms.ProfilesForm.profiles" title="Link to this definition">¶</a></dt>
+<dd><p>‘MultipleChoiceField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.ProfilesForm.note">
+<span class="sig-name descname"><span class="pre">note</span></span><a class="headerlink" aria-label="Link to this definition: note" href="#fairdm.contrib.onboarding.forms.ProfilesForm.note" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.ProfilesForm.chosen">
+<span class="sig-name descname"><span class="pre">chosen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: chosen" href="#fairdm.contrib.onboarding.forms.ProfilesForm.chosen" title="Link to this definition">¶</a></dt>
+<dd><p>Return the candidates the person selected.</p>
+<p>Returns:
+The <code class="docutils literal notranslate"><span class="pre">Candidate</span></code> of each selected card, in the order of the cards.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">InvitationForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ErrorList</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bound_field_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: InvitationForm" href="#fairdm.contrib.onboarding.forms.InvitationForm" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
+<p>What a person credited before they joined chooses to do about it.</p>
+<p>Attributes:
+JOIN: The answer that opens allauth’s sign-up.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.JOIN">
+<span class="sig-name descname"><span class="pre">JOIN</span></span><a class="headerlink" aria-label="Link to this definition: JOIN" href="#fairdm.contrib.onboarding.forms.InvitationForm.JOIN" title="Link to this definition">¶</a></dt>
+<dd><p>‘join’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME">
+<span class="sig-name descname"><span class="pre">NOT_ME</span></span><a class="headerlink" aria-label="Link to this definition: NOT_ME" href="#fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME" title="Link to this definition">¶</a></dt>
+<dd><p>‘not-me’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.OBJECT">
+<span class="sig-name descname"><span class="pre">OBJECT</span></span><a class="headerlink" aria-label="Link to this definition: OBJECT" href="#fairdm.contrib.onboarding.forms.InvitationForm.OBJECT" title="Link to this definition">¶</a></dt>
+<dd><p>‘object’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.answer">
+<span class="sig-name descname"><span class="pre">answer</span></span><a class="headerlink" aria-label="Link to this definition: answer" href="#fairdm.contrib.onboarding.forms.InvitationForm.answer" title="Link to this definition">¶</a></dt>
+<dd><p>‘ChoiceField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.objection">
+<span class="sig-name descname"><span class="pre">objection</span></span><a class="headerlink" aria-label="Link to this definition: objection" href="#fairdm.contrib.onboarding.forms.InvitationForm.objection" title="Link to this definition">¶</a></dt>
+<dd><p>‘ChoiceField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.note">
+<span class="sig-name descname"><span class="pre">note</span></span><a class="headerlink" aria-label="Link to this definition: note" href="#fairdm.contrib.onboarding.forms.InvitationForm.note" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.forms.InvitationForm.clean">
+<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.contrib.onboarding.forms.InvitationForm.clean" title="Link to this definition">¶</a></dt>
+<dd><p>Ask for the reason when the person asks not to be listed.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -1059,6 +1166,22 @@ The cleaned data.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.end"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.end</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.main"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.main</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.AffiliationDetailsForm.clean"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm.clean()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm"><code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.profiles"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.profiles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.note"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.ProfilesForm.chosen"><code class="docutils literal notranslate"><span class="pre">ProfilesForm.chosen()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm"><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.JOIN"><code class="docutils literal notranslate"><span class="pre">InvitationForm.JOIN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.NOT_ME"><code class="docutils literal notranslate"><span class="pre">InvitationForm.NOT_ME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.OBJECT"><code class="docutils literal notranslate"><span class="pre">InvitationForm.OBJECT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.answer"><code class="docutils literal notranslate"><span class="pre">InvitationForm.answer</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.objection"><code class="docutils literal notranslate"><span class="pre">InvitationForm.objection</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.note"><code class="docutils literal notranslate"><span class="pre">InvitationForm.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.forms.InvitationForm.clean"><code class="docutils literal notranslate"><span class="pre">InvitationForm.clean()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -711,21 +711,101 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<div class="viewcode-block" id="join_profile">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.claiming.html#fairdm.contrib.contributors.services.claiming.join_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">join_profile</span><span class="p">(</span>
+    <span class="n">account</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">initiated_by</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Attach an unclaimed profile to the account that proved it is theirs.</span>
+
+<span class="sd">    The account survives. The profile's contributions, identifiers, affiliations and</span>
+<span class="sd">    email addresses move to it, the profile's names are kept among the account's other</span>
+<span class="sd">    names, and the profile is deleted. The outcome is written to the claiming audit</span>
+<span class="sd">    log, failures included.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        account: The person who holds the login and keeps their record.</span>
+<span class="sd">        profile: The unclaimed profile that is joined to the account.</span>
+<span class="sd">        method: The ``ClaimMethod`` the evidence came by.</span>
+<span class="sd">        initiated_by: The person who decided the join, when it was not the account.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The account, now holding the profile's records.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ClaimingError: The profile is the account itself, is already claimed or is</span>
+<span class="sd">            deactivated.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.merge</span><span class="w"> </span><span class="kn">import</span> <span class="n">merge_persons</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_claiming_event</span>
+
+    <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">pk</span> <span class="o">==</span> <span class="n">account</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"A profile cannot be joined to itself."</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+        <span class="n">locked</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">locked</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person no longer exists."</span>
+        <span class="k">elif</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span><span class="p">:</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is already claimed."</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is banned (is_active=False)."</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">reason</span><span class="p">:</span>
+            <span class="n">others</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">alternative_names</span> <span class="ow">or</span> <span class="p">[])</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">locked</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">locked</span><span class="o">.</span><span class="n">alternative_names</span> <span class="ow">or</span> <span class="p">[])):</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">!=</span> <span class="n">account</span><span class="o">.</span><span class="n">name</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">others</span><span class="p">:</span>
+                    <span class="n">others</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">merge_persons</span><span class="p">(</span>
+                <span class="n">account</span><span class="p">,</span>
+                <span class="n">locked</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+                <span class="n">initiated_by</span><span class="o">=</span><span class="n">initiated_by</span> <span class="ow">or</span> <span class="n">account</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">account</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+            <span class="n">account</span><span class="o">.</span><span class="n">alternative_names</span> <span class="o">=</span> <span class="n">others</span>
+            <span class="n">account</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"alternative_names"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">reason</span><span class="p">:</span>
+        <span class="n">log_claiming_event</span><span class="p">(</span>
+            <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+            <span class="n">source</span><span class="o">=</span><span class="n">locked</span><span class="p">,</span>
+            <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">initiated_by</span><span class="o">=</span><span class="n">initiated_by</span> <span class="ow">or</span> <span class="n">account</span><span class="p">,</span>
+            <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">failure_reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span>
+            <span class="s2">"This profile is banned and cannot be claimed."</span>
+            <span class="k">if</span> <span class="n">locked</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span>
+            <span class="k">else</span> <span class="s2">"This profile has already been claimed."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">account</span></div>
+
+
+
 <div class="viewcode-block" id="claim_via_token">
 <a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.claiming.html#fairdm.contrib.contributors.services.claiming.claim_via_token">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">claim_via_token</span><span class="p">(</span><span class="n">token_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">user</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Activate an unclaimed person through a signed claim token.</span>
+<span class="w">    </span><span class="sd">"""Attach the unclaimed person a signed claim token names to the signed-in account.</span>
 
-<span class="sd">    This is the simple path, for a user with no conflicting account. Merging two accounts</span>
-<span class="sd">    is routed to ``merge_persons`` by the claim view. The outcome is written to the</span>
-<span class="sd">    claiming audit log.</span>
+<span class="sd">    The account that confirms keeps their record and receives the profile's</span>
+<span class="sd">    contributions, through ``join_profile``. The outcome is written to the claiming</span>
+<span class="sd">    audit log.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        token_string: The signed token from ``generate_claim_token``.</span>
 <span class="sd">        user: The authenticated person claiming the profile.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        The now-claimed person.</span>
+<span class="sd">        The account, now holding the profile's records.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ClaimingError: The token is tampered, expired or already used, or its person is deactivated.</span>
@@ -748,31 +828,7 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
         <span class="k">raise</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
-        <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is banned (is_active=False)."</span>
-        <span class="n">log_claiming_event</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="n">ClaimMethod</span><span class="o">.</span><span class="n">TOKEN</span><span class="p">,</span>
-            <span class="n">source</span><span class="o">=</span><span class="n">person</span><span class="p">,</span>
-            <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-            <span class="n">initiated_by</span><span class="o">=</span><span class="n">user</span><span class="p">,</span>
-            <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">failure_reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile is banned and cannot be claimed."</span><span class="p">)</span>
-
-    <span class="n">person</span><span class="o">.</span><span class="n">is_claimed</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">is_active</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">,</span> <span class="s2">"is_active"</span><span class="p">])</span>
-
-    <span class="n">log_claiming_event</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="n">ClaimMethod</span><span class="o">.</span><span class="n">TOKEN</span><span class="p">,</span>
-        <span class="n">source</span><span class="o">=</span><span class="n">person</span><span class="p">,</span>
-        <span class="n">target</span><span class="o">=</span><span class="n">person</span><span class="p">,</span>
-        <span class="n">initiated_by</span><span class="o">=</span><span class="n">user</span><span class="p">,</span>
-        <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">person</span></div>
+    <span class="k">return</span> <span class="n">join_profile</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">ClaimMethod</span><span class="o">.</span><span class="n">TOKEN</span><span class="p">)</span></div>
 
 </pre></div>
 

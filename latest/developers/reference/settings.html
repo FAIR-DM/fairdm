@@ -2022,7 +2022,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
-<li><p><strong>What it does</strong>: When <code class="docutils literal notranslate"><span class="pre">True</span></code>, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person holding a valid claim link can still claim their profile.</p></li>
+<li><p><strong>What it does</strong>: When <code class="docutils literal notranslate"><span class="pre">True</span></code>, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person who answers an invitation to a credited profile can still sign up, because the invitation confirms the address.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. The <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> django-waffle switch must also be on for any signup to open.</p></li>
 </ul>
 </section>
@@ -2106,7 +2106,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">604800</span></code>, which is seven days. FairDM reads it with <code class="docutils literal notranslate"><span class="pre">getattr</span></code>, so the setting is absent unless a portal sets it.</p></li>
-<li><p><strong>What it does</strong>: How long, in seconds, a claim link works. An older token is refused with “Claim token has expired.”</p></li>
+<li><p><strong>What it does</strong>: How long, in seconds, a claim token works when <code class="docutils literal notranslate"><span class="pre">claim_via_token</span></code> is given one. An older token is refused with “Claim token has expired.”</p></li>
 <li><p><strong>Accepts</strong>: A number of seconds. See <a class="reference internal" href="profile-claiming.html"><span class="std std-doc">Profile claiming</span></a>.</p></li>
 </ul>
 </section>
@@ -2116,7 +2116,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;fairdm.contributor.claim&quot;</span></code>. FairDM reads it with <code class="docutils literal notranslate"><span class="pre">getattr</span></code>, so the setting is absent unless a portal sets it.</p></li>
 <li><p><strong>What it does</strong>: The salt that signs claim tokens. A different salt makes every token issued under the old one invalid.</p></li>
-<li><p><strong>Accepts</strong>: Any string. Changing it in production invalidates the claim links already sent.</p></li>
+<li><p><strong>Accepts</strong>: Any string. Changing it in production invalidates the tokens already issued.</p></li>
 </ul>
 </section>
 <section id="fairdm-profile-forms">

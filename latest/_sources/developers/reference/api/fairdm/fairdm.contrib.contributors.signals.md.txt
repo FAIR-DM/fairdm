@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
     :summary:
     ```
+* - {py:obj}`claim_verified_sign_up <fairdm.contrib.contributors.signals.claim_verified_sign_up>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.claim_verified_sign_up
+    :summary:
+    ```
 * - {py:obj}`link_orcid_on_connect <fairdm.contrib.contributors.signals.link_orcid_on_connect>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.link_orcid_on_connect
     :summary:
@@ -57,6 +61,13 @@
 :canonical: fairdm.contrib.contributors.signals.handle_email_confirmed
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
+```
+````
+
+````{py:function} claim_verified_sign_up(sender, request=None, user=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.claim_verified_sign_up
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.claim_verified_sign_up
 ```
 ````
 

@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_how_the_person_joined
     :summary:
     ```
+* - {py:obj}`record_the_answer_of_an_invitation <fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation
+    :summary:
+    ```
 ````
 
 ### API
@@ -27,5 +31,12 @@
 :canonical: fairdm.contrib.onboarding.signals.record_how_the_person_joined
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_how_the_person_joined
+```
+````
+
+````{py:function} record_the_answer_of_an_invitation(sender, request, user, **kwargs)
+:canonical: fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation
 ```
 ````

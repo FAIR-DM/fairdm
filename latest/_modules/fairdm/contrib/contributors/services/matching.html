@@ -569,16 +569,30 @@ window.runMermaid = runMermaid;</script>
         <article class="daisy-sphinx-content">
           
   <h1>Source code for fairdm.contrib.contributors.services.matching</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Fuzzy name matching that finds potential duplicate people."""</span>
+<span></span><span class="sd">"""Matching that finds duplicate people and the profiles that may be a person's own."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">ClassVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Count</span><span class="p">,</span> <span class="n">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lower</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rapidfuzz.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">Levenshtein</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rapidfuzz.fuzz</span><span class="w"> </span><span class="kn">import</span> <span class="n">token_sort_ratio</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+
+<span class="n">EXACT</span> <span class="o">=</span> <span class="s2">"exact"</span>
+<span class="sd">"""A name that is the same after folding accents and case, or whose family names</span>
+<span class="sd">are one letter apart while the given names are the same written out."""</span>
+<span class="n">LOOSE</span> <span class="o">=</span> <span class="s2">"loose"</span>
+<span class="sd">"""A name whose family names are one letter apart or the same and whose first given</span>
+<span class="sd">names share an initial, one side being only an initial."""</span>
 
 
 <div class="viewcode-block" id="find_duplicate_candidates">
@@ -614,6 +628,284 @@ window.runMermaid = runMermaid;</script>
             <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">candidate</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">:</span> <span class="n">score</span><span class="p">})</span>
 
     <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">candidates</span></div>
+
+
+
+<div class="viewcode-block" id="fold">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.fold">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fold</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a name in lower case, without accents and without punctuation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        text: The name.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The name's words, joined by single spaces.</span>
+<span class="sd">    """</span>
+    <span class="n">plain</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKD"</span><span class="p">,</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">plain</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">plain</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">combining</span><span class="p">(</span><span class="n">c</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^\w\s-]"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">plain</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="name_parts">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.name_parts">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">name_parts</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Split a name into its first given name and its family name, folded.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: ``Family, Given names`` or ``Given names Family``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The first given name and the family name, either empty when the name lacks it.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">","</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="n">family</span><span class="p">,</span> <span class="n">given</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">","</span><span class="p">)[::</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="o">*</span><span class="n">given_words</span><span class="p">,</span> <span class="n">family</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">""</span><span class="p">]</span>
+        <span class="n">given</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">given_words</span><span class="p">)</span>
+    <span class="n">given_words</span> <span class="o">=</span> <span class="n">fold</span><span class="p">(</span><span class="n">given</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">given_words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">given_words</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span> <span class="n">fold</span><span class="p">(</span><span class="n">family</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="name_match">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.name_match">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">name_match</span><span class="p">(</span><span class="n">mine</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">theirs</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Say how a name matches another.</span>
+
+<span class="sd">    Two names are exact when they are the same after folding accents, case and word</span>
+<span class="sd">    order, or when the family names are one letter apart and the first given names are</span>
+<span class="sd">    the same. They are loose when the family names are within one letter and the first</span>
+<span class="sd">    given names share an initial, one side being only an initial. Two different</span>
+<span class="sd">    written-out given names never match.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mine: One name.</span>
+<span class="sd">        theirs: The other name.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``EXACT``, ``LOOSE`` or None.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fold</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fold</span><span class="p">(</span><span class="n">theirs</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="n">EXACT</span>
+    <span class="n">first_a</span><span class="p">,</span> <span class="n">family_a</span> <span class="o">=</span> <span class="n">name_parts</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span>
+    <span class="n">first_b</span><span class="p">,</span> <span class="n">family_b</span> <span class="o">=</span> <span class="n">name_parts</span><span class="p">(</span><span class="n">theirs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">first_a</span> <span class="ow">and</span> <span class="n">first_b</span> <span class="ow">and</span> <span class="n">family_a</span> <span class="ow">and</span> <span class="n">family_b</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">Levenshtein</span><span class="o">.</span><span class="n">distance</span><span class="p">(</span><span class="n">family_a</span><span class="p">,</span> <span class="n">family_b</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">first_a</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">first_b</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">EXACT</span> <span class="k">if</span> <span class="n">first_a</span> <span class="o">==</span> <span class="n">first_b</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">LOOSE</span> <span class="k">if</span> <span class="n">first_a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">first_b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="names_of">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.names_of">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">names_of</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""List the names a person may be written under.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        person: The person.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The public name, ``Family, Given`` from the name parts, and the other names.</span>
+<span class="sd">    """</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">person</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">alternative_names</span> <span class="ow">or</span> <span class="p">[])]</span>
+    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">first_name</span> <span class="ow">and</span> <span class="n">person</span><span class="o">.</span><span class="n">last_name</span><span class="p">:</span>
+        <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">last_name</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">person</span><span class="o">.</span><span class="n">first_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">and</span> <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span></div>
+
+
+
+<div class="viewcode-block" id="Candidate">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.Candidate">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Candidate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A profile that may be the person's, and why.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        profile: The unclaimed profile.</span>
+<span class="sd">        evidence: ``ORCID``, ``EMAIL`` or ``NAME``.</span>
+<span class="sd">        match: For a name, ``EXACT`` or ``LOOSE``. None for the other evidence.</span>
+<span class="sd">        same_organization: Whether the profile is credited at one of the person's</span>
+<span class="sd">            organizations.</span>
+<span class="sd">        organization: The name of the profile's main organization, or "".</span>
+<span class="sd">    """</span>
+
+    <span class="n">ORCID</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"orcid"</span>
+    <span class="n">EMAIL</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"email"</span>
+    <span class="n">NAME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"name"</span>
+
+    <span class="n">profile</span><span class="p">:</span> <span class="n">Person</span>
+    <span class="n">evidence</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">match</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">same_organization</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">organization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">strong</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the profile joins at once, without a community manager's check."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rank</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Where the evidence sorts: lower is stronger."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">2</span>
+        <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">ORCID</span> <span class="k">else</span> <span class="mi">1</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">badges</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""The text and colour of each badge naming how the profile matched."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">ORCID</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"ORCID iD match"</span><span class="p">),</span> <span class="s2">"success"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Email match"</span><span class="p">),</span> <span class="s2">"success"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">match</span> <span class="o">==</span> <span class="n">EXACT</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Exact match"</span><span class="p">),</span> <span class="s2">"success"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Loose match"</span><span class="p">),</span> <span class="s2">"warning"</span><span class="p">)</span>
+        <span class="n">badges</span> <span class="o">=</span> <span class="p">[</span><span class="n">first</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">same_organization</span><span class="p">:</span>
+            <span class="n">badges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_</span><span class="p">(</span><span class="s2">"Same organization"</span><span class="p">),</span> <span class="s2">"info"</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">badges</span></div>
+
+
+
+<div class="viewcode-block" id="main_organization">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.main_organization">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main_organization</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Name where a profile works.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        profile: The profile.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Its main current organization, else the one it is most often credited at,</span>
+<span class="sd">        else "".</span>
+<span class="sd">    """</span>
+    <span class="n">affiliation</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">profile</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"organization"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-is_primary"</span><span class="p">,</span> <span class="n">F</span><span class="p">(</span><span class="s2">"end_date"</span><span class="p">)</span><span class="o">.</span><span class="n">asc</span><span class="p">(</span><span class="n">nulls_first</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">first</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">affiliation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">organization</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">top</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">profile</span><span class="o">.</span><span class="n">contributions</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">affiliation__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"affiliation__name"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"affiliation__name"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">first</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">top</span><span class="p">[</span><span class="s2">"affiliation__name"</span><span class="p">]</span> <span class="k">if</span> <span class="n">top</span> <span class="k">else</span> <span class="s2">""</span></div>
+
+
+
+<div class="viewcode-block" id="organizations_of">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.organizations_of">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">organizations_of</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Collect the organizations a profile works at or is credited at.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        profile: The profile.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The primary keys of the organizations.</span>
+<span class="sd">    """</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s2">"organization_id"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">credited</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">contributions</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">affiliation__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span>
+        <span class="s2">"affiliation_id"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">held</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">credited</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="candidates_for">
+<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.candidates_for">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">candidates_for</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Candidate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Find the unclaimed profiles that may be this person's.</span>
+
+<span class="sd">    A profile matches by the ORCID iD the person signed in with, then by an email the</span>
+<span class="sd">    person confirmed, then by name. It is offered once, under its strongest evidence. A</span>
+<span class="sd">    profile that is claimed, deactivated or has signed in is never offered.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        person: The person looking for their profiles.</span>
+<span class="sd">        exclude: Primary keys of profiles not to offer, such as ones already decided.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The candidates, strongest evidence first and, within that, those credited at one</span>
+<span class="sd">        of the person's organizations first.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.account.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmailAddress</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span><span class="p">,</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
+
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="n">is_claimed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">last_login__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_superuser</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="p">[</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="o">*</span><span class="n">exclude</span><span class="p">])</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="n">orcid</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">person</span><span class="o">.</span><span class="n">socialaccount_set</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">"orcid"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s2">"uid"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">first</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">orcid</span><span class="p">:</span>
+        <span class="n">held</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+            <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">orcid</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s2">"related_id"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">profile</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">held</span><span class="p">):</span>
+            <span class="n">found</span><span class="p">[</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="n">Candidate</span><span class="o">.</span><span class="n">ORCID</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">emails</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
+        <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">person</span><span class="p">,</span> <span class="n">verified</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span>
+            <span class="s2">"email"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">emails</span><span class="p">:</span>
+        <span class="n">by_email</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">pool</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">found</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="n">lowered</span><span class="o">=</span><span class="n">Lower</span><span class="p">(</span><span class="s2">"email"</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">lowered__in</span><span class="o">=</span><span class="p">[</span><span class="n">email</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">email</span> <span class="ow">in</span> <span class="n">emails</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">profile</span> <span class="ow">in</span> <span class="n">by_email</span><span class="p">:</span>
+            <span class="n">found</span><span class="p">[</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="n">Candidate</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">mine</span> <span class="o">=</span> <span class="n">names_of</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">profile</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">found</span><span class="p">):</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">how</span>
+            <span class="k">for</span> <span class="n">theirs</span> <span class="ow">in</span> <span class="n">names_of</span><span class="p">(</span><span class="n">profile</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">ours</span> <span class="ow">in</span> <span class="n">mine</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">how</span> <span class="o">:=</span> <span class="n">name_match</span><span class="p">(</span><span class="n">ours</span><span class="p">,</span> <span class="n">theirs</span><span class="p">))</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">matches</span><span class="p">:</span>
+            <span class="n">found</span><span class="p">[</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">profile</span><span class="p">,</span>
+                <span class="n">Candidate</span><span class="o">.</span><span class="n">NAME</span><span class="p">,</span>
+                <span class="n">EXACT</span> <span class="k">if</span> <span class="n">EXACT</span> <span class="ow">in</span> <span class="n">matches</span> <span class="k">else</span> <span class="n">LOOSE</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="n">mine_orgs</span> <span class="o">=</span> <span class="n">organizations_of</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">Candidate</span><span class="p">(</span>
+            <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span>
+            <span class="n">evidence</span><span class="o">=</span><span class="n">evidence</span><span class="p">,</span>
+            <span class="n">match</span><span class="o">=</span><span class="n">match</span><span class="p">,</span>
+            <span class="n">same_organization</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">mine_orgs</span> <span class="o">&amp;</span> <span class="n">organizations_of</span><span class="p">(</span><span class="n">profile</span><span class="p">)),</span>
+            <span class="n">organization</span><span class="o">=</span><span class="n">main_organization</span><span class="p">(</span><span class="n">profile</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">profile</span><span class="p">,</span> <span class="n">evidence</span><span class="p">,</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+    <span class="p">]</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span>
+        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="ow">not</span> <span class="n">c</span><span class="o">.</span><span class="n">same_organization</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">profile</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="p">)</span>
     <span class="k">return</span> <span class="n">candidates</span></div>
 
 </pre></div>

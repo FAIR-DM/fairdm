@@ -476,11 +476,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_actions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.account_state"><code class="docutils literal notranslate"><span class="pre">UserAdmin.account_state()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.merge_person_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.merge_person_action()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.generate_claim_link_action()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.send_invitation_action()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.change_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.change_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.dismiss_candidate_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.dismiss_candidate_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_urls"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_urls()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.claim_link_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.claim_link_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.merge_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.merge_view()</span></code></a></li>
 </ul>
 </li>
@@ -573,7 +572,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Inline for an organisation’s sub-organisations.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin" title="fairdm.contrib.contributors.admin.UserAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UserAdmin</span></code></a></p></td>
-<td><p>Admin for people, with import, claim links, merging and duplicate suggestions.</p></td>
+<td><p>Admin for people, with import, invitations, merging and duplicate suggestions.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.OrganizationActionForm" title="fairdm.contrib.contributors.admin.OrganizationActionForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationActionForm</span></code></a></p></td>
 <td><p>Add a new-owner selector to the organisation changelist’s action bar.</p></td>
@@ -929,7 +928,7 @@ has not claimed. A deactivated account no longer counts as claimed.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UserAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: UserAdmin" href="#fairdm.contrib.contributors.admin.UserAdmin" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.auth.admin.UserAdmin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">hijack.contrib.admin.HijackUserAdminMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">import_export.admin.ImportExportModelAdmin</span></code></p>
-<p>Admin for people, with import, claim links, merging and duplicate suggestions.</p>
+<p>Admin for people, with import, invitations, merging and duplicate suggestions.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.base_model">
@@ -1024,7 +1023,7 @@ has not claimed. A deactivated account no longer counts as claimed.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.actions">
 <span class="sig-name descname"><span class="pre">actions</span></span><a class="headerlink" aria-label="Link to this definition: actions" href="#fairdm.contrib.contributors.admin.UserAdmin.actions" title="Link to this definition">¶</a></dt>
-<dd><p>[‘generate_claim_link_action’, ‘merge_person_action’]</p>
+<dd><p>[‘send_invitation_action’, ‘merge_person_action’]</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1056,7 +1055,7 @@ membership grants a role’s rights.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.get_actions">
 <span class="sig-name descname"><span class="pre">get_actions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_actions" href="#fairdm.contrib.contributors.admin.UserAdmin.get_actions" title="Link to this definition">¶</a></dt>
-<dd><p>Drop the merge and claim-link actions for users the views would refuse.</p>
+<dd><p>Drop the merge and invitation actions for users the views would refuse.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1072,9 +1071,12 @@ membership grants a role’s rights.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action">
-<span class="sig-name descname"><span class="pre">generate_claim_link_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: generate_claim_link_action" href="#fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action" title="Link to this definition">¶</a></dt>
-<dd><p>Redirect to the claim-link page for the one selected person.</p>
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action">
+<span class="sig-name descname"><span class="pre">send_invitation_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: send_invitation_action" href="#fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action" title="Link to this definition">¶</a></dt>
+<dd><p>Email each selected unclaimed person a link to answer for their credits.</p>
+<p>Args:
+request: The current request.
+queryset: The selected people.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1098,21 +1100,7 @@ A redirect to the person’s change page.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.get_urls">
 <span class="sig-name descname"><span class="pre">get_urls</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_urls" href="#fairdm.contrib.contributors.admin.UserAdmin.get_urls" title="Link to this definition">¶</a></dt>
-<dd><p>Add the claim-link, merge and dismiss-candidate routes.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.claim_link_view">
-<span class="sig-name descname"><span class="pre">claim_link_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: claim_link_view" href="#fairdm.contrib.contributors.admin.UserAdmin.claim_link_view" title="Link to this definition">¶</a></dt>
-<dd><p>Render the claim link page for a person.</p>
-<p>A claim token is a credential, so the permission check comes first.</p>
-<p>Args:
-request: The current request.
-pk: The person’s primary key.</p>
-<p>Returns:
-The rendered page.</p>
-<p>Raises:
-PermissionDenied: The user may not manage people.</p>
+<dd><p>Add the merge and dismiss-candidate routes.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1474,11 +1462,10 @@ new_owner: The person to become owner.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_actions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.account_state"><code class="docutils literal notranslate"><span class="pre">UserAdmin.account_state()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.merge_person_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.merge_person_action()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.generate_claim_link_action()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action"><code class="docutils literal notranslate"><span class="pre">UserAdmin.send_invitation_action()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.change_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.change_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.dismiss_candidate_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.dismiss_candidate_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_urls"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_urls()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.claim_link_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.claim_link_view()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.merge_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.merge_view()</span></code></a></li>
 </ul>
 </li>

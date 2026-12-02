@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.credited_profile
     :summary:
     ```
+* - {py:obj}`profile_to_take_over <fairdm.contrib.contributors.adapters.profile_to_take_over>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.profile_to_take_over
+    :summary:
+    ```
 ````
 
 ### API
@@ -54,6 +58,13 @@
 :canonical: fairdm.contrib.contributors.adapters.credited_profile
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.credited_profile
+```
+````
+
+````{py:function} profile_to_take_over(request, email)
+:canonical: fairdm.contrib.contributors.adapters.profile_to_take_over
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.profile_to_take_over
 ```
 ````
 

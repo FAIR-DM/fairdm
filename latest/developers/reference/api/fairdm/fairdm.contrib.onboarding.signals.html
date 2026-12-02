@@ -58,7 +58,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.onboarding.urls" href="fairdm.contrib.onboarding.urls.html" />
+    <link rel="next" title="fairdm.contrib.onboarding.joining" href="fairdm.contrib.onboarding.joining.html" />
     <link rel="prev" title="fairdm.contrib.onboarding.models" href="fairdm.contrib.onboarding.models.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -384,6 +384,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.signals.record_how_the_person_joined"><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation"><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -405,6 +406,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.signals.record_how_the_person_joined" title="fairdm.contrib.onboarding.signals.record_how_the_person_joined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code></a></p></td>
 <td><p>Start the new account’s setting up and record the route it joined by.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation" title="fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code></a></p></td>
+<td><p>Mark an invitation answered once its person signs up with the address it went to,
+confirmed.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -423,6 +428,18 @@ sociallogin: The social login, when the person joined with ORCID.
 **kwargs: Other signal arguments.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation">
+<span class="sig-name descname"><span class="pre">record_the_answer_of_an_invitation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: record_the_answer_of_an_invitation" href="#fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation" title="Link to this definition">¶</a></dt>
+<dd><p>Mark an invitation answered once its person signs up with the address it went to,
+confirmed.</p>
+<p>Args:
+sender: The signal sender.
+request: The sign-up request.
+user: The person who signed up.
+**kwargs: Other signal arguments.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -435,8 +452,8 @@ sociallogin: The social login, when the person joined with ORCID.
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.models</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.onboarding.urls.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.urls</span></code></span></span>
+              <a href="fairdm.contrib.onboarding.joining.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.joining</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -452,6 +469,7 @@ sociallogin: The social login, when the person joined with ORCID.
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.signals.record_how_the_person_joined"><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.signals.record_the_answer_of_an_invitation"><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation()</span></code></a></li>
 </ul>
 </li>
 </ul>

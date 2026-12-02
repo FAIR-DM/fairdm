@@ -386,6 +386,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_orcid"><code class="docutils literal notranslate"><span class="pre">claim_via_orcid()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_email"><code class="docutils literal notranslate"><span class="pre">claim_via_email()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.join_profile"><code class="docutils literal notranslate"><span class="pre">join_profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_token"><code class="docutils literal notranslate"><span class="pre">claim_via_token()</span></code></a></li>
 </ul>
 </li>
@@ -412,8 +413,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_email" title="fairdm.contrib.contributors.services.claiming.claim_via_email"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claim_via_email</span></code></a></p></td>
 <td><p>Activate an unclaimed person after email verification.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_token" title="fairdm.contrib.contributors.services.claiming.claim_via_token"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claim_via_token</span></code></a></p></td>
-<td><p>Activate an unclaimed person through a signed claim token.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.claiming.join_profile" title="fairdm.contrib.contributors.services.claiming.join_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">join_profile</span></code></a></p></td>
+<td><p>Attach an unclaimed profile to the account that proved it is theirs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_token" title="fairdm.contrib.contributors.services.claiming.claim_via_token"><code class="xref py py-obj docutils literal notranslate"><span class="pre">claim_via_token</span></code></a></p></td>
+<td><p>Attach the unclaimed person a signed claim token names to the signed-in account.</p></td>
 </tr>
 </tbody>
 </table>
@@ -451,17 +455,37 @@ ClaimingError: The person is already claimed or deactivated.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.claiming.join_profile">
+<span class="sig-name descname"><span class="pre">join_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initiated_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/claiming.html#join_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: join_profile" href="#fairdm.contrib.contributors.services.claiming.join_profile" title="Link to this definition">¶</a></dt>
+<dd><p>Attach an unclaimed profile to the account that proved it is theirs.</p>
+<p>The account survives. The profile’s contributions, identifiers, affiliations and
+email addresses move to it, the profile’s names are kept among the account’s other
+names, and the profile is deleted. The outcome is written to the claiming audit
+log, failures included.</p>
+<p>Args:
+account: The person who holds the login and keeps their record.
+profile: The unclaimed profile that is joined to the account.
+method: The <code class="docutils literal notranslate"><span class="pre">ClaimMethod</span></code> the evidence came by.
+initiated_by: The person who decided the join, when it was not the account.</p>
+<p>Returns:
+The account, now holding the profile’s records.</p>
+<p>Raises:
+ClaimingError: The profile is the account itself, is already claimed or is
+deactivated.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.claiming.claim_via_token">
 <span class="sig-name descname"><span class="pre">claim_via_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token_string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><span class="pre">fairdm.contrib.contributors.models.Person</span></a></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/contributors/services/claiming.html#claim_via_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: claim_via_token" href="#fairdm.contrib.contributors.services.claiming.claim_via_token" title="Link to this definition">¶</a></dt>
-<dd><p>Activate an unclaimed person through a signed claim token.</p>
-<p>This is the simple path, for a user with no conflicting account. Merging two accounts
-is routed to <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> by the claim view. The outcome is written to the
-claiming audit log.</p>
+<dd><p>Attach the unclaimed person a signed claim token names to the signed-in account.</p>
+<p>The account that confirms keeps their record and receives the profile’s
+contributions, through <code class="docutils literal notranslate"><span class="pre">join_profile</span></code>. The outcome is written to the claiming
+audit log.</p>
 <p>Args:
 token_string: The signed token from <code class="docutils literal notranslate"><span class="pre">generate_claim_token</span></code>.
 user: The authenticated person claiming the profile.</p>
 <p>Returns:
-The now-claimed person.</p>
+The account, now holding the profile’s records.</p>
 <p>Raises:
 ClaimingError: The token is tampered, expired or already used, or its person is deactivated.</p>
 </dd></dl>
@@ -496,6 +520,7 @@ ClaimingError: The token is tampered, expired or already used, or its person is 
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_orcid"><code class="docutils literal notranslate"><span class="pre">claim_via_orcid()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_email"><code class="docutils literal notranslate"><span class="pre">claim_via_email()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.join_profile"><code class="docutils literal notranslate"><span class="pre">join_profile()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.claiming.claim_via_token"><code class="docutils literal notranslate"><span class="pre">claim_via_token()</span></code></a></li>
 </ul>
 </li>

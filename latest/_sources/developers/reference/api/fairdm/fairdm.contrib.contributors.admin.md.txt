@@ -773,7 +773,7 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 ````{py:attribute} actions
 :canonical: fairdm.contrib.contributors.admin.UserAdmin.actions
 :value: >
-   ['generate_claim_link_action', 'merge_person_action']
+   ['send_invitation_action', 'merge_person_action']
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.actions
 ```
@@ -836,10 +836,10 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 
 ````
 
-````{py:method} generate_claim_link_action(request, queryset)
-:canonical: fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action
+````{py:method} send_invitation_action(request, queryset)
+:canonical: fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action
 
-```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.generate_claim_link_action
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.send_invitation_action
 ```
 
 ````
@@ -864,14 +864,6 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 :canonical: fairdm.contrib.contributors.admin.UserAdmin.get_urls
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.get_urls
-```
-
-````
-
-````{py:method} claim_link_view(request, pk)
-:canonical: fairdm.contrib.contributors.admin.UserAdmin.claim_link_view
-
-```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.claim_link_view
 ```
 
 ````

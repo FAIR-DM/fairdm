@@ -386,6 +386,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.is_provider"><code class="docutils literal notranslate"><span class="pre">is_provider()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.credited_profile"><code class="docutils literal notranslate"><span class="pre">credited_profile()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="docutils literal notranslate"><span class="pre">profile_to_take_over()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter"><code class="docutils literal notranslate"><span class="pre">AccountAdapter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.new_user"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.new_user()</span></code></a></li>
@@ -444,6 +445,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.adapters.credited_profile" title="fairdm.contrib.contributors.adapters.credited_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">credited_profile</span></code></a></p></td>
 <td><p>Find the profile credited under an email before anyone joined with it.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over" title="fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_to_take_over</span></code></a></p></td>
+<td><p>Find the profile a sign-up with this email takes over.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -468,6 +472,20 @@ True when the login’s provider is <code class="docutils literal notranslate"><
 <p>A profile that is deactivated, claimed or has signed in is never returned, so
 a sign-up cannot take it over.</p>
 <p>Args:
+email: The address entered on the sign-up form.</p>
+<p>Returns:
+The profile, or None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.profile_to_take_over">
+<span class="sig-name descname"><span class="pre">profile_to_take_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: profile_to_take_over" href="#fairdm.contrib.contributors.adapters.profile_to_take_over" title="Link to this definition">¶</a></dt>
+<dd><p>Find the profile a sign-up with this email takes over.</p>
+<p>When the session already holds a verified address, as it does after an invitation,
+only that address takes a profile over, so a visitor cannot change the form’s email
+to take over another profile.</p>
+<p>Args:
+request: The sign-up request.
 email: The address entered on the sign-up form.</p>
 <p>Returns:
 The profile, or None.</p>
@@ -645,6 +663,7 @@ allauth links the account to them.</p>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.is_provider"><code class="docutils literal notranslate"><span class="pre">is_provider()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.credited_profile"><code class="docutils literal notranslate"><span class="pre">credited_profile()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="docutils literal notranslate"><span class="pre">profile_to_take_over()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter"><code class="docutils literal notranslate"><span class="pre">AccountAdapter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.new_user"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.new_user()</span></code></a></li>

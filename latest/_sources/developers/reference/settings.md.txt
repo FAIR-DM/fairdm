@@ -1043,7 +1043,7 @@ These settings configure the Django Control Room dashboard in the administration
 
 - **Type**: `bool`
 - **Default**: `False`
-- **What it does**: When `True`, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person holding a valid claim link can still claim their profile.
+- **What it does**: When `True`, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person who answers an invitation to a credited profile can still sign up, because the invitation confirms the address.
 - **Accepts**: `True` or `False`. The `allow_signup` django-waffle switch must also be on for any signup to open.
 
 ### `LOGIN_REDIRECT_URL`
@@ -1108,7 +1108,7 @@ These settings configure the Django Control Room dashboard in the administration
 
 - **Type**: `int`
 - **Default**: `604800`, which is seven days. FairDM reads it with `getattr`, so the setting is absent unless a portal sets it.
-- **What it does**: How long, in seconds, a claim link works. An older token is refused with "Claim token has expired."
+- **What it does**: How long, in seconds, a claim token works when `claim_via_token` is given one. An older token is refused with "Claim token has expired."
 - **Accepts**: A number of seconds. See [Profile claiming](profile-claiming.md).
 
 ### `CLAIM_TOKEN_SALT`
@@ -1116,7 +1116,7 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `str`
 - **Default**: `"fairdm.contributor.claim"`. FairDM reads it with `getattr`, so the setting is absent unless a portal sets it.
 - **What it does**: The salt that signs claim tokens. A different salt makes every token issued under the old one invalid.
-- **Accepts**: Any string. Changing it in production invalidates the claim links already sent.
+- **Accepts**: Any string. Changing it in production invalidates the tokens already issued.
 
 ### `FAIRDM_PROFILE_FORMS`
 

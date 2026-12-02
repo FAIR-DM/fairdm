@@ -589,7 +589,7 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.apps.html#fairdm.contrib.contributors.apps.ContributorsConfig.ready">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Connect the receivers for claiming, the shipped portal roles and the weekly refresh."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.account.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">email_confirmed</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.account.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">email_confirmed</span><span class="p">,</span> <span class="n">user_signed_up</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.socialaccount.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
             <span class="n">social_account_added</span><span class="p">,</span>
             <span class="n">social_account_removed</span><span class="p">,</span>
@@ -603,12 +603,16 @@ window.runMermaid = runMermaid;</script>
             <span class="n">seed_refresh_task</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">claim_verified_sign_up</span><span class="p">,</span>
             <span class="n">handle_email_confirmed</span><span class="p">,</span>
             <span class="n">link_orcid_on_connect</span><span class="p">,</span>
             <span class="n">unlink_orcid_on_disconnect</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="n">email_confirmed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">handle_email_confirmed</span><span class="p">)</span>
+        <span class="n">user_signed_up</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">claim_verified_sign_up</span><span class="p">,</span> <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.claim_verified_sign_up"</span>
+        <span class="p">)</span>
         <span class="n">social_account_added</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
             <span class="n">link_orcid_on_connect</span><span class="p">,</span> <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.link_orcid_on_connect"</span>
         <span class="p">)</span>
