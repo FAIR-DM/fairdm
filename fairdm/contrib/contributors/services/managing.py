@@ -14,6 +14,7 @@ from .affiliating import Affiliating
 Type = Affiliation.MembershipType
 Evidence = OrganizationRequest.Evidence
 Status = OrganizationRequest.Status
+GoesTo = OrganizationRequest.GoesTo
 
 
 class ManagingRefused(Exception):
@@ -260,19 +261,17 @@ class Managing:
         """
         return affiliation.end_date is None and affiliation.type in kinds
 
-    def awaits_managers(self, request):
-        """Say whether the request waits for the organization's managers to decide.
+    def awaits(self, request, decider):
+        """Say whether the request waits for the given decider.
 
         Args:
             request: The request.
+            decider: Who must be deciding it, from ``OrganizationRequest.GoesTo``.
 
         Returns:
-            True when it is pending and goes to the managers.
+            True when it is pending and goes to the decider.
         """
-        return (
-            request.status == Status.PENDING
-            and request.goes_to == OrganizationRequest.GoesTo.MANAGERS
-        )
+        return request.status == Status.PENDING and request.goes_to == decider
 
     def refuse_unless(self, allowed, message):
         """Refuse with the message unless the condition holds.
@@ -324,7 +323,7 @@ class Managing:
             )
             row.delete()
 
-    def approve_request(self, request):
+    def approve_request(self, request, decider=GoesTo.MANAGERS):
         """Approve a request to manage the organization.
 
         The person becomes the owner when the organization has no current owner and an
@@ -332,17 +331,19 @@ class Managing:
         raised, never duplicated.
 
         Args:
-            request: A waiting request that goes to the organization's managers.
+            request: A waiting request that goes to the decider.
+            decider: Who is deciding it, from ``OrganizationRequest.GoesTo``: the
+                organization's managers, or the community.
 
         Returns:
             The request, now approved and recorded as decided by the acting person.
 
         Raises:
-            ManagingRefused: The request is not waiting for the managers, or may not be
+            ManagingRefused: The request is not waiting for the decider, or may not be
                 decided by the acting person.
         """
         with self.changing(request) as row:
-            self.refuse_unless(self.awaits_managers(row), _("That request is decided."))
+            self.refuse_unless(self.awaits(row, decider), _("That request is decided."))
             owned = self.organization.affiliations.owners().exists()
             self.raise_affiliation(row.person, Type.ADMIN if owned else Type.OWNER)
             row.status = Status.APPROVED
@@ -351,22 +352,24 @@ class Managing:
             row.save()
         return row
 
-    def decline_request(self, request, note=""):
+    def decline_request(self, request, note="", decider=GoesTo.MANAGERS):
         """Decline a request to manage the organization.
 
         Args:
-            request: A waiting request that goes to the organization's managers.
+            request: A waiting request that goes to the decider.
             note: What the acting person adds for the requester.
+            decider: Who is deciding it, from ``OrganizationRequest.GoesTo``: the
+                organization's managers, or the community.
 
         Returns:
             The request, now declined and recorded as decided by the acting person.
 
         Raises:
-            ManagingRefused: The request is not waiting for the managers, or may not be
+            ManagingRefused: The request is not waiting for the decider, or may not be
                 decided by the acting person.
         """
         with self.changing(request) as row:
-            self.refuse_unless(self.awaits_managers(row), _("That request is decided."))
+            self.refuse_unless(self.awaits(row, decider), _("That request is decided."))
             row.status = Status.DECLINED
             row.decided_by = self.by
             row.decided = timezone.now()

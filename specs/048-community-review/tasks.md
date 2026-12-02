@@ -56,10 +56,10 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 4
 
-- [ ] T007 [US2] Tests in `test_managing.py` for the decider: a community request approved as owner
+- [x] T007 [US2] Tests in `test_managing.py` for the decider: a community request approved as owner
   and as administrator, declined, a request waiting for the managers refused when decided as the
   community and the reverse; in `test_reviewing.py` for `decide_request`.
-- [ ] T008 [US2] `Managing.approve_request` and `decline_request` with a decider, and
+- [x] T008 [US2] `Managing.approve_request` and `decline_request` with a decider, and
   `Reviewing.decide_request`.
 
 ### Group 5

@@ -9,10 +9,15 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import ClaimMethod, Organization
+from fairdm.contrib.contributors.models import (
+    ClaimMethod,
+    Organization,
+    OrganizationRequest,
+)
 from fairdm.contrib.contributors.services.affiliating import Affiliating
 from fairdm.contrib.contributors.services.claiming import join_profile
 from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
 from fairdm.contrib.identity.models import Identity
 
 from .joining import credits_of
@@ -205,6 +210,33 @@ class Reviewing:
                 transaction.on_commit(lambda: self.notify(locked, reason), robust=True)
         if refusal:
             raise ReviewRefused(refusal)
+
+    def decide_request(self, request, approve):
+        """Decide a request to manage an organization that goes to the community.
+
+        Approving makes the person the owner of an organization with no owner and an
+        administrator of one with an owner. Declining grants nothing and gives no
+        reason. Either way the decision records who decided and when.
+
+        Args:
+            request: The `OrganizationRequest` to decide.
+            approve: True to approve it, False to decline it.
+
+        Returns:
+            The request, now decided.
+
+        Raises:
+            ReviewRefused: The request is decided already or goes to the
+                organization's managers. Nothing is changed.
+        """
+        managing = Managing(request.organization, self.by)
+        decider = OrganizationRequest.GoesTo.COMMUNITY
+        try:
+            if approve:
+                return managing.approve_request(request, decider=decider)
+            return managing.decline_request(request, decider=decider)
+        except ManagingRefused as error:
+            raise ReviewRefused(str(error)) from error
 
     def notify(self, claim, reason):
         """Email the claimant what was decided about their claim.

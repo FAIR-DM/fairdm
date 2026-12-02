@@ -22,6 +22,12 @@ Each list is a method on the model's manager, oldest first: `ProfileClaimManager
 
 Each decision locks the claim, re-reads its status inside the lock and saves only the decision fields, so a second decision changes nothing. The claimant is emailed once the decision is committed, and a mail failure is logged and never undoes the decision. `ReviewRefused` is raised, after the transaction is left, when the claim was already decided or the profile cannot be joined any more. Both decision methods act on a re-read of the row, so a caller that needs the new status fetches the claim again.
 
+## Deciding a request to manage an organization
+
+`Reviewing(by).decide_request(request, approve)` decides a request to manage an organization that goes to the community. It calls `Managing(request.organization, by).approve_request` or `decline_request` with `decider=OrganizationRequest.GoesTo.COMMUNITY`, so the same standing rules apply: the person becomes the owner of an organization with no owner and an administrator of one with an owner, an existing affiliation is raised and not duplicated, and a decline grants nothing and gives no reason. The request records who decided it and when, and the request is returned.
+
+`ReviewRefused` is raised, with `ManagingRefused`'s sentence, when the request goes to the organization's managers or was decided already, and nothing changes. See [Managing](managing.md) for the `decider` parameter.
+
 ## Claims on the page
 
 `ReviewRequestsView.handlers` maps each posted `action` to the view method that carries it out, and the post takes the row's `pk` from the form. `approve-claim` calls `Reviewing(request.user).approve_claim` and `decline-claim` calls `decline_claim` with the `reason` field of `DeclineForm` (`fairdm.contrib.onboarding.review_forms`), which is optional and emailed to the claimant. The claim is fetched with no filter on its status, so a claim decided in the meantime reaches the service, which refuses it with a sentence the page shows as an error.
