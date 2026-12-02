@@ -333,6 +333,46 @@ class TestThroughManaging:
         return BeautifulSoup(html, "html.parser").select("button[name=action]")
 
 
+class TestPeoplePageCards:
+    def test_the_waiting_card_offers_an_answer_for_each_waiting_person_and_request(
+        self, client, organization, owner
+    ):
+        waiting = join(organization, Type.PENDING)
+        asking = OrganizationRequestFactory(organization=organization)
+
+        page = soup_of(signed_in(client, owner).get(people_url(organization)))
+
+        def posted(action, field):
+            button = page.select_one(f"#waiting button[name=action][value={action}]")
+            assert button, action
+            return button.find_parent("form").select_one(f"input[name={field}]")
+
+        assert posted("list-join", "aff")["value"] == str(waiting.pk)
+        assert posted("decline-join", "aff")["value"] == str(waiting.pk)
+        assert posted("approve-manage", "req")["value"] == str(asking.pk)
+        assert posted("decline-manage", "req")["value"] == str(asking.pk)
+
+    def test_with_nobody_waiting_there_is_no_waiting_card(
+        self, client, organization, owner
+    ):
+        page = soup_of(signed_in(client, owner).get(people_url(organization)))
+
+        assert not page.select("#waiting")
+
+    def test_each_member_has_a_button_that_removes_them(
+        self, client, organization, owner
+    ):
+        member = join(organization, Type.MEMBER)
+
+        page = soup_of(signed_in(client, owner).get(people_url(organization)))
+
+        button = page.select_one("#members button[name=action][value=remove]")
+        assert button
+        assert button.find_parent("form").select_one("input[name=aff]")["value"] == (
+            str(member.pk)
+        )
+
+
 class TestOverviewLink:
     def test_a_manager_sees_the_manage_members_item_as_a_link_to_the_page(
         self, client, organization, owner
@@ -482,6 +522,35 @@ class TestManagePage:
 
         assert set(response.context["requests"]) == {waiting, decided}
 
+    def test_the_page_draws_each_organization_and_request_with_what_waits(
+        self, client, person, example
+    ):
+        join(example, Type.OWNER, person)
+        AffiliationFactory(organization=example, type=Type.PENDING)
+        ended = OrganizationFactory()
+        join(ended, Type.OWNER, person, end_date="2019")
+        asked = OrganizationRequestFactory(person=person)
+
+        page = soup_of(signed_in(client, person).get(reverse(MANAGE_URL)))
+
+        links = [a["href"] for a in page.select("#managed a.ob-row__name")]
+        assert links == [people_url(example)]
+        assert page.select_one("#managed strong").get_text().strip().startswith("1")
+        assert len(page.select("#requests .ob-row__name")) == 1
+        assert page.select_one("#requests .ob-row__name").get_text().strip() == (
+            asked.organization.name
+        )
+        assert page.select_one("#find input[name=aq]")
+
+    def test_a_person_who_manages_nothing_and_asked_nothing_sees_neither_card(
+        self, client, person
+    ):
+        page = soup_of(signed_in(client, person).get(reverse(MANAGE_URL)))
+
+        assert not page.select("#managed")
+        assert not page.select("#requests")
+        assert page.select_one("#find input[name=aq]")
+
     def test_the_results_stage_answers_with_the_results_alone(
         self, client, person, ror_says
     ):
@@ -592,6 +661,38 @@ class TestTakeControl:
         assert response.status_code == 200
         assert response.context["route"].kind == "domain"
         assert response.context["route"].email == "me@example.org"
+
+    @pytest.mark.parametrize("route", ["domain", "managers", "community"])
+    def test_the_page_draws_a_posting_form_for_its_route(
+        self, client, person, example, route
+    ):
+        if route == "domain":
+            confirm(person, "me@example.org")
+        elif route == "managers":
+            join(example, Type.OWNER)
+
+        page = soup_of(signed_in(client, person).get(take_control_url(example)))
+
+        form = page.select_one("form[method=post]:has(input[name=position])")
+        assert form
+        assert form.select_one("input[name=csrfmiddlewaretoken]")
+        assert bool(form.select("textarea[name=note]")) is (route != "domain")
+
+    def test_a_pending_request_replaces_the_form(self, client, person, example):
+        join(example, Type.OWNER)
+        signed_in(client, person)
+        self.go(client, example)
+
+        page = soup_of(client.get(take_control_url(example)))
+
+        assert not page.select("input[name=position]")
+
+    def test_a_manager_is_not_offered_the_form(self, client, person, example):
+        join(example, Type.ADMIN, person)
+
+        page = soup_of(signed_in(client, person).get(take_control_url(example)))
+
+        assert not page.select("input[name=position]")
 
     def test_an_email_at_the_domain_makes_the_person_owner_at_once(
         self, client, person, example
@@ -739,6 +840,14 @@ class TestNewOrganizationPage:
         assert soup_of(response).select_one("input[name=name]")["value"] == (
             "Open Water Lab"
         )
+
+    def test_the_form_posts_with_its_token_and_can_be_cancelled(self, client, person):
+        page = soup_of(signed_in(client, person).get(new_url()))
+
+        form = page.select_one("form[method=post]:has(input[name=name])")
+        assert form
+        assert form.select_one("input[name=csrfmiddlewaretoken]")
+        assert form.select_one(f"a[href='{reverse(MANAGE_URL)}']")
 
     def test_the_parent_picker_answers_with_rows_that_choose_a_parent(
         self, client, person, ror_says
