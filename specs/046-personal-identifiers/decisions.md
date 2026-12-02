@@ -98,3 +98,36 @@ allauth settings that already exist, so there is no developer story.
 `UserIdentifierForm` on `main` is a model form over the person collection and no view uses it. It
 would offer the ORCID iD as a typed type, which this feature forbids. Whether the build adapts it or
 replaces it is the plan's call. The behaviour required is FR-010 to FR-014.
+
+## D12: The ways to sign in and the emails are `c-list` rows, not `c-contributor.row`
+
+`c-contributor.row` draws a contributor's avatar and name. A sign-in method and an email address are
+not contributors, so Your identity draws them with `c-list` and a small Cotton component for the
+row's name, meta line and action. The prototype's `ob-row` is not ported.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D13: One rule says which organizations an email address is at
+
+`Affiliating.has_confirmed_email_at` compares an address's host with an organization's domains.
+Your identity needs the same comparison for each address it lists. The comparison moves into one method,
+`Organization.has_email_at(address)`, and `has_confirmed_email_at` calls it, so the two cannot
+drift apart. Specification 045's behaviour does not change.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D14: Reaching the step again
+
+The step honours `?next=confirm` and `?next=profile` as every step does. A person who has finished
+setting up and saves the step returns to their editing page, as the where-you-work step does.
+
+**ADR:** none — local to this feature, nothing downstream inherits it
+
+## D15: Linking an iD an unclaimed profile holds leaves the person's own iD alone
+
+D2 leaves the iD on the unclaimed profile, so it cannot also go on the person's. The account is
+linked, and an unproved ORCID iD of a different value the person's profile already holds is left as
+it is until "Is this you?" resolves the unclaimed profile. The step shows the iD as not linked,
+since the profile does not hold the linked account's iD (FR-008).
+
+**ADR:** none — local to this feature, nothing downstream inherits it
