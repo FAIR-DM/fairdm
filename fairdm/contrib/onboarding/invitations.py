@@ -107,7 +107,7 @@ def masked(email):
     Returns:
         The address with all but the first letter of its name replaced by dots.
     """
-    name, _, domain = email.partition("@")
+    name, domain = email.partition("@")[::2]
     return f"{name[:1]}…@{domain}"
 
 

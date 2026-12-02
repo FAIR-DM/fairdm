@@ -60,6 +60,24 @@ class TestClaimVerifiedSignUp:
         unclaimed_person_with_email.refresh_from_db()
         assert unclaimed_person_with_email.is_claimed is False
 
+    def test_a_verified_address_that_is_not_the_profiles_own_claims_nothing(
+        self, unclaimed_person_with_email, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        EmailAddress.objects.create(
+            user=unclaimed_person_with_email,
+            email="someone.else@example.org",
+            verified=True,
+            primary=True,
+        )
+
+        user_signed_up.send(
+            sender=Person, request=None, user=unclaimed_person_with_email
+        )
+
+        unclaimed_person_with_email.refresh_from_db()
+        assert unclaimed_person_with_email.is_claimed is False
+
 
 class TestHandleEmailConfirmed:
     def test_confirming_an_unclaimed_persons_email_claims_them(
