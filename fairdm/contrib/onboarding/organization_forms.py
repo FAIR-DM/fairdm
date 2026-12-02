@@ -1,6 +1,5 @@
 """The forms of the pages that manage an organization."""
 
-from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
@@ -46,7 +45,12 @@ class TakeControlForm(forms.Form):
         label=_("Anything that helps them decide"),
         required=False,
         help_text=_("For example, a staff page that lists you."),
-        widget=forms.Textarea(attrs={"rows": 3}),
+        widget=forms.Textarea(
+            attrs={
+                "rows": 3,
+                "placeholder": _("For example, a staff page that lists you"),
+            }
+        ),
     )
 
     def __init__(self, *args, route, **kwargs):
@@ -55,7 +59,12 @@ class TakeControlForm(forms.Form):
             del self.fields["note"]
         self.helper = FormHelper()
         self.helper.form_tag = False
-        self.helper.layout = Layout(*[Field(name) for name in self.fields])
+        self.helper.layout = Layout(
+            *[
+                Field(name, wrapper_class="ob-quiet" if name == "note" else "")
+                for name in self.fields
+            ]
+        )
 
 
 class NewOrganizationForm(forms.Form):
@@ -78,7 +87,6 @@ class NewOrganizationForm(forms.Form):
     name = forms.CharField(
         label=_("Name"),
         max_length=255,
-        help_text=_("As it should be shown in the portal and in publications."),
     )
     parent = forms.CharField(
         label=_("Part of"),
@@ -93,25 +101,21 @@ class NewOrganizationForm(forms.Form):
         label=_("Kind"),
         choices=OrganizationType.choices,
         initial=OrganizationType.OTHER,
-        help_text=_("The kind of organization it is."),
     )
     city = forms.CharField(
         label=_("City"),
         max_length=255,
         required=False,
-        help_text=_("Where it is based."),
     )
     website = forms.URLField(
         label=_("Website"),
         required=False,
         assume_scheme="https",
-        help_text=_("Its web address."),
-        widget=forms.TextInput(attrs={"placeholder": "example.org"}),
+        widget=forms.TextInput(attrs={"placeholder": "https://"}),
     )
     profile = forms.CharField(
         label=_("About it"),
         required=False,
-        help_text=_("What it does, in a few sentences."),
         widget=forms.Textarea(attrs={"rows": 3}),
     )
 
@@ -124,7 +128,7 @@ class NewOrganizationForm(forms.Form):
             Field("name"),
             Field("parent", template="onboarding/organizations/parent_field.html"),
             Div(Field("type"), Field("city"), css_class="ob-grid-2"),
-            PrependedText("website", "https://"),
+            Field("website"),
             Field("profile"),
         )
 
@@ -140,7 +144,7 @@ class NewOrganizationForm(forms.Form):
         name = self.cleaned_data["name"].strip()
         if Organization.objects.filter(name__iexact=name).exists():
             raise ValidationError(
-                _("The portal already holds an organization called %(name)s."),
+                _("The portal already holds an organisation called %(name)s."),
                 code="held",
                 params={"name": name},
             )

@@ -13,6 +13,7 @@ from demo.seed.organization_management import (
     GFZ,
     MANAGED,
     OWNED,
+    PEOPLE,
 )
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -89,6 +90,16 @@ class TestSeedOrganizationManagement:
             ALPINE: OrganizationRequest.Status.PENDING,
             COASTAL: OrganizationRequest.Status.DECLINED,
         }
+
+    def test_its_people_have_a_name_and_a_claimed_account(self):
+        seed()
+
+        people = Person.objects.filter(email__endswith=".seed@example.org")
+        assert people.count() == len(PEOPLE)
+        for person in people:
+            assert person.name == person.get_full_name()
+            assert person.name
+            assert person.can_sign_in
 
     def test_run_twice_it_leaves_the_same_counts(self):
         seed()

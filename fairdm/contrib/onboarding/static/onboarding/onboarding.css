@@ -97,3 +97,19 @@ fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-tasks li { display: flex; gap: .75rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px solid var(--color-base-300); }
 .ob-tasks li:last-child { border-bottom: 0; }
 .ob-tick { width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 2px solid var(--color-base-300); display: grid; place-items: center; flex: none; font-size: .8rem; }
+/* The forms of the organization pages keep the prototype's label size, weight and gaps over the form pack's defaults; a quiet field leaves out its help line. */
+form.ob-stack > .fieldset, form.ob-stack .ob-grid-2 > .fieldset { display: flex; flex-direction: column; gap: .3rem; padding: 0; }
+form.ob-stack .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
+form.ob-stack .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
+form.ob-stack .ob-quiet > .label { display: none; }
+.ob-field { display: flex; flex-direction: column; gap: .3rem; }
+.ob-field > label { font-weight: 600; font-size: .95rem; }
+/* The organization search: nothing shows until a name is typed, then a bordered card for each result. */
+#contrib-affiliation-results:not(:has(*)) { display: none; }
+.ob-results { display: flex; flex-direction: column; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.ob-results__heading { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin: .5rem 0 .1rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
+.ob-result { display: flex; gap: .75rem; align-items: center; width: 100%; text-align: start; padding: .6rem .7rem; border-radius: .5rem; border: 1px solid var(--color-base-300); background: var(--color-base-100); cursor: pointer; color: inherit; text-decoration: none; min-height: 2.75rem; }
+.ob-result:hover, .ob-result:focus-visible { border-color: var(--color-primary); }
+.ob-result__main { flex: 1; min-width: 0; }
+.ob-result__name { font-weight: 600; display: block; }
+.ob-result__meta { font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); display: block; }

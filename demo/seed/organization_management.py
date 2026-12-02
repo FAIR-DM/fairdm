@@ -89,7 +89,13 @@ class OrganizationManagementSeed:
         regular = example_accounts()["regular.user"]
         self.remove(regular)
         people = {
-            key: PersonFactory(email=address(key), first_name=first, last_name=last)
+            key: PersonFactory(
+                email=address(key),
+                first_name=first,
+                last_name=last,
+                name=f"{first} {last}",
+                is_claimed=True,
+            )
             for key, (first, last) in PEOPLE.items()
         }
 
