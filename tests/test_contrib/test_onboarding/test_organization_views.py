@@ -1,4 +1,4 @@
-"""Tests for the views that manage an organization, requested through the test client."""
+"""Tests for the views that manage an organization, through the test client."""
 
 from unittest import mock
 

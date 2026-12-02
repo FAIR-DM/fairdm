@@ -65,7 +65,7 @@ class OrganizationPeopleView(
         return super().dispatch(request, *args, **kwargs)
 
     def test_func(self):
-        """Allow whoever may edit the organization: its managers and community managers."""
+        """Allow whoever may edit the organization: managers and community managers."""
         return self.organization.is_editable_by(self.request.user)
 
     def get_page_title(self):
@@ -97,7 +97,7 @@ class OrganizationPeopleView(
         ]
 
     def get_context_data(self, **kwargs):
-        """Add who waits, who manages, who is listed and whether to offer the hand-over."""
+        """Add who waits, who manages, who is listed and the hand-over offer."""
         context = super().get_context_data(**kwargs)
         user = self.request.user
         affiliations = self.organization.affiliations
