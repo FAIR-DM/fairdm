@@ -91,6 +91,7 @@ Projects, datasets, samples and measurements share these screens.
 - [People](community/people.md)
 - [Organizations](community/organizations.md)
 - [Portal Team](community/team.md)
+- [Reviewing requests as a community manager](community/review-requests.md)
 
 ## Working with a script
 
@@ -213,6 +214,7 @@ contributors/change-the-organization-a-person-is-credited-from
 community/people
 community/organizations
 community/team
+community/review-requests
 ```
 
 ```{toctree}

@@ -52,6 +52,27 @@ The context's `answers` is `Invitation.objects.waiting()`. Each row is drawn by 
 
 The context's `requests` is the queryset `OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.COMMUNITY)`. Each row is drawn by `c-onboarding.person-row` with the person, the organization, the position and the note, and a `data-evidence` marker that reads `email` when the person gave an address at the organization's domains and `none` when they gave only their word.
 
+## Withholding a name
+
+`Withholding(person)` in `fairdm.contrib.contributors.services.withholding` moves a profile's name and personal details into a `WithheldProfile` and leaves the profile with the placeholder name `WITHHELD_NAME`, "Name withheld". `Reviewing.withhold` calls `Withholding(profile).withhold(by)` and the rest of the flow does not touch it. The models are described in [Contributor models](contributor-models.md#withheldprofile).
+
+The profile keeps its row, its credits, its email and its affiliations, so records still list a contributor. Every reader of the name, whether a page, a list, a search, a citation, the API or a metadata export, gives the placeholder, because the name is gone from the row they read. `join_profile` and `merge_persons` refuse a withheld profile, so the kept details are never merged away, and duplicate detection leaves it out. `Withholding(person).restore()` gives the details back, and is refused when an identifier's value is now held by another profile. The review page offers no restore.
+
+## The whole flow
+
+1. A person sets up a profile and chooses a profile that matches only by name. `ProfilesStepView` stores a `ProfileClaim` (see [Onboarding steps](onboarding-steps.md)).
+2. A person asks to manage an organization with no manager. `Managing.take_control` stores an `OrganizationRequest` that goes to the community. See [Managing](managing.md).
+3. A person answers an invitation with "it isn't me" or "don't list me". The answer is stored on the `Invitation`.
+4. A community manager opens `ReviewRequestsView`, which lists the three kinds from the manager methods above.
+5. Each button posts an `action` and the row's `pk`. `ReviewRequestsView.handlers` maps it to a `Reviewing` method. The method locks the row, checks it still waits, changes what it changes and records `decided_by` or `reviewed_by`.
+6. The page redirects and the item leaves its list. A refusal is shown as an error and nothing changes.
+
+The only email sent is the claimant's outcome of a claim. A request, an objection and a "not me" answer send none. A community manager cannot decide their own request: `Managing.changing` refuses the row of the acting person with "You cannot change your own standing."
+
+## Development data
+
+`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development and signs in as `community-manager.user@example.com` with the shared development password. Running it again replaces only what it made. See [Development accounts](development-accounts.md).
+
 ## Claims on the page
 
 `ReviewRequestsView.handlers` maps each posted `action` to the view method that carries it out, and the post takes the row's `pk` from the form. `approve-claim` calls `Reviewing(request.user).approve_claim` and `decline-claim` calls `decline_claim` with the `reason` field of `DeclineForm` (`fairdm.contrib.onboarding.review_forms`), which is optional and emailed to the claimant. The claim is fetched with no filter on its status, so a claim decided in the meantime reaches the service, which refuses it with a sentence the page shows as an error.

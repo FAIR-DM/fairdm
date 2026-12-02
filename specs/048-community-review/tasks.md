@@ -101,5 +101,5 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 - [x] T015 Development data: the command `seed_review_requests` with its test, built through the
   factories, so the page opens with every state (the claimant's domain address a verified
   `EmailAddress`).
-- [ ] T016 Documentation: the users' guide section, the developers' reference page, and the line in
+- [x] T016 Documentation: the users' guide section, the developers' reference page, and the line in
   `onboarding-steps.md` that tells readers to decide a claim in the admin.
