@@ -120,6 +120,10 @@ After this feature:
   linked or added anything. Skipping records it as skipped, as specification 044 sets out. The home
   page's list keeps linking an ORCID iD as left until one is linked. Recorded in `decisions.md` D9.
 
+- Q: What happens when a person who has an ORCID account linked connects a second one with another
+  iD? → A: Connecting it is refused with a message, and nothing changes. Recorded in
+  `decisions.md` D16.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A person links their ORCID iD (Priority: P1)

@@ -131,3 +131,13 @@ it is until "Is this you?" resolves the unclaimed profile. The step shows the iD
 since the profile does not hold the linked account's iD (FR-008).
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D16: A second ORCID account of another iD is refused
+
+A person can reach the connect again from the connections page while an ORCID account is linked.
+A second account with a different iD would leave two proofs and no rule for which the profile
+holds. Connecting it is refused with a message, and the person unlinks the first on the
+connections page. The same iD again is allowed and links nothing new. Spec.md carries this as a
+clarification.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

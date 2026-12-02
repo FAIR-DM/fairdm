@@ -23,9 +23,16 @@ public name, no test of text content or design preferences, translatable strings
   and `unlink_orcid`, the adapter's connect guard in `test_adapters.py` with the `orcid` provider,
   and the receivers in `test_signals.py`, as plan.md "Tests" lists them. They fail because the code
   does not exist.
+  The adapter tests drive allauth's real `complete_login` with a `SocialLogin` of provider `orcid`
+  and state `process=connect` on a request with a signed-in person, and assert the account's user,
+  the unclaimed holder still unclaimed with its iD, the response's redirect and, for a claimed
+  holder, the refusal. More tests: a person whose ORCID account is already connected links again
+  and the iD goes on the profile; a second ORCID account of another iD is refused (D16); the
+  sign-in of an unclaimed profile still claims it with the receivers connected; `normalise`
+  refuses non-ASCII digits and a trailing newline.
 - [ ] T002 [US1] `RESEARCHER_ID` and `PERSON_IDENTIFIER_TYPES` in
   `fairdm/core/vocabularies.py`, and `fairdm/contrib/contributors/services/identifying.py` with
-  `Identifying`, `normalise`, `holder_of` and `FORMATS`.
+  `Identifying` with its `FORMATS`, `normalise` and `holder_of` as members.
 - [ ] T003 [US1] The guard in `SocialAccountAdapter.pre_social_login` and the two receivers in
   `fairdm/contrib/contributors/signals.py`, connected in `ready()`. The tests go green.
 - [ ] T013 [US1] Documentation: a developer reference page for `Identifying` and the
@@ -37,11 +44,15 @@ public name, no test of text content or design preferences, translatable strings
   linked and no-application states, skip, continue, return with `?next=`), `STEPS` numbering in
   `test_models.py`, the home list's ORCID part, the confirm step's ORCID row, and the panel in
   `test_templates.py`. They fail because the code does not exist.
+  The panel's not-linked sign-in submits to the ORCID login address with `process=connect` and
+  `next` the page's own path.
 - [ ] T005 [US1] The `identifiers` step in `STEPS`, `Onboarding.status_for`, `IdentityContext`,
   `IdentifiersStepView` with its URL, and the confirm step's context.
 - [ ] T006 [US1] The ORCID panel component, `welcome/identifiers.html` with the ORCID section,
   the `.ob-orcid`, `.ob-why--plain` and `.ob-actions--end` rules, the home list's line on why and
-  the confirm step's ORCID iD row. Step numbers in the existing tests are updated. The tests go
+  the confirm step's ORCID iD row. The nine existing tests whose step numbers or listed parts change are each edited to the new
+  expected value, none loosened: the step-number and total assertions in `test_views.py` and
+  `test_models.py`, and the dashboard's counts. The tests go
   green.
 - [ ] T014 [US1] Documentation: the new step in `docs/developers/reference/onboarding-steps.md`
   and linking an ORCID iD in `docs/users/set-up-your-profile.md`.
@@ -53,6 +64,7 @@ public name, no test of text content or design preferences, translatable strings
 - [ ] T007 [US2] Tests: `test_forms.py` for `IdentifierForm` and its formset (every refusal in
   FR-012, formats and case in FR-013, the starting empty row, the add limit) and
   `save_other_identifiers` in `test_identifying.py`. They fail because the code does not exist.
+  A row posted with the ORCID iD type is refused and nothing is saved.
 - [ ] T008 [US2] `IdentifierForm`, `BaseIdentifierFormSet`, `IdentifierFormSet`,
   `identifier_formset` and `Identifying.save_other_identifiers`. The tests go green.
 
@@ -76,8 +88,9 @@ public name, no test of text content or design preferences, translatable strings
   confirmed and the organizations the domain shows, post saves the rows, acts only on the signed-in
   person), `Organization.has_email_at`, and the menu entry. They fail because the code does not
   exist.
+  Two addresses and one organization read the organization's domains once.
 - [ ] T012 [US3] `Organization.has_email_at` with `has_confirmed_email_at` calling it,
-  `IdentityView` with its URL, the `identity_row` component, `identity/identity.html`, and
+  `IdentityView` with its URL, the rows drawn with `c-list.row`, `identity/identity.html`, and
   `menus.py`. The tests go green.
 
 - [ ] T016 [US3] Documentation: `docs/users/your-identity.md` and how other sign-in providers
