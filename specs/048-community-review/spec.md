@@ -191,9 +191,9 @@ them, and that the credit is still there.
 - A visitor who is not signed in opens the page's address: they are sent to sign in first.
 - Two community managers decide the same item: the first decision stands, the second is told it is
   already decided, and nothing changes.
-- The existing merge service joins any two people without checking the discarded profile is
-  unclaimed: this feature checks it before joining, so a profile somebody can sign in to is never folded into
-  another account.
+- Joining a claim is refused when the profile has been claimed another way, deactivated or removed
+  since the claim was made: the join service checks this under a lock at the moment of joining, so a
+  profile somebody can sign in to is never folded into another account.
 - An empty value on the page (no ORCID iD, no organizations, no comment, no position) shows an em
   dash or is left out, never "None".
 
@@ -212,9 +212,10 @@ them, and that the credit is still there.
   built for "Is this you?", and the claimant's comment. (US1)
 - **FR-004**: Each claim MUST show, as evidence and never as a decision, every confirmed email of
   the claimant's at the domain of an organization the profile is credited at. (US1)
-- **FR-005**: Joining a claim MUST move the profile into the claimant's through the existing merge
-  service, and MUST refuse when somebody can sign in to the profile or the profile no longer
-  exists. (US1)
+- **FR-005**: Joining a claim MUST move the profile into the claimant's through the service that
+  already joins a credited profile to an account, which refuses when somebody can sign in to the
+  profile, when it is deactivated or when it no longer exists, and records the join in the claiming
+  log. (US1)
 - **FR-006**: Declining a claim MUST record the decline with an optional reason and leave the
   profile unchanged. (US1)
 - **FR-007**: Every decided claim MUST record who decided it and when, and the claimant MUST be
@@ -241,7 +242,8 @@ them, and that the credit is still there.
   person's claim that an unclaimed profile is theirs. This feature reads the name-only ones waiting
   for review and records the decision, who made it, when and the reason.
 - **Organization request** (from https://github.com/FAIR-DM/fairdm/issues/787): a request to manage
-  an organization's page. This feature decides the ones that go to a community manager.
+  an organization's page. This feature decides the ones that go to a community manager, which the
+  organization's own managers cannot decide.
 - **Invitation** (from https://github.com/FAIR-DM/fairdm/issues/791): an invitation to a credited
   profile and its answer. This feature records that an answer was reviewed and by whom.
 - **Person** (existing): gains a way to say its name is withheld at the person's request.

@@ -72,10 +72,11 @@ holds no right to open a private record. The review page follows the same rule.
 
 ## D10. Joining refuses a profile somebody can sign in to
 
-`merge_persons` (`fairdm/contrib/contributors/services/merge.py`) folds any person into any other
-without checking the discarded one is unclaimed. Between a claim and its review, the profile may be
-claimed by ORCID iD or email. Joining it then would fold one account into another, so the join
-refuses and only a decline is left.
+`join_profile` (`fairdm/contrib/contributors/services/claiming.py`) is the service that joins a
+credited profile to an account. It locks the profile and refuses one that is claimed, deactivated or
+gone, and writes the outcome to the claiming log, failures included. Between a claim and its review
+the profile may be claimed by ORCID iD or email, so the page joins through it and the join refuses
+then, leaving only a decline. The page adds no check of its own.
 
 ## D11. A second decision on the same item changes nothing
 

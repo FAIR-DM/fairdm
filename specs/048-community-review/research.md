@@ -11,11 +11,12 @@ works, checked on `main` before the specification was put up for review.
 - **A community manager already maintains unclaimed profiles.** `Person.is_editable_by()` in
   `fairdm/contrib/contributors/models.py` gives the role, alone among roles, the right to edit a
   profile nobody can sign in to. The page's access follows the same rule.
-- **Joining two people.** `merge_persons()` in `fairdm/contrib/contributors/services/merge.py`
-  moves contributions, identifiers, affiliations, allauth email addresses and stored permissions,
-  logs the merge and deletes the discarded person, all in one transaction. Covered by
-  `tests/test_contrib/test_contributors/test_services/test_merge.py`. It does not check that the
-  discarded person is unclaimed, so the specification asks for that check (FR-005).
+- **Joining a profile to an account.** `join_profile()` in
+  `fairdm/contrib/contributors/services/claiming.py` takes the profile under a lock, refuses one
+  that is claimed, deactivated or gone, calls `merge_persons()` (contributions, identifiers,
+  affiliations, allauth email addresses and stored permissions in one transaction), keeps the
+  profile's names among the account's other names and writes the claiming log. The page joins
+  through it.
 - **The Community menu.** The `Community` group exists in `fairdm/menus.py`, holding People,
   Organizations and Team. The review page's entry joins it.
 - **Credits a viewer may see.** `Contributor.get_visible_contributions(user)` in
@@ -31,7 +32,10 @@ works, checked on `main` before the specification was put up for review.
   publication addon reading the portal's metadata, so withholding there covers the next submission.
 - **Email.** `main` sends no email of its own outside allauth. The claimant's outcome email is the
   first, sent through Django's mail settings like allauth's.
-- **What this feature reads from its dependencies.** The profile claim, the invitation and the
-  organization request do not exist on `main`. They are built by
+- **What this feature reads from its dependencies.** `ProfileClaim` and `Invitation`
+  (`fairdm/contrib/onboarding/models.py`) and `OrganizationRequest`
+  (`fairdm/contrib/contributors/models.py`) are on `main`, built by
   https://github.com/FAIR-DM/fairdm/issues/790, https://github.com/FAIR-DM/fairdm/issues/791 and
-  https://github.com/FAIR-DM/fairdm/issues/787, which is why this feature is built after them.
+  https://github.com/FAIR-DM/fairdm/issues/787. The claim admin decides a claim inline today, and
+  `Managing.approve_request` and `decline_request` decide only the requests that go to an
+  organization's managers.
