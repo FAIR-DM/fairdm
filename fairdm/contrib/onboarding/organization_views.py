@@ -47,7 +47,7 @@ def registry_id_of(organization):
 
 
 class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):
-    """The organizations a person manages, their requests and the picker to find another.
+    """The organizations a person manages, their requests and a picker for more.
 
     ``stage=results`` answers with the picker's results alone, for htmx.
 
@@ -271,7 +271,8 @@ class TakeControlView(LoginRequiredMixin, FairDMTemplateView):
             messages.success(
                 request,
                 _(
-                    "You now manage %(name)s's page. Your email %(email)s showed you work there."
+                    "You now manage %(name)s's page. "
+                    "Your email %(email)s showed you work there."
                 )
                 % {"name": self.organization.name, "email": route.email},
             )

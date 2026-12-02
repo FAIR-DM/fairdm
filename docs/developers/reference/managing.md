@@ -122,3 +122,5 @@ The rows are drawn with the `c-onboarding.person-row` component: a `person` for 
 `OrganizationPicker` in `fairdm.contrib.onboarding.picker` subclasses `AffiliationPicker`. It has no ORCID group and lists the person's own organizations with the others. With `parent=True` each row leads to the new-organization address with `stage=parent` and a `parent` of `org:<uuid>` or `ror:<id>`. `new_organization_address()` returns that address, or `None` while no `onboarding:organization-new` is registered, in which case the picker shows no row for a name that matches nothing.
 
 Repeated rows are drawn with `c-onboarding.organization-row`: an `organization` for the avatar and name, an optional `href` that makes the name a link, a `meta` slot for the line of facts and an `actions` slot.
+
+`organization_results(person, query, here, parent=False)` in `fairdm.contrib.onboarding.picker` builds the context of the picker's results: the person's own organizations, the portal's matches and the registry's. `registry_id_of(organization)` in `organization_views` returns the organization's registry ID, or an empty string when it holds none.
