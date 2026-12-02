@@ -108,7 +108,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 9
 
-- [ ] T018 [US3] A sign-up never takes over a withheld profile, with a test that fails without the filter.
+- [x] T018 [US3] A sign-up never takes over a withheld profile, with a test that fails without the filter.
 - [ ] T019 Documentation fixes: the `decline_claim` argument name, the users' guide's rule for which
   requests reach the page, the join refusals listed for a profile that has signed in, and a stage
   code removed from `plan.md`.

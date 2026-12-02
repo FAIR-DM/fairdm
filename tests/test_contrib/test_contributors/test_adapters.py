@@ -31,6 +31,7 @@ from fairdm.contrib.contributors.models import (
     Person,
 )
 from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contrib.contributors.services.withholding import Withholding
 from fairdm.core.vocabularies import IDENTIFIER_TYPES, ORCID
 from fairdm.factories import PersonFactory
 
@@ -370,9 +371,7 @@ class TestSigningUpAsACreditedProfile:
         assert entry.method == "email"
         assert entry.success is True
 
-    def test_an_unconfirmed_take_over_changes_nothing_a_visitor_sees(
-        self, client, db
-    ):
+    def test_an_unconfirmed_take_over_changes_nothing_a_visitor_sees(self, client, db):
         invited = PersonFactory(
             email=self.address,
             is_claimed=False,
@@ -387,9 +386,7 @@ class TestSigningUpAsACreditedProfile:
         assert (invited.first_name, invited.last_name) == ("Carla", "Credited")
         assert invited.name == shown
 
-    def test_a_name_missing_from_the_profile_is_filled_from_the_form(
-        self, client, db
-    ):
+    def test_a_name_missing_from_the_profile_is_filled_from_the_form(self, client, db):
         invited = PersonFactory(
             email=self.address, is_claimed=False, first_name="", last_name=""
         )
@@ -399,9 +396,7 @@ class TestSigningUpAsACreditedProfile:
         invited.refresh_from_db()
         assert (invited.first_name, invited.last_name) == ("New", "Person")
 
-    def test_the_orcid_sign_up_form_treats_a_credited_address_as_taken(
-        self, db
-    ):
+    def test_the_orcid_sign_up_form_treats_a_credited_address_as_taken(self, db):
         PersonFactory(email=self.address, is_claimed=False)
         form = SocialSignupForm(
             data={
@@ -427,6 +422,21 @@ class TestSigningUpAsACreditedProfile:
         assert banned.is_active is False
         assert banned.is_claimed is False
         assert Person.objects.count() == people_before
+
+    def test_a_withheld_profile_is_not_taken_over(self, client, db):
+        withheld = PersonFactory(
+            email=self.address,
+            is_claimed=False,
+            first_name="Zelda",
+            last_name="Quill",
+        )
+        Withholding(withheld).withhold(by=PersonFactory())
+
+        self.sign_up(client)
+
+        withheld.refresh_from_db()
+        assert (withheld.first_name, withheld.last_name) == ("", "")
+        assert withheld.is_claimed is False
 
     def test_a_profile_that_has_signed_in_is_not_taken_over(self, client, db):
         member = PersonFactory(
