@@ -182,9 +182,9 @@ Tests are written first and mirror the source tree.
   decision, the email.
 - `tests/test_contrib/test_onboarding/test_review_views.py`: access (holder, superuser alone, other
   role, inactive holder, visitor), the three parts and their counts, every action through the page.
-- A mutation check on every template test, at S5.
+- A mutation check on every template test, after the code is written.
 
-Wording and design preferences are not tested. The browser check at S5 covers the page at 390 and
+Wording and design preferences are not tested. The browser check after the code is written covers the page at 390 and
 1280 pixels.
 
 ## Documentation

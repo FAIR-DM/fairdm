@@ -348,17 +348,6 @@ class TestRequestsPart:
         (posted,) = part.select('input[name="pk"]')
         assert posted["value"] == str(asked.pk)
 
-    def test_a_request_with_an_email_at_its_domains_shows_the_address(
-        self, client, holder, asked
-    ):
-        client.force_login(holder)
-
-        part = requests_part(client.get(URL))
-
-        (evidence,) = part.select("[data-evidence]")
-        assert evidence["data-evidence"] == "email"
-        assert asked.evidence_detail in evidence.get_text()
-
     def test_a_request_with_no_email_at_its_domains_says_so(
         self, client, holder, asked
     ):

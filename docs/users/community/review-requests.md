@@ -23,7 +23,7 @@ The person who made the claim is emailed once, with the outcome and the reason i
 
 ## Organisations nobody manages yet
 
-This part lists requests to manage an organization that has no manager and no email domain to check an address against, so no one else could decide them. Each item shows the person, the organization, their position and what they wrote. A line says either **Email** and the address they gave at the organization's domain, or **No email at its domains** when they gave only their word.
+This part lists requests to manage an organization that has no manager, from a person with no confirmed email address at the organization's domains, so no one else could decide them. Each item shows the person, the organization, their position and what they wrote. A line says **No email at its domains**, because a request that reaches this part never has one.
 
 - **Approve** makes the person the owner of an organization that has none, and an administrator of one that has an owner.
 - **Decline** refuses the request. It grants nothing and gives no reason.

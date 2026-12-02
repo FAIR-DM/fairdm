@@ -57,11 +57,7 @@
               <c-onboarding.person-row :person="asked.person" name="{% blocktrans with person=asked.person.name organization=asked.organization.name %}{{ person }} → {{ organization }}{% endblocktrans %}">
                 <c-slot name="meta">
                   <span>{{ asked.position|default:"—" }}</span>
-                  {% if asked.evidence_detail %}
-                    <span data-evidence="email">{% blocktrans with email=asked.evidence_detail %}Email {{ email }}{% endblocktrans %}</span>
-                  {% else %}
-                    <span data-evidence="none">{% trans "No email at its domains" %}</span>
-                  {% endif %}
+                  <span data-evidence="none">{% trans "No email at its domains" %}</span>
                 </c-slot>
                 {% if asked.note %}<span class="ob-small">“{{ asked.note }}”</span>{% else %}<span class="ob-small ob-muted">—</span>{% endif %}
                 <c-slot name="actions">

@@ -18,7 +18,7 @@ Each list is a method on the model's manager, oldest first: `ProfileClaimManager
 
 ## Deciding a claim
 
-`Reviewing(by)` in `fairdm.contrib.onboarding.reviewing` carries a community manager's decisions. `claim_sides(claim)` returns both sides of a claim for comparison, `approve_claim(claim)` joins the claimed profile into the claimant's through the join service and `decline_claim(claim, note="")` refuses it, with an optional reason.
+`Reviewing(by)` in `fairdm.contrib.onboarding.reviewing` carries a community manager's decisions. `claim_sides(claim)` returns both sides of a claim for comparison, `approve_claim(claim)` joins the claimed profile into the claimant's through the join service and `decline_claim(claim, reason="")` refuses it, with an optional reason.
 
 Each decision locks the claim, re-reads its status inside the lock and saves only the decision fields, so a second decision changes nothing. The claimant is emailed once the decision is committed, and a mail failure is logged and never undoes the decision. `ReviewRefused` is raised, after the transaction is left, when the claim was already decided or the profile cannot be joined any more. Both decision methods act on a re-read of the row, so a caller that needs the new status fetches the claim again.
 
@@ -50,7 +50,7 @@ The context's `answers` is `Invitation.objects.waiting()`. Each row is drawn by 
 
 `approve-request` and `decline-request` in `ReviewRequestsView.handlers` call `Reviewing(request.user).decide_request(request, True)` and `(…, False)`. Decline is a plain button with no reason. The request is fetched by `pk` alone, so a request decided in the meantime, or one that goes to the managers, reaches the service, which refuses it with a sentence the page shows as an error. A decision redirects to the page and the request leaves the list.
 
-The context's `requests` is the queryset `OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.COMMUNITY)`. Each row is drawn by `c-onboarding.person-row` with the person, the organization, the position and the note, and a `data-evidence` marker that reads `email` when the person gave an address at the organization's domains and `none` when they gave only their word.
+The context's `requests` is the queryset `OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.COMMUNITY)`. Each row is drawn by `c-onboarding.person-row` with the person, the organization, the position and the note, and a `data-evidence="none"` marker, because a request that goes to the community never carries an address at the organization's domains.
 
 ## Withholding a name
 
