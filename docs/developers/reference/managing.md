@@ -108,3 +108,17 @@ The page posts one `action` with the primary key of the row it acts on, an affil
 A change that is made shows a success message. A `ManagingRefused` shows its sentence as an error. Either way the page redirects to itself. The hand-over button is drawn only for the organization's current owner, and a transfer posted by anyone else is refused by `hand_over`.
 
 The rows are drawn with the `c-onboarding.person-row` component: a `person` for the avatar, a `name`, a `meta` slot for the line of facts, an `actions` slot for the buttons, and the default slot for anything beneath.
+
+## The pages that lead to the people page
+
+`fairdm.contrib.onboarding.organization_views` holds three views in front of it. All take `LoginRequiredMixin`.
+
+| View | Address | Name | What it does |
+|---|---|---|---|
+| `ManageOrganizationsView` | `manage/organizations/` | `onboarding:organization-manage` | Lists what the person manages with `people_waiting().count`, their requests, and the picker. `stage=results` answers with the picker's results alone. |
+| `OrganizationPickView` | `manage/organizations/pick/` | `onboarding:organization-pick` | Reads `org` (a portal uuid) or `ror` (a registry ID) and answers an htmx request with `HX-Redirect` to the take-control page. A registry ID is fetched through `count_search` and `Ror().fetch`, and added with `Ror().profile`. A request without `HX-Request` is a 400, a malformed or unknown ID a 404, and a registry that does not answer shows the picker again with `retry`. |
+| `TakeControlView` | `manage/organizations/<uuid>/` | `onboarding:organization-take-control` | Reads `Managing.route_for` for the person and posts `TakeControlForm` (position, and a note on every route but `domain`) to `Managing.take_control`. |
+
+`OrganizationPicker` in `fairdm.contrib.onboarding.picker` subclasses `AffiliationPicker`. It has no ORCID group and lists the person's own organizations with the others. With `parent=True` each row leads to the new-organization address with `stage=parent` and a `parent` of `org:<uuid>` or `ror:<id>`. `new_organization_address()` returns that address, or `None` while no `onboarding:organization-new` is registered, in which case the picker shows no row for a name that matches nothing.
+
+Repeated rows are drawn with `c-onboarding.organization-row`: an `organization` for the avatar and name, an optional `href` that makes the name a link, a `meta` slot for the line of facts and an `actions` slot.

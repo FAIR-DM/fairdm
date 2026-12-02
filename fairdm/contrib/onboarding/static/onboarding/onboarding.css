@@ -92,3 +92,9 @@ fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-credit-list li { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .ob-kind { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); min-width: 4.5rem; }
 .ob-row__end { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
+/* The organization pages: a bold label above a card's text, and the numbered ways control is decided. */
+.ob-label { font-weight: 600; font-size: .95rem; margin: 0; }
+.ob-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ob-tasks li { display: flex; gap: .75rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px solid var(--color-base-300); }
+.ob-tasks li:last-child { border-bottom: 0; }
+.ob-tick { width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 2px solid var(--color-base-300); display: grid; place-items: center; flex: none; font-size: .8rem; }

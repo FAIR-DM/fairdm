@@ -2,9 +2,12 @@
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.shortcuts import get_object_or_404, redirect
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
+from django.views import View
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -13,10 +16,275 @@ from fairdm.contrib.contributors.models import (
 )
 from fairdm.contrib.contributors.services.affiliating import Affiliating
 from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contrib.contributors.services.registries import (
+    RegistryUnavailable,
+    Ror,
+    count_search,
+)
 from fairdm.core.vocabularies import ROR
 from fairdm.views import FairDMTemplateView
 
+from .organization_forms import TakeControlForm
+from .picker import organization_results
+
 Type = Affiliation.MembershipType
+
+
+def registry_id_of(organization):
+    """Return the registry ID an organization holds.
+
+    Args:
+        organization: The organization.
+
+    Returns:
+        The bare ROR ID, the identifier as stored when it is not in the form of one,
+        or None when the organization holds none.
+    """
+    held = organization.identifiers.filter(type_id=ROR).first()
+    if held is None:
+        return None
+    return Ror().identifier_in(held.value) or held.value
+
+
+class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):
+    """The organizations a person manages, their requests and the picker to find another.
+
+    ``stage=results`` answers with the picker's results alone, for htmx.
+
+    Attributes:
+        results_template: The picker's results component.
+    """
+
+    template_name = "onboarding/organizations/manage.html"
+    results_template = "cotton/contributor/tab/affiliation_results.html"
+    page_lead = gettext_lazy(
+        "Look after an organisation's page in the portal: who belongs to it, and who "
+        "else may manage it."
+    )
+
+    def get_page_title(self):
+        """Title the page."""
+        return _("Manage an organisation")
+
+    def here(self):
+        """Return the page's address with a query in it, which the picker extends."""
+        return self.request.path + "?x=1"
+
+    def picker_context(self):
+        """Return what the picker's search and results read."""
+        query = self.request.GET.get("aq", "")
+        return {
+            "here": self.here(),
+            **organization_results(self.request.user, query, self.here()),
+        }
+
+    def get_context_data(self, **kwargs):
+        """Add what the person manages, their requests and the picker."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        affiliations = (
+            person.affiliations.managers()
+            .select_related("organization")
+            .order_by("organization__name")
+        )
+        context["managed"] = [
+            {
+                "affiliation": affiliation,
+                "organization": affiliation.organization,
+                "ror": registry_id_of(affiliation.organization),
+                "waiting": Managing(affiliation.organization, by=person)
+                .people_waiting()
+                .count,
+            }
+            for affiliation in affiliations
+        ]
+        context["requests"] = OrganizationRequest.objects.filter(
+            person=person
+        ).select_related("organization")
+        context.update(self.picker_context())
+        return context
+
+    def get(self, request, *args, **kwargs):
+        """Draw the page, or the picker's results when ``stage`` asks for them."""
+        if request.GET.get("stage") == "results":
+            return render(request, self.results_template, self.picker_context())
+        return super().get(request, *args, **kwargs)
+
+
+class OrganizationPickView(LoginRequiredMixin, View):
+    """Lead a picked row on to the page for taking control of its organization.
+
+    A portal organization is read by its uuid. A registry organization is read by its
+    ID, fetched from the registry and added to the portal when it is not held. Either
+    way the answer redirects the htmx request to the take-control page, reversed from
+    the organization's uuid. A request without the htmx header is refused.
+    """
+
+    search_template = "cotton/onboarding/affiliation_search.html"
+
+    def get(self, request, *args, **kwargs):
+        """Answer a pick.
+
+        Args:
+            request: The request, which must carry the ``HX-Request`` header.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            An empty answer with ``HX-Redirect``; the picker again with ``retry`` set
+            when the registry cannot be asked; a 400 without the htmx header.
+
+        Raises:
+            Http404: The portal has no such organization, or the registry has no such
+                record or the ID is malformed.
+        """
+        if request.headers.get("HX-Request") != "true":
+            return HttpResponseBadRequest("This is asked for by the picker.")
+        if request.GET.get("org"):
+            organization = get_object_or_404(Organization, uuid=request.GET["org"])
+        else:
+            try:
+                organization = self.from_registry(request.GET.get("ror", ""))
+            except RegistryUnavailable:
+                return self.retry()
+        response = HttpResponse()
+        response["HX-Redirect"] = reverse(
+            "onboarding:organization-take-control",
+            kwargs={"uuid": organization.uuid},
+        )
+        return response
+
+    def from_registry(self, identifier):
+        """Return the portal's organization for a registry ID, adding it if needed.
+
+        Args:
+            identifier: The ROR ID given in the request, which is never trusted.
+
+        Returns:
+            The organization.
+
+        Raises:
+            Http404: The ID is malformed or the registry holds no such record.
+            RegistryUnavailable: The registry could not be asked, or the person has
+                asked too often this minute.
+        """
+        count_search(self.request.user)
+        record = Ror().fetch(identifier)
+        if record is None:
+            raise Http404("The registry holds no such organization.")
+        return Ror().profile(record)
+
+    def retry(self):
+        """Return the picker again with the request to try again."""
+        here = reverse("onboarding:organization-manage") + "?x=1"
+        context = {
+            "here": here,
+            **organization_results(self.request.user, "", here),
+            "retry": True,
+        }
+        return render(self.request, self.search_template, context)
+
+
+class TakeControlView(LoginRequiredMixin, FairDMTemplateView):
+    """How a person can manage an organization, and the form that does it.
+
+    The route is read for the person: they already manage it, its email domain makes
+    them the owner, its managers decide or a community manager decides. ``Managing``
+    does what the route says.
+
+    Attributes:
+        organization: The organization, set when the request is dispatched.
+    """
+
+    template_name = "onboarding/organizations/take_control.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Find the organization by its uuid, a 404 when there is none."""
+        self.organization = get_object_or_404(Organization, uuid=kwargs["uuid"])
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_page_title(self):
+        """Title the page with the organization's name."""
+        return _("Manage %(name)s") % {"name": self.organization.name}
+
+    def get_page_lead(self):
+        """Say the organization's registry ID, and what it is part of."""
+        held = registry_id_of(self.organization)
+        lead = (
+            _("ROR %(id)s") % {"id": held}
+            if held
+            else _("Not in the Research Organization Registry")
+        )
+        if self.organization.parent_id:
+            lead += " · " + _("part of %(parent)s") % {
+                "parent": self.organization.parent.name
+            }
+        return lead
+
+    def get_context_data(self, **kwargs):
+        """Add the route, the waiting request, the domains and the form."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        managing = Managing(self.organization, by=person)
+        route = managing.route_for(person)
+        context.update(
+            organization=self.organization,
+            route=route,
+            domains=self.organization.domains(),
+            pending=OrganizationRequest.objects.filter(
+                person=person,
+                organization=self.organization,
+                status=OrganizationRequest.Status.PENDING,
+            ).first(),
+        )
+        context.setdefault("form", TakeControlForm(route=route.kind))
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Follow the route and go to the page that shows the outcome.
+
+        Args:
+            request: The request, with the person's position and note.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect: to the people page when the person manages the organization,
+            else back to this page, with a message when the service refuses.
+        """
+        managing = Managing(self.organization, by=request.user)
+        route = managing.route_for(request.user)
+        people = reverse(
+            "onboarding:organization-people", kwargs={"uuid": self.organization.uuid}
+        )
+        if route.kind == "manager":
+            return redirect(people)
+        form = TakeControlForm(request.POST, route=route.kind)
+        if not form.is_valid():
+            return self.render_to_response(self.get_context_data(form=form))
+        try:
+            managing.take_control(request.user, **form.cleaned_data)
+        except ManagingRefused as refused:
+            messages.error(request, str(refused))
+            return redirect(request.path)
+        if route.kind == "domain":
+            messages.success(
+                request,
+                _(
+                    "You now manage %(name)s's page. Your email %(email)s showed you work there."
+                )
+                % {"name": self.organization.name, "email": route.email},
+            )
+            return redirect(people)
+        who = (
+            _("its managers") if route.kind == "managers" else _("a community manager")
+        )
+        messages.success(
+            request,
+            _("Your request is with %(who)s. We'll email you when they answer.")
+            % {"who": who},
+        )
+        return redirect(request.path)
 
 
 class OrganizationPeopleView(
@@ -122,6 +390,7 @@ class OrganizationPeopleView(
             .select_related("person")
             .order_by("person__name"),
             can_hand_over=affiliations.owners().filter(person_id=user.pk).exists(),
+            groups=self.organization.sub_organizations.order_by("name"),
         )
         return context
 

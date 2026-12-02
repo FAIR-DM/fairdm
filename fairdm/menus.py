@@ -30,6 +30,20 @@ def _has_registered(kind):
     return check
 
 
+def _is_signed_in(request, **kwargs):
+    """Return whether the request's user is signed in.
+
+    Args:
+        request: The current request.
+        **kwargs: Unused menu check keyword arguments.
+
+    Returns:
+        ``True`` when the user is signed in.
+    """
+    user = getattr(request, "user", None)
+    return bool(user and user.is_authenticated)
+
+
 def _can_reach_administration(request, **kwargs):
     """Return whether the request's user may open the administration interface.
 
@@ -103,6 +117,12 @@ AppMenu.extend(
                 MenuItem(
                     name=_("Organizations"),
                     view_name="organization-list",
+                    extra_context={"icon": "organization"},
+                ),
+                MenuItem(
+                    name=_("Manage an organisation"),
+                    view_name="onboarding:organization-manage",
+                    check=_is_signed_in,
                     extra_context={"icon": "organization"},
                 ),
                 MenuItem(

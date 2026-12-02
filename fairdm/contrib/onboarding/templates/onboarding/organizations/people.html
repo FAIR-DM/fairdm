@@ -96,5 +96,18 @@
         {% endif %}
       </c-card.body>
     </c-card>
+
+    {% if groups %}
+      <c-card border id="groups">
+        <c-card.header title="{% trans 'Groups within it' %}" />
+        <c-card.body>
+          <c-list class="ob-rows">
+            {% for group in groups %}
+              <c-onboarding.organization-row :organization="group" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}" />
+            {% endfor %}
+          </c-list>
+        </c-card.body>
+      </c-card>
+    {% endif %}
   </div>
 {% endblock page.content %}

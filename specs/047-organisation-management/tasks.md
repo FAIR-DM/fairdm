@@ -49,10 +49,10 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 3
 
-- [ ] T005 [US1] Tests: a visitor test per route (redirect to sign in, nothing created), a pick without the htmx header, a malformed ID; `OrganizationPicker` in `test_picker.py`; the manage page, the pick
+- [x] T005 [US1] Tests: a visitor test per route (redirect to sign in, nothing created), a pick without the htmx header, a malformed ID; `OrganizationPicker` in `test_picker.py`; the manage page, the pick
   redirect (a registry row adds the organization, a registry that does not answer) and the take
   control page in `test_organization_views.py`; `TakeControlForm`.
-- [ ] T006 [US1] `OrganizationPicker`, `ManageOrganizationsView`, `OrganizationPickView`,
+- [x] T006 [US1] `OrganizationPicker`, `ManageOrganizationsView`, `OrganizationPickView`,
   `TakeControlView`, `TakeControlForm`, their addresses, the Community menu entry and the ported
   `manage.html` and `take_control.html` with their components and stylesheet rules.
 

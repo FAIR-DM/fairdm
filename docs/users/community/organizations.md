@@ -43,9 +43,25 @@ When a search or filter matches nothing, the heading reads **No organizations ma
 
 - Open an organization by selecting its name. See [Organization](../account/organization.md) for what its page shows.
 - Change an organization's details when you keep its record. See [How to edit an organization's profile](../account/edit-an-organizations-profile.md).
+- Ask to manage an organization's page. See [Take control of an organization's page](#take-control-of-an-organizations-page).
 - Decide who is listed and who manages an organization you manage. See [Manage an organization's people](#manage-an-organizations-people).
 - Browse the samples and measurements they are credited on. See [Browse samples and measurements](../datasets/browse-samples-and-measurements.md).
 - Credit an organization on a record you manage. See [How to add a person or organization](../contributors/add-a-person-or-organization.md).
+
+## Take control of an organization's page
+
+Signed-in people find the page under **Community**, **Manage an organisation**.
+
+1. Under **Organisations you manage**, see each organization you own or administer, whether you are its **Owner** or a **Manager**, its ROR ID and how many people and requests are waiting for you. Select a name to open its people page.
+2. Under **Your requests**, see each request you made, where it stands, who it is with while it waits, and the date and the note of the answer once it is decided.
+3. Under **Find an organisation**, type a name. The results come from the portal and from the Research Organization Registry. Choose one. An organization the registry lists but the portal does not hold is added to the portal when you choose it.
+4. The page that opens says how control is decided for you:
+   - **Your email shows you work here.** Nobody manages the organization and you have confirmed an email address at one of its domains. Select **Manage** and you are its owner at once, and you land on its people page. An organization that is part of a larger one with no registry ID of its own uses the larger one's domains.
+   - **Ask its managers.** The organization has managers. Add your position and a note, and select **Send the request**. They decide, and your email at its domains, if you have one, is shown to them as evidence only.
+   - **A community manager will check.** Nobody manages the organization and none of your confirmed emails is at its domains. Add your position and a note, and select **Send the request**. Confirm an email address at one of its domains first and it is yours straight away.
+5. While a request waits, opening the organization again says when you asked and who it is with. You cannot send a second one. If you already manage it, the page says so and links to its people.
+
+An organization's people page also lists the groups within it, each leading to its own page for taking control.
 
 ## Manage an organization's people
 

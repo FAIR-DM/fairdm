@@ -35,6 +35,21 @@ urlpatterns = [
     ),
     path("account-center/identity/", views.IdentityView.as_view(), name="identity"),
     path(
+        "manage/organizations/",
+        organization_views.ManageOrganizationsView.as_view(),
+        name="organization-manage",
+    ),
+    path(
+        "manage/organizations/pick/",
+        organization_views.OrganizationPickView.as_view(),
+        name="organization-pick",
+    ),
+    path(
+        "manage/organizations/<str:uuid>/",
+        organization_views.TakeControlView.as_view(),
+        name="organization-take-control",
+    ),
+    path(
         "manage/organizations/<str:uuid>/people/",
         organization_views.OrganizationPeopleView.as_view(),
         name="organization-people",

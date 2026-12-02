@@ -8,6 +8,7 @@ details of the affiliation.
 from urllib.parse import urlencode
 
 from django.db.models import Q
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext as _
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
@@ -242,3 +243,96 @@ def affiliation_results(person, query, here):
         :meth:`AffiliationPicker.context`.
     """
     return AffiliationPicker(person, query, here).context()
+
+
+def new_organization_address():
+    """Return the address of the page that adds an organization.
+
+    Returns:
+        The address, or None while no page is registered to add one.
+    """
+    try:
+        return reverse("onboarding:organization-new")
+    except NoReverseMatch:
+        return None
+
+
+class OrganizationPicker(AffiliationPicker):
+    """Build the results of the picker that finds an organization to manage.
+
+    It is the affiliation picker without the ORCID group and without a group of the
+    person's own organizations: those are listed with every other one, so a person can
+    open one they manage. Each portal row leads to the pick address of its
+    organization and each registry row to the pick address of its registry ID.
+
+    Args:
+        person: The signed-in person.
+        query: What they typed, or an empty string.
+        here: The address of the page that holds the picker.
+        parent: Whether the rows choose the parent of a new organization, each asking
+            the page that adds one for the chosen-parent fragment.
+    """
+
+    def __init__(self, person, query, here="", parent=False):
+        super().__init__(person, query, here)
+        self.parent = parent
+        self.portal = Organization.objects.order_by("name")
+
+    def address(self, **picked):
+        """Return the address a row leads to.
+
+        Args:
+            **picked: What the row carries: ``org``, ``ror`` or ``org_name``.
+
+        Returns:
+            The address, or an empty string for a new organization while no page adds
+            one.
+        """
+        if "org_name" in picked:
+            base = new_organization_address()
+            return f"{base}?{urlencode({'name': picked['org_name']})}" if base else ""
+        if self.parent:
+            chosen = (
+                f"org:{picked['org']}" if "org" in picked else f"ror:{picked['ror']}"
+            )
+            query = urlencode({"stage": "parent", "parent": chosen})
+            return f"{new_organization_address()}?{query}"
+        return f"{reverse('onboarding:organization-pick')}?{urlencode(picked)}"
+
+    def orcid_rows(self):
+        """Return no rows: this picker does not read the person's ORCID record.
+
+        Returns:
+            An empty list.
+        """
+        return []
+
+    def context(self):
+        """Return the context of ``affiliation_results.html`` for the search.
+
+        Returns:
+            The affiliation picker's context, with a ``new_row`` only when the page
+            that adds an organization has an address and no rows choose a parent.
+        """
+        context = super().context()
+        context["pick_icon"] = "chevron-right"
+        row = context.get("new_row")
+        if row and (self.parent or not row["url"]):
+            del context["new_row"]
+        return context
+
+
+def organization_results(person, query, here, parent=False):
+    """Return the context of the organization picker's results.
+
+    Args:
+        person: The signed-in person.
+        query: What they typed in the search, or an empty string.
+        here: The address of the page that holds the picker.
+        parent: Whether the rows choose the parent of a new organization.
+
+    Returns:
+        The context of ``affiliation_results.html``; see
+        :meth:`OrganizationPicker.context`.
+    """
+    return OrganizationPicker(person, query, here, parent=parent).context()

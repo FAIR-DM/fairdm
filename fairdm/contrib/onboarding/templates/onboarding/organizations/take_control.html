@@ -1,0 +1,38 @@
+{% extends "page_view.html" %}
+{% load i18n static crispy_forms_tags %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack">
+    {% if route.kind == "manager" %}
+      <c-alert variant="success" soft><span>{% trans "You already manage this organisation's page." %} <a class="link" href="{% url 'onboarding:organization-people' uuid=organization.uuid %}">{% trans "Its people" %}</a></span></c-alert>
+    {% elif pending %}
+      <c-alert variant="info" soft><span>{% blocktrans with date=pending.created|date:"j F" who=pending.get_goes_to_display|lower %}You asked on {{ date }}. It's with {{ who }}, and we'll email you when they answer.{% endblocktrans %}</span></c-alert>
+    {% else %}
+      <c-card border>
+        <c-card.body>
+          {% if route.kind == "domain" %}
+            <p class="ob-label">{% trans "Your email shows you work here" %}</p>
+            <p>{% blocktrans with name=organization.name email=route.email domains=domains|join:", " %}Nobody manages {{ name }}'s page yet, and <span class="ob-mono">{{ email }}</span> is at one of its domains ({{ domains }}). You can manage it straight away.{% endblocktrans %}</p>
+          {% elif route.kind == "managers" %}
+            <p class="ob-label">{% trans "Ask its managers" %}</p>
+            <p>{% blocktrans with name=organization.name %}{{ name }}'s page is managed by{% endblocktrans %} {% for manager in route.managers %}{{ manager.person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. {% trans "They decide who else manages it." %}</p>
+            {% if route.email %}<p class="ob-small ob-muted">{% blocktrans with email=route.email %}They'll see that your email {{ email }} is at one of its domains.{% endblocktrans %}</p>{% endif %}
+          {% else %}
+            <p class="ob-label">{% trans "A community manager will check" %}</p>
+            <p>{% blocktrans with name=organization.name %}Nobody manages {{ name }}'s page yet{% endblocktrans %}{% if domains %}{% blocktrans with domains=domains|join:", " %}, and none of your confirmed emails is at its domains ({{ domains }}){% endblocktrans %}{% endif %}.</p>
+            {% if domains %}<p class="ob-small">{% trans "Quicker:" %} <a class="link" href="{% url 'onboarding:identity' %}#emails">{% blocktrans with domain=domains.0 %}confirm an email at {{ domain }}{% endblocktrans %}</a> {% trans "and it's yours straight away." %}</p>{% endif %}
+          {% endif %}
+          <form method="post" class="ob-stack">
+            {% csrf_token %}
+            {% crispy form %}
+            <div class="ob-actions">
+              <button type="submit" class="btn btn-primary">{% if route.kind == "domain" %}{% blocktrans with name=organization.name %}Manage {{ name }}{% endblocktrans %}{% else %}{% trans "Send the request" %}{% endif %}</button>
+              <a class="btn btn-ghost" href="{% url 'onboarding:organization-manage' %}">{% trans "Cancel" %}</a>
+            </div>
+          </form>
+        </c-card.body>
+      </c-card>
+    {% endif %}
+    <p class="ob-small ob-muted">{% trans "Managing an organisation's page means confirming who works there, and keeping its name, logo and links right. It gives no say over its members' records." %}</p>
+  </div>
+{% endblock page.content %}
