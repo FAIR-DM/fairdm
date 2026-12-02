@@ -281,6 +281,23 @@ class TestSyncRunningDuringWithholding:
         assert not subject.synced_data
         assert not subject.profile
 
+    def test_a_sync_that_finds_the_person_withheld_after_the_lock_writes_nothing(
+        self, subject, decider, recorded, monkeypatch
+    ):
+        identifier = ContributorIdentifier.objects.get(related=subject)
+        monkeypatch.setattr(
+            "fairdm.contrib.contributors.services.registries.fetch_record",
+            lambda address, headers=None: recorded("orcid-record"),
+        )
+        WithheldProfile.objects.create(person=subject, withheld_by=decider)
+        before = subject.synced_data
+
+        result = sync_contributor_identifier(identifier.pk)
+
+        assert result is False
+        subject.refresh_from_db()
+        assert subject.synced_data == before
+
 
 def record_page(client, world):
     return client.get(reverse("dataset:overview", kwargs={"uuid": world.uuid}))

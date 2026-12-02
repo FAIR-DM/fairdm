@@ -30,9 +30,11 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Args:
         identifier_pk: Primary key of the ``ContributorIdentifier``.
 
-    The contributor is read again under a lock before it is saved, and nothing is
-    saved when the identifier was removed meanwhile, so a sync that was running
-    cannot write back what a withholding took out.
+    The contributor's row is locked first, and only then is the identifier checked
+    and the contributor checked for withheld details. A withholding commits either
+    before the lock is taken, so the sync sees it and saves nothing, or after the
+    sync has committed, so the withholding then clears what the sync wrote. A sync
+    that was running therefore never leaves registry data on a withheld profile.
 
     Returns:
         True when the sync succeeded, False otherwise.
@@ -40,7 +42,7 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Raises:
         requests.RequestException: The request failed, so Celery retries it.
     """
-    from .models import Contributor, ContributorIdentifier
+    from .models import Contributor, ContributorIdentifier, WithheldProfile
     from .services.registries import RegistryRateLimited, fetch_record
 
     try:
@@ -95,10 +97,15 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
         return False
 
     with transaction.atomic():
-        if not ContributorIdentifier.objects.filter(pk=identifier.pk).exists():
-            logger.info(f"{registry} {identifier.value} was removed during the sync")
-            return False
         contributor = Contributor.objects.select_for_update().get(pk=contributor.pk)
+        if (
+            not ContributorIdentifier.objects.filter(pk=identifier.pk).exists()
+            or WithheldProfile.objects.filter(person_id=contributor.pk).exists()
+        ):
+            logger.info(
+                f"{registry} {identifier.value} was removed or withheld during the sync"
+            )
+            return False
         contributor = contributor.get_real_instance()
         if registry == "ORCID":
             apply_orcid_record(data, contributor)
