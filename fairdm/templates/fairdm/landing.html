@@ -71,8 +71,11 @@
   {% endblock landing.join %}
 {% endblock content %}
 
+{# The layout's footer area places the footer below the page; the block inside it is the portal's to fill. #}
 {% block app.footer %}
-  {% block landing.footer %}
-    <c-landing.footer :name="about.name" :authority="about.authority" :allow_registration="allow_registration" />
-  {% endblock landing.footer %}
+  <c-layout.footer>
+    {% block landing.footer %}
+      <c-landing.footer :name="about.name" :authority="about.authority" :allow_registration="allow_registration" />
+    {% endblock landing.footer %}
+  </c-layout.footer>
 {% endblock app.footer %}
