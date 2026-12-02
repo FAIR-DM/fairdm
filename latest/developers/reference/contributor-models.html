@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/contributor-models.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="This page lists the models, fields, managers, methods and helper modules of fairdm.contrib.contributors that describe people and organizations: Contributor, Person, Organization, Affiliation, Contr..." />
-<meta name="description" content="This page lists the models, fields, managers, methods and helper modules of fairdm.contrib.contributors that describe people and organizations: Contributor, Person, Organization, Affiliation, Contr..." />
+<meta property="og:description" content="This page lists the models, fields, managers, methods and helper modules of fairdm.contrib.contributors that describe people and organizations: Contributor, Person, Organization, Affiliation, Organ..." />
+<meta name="description" content="This page lists the models, fields, managers, methods and helper modules of fairdm.contrib.contributors that describe people and organizations: Contributor, Person, Organization, Affiliation, Organ..." />
 
     <title>Contributor models &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-fields.html">Model fields</a></li>
@@ -389,6 +390,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#affiliation">Affiliation</a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationrequest">OrganizationRequest</a></li>
 <li><a class="daisy-toc-link reference internal" href="#contribution">Contribution</a></li>
 <li><a class="daisy-toc-link reference internal" href="#contributoridentifier">ContributorIdentifier</a></li>
 <li><a class="daisy-toc-link reference internal" href="#profile-helpers">Profile helpers</a></li>
@@ -408,7 +410,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="contributor-models">
 <h1>Contributor models<a class="headerlink" aria-label="Link to this heading: Contributor models" href="#contributor-models" title="Link to this heading">¶</a></h1>
-<p>This page lists the models, fields, managers, methods and helper modules of <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors</span></code> that describe people and organizations: <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>, <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code>, <code class="docutils literal notranslate"><span class="pre">Contribution</span></code> and <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code>. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>, the methods that change who is credited on a record, which are in <a class="reference internal" href="crediting.html"><span class="std std-doc">Crediting</span></a>, or the claiming functions, which are in <a class="reference internal" href="profile-claiming.html"><span class="std std-doc">Profile claiming</span></a>. The reasons behind the design are in <a class="reference internal" href="../../explanation/how-contributor-accounts-and-credits-work.html"><span class="std std-doc">How contributor accounts and credits work</span></a>.</p>
+<p>This page lists the models, fields, managers, methods and helper modules of <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors</span></code> that describe people and organizations: <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>, <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code>, <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code>, <code class="docutils literal notranslate"><span class="pre">Contribution</span></code> and <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code>. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>, the methods that change who is credited on a record, which are in <a class="reference internal" href="crediting.html"><span class="std std-doc">Crediting</span></a>, or the claiming functions, which are in <a class="reference internal" href="profile-claiming.html"><span class="std std-doc">Profile claiming</span></a>. The reasons behind the design are in <a class="reference internal" href="../../explanation/how-contributor-accounts-and-credits-work.html"><span class="std std-doc">How contributor accounts and credits work</span></a>.</p>
 <p>Every class below is imported from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models</span></code> unless a section says otherwise. The generated <a class="reference internal" href="python-api.html"><span class="std std-doc">Python API</span></a> holds the docstrings.</p>
 <section id="contributor">
 <h2>Contributor<a class="headerlink" aria-label="Link to this heading: Contributor" href="#contributor" title="Link to this heading">¶</a></h2>
@@ -1224,6 +1226,102 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+<section id="organizationrequest">
+<h2>OrganizationRequest<a class="headerlink" aria-label="Link to this heading: OrganizationRequest" href="#organizationrequest" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> is a person’s request to manage an organization, kept while it waits and after it is decided. Requests are ordered newest first. It has no admin listing.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Valid values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">person</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ForeignKey</span></code> to the user model</p></td>
+<td><p>Required</p></td>
+<td><p>The person asking. Reverse accessor <code class="docutils literal notranslate"><span class="pre">organization_requests</span></code>. Deleting the person deletes the request</p></td>
+<td><p>A person</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ForeignKey</span></code> to <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The organization asked for. Reverse accessor <code class="docutils literal notranslate"><span class="pre">manage_requests</span></code>. Deleting the organization deletes the request</p></td>
+<td><p>An organization</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evidence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>What the person gives as proof</p></td>
+<td><p>A value of <code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence</span></code>: <code class="docutils literal notranslate"><span class="pre">email-domain</span></code> or <code class="docutils literal notranslate"><span class="pre">word</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">evidence_detail</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>The email address given as proof, empty for a word</p></td>
+<td><p>Text, 255 characters at most</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goes_to</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Who decides the request</p></td>
+<td><p>A value of <code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo</span></code>: <code class="docutils literal notranslate"><span class="pre">managers</span></code>, <code class="docutils literal notranslate"><span class="pre">community</span></code> or <code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>The person’s role at the organization</p></td>
+<td><p>Text, 255 characters at most</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">note</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TextField</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>What the person adds for whoever decides</p></td>
+<td><p>Text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pending</span></code></p></td>
+<td><p>Where the request stands</p></td>
+<td><p>A value of <code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status</span></code>: <code class="docutils literal notranslate"><span class="pre">pending</span></code>, <code class="docutils literal notranslate"><span class="pre">approved</span></code> or <code class="docutils literal notranslate"><span class="pre">declined</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">added</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeField</span></code></p></td>
+<td><p>Set once, on creation</p></td>
+<td><p>When the request was made. Requests are ordered by it</p></td>
+<td><p>Not set by hand</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modified</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeField</span></code></p></td>
+<td><p>Set on every save</p></td>
+<td><p>When the request was last saved</p></td>
+<td><p>Not set by hand</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decided_by</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ForeignKey</span></code> to the user model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Who decided the request. Deleting that person leaves it empty. No reverse accessor</p></td>
+<td><p>A person or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decided</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>When it was decided</p></td>
+<td><p>A date and time or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decision_note</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TextField</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>What the decider adds for the person</p></td>
+<td><p>Text</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A person has at most one pending request for an organization: a <code class="docutils literal notranslate"><span class="pre">UniqueConstraint</span></code> on <code class="docutils literal notranslate"><span class="pre">person</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> applies only while <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">pending</span></code>, so a decided request never blocks a new one. One index on <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> serves the lookup of an organization’s waiting requests by who decides them.</p>
+</section>
 <section id="contribution">
 <h2>Contribution<a class="headerlink" aria-label="Link to this heading: Contribution" href="#contribution" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Contribution</span></code> is a contributor’s credit on one project, dataset, sample or measurement. It is an <code class="docutils literal notranslate"><span class="pre">OrderedModel</span></code>, so each row has an <code class="docutils literal notranslate"><span class="pre">order</span></code>.</p>
@@ -1773,6 +1871,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#affiliation">Affiliation</a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationrequest">OrganizationRequest</a></li>
 <li><a class="daisy-toc-link reference internal" href="#contribution">Contribution</a></li>
 <li><a class="daisy-toc-link reference internal" href="#contributoridentifier">ContributorIdentifier</a></li>
 <li><a class="daisy-toc-link reference internal" href="#profile-helpers">Profile helpers</a></li>

@@ -1,0 +1,523 @@
+# {py:mod}`fairdm.contrib.onboarding.organization_views`
+
+```{py:module} fairdm.contrib.onboarding.organization_views
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ManageOrganizationsView <fairdm.contrib.onboarding.organization_views.ManageOrganizationsView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView
+    :summary:
+    ```
+* - {py:obj}`NewOrganizationView <fairdm.contrib.onboarding.organization_views.NewOrganizationView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView
+    :summary:
+    ```
+* - {py:obj}`OrganizationPickView <fairdm.contrib.onboarding.organization_views.OrganizationPickView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView
+    :summary:
+    ```
+* - {py:obj}`TakeControlView <fairdm.contrib.onboarding.organization_views.TakeControlView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView
+    :summary:
+    ```
+* - {py:obj}`OrganizationPeopleView <fairdm.contrib.onboarding.organization_views.OrganizationPeopleView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`registry_id_of <fairdm.contrib.onboarding.organization_views.registry_id_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.registry_id_of
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Type <fairdm.contrib.onboarding.organization_views.Type>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.Type
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} Type
+:canonical: fairdm.contrib.onboarding.organization_views.Type
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.Type
+```
+
+````
+
+````{py:function} registry_id_of(organization)
+:canonical: fairdm.contrib.onboarding.organization_views.registry_id_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.registry_id_of
+```
+````
+
+`````{py:class} ManageOrganizationsView(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.template_name
+:value: >
+   'onboarding/organizations/manage.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.template_name
+```
+
+````
+
+````{py:attribute} results_template
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.results_template
+:value: >
+   'cotton/onboarding/organization_results.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.results_template
+```
+
+````
+
+````{py:attribute} page_lead
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.page_lead
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.page_lead
+```
+
+````
+
+````{py:method} get_page_title()
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get_page_title
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get_page_title
+```
+
+````
+
+````{py:method} here()
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.here
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.here
+```
+
+````
+
+````{py:method} picker_context()
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.picker_context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.picker_context
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get_context_data
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.ManageOrganizationsView.get
+```
+
+````
+
+`````
+
+`````{py:class} NewOrganizationView(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.template_name
+:value: >
+   'onboarding/organizations/new.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.template_name
+```
+
+````
+
+````{py:attribute} results_template
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.results_template
+:value: >
+   'cotton/onboarding/organization_results.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.results_template
+```
+
+````
+
+````{py:attribute} search_template
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.search_template
+:value: >
+   'cotton/onboarding/affiliation_search.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.search_template
+```
+
+````
+
+````{py:attribute} chosen_template
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.chosen_template
+:value: >
+   'cotton/onboarding/parent_chosen.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.chosen_template
+```
+
+````
+
+````{py:attribute} page_lead
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.page_lead
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.page_lead
+```
+
+````
+
+````{py:method} get_page_title()
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_page_title
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_page_title
+```
+
+````
+
+````{py:method} here()
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.here
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.here
+```
+
+````
+
+````{py:method} picker_context(retry=False)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.picker_context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.picker_context
+```
+
+````
+
+````{py:method} search_context(retry=False)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.search_context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.search_context
+```
+
+````
+
+````{py:method} get_form(data=None)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_form
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_form
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.get_context_data
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.get
+```
+
+````
+
+````{py:method} chosen_parent()
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.chosen_parent
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.chosen_parent
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.NewOrganizationView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.NewOrganizationView.post
+```
+
+````
+
+`````
+
+`````{py:class} OrganizationPickView(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPickView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.views.View`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView.__init__
+```
+
+````{py:attribute} search_template
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPickView.search_template
+:value: >
+   'cotton/onboarding/affiliation_search.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView.search_template
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPickView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView.get
+```
+
+````
+
+````{py:method} from_registry(identifier)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPickView.from_registry
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView.from_registry
+```
+
+````
+
+````{py:method} retry()
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPickView.retry
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPickView.retry
+```
+
+````
+
+`````
+
+`````{py:class} TakeControlView(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.template_name
+:value: >
+   'onboarding/organizations/take_control.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.template_name
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.dispatch
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.dispatch
+```
+
+````
+
+````{py:method} get_page_title()
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.get_page_title
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.get_page_title
+```
+
+````
+
+````{py:method} get_page_lead()
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.get_page_lead
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.get_page_lead
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.TakeControlView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.TakeControlView.post
+```
+
+````
+
+`````
+
+`````{py:class} OrganizationPeopleView(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.contrib.auth.mixins.UserPassesTestMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.template_name
+:value: >
+   'onboarding/organizations/people.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.template_name
+```
+
+````
+
+````{py:attribute} row_actions
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.row_actions
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.row_actions
+```
+
+````
+
+````{py:attribute} request_actions
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.request_actions
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.request_actions
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.dispatch
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.dispatch
+```
+
+````
+
+````{py:method} test_func()
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.test_func
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.test_func
+```
+
+````
+
+````{py:method} get_page_title()
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_title
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_title
+```
+
+````
+
+````{py:method} get_page_lead()
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_lead
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_lead
+```
+
+````
+
+````{py:method} get_page_actions()
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_actions
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_page_actions
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.OrganizationPeopleView.post
+```
+
+````
+
+`````

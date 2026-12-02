@@ -1,6 +1,6 @@
 # Contributor models
 
-This page lists the models, fields, managers, methods and helper modules of `fairdm.contrib.contributors` that describe people and organizations: `Contributor`, `Person`, `Organization`, `Affiliation`, `Contribution` and `ContributorIdentifier`. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in [Contribution levels and record access](contribution-levels-and-record-access.md), the methods that change who is credited on a record, which are in [Crediting](crediting.md), or the claiming functions, which are in [Profile claiming](profile-claiming.md). The reasons behind the design are in [How contributor accounts and credits work](../../explanation/how-contributor-accounts-and-credits-work.md).
+This page lists the models, fields, managers, methods and helper modules of `fairdm.contrib.contributors` that describe people and organizations: `Contributor`, `Person`, `Organization`, `Affiliation`, `OrganizationRequest`, `Contribution` and `ContributorIdentifier`. It also covers the profile helper functions, the profile editing forms and the transform classes. It does not cover the contribution levels and the permission checks built on them, which are in [Contribution levels and record access](contribution-levels-and-record-access.md), the methods that change who is credited on a record, which are in [Crediting](crediting.md), or the claiming functions, which are in [Profile claiming](profile-claiming.md). The reasons behind the design are in [How contributor accounts and credits work](../../explanation/how-contributor-accounts-and-credits-work.md).
 
 Every class below is imported from `fairdm.contrib.contributors.models` unless a section says otherwise. The generated [Python API](python-api.md) holds the docstrings.
 
@@ -259,6 +259,28 @@ Two database constraints apply:
 | `primary()` | `Affiliation` or `None` | The affiliation marked primary. Cannot be chained further |
 | `owners()` | Queryset | Current affiliations of type `OWNER`. The one definition of ownership |
 | `managers()` | Queryset | Current affiliations of type `OWNER` or `ADMIN`. Leave out one person with `.exclude(person=...)` to ask who else could vouch for them |
+
+## OrganizationRequest
+
+`OrganizationRequest` is a person's request to manage an organization, kept while it waits and after it is decided. Requests are ordered newest first. It has no admin listing.
+
+| Field | Type | Default | Meaning | Valid values |
+|---|---|---|---|---|
+| `person` | `ForeignKey` to the user model | Required | The person asking. Reverse accessor `organization_requests`. Deleting the person deletes the request | A person |
+| `organization` | `ForeignKey` to `Organization` | Required | The organization asked for. Reverse accessor `manage_requests`. Deleting the organization deletes the request | An organization |
+| `evidence` | `CharField` | Required | What the person gives as proof | A value of `OrganizationRequest.Evidence`: `email-domain` or `word` |
+| `evidence_detail` | `CharField` | Empty | The email address given as proof, empty for a word | Text, 255 characters at most |
+| `goes_to` | `CharField` | Required | Who decides the request | A value of `OrganizationRequest.GoesTo`: `managers`, `community` or `domain` |
+| `position` | `CharField` | Empty | The person's role at the organization | Text, 255 characters at most |
+| `note` | `TextField` | Empty | What the person adds for whoever decides | Text |
+| `status` | `CharField` | `pending` | Where the request stands | A value of `OrganizationRequest.Status`: `pending`, `approved` or `declined` |
+| `added` | `DateTimeField` | Set once, on creation | When the request was made. Requests are ordered by it | Not set by hand |
+| `modified` | `DateTimeField` | Set on every save | When the request was last saved | Not set by hand |
+| `decided_by` | `ForeignKey` to the user model | `None` | Who decided the request. Deleting that person leaves it empty. No reverse accessor | A person or `None` |
+| `decided` | `DateTimeField` | `None` | When it was decided | A date and time or `None` |
+| `decision_note` | `TextField` | Empty | What the decider adds for the person | Text |
+
+A person has at most one pending request for an organization: a `UniqueConstraint` on `person` and `organization` applies only while `status` is `pending`, so a decided request never blocks a new one. One index on `organization`, `status` and `goes_to` serves the lookup of an organization's waiting requests by who decides them.
 
 ## Contribution
 

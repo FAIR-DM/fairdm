@@ -59,7 +59,15 @@ Bases: {py:obj}`Exception`
 
 ````
 
-````{py:method} create_organization(name, kind, city, *, department='', start='', end='', primary=False)
+````{py:method} confirmed_email_at(organization)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at
+```
+
+````
+
+````{py:method} create_organization(name, kind, city, *, parent=None, website='', profile='', department='', start='', end='', primary=False)
 :canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization

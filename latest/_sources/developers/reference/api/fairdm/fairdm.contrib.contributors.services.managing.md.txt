@@ -1,0 +1,339 @@
+# {py:mod}`fairdm.contrib.contributors.services.managing`
+
+```{py:module} fairdm.contrib.contributors.services.managing
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Route <fairdm.contrib.contributors.services.managing.Route>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Route
+    :summary:
+    ```
+* - {py:obj}`Waiting <fairdm.contrib.contributors.services.managing.Waiting>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Waiting
+    :summary:
+    ```
+* - {py:obj}`Managing <fairdm.contrib.contributors.services.managing.Managing>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Type <fairdm.contrib.contributors.services.managing.Type>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Type
+    :summary:
+    ```
+* - {py:obj}`Evidence <fairdm.contrib.contributors.services.managing.Evidence>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Evidence
+    :summary:
+    ```
+* - {py:obj}`Status <fairdm.contrib.contributors.services.managing.Status>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Status
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} Type
+:canonical: fairdm.contrib.contributors.services.managing.Type
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Type
+```
+
+````
+
+````{py:data} Evidence
+:canonical: fairdm.contrib.contributors.services.managing.Evidence
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Evidence
+```
+
+````
+
+````{py:data} Status
+:canonical: fairdm.contrib.contributors.services.managing.Status
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Status
+```
+
+````
+
+````{py:exception} ManagingRefused()
+:canonical: fairdm.contrib.contributors.services.managing.ManagingRefused
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.ManagingRefused
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.ManagingRefused.__init__
+```
+
+````
+
+`````{py:class} Route
+:canonical: fairdm.contrib.contributors.services.managing.Route
+
+Bases: {py:obj}`typing.NamedTuple`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Route
+```
+
+````{py:attribute} kind
+:canonical: fairdm.contrib.contributors.services.managing.Route.kind
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Route.kind
+```
+
+````
+
+````{py:attribute} email
+:canonical: fairdm.contrib.contributors.services.managing.Route.email
+:type: str | None
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Route.email
+```
+
+````
+
+````{py:attribute} managers
+:canonical: fairdm.contrib.contributors.services.managing.Route.managers
+:type: object
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Route.managers
+```
+
+````
+
+`````
+
+`````{py:class} Waiting
+:canonical: fairdm.contrib.contributors.services.managing.Waiting
+
+Bases: {py:obj}`typing.NamedTuple`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Waiting
+```
+
+````{py:attribute} affiliations
+:canonical: fairdm.contrib.contributors.services.managing.Waiting.affiliations
+:type: object
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Waiting.affiliations
+```
+
+````
+
+````{py:attribute} requests
+:canonical: fairdm.contrib.contributors.services.managing.Waiting.requests
+:type: object
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Waiting.requests
+```
+
+````
+
+````{py:property} count
+:canonical: fairdm.contrib.contributors.services.managing.Waiting.count
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Waiting.count
+```
+
+````
+
+`````
+
+`````{py:class} Managing(organization, by=None)
+:canonical: fairdm.contrib.contributors.services.managing.Managing
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.__init__
+```
+
+````{py:method} route_for(person)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.route_for
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.route_for
+```
+
+````
+
+````{py:method} has_waiting_request(person)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.has_waiting_request
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.has_waiting_request
+```
+
+````
+
+````{py:method} take_control(person, position='', note='')
+:canonical: fairdm.contrib.contributors.services.managing.Managing.take_control
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.take_control
+```
+
+````
+
+````{py:method} people_waiting()
+:canonical: fairdm.contrib.contributors.services.managing.Managing.people_waiting
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.people_waiting
+```
+
+````
+
+````{py:method} changing(row)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.changing
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.changing
+```
+
+````
+
+````{py:method} holds(affiliation, *kinds)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.holds
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.holds
+```
+
+````
+
+````{py:method} awaits_managers(request)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.awaits_managers
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.awaits_managers
+```
+
+````
+
+````{py:method} refuse_unless(allowed, message)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.refuse_unless
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.refuse_unless
+```
+
+````
+
+````{py:method} list_as_member(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.list_as_member
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.list_as_member
+```
+
+````
+
+````{py:method} decline(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.decline
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.decline
+```
+
+````
+
+````{py:method} approve_request(request)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.approve_request
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.approve_request
+```
+
+````
+
+````{py:method} decline_request(request, note='')
+:canonical: fairdm.contrib.contributors.services.managing.Managing.decline_request
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.decline_request
+```
+
+````
+
+````{py:method} make_manager(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.make_manager
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.make_manager
+```
+
+````
+
+````{py:method} make_member(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.make_member
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.make_member
+```
+
+````
+
+````{py:method} remove(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.remove
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.remove
+```
+
+````
+
+````{py:method} hand_over(affiliation)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.hand_over
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.hand_over
+```
+
+````
+
+````{py:method} lock()
+:canonical: fairdm.contrib.contributors.services.managing.Managing.lock
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.lock
+```
+
+````
+
+````{py:method} raise_affiliation(person, kind)
+:canonical: fairdm.contrib.contributors.services.managing.Managing.raise_affiliation
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.managing.Managing.raise_affiliation
+```
+
+````
+
+`````

@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="fairdm.contrib.contributors.services.merge" href="fairdm.contrib.contributors.services.merge.html" />
-    <link rel="prev" title="fairdm.contrib.contributors.services.claiming" href="fairdm.contrib.contributors.services.claiming.html" /> 
+    <link rel="prev" title="fairdm.contrib.contributors.services.managing" href="fairdm.contrib.contributors.services.managing.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -387,6 +388,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.AffiliationRefused"><code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating"><code class="docutils literal notranslate"><span class="pre">Affiliating</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at"><code class="docutils literal notranslate"><span class="pre">Affiliating.has_confirmed_email_at()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="docutils literal notranslate"><span class="pre">Affiliating.confirmed_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization"><code class="docutils literal notranslate"><span class="pre">Affiliating.create_organization()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate"><code class="docutils literal notranslate"><span class="pre">Affiliating.affiliate()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.end"><code class="docutils literal notranslate"><span class="pre">Affiliating.end()</span></code></a></li>
@@ -459,8 +461,21 @@ True when one of the person’s verified addresses is at the organization.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at">
+<span class="sig-name descname"><span class="pre">confirmed_email_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: confirmed_email_at" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at" title="Link to this definition">¶</a></dt>
+<dd><p>Return the person’s first verified address at the organization.</p>
+<p>The address is compared as <code class="docutils literal notranslate"><span class="pre">has_confirmed_email_at</span></code> describes. Addresses the
+person has not verified never count.</p>
+<p>Args:
+organization: The organization, whose <code class="docutils literal notranslate"><span class="pre">domains()</span></code> are compared.</p>
+<p>Returns:
+The address, or None when none of the verified ones is at the
+organization.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization">
-<span class="sig-name descname"><span class="pre">create_organization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">city</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">department</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: create_organization" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">create_organization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">city</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">website</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">department</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: create_organization" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization" title="Link to this definition">¶</a></dt>
 <dd><p>Make an organization the portal does not hold, with the person as its owner.</p>
 <p>The organization and the owner’s affiliation are made together or not at all.
 The affiliation takes the department, the start date and the primary rules of
@@ -469,6 +484,10 @@ The affiliation takes the department, the start date and the primary rules of
 name: The organization’s name.
 kind: One of the organization types.
 city: The city it is in.
+parent: The organization it is part of, none for a top-level one.
+website: Its web address, empty for none. It is stored as the only entry
+of the organization’s links.
+profile: A description of it, empty for none.
 department: The department or group there, empty for none.
 start: When the person began, as <code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>,
 empty for unknown.
@@ -570,9 +589,9 @@ AffiliationRefused: It is not the person’s, or it is an owner’s.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contrib.contributors.services.claiming.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.contrib.contributors.services.managing.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.claiming</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.managing</span></code></span></span>
               </a>
               <a href="fairdm.contrib.contributors.services.merge.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.merge</span></code></span></span>
@@ -593,6 +612,7 @@ AffiliationRefused: It is not the person’s, or it is an owner’s.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.AffiliationRefused"><code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating"><code class="docutils literal notranslate"><span class="pre">Affiliating</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at"><code class="docutils literal notranslate"><span class="pre">Affiliating.has_confirmed_email_at()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="docutils literal notranslate"><span class="pre">Affiliating.confirmed_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization"><code class="docutils literal notranslate"><span class="pre">Affiliating.create_organization()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate"><code class="docutils literal notranslate"><span class="pre">Affiliating.affiliate()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.services.affiliating.Affiliating.end"><code class="docutils literal notranslate"><span class="pre">Affiliating.end()</span></code></a></li>

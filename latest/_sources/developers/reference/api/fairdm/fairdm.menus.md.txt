@@ -6,3 +6,26 @@
 ```{autodoc2-docstring} fairdm.menus
 :allowtitles:
 ```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`is_signed_in <fairdm.menus.is_signed_in>`
+  - ```{autodoc2-docstring} fairdm.menus.is_signed_in
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} is_signed_in(request, **kwargs)
+:canonical: fairdm.menus.is_signed_in
+
+```{autodoc2-docstring} fairdm.menus.is_signed_in
+```
+````

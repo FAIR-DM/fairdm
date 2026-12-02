@@ -24,6 +24,8 @@ fairdm.contrib.onboarding.menus
 fairdm.contrib.onboarding.admin
 fairdm.contrib.onboarding.picker
 fairdm.contrib.onboarding.views
+fairdm.contrib.onboarding.organization_views
 fairdm.contrib.onboarding.apps
+fairdm.contrib.onboarding.organization_forms
 fairdm.contrib.onboarding.forms
 ```

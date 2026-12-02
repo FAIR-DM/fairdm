@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.factories.contributors.AffiliationFactory
     :summary:
     ```
+* - {py:obj}`OrganizationRequestFactory <fairdm.factories.contributors.OrganizationRequestFactory>`
+  - ```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory
+    :summary:
+    ```
 * - {py:obj}`ContributionFactory <fairdm.factories.contributors.ContributionFactory>`
   - ```{autodoc2-docstring} fairdm.factories.contributors.ContributionFactory
     :summary:
@@ -455,6 +459,84 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
    '2020'
 
 ```{autodoc2-docstring} fairdm.factories.contributors.AffiliationFactory.start_date
+```
+
+````
+
+``````
+
+``````{py:class} OrganizationRequestFactory
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory
+
+Bases: {py:obj}`factory.django.DjangoModelFactory`
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory
+```
+
+`````{py:class} Meta
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.Meta
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.Meta.model
+```
+
+````
+
+`````
+
+````{py:attribute} person
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.person
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.person
+```
+
+````
+
+````{py:attribute} organization
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.organization
+:value: >
+   'SubFactory(...)'
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.organization
+```
+
+````
+
+````{py:attribute} evidence
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.evidence
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.evidence
+```
+
+````
+
+````{py:attribute} evidence_detail
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.evidence_detail
+:value: >
+   'Sequence(...)'
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.evidence_detail
+```
+
+````
+
+````{py:attribute} goes_to
+:canonical: fairdm.factories.contributors.OrganizationRequestFactory.goes_to
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.factories.contributors.OrganizationRequestFactory.goes_to
 ```
 
 ````

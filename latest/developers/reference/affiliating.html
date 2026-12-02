@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-fields.html">Model fields</a></li>
@@ -402,25 +403,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_confirmed_email_at(organization)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>True when one of the person’s verified email addresses is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>, as <code class="docutils literal notranslate"><span class="pre">Organization.has_email_at</span></code> decides</p></td>
+<td><p>True when <code class="docutils literal notranslate"><span class="pre">confirmed_email_at(organization)</span></code> finds an address, so one of the person’s verified email addresses is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>, as <code class="docutils literal notranslate"><span class="pre">Organization.has_email_at</span></code> decides</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_organization(name,</span> <span class="pre">kind,</span> <span class="pre">city,</span> <span class="pre">*,</span> <span class="pre">department='',</span> <span class="pre">start='',</span> <span class="pre">end='',</span> <span class="pre">primary=False)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">confirmed_email_at(organization)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The first of the person’s verified email addresses that is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>, in the order they were added, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when none is. An unverified address never counts</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create_organization(name,</span> <span class="pre">kind,</span> <span class="pre">city,</span> <span class="pre">*,</span> <span class="pre">parent=None,</span> <span class="pre">website='',</span> <span class="pre">profile='',</span> <span class="pre">department='',</span> <span class="pre">start='',</span> <span class="pre">end='',</span> <span class="pre">primary=False)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>Makes an organization the portal does not hold and the person’s affiliation to it of owner type, together or not at all. The affiliation takes the primary rule of <code class="docutils literal notranslate"><span class="pre">affiliate</span></code>. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code>, making nothing, when <code class="docutils literal notranslate"><span class="pre">end</span></code> is given, because a new organization has no past owner</p></td>
+<td><p>Makes an organization the portal does not hold and the person’s affiliation to it of owner type, together or not at all. <code class="docutils literal notranslate"><span class="pre">parent</span></code> makes it part of another organization, <code class="docutils literal notranslate"><span class="pre">profile</span></code> is its description and <code class="docutils literal notranslate"><span class="pre">website</span></code> becomes the only entry of its <code class="docutils literal notranslate"><span class="pre">links</span></code>, both empty for none. The affiliation takes the primary rule of <code class="docutils literal notranslate"><span class="pre">affiliate</span></code>. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code>, making nothing, when <code class="docutils literal notranslate"><span class="pre">end</span></code> is given, because a new organization has no past owner</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">affiliate(organization,</span> <span class="pre">*,</span> <span class="pre">department,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">primary)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">affiliate(organization,</span> <span class="pre">*,</span> <span class="pre">department,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">primary)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Affiliation</span></code></p></td>
 <td><p>Adds the organization to the person’s affiliations. It is of member type when the person has a verified email address at the organization or nobody else manages it, and pending otherwise. It is primary when the person has no current affiliation or <code class="docutils literal notranslate"><span class="pre">primary</span></code> is set, and never when it has ended. <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> are partial dates (<code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>), empty for none. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code>, changing nothing, when the person already has an affiliation to the organization</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">end(affiliation)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end(affiliation)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>Sets Until to the current year and clears primary. No other affiliation becomes primary. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> for owner type and for an affiliation that has already ended</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>Deletes the affiliation and leaves the organization. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> for owner type</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make_primary(affiliation)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_primary(affiliation)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>Makes a current affiliation the person’s only primary one. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> for an ended affiliation</p></td>
 </tr>

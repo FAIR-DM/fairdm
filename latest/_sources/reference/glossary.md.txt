@@ -103,6 +103,12 @@ Keywords
     The terms that describe a record. A record carries free keywords, and a project or dataset can
     also carry keywords from a {term}`controlled vocabulary`.
 
+Manager
+    The owner or an administrator of an {term}`organization`, with a current
+    {term}`affiliation`. A manager decides who the organization lists as members and who else
+    manages it. An affiliation that has ended makes nobody a manager. Making a member a manager
+    sets their affiliation type to Admin.
+
 Measurement
     A single observation or analysis made on a {term}`sample`. A measurement belongs to a
     {term}`dataset`. Each kind of measurement is a {term}`measurement type` of its own.

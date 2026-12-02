@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.menus.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Declares the site navigation menu." />
-<meta name="description" content="Declares the site navigation menu." />
+<meta property="og:description" content="Declares the site navigation menu. Module Contents: Functions:,, is_signed_in, Return whether the request’s user is signed in.,,,, API:" />
+<meta name="description" content="Declares the site navigation menu. Module Contents: Functions:,, is_signed_in, Return whether the request’s user is signed in.,,,, API:" />
 
     <title>fairdm.menus &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -375,11 +376,53 @@ commentsRunWhenDOMLoaded(addUtterances);
               <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/developers/reference/api/fairdm/fairdm.menus.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.menus.is_signed_in"><code class="docutils literal notranslate"><span class="pre">is_signed_in()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+          </details>
         <article class="daisy-sphinx-content">
           
   <section id="module-fairdm.menus">
 <span id="fairdm-menus"></span><h1><a class="reference internal" href="#module-fairdm.menus" title="fairdm.menus"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.menus" href="#module-fairdm.menus" title="Link to this heading">¶</a></h1>
 <p>Declares the site navigation menu.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.menus.is_signed_in" title="fairdm.menus.is_signed_in"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_signed_in</span></code></a></p></td>
+<td><p>Return whether the request’s user is signed in.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.menus.is_signed_in">
+<span class="sig-name descname"><span class="pre">is_signed_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/menus.html#is_signed_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: is_signed_in" href="#fairdm.menus.is_signed_in" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the request’s user is signed in.</p>
+<p>Args:
+request: The current request.
+**kwargs: Unused menu check keyword arguments.</p>
+<p>Returns:
+<code class="docutils literal notranslate"><span class="pre">True</span></code> when the user is signed in.</p>
+</dd></dl>
+
+</section>
+</section>
 </section>
 
 
@@ -399,7 +442,21 @@ commentsRunWhenDOMLoaded(addUtterances);
       </div>
     </main>
       <aside class="daisy-area-secondary" aria-label="Page tools">
-        <div class="daisy-secondary daisy-secondary-inner"></div>
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.menus.is_signed_in"><code class="docutils literal notranslate"><span class="pre">is_signed_in()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav></div>
       </aside>
 
     <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">

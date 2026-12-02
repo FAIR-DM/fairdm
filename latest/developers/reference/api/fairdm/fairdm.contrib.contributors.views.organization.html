@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.contributors.views.organization.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Views for listing and creating organisations. Module Contents: Classes:,, OrganizationListView, List organisations.,, OrganizationCreateView, Create a new organization.,,,, API:" />
-<meta name="description" content="Views for listing and creating organisations. Module Contents: Classes:,, OrganizationListView, List organisations.,, OrganizationCreateView, Create a new organization.,,,, API:" />
+<meta property="og:description" content="Views for listing organisations. Module Contents: Classes:,, OrganizationListView, List organisations.,,,, API:" />
+<meta name="description" content="Views for listing organisations. Module Contents: Classes:,, OrganizationListView, List organisations.,,,, API:" />
 
     <title>fairdm.contrib.contributors.views.organization &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -393,12 +394,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters"><code class="docutils literal notranslate"><span class="pre">OrganizationListView.toolbar_filters</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.heading_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.form_valid()</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -410,7 +405,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="module-fairdm.contrib.contributors.views.organization">
 <span id="fairdm-contrib-contributors-views-organization"></span><h1><a class="reference internal" href="#module-fairdm.contrib.contributors.views.organization" title="fairdm.contrib.contributors.views.organization"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.views.organization</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.contributors.views.organization" href="#module-fairdm.contrib.contributors.views.organization" title="Link to this heading">¶</a></h1>
-<p>Views for listing and creating organisations.</p>
+<p>Views for listing organisations.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
@@ -419,9 +414,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationListView" title="fairdm.contrib.contributors.views.organization.OrganizationListView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationListView</span></code></a></p></td>
 <td><p>List organisations.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView" title="fairdm.contrib.contributors.views.organization.OrganizationCreateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationCreateView</span></code></a></p></td>
-<td><p>Create a new organization.</p></td>
 </tr>
 </tbody>
 </table>
@@ -473,32 +465,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.views.organization.OrganizationCreateView">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationCreateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationCreateView" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMCreateView</span></code></p>
-<p>Create a new organization.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config">
-<span class="sig-name descname"><span class="pre">heading_config</span></span><a class="headerlink" aria-label="Link to this definition: heading_config" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class">
-<span class="sig-name descname"><span class="pre">form_class</span></span><a class="headerlink" aria-label="Link to this definition: form_class" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid">
-<span class="sig-name descname"><span class="pre">form_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: form_valid" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid" title="Link to this definition">¶</a></dt>
-<dd><p>Save the organisation.</p>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -534,12 +500,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationListView.list_item_template"><code class="docutils literal notranslate"><span class="pre">OrganizationListView.list_item_template</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationListView.grid"><code class="docutils literal notranslate"><span class="pre">OrganizationListView.grid</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters"><code class="docutils literal notranslate"><span class="pre">OrganizationListView.toolbar_filters</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.heading_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateView.form_valid()</span></code></a></li>
 </ul>
 </li>
 </ul>

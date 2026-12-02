@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker
     :summary:
     ```
+* - {py:obj}`OrganizationPicker <fairdm.contrib.onboarding.picker.OrganizationPicker>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -29,6 +33,14 @@
 
 * - {py:obj}`affiliation_results <fairdm.contrib.onboarding.picker.affiliation_results>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.affiliation_results
+    :summary:
+    ```
+* - {py:obj}`new_organization_address <fairdm.contrib.onboarding.picker.new_organization_address>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.new_organization_address
+    :summary:
+    ```
+* - {py:obj}`organization_results <fairdm.contrib.onboarding.picker.organization_results>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.organization_results
     :summary:
     ```
 ````
@@ -45,6 +57,14 @@
     ```
 * - {py:obj}`ROR_ADDRESS <fairdm.contrib.onboarding.picker.ROR_ADDRESS>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_ADDRESS
+    :summary:
+    ```
+* - {py:obj}`MANAGE_PICKER <fairdm.contrib.onboarding.picker.MANAGE_PICKER>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.MANAGE_PICKER
+    :summary:
+    ```
+* - {py:obj}`PARENT_PICKER <fairdm.contrib.onboarding.picker.PARENT_PICKER>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.PARENT_PICKER
     :summary:
     ```
 ````
@@ -67,6 +87,26 @@
    'https://ror.org/{}'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.ROR_ADDRESS
+```
+
+````
+
+````{py:data} MANAGE_PICKER
+:canonical: fairdm.contrib.onboarding.picker.MANAGE_PICKER
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.MANAGE_PICKER
+```
+
+````
+
+````{py:data} PARENT_PICKER
+:canonical: fairdm.contrib.onboarding.picker.PARENT_PICKER
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.PARENT_PICKER
 ```
 
 ````
@@ -146,5 +186,84 @@
 :canonical: fairdm.contrib.onboarding.picker.affiliation_results
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.affiliation_results
+```
+````
+
+````{py:function} new_organization_address()
+:canonical: fairdm.contrib.onboarding.picker.new_organization_address
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.new_organization_address
+```
+````
+
+`````{py:class} OrganizationPicker(person, query, here='', parent=False)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker
+
+Bases: {py:obj}`fairdm.contrib.onboarding.picker.AffiliationPicker`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.__init__
+```
+
+````{py:method} address(**picked)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.address
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.address
+```
+
+````
+
+````{py:method} orcid_rows()
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows
+```
+
+````
+
+````{py:method} portal_rows(orcid)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows
+```
+
+````
+
+````{py:method} facts_of(organization)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of
+```
+
+````
+
+````{py:method} has_managers(organization)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers
+```
+
+````
+
+````{py:method} context()
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.context
+```
+
+````
+
+`````
+
+````{py:function} organization_results(person, query, here, parent=False)
+:canonical: fairdm.contrib.onboarding.picker.organization_results
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.organization_results
 ```
 ````

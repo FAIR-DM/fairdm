@@ -27,6 +27,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.models.Affiliation
     :summary:
     ```
+* - {py:obj}`OrganizationRequest <fairdm.contrib.contributors.models.OrganizationRequest>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest
+    :summary:
+    ```
 * - {py:obj}`Organization <fairdm.contrib.contributors.models.Organization>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.models.Organization
     :summary:
@@ -1200,6 +1204,318 @@ Bases: {py:obj}`fairdm.db.models.IntegerChoices`
 ```
 
 ````
+
+``````{py:class} OrganizationRequest(*args, **kwargs)
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest
+
+Bases: {py:obj}`fairdm.db.models.Model`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.__init__
+```
+
+`````{py:class} Evidence(*args, **kwds)
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Evidence
+
+Bases: {py:obj}`fairdm.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Evidence
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Evidence.__init__
+```
+
+````{py:attribute} EMAIL_DOMAIN
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN
+:value: >
+   ('email-domain',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN
+```
+
+````
+
+````{py:attribute} WORD
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD
+:value: >
+   ('word',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD
+```
+
+````
+
+`````
+
+`````{py:class} GoesTo(*args, **kwds)
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.GoesTo
+
+Bases: {py:obj}`fairdm.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.GoesTo
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.__init__
+```
+
+````{py:attribute} MANAGERS
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS
+:value: >
+   ('managers',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS
+```
+
+````
+
+````{py:attribute} COMMUNITY
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY
+:value: >
+   ('community',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY
+```
+
+````
+
+````{py:attribute} DOMAIN
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN
+:value: >
+   ('domain',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN
+```
+
+````
+
+`````
+
+`````{py:class} Status(*args, **kwds)
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Status
+
+Bases: {py:obj}`fairdm.db.models.TextChoices`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Status
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Status.__init__
+```
+
+````{py:attribute} PENDING
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING
+:value: >
+   ('pending',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING
+```
+
+````
+
+````{py:attribute} APPROVED
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED
+:value: >
+   ('approved',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED
+```
+
+````
+
+````{py:attribute} DECLINED
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED
+:value: >
+   ('declined',)
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED
+```
+
+````
+
+`````
+
+````{py:attribute} person
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.person
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.person
+```
+
+````
+
+````{py:attribute} organization
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.organization
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.organization
+```
+
+````
+
+````{py:attribute} evidence
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.evidence
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.evidence
+```
+
+````
+
+````{py:attribute} evidence_detail
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail
+```
+
+````
+
+````{py:attribute} goes_to
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.goes_to
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.goes_to
+```
+
+````
+
+````{py:attribute} position
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.position
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.position
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.note
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.note
+```
+
+````
+
+````{py:attribute} status
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.status
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.status
+```
+
+````
+
+````{py:attribute} decided_by
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.decided_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.decided_by
+```
+
+````
+
+````{py:attribute} decided
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.decided
+:value: >
+   'DateTimeField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.decided
+```
+
+````
+
+````{py:attribute} decision_note
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.decision_note
+:value: >
+   'TextField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.decision_note
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta
+```
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name
+```
+
+````
+
+````{py:attribute} verbose_name_plural
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural
+```
+
+````
+
+````{py:attribute} ordering
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering
+:value: >
+   ['-added']
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering
+```
+
+````
+
+````{py:attribute} constraints
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints
+```
+
+````
+
+````{py:attribute} indexes
+:canonical: fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes
+```
+
+````
+
+`````
+
+``````
 
 ``````{py:class} Organization(*args, **kwargs)
 :canonical: fairdm.contrib.contributors.models.Organization

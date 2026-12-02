@@ -19,10 +19,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationListView
     :summary:
     ```
-* - {py:obj}`OrganizationCreateView <fairdm.contrib.contributors.views.organization.OrganizationCreateView>`
-  - ```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView
-    :summary:
-    ```
 ````
 
 ### API
@@ -97,50 +93,6 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
    ['q', 'country']
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters
-```
-
-````
-
-`````
-
-`````{py:class} OrganizationCreateView(**kwargs)
-:canonical: fairdm.contrib.contributors.views.organization.OrganizationCreateView
-
-Bases: {py:obj}`fairdm.views.FairDMCreateView`
-
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView.__init__
-```
-
-````{py:attribute} heading_config
-:canonical: fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView.heading_config
-```
-
-````
-
-````{py:attribute} form_class
-:canonical: fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_class
-```
-
-````
-
-````{py:method} form_valid(form)
-:canonical: fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid
-
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationCreateView.form_valid
 ```
 
 ````

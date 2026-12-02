@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.contrib.contributors.forms.organization.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Forms for creating and editing organisations. Module Contents: Classes:,, OrganizationCreateForm, Create an organisation by ROR lookup or by entering its details.,, OrganizationProfileForm, Edit an..." />
-<meta name="description" content="Forms for creating and editing organisations. Module Contents: Classes:,, OrganizationCreateForm, Create an organisation by ROR lookup or by entering its details.,, OrganizationProfileForm, Edit an..." />
+<meta property="og:description" content="Forms for editing organisations. Module Contents: Classes:,, OrganizationProfileForm, Edit an organisation’s logo, name, country, location and profile.,,,, API:" />
+<meta name="description" content="Forms for editing organisations. Module Contents: Classes:,, OrganizationProfileForm, Edit an organisation’s logo, name, country, location and profile.,,,, API:" />
 
     <title>fairdm.contrib.contributors.forms.organization &#8212; fairdm 0.7.2 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -384,24 +385,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.from_ror"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.from_ror</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.country"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.country</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.location"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.labels"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.labels</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.help_texts</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_location"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_location()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_name"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_name()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_country"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_country()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_from_ror"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_from_ror()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.save"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.save()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.country"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.location</span></code></a></li>
@@ -426,17 +409,14 @@ commentsRunWhenDOMLoaded(addUtterances);
           
   <section id="module-fairdm.contrib.contributors.forms.organization">
 <span id="fairdm-contrib-contributors-forms-organization"></span><h1><a class="reference internal" href="#module-fairdm.contrib.contributors.forms.organization" title="fairdm.contrib.contributors.forms.organization"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.organization</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.contributors.forms.organization" href="#module-fairdm.contrib.contributors.forms.organization" title="Link to this heading">¶</a></h1>
-<p>Forms for creating and editing organisations.</p>
+<p>Forms for editing organisations.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm" title="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationCreateForm</span></code></a></p></td>
-<td><p>Create an organisation by ROR lookup or by entering its details.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm" title="fairdm.contrib.contributors.forms.organization.OrganizationProfileForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm" title="fairdm.contrib.contributors.forms.organization.OrganizationProfileForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a></p></td>
 <td><p>Edit an organisation’s logo, name, country, location and profile.</p></td>
 </tr>
 </tbody>
@@ -445,99 +425,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationCreateForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationCreateForm" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.forms.ModelForm</span></code></p>
-<p>Create an organisation by ROR lookup or by entering its details.</p>
-<p>Only the fields of the submitted <code class="docutils literal notranslate"><span class="pre">action</span></code> (<code class="docutils literal notranslate"><span class="pre">from_ror</span></code> or <code class="docutils literal notranslate"><span class="pre">from_form</span></code>) are required.</p>
-<p>Args:
-*args: Passed to <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code>.
-**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code>.</p>
-<p>Attributes:
-from_ror: The ROR record to look up.
-country: The organisation’s country.
-location: The organisation’s point in WGS 84, typed as a latitude and a longitude.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.from_ror">
-<span class="sig-name descname"><span class="pre">from_ror</span></span><a class="headerlink" aria-label="Link to this definition: from_ror" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.from_ror" title="Link to this definition">¶</a></dt>
-<dd><p>‘RorChoiceField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.country">
-<span class="sig-name descname"><span class="pre">country</span></span><a class="headerlink" aria-label="Link to this definition: country" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.country" title="Link to this definition">¶</a></dt>
-<dd><p>‘ChoiceField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.location">
-<span class="sig-name descname"><span class="pre">location</span></span><a class="headerlink" aria-label="Link to this definition: location" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.location" title="Link to this definition">¶</a></dt>
-<dd><p>‘LocationField(…)’</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="headerlink" aria-label="Link to this definition: Meta" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta" title="Link to this definition">¶</a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.model" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.fields">
-<span class="sig-name descname"><span class="pre">fields</span></span><a class="headerlink" aria-label="Link to this definition: fields" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘from_ror’, ‘name’, ‘location’, ‘country’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.labels">
-<span class="sig-name descname"><span class="pre">labels</span></span><a class="headerlink" aria-label="Link to this definition: labels" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.labels" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.help_texts">
-<span class="sig-name descname"><span class="pre">help_texts</span></span><a class="headerlink" aria-label="Link to this definition: help_texts" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.help_texts" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_location">
-<span class="sig-name descname"><span class="pre">clean_location</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_location" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_location" title="Link to this definition">¶</a></dt>
-<dd><p>Keep the point of the cleaned location, which the model field takes.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_name">
-<span class="sig-name descname"><span class="pre">clean_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_name" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_name" title="Link to this definition">¶</a></dt>
-<dd><p>Require a name when adding manually.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_country">
-<span class="sig-name descname"><span class="pre">clean_country</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_country" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_country" title="Link to this definition">¶</a></dt>
-<dd><p>Require a country when adding manually.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_from_ror">
-<span class="sig-name descname"><span class="pre">clean_from_ror</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_from_ror" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_from_ror" title="Link to this definition">¶</a></dt>
-<dd><p>Require a ROR id when searching ROR.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.save" title="Link to this definition">¶</a></dt>
-<dd><p>Create the organisation from ROR, or save the entered details.</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.forms.organization.OrganizationProfileForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationProfileForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationProfileForm" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm" title="Link to this definition">¶</a></dt>
@@ -627,24 +514,6 @@ location: The organisation’s point in WGS 84, typed as a latitude and a longit
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.from_ror"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.from_ror</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.country"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.country</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.location"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.labels"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.labels</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.Meta.help_texts</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_location"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_location()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_name"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_name()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_country"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_country()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.clean_from_ror"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.clean_from_ror()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationCreateForm.save"><code class="docutils literal notranslate"><span class="pre">OrganizationCreateForm.save()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.country"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.location</span></code></a></li>

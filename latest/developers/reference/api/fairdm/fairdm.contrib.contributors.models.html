@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -520,6 +521,45 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationMember"><code class="docutils literal notranslate"><span class="pre">OrganizationMember</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence.EMAIL_DOMAIN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence.WORD</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.MANAGERS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.COMMUNITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.DOMAIN</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.PENDING</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.APPROVED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.DECLINED</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.person"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.person</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.organization"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.evidence_detail</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.goes_to"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.goes_to</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.position"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.position</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.note"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.status"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.status</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided_by"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decided_by</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decided</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decision_note"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decision_note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.verbose_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.verbose_name_plural</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.ordering</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.constraints</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.indexes</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization"><code class="docutils literal notranslate"><span class="pre">Organization</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.DEFAULT_IDENTIFIER"><code class="docutils literal notranslate"><span class="pre">Organization.DEFAULT_IDENTIFIER</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.DEFAULT_IDENTIFIER_ICON"><code class="docutils literal notranslate"><span class="pre">Organization.DEFAULT_IDENTIFIER_ICON</span></code></a></li>
@@ -664,22 +704,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.Affiliation" title="fairdm.contrib.contributors.models.Affiliation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Affiliation</span></code></a></p></td>
 <td><p>A person’s membership of an organisation, with time bounds and a verification state.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Organization</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest" title="fairdm.contrib.contributors.models.OrganizationRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationRequest</span></code></a></p></td>
+<td><p>A person’s request to manage an organization, waiting for somebody to decide it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Organization</span></code></a></p></td>
 <td><p>A contributor that represents a group of people, such as a university, institute, company or agency.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Contribution</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Contribution</span></code></a></p></td>
 <td><p>A contributor’s credit on a project, dataset, sample or measurement, based on the DataCite contributor schema.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a></p></td>
 <td><p>An external identifier of a contributor, such as an ORCID iD or a ROR id.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimMethod" title="fairdm.contrib.contributors.models.ClaimMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimMethod</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimMethod" title="fairdm.contrib.contributors.models.ClaimMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimMethod</span></code></a></p></td>
 <td><p>The ways a profile can be claimed.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimingAuditLogManager" title="fairdm.contrib.contributors.models.ClaimingAuditLogManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimingAuditLogManager</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimingAuditLogManager" title="fairdm.contrib.contributors.models.ClaimingAuditLogManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimingAuditLogManager</span></code></a></p></td>
 <td><p>Manager with filters for the claiming audit log.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimingAuditLog" title="fairdm.contrib.contributors.models.ClaimingAuditLog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimingAuditLog</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.models.ClaimingAuditLog" title="fairdm.contrib.contributors.models.ClaimingAuditLog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClaimingAuditLog</span></code></a></p></td>
 <td><p>Immutable audit trail of profile claiming events, created once and never updated.</p></td>
 </tr>
 </tbody>
@@ -1691,6 +1734,202 @@ department: The department or group within the organization, free text.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationRequest" href="#fairdm.contrib.contributors.models.OrganizationRequest" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fairdm.db.models.html#fairdm.db.models.Model" title="fairdm.db.models.Model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.Model</span></code></a></p>
+<p>A person’s request to manage an organization, waiting for somebody to decide it.</p>
+<p>Attributes:
+person: The person asking.
+organization: The organization they ask to manage.
+evidence: What the person gives as proof, an address at the organization’s
+domain or a word.
+evidence_detail: The address or the word.
+goes_to: Who decides the request: the organization’s managers, the community
+or the owner of the domain.
+position: The person’s role at the organization, free text.
+note: What the person adds for whoever decides.
+status: Whether the request waits, is approved or is declined.
+decided_by: The person who decided it, empty while it waits or when they have
+been deleted.
+decided: When it was decided.
+decision_note: What the decider adds for the person.</p>
+<p class="rubric">Initialization</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Evidence">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Evidence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Evidence" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.TextChoices</span></code></p>
+<p>What a person gives as proof that they should manage an organization.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN">
+<span class="sig-name descname"><span class="pre">EMAIL_DOMAIN</span></span><a class="headerlink" aria-label="Link to this definition: EMAIL_DOMAIN" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN" title="Link to this definition">¶</a></dt>
+<dd><p>(‘email-domain’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD">
+<span class="sig-name descname"><span class="pre">WORD</span></span><a class="headerlink" aria-label="Link to this definition: WORD" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD" title="Link to this definition">¶</a></dt>
+<dd><p>(‘word’,)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.GoesTo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GoesTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: GoesTo" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.TextChoices</span></code></p>
+<p>Who decides a request.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS">
+<span class="sig-name descname"><span class="pre">MANAGERS</span></span><a class="headerlink" aria-label="Link to this definition: MANAGERS" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS" title="Link to this definition">¶</a></dt>
+<dd><p>(‘managers’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY">
+<span class="sig-name descname"><span class="pre">COMMUNITY</span></span><a class="headerlink" aria-label="Link to this definition: COMMUNITY" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY" title="Link to this definition">¶</a></dt>
+<dd><p>(‘community’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN">
+<span class="sig-name descname"><span class="pre">DOMAIN</span></span><a class="headerlink" aria-label="Link to this definition: DOMAIN" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN" title="Link to this definition">¶</a></dt>
+<dd><p>(‘domain’,)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Status">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Status" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.TextChoices</span></code></p>
+<p>Where a request stands.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING">
+<span class="sig-name descname"><span class="pre">PENDING</span></span><a class="headerlink" aria-label="Link to this definition: PENDING" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING" title="Link to this definition">¶</a></dt>
+<dd><p>(‘pending’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED">
+<span class="sig-name descname"><span class="pre">APPROVED</span></span><a class="headerlink" aria-label="Link to this definition: APPROVED" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED" title="Link to this definition">¶</a></dt>
+<dd><p>(‘approved’,)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED">
+<span class="sig-name descname"><span class="pre">DECLINED</span></span><a class="headerlink" aria-label="Link to this definition: DECLINED" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED" title="Link to this definition">¶</a></dt>
+<dd><p>(‘declined’,)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.person">
+<span class="sig-name descname"><span class="pre">person</span></span><a class="headerlink" aria-label="Link to this definition: person" href="#fairdm.contrib.contributors.models.OrganizationRequest.person" title="Link to this definition">¶</a></dt>
+<dd><p>‘ForeignKey(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.organization">
+<span class="sig-name descname"><span class="pre">organization</span></span><a class="headerlink" aria-label="Link to this definition: organization" href="#fairdm.contrib.contributors.models.OrganizationRequest.organization" title="Link to this definition">¶</a></dt>
+<dd><p>‘ForeignKey(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.evidence">
+<span class="sig-name descname"><span class="pre">evidence</span></span><a class="headerlink" aria-label="Link to this definition: evidence" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail">
+<span class="sig-name descname"><span class="pre">evidence_detail</span></span><a class="headerlink" aria-label="Link to this definition: evidence_detail" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.goes_to">
+<span class="sig-name descname"><span class="pre">goes_to</span></span><a class="headerlink" aria-label="Link to this definition: goes_to" href="#fairdm.contrib.contributors.models.OrganizationRequest.goes_to" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" aria-label="Link to this definition: position" href="#fairdm.contrib.contributors.models.OrganizationRequest.position" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.note">
+<span class="sig-name descname"><span class="pre">note</span></span><a class="headerlink" aria-label="Link to this definition: note" href="#fairdm.contrib.contributors.models.OrganizationRequest.note" title="Link to this definition">¶</a></dt>
+<dd><p>‘TextField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" aria-label="Link to this definition: status" href="#fairdm.contrib.contributors.models.OrganizationRequest.status" title="Link to this definition">¶</a></dt>
+<dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.decided_by">
+<span class="sig-name descname"><span class="pre">decided_by</span></span><a class="headerlink" aria-label="Link to this definition: decided_by" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided_by" title="Link to this definition">¶</a></dt>
+<dd><p>‘ForeignKey(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.decided">
+<span class="sig-name descname"><span class="pre">decided</span></span><a class="headerlink" aria-label="Link to this definition: decided" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided" title="Link to this definition">¶</a></dt>
+<dd><p>‘DateTimeField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.decision_note">
+<span class="sig-name descname"><span class="pre">decision_note</span></span><a class="headerlink" aria-label="Link to this definition: decision_note" href="#fairdm.contrib.contributors.models.OrganizationRequest.decision_note" title="Link to this definition">¶</a></dt>
+<dd><p>‘TextField(…)’</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="headerlink" aria-label="Link to this definition: Meta" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta" title="Link to this definition">¶</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name">
+<span class="sig-name descname"><span class="pre">verbose_name</span></span><a class="headerlink" aria-label="Link to this definition: verbose_name" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural">
+<span class="sig-name descname"><span class="pre">verbose_name_plural</span></span><a class="headerlink" aria-label="Link to this definition: verbose_name_plural" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering">
+<span class="sig-name descname"><span class="pre">ordering</span></span><a class="headerlink" aria-label="Link to this definition: ordering" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering" title="Link to this definition">¶</a></dt>
+<dd><p>[‘-added’]</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints">
+<span class="sig-name descname"><span class="pre">constraints</span></span><a class="headerlink" aria-label="Link to this definition: constraints" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes">
+<span class="sig-name descname"><span class="pre">indexes</span></span><a class="headerlink" aria-label="Link to this definition: indexes" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Organization">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Organization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Organization" href="#fairdm.contrib.contributors.models.Organization" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.contributors.models.Contributor" title="fairdm.contrib.contributors.models.Contributor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models.Contributor</span></code></a></p>
@@ -2615,6 +2854,45 @@ details: Extra structured details.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationMember"><code class="docutils literal notranslate"><span class="pre">OrganizationMember</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.EMAIL_DOMAIN"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence.EMAIL_DOMAIN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Evidence.WORD"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Evidence.WORD</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.MANAGERS"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.MANAGERS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.COMMUNITY"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.COMMUNITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.GoesTo.DOMAIN"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo.DOMAIN</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.PENDING"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.PENDING</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.APPROVED"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.APPROVED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Status.DECLINED"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Status.DECLINED</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.person"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.person</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.organization"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.evidence_detail"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.evidence_detail</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.goes_to"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.goes_to</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.position"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.position</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.note"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.status"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.status</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided_by"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decided_by</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decided"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decided</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.decision_note"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.decision_note</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.verbose_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.verbose_name_plural</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.ordering"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.ordering</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.constraints"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.constraints</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.OrganizationRequest.Meta.indexes"><code class="docutils literal notranslate"><span class="pre">OrganizationRequest.Meta.indexes</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization"><code class="docutils literal notranslate"><span class="pre">Organization</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.DEFAULT_IDENTIFIER"><code class="docutils literal notranslate"><span class="pre">Organization.DEFAULT_IDENTIFIER</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Organization.DEFAULT_IDENTIFIER_ICON"><code class="docutils literal notranslate"><span class="pre">Organization.DEFAULT_IDENTIFIER_ICON</span></code></a></li>

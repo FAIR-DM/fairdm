@@ -293,6 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../location-fields.html">Location fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../measurement-model.html">Measurement model</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-configuration.html">Model configuration</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../model-fields.html">Model fields</a></li>
@@ -387,6 +388,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS"><code class="docutils literal notranslate"><span class="pre">ROR_MIN_CHARACTERS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.ROR_ADDRESS"><code class="docutils literal notranslate"><span class="pre">ROR_ADDRESS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.MANAGE_PICKER"><code class="docutils literal notranslate"><span class="pre">MANAGE_PICKER</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.PARENT_PICKER"><code class="docutils literal notranslate"><span class="pre">PARENT_PICKER</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker.address"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker.address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker.held_rors"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker.held_rors()</span></code></a></li>
@@ -398,6 +401,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.affiliation_results"><code class="docutils literal notranslate"><span class="pre">affiliation_results()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.new_organization_address"><code class="docutils literal notranslate"><span class="pre">new_organization_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.address"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.orcid_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.portal_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.facts_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.has_managers()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.context"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.context()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.organization_results"><code class="docutils literal notranslate"><span class="pre">organization_results()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -422,6 +436,9 @@ details of the affiliation.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker" title="fairdm.contrib.onboarding.picker.AffiliationPicker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationPicker</span></code></a></p></td>
 <td><p>Build the results of the organization picker for one person and one search.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker" title="fairdm.contrib.onboarding.picker.OrganizationPicker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a></p></td>
+<td><p>Build the results of the picker that finds an organization to manage.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -431,6 +448,12 @@ details of the affiliation.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.affiliation_results" title="fairdm.contrib.onboarding.picker.affiliation_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">affiliation_results</span></code></a></p></td>
+<td><p>Return the context of the organization picker’s results.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.new_organization_address" title="fairdm.contrib.onboarding.picker.new_organization_address"><code class="xref py py-obj docutils literal notranslate"><span class="pre">new_organization_address</span></code></a></p></td>
+<td><p>Return the address of the page that adds an organization.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.organization_results" title="fairdm.contrib.onboarding.picker.organization_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">organization_results</span></code></a></p></td>
 <td><p>Return the context of the organization picker’s results.</p></td>
 </tr>
 </tbody>
@@ -446,6 +469,12 @@ details of the affiliation.</p>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.ROR_ADDRESS" title="fairdm.contrib.onboarding.picker.ROR_ADDRESS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ROR_ADDRESS</span></code></a></p></td>
 <td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.MANAGE_PICKER" title="fairdm.contrib.onboarding.picker.MANAGE_PICKER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MANAGE_PICKER</span></code></a></p></td>
+<td><p>What the search of the page that finds an organization to manage reads.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.picker.PARENT_PICKER" title="fairdm.contrib.onboarding.picker.PARENT_PICKER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PARENT_PICKER</span></code></a></p></td>
+<td><p>What the search of the parent of a new organization reads.</p></td>
 </tr>
 </tbody>
 </table>
@@ -464,6 +493,20 @@ details of the affiliation.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.ROR_ADDRESS">
 <span class="sig-name descname"><span class="pre">ROR_ADDRESS</span></span><a class="headerlink" aria-label="Link to this definition: ROR_ADDRESS" href="#fairdm.contrib.onboarding.picker.ROR_ADDRESS" title="Link to this definition">¶</a></dt>
 <dd><p>‘https://ror.org/{}’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.MANAGE_PICKER">
+<span class="sig-name descname"><span class="pre">MANAGE_PICKER</span></span><a class="headerlink" aria-label="Link to this definition: MANAGE_PICKER" href="#fairdm.contrib.onboarding.picker.MANAGE_PICKER" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+<p>What the search of the page that finds an organization to manage reads.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.PARENT_PICKER">
+<span class="sig-name descname"><span class="pre">PARENT_PICKER</span></span><a class="headerlink" aria-label="Link to this definition: PARENT_PICKER" href="#fairdm.contrib.onboarding.picker.PARENT_PICKER" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+<p>What the search of the parent of a new organization reads.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -562,6 +605,103 @@ The context of <code class="docutils literal notranslate"><span class="pre">affi
 :meth:<code class="docutils literal notranslate"><span class="pre">AffiliationPicker.context</span></code>.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.new_organization_address">
+<span class="sig-name descname"><span class="pre">new_organization_address</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: new_organization_address" href="#fairdm.contrib.onboarding.picker.new_organization_address" title="Link to this definition">¶</a></dt>
+<dd><p>Return the address of the page that adds an organization.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationPicker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">here</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationPicker" href="#fairdm.contrib.onboarding.picker.OrganizationPicker" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker" title="fairdm.contrib.onboarding.picker.AffiliationPicker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.picker.AffiliationPicker</span></code></a></p>
+<p>Build the results of the picker that finds an organization to manage.</p>
+<p>It is the affiliation picker without the ORCID group and without a group of the
+person’s own organizations: those are listed with every other one, so a person can
+open one they manage. Each portal row leads to the pick address of its
+organization and each registry row to the pick address of its registry ID.</p>
+<p>Args:
+person: The signed-in person.
+query: What they typed, or an empty string.
+here: The address of the page that holds the picker.
+parent: Whether the rows choose the parent of a new organization, each asking
+the page that adds one for the chosen-parent fragment.</p>
+<p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.address">
+<span class="sig-name descname"><span class="pre">address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">picked</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: address" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.address" title="Link to this definition">¶</a></dt>
+<dd><p>Return the address a row leads to.</p>
+<p>Args:
+**picked: What the row carries: <code class="docutils literal notranslate"><span class="pre">org</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> or <code class="docutils literal notranslate"><span class="pre">org_name</span></code>.</p>
+<p>Returns:
+The address of the page that adds an organization for a new one, of the
+parent fragment when choosing a parent, else of the pick.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows">
+<span class="sig-name descname"><span class="pre">orcid_rows</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: orcid_rows" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows" title="Link to this definition">¶</a></dt>
+<dd><p>Return no rows: this picker does not read the person’s ORCID record.</p>
+<p>Returns:
+An empty list.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows">
+<span class="sig-name descname"><span class="pre">portal_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orcid</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: portal_rows" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows" title="Link to this definition">¶</a></dt>
+<dd><p>Return the portal’s organizations the typed name finds, none before typing.</p>
+<p>Args:
+orcid: The ORCID group’s rows, which this picker never has.</p>
+<p>Returns:
+A list of <code class="docutils literal notranslate"><span class="pre">(organization,</span> <span class="pre">address)</span></code>, empty until something is typed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of">
+<span class="sig-name descname"><span class="pre">facts_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: facts_of" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of" title="Link to this definition">¶</a></dt>
+<dd><p>Return the line of facts under a portal organization’s name.</p>
+<p>Args:
+organization: The portal organization.</p>
+<p>Returns:
+Its place, its kind, what it is part of, its other names and, unless the
+rows choose a parent, whether it has managers, joined with a dot.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_managers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_managers" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether an organization has someone who manages its page.</p>
+<p>Args:
+organization: The portal organization.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.OrganizationPicker.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: context" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.context" title="Link to this definition">¶</a></dt>
+<dd><p>Return the context of <code class="docutils literal notranslate"><span class="pre">organization_results.html</span></code> for the search.</p>
+<p>Returns:
+The affiliation picker’s context, with <code class="docutils literal notranslate"><span class="pre">portal</span></code> (a dictionary for each
+portal row: <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">url</span></code>, <code class="docutils literal notranslate"><span class="pre">facts</span></code> and <code class="docutils literal notranslate"><span class="pre">managed</span></code>, which
+is None when the rows choose a parent), <code class="docutils literal notranslate"><span class="pre">pick_label</span></code> and a <code class="docutils literal notranslate"><span class="pre">new_row</span></code>
+only when the rows do not choose a parent.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.picker.organization_results">
+<span class="sig-name descname"><span class="pre">organization_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">here</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: organization_results" href="#fairdm.contrib.onboarding.picker.organization_results" title="Link to this definition">¶</a></dt>
+<dd><p>Return the context of the organization picker’s results.</p>
+<p>Args:
+person: The signed-in person.
+query: What they typed in the search, or an empty string.
+here: The address of the page that holds the picker.
+parent: Whether the rows choose the parent of a new organization.</p>
+<p>Returns:
+The context of <code class="docutils literal notranslate"><span class="pre">affiliation_results.html</span></code>; see
+:meth:<code class="docutils literal notranslate"><span class="pre">OrganizationPicker.context</span></code>.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -594,6 +734,8 @@ The context of <code class="docutils literal notranslate"><span class="pre">affi
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.ROR_MIN_CHARACTERS"><code class="docutils literal notranslate"><span class="pre">ROR_MIN_CHARACTERS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.ROR_ADDRESS"><code class="docutils literal notranslate"><span class="pre">ROR_ADDRESS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.MANAGE_PICKER"><code class="docutils literal notranslate"><span class="pre">MANAGE_PICKER</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.PARENT_PICKER"><code class="docutils literal notranslate"><span class="pre">PARENT_PICKER</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker.address"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker.address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.AffiliationPicker.held_rors"><code class="docutils literal notranslate"><span class="pre">AffiliationPicker.held_rors()</span></code></a></li>
@@ -605,6 +747,17 @@ The context of <code class="docutils literal notranslate"><span class="pre">affi
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.affiliation_results"><code class="docutils literal notranslate"><span class="pre">affiliation_results()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.new_organization_address"><code class="docutils literal notranslate"><span class="pre">new_organization_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.address"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.orcid_rows"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.orcid_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.portal_rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.facts_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.has_managers"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.has_managers()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.OrganizationPicker.context"><code class="docutils literal notranslate"><span class="pre">OrganizationPicker.context()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.picker.organization_results"><code class="docutils literal notranslate"><span class="pre">organization_results()</span></code></a></li>
 </ul>
 </li>
 </ul>
