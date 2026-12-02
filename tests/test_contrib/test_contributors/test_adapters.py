@@ -7,8 +7,18 @@ from unittest.mock import MagicMock
 import pytest
 from allauth.account.models import EmailAddress
 from allauth.account.signals import email_confirmed
+from allauth.core.context import request_context
 from allauth.core.exceptions import ImmediateHttpResponse
+from allauth.socialaccount.adapter import get_adapter
+from allauth.socialaccount.internal.flows.login import complete_login
+from allauth.socialaccount.models import SocialAccount, SocialApp, SocialLogin
+from django.contrib.auth.models import AnonymousUser
+from django.contrib.messages import ERROR, get_messages
+from django.contrib.messages.storage.fallback import FallbackStorage
+from django.contrib.sessions.backends.db import SessionStore
+from django.contrib.sites.models import Site
 from django.core import mail
+from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
 from waffle.testutils import override_switch
@@ -20,7 +30,8 @@ from fairdm.contrib.contributors.models import (
     ContributorIdentifier,
     Person,
 )
-from fairdm.core.vocabularies import IDENTIFIER_TYPES
+from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.core.vocabularies import IDENTIFIER_TYPES, ORCID
 from fairdm.factories import PersonFactory
 
 ORCID_UID = "0000-0002-9999-0001"
@@ -518,3 +529,167 @@ class TestSendPasswordResetMail:
         self.request_reset(client, "superuser@example.com")
 
         assert len(mail.outbox) == 1
+
+
+OTHER_ORCID_UID = "0000-0001-5109-3700"
+NEXT_URL = "/account-center/identity/"
+
+
+@pytest.fixture
+def orcid_app(db):
+    app = SocialApp.objects.create(
+        provider="orcid", name="ORCID", client_id="id", secret="secret"
+    )
+    app.sites.add(Site.objects.get_current())
+    return app
+
+
+@pytest.fixture
+def signed_in(orcid_app):
+    return PersonFactory(is_claimed=True, is_active=True, password="x")
+
+
+def orcid_request(user, path="/accounts/orcid/login/callback/"):
+    request = RequestFactory().get(path)
+    request.user = user
+    request.session = SessionStore()
+    request._messages = FallbackStorage(request)
+    return request
+
+
+def orcid_login(uid, process="connect", next_url=NEXT_URL):
+    state = {"process": process}
+    if next_url:
+        state["next"] = next_url
+    sociallogin = SocialLogin(
+        account=SocialAccount(provider="orcid", uid=uid, extra_data={}),
+        provider=get_adapter().get_provider(None, "orcid"),
+    )
+    sociallogin.state = state
+    return sociallogin
+
+
+def run_login(request, sociallogin):
+    with request_context(request):
+        return complete_login(request, sociallogin)
+
+
+def orcid_holders(uid):
+    return list(
+        ContributorIdentifier.objects.filter(value=uid, type_id=ORCID).values_list(
+            "related_id", flat=True
+        )
+    )
+
+
+def linked_user_ids(uid):
+    return list(
+        SocialAccount.objects.filter(provider="orcid", uid=uid).values_list(
+            "user_id", flat=True
+        )
+    )
+
+
+def error_messages(request):
+    return [m for m in get_messages(request) if m.level == ERROR]
+
+
+class TestConnectingOrcidWhileSignedIn:
+    def test_an_id_nobody_holds_is_linked_and_put_on_the_profile(self, signed_in):
+        request = orcid_request(signed_in)
+
+        response = run_login(request, orcid_login(ORCID_UID))
+
+        assert linked_user_ids(ORCID_UID) == [signed_in.pk]
+        assert orcid_holders(ORCID_UID) == [signed_in.pk]
+        assert Identifying(signed_in).orcid() == ORCID_UID
+        assert request.user == signed_in
+        assert response.url == NEXT_URL
+
+    def test_an_unclaimed_profile_holding_the_id_is_never_claimed(
+        self, signed_in, unclaimed_person_with_orcid
+    ):
+        request = orcid_request(signed_in)
+
+        response = run_login(request, orcid_login(ORCID_UID))
+
+        unclaimed_person_with_orcid.refresh_from_db()
+        assert unclaimed_person_with_orcid.is_claimed is False
+        assert orcid_holders(ORCID_UID) == [unclaimed_person_with_orcid.pk]
+        assert linked_user_ids(ORCID_UID) == [signed_in.pk]
+        assert Identifying(signed_in).orcid() is None
+        assert request.user == signed_in
+        assert response.url == NEXT_URL
+
+    def test_a_claimed_profile_holding_the_id_refuses_the_connect(
+        self, signed_in, claimed_person_with_orcid
+    ):
+        request = orcid_request(signed_in)
+
+        response = run_login(request, orcid_login(ORCID_UID))
+
+        assert linked_user_ids(ORCID_UID) == []
+        assert orcid_holders(ORCID_UID) == [claimed_person_with_orcid.pk]
+        assert len(error_messages(request)) == 1
+        assert request.user == signed_in
+        assert response.url == NEXT_URL
+
+    def test_a_second_orcid_account_of_another_id_is_refused(self, signed_in):
+        run_login(orcid_request(signed_in), orcid_login(ORCID_UID))
+        request = orcid_request(signed_in)
+
+        response = run_login(request, orcid_login(OTHER_ORCID_UID))
+
+        assert linked_user_ids(OTHER_ORCID_UID) == []
+        assert orcid_holders(ORCID_UID) == [signed_in.pk]
+        assert orcid_holders(OTHER_ORCID_UID) == []
+        assert len(error_messages(request)) == 1
+        assert response.url == NEXT_URL
+
+    def test_connecting_the_same_account_again_puts_its_id_on_the_profile(
+        self, signed_in
+    ):
+        SocialAccount.objects.create(user=signed_in, provider="orcid", uid=ORCID_UID)
+        request = orcid_request(signed_in)
+
+        run_login(request, orcid_login(ORCID_UID))
+
+        assert linked_user_ids(ORCID_UID) == [signed_in.pk]
+        assert Identifying(signed_in).orcid() == ORCID_UID
+        assert error_messages(request) == []
+
+    def test_an_account_linked_to_another_person_is_not_taken(self, signed_in):
+        other = PersonFactory(is_claimed=True, is_active=True)
+        SocialAccount.objects.create(user=other, provider="orcid", uid=ORCID_UID)
+        request = orcid_request(signed_in)
+
+        run_login(request, orcid_login(ORCID_UID))
+
+        assert linked_user_ids(ORCID_UID) == [other.pk]
+        assert orcid_holders(ORCID_UID) == []
+        assert request.user == signed_in
+
+    def test_a_refusal_never_follows_a_next_from_the_callback(
+        self, signed_in, claimed_person_with_orcid
+    ):
+        request = orcid_request(
+            signed_in, "/accounts/orcid/login/callback/?next=https://evil.example/"
+        )
+
+        response = run_login(request, orcid_login(ORCID_UID, next_url=None))
+
+        assert response.url == reverse("socialaccount_connections")
+
+
+class TestSigningInWithOrcid:
+    def test_an_unclaimed_profile_is_still_claimed_with_the_receivers_connected(
+        self, orcid_app, unclaimed_person_with_orcid
+    ):
+        request = orcid_request(AnonymousUser())
+
+        run_login(request, orcid_login(ORCID_UID, process="login", next_url=None))
+
+        unclaimed_person_with_orcid.refresh_from_db()
+        assert unclaimed_person_with_orcid.is_claimed is True
+        assert linked_user_ids(ORCID_UID) == [unclaimed_person_with_orcid.pk]
+        assert orcid_holders(ORCID_UID) == [unclaimed_person_with_orcid.pk]

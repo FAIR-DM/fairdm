@@ -17,6 +17,7 @@ start with the tutorial.
 - [Sign up](account/sign-up.md)
 - [Sign in](account/sign-in.md)
 - [Account Center](account/account-centre.md)
+- [Your identity](your-identity.md)
 - [Your profile](account/your-profile.md)
 - [Edit profile](account/edit-profile.md)
 - [Organization](account/organization.md)
@@ -119,6 +120,7 @@ collections
 account/sign-up
 account/sign-in
 account/account-centre
+your-identity
 account/your-profile
 account/edit-profile
 account/organization

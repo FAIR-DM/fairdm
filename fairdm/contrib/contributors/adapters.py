@@ -7,11 +7,15 @@ from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from allauth.socialaccount.helpers import render_authentication_error
 from allauth.socialaccount.internal.flows.signup import redirect_to_signup
+from allauth.socialaccount.providers.base import AuthProcess
 from django.conf import settings
-from django.http import HttpRequest
+from django.contrib import messages
+from django.http import HttpRequest, HttpResponseRedirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Person
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.contributors.utils.transforms import ORCIDTransform
 from fairdm.core.vocabularies import ORCID
 
@@ -164,8 +168,83 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         if existing:
             return existing.related
 
+    def refuse_connect(self, request, sociallogin, message):
+        """Stop a connect with a message and send the person back where they started.
+
+        Args:
+            request: The callback request.
+            sociallogin: The social login being connected.
+            message: The sentence the person reads.
+
+        Raises:
+            ImmediateHttpResponse: Always, with the redirect.
+        """
+        messages.error(request, message)
+        url = sociallogin.get_redirect_url(request) or self.get_connect_redirect_url(
+            request, sociallogin.account
+        )
+        raise ImmediateHttpResponse(HttpResponseRedirect(url))
+
+    def guard_connect(self, request, sociallogin):
+        """Keep a signed-in person's ORCID connect from claiming another profile.
+
+        Refuses the connect when a claimed profile of someone else holds the iD, or when
+        the person already has an ORCID account of another iD. When the account is the
+        person's own, puts its iD on the profile, as allauth sends no signal for an
+        account that already exists. Anything else is left to allauth, which links the
+        account to the person.
+
+        Args:
+            request: The callback request, whose user is the signed-in person.
+            sociallogin: The ORCID social login being connected.
+
+        Raises:
+            ImmediateHttpResponse: When the connect is refused.
+        """
+        person = request.user
+        identifying = Identifying(person)
+        account = sociallogin.account
+        linked = identifying.orcid_account()
+        if linked is not None and linked.uid != account.uid:
+            self.refuse_connect(
+                request,
+                sociallogin,
+                _(
+                    "Another ORCID iD is already linked to your account. "
+                    "Unlink it before linking this one."
+                ),
+            )
+        holder = identifying.holder_of(ORCID, account.uid)
+        profile = getattr(holder, "related", None)
+        if (
+            isinstance(profile, Person)
+            and profile.is_claimed
+            and profile.pk != person.pk
+        ):
+            self.refuse_connect(
+                request,
+                sociallogin,
+                _(
+                    "This ORCID iD is already held by another profile on this portal. "
+                    "Contact the portal's staff if it is yours."
+                ),
+            )
+        if account.pk is not None and account.user_id == person.pk:
+            identifying.link_orcid(account)
+
     def pre_social_login(self, request, sociallogin):
-        """Claim an unclaimed profile that already holds the signing-in ORCID iD."""
+        """Claim an unclaimed profile that already holds the signing-in ORCID iD.
+
+        A signed-in person connecting ORCID claims nothing: the connect is guarded and
+        allauth links the account to them.
+        """
+        if (
+            is_provider("orcid", sociallogin)
+            and sociallogin.state.get("process") == AuthProcess.CONNECT
+            and request.user.is_authenticated
+        ):
+            self.guard_connect(request, sociallogin)
+            return
         if is_provider("orcid", sociallogin):
             orcid_id = sociallogin.account.uid
             existing_user = self.get_db_user_by_orcid(orcid_id)

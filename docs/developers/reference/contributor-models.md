@@ -180,6 +180,7 @@ An anonymous visitor, a superuser and the holder of any other portal role get no
 | `get_memberships()` | Queryset | The organization's affiliations with `person` loaded |
 | `get_current_memberships()` | `list` of `Affiliation` | Verified affiliations with no end date, the owner first, then administrators, then members, each group by name |
 | `domains()` | `list` of `str` | The internet domains ROR lists for the organization, in lower case, read from `synced_data["domains"]`. An organization with a ROR identifier and no stored record asks ROR once and keeps the record; when ROR cannot be asked it returns `[]` and stores nothing. Only an organization with no ROR identifier takes its parent's domains |
+| `has_email_at(address, domains=None)` | `bool` | Whether the address is at one of the organization's domains: its whole host, in lower case, equals a domain or ends with a dot and a domain. Takes the domains when the caller has read them, else reads `domains()` |
 | `owner()` | `Person` or `None` | The person with a current owner affiliation |
 | `has_member(user)` | `bool` | Whether the user has a current affiliation of member or above. A visitor is never a member |
 | `is_managed_by(user)` | `bool` | Whether the user has a current affiliation of administrator or owner. A portal role does not count |

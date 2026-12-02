@@ -15,6 +15,10 @@ class ContributorsConfig(AppConfig):
     def ready(self):
         """Connect the receivers for claiming, the shipped portal roles and the weekly refresh."""
         from allauth.account.signals import email_confirmed
+        from allauth.socialaccount.signals import (
+            social_account_added,
+            social_account_removed,
+        )
         from django.contrib.auth.models import Group
         from django.db.models.signals import post_migrate, pre_delete, pre_save
 
@@ -23,9 +27,20 @@ class ContributorsConfig(AppConfig):
             refuse_shipped_role_rename,
             seed_refresh_task,
         )
-        from .signals import handle_email_confirmed
+        from .signals import (
+            handle_email_confirmed,
+            link_orcid_on_connect,
+            unlink_orcid_on_disconnect,
+        )
 
         email_confirmed.connect(handle_email_confirmed)
+        social_account_added.connect(
+            link_orcid_on_connect, dispatch_uid="contributors.link_orcid_on_connect"
+        )
+        social_account_removed.connect(
+            unlink_orcid_on_disconnect,
+            dispatch_uid="contributors.unlink_orcid_on_disconnect",
+        )
         pre_delete.connect(
             refuse_shipped_role_deletion,
             sender=Group,

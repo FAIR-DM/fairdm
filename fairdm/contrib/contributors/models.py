@@ -1489,6 +1489,31 @@ class Organization(Contributor):
             )
         return [domain.lower() for domain in self.synced_data.get("domains") or []]
 
+    def has_email_at(self, address, domains=None):
+        """Say whether an email address is at the organization.
+
+        The address is at the organization when its whole host, in lower case, is
+        one of the organization's domains or ends with a dot and one of them, so
+        ``user@mail.example.org`` is at ``example.org`` while ``user@evil-example.org``
+        and ``user@example.org.evil.net`` are not.
+
+        Args:
+            address: The email address.
+            domains: The organization's domains when the caller has read them
+                already, so that a loop over addresses reads them once. Read from
+                ``domains()`` when None.
+
+        Returns:
+            True when the address is at one of the organization's domains.
+        """
+        if domains is None:
+            domains = self.domains()
+        host = address.rpartition("@")[2].lower()
+        return any(
+            host == domain.lower() or host.endswith("." + domain.lower())
+            for domain in domains
+        )
+
     @property
     def lat(self):
         """The location's latitude, or None without a location."""

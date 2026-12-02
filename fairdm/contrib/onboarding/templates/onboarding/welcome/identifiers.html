@@ -1,0 +1,37 @@
+{% extends "onboarding/welcome/base.html" %}
+{% load i18n %}
+{% block step_title %}{% trans "Personal identifiers" %}{% endblock %}
+{% block step %}
+  <div class="ob-heading">
+    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }} · can be skipped{% endblocktrans %}</span>
+    <h1>{% trans "Personal identifiers" %}</h1>
+    <p>{% trans "They go into published metadata with your name, so a reader can tell you apart from anyone else with it." %}</p>
+  </div>
+
+  <c-onboarding.orcid-panel />
+
+  <form method="post"
+        {% if return_query %}action="{{ return_query }}"{% endif %}
+        id="identifiers"
+        class="ob-stack"
+        novalidate>
+    {% csrf_token %}
+    {% if refused %}
+      <div data-refused>
+        <c-alert variant="error" icon="error" only>{% for message in refused %}{{ message }}{% endfor %}</c-alert>
+      </div>
+    {% endif %}
+    <c-mvp.form.formset :formset="ids"
+                        layout="tabular"
+                        title="{% trans "Other identifiers" %}"
+                        description="{% trans "Published beside your ORCID iD. Add one only if you already have it." %}"
+                        add-label="{% trans "Add an identifier" %}"
+                        remove-label="{% trans "Remove this identifier" %}" />
+    <div class="ob-actions">
+      {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>{% endif %}
+      <span class="ob-spacer"></span>
+      <button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>{% trans "Skip for now" %}</button>
+      <button type="submit" name="action" value="continue" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
+    </div>
+  </form>
+{% endblock step %}

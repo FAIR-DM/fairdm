@@ -8,7 +8,7 @@ The screen is headed **Account Center**, with the line **Manage your account and
 
 ## The sidebar
 
-On the screens of the Account Center, the sidebar shows an **Account Center** entry and an **Account** group. The group has one entry for each card below. Choosing an entry opens the screen that the card's button opens.
+On the screens of the Account Center, the sidebar shows an **Account Center** entry and an **Account** group. The group has one entry for each card below. Choosing an entry opens the screen that the card's button opens. An **Identity** group below it holds [Your identity](../your-identity.md), which shows how you sign in, your email addresses and your personal identifiers.
 
 ## The cards
 

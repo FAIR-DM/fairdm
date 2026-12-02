@@ -2200,3 +2200,37 @@ class TestOrganizationDomains:
         child = self.held_under_ror(parent=parent)
 
         assert child.domains() == []
+
+
+@pytest.mark.django_db
+class TestOrganizationHasEmailAt:
+    @pytest.mark.parametrize(
+        ("address", "domain", "matches"),
+        [
+            ("user@example.org", "example.org", True),
+            ("user@mail.example.org", "example.org", True),
+            ("User@Mail.Example.ORG", "Example.org", True),
+            ("user@evil-example.org", "example.org", False),
+            ("user@example.org.evil.net", "example.org", False),
+            ("user@other.org", "example.org", False),
+        ],
+    )
+    def test_the_whole_host_is_compared_in_lower_case(self, address, domain, matches):
+        from fairdm.factories import OrganizationFactory
+
+        organization = OrganizationFactory(synced_data={"domains": [domain]})
+
+        assert organization.has_email_at(address) is matches
+
+    def test_the_domains_given_are_used_without_reading_them_again(self):
+        from fairdm.factories import OrganizationFactory
+
+        organization = OrganizationFactory()
+
+        assert organization.has_email_at("user@example.org", ["example.org"]) is True
+        assert organization.has_email_at("user@example.org", []) is False
+
+    def test_an_organization_with_no_domains_matches_nothing(self):
+        from fairdm.factories import OrganizationFactory
+
+        assert OrganizationFactory().has_email_at("user@example.org") is False

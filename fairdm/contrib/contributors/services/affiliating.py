@@ -44,17 +44,13 @@ class Affiliating:
         Returns:
             True when one of the person's verified addresses is at the organization.
         """
-        domains = {domain.lower() for domain in organization.domains()}
+        domains = organization.domains()
         if not domains:
             return False
         addresses = EmailAddress.objects.filter(
             user=self.person, verified=True
         ).values_list("email", flat=True)
-        for address in addresses:
-            host = address.rpartition("@")[2].lower()
-            if any(host == domain or host.endswith("." + domain) for domain in domains):
-                return True
-        return False
+        return any(organization.has_email_at(address, domains) for address in addresses)
 
     def create_organization(
         self,

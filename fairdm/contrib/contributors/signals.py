@@ -8,6 +8,7 @@ from django.conf import settings
 
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.services.claiming import claim_via_email
+from fairdm.contrib.contributors.services.identifying import Identifying
 
 logger = logging.getLogger(__name__)
 
@@ -46,3 +47,40 @@ def handle_email_confirmed(sender, request=None, email_address=None, **kwargs):
         claim_via_email(person)
     except Exception:
         logger.exception("claim_via_email failed for email %s", email)
+
+
+def link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs):
+    """Put a connected ORCID account's iD on its person's profile.
+
+    Acts on the login's own user, never the request's: ``request`` is None when an
+    ORCID sign-in claims an unclaimed profile.
+
+    Args:
+        sender: The signal sender.
+        request: The current request, or None.
+        sociallogin: The social login that was connected.
+        **kwargs: Other signal arguments.
+
+    Returns:
+        None.
+    """
+    if sociallogin.account.provider != "orcid":
+        return
+    Identifying(sociallogin.user).link_orcid(sociallogin.account)
+
+
+def unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwargs):
+    """Take a removed ORCID account's iD off its person's profile.
+
+    Args:
+        sender: The signal sender.
+        request: The current request, or None.
+        socialaccount: The account allauth removed.
+        **kwargs: Other signal arguments.
+
+    Returns:
+        None.
+    """
+    if socialaccount.provider != "orcid":
+        return
+    Identifying(socialaccount.user).unlink_orcid(socialaccount)

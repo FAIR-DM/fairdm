@@ -32,6 +32,11 @@ ORCID = f"{IDENTIFIER_TYPES}/orcid"
 ROR = f"{IDENTIFIER_TYPES}/ror"
 WIKIDATA = f"{IDENTIFIER_TYPES}/wikidata"
 CROSSREF_FUNDER_ID = f"{IDENTIFIER_TYPES}/crossref-funder-id"
+RESEARCHER_ID = f"{IDENTIFIER_TYPES}/researcher-id"
+
+#: The identifier types a person may give beside their ORCID iD. The published person
+#: collection lacks ISNI, so the portal names the offered types itself.
+PERSON_IDENTIFIER_TYPES = (RESEARCHER_ID, ISNI)
 
 CREATOR = f"{CONTRIBUTOR_ROLES}/creator"
 CONTACT_PERSON = f"{CONTRIBUTOR_ROLES}/contact-person"

@@ -1,0 +1,30 @@
+{# @description The inside of the ORCID panel: the linked iD, or the reason to link one and the way to do it. Reads orcid, orcid_account and orcid_available from the page. #}
+{# @prop card:bool | default:"false" | description:"Draw the card's extras: the date the iD was linked and the Unlink link." #}
+{% load i18n socialaccount %}
+<c-vars card="" />
+{% if orcid %}
+  <p data-orcid-linked><a class="ob-orcid link" href="https://orcid.org/{{ orcid }}" target="_blank" rel="noopener"><c-icons.orcid /><span class="ob-mono">https://orcid.org/{{ orcid }}</span></a></p>
+  {% if card %}
+    <p class="ob-small ob-muted" data-orcid-date>{% blocktranslate with date=orcid_account.date_joined|date:"j F Y" %}Proved by signing in to ORCID on {{ date }}. It goes on every DOI that credits you.{% endblocktranslate %}</p>
+    <div class="ob-actions"><a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}" data-orcid-unlink>{% translate "Unlink" %}</a></div>
+  {% else %}
+    <p class="ob-why">{% translate "Proved by signing in to ORCID. It goes on every DOI that credits you." %}</p>
+  {% endif %}
+{% elif orcid_available %}
+  {% if card %}
+    <p class="ob-why">{% translate "Your ORCID iD tells readers and indexes which records are yours, even if another researcher has your name. You sign in to ORCID to prove the iD is yours: the portal never asks you to type it." %}</p>
+  {% else %}
+    <p class="ob-why">{% translate "Your ORCID iD tells readers which records are yours, even if another researcher has your name. It also proves at once that profiles credited to it are yours. You sign in to ORCID to link it: the portal never asks you to type it." %}</p>
+  {% endif %}
+  <div class="ob-actions">
+    <form method="post" action="{% provider_login_url 'orcid' %}" data-orcid-sign-in>
+      {% csrf_token %}
+      <input type="hidden" name="process" value="connect">
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" class="btn btn-primary"><span class="ob-orcid"><c-icons.orcid /></span> {% translate "Sign in to ORCID to link it" %}</button>
+    </form>
+    <a class="link ob-small" href="https://orcid.org/register" target="_blank" rel="noopener">{% translate "No ORCID iD? Register for free" %}</a>
+  </div>
+{% else %}
+  <p class="ob-why" data-orcid-unavailable>{% translate "ORCID cannot be linked on this portal." %}</p>
+{% endif %}

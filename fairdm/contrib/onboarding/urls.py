@@ -15,6 +15,12 @@ urlpatterns = [
         views.AffiliationsStepView.as_view(),
         name="affiliations",
     ),
+    path(
+        "welcome/personal-identifiers/",
+        views.IdentifiersStepView.as_view(),
+        name="identifiers",
+    ),
     path("welcome/about-you/", views.AboutStepView.as_view(), name="about"),
     path("welcome/confirm/", views.ConfirmStepView.as_view(), name="confirm"),
+    path("account-center/identity/", views.IdentityView.as_view(), name="identity"),
 ]

@@ -337,10 +337,13 @@ class TestDashboardSettingUp:
 
         panels = page.select('[data-card="setting_up"]')
         assert len(panels) == 1
-        assert hrefs(panels[0]) == [reverse("onboarding:confirm")]
+        assert hrefs(panels[0]) == [
+            reverse("onboarding:identifiers"),
+            reverse("onboarding:confirm"),
+        ]
         assert panels[0].select_one("progress")["value"] == "2"
-        assert panels[0].select_one("progress")["max"] == "3"
-        assert "2 of 3 done" in [
+        assert panels[0].select_one("progress")["max"] == "4"
+        assert "2 of 4 done" in [
             p.get_text(strip=True) for p in panels[0].find_all("p")
         ]
 

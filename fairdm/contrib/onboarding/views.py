@@ -1,8 +1,11 @@
 """The views of the steps a person goes through to set up their profile."""
 
+from allauth.account.models import EmailAddress
+from allauth.socialaccount.adapter import get_adapter
+from allauth.socialaccount.models import SocialAccount
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.exceptions import SuspiciousOperation
+from django.core.exceptions import SuspiciousOperation, ValidationError
 from django.db import transaction
 from django.db.models import Case, F, Value, When
 from django.http import HttpResponse
@@ -19,17 +22,20 @@ from fairdm.contrib.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     count_search,
 )
+from fairdm.views import FairDMTemplateView
 
 from .forms import (
     AboutForm,
     AffiliationDetailsForm,
     NameForm,
     OtherNameFormSet,
+    identifier_formset,
     link_formset_class,
 )
 from .models import NAME_KEY, Onboarding
@@ -42,6 +48,8 @@ LINKS_PREFIX = "links"
 """The prefix of the links' rows in the about step's form."""
 AFFILIATIONS_KEY = "affiliations"
 """The key of the where you work step."""
+IDENTIFIERS_KEY = "identifiers"
+"""The key of the personal identifiers step."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -556,6 +564,91 @@ class AffiliationsStepView(StepView):
         return organization
 
 
+class IdentityContext:
+    """Give a view's template the person's ORCID iD and whether one can be linked.
+
+    List it before the view class it extends, so that it adds to that view's context.
+    """
+
+    def get_context_data(self, **kwargs):
+        """Add `orcid`, `orcid_account` and `orcid_available` to the context.
+
+        `orcid_available` is False when the portal has no ORCID application, as
+        then no one can sign in to ORCID.
+        """
+        context = super().get_context_data(**kwargs)
+        identifying = Identifying(self.request.user)
+        context["orcid"] = identifying.orcid()
+        context["orcid_account"] = identifying.orcid_account()
+        context["orcid_available"] = bool(
+            get_adapter().list_apps(self.request, provider="orcid")
+        )
+        return context
+
+
+class IdentifiersStepView(IdentityContext, StepView):
+    """The personal identifiers step: an ORCID iD, and a ResearcherID and ISNI.
+
+    Skipping saves nothing and marks the step skipped. Continuing saves the rows
+    of other identifiers and marks the step done, also when there are none.
+    Opening the step needs a name.
+    """
+
+    step_key = IDENTIFIERS_KEY
+    needs_name = True
+    template_name = "onboarding/welcome/identifiers.html"
+
+    def next_url(self):
+        """Return the editing page for a person who has finished setting up.
+
+        Returns:
+            The editing page when the person confirmed before, else the address
+            the frame gives.
+        """
+        if self.record.completed is not None:
+            return self.request.user.get_update_url()
+        return super().next_url()
+
+    def get_context_data(self, **kwargs):
+        """Add `ids`, the rows of the person's other identifiers, and `refused`."""
+        context = super().get_context_data(**kwargs)
+        context.setdefault("ids", identifier_formset(self.request.user))
+        context.setdefault("refused", [])
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Skip the step, or save the rows and go on, or show the page again.
+
+        A post without the rows saves nothing and leaves what the person holds.
+
+        Args:
+            request: The request.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect, or the page again when a row is refused.
+        """
+        if request.POST.get("action") == "skip":
+            self.record.mark(IDENTIFIERS_KEY, skipped=True)
+            return redirect(self.next_url())
+        ids = identifier_formset(request.user, request.POST)
+        if f"{ids.prefix}-TOTAL_FORMS" not in request.POST:
+            self.record.mark(IDENTIFIERS_KEY)
+            return redirect(self.next_url())
+        refused = []
+        if ids.is_valid():
+            try:
+                with transaction.atomic():
+                    Identifying(request.user).save_other_identifiers(ids.rows())
+                    self.record.mark(IDENTIFIERS_KEY)
+            except ValidationError as error:
+                refused = error.messages
+            else:
+                return redirect(self.next_url())
+        return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
+
+
 class AboutStepView(StepView):
     """The about you step: the profile image, a few lines and up to three links.
 
@@ -612,7 +705,7 @@ class AboutStepView(StepView):
         return redirect(self.next_url())
 
 
-class ConfirmStepView(StepView):
+class ConfirmStepView(IdentityContext, StepView):
     """The confirm step: what a visitor to the profile sees, and a way to confirm.
 
     Opening it needs a name. Confirming is a POST that records the time and
@@ -627,6 +720,14 @@ class ConfirmStepView(StepView):
         """Add the person whose profile is shown and their current organizations."""
         context = super().get_context_data(**kwargs)
         context["person"] = self.request.user
+        held = list(Identifying(self.request.user).other_identifiers())
+        context["identifiers_shown"] = [
+            (
+                Identifying.FORMATS[row.type_id]["label"],
+                Identifying.shown(row.type_id, row.value),
+            )
+            for row in held
+        ]
         context["organizations"] = (
             self.request.user.affiliations.filter(end_date__isnull=True)
             .select_related("organization")
@@ -641,6 +742,94 @@ class ConfirmStepView(StepView):
             self.record.save(update_fields=["completed"])
         messages.success(request, _("Thank you. Your profile is set up."))
         return redirect("home")
+
+
+class IdentityView(LoginRequiredMixin, IdentityContext, FairDMTemplateView):
+    """Your identity: how a person signs in, their emails and other identifiers.
+
+    The page is in the Account Center. Signing in and emails are changed on
+    allauth's own pages; the rows of other identifiers are saved here. It acts
+    only on the signed-in person.
+    """
+
+    template_name = "onboarding/identity/identity.html"
+    page_title = _("Your identity")
+    page_lead = _(
+        "How you sign in, your email addresses and the identifiers that go "
+        "into published metadata with your name."
+    )
+
+    def email_rows(self):
+        """Return the person's email addresses with where each shows they work.
+
+        Each current organization's domains are read once, however many addresses
+        the person has.
+
+        Returns:
+            One dict per address, the primary one first, with the ``email`` row and
+            ``orgs``, the current organizations a confirmed address is at.
+        """
+        organizations = [
+            affiliation.organization
+            for affiliation in self.request.user.affiliations.current()
+            .select_related("organization")
+            .order_by("organization__name")
+        ]
+        domains = {
+            organization.pk: organization.domains() for organization in organizations
+        }
+        return [
+            {
+                "email": email,
+                "orgs": [
+                    organization
+                    for organization in organizations
+                    if email.verified
+                    and organization.has_email_at(email.email, domains[organization.pk])
+                ],
+            }
+            for email in EmailAddress.objects.filter(user=self.request.user).order_by(
+                "-primary", "email"
+            )
+        ]
+
+    def get_context_data(self, **kwargs):
+        """Add the ways to sign in, the email rows and the identifier rows."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        orcid_account = context["orcid_account"]
+        context.setdefault("ids", identifier_formset(person))
+        context.setdefault("refused", [])
+        context["has_password"] = person.has_usable_password()
+        context["other_accounts"] = SocialAccount.objects.filter(user=person).exclude(
+            pk=getattr(orcid_account, "pk", None)
+        )
+        context["email_rows"] = self.email_rows()
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Save the rows of other identifiers, or show the page with what is wrong.
+
+        Args:
+            request: The request.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect to the rows once saved, or the page again, with what was
+            typed, when a row is refused.
+        """
+        ids = identifier_formset(request.user, request.POST)
+        refused = []
+        if ids.is_valid():
+            try:
+                Identifying(request.user).save_other_identifiers(ids.rows())
+            except ValidationError as error:
+                refused = error.messages
+            else:
+                messages.success(request, _("Your identifiers are saved."))
+                return redirect(reverse("onboarding:identity") + "#identifiers")
+        return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
 
 
 class FinishLaterView(LoginRequiredMixin, View):

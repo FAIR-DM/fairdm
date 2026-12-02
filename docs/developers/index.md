@@ -107,6 +107,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Entrance pages](reference/entrance-pages.md)
 - [Form and filter mixins](reference/form-and-filter-mixins.md)
 - [Home page](reference/home-page.md)
+- [Identifying](reference/identifying.md)
 - [Legal documents](reference/legal-documents.md)
 - [Location fields](reference/location-fields.md)
 - [Management commands](reference/management-commands.md)
@@ -253,6 +254,7 @@ reference/development-accounts
 reference/entrance-pages
 reference/form-and-filter-mixins
 reference/home-page
+reference/identifying
 reference/legal-documents
 reference/location-fields
 reference/management-commands

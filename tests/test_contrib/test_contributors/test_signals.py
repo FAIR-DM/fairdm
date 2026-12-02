@@ -3,8 +3,15 @@
 import pytest
 from allauth.account.models import EmailAddress
 from allauth.account.signals import email_confirmed
+from allauth.socialaccount.models import SocialAccount, SocialLogin
+from allauth.socialaccount.signals import (
+    social_account_added,
+    social_account_removed,
+)
 
-from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.contributors.models import ContributorIdentifier, Person
+from fairdm.core.vocabularies import ORCID
+from fairdm.factories import ContributorIdentifierFactory, PersonFactory
 
 EMAIL = "signal_test@example.com"
 
@@ -63,3 +70,60 @@ class TestHandleEmailConfirmed:
 
         unclaimed_person_with_email.refresh_from_db()
         assert unclaimed_person_with_email.is_claimed is False
+
+
+ORCID_ID = "0000-0002-1825-0097"
+
+
+def orcid_values(person):
+    return list(
+        ContributorIdentifier.objects.filter(related=person, type_id=ORCID).values_list(
+            "value", flat=True
+        )
+    )
+
+
+class TestOrcidReceivers:
+    def test_connecting_an_orcid_account_puts_its_id_on_the_profile(self, db):
+        person = PersonFactory(is_claimed=True)
+        account = SocialAccount.objects.create(
+            user=person, provider="orcid", uid=ORCID_ID
+        )
+        sociallogin = SocialLogin(user=person, account=account)
+
+        social_account_added.send(
+            sender=SocialLogin, request=None, sociallogin=sociallogin
+        )
+
+        assert orcid_values(person) == [ORCID_ID]
+
+    def test_removing_an_orcid_account_takes_its_id_off_the_profile(self, db):
+        person = PersonFactory(is_claimed=True)
+        account = SocialAccount.objects.create(
+            user=person, provider="orcid", uid=ORCID_ID
+        )
+        ContributorIdentifierFactory(related=person, type=ORCID, value=ORCID_ID)
+        account.delete()
+
+        social_account_removed.send(
+            sender=SocialAccount, request=None, socialaccount=account
+        )
+
+        assert orcid_values(person) == []
+
+    def test_another_provider_is_ignored(self, db):
+        person = PersonFactory(is_claimed=True)
+        account = SocialAccount.objects.create(
+            user=person, provider="github", uid=ORCID_ID
+        )
+        ContributorIdentifierFactory(related=person, type=ORCID, value=ORCID_ID)
+        sociallogin = SocialLogin(user=person, account=account)
+
+        social_account_added.send(
+            sender=SocialLogin, request=None, sociallogin=sociallogin
+        )
+        social_account_removed.send(
+            sender=SocialAccount, request=None, socialaccount=account
+        )
+
+        assert orcid_values(person) == [ORCID_ID]
