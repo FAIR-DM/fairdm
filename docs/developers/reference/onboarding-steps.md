@@ -87,6 +87,10 @@ Each step is a view that extends `StepView`, and the addresses sit under `/welco
 | `LinkForm` | One link, as a web address typed after a fixed `https://`. A bare address is stored with `https://` in front, a typed `https://` is not doubled, and `http://` or anything that is not a web address is refused on the link. A stored address shows without its leading `https://`, and a stored `http://` address shows in full and is refused until it is changed |
 | `BaseLinkFormSet` | The rows of `LinkForm`. `links()` returns the address of every row that is kept and not empty |
 | `link_formset_class(count)` | The links formset class for a person with `count` links stored. It allows `max(3, count)` rows and refuses a posted row beyond that, so a profile with more than three links keeps all of them and no row can be added past the third |
+| `IdentifierForm` | One row of another identifier: a type, ResearcherID or ISNI, and a value. A row with neither is ignored. It refuses a type with no value, a value with no type, a value not in the type's format, and a value any other contributor or organization holds, an ISNI whichever way it is written. A cleaned value is the normalised one |
+| `BaseIdentifierFormSet` | The rows of `IdentifierForm`. It refuses a second row of a type already given, and `rows()` returns the type and value of every kept, non-empty row |
+| `IdentifierFormSet` | The formset class, with at most one row per offered type |
+| `identifier_formset(person, data=None)` | The person's formset: bound to `data` when given, otherwise filled from the ResearcherID and ISNI the person holds, or one empty row when there are none |
 | `MAX_LINKS` | The number of link rows offered, 3 |
 | `RETURN_PARAM` | The query parameter that sends a person back to where they came from, `next` |
 | `RETURN_VALUES` | The values of `RETURN_PARAM` that are followed: `confirm`, the confirm step, and `profile`, the person's editing page. Each is compared with the query and never used as an address, so any other value, including an address, is ignored. The step's form posts to the same query, and so does Back, so the way back survives a refused form and Skip |

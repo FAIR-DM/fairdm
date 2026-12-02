@@ -18,6 +18,8 @@ This page lists `Identifying`, the one place a person's ORCID iD is read and kep
 
 `FORMATS`, `normalise` and `holder_of` are members of the class and take no person.
 
+`other_identifiers()` returns the person's identifiers of the offered types. `save_other_identifiers(rows)` takes pairs of a type and a value, in one transaction. It updates or creates the identifier of each type given, deletes the offered types not given, and leaves every other type of identifier alone. A value another profile holds raises a `ValidationError` and changes nothing.
+
 ## Identifier types a person is offered
 
 `fairdm.core.vocabularies.PERSON_IDENTIFIER_TYPES` is `(RESEARCHER_ID, ISNI)`. The ORCID iD is never typed: it is proved by signing in to ORCID. The published person collection of the identifier types vocabulary does not list ISNI, so the portal names the offered types in its own code.
