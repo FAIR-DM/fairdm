@@ -87,4 +87,8 @@ public name, no test of text content or design preferences, translatable strings
 - [x] T016 [US1] Documentation: `docs/users/set-up-your-profile.md`,
   `docs/developers/reference/onboarding-steps.md`, a developer reference page for the affiliation
   service, the `CHANGELOG.md` entry, and the last sentence of specification 020's FR-010.
-- [ ] T017 [US1] The delivered screens match the prototype's look where a reader sees a difference.
+- [x] T017 [US1] The delivered screens match the prototype's look where a reader sees a difference.
+- [x] T021 [US1] The dashboard tests count the where-you-work step.
+- [x] T022 [US1] A long docstring is wrapped.
+- [x] T023 [US1] The independent answer's migration follows the route migration on main.
+- [x] T024 [US1] The page buttons are hidden while the details form is open, and labels and spelling match the prototype.
