@@ -1,0 +1,12 @@
+{% load allauth i18n %}
+{% comment %}
+  The provider's button, as django-mvp-accounts draws it. ORCID is written the way
+  the organisation writes it: allauth names its provider "Orcid.org".
+{% endcomment %}
+{% translate "ORCID" as orcid_name %}
+<c-button href="{{ attrs.href }}"
+          outline
+          block
+          icon="{{ attrs.provider_id }}"
+          title="{% if attrs.provider_id == 'orcid' %}{{ orcid_name }}{% else %}{{ attrs.name }}{% endif %}"
+          text="{% if attrs.provider_id == 'orcid' %}{{ orcid_name }}{% else %}{{ attrs.name }}{% endif %}" />
