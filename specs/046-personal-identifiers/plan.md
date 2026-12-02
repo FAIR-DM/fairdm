@@ -28,6 +28,8 @@ migration.
 - **Established code over custom code.** allauth does the linking, unlinking, refusals and email
   list. django-mvp's formset draws the rows. `Organization.domains()` and the host rule from
   specification 045 are reused.
+- **Ways to sign in and emails** are drawn in `identity/identity.html` with `c-list` and
+  `c-list.row` directly (D12).
 - **Cotton components, never `{% include %}`.** The prototype's `partials/identity.html` becomes
   components.
 - **No custom authentication.** Linking is allauth's connect. The only change to allauth's flow is
@@ -64,11 +66,15 @@ lacks ISNI (D1). Only this module names the types a person is offered.
 - `save_other_identifiers(rows)`: given `(type, value)` pairs, updates or creates one identifier
   per type given and deletes the offered types not given, in one transaction, touching no other
   type (FR-014, D7).
-- Module functions `normalise(type, value)` (upper case, an ISNI without spaces, returns None when
-  the format does not match, FR-013) and `holder_of(type, value, exclude=None)` (the identifier any
-  identifier model holds with that value, an ISNI compared with its spaces removed on both sides,
-  SC-004).
-- `FORMATS`: for each offered type its label, pattern and an example.
+- Class members, not module functions (Article X): `FORMATS` (for each offered type its label,
+  pattern and an example, patterns written with `[0-9]` and `[A-Z]` and applied with `fullmatch`
+  after upper-casing and removing spaces, so non-ASCII digits and a trailing newline fail),
+  `normalise(type, value)` (upper case, an ISNI without spaces, None when the format does not
+  match, FR-013) and `holder_of(type, value, exclude=None)` (the identifier any identifier model
+  holds with that value, an ISNI compared with its spaces removed on both sides, SC-004). The
+  guard and `link_orcid` read the ORCID holder through `holder_of`.
+- Writes run in a savepoint. An `IntegrityError` from two saves of one value at once is read as
+  held by another: the row is refused, and `link_orcid` leaves the profile as it is.
 
 ### `fairdm/contrib/contributors/adapters.py`
 
@@ -76,14 +82,20 @@ lacks ISNI (D1). Only this module names the types a person is offered.
 signed-in person (`request.user.is_authenticated` and the login's `state["process"]` is
 `connect`). In that case: an iD held by a claimed profile that is not the person's refuses the
 connect with a dismissible error message and a redirect to where the person started (FR-006, D3).
-Anything else falls through to allauth, which links the account to the signed-in person and
-refuses an account linked elsewhere itself (FR-005). Sign-up and sign-in stay as on `main`.
+When the account already belongs to the signed-in person (a person who connected ORCID before
+this feature and signs in again), `Identifying(person).link_orcid(account)` runs there, because
+allauth sends no `social_account_added` for an existing account. A person who already has an ORCID
+account of a different iD is refused with a message (D16). Refusals redirect to
+`sociallogin.get_redirect_url(request)`, falling back to the connect redirect, never to a `next`
+read from the callback. Anything else falls through to allauth, which links the account to the
+signed-in person and refuses an account linked elsewhere itself (FR-005). Sign-up and sign-in stay as on `main`.
 
 ### `fairdm/contrib/contributors/signals.py` and `apps.py`
 
 Two receivers, `link_orcid_on_connect` for `social_account_added` and
 `unlink_orcid_on_disconnect` for `social_account_removed`, each acting only for provider `orcid`
-and calling `Identifying`. Connected in `ready()`.
+and calling `Identifying` on `sociallogin.user` and `socialaccount.user`, never `request.user`:
+`request` is None when an ORCID sign-in claims an unclaimed profile. Connected in `ready()`.
 
 ### `fairdm/contrib/contributors/models.py` and `services/affiliating.py`
 
@@ -110,7 +122,8 @@ draws the fields with crispy and the label hidden at small widths, as the links'
   the panel and the rows. POST `skip` marks the step skipped and saves nothing; POST otherwise
   validates the rows, saves them, marks the step done and goes to `next_url()` (FR-001, D14). A
   refused form is shown again with what was entered.
-- `IdentityView` at `account-center/identity/` (name `onboarding:identity`) is a
+- Each organization's `domains()` is read once per request and every address is matched against
+  them (D13). `IdentityView` at `account-center/identity/` (name `onboarding:identity`) is a
   `LoginRequiredMixin` page in the Account Center's layout. GET shows the panel, the ways to sign in,
   the emails and the rows. POST saves the rows, adds the portal's success message and returns to the
   rows' anchor. It acts only on `request.user` (FR-019).
@@ -125,11 +138,9 @@ All under `fairdm/contrib/onboarding/`, ported from the prototype:
 - `templates/cotton/onboarding/orcid_panel.html`: the ORCID panel. A prop `card` chooses the
   bordered card Your identity draws or the plain section the step draws. Linked: the iD with its
   ORCID address and `c-icons.orcid`, and in the card the date it was linked and an Unlink link to the
-  connections page. Not linked: the explanation, the sign-in button (`provider_login_url "orcid"
-  process="connect"`, `next` the page's own address), and the register link. No ORCID application:
+  connections page. Not linked: the explanation, the sign-in as a POST form with the CSRF token to
+  `provider_login_url "orcid"` carrying `process="connect"` and `next` the page's own address, and the register link. No ORCID application:
   the sentence that it cannot be linked and no button (FR-009).
-- `templates/cotton/onboarding/identity_row.html`: a row of a name, a meta line and an action,
-  inside `c-list`, for ways to sign in and emails (D12).
 - `templates/onboarding/welcome/identifiers.html`: the step.
 - `templates/onboarding/identity/identity.html`: Your identity, with the cards for ORCID iD, ways
   to sign in, email addresses and other identifiers.
@@ -177,4 +188,5 @@ wording or layout.
 
 ## Dispatch groups
 
-Six groups, in order, each leaving the tree green (see `tasks.md`).
+Nine existing tests from specification 044 change because a citable step is added after
+`affiliations` and D9 lists it while no ORCID iD is linked; `tasks.md` T006 names each. Six groups, in order, each leaving the tree green (see `tasks.md`).
