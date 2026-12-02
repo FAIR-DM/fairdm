@@ -5,7 +5,6 @@ from __future__ import annotations
 from django.db.models import RestrictedError
 from django.utils.http import url_has_allowed_host_and_scheme
 from meta.views import MetadataMixin
-from mvp_tables.views import MVPTableView
 from mvp.views import (
     MVPCreateView,
     MVPDeleteView,
@@ -14,6 +13,7 @@ from mvp.views import (
     MVPTemplateView,
     MVPUpdateView,
 )
+from mvp_tables.views import MVPTableView
 
 
 class FairDMTemplateView(MetadataMixin, MVPTemplateView):
