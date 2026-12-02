@@ -15,6 +15,7 @@ from fairdm.contrib.contributors.models import (
     Contribution,
     OrganizationRequest,
     Person,
+    WithheldProfile,
 )
 from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
 from fairdm.contrib.onboarding.review_views import ReviewRequestsView
@@ -446,6 +447,154 @@ class TestDecideRequest:
 
         assert client.post(URL, {"action": action, "pk": "x"}).status_code == 404
         assert client.post(URL, {"action": action, "pk": "999999"}).status_code == 404
+
+
+def answers_part(response):
+    """Return the answers card of a rendered page."""
+    return BeautifulSoup(response.content, "html.parser").find(id="answers")
+
+
+def actions_of(response, invitation):
+    """Return the action names offered for one answer on the page."""
+    form = answers_part(response).find(
+        "input", {"name": "pk", "value": str(invitation.pk)}
+    )
+    return [button["value"] for button in form.parent.select("button[name=action]")]
+
+
+@pytest.fixture
+def objected(db):
+    """An answer asking not to be listed, from a profile nobody can sign in to."""
+    profile = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+    return InvitationFactory(
+        profile=profile,
+        answer=Invitation.Answer.OBJECTED,
+        objection=Invitation.Objection.NO_NAME,
+        note="Please leave my name out.",
+    )
+
+
+@pytest.fixture
+def said_not_me(db):
+    """An answer saying the credited profile is not the person."""
+    return InvitationFactory(answer=Invitation.Answer.NOT_ME)
+
+
+class TestAnswersPart:
+    def test_a_waiting_answer_shows_who_what_and_why(self, client, holder, objected):
+        client.force_login(holder)
+
+        part = answers_part(client.get(URL))
+
+        text = part.get_text(" ")
+        assert objected.profile.name in text
+        assert objected.get_answer_display().lower() in text.lower()
+        assert objected.get_objection_display() in text
+        assert objected.note in text
+        (posted,) = part.select('input[name="pk"]')
+        assert posted["value"] == str(objected.pk)
+
+    def test_an_empty_value_shows_a_dash_and_never_none(
+        self, client, holder, said_not_me
+    ):
+        client.force_login(holder)
+
+        text = answers_part(client.get(URL)).get_text(" ")
+
+        assert "\u2014" in text
+        assert "None" not in text
+
+    def test_each_answer_kind_is_offered_only_the_actions_it_allows(
+        self, client, holder, objected, said_not_me
+    ):
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        assert actions_of(response, objected) == ["withhold-name", "keep-profile"]
+        assert actions_of(response, said_not_me) == ["deal-with"]
+
+    def test_an_answer_that_is_reviewed_is_not_listed(self, client, holder, objected):
+        objected.reviewed = True
+        objected.save()
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        assert answers_part(response).select('input[name="pk"]') == []
+        assert len(response.context["answers"]) == 0
+
+
+class TestDecideAnswer:
+    def test_withholding_the_name_withholds_it_and_leaves_the_list(
+        self, client, holder, objected
+    ):
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "withhold-name", "pk": objected.pk})
+
+        assert (response.status_code, response.url) == (302, URL)
+        objected.refresh_from_db()
+        assert (objected.reviewed, objected.reviewed_by) == (True, holder)
+        assert WithheldProfile.objects.filter(person=objected.profile).exists()
+        assert len(client.get(URL).context["answers"]) == 0
+
+    def test_keeping_the_profile_records_the_review_and_changes_nothing_else(
+        self, client, holder, objected
+    ):
+        name = objected.profile.name
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "keep-profile", "pk": objected.pk})
+
+        assert (response.status_code, response.url) == (302, URL)
+        objected.refresh_from_db()
+        assert (objected.reviewed, objected.reviewed_by) == (True, holder)
+        assert Person.objects.get(pk=objected.profile.pk).name == name
+        assert not WithheldProfile.objects.exists()
+
+    def test_dealing_with_a_not_me_records_the_review_and_leaves_the_list(
+        self, client, holder, said_not_me
+    ):
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "deal-with", "pk": said_not_me.pk})
+
+        assert (response.status_code, response.url) == (302, URL)
+        said_not_me.refresh_from_db()
+        assert (said_not_me.reviewed, said_not_me.reviewed_by) == (True, holder)
+        assert len(client.get(URL).context["answers"]) == 0
+
+    @pytest.mark.parametrize("action", ["withhold-name", "keep-profile"])
+    def test_a_second_action_shows_already_decided_and_changes_nothing(
+        self, client, holder, objected, action
+    ):
+        client.force_login(holder)
+        client.post(URL, {"action": "keep-profile", "pk": objected.pk})
+
+        response = client.post(URL, {"action": action, "pk": objected.pk}, follow=True)
+
+        shown = [str(message) for message in response.context["messages"]]
+        assert shown == ["That answer is already decided."]
+        assert not WithheldProfile.objects.exists()
+
+    def test_a_refusal_is_shown_and_changes_nothing(self, client, holder, said_not_me):
+        client.force_login(holder)
+
+        response = client.post(
+            URL, {"action": "withhold-name", "pk": said_not_me.pk}, follow=True
+        )
+
+        said_not_me.refresh_from_db()
+        assert said_not_me.reviewed is False
+        assert len(list(response.context["messages"])) == 1
+
+    def test_a_pk_that_is_no_answer_is_a_404(self, client, holder):
+        client.force_login(holder)
+
+        response = client.post(URL, {"action": "keep-profile", "pk": 99999})
+
+        assert response.status_code == 404
 
 
 class TestPost:

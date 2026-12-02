@@ -17,14 +17,17 @@ from fairdm.contrib.contributors.models import (
     ContributorIdentifier,
     OrganizationRequest,
     Person,
+    WithheldProfile,
 )
+from fairdm.contrib.contributors.services.withholding import Withholding
 from fairdm.contrib.onboarding.joining import credits_of
-from fairdm.contrib.onboarding.models import ProfileClaim
+from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
 from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
     DatasetFactory,
+    InvitationFactory,
     OrganizationFactory,
     OrganizationRequestFactory,
     PersonFactory,
@@ -485,3 +488,171 @@ class TestDecideRequest:
         assert asked.status == OrganizationRequest.Status.DECLINED
         assert (asked.decided, asked.decided_by) == (decided, decided_by)
         assert not asked.organization.affiliations.filter(person=asked.person).exists()
+
+
+@pytest.fixture
+def objection(db):
+    """An answer asking not to be listed, from a profile nobody can sign in to."""
+    profile = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+    return InvitationFactory(profile=profile, answer=Invitation.Answer.OBJECTED)
+
+
+@pytest.fixture
+def not_me(db):
+    """An answer saying the credited profile is not the person."""
+    return InvitationFactory(answer=Invitation.Answer.NOT_ME)
+
+
+def reviewed_by(invitation):
+    """Return what an invitation records about its review."""
+    invitation.refresh_from_db()
+    return invitation.reviewed, invitation.reviewed_by
+
+
+class TestWithhold:
+    def test_the_name_is_withheld_and_the_answer_records_who_reviewed_it(
+        self, reviewing, manager, objection
+    ):
+        reviewing.withhold(objection)
+
+        assert WithheldProfile.objects.filter(person=objection.profile).exists()
+        assert reviewed_by(objection) == (True, manager)
+
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda: InvitationFactory(answer=Invitation.Answer.NOT_ME),
+            lambda: InvitationFactory(answer=Invitation.Answer.JOINED),
+            lambda: InvitationFactory(answer=""),
+        ],
+        ids=["not-me", "joined", "unanswered"],
+    )
+    def test_an_answer_that_is_not_an_objection_is_refused_and_changes_nothing(
+        self, reviewing, make
+    ):
+        invitation = make()
+
+        with pytest.raises(ReviewRefused):
+            reviewing.withhold(invitation)
+
+        assert reviewed_by(invitation) == (False, None)
+        assert not WithheldProfile.objects.exists()
+
+    def test_an_answer_already_reviewed_is_refused_and_changes_nothing(
+        self, reviewing, manager, objection
+    ):
+        reviewing.keep(objection)
+
+        with pytest.raises(ReviewRefused, match="already"):
+            reviewing.withhold(objection)
+
+        assert reviewed_by(objection) == (True, manager)
+        assert not WithheldProfile.objects.exists()
+
+    def test_a_profile_somebody_can_sign_in_to_is_refused_and_changes_nothing(
+        self, reviewing, objection
+    ):
+        Person.objects.filter(pk=objection.profile.pk).update(
+            is_active=True, is_claimed=True
+        )
+
+        with pytest.raises(ReviewRefused, match="sign in"):
+            reviewing.withhold(objection)
+
+        assert reviewed_by(objection) == (False, None)
+        assert not WithheldProfile.objects.exists()
+
+    def test_a_profile_already_withheld_is_refused_and_changes_nothing(
+        self, reviewing, manager, objection
+    ):
+        Withholding(objection.profile).withhold(manager)
+
+        with pytest.raises(ReviewRefused, match="already withheld"):
+            reviewing.withhold(objection)
+
+        assert reviewed_by(objection) == (False, None)
+
+
+class TestKeep:
+    def test_the_answer_records_who_reviewed_it_and_the_profile_is_untouched(
+        self, reviewing, manager, objection
+    ):
+        name = objection.profile.name
+
+        reviewing.keep(objection)
+
+        assert reviewed_by(objection) == (True, manager)
+        objection.profile.refresh_from_db()
+        assert objection.profile.name == name
+        assert not WithheldProfile.objects.exists()
+
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda: InvitationFactory(answer=Invitation.Answer.NOT_ME),
+            lambda: InvitationFactory(answer=Invitation.Answer.JOINED),
+        ],
+        ids=["not-me", "joined"],
+    )
+    def test_an_answer_that_is_not_an_objection_is_refused_and_changes_nothing(
+        self, reviewing, make
+    ):
+        invitation = make()
+
+        with pytest.raises(ReviewRefused):
+            reviewing.keep(invitation)
+
+        assert reviewed_by(invitation) == (False, None)
+
+    def test_a_second_decision_is_refused_and_changes_nothing(
+        self, reviewing, manager, objection
+    ):
+        reviewing.keep(objection)
+        reviewed = Invitation.objects.get(pk=objection.pk)
+
+        with pytest.raises(ReviewRefused, match="already"):
+            reviewing.keep(objection)
+
+        assert reviewed_by(objection) == (True, manager)
+        assert objection.answered == reviewed.answered
+
+
+class TestDealWith:
+    def test_the_answer_records_who_reviewed_it_and_the_profile_is_untouched(
+        self, reviewing, manager, not_me
+    ):
+        name = not_me.profile.name
+
+        reviewing.deal_with(not_me)
+
+        assert reviewed_by(not_me) == (True, manager)
+        not_me.profile.refresh_from_db()
+        assert not_me.profile.name == name
+
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda: InvitationFactory(answer=Invitation.Answer.OBJECTED),
+            lambda: InvitationFactory(answer=Invitation.Answer.JOINED),
+        ],
+        ids=["objected", "joined"],
+    )
+    def test_an_answer_that_is_not_a_not_me_is_refused_and_changes_nothing(
+        self, reviewing, make
+    ):
+        invitation = make()
+
+        with pytest.raises(ReviewRefused):
+            reviewing.deal_with(invitation)
+
+        assert reviewed_by(invitation) == (False, None)
+
+    def test_a_second_decision_is_refused_and_changes_nothing(
+        self, reviewing, manager, not_me
+    ):
+        reviewing.deal_with(not_me)
+
+        with pytest.raises(ReviewRefused, match="already"):
+            reviewing.deal_with(not_me)
+
+        assert reviewed_by(not_me) == (True, manager)

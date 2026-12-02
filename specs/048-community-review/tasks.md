@@ -87,7 +87,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 7
 
-- [ ] T013 [US3] Tests in `test_reviewing.py` for `withhold`, `keep`, `deal_with` and each refusal;
+- [x] T013 [US3] Tests in `test_reviewing.py` for `withhold`, `keep`, `deal_with` and each refusal;
   in `test_review_views.py` for the answers part and each action, and the invitation admin offering no
   action and refusing add, change and delete. The test of the removed admin action is deleted by name.
 - [ ] T014 [US3] The answers methods of `Reviewing`, the answers part of the page drawn with
