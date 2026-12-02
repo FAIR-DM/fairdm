@@ -1,4 +1,4 @@
-"""Matching that finds potential duplicate people and the profiles that may be a person's own."""
+"""Matching that finds duplicate people and the profiles that may be a person's own."""
 
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ if TYPE_CHECKING:
     from fairdm.contrib.contributors.models import Person
 
 EXACT = "exact"
-"""A name that is the same after folding accents and case, or whose family names are one letter
-apart while the given names are the same written out."""
+"""A name that is the same after folding accents and case, or whose family names
+are one letter apart while the given names are the same written out."""
 LOOSE = "loose"
-"""A name whose family names are one letter apart or the same and whose first given names
-share an initial, one side being only an initial."""
+"""A name whose family names are one letter apart or the same and whose first given
+names share an initial, one side being only an initial."""
 
 
 def find_duplicate_candidates(person: Person, threshold: float = 0.85) -> list[dict]:
@@ -193,7 +193,8 @@ def main_organization(profile: Person) -> str:
         profile: The profile.
 
     Returns:
-        Its main current organization, else the one it is most often credited at, else "".
+        Its main current organization, else the one it is most often credited at,
+        else "".
     """
     affiliation = (
         profile.affiliations.select_related("organization")

@@ -313,7 +313,7 @@ class ProfileClaim(models.Model):
 
 
 class Invitation(models.Model):
-    """The notice sent to a person credited on a record before they joined the portal."""
+    """The notice sent to a person credited on a record before they joined."""
 
     class Answer(models.TextChoices):
         """What the person did with the invitation."""

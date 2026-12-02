@@ -134,7 +134,9 @@ class TestAnswer:
     """Recording what the person chose."""
 
     def test_it_records_the_answer_the_reason_and_when(self, credited):
-        invitation = Invitation.objects.create(profile=credited, email="lena@example.com")
+        invitation = Invitation.objects.create(
+            profile=credited, email="lena@example.com"
+        )
 
         invitations.answer(
             invitation,

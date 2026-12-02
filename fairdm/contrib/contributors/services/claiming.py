@@ -142,9 +142,10 @@ def join_profile(
 ) -> Person:
     """Attach an unclaimed profile to the account that proved it is theirs.
 
-    The account survives. The profile's contributions, identifiers, affiliations and email
-    addresses move to it, the profile's names are kept among the account's other names, and the
-    profile is deleted. The outcome is written to the claiming audit log, failures included.
+    The account survives. The profile's contributions, identifiers, affiliations and
+    email addresses move to it, the profile's names are kept among the account's other
+    names, and the profile is deleted. The outcome is written to the claiming audit
+    log, failures included.
 
     Args:
         account: The person who holds the login and keeps their record.
@@ -156,7 +157,8 @@ def join_profile(
         The account, now holding the profile's records.
 
     Raises:
-        ClaimingError: The profile is the account itself, is already claimed or is deactivated.
+        ClaimingError: The profile is the account itself, is already claimed or is
+            deactivated.
     """
     from django.db import transaction
 
@@ -212,8 +214,9 @@ def join_profile(
 def claim_via_token(token_string: str, user: Person) -> Person:
     """Attach the unclaimed person a signed claim token names to the signed-in account.
 
-    The account that confirms keeps their record and receives the profile's contributions,
-    through ``join_profile``. The outcome is written to the claiming audit log.
+    The account that confirms keeps their record and receives the profile's
+    contributions, through ``join_profile``. The outcome is written to the claiming
+    audit log.
 
     Args:
         token_string: The signed token from ``generate_claim_token``.

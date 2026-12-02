@@ -376,7 +376,7 @@ class TestAboutStepOpens:
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True, True, True, True, True]
+        assert [step["can_open"] for step in run] == [True] * 6
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -1814,7 +1814,7 @@ def step_page(client, url_name=IDENTIFIERS_URL, query=""):
 class TestSteps:
     """Where the step sits in the run."""
 
-    def test_the_step_is_citable_skippable_and_between_affiliations_and_is_this_you(self):
+    def test_the_step_is_citable_skippable_and_before_is_this_you(self):
         keys = [step.key for step in STEPS]
         step = STEPS[keys.index("identifiers")]
 
@@ -1920,7 +1920,9 @@ class TestStepOpens:
 class TestStepRecords:
     """Skipping and continuing."""
 
-    def test_skipping_records_it_as_skipped_and_goes_on_to_is_this_you(self, client, named):
+    def test_skipping_records_it_as_skipped_and_goes_to_is_this_you(
+        self, client, named
+    ):
         response = client.post(reverse(IDENTIFIERS_URL), {"action": "skip"})
 
         named.refresh_from_db()
@@ -1928,7 +1930,9 @@ class TestStepRecords:
         assert "identifiers" in named.skipped
         assert response.url == reverse(PROFILES_URL)
 
-    def test_continuing_records_it_as_done_and_goes_on_to_is_this_you(self, client, named):
+    def test_continuing_records_it_as_done_and_goes_to_is_this_you(
+        self, client, named
+    ):
         response = client.post(reverse(IDENTIFIERS_URL), {"action": "continue"})
 
         named.refresh_from_db()
@@ -2710,7 +2714,8 @@ class TestProfilesStepOpens:
         response = client.get(reverse(PROFILES_URL))
 
         assert [c.profile for c in response.context["candidates"]] == [profile]
-        assert str(profile.pk) in dict(response.context["form"].fields["profiles"].choices)
+        choices = dict(response.context["form"].fields["profiles"].choices)
+        assert str(profile.pk) in choices
 
     def test_it_says_so_when_nothing_matches(self, client, named):
         response = client.get(reverse(PROFILES_URL))
@@ -2854,7 +2859,8 @@ class TestInvitationPage:
         response = client.get(self.url(invitation))
 
         assert response.status_code == 200
-        assert len(response.context["credits"]["rows"]) + response.context["credits"]["hidden"] == 1
+        credits = response.context["credits"]
+        assert len(credits["rows"]) + credits["hidden"] == 1
 
     def test_setting_up_an_account_opens_sign_up_with_the_address_confirmed(
         self, client, invitation
@@ -2884,7 +2890,8 @@ class TestInvitationPage:
 
         invitation.refresh_from_db()
         assert invitation.answer == Invitation.Answer.OBJECTED
-        assert (invitation.objection, invitation.note) == ("no-name", "Please remove me.")
+        assert invitation.objection == "no-name"
+        assert invitation.note == "Please remove me."
 
     def test_asking_not_to_be_listed_without_a_reason_records_nothing(
         self, client, invitation
@@ -2927,7 +2934,9 @@ class TestInvitationPage:
         invitations.answer(invitation, Invitation.Answer.NOT_ME)
 
         response = client.get(
-            reverse("onboarding:invitation-answered", kwargs={"token": invitation.token})
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
         )
 
         assert response.status_code == 200
@@ -2941,7 +2950,9 @@ class TestSigningUpFromAnInvitation:
     ):
         settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
         profile = credited_profile("Lena", "Hoffmann", email="lena@example.com")
-        invitation = Invitation.objects.create(profile=profile, email="lena@example.com")
+        invitation = Invitation.objects.create(
+            profile=profile, email="lena@example.com"
+        )
         client.post(
             reverse("onboarding:invitation", kwargs={"token": invitation.token}),
             {"answer": "join"},

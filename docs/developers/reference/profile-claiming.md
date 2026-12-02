@@ -6,8 +6,10 @@ This page lists the functions, exceptions, adapters and models that take an uncl
 |---|---|
 | `fairdm.contrib.contributors.services.claiming` | `claim_via_orcid`, `claim_via_email`, `claim_via_token`, `join_profile` |
 | `fairdm.contrib.contributors.services.merge` | `merge_persons` |
-| `fairdm.contrib.contributors.services.matching` | `find_duplicate_candidates`, `candidates_for`, `Candidate`, `name_match` |
-| `fairdm.contrib.onboarding.invitations` | `invite`, `answer`, `InvitationRefused` |
+| `fairdm.contrib.contributors.services.matching` | `find_duplicate_candidates`, `candidates_for`, `Candidate`, `name_match`, `fold`, `name_parts`, `names_of`, `main_organization`, `organizations_of` |
+| `fairdm.contrib.onboarding.invitations` | `invite`, `answer`, `masked`, `InvitationRefused` |
+| `fairdm.contrib.onboarding.joining` | `credits_of`, `join`, `ask` |
+| `fairdm.contrib.onboarding.forms` | `InvitationForm` |
 | `fairdm.contrib.contributors.utils.audit` | `log_claiming_event` |
 | `fairdm.contrib.contributors.exceptions` | `ClaimingError` |
 | `fairdm.contrib.contributors.adapters` | `AccountAdapter`, `SocialAccountAdapter`, `is_provider` |
@@ -63,11 +65,15 @@ The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`
 
 `name_match(a, b)` returns `EXACT` when the two names are the same after folding accents and case, `LOOSE` when the family names differ by one letter (Levenshtein distance 1) and the given names agree, either the same or one of them only an initial, and `None` otherwise. Two different given names written out never match.
 
+The helpers behind it: `fold(text)` lowers a name and strips accents and punctuation, `name_parts(name)` returns its first given name and family name folded, and `names_of(person)` lists a person's name and other names. `main_organization(profile)` gives the organization a card shows, and `organizations_of(profile)` is the set of organizations the profile is credited at.
+
+`credits_of(profile)` in `fairdm.contrib.onboarding.joining` lists what a profile is credited on, as the rows the cards and the invitation page show with a count of the records hidden from the viewer. `join(person, candidate)` joins a strong match through `join_profile` at once and `ask(person, candidate, note)` records a `ProfileClaim` for a community manager when the match is by name only.
+
 ## Invitations
 
 `invite(profile, invited_by, request)` creates an `Invitation` for an unclaimed, active profile that holds an email, and emails that address a link to `/invitation/<token>/` with what the profile is credited on. It raises `InvitationRefused` for a claimed or deactivated profile or one with no email. The administration page of people offers it as the action **Send an invitation to the selected people**. The page lists only records anyone can see and counts the others, so the link never names private work, and it shows the address with all but its first letter hidden. The page closes, showing nothing, once the invitation is answered, once the profile is claimed, deactivated or has signed in, and `CLAIM_TOKEN_MAX_AGE` seconds after it was sent (`is_open`). Its responses carry `Referrer-Policy: same-origin`.
 
-The page offers three answers. **This is me: set up my account** puts the invited address in the session as `account_verified_email` and opens allauth's own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and `claim_verified_sign_up` claims it. **This isn't me** and **Don't list me** are stored with `answer`, which records them on the `Invitation` with the reason and a note, for a community manager. `answer(invitation, answer, objection="", note="")` stores one.
+The page offers three answers. **This is me: set up my account** puts the invited address in the session as `account_verified_email` and opens allauth's own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and `claim_verified_sign_up` claims it. **This isn't me** and **Don't list me** are stored with `answer`, which records them on the `Invitation` with the reason and a note, for a community manager. `InvitationForm` validates the answer: a reason is required when the person asks not to be listed. `masked(email)` returns the address with all but its first letter hidden, as the page shows it. `answer(invitation, answer, objection="", note="")` stores one.
 
 ## ORCID sign-in addresses
 

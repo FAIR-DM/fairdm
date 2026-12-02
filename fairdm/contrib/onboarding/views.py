@@ -716,7 +716,7 @@ class ProfilesStepView(StepView):
         return context
 
     def post(self, request, *args, **kwargs):
-        """Skip the step, or join and ask for the selected profiles, or show it again."""
+        """Skip the step, or join and ask for the selected profiles, or show again."""
         if request.POST.get("action") == "skip":
             self.record.mark(PROFILES_KEY, skipped=True)
             return redirect(self.next_url())
@@ -959,7 +959,7 @@ class FinishLaterView(LoginRequiredMixin, View):
 
 
 class InvitationView(View):
-    """The page an invitation's link opens: what the person is credited on, and three answers.
+    """The page an invitation's link opens: the credits and three answers.
 
     Setting up an account opens allauth's own sign-up with the invited address already
     confirmed. The other two answers are recorded for a community manager.
@@ -1035,7 +1035,7 @@ class InvitationView(View):
 
 
 class InvitationAnsweredView(TemplateView):
-    """The thank-you page after a person says it is not them or asks not to be listed."""
+    """The thank-you page after a person says it is not them or asks to be unlisted."""
 
     template_name = "onboarding/join/invitation_answered.html"
 

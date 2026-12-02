@@ -345,7 +345,9 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return form
 
     def _may_manage_persons(self, request):
-        """Check whether the user may invite or merge profiles, which needs ``contributors.change_person``.
+        """Check whether the user may invite or merge profiles.
+
+        That needs ``contributors.change_person``.
 
         Args:
             request: The current request.

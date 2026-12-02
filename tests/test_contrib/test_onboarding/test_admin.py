@@ -38,7 +38,9 @@ class TestProfileClaimAdmin:
         from fairdm.contrib.onboarding.models import ProfileClaim
         from fairdm.factories import ProjectFactory
 
-        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+        profile = Person.objects.create_unclaimed(
+            first_name="Lena", last_name="Hoffmann"
+        )
         Contribution.add_to(profile, ProjectFactory())
         claimant = PersonFactory()
         claim = ProfileClaim.objects.create(

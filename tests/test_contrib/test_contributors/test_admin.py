@@ -1002,7 +1002,9 @@ class TestSendInvitationAction:
 
         from fairdm.contrib.onboarding.models import Invitation
 
-        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+        profile = Person.objects.create_unclaimed(
+            first_name="Lena", last_name="Hoffmann"
+        )
         Person.objects.filter(pk=profile.pk).update(email="lena@example.com")
 
         response = admin_client.post(
@@ -1013,4 +1015,5 @@ class TestSendInvitationAction:
 
         assert mail.outbox[-1].to == ["lena@example.com"]
         assert Invitation.objects.filter(profile=profile).count() == 1
-        assert "1 invitation was sent." in [str(m) for m in get_messages(response.wsgi_request)]
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert "1 invitation was sent." in messages

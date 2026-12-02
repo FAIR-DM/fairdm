@@ -120,7 +120,9 @@ ORCID_ID = "0000-0002-1825-0097"
 
 
 def unclaimed(first_name, last_name, email=None):
-    profile = Person.objects.create_unclaimed(first_name=first_name, last_name=last_name)
+    profile = Person.objects.create_unclaimed(
+        first_name=first_name, last_name=last_name
+    )
     if email:
         Person.objects.filter(pk=profile.pk).update(email=email)
         profile.refresh_from_db()
