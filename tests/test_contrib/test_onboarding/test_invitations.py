@@ -46,17 +46,19 @@ class TestInvite:
         assert inviter.name in message.subject
         assert invitation.invited_by == inviter
 
-    def test_it_lists_the_records_the_profile_is_credited_on(
+    def test_it_names_public_records_and_never_a_record_that_is_not_public(
         self, credited, request_from_a_manager
     ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE)
         Contribution.add_to(credited, dataset)
+        Contribution.add_to(credited, private)
 
         invitations.invite(credited, None, request_from_a_manager)
 
         body = mail.outbox[-1].body
         assert str(dataset) in body
-        assert "1 more record that is not public yet" in body
+        assert str(private) not in body
 
     @pytest.mark.parametrize("change", [{"is_claimed": True}, {"is_active": False}])
     def test_it_refuses_a_profile_that_is_claimed_or_deactivated(
