@@ -17,7 +17,8 @@ class OnboardingMiddleware:
     The account is held when `Onboarding.objects.is_held` says so, and it gets
     its record the first time it is held. The pages a person with no name still
     needs are decided from the route the address resolves to, never from a list
-    of address prefixes: the steps and the pages that belong to them, every page whose view comes from allauth,
+    of address prefixes: the steps and the pages that belong to them, every page
+    whose view comes from allauth,
     the legal pages, the administration site, the language switch, the
     javascript catalogue and the API. Static and media files are told apart by
     their configured prefixes.

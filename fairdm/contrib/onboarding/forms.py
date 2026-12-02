@@ -145,7 +145,7 @@ class NameForm(forms.Form):
         }
 
     def clean(self):
-        """Ask for the names the person needs and clear the family name of a single name.
+        """Ask for the names the person needs, and clear a single name's family name.
 
         The given and family names are not declared required so that the form draws
         no asterisk on them. This asks for them instead: the given names always, and
