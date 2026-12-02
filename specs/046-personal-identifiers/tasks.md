@@ -76,7 +76,7 @@ public name, no test of text content or design preferences, translatable strings
   the page.
 - [x] T010 [US2] The rows on `welcome/identifiers.html` with django-mvp's formset, the step's
   post, and the confirm step's other identifiers row with em dash for none. The tests go green.
-- [ ] T015 [US2] Documentation: adding other identifiers in
+- [x] T015 [US2] Documentation: adding other identifiers in
   `docs/users/set-up-your-profile.md` and the identifier types in the developer reference.
 
 ## Phase 3: User Story 3 — A person sees how they sign in and the emails they hold (P3)
