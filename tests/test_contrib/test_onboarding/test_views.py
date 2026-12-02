@@ -3015,6 +3015,19 @@ class TestInvitationPage:
         assert response.status_code == 200
         assert "account_verified_email" not in client.session
 
+    def test_the_thank_you_page_names_the_address_the_reply_goes_to(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.OBJECTED, "no-name")
+
+        response = client.get(
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
+        )
+
+        assert response.context["email"] == invitation.email
+
     def test_the_thank_you_page_opens(self, client, invitation):
         invitations.answer(invitation, Invitation.Answer.NOT_ME)
 

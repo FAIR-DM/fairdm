@@ -68,7 +68,7 @@
 
       <c-card border id="identifier-rows">
         <c-card.body>
-          <form method="post" id="identifiers" class="ob-stack" novalidate>
+          <form method="post" id="identifiers" class="ob-stack ob-org-form" novalidate>
             {% csrf_token %}
             {% if refused %}
               <div data-refused>

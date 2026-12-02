@@ -1063,9 +1063,9 @@ class InvitationAnsweredView(TemplateView):
         return response
 
     def get_context_data(self, **kwargs):
-        """Add the invitation and its masked address."""
+        """Add the invitation and the address its reply goes to."""
         context = super().get_context_data(**kwargs)
         invitation = get_object_or_404(Invitation, token=kwargs["token"])
         context["invitation"] = invitation
-        context["email"] = invitations.masked(invitation.email)
+        context["email"] = invitation.email
         return context

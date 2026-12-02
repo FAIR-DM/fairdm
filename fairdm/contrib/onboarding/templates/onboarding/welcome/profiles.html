@@ -34,7 +34,7 @@
             </div>
           </c-alert>
         {% endif %}
-        <div class="ob-plain">{{ form.note|as_crispy_field }}</div>
+        {{ form.note|as_crispy_field }}
       {% endif %}
     {% else %}
       <div class="ob-stack-sm">

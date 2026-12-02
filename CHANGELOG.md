@@ -59,6 +59,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The invitation page lists a public project a profile is credited on.** The credits listed on the invitation, on the review page and in the invitation email counted a public project as one that is not public yet, because only datasets and samples answered `visible_to`. A project now answers through `get_visible`.
+- **The thank-you page after an answer shows the full email address the reply goes to.** The invitation page itself still hides all but the first letter.
+- **The details and about-you steps use the form pack's own label and legend size.** Only the name step and the organization and identity pages keep the larger label, through `ob-org-form`.
 - **The organization pages and the review page wait for the name step, and is-this-you and confirm open before it.** A person who has not saved their name is sent to the name step from the Community menu pages, while `/welcome/is-this-you/` and `/welcome/confirm/` open for looking. Saving either still needs a name.
 - **An invitation answered "this isn't me" or "don't list me" stays readable until a community manager has reviewed it.** It shows what the person answered and when, with the answer buttons, and the answer can be changed. The thank-you page links back to the invitation.
 - **ORCID is written "ORCID" on the sign-in and sign-up button.** allauth names its provider "Orcid.org".
