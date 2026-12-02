@@ -12,6 +12,14 @@ This page lists `Managing`, the one place that decides who manages an organizati
 | `take_control(person, position='', note='')` | `OrganizationRequest` | Follows the route: makes the person the owner or records a waiting request. Raises `ManagingRefused`, saving nothing, when the person already manages the organization or already has a request waiting for it |
 | `people_waiting()` | `Waiting` | Returns what waits for the organization's managers to decide |
 | `has_waiting_request(person)` | `bool` | True when the person has a waiting request to manage the organization |
+| `list_as_member(affiliation)` | `Affiliation` | Makes a waiting person a member |
+| `decline(affiliation)` | `None` | Deletes a waiting person's affiliation |
+| `approve_request(request)` | `OrganizationRequest` | Approves a request to manage and raises the person |
+| `decline_request(request, note='')` | `OrganizationRequest` | Declines a request to manage, saving the note for the person |
+| `make_manager(affiliation)` | `Affiliation` | Makes a member an administrator |
+| `make_member(affiliation)` | `Affiliation` | Makes an administrator a member |
+| `remove(affiliation)` | `None` | Deletes a member's or a waiting person's affiliation |
+| `hand_over(affiliation)` | `Affiliation` | Makes an administrator the owner and the owner an administrator |
 
 ## The route
 
@@ -47,3 +55,35 @@ except ManagingRefused as refused:
 ## What waits
 
 `people_waiting()` returns a `Waiting` named tuple: `affiliations`, the organization's current pending affiliations, and `requests`, its waiting requests that go to the managers, each oldest first. Its `count` property is both together.
+
+## Looking after people
+
+These methods act as `by`, the person given to `Managing`. Each takes the affiliation or request as it was read, locks the organization, reads the row again and refuses with a `ManagingRefused` when it is gone. They check only what is named here, so the caller decides who may use them: the people page lets a manager and a community manager use every method but `hand_over`.
+
+Every method refuses:
+
+- a row of another organization,
+- the acting person's own row, and
+- the owner's row. The owner is never removed or made a member.
+
+Each method then has one precondition. An affiliation must be current, with no end date.
+
+| Method | The row must be | The result |
+|---|---|---|
+| `list_as_member` | A pending affiliation | The type becomes member |
+| `decline` | A pending affiliation | The affiliation is deleted |
+| `make_manager` | A member whose person `Person.can_sign_in()`. A profile made with `Person.objects.create_unclaimed` cannot | The type becomes administrator |
+| `make_member` | An administrator | The type becomes member and the affiliation is kept |
+| `remove` | A member or a pending person | The affiliation is deleted |
+| `hand_over` | An administrator, and `by` is the current owner | The administrator becomes the owner and the former owner an administrator, in one step |
+| `approve_request`, `decline_request` | A request that is pending and goes to the managers | The request records its status, who decided it and when, and for a decline the note |
+
+`hand_over` calls `Organization.transfer_ownership`, so a person who has not joined or whose account is deactivated is refused with that method's sentence.
+
+Approving makes the person the owner when the organization has no current owner and an administrator otherwise. An existing affiliation of any type or state is raised, its end date cleared and the higher of its type and the new one kept, and none is added. Declining a request gives the person nothing.
+
+```python
+managing = Managing(organization, by=owner)
+managing.list_as_member(pending_affiliation)
+managing.hand_over(administrator_affiliation)
+```

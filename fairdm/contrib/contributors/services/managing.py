@@ -1,7 +1,9 @@
 """The one place who manages an organization is decided."""
 
+from contextlib import contextmanager
 from typing import NamedTuple
 
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -192,6 +194,278 @@ class Managing:
             .order_by("created", "pk")
         )
         return Waiting(list(affiliations), list(requests))
+
+    @contextmanager
+    def changing(self, row):
+        """Open a transaction in which the row may be changed by the acting person.
+
+        The organization is locked, the row is read again, and the row is refused when
+        it belongs to another organization, is the acting person's own or is the
+        current owner's. A database constraint that stops a write is a refusal too.
+
+        Args:
+            row: An ``Affiliation`` or an ``OrganizationRequest``.
+
+        Yields:
+            The row, read again.
+
+        Raises:
+            ManagingRefused: The row is gone or may not be changed.
+        """
+        try:
+            with transaction.atomic():
+                self.lock()
+                try:
+                    row.refresh_from_db()
+                except row.DoesNotExist as error:
+                    raise ManagingRefused(
+                        _("That change was already made by someone else.")
+                    ) from error
+                if row.organization_id != self.organization.pk:
+                    raise ManagingRefused(
+                        _("That does not belong to %(organization)s.")
+                        % {"organization": self.organization}
+                    )
+                if self.by is not None and row.person_id == self.by.pk:
+                    raise ManagingRefused(_("You cannot change your own standing."))
+                if self.organization.affiliations.owners().filter(
+                    person_id=row.person_id
+                ):
+                    raise ManagingRefused(
+                        _("The owner of %(organization)s cannot be changed here.")
+                        % {"organization": self.organization}
+                    )
+                yield row
+        except IntegrityError as error:
+            raise ManagingRefused(
+                _("That change conflicts with one made at the same time.")
+            ) from error
+
+    def holds(self, affiliation, *kinds):
+        """Say whether the affiliation is current and of one of the types.
+
+        Args:
+            affiliation: The affiliation.
+            *kinds: Types from ``Affiliation.MembershipType``.
+
+        Returns:
+            True when it has no end date and its type is one of ``kinds``.
+        """
+        return affiliation.end_date is None and affiliation.type in kinds
+
+    def awaits_managers(self, request):
+        """Say whether the request waits for the organization's managers to decide.
+
+        Args:
+            request: The request.
+
+        Returns:
+            True when it is pending and goes to the managers.
+        """
+        return (
+            request.status == Status.PENDING
+            and request.goes_to == OrganizationRequest.GoesTo.MANAGERS
+        )
+
+    def refuse_unless(self, allowed, message):
+        """Refuse with the message unless the condition holds.
+
+        Args:
+            allowed: Whether the change is allowed.
+            message: The sentence to show when it is not.
+
+        Raises:
+            ManagingRefused: The change is not allowed.
+        """
+        if not allowed:
+            raise ManagingRefused(message)
+
+    def list_as_member(self, affiliation):
+        """List a waiting person as a member.
+
+        Args:
+            affiliation: The person's pending affiliation to the organization.
+
+        Returns:
+            The affiliation, now a current member's.
+
+        Raises:
+            ManagingRefused: The affiliation is not a current pending one, or may not
+                be changed by the acting person.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.holds(row, Type.PENDING), _("That person is not waiting.")
+            )
+            row.type = Type.MEMBER
+            row.save()
+        return row
+
+    def decline(self, affiliation):
+        """Decline a waiting person, deleting their affiliation.
+
+        Args:
+            affiliation: The person's pending affiliation to the organization.
+
+        Raises:
+            ManagingRefused: The affiliation is not a current pending one, or may not
+                be changed by the acting person.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.holds(row, Type.PENDING), _("That person is not waiting.")
+            )
+            row.delete()
+
+    def approve_request(self, request):
+        """Approve a request to manage the organization.
+
+        The person becomes the owner when the organization has no current owner and an
+        administrator otherwise. An existing affiliation of any type or state is
+        raised, never duplicated.
+
+        Args:
+            request: A waiting request that goes to the organization's managers.
+
+        Returns:
+            The request, now approved and recorded as decided by the acting person.
+
+        Raises:
+            ManagingRefused: The request is not waiting for the managers, or may not be
+                decided by the acting person.
+        """
+        with self.changing(request) as row:
+            self.refuse_unless(self.awaits_managers(row), _("That request is decided."))
+            owned = self.organization.affiliations.owners().exists()
+            self.raise_affiliation(row.person, Type.ADMIN if owned else Type.OWNER)
+            row.status = Status.APPROVED
+            row.decided_by = self.by
+            row.decided = timezone.now()
+            row.save()
+        return row
+
+    def decline_request(self, request, note=""):
+        """Decline a request to manage the organization.
+
+        Args:
+            request: A waiting request that goes to the organization's managers.
+            note: What the acting person adds for the requester.
+
+        Returns:
+            The request, now declined and recorded as decided by the acting person.
+
+        Raises:
+            ManagingRefused: The request is not waiting for the managers, or may not be
+                decided by the acting person.
+        """
+        with self.changing(request) as row:
+            self.refuse_unless(self.awaits_managers(row), _("That request is decided."))
+            row.status = Status.DECLINED
+            row.decided_by = self.by
+            row.decided = timezone.now()
+            row.decision_note = note
+            row.save()
+        return row
+
+    def make_manager(self, affiliation):
+        """Make a member who has joined the portal an administrator.
+
+        Args:
+            affiliation: The person's current member affiliation.
+
+        Returns:
+            The affiliation, now an administrator's.
+
+        Raises:
+            ManagingRefused: The affiliation is not a current member's, the person
+                cannot sign in, or the acting person may not change it.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.holds(row, Type.MEMBER),
+                _("Only a member can be made a manager."),
+            )
+            self.refuse_unless(
+                row.person.can_sign_in(),
+                _("%(person)s has not joined, so cannot manage anything.")
+                % {"person": row.person},
+            )
+            row.type = Type.ADMIN
+            row.save()
+        return row
+
+    def make_member(self, affiliation):
+        """Make an administrator a member, keeping their affiliation.
+
+        Args:
+            affiliation: The person's current administrator affiliation.
+
+        Returns:
+            The affiliation, now a member's.
+
+        Raises:
+            ManagingRefused: The affiliation is not a current administrator's, or the
+                acting person may not change it.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.holds(row, Type.ADMIN),
+                _("Only a manager can be made a member."),
+            )
+            row.type = Type.MEMBER
+            row.save()
+        return row
+
+    def remove(self, affiliation):
+        """Remove a member or a waiting person, deleting their affiliation.
+
+        Args:
+            affiliation: The person's current member or pending affiliation.
+
+        Raises:
+            ManagingRefused: The affiliation is not a current member's or pending one,
+                or the acting person may not change it.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.holds(row, Type.PENDING, Type.MEMBER),
+                _("Only a member can be removed. Make a manager a member first."),
+            )
+            row.delete()
+
+    def hand_over(self, affiliation):
+        """Hand ownership to a current administrator, who becomes the owner.
+
+        The former owner stays an administrator, in the same step.
+
+        Args:
+            affiliation: The administrator's current affiliation.
+
+        Returns:
+            The affiliation, now the owner's.
+
+        Raises:
+            ManagingRefused: The acting person is not the current owner, the affiliation
+                is not a current administrator's, or the person cannot become owner.
+        """
+        with self.changing(affiliation) as row:
+            self.refuse_unless(
+                self.by is not None
+                and self.organization.affiliations.owners()
+                .filter(person_id=self.by.pk)
+                .exists(),
+                _("Only the owner can hand over ownership."),
+            )
+            self.refuse_unless(
+                self.holds(row, Type.ADMIN),
+                _("Ownership can only be handed to a manager."),
+            )
+            try:
+                self.organization.transfer_ownership(row.person)
+            except ValidationError as error:
+                raise ManagingRefused(" ".join(error.messages)) from error
+            row.refresh_from_db()
+        return row
 
     def lock(self):
         """Lock the organization's row until the surrounding transaction ends.

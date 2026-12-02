@@ -35,10 +35,10 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 4
 
-- [ ] T007 [US2] Tests in `test_managing.py`: one refusal test per precondition of each method (plan.md "services/managing.py"), another organization's rows, the owner's row, the acting person's own row, a profile made with `create_unclaimed`, and for `list_as_member`, `decline`, `approve_request`
+- [x] T007 [US2] Tests in `test_managing.py`: one refusal test per precondition of each method (plan.md "services/managing.py"), another organization's rows, the owner's row, the acting person's own row, a profile made with `create_unclaimed`, and for `list_as_member`, `decline`, `approve_request`
   (owner or administrator, an existing affiliation raised), `decline_request`, `make_manager`,
   `make_member`, `remove`, `hand_over` and every refusal.
-- [ ] T008 [US2] The same methods of `Managing`.
+- [x] T008 [US2] The same methods of `Managing`.
 
 ### Group 5
 
