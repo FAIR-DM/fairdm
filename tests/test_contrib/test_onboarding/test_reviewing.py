@@ -415,7 +415,7 @@ class TestMailFailure:
 class TestDecideRequest:
     @pytest.fixture
     def asked(self, db):
-        """A request to manage an organization nobody manages, waiting for the community."""
+        """A request to manage an organization nobody manages, for the community."""
         return OrganizationRequestFactory(goes_to=OrganizationRequest.GoesTo.COMMUNITY)
 
     def test_approving_makes_the_person_the_owner_and_records_the_decision(
