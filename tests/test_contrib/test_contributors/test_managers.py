@@ -504,7 +504,7 @@ class TestAffiliationManagersMethod:
 
 
 class TestOrganizationRequestWaitingFor:
-    """``OrganizationRequest.objects.waiting_for()`` lists what one decider has to answer."""
+    """``OrganizationRequest.objects.waiting_for()`` lists a decider's requests."""
 
     @pytest.mark.django_db
     def test_a_request_is_listed_for_who_it_goes_to_and_for_nobody_else(self):
@@ -551,5 +551,5 @@ class TestOrganizationRequestWaitingFor:
 
         assert requests == [older, newer]
         with django_assert_num_queries(0):
-            requests[0].person.name
-            requests[0].organization.name
+            assert requests[0].person.name
+            assert requests[0].organization.name

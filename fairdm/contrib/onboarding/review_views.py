@@ -54,6 +54,14 @@ class ReviewRequestsView(LoginRequiredMixin, UserPassesTestMixin, FairDMTemplate
     def post(self, request, *args, **kwargs):
         """Run the handler for the posted action, then show the page again.
 
+        Args:
+            request: The current request.
+            *args: Unused positional arguments.
+            **kwargs: Unused keyword arguments.
+
+        Returns:
+            A redirect to the page.
+
         Raises:
             Http404: The pk is not a number or the action is not one of the handlers.
         """

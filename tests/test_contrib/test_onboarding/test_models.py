@@ -255,12 +255,12 @@ class TestProfileClaimWaiting:
         claims = list(ProfileClaim.objects.waiting())
 
         with django_assert_num_queries(0):
-            claims[0].claimant.name
-            claims[0].profile.name
+            assert claims[0].claimant.name
+            assert claims[0].profile.name
 
 
 class TestInvitationWaiting:
-    """``Invitation.objects.waiting()`` lists answers a community manager has not seen."""
+    """``Invitation.objects.waiting()`` lists answers nobody has reviewed."""
 
     @pytest.mark.parametrize(
         "answer", [Invitation.Answer.NOT_ME, Invitation.Answer.OBJECTED]
@@ -295,5 +295,5 @@ class TestInvitationWaiting:
         answers = list(Invitation.objects.waiting())
 
         with django_assert_num_queries(0):
-            answers[0].profile.name
-            answers[0].invited_by
+            assert answers[0].profile.name
+            assert answers[0].invited_by
