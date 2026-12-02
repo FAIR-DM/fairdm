@@ -8,6 +8,7 @@ from allauth.socialaccount.models import SocialAccount
 from django.core import mail
 from django.core.mail.backends.locmem import EmailBackend
 from django.utils import timezone
+from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
@@ -19,7 +20,6 @@ from fairdm.contrib.contributors.models import (
 )
 from fairdm.contrib.onboarding.joining import credits_of
 from fairdm.contrib.onboarding.models import ProfileClaim
-from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
@@ -243,9 +243,11 @@ class TestApproveClaim:
     ):
         Person.objects.filter(pk=profile.pk).update(is_claimed=True)
 
-        with django_capture_on_commit_callbacks(execute=True):
-            with pytest.raises(ReviewRefused, match="already been claimed"):
-                reviewing.approve_claim(claim)
+        with (
+            django_capture_on_commit_callbacks(execute=True),
+            pytest.raises(ReviewRefused, match="already been claimed"),
+        ):
+            reviewing.approve_claim(claim)
 
         assert ProfileClaim.objects.get(pk=claim.pk).status == (
             ProfileClaim.Status.PENDING
@@ -370,9 +372,11 @@ class TestMailFailure:
         caplog,
         django_capture_on_commit_callbacks,
     ):
-        with caplog.at_level(logging.ERROR):
-            with django_capture_on_commit_callbacks(execute=True):
-                reviewing.approve_claim(claim)
+        with (
+            caplog.at_level(logging.ERROR),
+            django_capture_on_commit_callbacks(execute=True),
+        ):
+            reviewing.approve_claim(claim)
 
         assert ProfileClaim.objects.get(pk=claim.pk).status == (
             ProfileClaim.Status.APPROVED
@@ -388,9 +392,11 @@ class TestMailFailure:
         caplog,
         django_capture_on_commit_callbacks,
     ):
-        with caplog.at_level(logging.ERROR):
-            with django_capture_on_commit_callbacks(execute=True):
-                reviewing.decline_claim(claim, reason="No match")
+        with (
+            caplog.at_level(logging.ERROR),
+            django_capture_on_commit_callbacks(execute=True),
+        ):
+            reviewing.decline_claim(claim, reason="No match")
 
         assert ProfileClaim.objects.get(pk=claim.pk).status == (
             ProfileClaim.Status.DECLINED
