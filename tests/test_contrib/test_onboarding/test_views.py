@@ -2348,20 +2348,21 @@ class TestConfirmStepIdentifiers:
             related=named.person, type=RESEARCHER_ID, value="A-1234-2008"
         )
 
-        response, soup = step_page(client, CONFIRM_URL)
+        _response, soup = step_page(client, CONFIRM_URL)
 
         row = soup.select_one("[data-identifiers-row]")
-        assert [value for _label, value in response.context["identifiers"]] == [
-            "0000000123456789",
-            "A-1234-2008",
+        shown = [
+            item.get_text(" ", strip=True) for item in row.select("[data-identifier]")
         ]
-        assert len(row.select("[data-identifier]")) == 2
+        assert shown == [
+            "ISNI 0000 0001 2345 6789",
+            "ResearcherID A-1234-2008",
+        ]
 
     def test_with_none_it_shows_a_dash_and_no_identifier(self, client, named):
-        response, soup = step_page(client, CONFIRM_URL)
+        _response, soup = step_page(client, CONFIRM_URL)
 
         row = soup.select_one("[data-identifiers-row]")
-        assert response.context["identifiers"] == []
         assert row.select_one("[data-identifier]") is None
         assert row.select_one("dd").get_text(strip=True) == "—"
 

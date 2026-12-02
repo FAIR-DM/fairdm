@@ -721,9 +721,6 @@ class ConfirmStepView(IdentityContext, StepView):
         context = super().get_context_data(**kwargs)
         context["person"] = self.request.user
         held = list(Identifying(self.request.user).other_identifiers())
-        context["identifiers"] = [
-            (Identifying.FORMATS[row.type_id]["label"], row.value) for row in held
-        ]
         context["identifiers_shown"] = [
             (
                 Identifying.FORMATS[row.type_id]["label"],
