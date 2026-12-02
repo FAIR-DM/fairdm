@@ -133,3 +133,5 @@ Repeated rows are drawn with `c-onboarding.organization-row`: an `organization` 
 The parent is `org:<uuid>` for an organization the portal holds or `ror:<id>` for one the registry lists. `parent_of(value)` reads it and returns `None`, the organization, or the registry's record, and raises a `ValidationError` for a malformed value, an unknown organization, a registry that does not hold the record, a registry that cannot be asked or a person past the search limit. `clean_parent` uses it and adds nothing. `chosen_parent(value)` returns the parent's `value` and `name` for showing it, or `None`.
 
 `save()` adds a registry parent with `Ror().profile` and then the organization through `Affiliating.create_organization`, inside one `transaction.atomic()`: when the second fails, the first is not kept. The person is the organization's owner.
+
+The "Manage an organisation" entry in the Community menu uses `is_signed_in(request, **kwargs)` from `fairdm.menus` as its `check`, so the entry is shown to signed-in people only. It returns whether the request's user is signed in.
