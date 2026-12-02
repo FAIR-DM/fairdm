@@ -67,7 +67,7 @@ The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`
 
 The helpers behind it: `fold(text)` lowers a name and strips accents and punctuation, `name_parts(name)` returns its first given name and family name folded, and `names_of(person)` lists a person's name and other names. `main_organization(profile)` gives the organization a card shows, and `organizations_of(profile)` is the set of organizations the profile is credited at.
 
-`credits_of(profile)` in `fairdm.contrib.onboarding.joining` lists what a profile is credited on, as the rows the cards and the invitation page show with a count of the records hidden from the viewer. `join(person, candidate)` joins a strong match through `join_profile` at once and `ask(person, candidate, note)` records a `ProfileClaim` for a community manager when the match is by name only.
+`credits_of(profile)` in `fairdm.contrib.onboarding.joining` lists what a profile is credited on, as the rows the cards and the invitation page show with a count of the records hidden from the viewer. `summary_of(profile)` writes the records a profile is credited on, one per line, whoever may see them, for the record of a claim. `join(person, candidate)` joins a strong match through `join_profile` at once and `ask(person, candidate, note)` records a `ProfileClaim` for a community manager when the match is by name only.
 
 ## Invitations
 
