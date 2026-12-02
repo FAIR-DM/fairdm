@@ -399,7 +399,10 @@ class TakeControlView(LoginRequiredMixin, FairDMTemplateView):
         )
         messages.success(
             request,
-            _("Your request is with %(who)s. We'll email you when they answer.")
+            _(
+                "Your request is with %(who)s. "
+                "You'll see the answer under Your requests on Manage an organisation."
+            )
             % {"who": who},
         )
         return redirect(request.path)

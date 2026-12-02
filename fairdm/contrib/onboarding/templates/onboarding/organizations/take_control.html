@@ -6,7 +6,7 @@
     {% if route.kind == "manager" %}
       <c-alert variant="success" soft><span>{% trans "You already manage this organisation's page." %} <a class="link" href="{% url 'onboarding:organization-people' uuid=organization.uuid %}">{% trans "Its people" %}</a></span></c-alert>
     {% elif pending and route.kind != "domain" %}
-      <c-alert variant="info" soft><span>{% blocktrans with date=pending.created|date:"j F" who=pending.get_goes_to_display|lower %}You asked on {{ date }}. It's with {{ who }}, and we'll email you when they answer.{% endblocktrans %}</span></c-alert>
+      <c-alert variant="info" soft><span>{% blocktrans with date=pending.created|date:"j F" who=pending.get_goes_to_display|lower %}You asked on {{ date }}. It's with {{ who }}. You'll see the answer under Your requests on Manage an organisation.{% endblocktrans %}</span></c-alert>
     {% else %}
       <c-card border>
         <c-card.body>

@@ -77,7 +77,7 @@ When you search under **Find an organisation** for a name that neither the porta
 
 You see the people page when you own or administer an organization, and when the portal's community managers keep it. Open the organization's page and choose **Manage**, then **Manage members**.
 
-1. Under **Waiting for you**, decide each person who says they work there. **List as a member** adds them to the organization's members. **Don't list** keeps them off the list, and their profile still says where they work. The line under a name says whether their email address is at the organization's domains.
+1. Under **Waiting for you**, decide each person who says they work there. **List as a member** adds them to the organization's members. **Don't list** removes the organization from their profile. They can add it again, and it waits for you once more. The line under a name says whether their email address is at the organization's domains.
 2. Under the same heading, decide each request to manage the organization. **Make a manager** gives the person the organization's page to manage, and **Decline** refuses it.
 3. Under **Managers**, choose **Make a member** to take a manager's rights away. The owner and you cannot be changed here.
 4. Under **Members**, choose **Make a manager** to let a member who has joined the portal manage the organization, or **Remove** to take them off the list.
