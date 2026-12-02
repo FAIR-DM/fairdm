@@ -34,7 +34,13 @@ from fairdm.contrib.contributors.services.registries import (
 from fairdm.contrib.onboarding import picker, views
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.contrib.onboarding.steps import STEPS
-from fairdm.core.vocabularies import ISNI, ORCID, RESEARCHER_ID, ROR
+from fairdm.core.vocabularies import (
+    ISNI,
+    ORCID,
+    PERSON_IDENTIFIER_TYPES,
+    RESEARCHER_ID,
+    ROR,
+)
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
@@ -2235,6 +2241,18 @@ class TestIdentifiersStepRefuses:
         assert "identifiers" not in named.done
         assert response.context["refused"]
         assert soup.select_one("form#identifiers [data-refused]") is not None
+
+
+class TestIdentifiersStepCapsTheRows:
+    def test_fifty_posted_rows_build_no_more_forms_than_there_are_types(
+        self, client, named
+    ):
+        rows = [(RESEARCHER_ID, f"A-{number:04d}-2008") for number in range(50)]
+
+        response = client.post(reverse(IDENTIFIERS_URL), rows_post(*rows))
+
+        assert len(response.context["ids"].forms) == len(PERSON_IDENTIFIER_TYPES)
+        assert len(held_by(named.person)) <= len(PERSON_IDENTIFIER_TYPES)
 
 
 class TestIdentifiersStepSkips:
