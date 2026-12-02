@@ -111,16 +111,25 @@ The rows are drawn with the `c-onboarding.person-row` component: a `person` for 
 
 ## The pages that lead to the people page
 
-`fairdm.contrib.onboarding.organization_views` holds three views in front of it. All take `LoginRequiredMixin`.
+`fairdm.contrib.onboarding.organization_views` holds four views in front of it. All take `LoginRequiredMixin`.
 
 | View | Address | Name | What it does |
 |---|---|---|---|
 | `ManageOrganizationsView` | `manage/organizations/` | `onboarding:organization-manage` | Lists what the person manages with `people_waiting().count`, their requests, and the picker. `stage=results` answers with the picker's results alone. |
 | `OrganizationPickView` | `manage/organizations/pick/` | `onboarding:organization-pick` | Reads `org` (a portal uuid) or `ror` (a registry ID) and answers an htmx request with `HX-Redirect` to the take-control page. A registry ID is fetched through `count_search` and `Ror().fetch`, and added with `Ror().profile`. A request without `HX-Request` is a 400, a malformed or unknown ID a 404, and a registry that does not answer shows the picker again with `retry`. |
+| `NewOrganizationView` | `manage/organizations/new/` | `onboarding:organization-new` | Adds an organization from `NewOrganizationForm` and redirects to its people page with a success message. `?name=` fills in the name. `stage=results` and `stage=search` answer with the parent picker's results and the picker, and `stage=parent` with the parent a row chose, held in a hidden `parent` field with a link to choose again (`data-parent-change`), or the picker again with `retry` when the registry cannot give it. It is routed before `manage/organizations/<uuid>/`, so `new` is never read as a uuid. |
 | `TakeControlView` | `manage/organizations/<uuid>/` | `onboarding:organization-take-control` | Reads `Managing.route_for` for the person and posts `TakeControlForm` (position, and a note on every route but `domain`) to `Managing.take_control`. |
 
-`OrganizationPicker` in `fairdm.contrib.onboarding.picker` subclasses `AffiliationPicker`. It has no ORCID group and lists the person's own organizations with the others. With `parent=True` each row leads to the new-organization address with `stage=parent` and a `parent` of `org:<uuid>` or `ror:<id>`. `new_organization_address()` returns that address, or `None` while no `onboarding:organization-new` is registered, in which case the picker shows no row for a name that matches nothing.
+`OrganizationPicker` in `fairdm.contrib.onboarding.picker` subclasses `AffiliationPicker`. It has no ORCID group and lists the person's own organizations with the others. With `parent=True` each row leads to the new-organization address with `stage=parent` and a `parent` of `org:<uuid>` or `ror:<id>`. `new_organization_address()` returns the address of `onboarding:organization-new`, which a name that matches nothing leads to with a `name`.
 
 Repeated rows are drawn with `c-onboarding.organization-row`: an `organization` for the avatar and name, an optional `href` that makes the name a link, a `meta` slot for the line of facts and an `actions` slot.
 
 `organization_results(person, query, here, parent=False)` in `fairdm.contrib.onboarding.picker` builds the context of the picker's results: the person's own organizations, the portal's matches and the registry's. `registry_id_of(organization)` in `organization_views` returns the organization's registry ID, or an empty string when it holds none.
+
+## Adding an organization
+
+`NewOrganizationForm(data, person=person)` in `fairdm.contrib.onboarding.organization_forms` takes a `name` (refused when the portal holds an organization of that name, whatever its case), a `type` (the kind, from `OrganizationType`), a `city`, a `website`, a `profile` and a hidden `parent`. The website is a plain `URLField` with `assume_scheme="https"`, so Django adds `https://` to an address typed without a scheme, and the page draws the prefix with crispy's `PrependedText`.
+
+The parent is `org:<uuid>` for an organization the portal holds or `ror:<id>` for one the registry lists. `parent_of(value)` reads it and returns `None`, the organization, or the registry's record, and raises a `ValidationError` for a malformed value, an unknown organization, a registry that does not hold the record, a registry that cannot be asked or a person past the search limit. `clean_parent` uses it and adds nothing. `chosen_parent(value)` returns the parent's `value` and `name` for showing it, or `None`.
+
+`save()` adds a registry parent with `Ror().profile` and then the organization through `Affiliating.create_organization`, inside one `transaction.atomic()`: when the second fails, the first is not kept. The person is the organization's owner.

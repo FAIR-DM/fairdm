@@ -186,3 +186,17 @@ under each name. A posted type value is never read.
 **Revisit if.** `c-contributor.row` gains a slot for a line of facts.
 
 **ADR:** none — local to this feature, nothing downstream inherits it
+
+## D20. The new-organization form asks a kind and a city, and refuses a name the portal holds
+
+**Ambiguity.** The service takes a kind and a city and does not refuse a name the portal already
+holds, so a second post of the same name would add a second organization. The spec asks for a name
+and a kind, and the picker offers no new row for a name the portal holds.
+
+**Chosen.** The form asks a required kind and an optional city beside the name, website and
+description. It refuses a name the portal holds, in any case, with an error on the name.
+
+**Why.** The page then agrees with the picker, and a double click or a second visit cannot add a
+silent duplicate.
+
+**ADR:** none — local to this feature, nothing downstream inherits it

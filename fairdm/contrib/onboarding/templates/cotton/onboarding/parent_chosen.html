@@ -1,0 +1,9 @@
+{# @description The parent chosen for a new organization, held in the hidden parent field, with a way to choose again. Swapped in for the picker; the link brings the picker back. Reads here (the page's address with a query in it) and chosen (its value and name) from the page. #}
+{% load i18n %}
+<div id="contrib-sheet-step" class="contrib-step">
+  <input type="hidden" name="parent" value="{{ chosen.value }}">
+  <div class="contrib-pick">
+    <span class="contrib-pick-text"><span class="contrib-pick-name">{{ chosen.name }}</span></span>
+    <button type="button" class="btn btn-ghost btn-sm" data-parent-change hx-get="{{ here }}&stage=search" hx-target="#contrib-sheet-step" hx-swap="outerHTML">{% translate "Choose again" %}</button>
+  </div>
+</div>

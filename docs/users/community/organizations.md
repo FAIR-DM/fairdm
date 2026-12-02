@@ -63,6 +63,16 @@ Signed-in people find the page under **Community**, **Manage an organisation**.
 
 An organization's people page also lists the groups within it, each leading to its own page for taking control.
 
+## Add an organization that nobody holds
+
+When you search under **Find an organisation** for a name that neither the portal nor the Research Organization Registry holds, the results end with a row for that name marked **New**. A university, institute or company belongs in the registry, so that its ID can go into published metadata. The page links to the registry's form for asking it to add one. A research group or lab can be added here.
+
+1. Choose the **New** row. **Add an organisation** opens with the name you searched for filled in.
+2. Check the **Name**, and choose its **Kind**. Both are required, marked with an asterisk.
+3. Under **Part of**, search for the organization it belongs to, in the portal or in the registry, and choose a row. The chosen parent is shown with **Choose again**. Its email domains show who works there, so members can be confirmed by their email. Leave it empty for an organization that is not part of another.
+4. Add its **City**, its **Website** (typed with or without `https://`) and a short **About it** if you wish.
+5. Select **Add the organisation**. It is added to the portal and you manage its page, so you land on its people page. A parent the registry lists is added to the portal with it. A name the portal already holds is refused: find that organization and ask to manage it instead.
+
 ## Manage an organization's people
 
 You see the people page when you own or administer an organization, and when the portal's community managers keep it. Open the organization's page and choose **Manage**, then **Manage members**.

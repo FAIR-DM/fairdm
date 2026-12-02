@@ -8,7 +8,7 @@ details of the affiliation.
 from urllib.parse import urlencode
 
 from django.db.models import Q
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
@@ -246,15 +246,8 @@ def affiliation_results(person, query, here):
 
 
 def new_organization_address():
-    """Return the address of the page that adds an organization.
-
-    Returns:
-        The address, or None while no page is registered to add one.
-    """
-    try:
-        return reverse("onboarding:organization-new")
-    except NoReverseMatch:
-        return None
+    """Return the address of the page that adds an organization."""
+    return reverse("onboarding:organization-new")
 
 
 class OrganizationPicker(AffiliationPicker):
@@ -285,12 +278,12 @@ class OrganizationPicker(AffiliationPicker):
             **picked: What the row carries: ``org``, ``ror`` or ``org_name``.
 
         Returns:
-            The address, or an empty string for a new organization while no page adds
-            one.
+            The address of the page that adds an organization for a new one, of the
+            parent fragment when choosing a parent, else of the pick.
         """
         if "org_name" in picked:
-            base = new_organization_address()
-            return f"{base}?{urlencode({'name': picked['org_name']})}" if base else ""
+            query = urlencode({"name": picked["org_name"]})
+            return f"{new_organization_address()}?{query}"
         if self.parent:
             chosen = (
                 f"org:{picked['org']}" if "org" in picked else f"ror:{picked['ror']}"
@@ -311,13 +304,13 @@ class OrganizationPicker(AffiliationPicker):
         """Return the context of ``affiliation_results.html`` for the search.
 
         Returns:
-            The affiliation picker's context, with a ``new_row`` only when the page
-            that adds an organization has an address and no rows choose a parent.
+            The affiliation picker's context, with a ``new_row`` only when the rows
+            do not choose a parent.
         """
         context = super().context()
         context["pick_icon"] = "chevron-right"
         row = context.get("new_row")
-        if row and (self.parent or not row["url"]):
+        if row and self.parent:
             del context["new_row"]
         return context
 

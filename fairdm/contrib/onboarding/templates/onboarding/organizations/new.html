@@ -1,0 +1,25 @@
+{% extends "page_view.html" %}
+{% load i18n static crispy_forms_tags %}
+{% block styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
+  <link rel="stylesheet" href="{% static 'contributors/tab.css' %}" />
+{% endblock styles %}
+{% block page.content %}
+  <div class="ob-stack" style="max-width:46rem">
+    <c-alert variant="info" soft><span>{% trans "A university, institute or company belongs in the Research Organization Registry, so its ID can go into published metadata." %} <a class="link" href="https://ror.org/registry/" target="_blank" rel="noopener">{% trans "Ask ROR to add it" %}</a>. {% trans "Add it here meanwhile, and link it to ROR once it's there." %}</span></c-alert>
+    <c-card border>
+      <c-card.body>
+        <form method="post" class="ob-stack">
+          {% csrf_token %}
+          {% crispy form %}
+          <p class="ob-small">{% trans "You'll manage its page, and can add other managers." %}</p>
+          <div class="ob-actions">
+            <button type="submit" class="btn btn-primary">{% trans "Add the organisation" %}</button>
+            <a class="btn btn-ghost" href="{% url 'onboarding:organization-manage' %}">{% trans "Cancel" %}</a>
+          </div>
+        </form>
+      </c-card.body>
+    </c-card>
+  </div>
+{% endblock page.content %}

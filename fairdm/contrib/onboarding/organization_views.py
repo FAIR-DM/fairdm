@@ -24,7 +24,7 @@ from fairdm.contrib.contributors.services.registries import (
 from fairdm.core.vocabularies import ROR
 from fairdm.views import FairDMTemplateView
 
-from .organization_forms import TakeControlForm
+from .organization_forms import NewOrganizationForm, TakeControlForm
 from .picker import organization_results
 
 Type = Affiliation.MembershipType
@@ -109,6 +109,121 @@ class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):
         if request.GET.get("stage") == "results":
             return render(request, self.results_template, self.picker_context())
         return super().get(request, *args, **kwargs)
+
+
+class NewOrganizationView(LoginRequiredMixin, FairDMTemplateView):
+    """The page that adds an organization the portal and the registry do not list.
+
+    The person becomes its owner and lands on its people page. Its parent is chosen
+    with the organization picker: ``stage=results`` answers with the picker's results,
+    ``stage=search`` with the picker, and ``stage=parent`` with the parent a row chose.
+
+    Attributes:
+        results_template: The picker's results component.
+        search_template: The picker component.
+        chosen_template: The component that shows the chosen parent.
+    """
+
+    template_name = "onboarding/organizations/new.html"
+    results_template = "cotton/contributor/tab/affiliation_results.html"
+    search_template = "cotton/onboarding/affiliation_search.html"
+    chosen_template = "cotton/onboarding/parent_chosen.html"
+    page_lead = gettext_lazy(
+        "For a research group, lab or organisation the Research Organization "
+        "Registry doesn't list."
+    )
+
+    def get_page_title(self):
+        """Title the page."""
+        return _("Add an organisation")
+
+    def here(self):
+        """Return the page's address with a query in it, which the picker extends."""
+        return self.request.path + "?x=1"
+
+    def picker_context(self, retry=False):
+        """Return what the parent picker reads.
+
+        Args:
+            retry: Whether to ask the person to try the registry again.
+        """
+        query = self.request.GET.get("aq", "")
+        return {
+            "here": self.here(),
+            "retry": retry,
+            **organization_results(self.request.user, query, self.here(), parent=True),
+        }
+
+    def get_form(self, data=None):
+        """Return the form, with the searched name filled in on a first visit.
+
+        Args:
+            data: The posted values, or None.
+        """
+        initial = {"name": self.request.GET.get("name", "")}
+        return NewOrganizationForm(data, initial=initial, person=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        """Add the form, the parent picker and the parent already chosen."""
+        context = super().get_context_data(**kwargs)
+        form = kwargs.get("form") or self.get_form()
+        context["form"] = form
+        context.update(self.picker_context())
+        context["chosen"] = form.chosen_parent()
+        return context
+
+    def get(self, request, *args, **kwargs):
+        """Draw the page, or the part of the picker that ``stage`` names."""
+        stage = request.GET.get("stage")
+        if stage == "results":
+            return render(request, self.results_template, self.picker_context())
+        if stage == "search":
+            return render(request, self.search_template, self.picker_context())
+        if stage == "parent":
+            return self.chosen_parent()
+        return super().get(request, *args, **kwargs)
+
+    def chosen_parent(self):
+        """Answer a row of the picker with the parent it chose.
+
+        Returns:
+            The chosen parent and a link to choose again, or the picker again with a
+            request to try again when the registry cannot give the parent.
+        """
+        form = self.get_form()
+        chosen = form.chosen_parent(self.request.GET.get("parent", ""))
+        if chosen is None:
+            return render(
+                self.request, self.search_template, self.picker_context(retry=True)
+            )
+        return render(
+            self.request,
+            self.chosen_template,
+            {"here": self.here(), "chosen": chosen},
+        )
+
+    def post(self, request, *args, **kwargs):
+        """Add the organization and go to its people page.
+
+        Args:
+            request: The request, with the organization's details.
+            *args: Passed on.
+            **kwargs: Passed on.
+
+        Returns:
+            A redirect to the new organization's people page, or the form again with
+            its errors.
+        """
+        form = self.get_form(request.POST)
+        if not form.is_valid():
+            return self.render_to_response(self.get_context_data(form=form))
+        organization = form.save()
+        messages.success(
+            request,
+            _("%(name)s is in the portal, and you manage its page.")
+            % {"name": organization.name},
+        )
+        return redirect("onboarding:organization-people", uuid=organization.uuid)
 
 
 class OrganizationPickView(LoginRequiredMixin, View):

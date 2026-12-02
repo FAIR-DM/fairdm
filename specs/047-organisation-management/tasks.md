@@ -60,10 +60,10 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 
 ### Group 6
 
-- [ ] T011 [US3] Tests: `NewOrganizationForm` (no name, an invalid website, no kind, a tampered parent), `NewOrganizationView` (the name filled in from the search, a portal parent,
+- [x] T011 [US3] Tests: `NewOrganizationForm` (no name, an invalid website, no kind, a tampered parent), `NewOrganizationView` (the name filled in from the search, a portal parent,
   a registry parent added in the same save, a registry that does not answer, the owner and the
   landing page), and the picker's parent mode.
-- [ ] T012 [US3] `NewOrganizationForm`, `NewOrganizationView`, the chosen-parent fragment, the
+- [x] T012 [US3] `NewOrganizationForm`, `NewOrganizationView`, the chosen-parent fragment, the
   ported `new.html`, and the removal of `OrganizationCreateView` and `OrganizationCreateForm`.
 
 ## Phase 5: Development data and documents

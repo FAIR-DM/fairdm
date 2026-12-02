@@ -45,6 +45,11 @@ urlpatterns = [
         name="organization-pick",
     ),
     path(
+        "manage/organizations/new/",
+        organization_views.NewOrganizationView.as_view(),
+        name="organization-new",
+    ),
+    path(
         "manage/organizations/<str:uuid>/",
         organization_views.TakeControlView.as_view(),
         name="organization-take-control",
