@@ -569,11 +569,6 @@ class TestConfirmStepOpens:
         named.refresh_from_db()
         assert named.completed is None
 
-    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
-        response = client.get(reverse(CONFIRM_URL))
-
-        assert response.url == reverse(NAME_URL)
-
 
 class TestConfirmStepConfirms:
     """Posting the confirm step."""
@@ -2700,11 +2695,6 @@ class TestProfilesStepOpens:
         assert response.context["back_url"] == reverse(IDENTIFIERS_URL)
         assert (response.context["number"], response.context["total"]) == (4, 6)
 
-    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
-        response = client.get(reverse(PROFILES_URL))
-
-        assert response.url == reverse(NAME_URL)
-
     def test_it_offers_a_matching_profile_as_a_card(self, client, named):
         profile = credited_profile("Lena", "Hoffmann")
         named.person.first_name, named.person.last_name = "Lena", "Hoffman"
@@ -3013,8 +3003,9 @@ class TestStepsOpenForAPersonWithNoName:
     def test_the_step_is_shown(self, client, nameless, url_name):
         assert client.get(reverse(url_name)).status_code == 200
 
-    def test_confirming_without_a_name_goes_to_the_name_step(self, client, nameless):
-        response = client.post(reverse(CONFIRM_URL))
+    @pytest.mark.parametrize("url_name", [PROFILES_URL, CONFIRM_URL])
+    def test_saving_the_step_goes_to_the_name_step(self, client, nameless, url_name):
+        response = client.post(reverse(url_name))
 
         assert response.url == reverse(NAME_URL)
         assert nameless.onboarding.completed is None
