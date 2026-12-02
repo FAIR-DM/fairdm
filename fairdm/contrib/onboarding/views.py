@@ -393,6 +393,7 @@ class AffiliationsStepView(StepView):
             "record": record,
             "name": name,
             "form": form,
+            "return_query": self.return_query(),
             "initials": Organization(name=shown).get_initials()[:3],
             "foot": {
                 "back": self.here() + "&stage=search",

@@ -73,6 +73,25 @@ class AffiliationPicker:
         ).values_list("value", flat=True)
         return {Ror().identifier_in(value) for value in values} - {None}
 
+    def who(self, entry):
+        """Return what the address of an ORCID entry carries to name its organization.
+
+        Args:
+            entry: A row of ``Orcid.affiliations``.
+
+        Returns:
+            The ROR ID when the entry has one, else the portal organization of that
+            name when there is one, else the name to add the organization by.
+        """
+        if entry["ror"]:
+            return {"ror": entry["ror"]}
+        held = (
+            Organization.objects.filter(name__iexact=entry["name"])
+            .order_by("pk")
+            .first()
+        )
+        return {"org": held.uuid} if held else {"org_name": entry["name"]}
+
     def orcid_rows(self):
         """Return the organizations on the person's ORCID record that they do not have.
 
@@ -96,7 +115,7 @@ class AffiliationPicker:
                 or entry["name"].lower() in names
             ):
                 continue
-            who = {"ror": entry["ror"]} if entry["ror"] else {"org_name": entry["name"]}
+            who = self.who(entry)
             picked = {
                 **who,
                 "start": entry["start"],

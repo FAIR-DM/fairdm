@@ -102,6 +102,29 @@ def ror_says(monkeypatch):
     return say
 
 
+class TestOrcidGroupWithoutRor:
+    def test_a_name_the_portal_holds_points_at_that_organization(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+        orcid_says(orcid_row("Alfred Wegener Institute"))
+
+        context = affiliation_results(with_orcid, "", HERE)
+
+        assert query_of(context["orcid"][0]["url"])["org"] == str(held.uuid)
+
+    def test_a_name_the_portal_does_not_hold_is_added_by_name(
+        self, with_orcid, orcid_says, ror_says
+    ):
+        orcid_says(orcid_row("Open Lab"))
+
+        context = affiliation_results(with_orcid, "", HERE)
+
+        address = query_of(context["orcid"][0]["url"])
+        assert address["org_name"] == "Open Lab"
+        assert "org" not in address
+
+
 class TestOrcidGroup:
     def test_it_lists_the_organizations_the_person_lacks_with_their_details(
         self, with_orcid, orcid_says, ror_says

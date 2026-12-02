@@ -15,11 +15,12 @@ from PIL import Image
 from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
+    Orcid,
     RegistryUnavailable,
     Ror,
 )
 from fairdm.contrib.onboarding.models import Onboarding
-from fairdm.core.vocabularies import ROR
+from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
@@ -1043,6 +1044,37 @@ class TestAffiliationsStepDetails:
         )
 
 
+class TestAffiliationsStepKeepsTheWayBack:
+    def test_the_details_form_posts_to_the_step_with_its_query(self, client, named):
+        organization = OrganizationFactory()
+
+        response = client.get(
+            reverse(AFFILIATIONS_URL),
+            {"stage": "details", "org": organization.uuid, "next": "confirm"},
+        )
+
+        posted = BeautifulSoup(response.content, "html.parser").select_one(
+            "form#ob-affiliation-add"
+        )["hx-post"]
+        assert posted == f"{reverse(AFFILIATIONS_URL)}?next=confirm"
+
+    def test_adding_through_the_details_form_returns_to_the_step_with_the_query(
+        self, client, named
+    ):
+        organization = OrganizationFactory()
+        details = client.get(
+            reverse(AFFILIATIONS_URL),
+            {"stage": "details", "org": organization.uuid, "next": "confirm"},
+        )
+        posted = BeautifulSoup(details.content, "html.parser").select_one(
+            "form#ob-affiliation-add"
+        )["hx-post"]
+
+        response = client.post(posted, add_post(org=organization.uuid), headers=HTMX)
+
+        assert response["HX-Redirect"] == f"{reverse(AFFILIATIONS_URL)}?next=confirm"
+
+
 class TestAffiliationsStepAddsAPortalOrganization:
     def test_the_first_affiliation_is_a_primary_member_and_goes_back_to_the_step(
         self, client, named
@@ -1107,6 +1139,44 @@ class TestAffiliationsStepAddsAPortalOrganization:
         response = add(client, org="not-a-uuid")
 
         assert response.status_code == 404
+
+
+class TestAffiliationsStepAddsAnOrcidEntryWithoutRor:
+    @pytest.fixture
+    def orcid_holds(self, named, monkeypatch):
+        """Give the person an ORCID iD whose record lists one entry with no ROR ID."""
+        ContributorIdentifierFactory(
+            related=named.person, type=ORCID, value="0000-0002-1825-0097"
+        )
+
+        def hold(name, **dates):
+            entry = {"name": name, "ror": "", "current": True, "start": "", "end": ""}
+            entry |= {"department": "", **dates}
+            monkeypatch.setattr(Orcid, "affiliations", lambda self, orcid_id: [entry])
+
+        return hold
+
+    def row_url(self, client):
+        results = client.get(reverse(AFFILIATIONS_URL), {"x": "1", "stage": "results"})
+        soup = BeautifulSoup(results.content, "html.parser")
+        return soup.select_one("[data-contrib-orcid-affiliation]")["hx-get"]
+
+    def test_adding_it_makes_no_organization_when_the_portal_holds_the_name(
+        self, client, named, orcid_holds
+    ):
+        held = OrganizationFactory(name="Alfred Wegener Institute")
+        orcid_holds("Alfred Wegener Institute", start="2018", end="2020")
+        before = Organization.objects.count()
+        details = client.get(self.row_url(client))
+        picked = BeautifulSoup(details.content, "html.parser").select_one(
+            "input[name=org]"
+        )["value"]
+
+        response = add(client, org=picked, start="2018", end="2020")
+
+        assert response["HX-Redirect"] == reverse(AFFILIATIONS_URL)
+        assert Organization.objects.count() == before
+        assert str(affiliation_to(named.person, held).end_date) == "2020"
 
 
 class TestAffiliationsStepAddsFromRor:
