@@ -3004,3 +3004,17 @@ class TestInvitationSignUpIsBoundToTheInvitedAddress:
         other.refresh_from_db()
         assert other.is_claimed is False
         assert not other.has_usable_password()
+
+
+class TestStepsOpenForAPersonWithNoName:
+    """The is this you and confirm steps are shown before the name is saved."""
+
+    @pytest.mark.parametrize("url_name", [PROFILES_URL, CONFIRM_URL])
+    def test_the_step_is_shown(self, client, nameless, url_name):
+        assert client.get(reverse(url_name)).status_code == 200
+
+    def test_confirming_without_a_name_goes_to_the_name_step(self, client, nameless):
+        response = client.post(reverse(CONFIRM_URL))
+
+        assert response.url == reverse(NAME_URL)
+        assert nameless.onboarding.completed is None

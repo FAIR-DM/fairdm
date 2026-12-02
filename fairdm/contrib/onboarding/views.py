@@ -87,18 +87,22 @@ class StepView(LoginRequiredMixin, TemplateView):
     Attributes:
         step_key: The key of the step the view shows.
         needs_name: Whether the step opens only once the person has a name.
+        shown_without_name: Whether a person with no name may still look at the
+            step. Saving it waits for the name.
         record: The signed-in person's `Onboarding` record.
     """
 
     step_key = None
     needs_name = False
+    shown_without_name = False
     record = None
 
     def dispatch(self, request, *args, **kwargs):
         """Start the person's record and hold back a step that needs a name."""
         if request.user.is_authenticated:
             self.record = Onboarding.objects.start(request.user)
-            if self.needs_name and not self.record.has_name:
+            looking = request.method == "GET" and self.shown_without_name
+            if self.needs_name and not self.record.has_name and not looking:
                 return redirect(STEPS[0].url_name)
         return super().dispatch(request, *args, **kwargs)
 
@@ -668,12 +672,13 @@ class ProfilesStepView(StepView):
 
     Profiles that matched by ORCID iD or a confirmed email join the person at once. A
     profile that matched only by name becomes a claim for a community manager. Profiles
-    not selected record nothing and are offered again later. Opening the step needs
-    a name.
+    not selected record nothing and are offered again later. The step is shown
+    without a name, and saving it needs one.
     """
 
     step_key = PROFILES_KEY
     needs_name = True
+    shown_without_name = True
     template_name = "onboarding/welcome/profiles.html"
 
     def next_url(self):
@@ -808,12 +813,13 @@ class AboutStepView(StepView):
 class ConfirmStepView(IdentityContext, StepView):
     """The confirm step: what a visitor to the profile sees, and a way to confirm.
 
-    Opening it needs a name. Confirming is a POST that records the time and
-    changes nothing on the person.
+    It is shown without a name, and confirming needs one. Confirming is a POST
+    that records the time and changes nothing on the person.
     """
 
     step_key = CONFIRM_KEY
     needs_name = True
+    shown_without_name = True
     template_name = "onboarding/welcome/confirm.html"
 
     def get_context_data(self, **kwargs):
