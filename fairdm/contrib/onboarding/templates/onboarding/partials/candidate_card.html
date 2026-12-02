@@ -1,0 +1,7 @@
+{% comment %}The body of one "Is this you?" card: the profile as the portal shows a contributor, and how it matched.{% endcomment %}
+<span class="ob-candidate">
+  <c-contributor.item :contributor="c.profile" size="md" :link="False" secondary="{{ c.organization }}" />
+  <span class="ob-candidate__badges">
+    {% for text, variant in c.badges %}<c-badge text="{{ text }}" size="sm" variant="{{ variant }}" soft />{% endfor %}
+  </span>
+</span>

@@ -1,5 +1,7 @@
 """The views of the steps a person goes through to set up their profile."""
 
+from urllib.parse import urlencode
+
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.adapter import get_adapter
 from allauth.socialaccount.models import SocialAccount
@@ -16,6 +18,7 @@ from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
+from fairdm.contrib.contributors.exceptions import ClaimingError
 from fairdm.contrib.contributors.models import Affiliation, Organization
 from fairdm.contrib.contributors.plugins.tab_base import initials_of
 from fairdm.contrib.contributors.services.affiliating import (
@@ -23,22 +26,27 @@ from fairdm.contrib.contributors.services.affiliating import (
     AffiliationRefused,
 )
 from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contrib.contributors.services.matching import candidates_for
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     count_search,
 )
+from fairdm.core.vocabularies import ORCID
 from fairdm.views import FairDMTemplateView
 
+from . import invitations, joining
 from .forms import (
     AboutForm,
     AffiliationDetailsForm,
+    InvitationForm,
     NameForm,
     OtherNameFormSet,
+    ProfilesForm,
     identifier_formset,
     link_formset_class,
 )
-from .models import NAME_KEY, Onboarding
+from .models import NAME_KEY, Invitation, Onboarding, ProfileClaim
 from .picker import affiliation_results
 from .steps import STEPS
 
@@ -50,6 +58,12 @@ AFFILIATIONS_KEY = "affiliations"
 """The key of the where you work step."""
 IDENTIFIERS_KEY = "identifiers"
 """The key of the personal identifiers step."""
+PROFILES_KEY = "profiles"
+"""The key of the is this you step."""
+CLAIM_DOCS_URL = (
+    "https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html"
+)
+"""The page that explains how a profile is claimed."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -649,6 +663,92 @@ class IdentifiersStepView(IdentityContext, StepView):
         return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
 
 
+class ProfilesStepView(StepView):
+    """The is this you step: the unclaimed profiles that may be the person's.
+
+    Profiles that matched by ORCID iD or a confirmed email join the person at once. A
+    profile that matched only by name becomes a claim for a community manager. Profiles
+    not selected record nothing and are offered again later. Opening the step needs
+    a name.
+    """
+
+    step_key = PROFILES_KEY
+    needs_name = True
+    template_name = "onboarding/welcome/profiles.html"
+
+    def next_url(self):
+        """Return the editing page for a person who has finished setting up.
+
+        Returns:
+            The editing page when the person confirmed before, else the address
+            the frame gives.
+        """
+        if self.record.completed is not None:
+            return self.request.user.get_update_url()
+        return super().next_url()
+
+    def candidates(self):
+        """Find the profiles to offer: those the person has not already decided.
+
+        Returns:
+            The `Candidate` list, strongest evidence first.
+        """
+        decided = ProfileClaim.objects.filter(
+            claimant=self.request.user, profile__isnull=False
+        ).values_list("profile_id", flat=True)
+        return candidates_for(self.request.user, exclude=decided)
+
+    def get_context_data(self, **kwargs):
+        """Add the form, the cards, the profiles already joined or waiting and ORCID."""
+        context = super().get_context_data(**kwargs)
+        person = self.request.user
+        form = context.setdefault("form", ProfilesForm(candidates=self.candidates()))
+        claims = ProfileClaim.objects.filter(claimant=person)
+        context.update(
+            {
+                "candidates": list(form.candidates.values()),
+                "joined": claims.filter(status=ProfileClaim.Status.APPROVED),
+                "pending": claims.filter(status=ProfileClaim.Status.PENDING),
+                "orcid_linked": Identifying(person).orcid_account() is not None,
+                "claim_docs_url": CLAIM_DOCS_URL,
+            }
+        )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Join and ask for the selected profiles, or show the step again."""
+        form = ProfilesForm(request.POST, candidates=self.candidates())
+        if not form.is_valid():
+            return self.render_to_response(self.get_context_data(form=form))
+        joined = asked = 0
+        for candidate in form.chosen():
+            if candidate.strong:
+                try:
+                    joining.join(request.user, candidate)
+                except ClaimingError:
+                    messages.error(
+                        request,
+                        _("%(name)s can no longer be joined to your profile.")
+                        % {"name": candidate.profile.name},
+                    )
+                    continue
+                joined += 1
+            else:
+                joining.ask(request.user, candidate, form.cleaned_data["note"])
+                asked += 1
+        if joined:
+            messages.success(
+                request, _("Joined to your profile. Its credits are now yours.")
+            )
+        if asked:
+            messages.info(
+                request,
+                _("A community manager will check the profiles you asked for."),
+            )
+        self.record.mark(PROFILES_KEY)
+        return redirect(self.next_url())
+
+
 class AboutStepView(StepView):
     """The about you step: the profile image, a few lines and up to three links.
 
@@ -853,3 +953,99 @@ class FinishLaterView(LoginRequiredMixin, View):
             ),
         )
         return redirect("home")
+
+
+class InvitationView(View):
+    """The page an invitation's link opens: the credits and three answers.
+
+    Setting up an account opens allauth's own sign-up with the invited address already
+    confirmed. The other two answers are recorded for a community manager.
+    """
+
+    template = "onboarding/join/invitation.html"
+
+    def context(self, invitation, form=None):
+        """Collect what the page shows.
+
+        Args:
+            invitation: The `Invitation` the link belongs to.
+            form: The bound form of a refused answer, if any.
+
+        Returns:
+            The template context.
+        """
+        profile = invitation.profile
+        return {
+            "invitation": invitation,
+            "email": invitations.masked(invitation.email),
+            "profile": profile,
+            "credits": joining.credits_of(profile),
+            "affiliations": [
+                a.organization
+                for a in profile.affiliations.select_related("organization")
+            ],
+            "orcid": profile.identifiers.filter(type_id=ORCID)
+            .values_list("value", flat=True)
+            .first(),
+            "form": form or InvitationForm(),
+        }
+
+    closed_template = "onboarding/join/invitation_closed.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Keep the secret in the address out of the Referer header."""
+        response = super().dispatch(request, *args, **kwargs)
+        response["Referrer-Policy"] = "same-origin"
+        return response
+
+    def get(self, request, token):
+        """Show the invitation, or say it is closed."""
+        invitation = get_object_or_404(Invitation, token=token)
+        if not invitations.is_open(invitation):
+            return render(request, self.closed_template)
+        return render(request, self.template, self.context(invitation))
+
+    def post(self, request, token):
+        """Take the person's answer."""
+        invitation = get_object_or_404(Invitation, token=token)
+        if not invitations.is_open(invitation):
+            return render(request, self.closed_template)
+        form = InvitationForm(request.POST)
+        if not form.is_valid():
+            return render(request, self.template, self.context(invitation, form))
+        choice = form.cleaned_data["answer"]
+        if choice == InvitationForm.JOIN:
+            request.session["account_verified_email"] = invitation.email
+            return redirect(
+                f"{reverse('account_signup')}?{urlencode({'email': invitation.email})}"
+            )
+        if choice == InvitationForm.NOT_ME:
+            invitations.answer(invitation, Invitation.Answer.NOT_ME)
+        else:
+            invitations.answer(
+                invitation,
+                Invitation.Answer.OBJECTED,
+                form.cleaned_data["objection"],
+                form.cleaned_data["note"],
+            )
+        return redirect("onboarding:invitation-answered", token=invitation.token)
+
+
+class InvitationAnsweredView(TemplateView):
+    """The thank-you page after a person says it is not them or asks to be unlisted."""
+
+    template_name = "onboarding/join/invitation_answered.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Keep the secret in the address out of the Referer header."""
+        response = super().dispatch(request, *args, **kwargs)
+        response["Referrer-Policy"] = "same-origin"
+        return response
+
+    def get_context_data(self, **kwargs):
+        """Add the invitation and its masked address."""
+        context = super().get_context_data(**kwargs)
+        invitation = get_object_or_404(Invitation, token=kwargs["token"])
+        context["invitation"] = invitation
+        context["email"] = invitations.masked(invitation.email)
+        return context

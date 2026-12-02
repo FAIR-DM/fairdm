@@ -37,6 +37,16 @@ The portal does not sign you in straight away. It shows a page asking you to ent
 
 If the address you used is one a profile was already credited under, for example as an author of a dataset, your new account is that profile. Its credits are already on it. It is yours once you enter the code. A profile an administrator deactivated is never taken over this way, and the portal tells you the address is taken.
 
+## When you were sent an invitation
+
+If someone credited you on a record before you joined, the portal may email you an invitation. Its link opens a page, headed with the portal's name, that lists the records you are credited on and offers three answers.
+
+- **This is me: set up my account** opens this form with your email address already filled in and confirmed, so you choose a password and arrive on the first step of setting up your profile without entering a code. Your account is the profile you were credited under.
+- **This isn't me** tells the portal the email reached the wrong person.
+- **Don't list me** asks a community manager to hide your name. Choose why, and add a note if you like.
+
+The page shows only records anyone can see, and says how many more there are. A portal that takes new accounts by invitation only still lets you set up your account from an invitation.
+
 ## When sign up is closed
 
 A portal that does not take new accounts shows a page headed **Sign Up Closed**, with the line **We are sorry, but the sign up is currently closed.** instead of the form. Administrators create the accounts on such a portal. The page is shown when an administrator has switched sign up off, and when the portal accepts accounts by invitation only. The **Create account** link on the Home screen can still be there in either case.

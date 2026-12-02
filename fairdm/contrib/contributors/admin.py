@@ -1,12 +1,15 @@
 """Admin for contributors, affiliations, claiming and the claiming audit log."""
 
+from smtplib import SMTPException
+
 from allauth.account.models import EmailAddress
 from django import forms
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
 from import_export.admin import ImportExportModelAdmin
 
@@ -222,7 +225,7 @@ class SubOrganizationInline(admin.TabularInline):
 
 @admin.register(Person)
 class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
-    """Admin for people, with import, claim links, merging and duplicate suggestions."""
+    """Admin for people, with import, invitations, merging and duplicate suggestions."""
 
     base_model = Contributor
     show_in_index = True
@@ -307,7 +310,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
 
     search_fields = ("email", "name", "uuid")
     ordering = ("last_name",)
-    actions = ["generate_claim_link_action", "merge_person_action"]
+    actions = ["send_invitation_action", "merge_person_action"]
 
     # Without hiding these, `contributors.change_person` would be a route to superuser.
     _SUPERUSER_ONLY_FIELDS = ("is_superuser", "is_staff", "password")
@@ -342,7 +345,9 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return form
 
     def _may_manage_persons(self, request):
-        """Check whether the user may claim or merge profiles, which needs ``contributors.change_person``.
+        """Check whether the user may invite or merge profiles.
+
+        That needs ``contributors.change_person``.
 
         Args:
             request: The current request.
@@ -361,11 +366,11 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return self.has_view_permission(request)
 
     def get_actions(self, request):
-        """Drop the merge and claim-link actions for users the views would refuse."""
+        """Drop the merge and invitation actions for users the views would refuse."""
         actions = super().get_actions(request)
         if not self._may_manage_persons(request):
             actions.pop("merge_person_action", None)
-            actions.pop("generate_claim_link_action", None)
+            actions.pop("send_invitation_action", None)
         return actions
 
     @admin.display(description=_("Account state"))
@@ -391,23 +396,36 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         url = reverse("admin:contributors_person_merge", args=[person.pk])
         return redirect(url)
 
-    @admin.action(description=_("Generate claim link for selected Person"))
-    def generate_claim_link_action(self, request, queryset):
-        """Redirect to the claim-link page for the one selected person."""
-        from django.shortcuts import redirect
-        from django.urls import reverse
+    @admin.action(description=_("Send an invitation to the selected people"))
+    def send_invitation_action(self, request, queryset):
+        """Email each selected unclaimed person a link to answer for their credits.
 
-        if queryset.count() != 1:
+        Args:
+            request: The current request.
+            queryset: The selected people.
+        """
+        from fairdm.contrib.onboarding.invitations import InvitationRefused, invite
+
+        sent = 0
+        for person in queryset:
+            try:
+                invite(person, request.user, request)
+            except (InvitationRefused, SMTPException, OSError) as refusal:
+                self.message_user(
+                    request, f"{person}: {refusal}", level=messages.WARNING
+                )
+            else:
+                sent += 1
+        if sent:
             self.message_user(
                 request,
-                _("Please select exactly one Person to generate a claim link for."),
-                level="error",
+                ngettext(
+                    "%(count)d invitation was sent.",
+                    "%(count)d invitations were sent.",
+                    sent,
+                )
+                % {"count": sent},
             )
-            return
-
-        person = queryset.first()
-        url = reverse("admin:contributors_person_claim_link", args=[person.pk])
-        return redirect(url)
 
     _DISMISSED_KEY = "contributors_dismissed_candidates"
 
@@ -453,16 +471,11 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return redirect(reverse("admin:contributors_person_change", args=[pk]))
 
     def get_urls(self):
-        """Add the claim-link, merge and dismiss-candidate routes."""
+        """Add the merge and dismiss-candidate routes."""
         from django.urls import path as url_path
 
         urls = super().get_urls()
         custom_urls = [
-            url_path(
-                "<int:pk>/claim-link/",
-                self.admin_site.admin_view(self.claim_link_view),
-                name="contributors_person_claim_link",
-            ),
             url_path(
                 "<int:pk>/merge/",
                 self.admin_site.admin_view(self.merge_view),
@@ -475,55 +488,6 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             ),
         ]
         return custom_urls + urls
-
-    def claim_link_view(self, request, pk):
-        """Render the claim link page for a person.
-
-        A claim token is a credential, so the permission check comes first.
-
-        Args:
-            request: The current request.
-            pk: The person's primary key.
-
-        Returns:
-            The rendered page.
-
-        Raises:
-            PermissionDenied: The user may not manage people.
-        """
-        if not self._may_manage_persons(request):
-            raise PermissionDenied
-
-        from django.shortcuts import get_object_or_404
-        from django.template.response import TemplateResponse
-        from django.urls import reverse
-
-        from fairdm.contrib.contributors.models import ClaimingAuditLog
-        from fairdm.contrib.contributors.utils.tokens import generate_claim_token
-
-        person = get_object_or_404(Person, pk=pk)
-        token = generate_claim_token(person)
-        claim_url = request.build_absolute_uri(
-            reverse("contributors:claim-profile", kwargs={"token": token})
-        )
-        audit_log = ClaimingAuditLog.objects.for_person(person.pk).order_by(
-            "-timestamp"
-        )[:20]
-
-        context = {
-            **self.admin_site.each_context(request),
-            "person": person,
-            "claim_url": claim_url,
-            "token": token,
-            "audit_log": audit_log,
-            "opts": self.model._meta,
-            "title": _("Generate Claim Link"),
-        }
-        return TemplateResponse(
-            request,
-            "contributors/admin/claim_person.html",
-            context,
-        )
 
     def merge_view(self, request, pk):
         """Render the merge page for a person and merge them into the chosen person on POST.
@@ -544,7 +508,6 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         if not self._may_manage_persons(request):
             raise PermissionDenied
 
-        from django.contrib import messages
         from django.shortcuts import get_object_or_404, redirect
         from django.template.response import TemplateResponse
         from django.urls import reverse

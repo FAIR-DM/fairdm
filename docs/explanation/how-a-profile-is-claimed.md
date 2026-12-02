@@ -34,6 +34,14 @@ Signing up with that address reaches this route. The sign-up becomes the profile
 
 Only a profile that is active, unclaimed and has never been signed in to is taken over this way. For any other profile the portal treats the address as taken, as for any account, and a person in that position asks an administrator to merge the records, as described below.
 
+### Saying which profiles are yours while setting up
+
+The "Is this you?" step lists the profiles that may be yours: those that hold your ORCID iD, those that hold an email address you confirmed, and those whose name matches yours. A profile found by your ORCID iD or a confirmed email is proof enough, so choosing it joins it to your account at once with the merge service, and your account ends up holding its credits. The account is the record that survives, because it holds the login. A profile found only by name is not proof, because two people can share a name, so choosing it files a claim with your comment for a community manager to decide. Profiles you do not choose record nothing.
+
+### Answering an invitation
+
+Someone who credits a person by email can have the portal send that person an invitation. The email lists what the person was credited on, and its page offers three answers: set up an account, say it is not them, or ask not to be listed with a reason. Setting up an account opens the ordinary sign-up with the address already filled in and confirmed, because the invitation reached it. The sign-up becomes the profile and claims it without a second code. The other two answers go to a community manager. The invitation replaces the claim link that used to be issued from the administration.
+
 ### Merging into an existing account
 
 Sometimes a person has already registered by the time anyone notices the imported profile, or the same researcher appears twice in the portal. An administrator who holds the right to change people merges the two records. They choose the record to discard and the one to keep. The kept record is marked claimed and active, and the discarded record is deleted.
@@ -66,5 +74,6 @@ A deactivated profile refuses every route for a reason of the same kind. Deactiv
 - [Profile claiming](../developers/reference/profile-claiming.md) lists the functions and exceptions.
 - [Claiming audit logs](../administrators/reference/claiming-audit-log.md) describes the log an administrator reads.
 - [How to merge two person records](../administrators/how-to/merge-two-person-records.md) walks through a merge.
+- [How to set up your profile](../users/set-up-your-profile.md) describes the "Is this you?" step.
 - [How to claim your profile with ORCID](../users/account/claim-your-profile-with-orcid.md) is the user guide for the first route.
 - [Settings](../developers/reference/settings.md) lists the settings that affect claiming.

@@ -1,5 +1,7 @@
 """Where each person is in setting up their profile."""
 
+import uuid
+
 from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -204,3 +206,208 @@ class Onboarding(models.Model):
                 }
             )
         return run
+
+
+class ProfileClaim(models.Model):
+    """A person saying that a profile already in the portal is theirs.
+
+    A claim is written when a profile joins the person's account, and when a name
+    match waits for a community manager. The profile's name and the records it was
+    credited on are kept here, because joining deletes the profile.
+    """
+
+    class Evidence(models.TextChoices):
+        """What the person showed."""
+
+        ORCID = "orcid", _("The same ORCID iD")
+        EMAIL = "email", _("An email they confirmed")
+        NAME = "name", _("The same name")
+
+    class Status(models.TextChoices):
+        """Where the claim stands."""
+
+        PENDING = "pending", _("Waiting for review")
+        APPROVED = "approved", _("Joined to their profile")
+        DECLINED = "declined", _("Declined")
+
+    claimant = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profile_claims",
+        verbose_name=_("claimant"),
+        help_text=_("The person who says the profile is theirs."),
+    )
+    profile = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="claims_on",
+        verbose_name=_("profile"),
+        help_text=_("The profile claimed. Empty once it has joined the claimant."),
+    )
+    profile_name = models.CharField(
+        max_length=512,
+        verbose_name=_("profile name"),
+        help_text=_("The name the profile had when it was claimed."),
+    )
+    profile_summary = models.TextField(
+        blank=True,
+        verbose_name=_("profile summary"),
+        help_text=_("The records the profile was credited on when it was claimed."),
+    )
+    evidence = models.CharField(
+        max_length=16,
+        choices=Evidence.choices,
+        verbose_name=_("evidence"),
+        help_text=_("What the person showed."),
+    )
+    note = models.TextField(
+        blank=True,
+        verbose_name=_("note"),
+        help_text=_("What the person told a community manager."),
+    )
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        verbose_name=_("status"),
+        help_text=_("Where the claim stands."),
+    )
+    created = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name=_("created"),
+        help_text=_("When the claim was made."),
+    )
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name=_("decided by"),
+        help_text=_(
+            "The community manager who decided the claim. Empty for a join at once."
+        ),
+    )
+    decided = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name=_("decided"),
+        help_text=_("When the claim was decided. Empty while it waits."),
+    )
+    decision_note = models.TextField(
+        blank=True,
+        verbose_name=_("decision note"),
+        help_text=_("What the community manager said about the decision."),
+    )
+
+    class Meta:
+        ordering = ["-created"]
+        verbose_name = _("profile claim")
+        verbose_name_plural = _("profile claims")
+
+    def __str__(self):
+        """Return who claimed which profile."""
+        return f"{self.claimant} → {self.profile_name}"
+
+
+class Invitation(models.Model):
+    """The notice sent to a person credited on a record before they joined."""
+
+    class Answer(models.TextChoices):
+        """What the person did with the invitation."""
+
+        JOINED = "joined", _("Set up an account")
+        NOT_ME = "not-me", _("Said it isn't them")
+        OBJECTED = "objected", _("Asked not to be listed")
+
+    class Objection(models.TextChoices):
+        """Why a person asked not to be listed."""
+
+        WRONG_CREDIT = "wrong-credit", _("I didn't take part in this work")
+        NO_NAME = "no-name", _("I took part, but I don't want my name shown")
+        OTHER = "other", _("Something else")
+
+    token = models.UUIDField(
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        verbose_name=_("token"),
+        help_text=_("The secret in the address the invitation opens."),
+    )
+    profile = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="invitations",
+        verbose_name=_("profile"),
+        help_text=_("The credited profile the invitation is for."),
+    )
+    email = models.EmailField(
+        verbose_name=_("email"),
+        help_text=_("The address the invitation was sent to."),
+    )
+    invited_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="invitations_sent",
+        verbose_name=_("invited by"),
+        help_text=_("The person who sent the invitation."),
+    )
+    created = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name=_("created"),
+        help_text=_("When the invitation was sent."),
+    )
+    answer = models.CharField(
+        max_length=16,
+        choices=Answer.choices,
+        blank=True,
+        verbose_name=_("answer"),
+        help_text=_(
+            "What the person did with the invitation. Empty until they answer."
+        ),
+    )
+    answered = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name=_("answered"),
+        help_text=_("When the person answered. Empty until then."),
+    )
+    objection = models.CharField(
+        max_length=16,
+        choices=Objection.choices,
+        blank=True,
+        verbose_name=_("objection"),
+        help_text=_("Why the person asked not to be listed."),
+    )
+    note = models.TextField(
+        blank=True,
+        verbose_name=_("note"),
+        help_text=_("What the person told a community manager."),
+    )
+    reviewed = models.BooleanField(
+        default=False,
+        verbose_name=_("reviewed"),
+        help_text=_("Whether a community manager has dealt with the answer."),
+    )
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+        help_text=_("The community manager who dealt with the answer."),
+    )
+
+    class Meta:
+        ordering = ["-created"]
+        verbose_name = _("invitation")
+        verbose_name_plural = _("invitations")
+
+    def __str__(self):
+        """Return the profile and the address it was sent to."""
+        return f"{self.profile} <{self.email}>"

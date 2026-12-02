@@ -186,15 +186,16 @@ No external REST API endpoints are defined in this feature. If the API app is en
 
 ## 4. Admin Interface Contract
 
-### Generate Claim Link (PersonAdmin)
+### Send an invitation (PersonAdmin action)
 
-**URL:** `/admin/contributors/person/<pk>/generate-claim-link/`
+**Action:** `send_invitation_action`, "Send an invitation to the selected people"
 
 **Behavior:**
 
-- Admin clicks "Generate Claim Link" on unclaimed Person's change page
-- System generates a signed token string and displays the full shareable URL
-- No database record created; audit log entry written when the link is consumed
+- Admin selects unclaimed Person records on the list and runs the action
+- For each, `invite(profile, request.user, request)` records an `Invitation` and emails the profile's address a link to `/invitation/<token>/`
+- A claimed or deactivated profile, or one with no address, is refused with a message naming it
+- Audit log entry written when the person signs up and the profile is claimed
 
 **Permissions:** `is_staff` and `change_person` permission required
 

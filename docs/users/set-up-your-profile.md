@@ -1,6 +1,6 @@
 # How to set up your profile
 
-This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, your ORCID iD and other identifiers, about you, confirming your profile, and leaving to finish later. The steps after them are described as they arrive.
+This guide takes you through the steps you see after you join a portal, so the work you are credited on carries your name. This page covers your name, where you work, your ORCID iD and other identifiers, finding the profiles credited to you, about you, confirming your profile, and leaving to finish later.
 
 ## Before you start
 
@@ -84,6 +84,20 @@ The step shows the page again with the problem beside the row, and saves nothing
 
 Select **Skip for now** to go on without linking. **Back** returns you to where you work. Until you link an iD, the **Finish onboarding** panel on the home page lists **Link your ORCID iD**, even after you continued or skipped the step. Once it is linked, the panel no longer lists it.
 
+## Find the profiles credited to you
+
+Someone may have credited you on a record before you joined, under a profile the portal made for you. The step headed **Is this you?** lists the profiles that may be yours, so the work you are credited on ends up under your account.
+
+A profile is listed when it holds the ORCID iD you linked, when it holds an email address you confirmed, or when its name matches yours. Names match when they are the same apart from accents and capital letters. They also match when the family names differ by one letter and the first names agree, or when one first name is only an initial. Two different first names written out never match. The profiles that hold your ORCID iD or a confirmed email come first, then those credited at one of your organizations, then the rest. Each card shows the profile as the portal shows a contributor, with a badge for how it matched.
+
+1. Select every card that is you.
+2. If one of them matched only by name, say in the comment box how a community manager can tell it is you. Someone who shows no proof cannot claim a profile, which stops fraud and abuse.
+3. Select **Continue**.
+
+A profile that matched by your ORCID iD or a confirmed email is joined to your account at once, and a message says so. A profile that matched only by name waits for a community manager, and a message says so. Profiles you leave unselected are not recorded, and the step lists them again if you open it later. When nothing matches, the step says so and you continue.
+
+**Back** returns you to your identifiers.
+
 ## Say something about you
 
 This step is not required. You can skip it and come back to it later.
@@ -95,7 +109,7 @@ This step is not required. You can skip it and come back to it later.
 
 Links must be secure. An address that starts with `http://`, or that is not a web address, is marked on its link with what to change. If you stored a link that starts with `http://` earlier, it shows in full, and you change it to `https://` before you can save. A link you have stored beyond the third stays on the step, and you cannot add another.
 
-Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to your ORCID iD. Select **Continue** or **Skip for now** to go on to confirming.
+Select **Skip for now** to leave the step without storing anything on it. The step is marked skipped in the run of steps with a dash, and you can open it again. **Back** returns you to the profiles credited to you. Select **Continue** or **Skip for now** to go on to confirming.
 
 ## Confirm your profile
 

@@ -465,7 +465,7 @@ class TestAffiliationAdminQuerysetScoping:
 
 
 @pytest.mark.django_db
-class TestMergeAndClaimLinkViewsRequireSuperuser:
+class TestMergeViewRequiresPermission:
     def _staff_user(self, email):
         from fairdm.factories import PersonFactory
 
@@ -480,19 +480,6 @@ class TestMergeAndClaimLinkViewsRequireSuperuser:
 
         assert response.status_code == 403
 
-    def test_claim_link_view_403s_for_non_superuser_staff(
-        self, client, unclaimed_person
-    ):
-        acting_user = self._staff_user("plain-staff-claim@example.com")
-        client.force_login(acting_user)
-
-        url = reverse(
-            "admin:contributors_person_claim_link", args=[unclaimed_person.pk]
-        )
-        response = client.get(url)
-
-        assert response.status_code == 403
-
     def test_merge_view_is_not_refused_for_a_superuser(
         self, admin_client, unclaimed_person
     ):
@@ -501,20 +488,10 @@ class TestMergeAndClaimLinkViewsRequireSuperuser:
 
         assert response.status_code == 200
 
-    def test_claim_link_view_is_not_refused_for_a_superuser(
-        self, admin_client, unclaimed_person
-    ):
-        from django.urls import NoReverseMatch
-
-        url = reverse(
-            "admin:contributors_person_claim_link", args=[unclaimed_person.pk]
-        )
-        with pytest.raises(NoReverseMatch):
-            admin_client.get(url)
 
 
 @pytest.mark.django_db
-class TestMergeAndClaimLinkViewsAdmitACommunityManager:
+class TestMergeViewAdmitsACommunityManager:
     def test_merge_view_proceeds_for_a_community_manager(
         self, client, unclaimed_person
     ):
@@ -525,20 +502,6 @@ class TestMergeAndClaimLinkViewsAdmitACommunityManager:
         response = client.get(url)
 
         assert response.status_code == 200
-
-    def test_claim_link_view_proceeds_for_a_community_manager(
-        self, client, unclaimed_person
-    ):
-        from django.urls import NoReverseMatch
-
-        manager = _community_manager("claim-manager@example.com")
-        client.force_login(manager)
-
-        url = reverse(
-            "admin:contributors_person_claim_link", args=[unclaimed_person.pk]
-        )
-        with pytest.raises(NoReverseMatch):
-            client.get(url)
 
     def test_a_person_holding_a_role_without_change_person_is_still_refused(
         self, client, unclaimed_person
@@ -570,7 +533,7 @@ class TestMergeAndClaimLinkViewsAdmitACommunityManager:
         assert response.status_code == 200
         content = response.content.decode()
         assert "merge_person_action" in content
-        assert "generate_claim_link_action" in content
+        assert "send_invitation_action" in content
 
 
 @pytest.mark.django_db
@@ -592,7 +555,7 @@ class TestPersonAdminActionsHiddenFromNonSuperuser:
         assert response.status_code == 200
         content = response.content.decode()
         assert "merge_person_action" not in content
-        assert "generate_claim_link_action" not in content
+        assert "send_invitation_action" not in content
 
     def test_actions_are_present_in_the_changelist_for_a_superuser(self, admin_client):
         url = reverse("admin:contributors_person_changelist")
@@ -601,7 +564,7 @@ class TestPersonAdminActionsHiddenFromNonSuperuser:
         assert response.status_code == 200
         content = response.content.decode()
         assert "merge_person_action" in content
-        assert "generate_claim_link_action" in content
+        assert "send_invitation_action" in content
 
 
 def _community_manager(email="community-manager@example.com"):
@@ -1028,3 +991,29 @@ class TestMergePagePreselection:
 
             assert response.status_code == 200, merge_into
             assert response.context["form"]["merge_into"].value() is None, merge_into
+
+
+@pytest.mark.django_db
+class TestSendInvitationAction:
+    def test_it_emails_each_selected_unclaimed_person_and_reports_the_count(
+        self, admin_client
+    ):
+        from django.core import mail
+
+        from fairdm.contrib.onboarding.models import Invitation
+
+        profile = Person.objects.create_unclaimed(
+            first_name="Lena", last_name="Hoffmann"
+        )
+        Person.objects.filter(pk=profile.pk).update(email="lena@example.com")
+
+        response = admin_client.post(
+            reverse("admin:contributors_person_changelist"),
+            {"action": "send_invitation_action", "_selected_action": [profile.pk]},
+            follow=True,
+        )
+
+        assert mail.outbox[-1].to == ["lena@example.com"]
+        assert Invitation.objects.filter(profile=profile).count() == 1
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert "1 invitation was sent." in messages

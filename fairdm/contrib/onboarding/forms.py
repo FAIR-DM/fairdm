@@ -5,16 +5,25 @@ from crispy_forms.layout import Div, Field, Layout
 from django import forms
 from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
+from django.template.loader import render_to_string
 from django.utils import timezone
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.fields import PartialDateField
-from mvp_forms.widgets import CharactersLeftTextarea, ImageInput, PartialDateInput
+from mvp_forms.widgets import (
+    CardSelectMultiple,
+    CharactersLeftTextarea,
+    ImageInput,
+    PartialDateInput,
+)
 
 from fairdm.contrib.contributors.choices import OrganizationType
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
 from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
+
+from .models import Invitation
 
 MAX_OTHER_NAMES = 10
 MAX_LINKS = 3
@@ -587,4 +596,105 @@ class AffiliationDetailsForm(forms.Form):
             and PartialDateField.span(end)[1] < PartialDateField.span(start)[0]
         ):
             self.add_error("end", _("This is before the date you started."))
+        return cleaned
+
+
+class ProfilesForm(forms.Form):
+    """The profiles that may be the person's, one selectable card each, and one comment.
+
+    The comment is for the community manager who checks the profiles that matched only
+    by name.
+
+    Attributes:
+        candidates: The `Candidate` of each card, by the profile's primary key as text.
+        needs_review: Whether any card matched only by name.
+    """
+
+    profiles = forms.MultipleChoiceField(
+        label=_("Select every profile that is you"), required=False
+    )
+    note = forms.CharField(
+        label=_("How can a community manager tell these are you?"),
+        required=False,
+        max_length=1000,
+        help_text=_(
+            "We can't let anyone claim a profile, so show a community manager "
+            "that these are truly yours. It stops fraud and abuse."
+        ),
+        widget=CharactersLeftTextarea(
+            attrs={
+                "rows": 3,
+                "placeholder": _(
+                    "For example: I worked on these cruises as a PhD student at Kiel"
+                ),
+            },
+            show_from=200,
+        ),
+    )
+
+    def __init__(self, *args, candidates=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.candidates = {str(c.profile.pk): c for c in candidates}
+        field = self.fields["profiles"]
+        field.choices = [(pk, "") for pk in self.candidates]
+        field.widget = CardSelectMultiple(
+            attrs={"class": "checkbox-primary"},
+            columns=1,
+            mark="start",
+            descriptions={
+                pk: mark_safe(
+                    render_to_string(
+                        "onboarding/partials/candidate_card.html", {"c": c}
+                    )
+                )
+                for pk, c in self.candidates.items()
+            },
+        )
+        field.widget.choices = field.choices
+        self.needs_review = any(not c.strong for c in self.candidates.values())
+
+    def chosen(self):
+        """Return the candidates the person selected.
+
+        Returns:
+            The `Candidate` of each selected card, in the order of the cards.
+        """
+        picked = set(self.cleaned_data["profiles"])
+        return [c for pk, c in self.candidates.items() if pk in picked]
+
+
+class InvitationForm(forms.Form):
+    """What a person credited before they joined chooses to do about it.
+
+    Attributes:
+        JOIN: The answer that opens allauth's sign-up.
+    """
+
+    JOIN = "join"
+    NOT_ME = "not-me"
+    OBJECT = "object"
+
+    answer = forms.ChoiceField(
+        choices=[(JOIN, ""), (NOT_ME, ""), (OBJECT, "")],
+        label=_("Answer"),
+    )
+    objection = forms.ChoiceField(
+        choices=Invitation.Objection.choices,
+        required=False,
+        label=_("Why not?"),
+    )
+    note = forms.CharField(
+        required=False,
+        max_length=1000,
+        label=_("Anything we should know"),
+        widget=forms.Textarea(attrs={"rows": 2, "class": "textarea w-full"}),
+    )
+
+    def clean(self):
+        """Ask for the reason when the person asks not to be listed."""
+        cleaned = super().clean()
+        if cleaned.get("answer") == self.OBJECT and not cleaned.get("objection"):
+            self.add_error(
+                "objection", _("Choose why you would like not to be listed.")
+            )
         return cleaned

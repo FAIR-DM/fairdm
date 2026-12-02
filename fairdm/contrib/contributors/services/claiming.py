@@ -134,19 +134,96 @@ def claim_via_email(person: Person) -> Person | None:
     return person
 
 
-def claim_via_token(token_string: str, user: Person) -> Person:
-    """Activate an unclaimed person through a signed claim token.
+def join_profile(
+    account: Person,
+    profile: Person,
+    method: str,
+    initiated_by: Person | None = None,
+) -> Person:
+    """Attach an unclaimed profile to the account that proved it is theirs.
 
-    This is the simple path, for a user with no conflicting account. Merging two accounts
-    is routed to ``merge_persons`` by the claim view. The outcome is written to the
-    claiming audit log.
+    The account survives. The profile's contributions, identifiers, affiliations and
+    email addresses move to it, the profile's names are kept among the account's other
+    names, and the profile is deleted. The outcome is written to the claiming audit
+    log, failures included.
+
+    Args:
+        account: The person who holds the login and keeps their record.
+        profile: The unclaimed profile that is joined to the account.
+        method: The ``ClaimMethod`` the evidence came by.
+        initiated_by: The person who decided the join, when it was not the account.
+
+    Returns:
+        The account, now holding the profile's records.
+
+    Raises:
+        ClaimingError: The profile is the account itself, is already claimed or is
+            deactivated.
+    """
+    from django.db import transaction
+
+    from fairdm.contrib.contributors.exceptions import ClaimingError
+    from fairdm.contrib.contributors.models import Person
+    from fairdm.contrib.contributors.services.merge import merge_persons
+    from fairdm.contrib.contributors.utils.audit import log_claiming_event
+
+    if profile.pk == account.pk:
+        raise ClaimingError("A profile cannot be joined to itself.")
+
+    with transaction.atomic():
+        locked = Person.objects.select_for_update().filter(pk=profile.pk).first()
+        if locked is None:
+            reason = "Person no longer exists."
+        elif locked.is_claimed:
+            reason = "Person is already claimed."
+        elif not locked.is_active:
+            reason = "Person is banned (is_active=False)."
+        else:
+            reason = ""
+        if not reason:
+            others = list(account.alternative_names or [])
+            for name in (locked.name, *(locked.alternative_names or [])):
+                if name and name != account.name and name not in others:
+                    others.append(name)
+            merge_persons(
+                account,
+                locked,
+                method=method,
+                initiated_by=initiated_by or account,
+            )
+            account.refresh_from_db()
+            account.alternative_names = others
+            account.save(update_fields=["alternative_names"])
+    if reason:
+        log_claiming_event(
+            method=method,
+            source=locked,
+            target=None,
+            initiated_by=initiated_by or account,
+            success=False,
+            failure_reason=reason,
+        )
+        raise ClaimingError(
+            "This profile is banned and cannot be claimed."
+            if locked is not None and not locked.is_active and not locked.is_claimed
+            else "This profile has already been claimed."
+        )
+    return account
+
+
+def claim_via_token(token_string: str, user: Person) -> Person:
+    """Attach the unclaimed person a signed claim token names to the signed-in account.
+
+    The account that confirms keeps their record and receives the profile's
+    contributions, through ``join_profile``. The outcome is written to the claiming
+    audit log.
 
     Args:
         token_string: The signed token from ``generate_claim_token``.
         user: The authenticated person claiming the profile.
 
     Returns:
-        The now-claimed person.
+        The account, now holding the profile's records.
 
     Raises:
         ClaimingError: The token is tampered, expired or already used, or its person is deactivated.
@@ -169,28 +246,4 @@ def claim_via_token(token_string: str, user: Person) -> Person:
         )
         raise
 
-    if not person.is_active:
-        reason = "Person is banned (is_active=False)."
-        log_claiming_event(
-            method=ClaimMethod.TOKEN,
-            source=person,
-            target=None,
-            initiated_by=user,
-            success=False,
-            failure_reason=reason,
-        )
-        raise ClaimingError("This profile is banned and cannot be claimed.")
-
-    person.is_claimed = True
-    person.is_active = True
-    person.save(update_fields=["is_claimed", "is_active"])
-
-    log_claiming_event(
-        method=ClaimMethod.TOKEN,
-        source=person,
-        target=person,
-        initiated_by=user,
-        success=True,
-    )
-
-    return person
+    return join_profile(user, person, ClaimMethod.TOKEN)

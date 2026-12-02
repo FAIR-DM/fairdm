@@ -1,0 +1,15 @@
+{# @description The records a profile is credited on, one line each with its kind, name and roles, and a count of the ones that are not public. #}
+{# @prop credits:dict | description:"The `rows` and `hidden` count that `credits_of` returns." #}
+{% load i18n %}
+<ul class="ob-credit-list">
+  {% for row in credits.rows %}
+    <li>
+      <span class="ob-kind">{{ row.kind }}</span>
+      {% if row.url %}<a class="link" href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+      {% if row.roles %}<span class="ob-small ob-muted">· {{ row.roles|join:", " }}</span>{% endif %}
+    </li>
+  {% endfor %}
+  {% if credits.hidden %}
+    <li class="ob-small ob-muted">{% blocktranslate count n=credits.hidden %}and {{ n }} more record that is not public yet{% plural %}and {{ n }} more records that are not public yet{% endblocktranslate %}</li>
+  {% endif %}
+</ul>

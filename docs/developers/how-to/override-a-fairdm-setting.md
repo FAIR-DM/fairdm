@@ -33,7 +33,7 @@ Your portal's settings module calls `fairdm.setup()`. [Settings](../reference/se
    # Change one entry of a dictionary
    REST_KNOX["TOKEN_LIMIT_PER_USER"] = 5
 
-   # Add a logger
+   # Add logging for your own app
    LOGGING["loggers"]["my_app"] = {"handlers": ["console"], "level": "INFO"}
    ```
 

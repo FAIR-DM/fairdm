@@ -2,12 +2,13 @@
 
 from allauth.account import forms as account_forms
 from allauth.account.adapter import get_adapter
+from allauth.core import context
 from allauth.socialaccount import forms as social_forms
 from crispy_forms.helper import FormHelper
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.contributors.adapters import credited_profile
+from fairdm.contrib.contributors.adapters import profile_to_take_over
 
 
 class LoginForm(account_forms.LoginForm):
@@ -68,7 +69,7 @@ class SignupForm(account_forms.SignupForm):
         Returns:
             The address.
         """
-        if credited_profile(value) is not None:
+        if profile_to_take_over(context.request, value) is not None:
             self.account_already_exists = False
             return value
         return super().validate_unique_email(value)

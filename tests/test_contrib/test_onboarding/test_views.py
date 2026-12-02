@@ -18,11 +18,13 @@ from django.urls import reverse
 from django.utils import timezone
 from django_cotton import render_component
 from PIL import Image
+from waffle.testutils import override_switch
 
 from fairdm.contrib.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
+    Person,
 )
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
@@ -31,8 +33,8 @@ from fairdm.contrib.contributors.services.registries import (
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import picker, views
-from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contrib.onboarding import invitations, picker, views
+from fairdm.contrib.onboarding.models import Invitation, Onboarding
 from fairdm.contrib.onboarding.steps import STEPS
 from fairdm.core.vocabularies import (
     ISNI,
@@ -55,6 +57,7 @@ ABOUT_URL = "onboarding:about"
 CONFIRM_URL = "onboarding:confirm"
 AFFILIATIONS_URL = "onboarding:affiliations"
 IDENTIFIERS_URL = "onboarding:identifiers"
+PROFILES_URL = "onboarding:profiles"
 IDENTITY_URL = "onboarding:identity"
 GFZ = "04z8jg394"
 ORCID_ID = "0000-0002-1825-0097"
@@ -143,13 +146,14 @@ class TestNameStepOpens:
             False,
             False,
             False,
+            False,
         ]
 
     def test_the_first_step_has_no_back_address(self, client, nameless):
         response = client.get(reverse(NAME_URL))
 
         assert response.context["back_url"] is None
-        assert (response.context["number"], response.context["total"]) == (1, 5)
+        assert (response.context["number"], response.context["total"]) == (1, 6)
 
     def test_the_form_is_filled_with_what_is_stored(self, client, named):
         person = named.person
@@ -366,13 +370,13 @@ class TestAboutStepOpens:
         response = client.get(reverse(ABOUT_URL))
 
         assert response.status_code == 200
-        assert response.context["back_url"] == reverse(IDENTIFIERS_URL)
-        assert (response.context["number"], response.context["total"]) == (4, 5)
+        assert response.context["back_url"] == reverse(PROFILES_URL)
+        assert (response.context["number"], response.context["total"]) == (5, 6)
 
     def test_the_run_offers_about_to_a_named_person(self, named):
         run = named.run_of_steps("name")
 
-        assert [step["can_open"] for step in run] == [True, True, True, True, True]
+        assert [step["can_open"] for step in run] == [True] * 6
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
         response = client.get(reverse(ABOUT_URL))
@@ -556,7 +560,7 @@ class TestConfirmStepOpens:
     def test_it_counts_as_the_last_of_the_steps(self, client, named):
         response = client.get(reverse(CONFIRM_URL))
 
-        assert (response.context["number"], response.context["total"]) == (5, 5)
+        assert (response.context["number"], response.context["total"]) == (6, 6)
         assert response.context["back_url"] == reverse(ABOUT_URL)
 
     def test_a_get_records_nothing(self, client, named):
@@ -634,18 +638,19 @@ class TestStepsGoOnToConfirm:
     ):
         named.mark("affiliations")
         named.mark("identifiers")
+        named.mark("profiles")
         named.mark("about")
 
         response = client.get(reverse("onboarding:index"))
 
         assert response.url == reverse(CONFIRM_URL)
 
-    def test_the_run_lists_confirm_as_the_fifth_step(self, named):
+    def test_the_run_lists_confirm_as_the_sixth_step(self, named):
         run = named.run_of_steps("confirm")
 
         assert [step["url_name"] for step in run][-1] == CONFIRM_URL
         assert run[-1]["state"] == "current"
-        assert len(run) == 5
+        assert len(run) == 6
 
     def test_confirming_is_listed_once_in_what_is_left(self, named):
         status = Onboarding.objects.status_for(named.person)
@@ -768,7 +773,7 @@ class TestFrameRun:
     def test_the_narrow_bar_counts_the_steps(self, client, nameless):
         bar = page(client, reverse(NAME_URL)).select_one(".ob-steps-narrow progress")
 
-        assert (bar["value"], bar["max"]) == ("1", "5")
+        assert (bar["value"], bar["max"]) == ("1", "6")
 
 
 class TestNamePage:
@@ -824,7 +829,7 @@ class TestAboutPage:
     def test_back_leads_to_the_name_step(self, client, named):
         form = page(client, reverse(ABOUT_URL)).select_one("form#about-form")
 
-        assert hrefs(form) == [reverse(IDENTIFIERS_URL)]
+        assert hrefs(form) == [reverse(PROFILES_URL)]
 
     def test_the_form_posts_to_itself_unless_it_returns_to_confirm(self, client, named):
         assert (
@@ -943,7 +948,7 @@ class TestAffiliationsStepOpens:
         response = client.get(reverse(AFFILIATIONS_URL))
 
         assert response.status_code == 200
-        assert (response.context["number"], response.context["total"]) == (2, 5)
+        assert (response.context["number"], response.context["total"]) == (2, 6)
         soup = BeautifulSoup(response.content, "html.parser")
         assert soup.select_one("[data-contrib-affiliation-step] input[name=aq]")
         assert soup.select_one("#contrib-affiliation-results")
@@ -1809,12 +1814,12 @@ def step_page(client, url_name=IDENTIFIERS_URL, query=""):
 class TestSteps:
     """Where the step sits in the run."""
 
-    def test_the_step_is_citable_skippable_and_between_affiliations_and_about(self):
+    def test_the_step_is_citable_skippable_and_before_is_this_you(self):
         keys = [step.key for step in STEPS]
         step = STEPS[keys.index("identifiers")]
 
         assert keys[keys.index("identifiers") - 1] == "affiliations"
-        assert keys[keys.index("identifiers") + 1] == "about"
+        assert keys[keys.index("identifiers") + 1] == "profiles"
         assert (step.citable, step.skippable, step.required) == (True, True, False)
         assert step.url_name == IDENTIFIERS_URL
 
@@ -1865,7 +1870,7 @@ class TestStepOpens:
 
         assert response.status_code == 200
         assert response.context["back_url"] == reverse(AFFILIATIONS_URL)
-        assert (response.context["number"], response.context["total"]) == (3, 5)
+        assert (response.context["number"], response.context["total"]) == (3, 6)
 
     def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, onboarding):
         client.force_login(onboarding.person)
@@ -1915,21 +1920,25 @@ class TestStepOpens:
 class TestStepRecords:
     """Skipping and continuing."""
 
-    def test_skipping_records_it_as_skipped_and_goes_on_to_about(self, client, named):
+    def test_skipping_records_it_as_skipped_and_goes_to_is_this_you(
+        self, client, named
+    ):
         response = client.post(reverse(IDENTIFIERS_URL), {"action": "skip"})
 
         named.refresh_from_db()
         assert "identifiers" in named.done
         assert "identifiers" in named.skipped
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(PROFILES_URL)
 
-    def test_continuing_records_it_as_done_and_goes_on_to_about(self, client, named):
+    def test_continuing_records_it_as_done_and_goes_to_is_this_you(
+        self, client, named
+    ):
         response = client.post(reverse(IDENTIFIERS_URL), {"action": "continue"})
 
         named.refresh_from_db()
         assert "identifiers" in named.done
         assert "identifiers" not in named.skipped
-        assert response.url == reverse(ABOUT_URL)
+        assert response.url == reverse(PROFILES_URL)
 
     def test_continuing_with_no_action_is_done(self, client, named):
         client.post(reverse(IDENTIFIERS_URL), {})
@@ -1960,7 +1969,7 @@ class TestStepRecords:
         run = named.run_of_steps("identifiers")
 
         assert [step["url_name"] for step in run].index(IDENTIFIERS_URL) == 2
-        assert len(run) == 5
+        assert len(run) == 6
 
 
 class TestOrcidPanel:
@@ -2665,3 +2674,333 @@ class TestIdentityMenuEntry(IdentityPage):
         soup = BeautifulSoup(response.content, "html.parser")
 
         assert soup.select_one(f'a[href="{reverse(IDENTITY_URL)}"]') is not None
+
+
+def credited_profile(first_name, last_name, email=None):
+    """Return an unclaimed profile credited on one project."""
+    from fairdm.contrib.contributors.models import Contribution, Person
+    from fairdm.factories import ProjectFactory
+
+    profile = Person.objects.create_unclaimed(
+        first_name=first_name, last_name=last_name
+    )
+    if email:
+        Person.objects.filter(pk=profile.pk).update(email=email)
+    Contribution.add_to(profile, ProjectFactory())
+    return profile
+
+
+class TestProfilesStepOpens:
+    """Opening the is this you step."""
+
+    def test_it_is_the_fourth_step_and_back_goes_to_identifiers(self, client, named):
+        response = client.get(reverse(PROFILES_URL))
+
+        assert response.status_code == 200
+        assert response.context["back_url"] == reverse(IDENTIFIERS_URL)
+        assert (response.context["number"], response.context["total"]) == (4, 6)
+
+    def test_a_person_without_a_name_is_sent_to_the_name_step(self, client, nameless):
+        response = client.get(reverse(PROFILES_URL))
+
+        assert response.url == reverse(NAME_URL)
+
+    def test_it_offers_a_matching_profile_as_a_card(self, client, named):
+        profile = credited_profile("Lena", "Hoffmann")
+        named.person.first_name, named.person.last_name = "Lena", "Hoffman"
+        named.person.name = "Lena Hoffman"
+        named.person.save()
+
+        response = client.get(reverse(PROFILES_URL))
+
+        assert [c.profile for c in response.context["candidates"]] == [profile]
+        choices = dict(response.context["form"].fields["profiles"].choices)
+        assert str(profile.pk) in choices
+
+    def test_it_says_so_when_nothing_matches(self, client, named):
+        response = client.get(reverse(PROFILES_URL))
+
+        assert response.context["candidates"] == []
+        assert response.status_code == 200
+
+
+class TestProfilesStepJoins:
+    """Selecting profiles and continuing."""
+
+    @pytest.fixture
+    def confirmed_email(self, named):
+        EmailAddress.objects.create(
+            user=named.person, email="lena@example.org", verified=True, primary=True
+        )
+        return "lena@example.org"
+
+    def test_a_profile_matched_by_a_confirmed_email_joins_at_once(
+        self, client, named, confirmed_email
+    ):
+        from fairdm.contrib.contributors.models import Contribution, Person
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        profile = credited_profile("Someone", "Else", email=confirmed_email)
+        pk = profile.pk
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(pk)]})
+
+        assert response.url == reverse(ABOUT_URL)
+        assert not Person.objects.filter(pk=pk).exists()
+        assert Contribution.objects.filter(contributor=named.person).count() == 1
+        claim = ProfileClaim.objects.get(claimant=named.person)
+        assert (claim.status, claim.evidence) == ("approved", "email")
+        named.refresh_from_db()
+        assert "profiles" in named.done
+        assert "profiles" not in named.skipped
+
+    def test_a_profile_matched_only_by_name_waits_for_a_community_manager(
+        self, client, named
+    ):
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+
+        client.post(
+            reverse(PROFILES_URL),
+            {"profiles": [str(profile.pk)], "note": "We worked together."},
+        )
+
+        profile.refresh_from_db()
+        assert profile.is_claimed is False
+        assert Person.objects.filter(pk=profile.pk).exists()
+        claim = ProfileClaim.objects.get(claimant=named.person)
+        assert (claim.status, claim.evidence, claim.note, claim.profile) == (
+            "pending",
+            "name",
+            "We worked together.",
+            profile,
+        )
+
+    def test_a_profile_that_is_not_selected_records_nothing_and_is_offered_again(
+        self, client, named
+    ):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+
+        client.post(reverse(PROFILES_URL), {})
+        response = client.get(reverse(PROFILES_URL))
+
+        assert not ProfileClaim.objects.exists()
+        assert [c.profile for c in response.context["candidates"]] == [profile]
+
+    def test_a_profile_already_asked_for_is_not_offered_again(self, client, named):
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+        client.post(reverse(PROFILES_URL), {"profiles": [str(profile.pk)]})
+
+        response = client.get(reverse(PROFILES_URL))
+
+        assert response.context["candidates"] == []
+        assert [c.profile_name for c in response.context["pending"]] == [profile.name]
+
+    def test_a_profile_that_is_not_offered_cannot_be_posted(self, client, named):
+        from fairdm.contrib.contributors.models import Person
+
+        stranger = credited_profile("Zed", "Quux")
+
+        response = client.post(reverse(PROFILES_URL), {"profiles": [str(stranger.pk)]})
+
+        assert response.status_code == 200
+        assert Person.objects.filter(pk=stranger.pk).exists()
+        named.refresh_from_db()
+        assert "profiles" not in named.done
+
+    def test_a_skip_post_does_not_skip_the_step(self, client, named):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        profile = credited_profile(named.person.first_name, named.person.last_name)
+
+        client.post(
+            reverse(PROFILES_URL),
+            {"action": "skip", "profiles": [str(profile.pk)]},
+        )
+
+        named.refresh_from_db()
+        assert "profiles" not in named.skipped
+        assert ProfileClaim.objects.filter(claimant=named.person).count() == 1
+
+    def test_a_person_who_finished_setting_up_goes_to_their_editing_page(
+        self, client, named
+    ):
+        named.completed = timezone.now()
+        named.save(update_fields=["completed"])
+
+        response = client.post(reverse(PROFILES_URL), {})
+
+        assert response.url == named.person.get_update_url()
+
+
+class TestInvitationPage:
+    """The page an invitation's link opens, and its answers."""
+
+    @pytest.fixture
+    def invitation(self, db):
+        profile = credited_profile("Lena", "Hoffmann", email="lena@example.com")
+        return Invitation.objects.create(
+            profile=profile, email="lena@example.com", invited_by=PersonFactory()
+        )
+
+    def url(self, invitation):
+        return reverse("onboarding:invitation", kwargs={"token": invitation.token})
+
+    def test_anyone_with_the_link_sees_the_credits_without_signing_in(
+        self, client, invitation
+    ):
+        response = client.get(self.url(invitation))
+
+        assert response.status_code == 200
+        credits = response.context["credits"]
+        assert len(credits["rows"]) + credits["hidden"] == 1
+
+    def test_setting_up_an_account_opens_sign_up_with_the_address_confirmed(
+        self, client, invitation
+    ):
+        response = client.post(self.url(invitation), {"answer": "join"})
+
+        assert response.url.startswith(reverse("account_signup"))
+        assert "email=lena%40example.com" in response.url
+        assert client.session["account_verified_email"] == "lena@example.com"
+
+    def test_saying_it_is_not_them_is_recorded(self, client, invitation):
+        response = client.post(self.url(invitation), {"answer": "not-me"})
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.NOT_ME
+        assert response.url == reverse(
+            "onboarding:invitation-answered", kwargs={"token": invitation.token}
+        )
+
+    def test_asking_not_to_be_listed_records_the_reason_and_note(
+        self, client, invitation
+    ):
+        client.post(
+            self.url(invitation),
+            {"answer": "object", "objection": "no-name", "note": "Please remove me."},
+        )
+
+        invitation.refresh_from_db()
+        assert invitation.answer == Invitation.Answer.OBJECTED
+        assert invitation.objection == "no-name"
+        assert invitation.note == "Please remove me."
+
+    def test_asking_not_to_be_listed_without_a_reason_records_nothing(
+        self, client, invitation
+    ):
+        response = client.post(self.url(invitation), {"answer": "object"})
+
+        invitation.refresh_from_db()
+        assert response.status_code == 200
+        assert invitation.answer == ""
+
+    def test_the_page_never_names_the_whole_address(self, client, invitation):
+        response = client.get(self.url(invitation))
+
+        assert "lena@example.com" not in response.content.decode()
+        assert response["Referrer-Policy"] == "same-origin"
+
+    def test_an_answered_invitation_shows_nothing_and_cannot_be_answered_again(
+        self, client, invitation
+    ):
+        invitations.answer(invitation, Invitation.Answer.JOINED)
+
+        page = client.get(self.url(invitation))
+        client.post(self.url(invitation), {"answer": "not-me"})
+
+        invitation.refresh_from_db()
+        assert "credits" not in page.context
+        assert invitation.answer == Invitation.Answer.JOINED
+
+    def test_a_profile_that_has_since_been_claimed_cannot_be_set_up_again(
+        self, client, invitation
+    ):
+        Person.objects.filter(pk=invitation.profile.pk).update(is_claimed=True)
+
+        response = client.post(self.url(invitation), {"answer": "join"})
+
+        assert response.status_code == 200
+        assert "account_verified_email" not in client.session
+
+    def test_the_thank_you_page_opens(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+
+        response = client.get(
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
+        )
+
+        assert response.status_code == 200
+
+
+class TestSigningUpFromAnInvitation:
+    """The whole path: the link, allauth's sign-up, the profile claimed."""
+
+    def test_signing_up_claims_the_profile_without_a_code_and_records_the_answer(
+        self, client, db, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        profile = credited_profile("Lena", "Hoffmann", email="lena@example.com")
+        invitation = Invitation.objects.create(
+            profile=profile, email="lena@example.com"
+        )
+        client.post(
+            reverse("onboarding:invitation", kwargs={"token": invitation.token}),
+            {"answer": "join"},
+        )
+
+        with override_switch("allow_signup", active=True):
+            client.post(
+                reverse("account_signup"),
+                {
+                    "email": "lena@example.com",
+                    "password1": "a-new-Passw0rd!",
+                    "password2": "a-new-Passw0rd!",
+                    "first_name": "Lena",
+                    "last_name": "Hoffmann",
+                },
+            )
+
+        profile.refresh_from_db()
+        invitation.refresh_from_db()
+        assert profile.is_claimed is True
+        assert profile.contributions.count() == 1
+        assert invitation.answer == Invitation.Answer.JOINED
+
+
+class TestInvitationSignUpIsBoundToTheInvitedAddress:
+    """The verified address an invitation stashes takes over only its own profile."""
+
+    def test_changing_the_email_on_the_form_takes_over_no_other_profile(
+        self, client, db, settings
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+        mine = credited_profile("Mine", "Invited", email="mine@example.com")
+        other = credited_profile("Other", "Person", email="other@example.com")
+        invitation = Invitation.objects.create(profile=mine, email="mine@example.com")
+        client.post(
+            reverse("onboarding:invitation", kwargs={"token": invitation.token}),
+            {"answer": "join"},
+        )
+
+        with override_switch("allow_signup", active=True):
+            client.post(
+                reverse("account_signup"),
+                {
+                    "email": "other@example.com",
+                    "password1": "a-new-Passw0rd!",
+                    "password2": "a-new-Passw0rd!",
+                    "first_name": "Attacker",
+                    "last_name": "Name",
+                },
+            )
+
+        other.refresh_from_db()
+        assert other.is_claimed is False
+        assert not other.has_usable_password()

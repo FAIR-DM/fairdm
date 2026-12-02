@@ -44,23 +44,27 @@ As a portal administrator, I can pre-assign an email address to an unclaimed Per
 
 ---
 
-### User Story 3 - Token-Based Claiming (Admin-Initiated) (Priority: P3)
+### User Story 3 - Answering An Invitation To A Credited Profile (Priority: P3)
 
-As a portal administrator, I can generate a one-time claim link for an unclaimed Person profile and send it to the real person, and when they click the link (authenticated or not), their account is connected to the unclaimed profile.
+As a person credited on a record by someone else, I receive an email that lists what I was credited on, and the page it opens lets me set up an account on my profile, say it is not me, or ask not to be listed, so I decide what happens to my name.
 
-**Why this priority**: Most robust admin-initiated mechanism. Works regardless of whether the person has an ORCID or whether we know their email ahead of time. Admin vouches for the match, reducing false positive risk.
+**Why this priority**: The route that reaches a person who has never heard of the portal. It replaces the one-time claim link an administrator used to copy and send by hand: the portal now sends the email itself, and the answer is recorded.
 
-**Independent Test**: Admin generates claim token for unclaimed Person, sends link to researcher, researcher clicks link (either logged in or prompted to register), verify the profile is claimed. Test passes when the profile is successfully linked and the token cannot be reused.
+**Independent Test**: A community manager invites an unclaimed Person who holds an email. The person opens the link without signing in, chooses "This is me", signs up, and their profile is claimed with its credits. Test passes when the profile is claimed without a second code, the invitation records that the person joined, and the claiming log holds the claim.
 
 **Acceptance Scenarios**:
 
-1. **Given** an administrator viewing an unclaimed Person profile, **When** they click "Generate Claim Link", **Then** a unique claim token is created with 7-day expiry and a shareable URL is displayed
-2. **Given** a claim link token exists, **When** an authenticated user clicks the link, **Then** a confirmation page is shown detailing the unclaimed profile they are about to claim, and only after explicit confirmation (`POST`) is their account connected and they are redirected to the claimed profile page
-3. **Given** a claim link token exists, **When** an unauthenticated user clicks the link, **Then** they are prompted to log in or register, and upon completing authentication they are shown the confirmation page before the claim is executed
-4. **Given** a claim token has been used once, **When** someone tries to use the same token again, **Then** the system rejects it with "Token already used" error
-5. **Given** a claim token is older than 7 days, **When** someone tries to use it, **Then** the system rejects it with "Token expired" error
-6. **Given** a claim token exists for unclaimed Person A and the user is already authenticated as a different Person B, **When** the user clicks the token, **Then** a confirmation page is shown explaining that Person A will be merged into their existing account (Person B), listing what will be transferred; only after explicit confirmation (`POST`) is the merge executed. The admin-generated token serves as authorization — the confirmation page is a safety gate against wrong-recipient errors, not an additional admin approval step. This covers: (a) a registered user who contacts an admin to claim a stub profile with no matching email/ORCID; (b) an admin proactively sending a link to a known colleague referencing an existing stub.
-7. **Given** an admin generates a claim link, **When** they view the link details, **Then** they can see who (if anyone) has claimed it and when
+1. **Given** an unclaimed, active Person with an email address, **When** a community manager selects "Send an invitation to the selected people", **Then** the address is emailed a link to the invitation page, the email lists the records the person is credited on, and an invitation is recorded with who sent it
+2. **Given** an invitation link, **When** anyone opens it without signing in, **Then** the page lists the records the person is credited on that anyone can see and counts the others, with what the portal holds about them and who can see it
+3. **Given** the invitation page, **When** the person chooses "This is me: set up my account", **Then** allauth's own sign-up opens with the invited address filled in and treated as confirmed, because the invitation reached it, and no custom sign-up or sign-in view is used
+4. **Given** the person signs up from the invitation, **When** the sign-up completes, **Then** the sign-up is the profile, which is claimed with its credits and written to the claiming log, the invitation records that the person joined, and the person arrives on the first step of setting up their profile
+5. **Given** the invitation page, **When** the person chooses "This isn't me", **Then** the answer is recorded for a community manager and the person is thanked and told they will not be emailed again
+6. **Given** the invitation page, **When** the person chooses "Don't list me" and gives a reason (they didn't take part, they took part but don't want their name shown, or something else) and optionally a note, **Then** the answer, reason and note are recorded for a community manager, and a choice without a reason is refused with the form shown again
+7. **Given** the invitation was answered, the profile has been claimed, deactivated or signed in to, or the invitation is older than `CLAIM_TOKEN_MAX_AGE`, **When** anyone opens the link or answers, **Then** a closed page shows no profile, credits or address and no answer is recorded
+8. **Given** an invitation was answered through allauth's sign-up with the invited address verified, **When** the visitor changes the email on the sign-up form, **Then** no profile is taken over and the sign-up creates a new person
+9. **Given** a profile that is claimed, deactivated or has no email address, **When** a community manager tries to invite it, **Then** no invitation is made and the manager is told why
+
+The claim views and templates of the earlier claim link, and the administration page that generated it, are removed. The claiming service function that validates a signed token (`claim_via_token`) stays for a portal's own code.
 
 ---
 
@@ -84,21 +88,25 @@ As a portal administrator, when I discover that a newly registered Person (B) is
 
 ---
 
-### User Story 5 - Fuzzy Name Matching (Suggestions Only) (Priority: P5)
+### User Story 5 - Finding The Profiles Credited To You (Priority: P5)
 
-As a portal administrator reviewing an unclaimed Person profile, I see a list of suggested matches from existing claimed or unclaimed profiles based on name similarity, so I can identify potential duplicates for manual review or token-based claiming.
+As a person setting up my profile, the "Is this you?" step lists the profiles that may be mine, so I can bring the work I was credited on under my account without asking an administrator.
 
-**Why this priority**: Discovery and quality control, but never auto-claims. Lower priority because it's a nice-to-have that improves data quality but isn't blocking for claiming flows.
+**Why this priority**: The claimant's own path, for a person who joined before anyone credited them or who is credited under more than one profile. It runs after the person has a name and has had the chance to link an ORCID iD.
 
-**Independent Test**: Create unclaimed Person "John A. Smith" and claimed Person "John Smith", verify the admin interface shows them as potential matches with a similarity score. Test passes when suggestions appear and admin can dismiss or initiate token-based claiming from the suggestion.
+**Independent Test**: A person with a linked ORCID iD is set up. An unclaimed profile holds the same iD, another holds a confirmed email of theirs, and a third has the same name. The step lists all three, strongest evidence first, and choosing the first two joins them while choosing the third waits for a community manager.
 
 **Acceptance Scenarios**:
 
-1. **Given** an unclaimed Person named "Jane M. Doe" exists, **When** admin views the profile, **Then** the system displays similar names from other Persons with similarity scores (e.g., "Jane Doe" 95%, "J. M. Doe" 90%)
-2. **Given** fuzzy matches are displayed, **When** admin reviews them, **Then** each suggestion shows the person's name, affiliation, ORCID (if any), and claim status
-3. **Given** a suggested match is correct, **When** admin clicks "Claim via Token", **Then** a token-based claim link is generated and ready to send to the person
-4. **Given** a suggested match is incorrect, **When** admin clicks "Dismiss", **Then** that suggestion is hidden for the current session (no DB persistence; matching is on-demand each page load)
-5. **Given** no close matches exist, **When** admin views an unclaimed profile, **Then** no suggestions are displayed (no false positives)
+1. **Given** a person setting up, **When** the step opens, **Then** it lists each unclaimed, active profile that holds the ORCID iD of the person's linked account, holds an email the person confirmed, or has a name that matches
+2. **Given** two names, **When** they are compared, **Then** they match when they are the same after folding accents and case, and also when the family names are one letter apart and the given names agree, either the same or one only an initial. Two different given names written out never match
+3. **Given** the list, **When** it is drawn, **Then** profiles that hold the ORCID iD or a confirmed email come first, then profiles credited at one of the person's organizations, then the rest, each as the contributor row with a badge for how it matched
+4. **Given** a chosen profile that matched by ORCID iD or a confirmed email, **When** the person continues, **Then** it is joined to their account at once through the merge service, the account ends up holding the profile's contributions, identifiers and affiliations, the claiming log records it, and a message says so
+5. **Given** a chosen profile that matched only by name, **When** the person continues, **Then** a claim with the person's comment is stored for a community manager to decide, nothing is merged, and a message says so
+6. **Given** profiles the person does not choose, **When** they continue, **Then** nothing is recorded about them
+7. **Given** no profile matches, **When** the step opens, **Then** it says so and the person continues
+
+**Also kept**: a community manager viewing an unclaimed Person's administration page still sees other people with a similar name (FR-013), each with a similarity score, and can dismiss one for the session or merge. The suggestions never claim anything.
 
 ---
 
@@ -130,14 +138,14 @@ As a researcher who is credited on a dataset under my email address but has no a
 - What happens when an ORCID sign-in finds a deactivated, unclaimed profile holding the iD? (The sign-in stops on allauth's authentication error page. The profile is left as it is, no social account is attached and its email is not replaced)
 - What happens when someone signs up with an address no profile holds? (A new Person is created and is claimed from the start; confirming the address claims nothing, because email claiming is only for a profile someone else created)
 - How does the system handle email claiming when the user's email provider has a typo in allauth (e.g., "gmial.com")? (Fail verification, no claim)
-- What happens if an admin generates a claim token for an unclaimed profile, then the profile gets claimed via ORCID before the token is used? (Token becomes invalid)
-- How does the system prevent an authenticated user from using someone else's claim token to gain their attribution? (Token is single-use and creates a link to a specific Person; if user already has a Person account, they can't claim another without merge permission)
+- What happens when a person answers an invitation after the profile was claimed by another route? (The page is shown again and no sign-up opens)
+- What happens when a person chooses a profile in the "Is this you?" step that is claimed, deactivated or the person's own account by the time they continue? (The join is refused with a claiming error and recorded as a failed entry in the claiming log)
 - What happens when merging two Persons that both have `is_primary=True` affiliations to different organizations? (Keep both and let user choose new primary)
 - How does the system handle a merge where Person A has email "<old@example.org>" and Person B has "<new@example.org>"? (Keep B's email as primary, optionally add A's as secondary EmailAddress)
-- What happens if someone manually edits an unclaimed profile's data (name, affiliation) after admin generates a claim token but before it's used? (Token remains valid; the person claims the profile in its current state)
+- What happens if someone edits an unclaimed profile's data (name, affiliation) after an invitation is sent but before it is answered? (The invitation stays valid; the person claims the profile in its current state)
 - How does claiming interact with privacy settings on unclaimed profiles? (Unclaimed profiles default to all-public; upon claiming, user can adjust privacy settings)
-- What happens when someone attempts to claim a profile where `Person.is_active=False` (Banned state)? (Claim is blocked entirely across all methods — ORCID, email, and token — with a clear error; admin must explicitly lift the ban before claiming is possible)
-- What if an admin generates multiple claim tokens for the same unclaimed Person? (All tokens remain valid until one is redeemed or they expire; there is no rate limit or invalidation of prior tokens; the admin UI notes this behaviour so admins are aware)
+- What happens when someone attempts to claim a profile where `Person.is_active=False` (Banned state)? (Claim is blocked entirely across all methods — ORCID, email, invitation and the "Is this you?" step — with a clear error; admin must explicitly lift the ban before claiming is possible)
+- What if a community manager invites the same unclaimed Person twice? (Each invitation is valid until the profile is claimed; there is no rate limit)
 
 ## Requirements *(mandatory)*
 
@@ -147,9 +155,12 @@ As a researcher who is credited on a dataset under my email address but has no a
 - **FR-002**: System MUST fix the existing bug where ORCID match redirects to signup instead of activating the unclaimed account and connecting the social login
 - **FR-003**: System MUST provide email-based claiming that matches registered email to unclaimed Person with same email
 - **FR-004**: Email-based claiming MUST be disabled entirely (silent no-op) if `ACCOUNT_EMAIL_VERIFICATION` is not set to `"mandatory"` — no UI warning is shown; the guard is a silent runtime check in the signal handler (security requirement)
-- **FR-005**: System MUST provide admin interface to generate one-time claim tokens with configurable expiry (default 7 days)
-- **FR-006**: Claim tokens MUST be stored securely (Django's `TimestampSigner`) and are implicitly invalidated once `Person.is_claimed=True`; tokens cannot be replayed after a successful claim
-- **FR-007**: Claim tokens MUST always present a confirmation page (`GET`) showing the unclaimed profile details before executing any claim or merge; the actual operation MUST only fire on confirmed `POST` with CSRF validation. This applies to both authenticated users (direct claim or merge) and unauthenticated users (redirect to login/register, then confirmation page, then `POST`)
+- **FR-005**: System MUST provide an administration action that sends an invitation, an email with a link to the invitation page, to each selected unclaimed, active person who holds an email address, and MUST refuse a claimed or deactivated person or one with no address
+- **FR-006**: The invitation page MUST open without signing in, list only the records anyone can see and count the others, and offer three answers: set up an account, say it is not the person, and ask not to be listed with a reason. The last two MUST be recorded for a community manager
+- **FR-007**: Setting up an account from an invitation MUST open allauth's own sign-up with the invited address filled in and confirmed through allauth's `account_verified_email` session value, and MUST NOT use a custom sign-up, sign-in or authentication view. A sign-up that took over the profile with a verified address MUST claim it and write the claiming log
+- **FR-021**: The "Is this you?" step MUST match unclaimed, active profiles to the person by ORCID iD, then a confirmed email, then name, with the name rule of US5, and MUST list the strongest evidence first and then profiles credited at one of the person's organizations
+- **FR-022**: Choosing a profile matched by ORCID iD or a confirmed email MUST join it to the person's account at once through `merge_persons`, and the account MUST end up holding the profile's contributions. A profile matched only by name MUST become a claim for a community manager and MUST NOT be merged. A profile not chosen MUST record nothing
+- **FR-023**: `claim_via_token` MUST join the profile a valid token names to the signed-in user through the same function as FR-022, so the signed-in account ends up holding the profile's contributions
 - **FR-008**: System MUST provide `merge_persons(person_keep, person_discard)` service function that transfers all FK relations in `transaction.atomic()`; the merge admin action is available to any staff user with `contributors.change_person` permission (no additional permission required)
 - **FR-009**: Merge operation MUST handle `Contribution.unique_together` conflicts by merging roles and preserving single Contribution record per (content_type, object_id, contributor)
 - **FR-010**: Merge operation MUST reassign allauth `EmailAddress` and `SocialAccount` FKs before deleting discarded Person
@@ -166,7 +177,11 @@ As a researcher who is credited on a dataset under my email address but has no a
 
 ### Key Entities
 
-- **ClaimToken**: Stateless HMAC-signed token (via `TimestampSigner`) encoding the unclaimed Person PK. No DB model — cryptographic expiry enforced by `CLAIM_TOKEN_MAX_AGE`. Implicit revocation once `Person.is_claimed=True`.
+- **ClaimToken**: Stateless HMAC-signed token (via `TimestampSigner`) encoding the unclaimed Person PK. No DB model — cryptographic expiry enforced by `CLAIM_TOKEN_MAX_AGE`. Implicit revocation once `Person.is_claimed=True`. Nothing in the portal issues one; `claim_via_token` still validates one.
+
+- **Invitation**: One email sent to an unclaimed Person's address. Holds a secret token, the profile, the address, who sent it, when, what the person answered (joined, not me, asked not to be listed), why, a note, and whether a community manager dealt with it.
+
+- **ProfileClaim**: A person's claim on a profile from the "Is this you?" step. Holds the claimant, the profile's name and a summary of its credits, the evidence (ORCID iD, email or name), the person's comment, and a status a community manager sets.
 
 - **ClaimingAuditLog**: Immutable record of all claiming events. Fields: timestamp, method (orcid/email/token/merge), source_person (FK, nullable on delete), target_person (FK), initiated_by (FK→admin, nullable), success (BooleanField), ip_address (GenericIPAddressField, nullable), failure_reason (CharField, max_length=255, nullable), details (JSONField).
 
@@ -175,7 +190,7 @@ As a researcher who is credited on a dataset under my email address but has no a
 - **Prerequisites**: Feature 009 must be complete — Person model with `is_claimed` property, `claimed()`/`unclaimed()` manager methods, ContributorIdentifier support
 - **django-allauth**: `ACCOUNT_EMAIL_VERIFICATION = "mandatory"` MUST be configured for email-based claiming to be enabled
 - **Polymorphic merge**: Relies on research finding that django-polymorphic FK reassignment is safe in `transaction.atomic()` and `polymorphic_ctype` does not need updating when merging same-subtype instances
-- **Security assumption**: Token-based claiming trusts the admin to correctly identify the person; onus is on admin to verify identity before generating claim link
+- **Security assumption**: An invitation trusts that the address on the profile reaches its person; the page therefore lists only what anyone can already see, and the sign-up's own code is skipped only because the invitation reached the address
 - **Name matching**: Fuzzy matching is for suggestions only; never auto-claims regardless of score
 
 ## Success Criteria *(mandatory)*
@@ -183,7 +198,7 @@ As a researcher who is credited on a dataset under my email address but has no a
 - **SC-001** *(post-launch monitoring target)*: ORCID claiming successfully connects 99%+ of unclaimed profiles with valid ORCID matches without creating duplicates
 - **SC-002** *(post-launch monitoring target)*: Email claiming (when enabled) successfully connects 95%+ of unclaimed profiles with verified email matches
 - **SC-003**: Zero account takeover incidents via email claiming when `ACCOUNT_EMAIL_VERIFICATION="mandatory"` is enforced
-- **SC-004**: Token-based claiming has 0% token reuse or expiry bypass (100% security compliance)
+- **SC-004**: A claim token is never replayed or used after it expires (100% security compliance), and an invitation page never lists a record anyone could not already see
 - **SC-005**: Post-signup merge completes without data loss in 100% of test cases (all contributions, affiliations, identifiers transferred)
 - **SC-006**: Fuzzy name matching surfaces true duplicate suggestions 90%+ of the time while keeping false positive rate below 5%
 - **SC-007**: All claiming events are logged to audit trail with 100% coverage
@@ -193,7 +208,5 @@ As a researcher who is credited on a dataset under my email address but has no a
 ### Session 2026-03-30
 
 - Q: US2 Scenario 2 — when `ACCOUNT_EMAIL_VERIFICATION != "mandatory"`, should the system show an admin UI warning or silently not attempt claiming? → A: Silent runtime guard only (Option B); no UI warning; email claiming simply never fires when verification is not mandatory; T017 is an adapter-level guard with no frontend component
-- Q: US3 Scenario 6 — when an already-authenticated user (Person B) clicks a claim token for a different unclaimed Person A, what should ClaimProfileView do? → A: Show a mandatory confirmation page detailing the merge (what will be transferred from A to B); only execute the merge on explicit `POST`. The admin-generated token is the authorization, but the confirmation page is a required safety gate against wrong-recipient errors. Two sub-scenarios are both covered by the same flow: (1) user already has an account but auto-claiming didn't fire — admin sends token after confirming the match; (2) admin proactively sends a token link referencing an existing stub. `ClaimProfileView` ALWAYS requires explicit user confirmation before executing any claim or merge.
 - Q: Banned Person guard — when `Person.is_active=False`, should claiming be blocked entirely or should ORCID be allowed to re-activate? → A: Block claim entirely across all methods (Option A); admin must explicitly lift the ban first; FR-017 added
-- Q: Token rate limiting — should `generate_claim_token()` prevent multiple valid tokens for the same unclaimed Person? → A: No rate limit (Option A); all generated tokens remain valid until one is redeemed or they expire; stateless design preserved; admin UI should display a note clarifying that re-generating does not invalidate prior links
 - Q: Merge permission level — should the merge admin action require a dedicated `merge_person` permission or just standard `change_person` access? → A: Standard `contributors.change_person` permission (Option A); no additional permission needed; keeps configuration simple and consistent with the project's opinionated-defaults principle; T036 updated accordingly

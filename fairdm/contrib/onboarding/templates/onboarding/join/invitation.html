@@ -1,0 +1,45 @@
+{% extends "mvp_accounts/entrance/base.html" %}
+{% load i18n static %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
+{% block head_title %}{% blocktranslate with portal=page_config.brand.text %}You're credited in {{ portal }}{% endblocktranslate %}{% endblock head_title %}
+{% block heading %}{% blocktranslate with portal=page_config.brand.text %}You're credited in {{ portal }}{% endblocktranslate %}{% endblock heading %}
+{% block content %}
+  <div class="ob-stack">
+    <p style="margin:0">{% blocktranslate with inviter=invitation.invited_by.name|default:_("Someone") name=profile.name count n=credits.rows|length|add:credits.hidden %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} record:{% plural %}<strong>{{ inviter }}</strong> credited <strong>{{ name }}</strong> on {{ n }} records:{% endblocktranslate %}</p>
+    <c-onboarding.credit-list :credits="credits" />
+    <c-collapse title="{% translate 'What the portal holds about you, and who can see it' %}" arrow class="bg-base-200">
+      <dl class="ob-preview" style="background:transparent;border:0;padding:0">
+        <dt>{% translate "Everyone" %}</dt>
+        <dd>{% translate "Your name" %}{% if affiliations %}, {{ affiliations|join:", " }} {% translate "as where you work" %}{% endif %}{% if orcid %}, {% translate "your ORCID iD" %}{% endif %}, {% translate "and your credit on the records above." %}</dd>
+        <dt>{% translate "Only the portal's staff" %}</dt>
+        <dd>{% blocktranslate %}The email this was sent to, {{ email }}.{% endblocktranslate %}</dd>
+        <dt>{% translate "Where it came from" %}</dt>
+        <dd>{% blocktranslate with inviter=invitation.invited_by.name|default:_("A contributor") date=invitation.created|date:"j F Y" %}{{ inviter }} added it on {{ date }} when crediting you.{% endblocktranslate %}</dd>
+        <dt>{% translate "Why" %}</dt>
+        <dd>{% translate "To credit the people who made the data, as research data is cited." %}</dd>
+      </dl>
+    </c-collapse>
+    <form method="post" class="ob-stack-sm" x-data="{ v: '{% if form.errors %}object{% endif %}' }">
+      {% csrf_token %}
+      <button type="submit" name="answer" value="join" class="btn btn-primary btn-block">{% translate "This is me: set up my account" %}</button>
+      <p class="ob-small ob-muted" style="margin:0">{% translate "You'll be able to correct your name, link your ORCID iD and add where you work. The credits are yours from the start." %}</p>
+      <div class="ob-actions" style="justify-content:center">
+        <button type="submit" name="answer" value="not-me" class="btn btn-ghost btn-sm">{% translate "This isn't me" %}</button>
+        <button type="button" class="btn btn-ghost btn-sm" @click="v = v ? '' : 'object'" :aria-expanded="v === 'object'">{% translate "Don't list me" %}</button>
+      </div>
+      <div class="ob-stack-sm" x-show="v === 'object'" x-cloak>
+        <fieldset class="ob-stack-sm">
+          <legend class="ob-label">{% translate "Why not?" %}</legend>
+          {% for value, label in form.fields.objection.choices %}
+            <label class="ob-small" style="display:flex;gap:.5rem"><input type="radio" class="radio radio-sm" name="objection" value="{{ value }}"{% if forloop.first %} checked{% endif %}> {{ label }}</label>
+          {% endfor %}
+        </fieldset>
+        <label class="ob-label" for="note">{% translate "Anything we should know" %}</label>
+        <textarea id="note" name="note" rows="2" class="textarea w-full"></textarea>
+        <p class="ob-small ob-muted" style="margin:0">{% translate "A community manager will hide your name on the portal's pages. A record that already has a DOI keeps its published credit, because a DOI's metadata can't be withdrawn. We'll tell you what was done." %}</p>
+        <button type="submit" name="answer" value="object" class="btn btn-block">{% translate "Send" %}</button>
+      </div>
+    </form>
+  </div>
+{% endblock content %}
+{% block footer %}<span class="ob-small ob-muted">{% blocktranslate with inviter=invitation.invited_by.name|default:_("the person who credited you") %}Questions? Write to the portal's staff, or to {{ inviter }}.{% endblocktranslate %}</span>{% endblock footer %}

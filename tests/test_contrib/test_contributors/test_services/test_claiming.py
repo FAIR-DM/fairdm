@@ -180,19 +180,25 @@ class TestClaimViaEmail:
 
 
 class TestClaimViaToken:
-    def test_valid_token_and_user_claims_person(
+    def test_the_signed_in_account_ends_up_with_the_profiles_contributions(
         self, db, unclaimed_person, claimed_person
     ):
+        from fairdm.contrib.contributors.models import Contribution
         from fairdm.contrib.contributors.services.claiming import claim_via_token
         from fairdm.contrib.contributors.utils.tokens import generate_claim_token
+        from fairdm.factories import ProjectFactory
 
+        project = ProjectFactory()
+        Contribution.add_to(unclaimed_person, project)
         token = generate_claim_token(unclaimed_person)
+
         result = claim_via_token(token, claimed_person)
 
-        unclaimed_person.refresh_from_db()
-        assert result.pk == unclaimed_person.pk
-        assert unclaimed_person.is_claimed is True
-        assert unclaimed_person.is_active is True
+        assert result.pk == claimed_person.pk
+        assert Contribution.objects.filter(
+            contributor=claimed_person, object_id=project.pk
+        ).exists()
+        assert not Person.objects.filter(pk=unclaimed_person.pk).exists()
 
     def test_banned_target_person_raises_claiming_error(
         self, db, banned_person, claimed_person
@@ -218,3 +224,39 @@ class TestClaimViaToken:
         log = ClaimingAuditLog.objects.latest("timestamp")
         assert log.success is False
         assert log.failure_reason != ""
+
+
+class TestJoinProfile:
+    def test_the_profiles_names_are_kept_and_the_join_is_logged(
+        self, db, unclaimed_person, claimed_person
+    ):
+        from fairdm.contrib.contributors.models import ClaimMethod
+        from fairdm.contrib.contributors.services.claiming import join_profile
+
+        join_profile(claimed_person, unclaimed_person, ClaimMethod.ORCID)
+
+        claimed_person.refresh_from_db()
+        assert unclaimed_person.name in claimed_person.alternative_names
+        log = ClaimingAuditLog.objects.latest("timestamp")
+        assert (log.method, log.success) == (ClaimMethod.ORCID, True)
+        assert log.target_person_id == claimed_person.pk
+
+    def test_a_claimed_profile_is_refused_and_logged(self, db, claimed_person):
+        from fairdm.contrib.contributors.models import ClaimMethod
+        from fairdm.contrib.contributors.services.claiming import join_profile
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory(is_claimed=True, is_active=True)
+
+        with pytest.raises(ClaimingError):
+            join_profile(claimed_person, other, ClaimMethod.EMAIL)
+
+        assert ClaimingAuditLog.objects.latest("timestamp").success is False
+        assert Person.objects.filter(pk=other.pk).exists()
+
+    def test_a_profile_cannot_join_itself(self, db, claimed_person):
+        from fairdm.contrib.contributors.models import ClaimMethod
+        from fairdm.contrib.contributors.services.claiming import join_profile
+
+        with pytest.raises(ClaimingError):
+            join_profile(claimed_person, claimed_person, ClaimMethod.EMAIL)

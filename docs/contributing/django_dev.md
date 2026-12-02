@@ -349,8 +349,13 @@ def read_config(config_path):
 **Example**:
 
 ```python
+import logging
+
 from django.db import models
 from django_lifecycle import LifecycleModel, hook, AFTER_CREATE
+
+logger = logging.getLogger(__name__)
+
 
 class Sample(LifecycleModel):
     name = models.CharField(max_length=255)

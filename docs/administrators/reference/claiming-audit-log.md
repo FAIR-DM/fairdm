@@ -22,7 +22,7 @@ The list is ordered with the newest entry first.
 | Method | The route used. See [Methods](#methods). |
 | Source person | The profile that was being claimed, or the record merged away. Empty when no profile was identified, and also after a merge, because that record no longer exists. |
 | Target person | The profile that resulted. Empty when the attempt failed before a profile was linked. |
-| Initiated by | The person who used a claim link. It is empty for every other method. |
+| Initiated by | The person who joined a profile to their account in the "Is this you?" step, or who followed a claim token. It is empty for every other method. |
 | Success | A tick for a successful event and a cross for a failed one. |
 
 The failure reason, the requester's address and the event's details are stored with each entry. The screen does not show them.
@@ -54,7 +54,7 @@ With no entry the list has no rows. A portal where nobody has claimed a profile 
 |---|---|---|
 | `orcid` | ORCID Social Login | A person signs in with an ORCID iD that matches an unclaimed profile. |
 | `email` | Email Verification | The email address of an unclaimed profile is confirmed, while email verification is mandatory. |
-| `token` | Claim Token Link | A person follows a signed claim token. |
+| `token` | Claim Token Link | A person follows a signed claim token. The portal no longer has a page that issues one, so only entries written earlier carry it. |
 | `admin_merge` | Admin-Initiated Merge | Two people are merged. A merge is recorded only when it succeeds. |
 | `admin_manual` | Admin Manual Activation | Reserved. No code writes it. |
 

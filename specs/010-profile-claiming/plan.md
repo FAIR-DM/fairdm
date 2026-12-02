@@ -61,10 +61,7 @@ specs/010-profile-claiming/
 fairdm/contrib/contributors/
 ├── adapters.py              # MODIFY: Fix ORCID pre_social_login bug, add email claiming hooks
 ├── models.py                # MODIFY: Add ClaimingAuditLog model
-├── admin.py                 # MODIFY: Add claim token generation, merge UI, on-demand fuzzy match display
-├── views/
-│   └── claiming.py          # CREATE: ClaimProfileView for token-based claiming
-├── urls.py                  # MODIFY: Add claiming URL patterns
+├── admin.py                 # MODIFY: Add the invitation action, merge UI, on-demand fuzzy match display
 ├── forms/
 │   └── person.py            # MODIFY: Add MergePersonForm
 ├── signals.py               # CREATE: email_confirmed handler for email claiming activation
@@ -76,11 +73,6 @@ fairdm/contrib/contributors/
 ├── utils/
 │   ├── tokens.py            # CREATE: generate_claim_token(), validate_claim_token() — stateless TimestampSigner
 │   └── audit.py             # CREATE: log_claiming_event() utility
-├── templates/
-│   └── contributors/
-│       ├── claim_profile.html      # CREATE: Token claim landing page
-│       └── admin/
-│           └── claim_person.html   # CREATE: Admin claim/merge interface
 
 tests/test_contrib/test_contributors/
 ├── test_claiming_services.py    # CREATE: Unit tests for claiming service functions
@@ -88,7 +80,6 @@ tests/test_contrib/test_contributors/
 ├── test_tokens.py               # CREATE: Unit tests for token generation/validation
 ├── test_matching.py             # CREATE: Unit tests for fuzzy name matching utility
 ├── test_adapters.py             # MODIFY: Add tests for ORCID bug fix, email claiming adapter hooks
-├── test_views.py                # CREATE: Integration tests for ClaimProfileView
 ├── test_signals.py              # CREATE: Tests for email_confirmed signal handler
 └── test_audit.py                # CREATE: Tests for audit trail logging
 ```

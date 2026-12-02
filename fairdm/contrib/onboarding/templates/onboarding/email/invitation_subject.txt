@@ -1,0 +1,1 @@
+{% load i18n %}{% if inviter %}{% blocktranslate %}{{ inviter }} credited you in {{ portal }}{% endblocktranslate %}{% else %}{% blocktranslate %}You were credited in {{ portal }}{% endblocktranslate %}{% endif %}

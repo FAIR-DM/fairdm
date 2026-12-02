@@ -15,7 +15,12 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def merge_persons(person_keep: Person, person_discard: Person) -> Person:
+def merge_persons(
+    person_keep: Person,
+    person_discard: Person,
+    method: str | None = None,
+    initiated_by: Person | None = None,
+) -> Person:
     """Merge ``person_discard`` into ``person_keep`` in one atomic transaction.
 
     The kept person receives the discarded person's unique contributions, identifiers,
@@ -27,6 +32,9 @@ def merge_persons(person_keep: Person, person_discard: Person) -> Person:
     Args:
         person_keep: The person that survives.
         person_discard: The person that is deleted.
+        method: The ``ClaimMethod`` written to the claiming log. Defaults to an
+            administrator's merge.
+        initiated_by: The person who asked for the merge, for the claiming log.
 
     Returns:
         The updated ``person_keep``.
@@ -50,9 +58,10 @@ def merge_persons(person_keep: Person, person_discard: Person) -> Person:
         from fairdm.contrib.contributors.utils.audit import log_claiming_event
 
         log_claiming_event(
-            method=ClaimMethod.ADMIN_MERGE,
+            method=method or ClaimMethod.ADMIN_MERGE,
             source=person_discard,
             target=person_keep,
+            initiated_by=initiated_by,
             success=True,
             details={
                 "kept_pk": str(person_keep.pk),

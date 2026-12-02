@@ -76,6 +76,9 @@ class TestSettingUpAProfile:
         id_rows.last.locator('select[name$="-type"]').select_option(RESEARCHER_ID)
         id_rows.last.locator('input[name$="-value"]').fill("A-1234-2008")
         identifiers.locator('button[name="action"][value="continue"]').click()
+        expect(page).to_have_url(live_server.url + reverse("onboarding:profiles"))
+
+        page.get_by_role("button", name=re.compile("^Continue")).click()
         expect(page).to_have_url(live_server.url + reverse("onboarding:about"))
 
         page.get_by_role("button", name=re.compile("^Skip")).click()

@@ -4,13 +4,16 @@ This page lists the functions, exceptions, adapters and models that take an uncl
 
 | Module | Holds |
 |---|---|
-| `fairdm.contrib.contributors.services.claiming` | `claim_via_orcid`, `claim_via_email` |
+| `fairdm.contrib.contributors.services.claiming` | `claim_via_orcid`, `claim_via_email`, `claim_via_token`, `join_profile` |
 | `fairdm.contrib.contributors.services.merge` | `merge_persons` |
-| `fairdm.contrib.contributors.services.matching` | `find_duplicate_candidates` |
+| `fairdm.contrib.contributors.services.matching` | `find_duplicate_candidates`, `candidates_for`, `Candidate`, `name_match`, `fold`, `name_parts`, `names_of`, `main_organization`, `organizations_of` |
+| `fairdm.contrib.onboarding.invitations` | `invite`, `answer`, `masked`, `InvitationRefused` |
+| `fairdm.contrib.onboarding.joining` | `credits_of`, `join`, `ask` |
+| `fairdm.contrib.onboarding.forms` | `InvitationForm` |
 | `fairdm.contrib.contributors.utils.audit` | `log_claiming_event` |
 | `fairdm.contrib.contributors.exceptions` | `ClaimingError` |
 | `fairdm.contrib.contributors.adapters` | `AccountAdapter`, `SocialAccountAdapter`, `is_provider` |
-| `fairdm.contrib.contributors.signals` | `handle_email_confirmed` |
+| `fairdm.contrib.contributors.signals` | `handle_email_confirmed`, `claim_verified_sign_up` |
 | `fairdm.contrib.contributors.views.orcid` | `orcid_login`, `orcid_callback`, `not_found_without_application` |
 | `fairdm.contrib.contributors.models` | `ClaimMethod`, `ClaimingAuditLog` |
 
@@ -23,7 +26,10 @@ Both services mark the person claimed and active, save only `is_claimed` and `is
 | `claim_via_orcid(person, sociallogin)` | `Person` | Activates an unclaimed person through an ORCID sign-in and connects the social login to them. Raises `ClaimingError` when the person is already claimed or is deactivated (`is_active` false) |
 | `claim_via_email(person)` | `Person` or `None` | Activates an unclaimed person after their email address is confirmed. Does nothing and returns `None` unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a signal handler can call it without checking. Raises `ClaimingError` when the person is already claimed or is deactivated |
 
-The adapter and the signal handler call these. A portal that keeps the shipped adapter and handler does not call them itself.
+| `claim_via_token(token_string, user)` | `Person` | Validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile`. Raises `ClaimingError` for an invalid or expired token, a claimed or deactivated profile, or a profile that is the user. Nothing in the portal issues a token now |
+| `join_profile(account, profile, method, initiated_by=None)` | `Person` | Merges an unclaimed `profile` into the signed-in `account`, so the account ends up holding the profile's contributions, identifiers, affiliations and addresses. The account survives because it holds the login. The profile's names go to the account's other names. The audit entry has `method`, and `initiated_by` defaults to the account. Raises `ClaimingError`, writing a failed entry, when the profile is the account, claimed or deactivated |
+
+The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`. The "Is this you?" step calls `join_profile`. A portal that keeps the shipped adapter, handlers and step does not call them itself.
 
 ## Adapters and handlers
 
@@ -38,10 +44,36 @@ The adapter and the signal handler call these. A portal that keeps the shipped a
 | `SocialAccountAdapter.is_open_for_signup(request, sociallogin)` | True when the `allow_signup` waffle switch is active and allauth agrees |
 | `AccountAdapter.new_user(request)` | Returns the profile `credited_profile` finds for the email posted, which the sign-up then becomes and which stays unclaimed until its email is confirmed. Otherwise builds the person a sign-up creates, marked claimed. A profile adopted during an ORCID sign-up already exists, so it does not pass through here and stays as it was |
 | `AccountAdapter.get_signup_redirect_url(request)` | The address of the name step, `onboarding:name`, which is where a new account goes first |
+| `profile_to_take_over(request, email)` | In `fairdm.contrib.contributors.adapters`. `credited_profile(email)` unless the session holds a verified address (`account_verified_email`) that differs from `email`, then None. It stops a visitor changing the sign-up form's email after an invitation to take over another profile. `new_user` and the sign-up form use it |
 | `credited_profile(email)` | In `fairdm.contrib.contributors.adapters`. The profile that was credited under the email before anyone joined with it, matched without regard to case, or None. A deactivated profile, a claimed one and one that has signed in are never returned |
 | `SignupForm.validate_unique_email(value)` | In `fairdm.contrib.contributors.forms.account`. Accepts an email `credited_profile` finds, which allauth would refuse as taken |
 | `AccountAdapter.is_open_for_signup(request)` | False when the `allow_signup` switch is off. True when the session holds a verified email address (`account_verified_email`). Otherwise true unless `FAIRDM_INVITATION_ONLY_SIGNUP` is set |
+| `claim_verified_sign_up(sender, request=None, user=None, **kwargs)` | Connected to allauth's `user_signed_up` signal. Claims the person with `claim_via_email` when they are unclaimed and hold a verified address. Only an address equal to the profile's own counts. A sign-up that took over a credited profile through an invitation reaches here, because allauth sends no `email_confirmed` for an address the session already holds as verified |
 | `handle_email_confirmed(sender, request=None, email_address=None, **kwargs)` | Connected to allauth's `email_confirmed` signal. Does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`. Finds the unclaimed person with the confirmed address and calls `claim_via_email`. A failure is logged and not raised |
+
+## Finding the profiles that may be a person's
+
+`candidates_for(person, exclude=())` returns the `Candidate` of each unclaimed, active profile that may be the person's, strongest evidence first. A profile matches when it holds an ORCID identifier equal to the `uid` of the person's linked ORCID account, when it holds an email the person has confirmed, or when `name_match` accepts a name of the profile against a name of the person (the name and each other name of both). Profiles credited at one of the person's organizations come before the rest of the same strength. `exclude` names profiles to leave out.
+
+| Member of `Candidate` | What it holds |
+|---|---|
+| `profile` | The `Person` that may be the person's |
+| `evidence` | The kinds of match: `Candidate.ORCID`, `Candidate.EMAIL` or `Candidate.NAME` |
+| `strong` | True when the ORCID iD or a confirmed email matched, which is proof enough to join at once |
+| `badges` | The text and variant of one badge for each kind of match |
+| `organization` | The profile's main organization, for the card |
+
+`name_match(a, b)` returns `EXACT` when the two names are the same after folding accents and case, `LOOSE` when the family names differ by one letter (Levenshtein distance 1) and the given names agree, either the same or one of them only an initial, and `None` otherwise. Two different given names written out never match.
+
+The helpers behind it: `fold(text)` lowers a name and strips accents and punctuation, `name_parts(name)` returns its first given name and family name folded, and `names_of(person)` lists a person's name and other names. `main_organization(profile)` gives the organization a card shows, and `organizations_of(profile)` is the set of organizations the profile is credited at.
+
+`credits_of(profile)` in `fairdm.contrib.onboarding.joining` lists what a profile is credited on, as the rows the cards and the invitation page show with a count of the records hidden from the viewer. `summary_of(profile)` writes the records a profile is credited on, one per line, whoever may see them, for the record of a claim. `join(person, candidate)` joins a strong match through `join_profile` at once and `ask(person, candidate, note)` records a `ProfileClaim` for a community manager when the match is by name only.
+
+## Invitations
+
+`invite(profile, invited_by, request)` creates an `Invitation` for an unclaimed, active profile that holds an email, and emails that address a link to `/invitation/<token>/` with what the profile is credited on. It raises `InvitationRefused` for a claimed or deactivated profile or one with no email. The administration page of people offers it as the action **Send an invitation to the selected people**. The page lists only records anyone can see and counts the others, so the link never names private work, and it shows the address with all but its first letter hidden. The page closes, showing nothing, once the invitation is answered, once the profile is claimed, deactivated or has signed in, and `CLAIM_TOKEN_MAX_AGE` seconds after it was sent (`is_open`). Its responses carry `Referrer-Policy: same-origin`.
+
+The page offers three answers. **This is me: set up my account** puts the invited address in the session as `account_verified_email` and opens allauth's own sign-up with the address filled in, so the sign-up takes over the profile as described under the adapters and `claim_verified_sign_up` claims it. **This isn't me** and **Don't list me** are stored with `answer`, which records them on the `Invitation` with the reason and a note, for a community manager. `InvitationForm` validates the answer: a reason is required when the person asks not to be listed. `masked(email)` returns the address with all but its first letter hidden, as the page shows it. `answer(invitation, answer, objection="", note="")` stores one.
 
 ## ORCID sign-in addresses
 
@@ -81,6 +113,7 @@ The kept person is marked claimed and active, the sessions of the discarded pers
 |---|---|---|---|
 | `ORCID` | `orcid` | ORCID Social Login | `claim_via_orcid` |
 | `EMAIL` | `email` | Email Verification | `claim_via_email` |
+| `TOKEN` | `token` | Claim Token Link | `claim_via_token` |
 | `ADMIN_MERGE` | `admin_merge` | Admin-Initiated Merge | `merge_persons` |
 | `ADMIN_MANUAL` | `admin_manual` | Admin Manual Activation | Nothing in FairDM. Available to your own code |
 
