@@ -191,6 +191,53 @@ class TestTakeControlByDomain:
         assert (ended.type, ended.end_date) == (Type.OWNER, None)
 
 
+class TestTakeControlWithARequestWaiting:
+    def test_a_verified_address_at_the_domain_decides_the_waiting_request(
+        self, organization, person
+    ):
+        Managing(organization, person).take_control(person)
+        waiting = OrganizationRequest.objects.get(person=person)
+        assert (waiting.status, waiting.goes_to) == (Status.PENDING, Goes.COMMUNITY)
+        confirm(person, "p@example.org")
+        before = timezone.now()
+
+        returned = Managing(organization, person).take_control(person)
+
+        owner = organization.affiliations.get(person=person)
+        assert (owner.type, owner.end_date) == (Type.OWNER, None)
+        assert OrganizationRequest.objects.filter(person=person).count() == 1
+        waiting.refresh_from_db()
+        assert returned.pk == waiting.pk
+        assert (
+            waiting.status,
+            waiting.goes_to,
+            waiting.evidence_detail,
+            waiting.decided_by,
+        ) == (Status.APPROVED, Goes.DOMAIN, "p@example.org", person)
+        assert waiting.decided >= before
+
+    def test_a_request_left_waiting_when_every_manager_left_is_decided(
+        self, organization, person
+    ):
+        owner = manage(organization, PersonFactory(), Type.OWNER)
+        confirm(person, "p@example.org")
+        OrganizationRequestFactory(
+            organization=organization,
+            person=person,
+            goes_to=Goes.MANAGERS,
+            evidence=Evidence.WORD,
+            evidence_detail="",
+        )
+        owner.end_date = "2019"
+        owner.save()
+
+        Managing(organization, person).take_control(person)
+
+        assert organization.is_managed_by(person)
+        request = OrganizationRequest.objects.get(person=person)
+        assert (request.status, request.goes_to) == (Status.APPROVED, Goes.DOMAIN)
+
+
 class TestTakeControlByRequest:
     def test_managers_get_a_waiting_request_and_no_affiliation_changes(
         self, organization, person

@@ -17,7 +17,11 @@ from fairdm.contrib.contributors.models import (
     OrganizationRequest,
 )
 from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contrib.contributors.services.managing import (
+    Managing,
+    ManagingRefused,
+    Route,
+)
 from fairdm.contrib.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
@@ -686,6 +690,31 @@ class TestTakeControl:
         page = soup_of(client.get(take_control_url(example)))
 
         assert not page.select("input[name=position]")
+
+    def test_a_waiting_request_does_not_hide_the_form_for_the_domain_route(
+        self, client, person, example
+    ):
+        signed_in(client, person)
+        self.go(client, example)
+        confirm(person, "me@example.org")
+
+        page = soup_of(client.get(take_control_url(example)))
+
+        assert page.select("input[name=position]")
+
+    def test_a_person_with_a_waiting_request_takes_control_by_email(
+        self, client, person, example
+    ):
+        signed_in(client, person)
+        self.go(client, example)
+        confirm(person, "me@example.org")
+
+        response = self.go(client, example, position="Head")
+
+        assert response["Location"] == people_url(example)
+        assert example.affiliations.owners().filter(person=person).exists()
+        request = OrganizationRequest.objects.get(person=person)
+        assert (request.status, request.goes_to) == (Status.APPROVED, "domain")
 
     def test_a_manager_is_not_offered_the_form(self, client, person, example):
         join(example, Type.ADMIN, person)

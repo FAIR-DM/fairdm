@@ -119,7 +119,8 @@ class Managing:
 
         On the ``domain`` route the person becomes the owner, an existing affiliation
         of any type or state being raised, and the request is recorded as approved by
-        their address. On the others a waiting request is recorded and no affiliation
+        their address; a request of theirs already waiting is the one decided, never a
+        second row. On the others a waiting request is recorded and no affiliation
         changes.
 
         Args:
@@ -131,8 +132,8 @@ class Managing:
             The recorded request.
 
         Raises:
-            ManagingRefused: The person already manages it or has a request waiting.
-                Nothing is saved.
+            ManagingRefused: The person already manages it, or has a request waiting
+                and is not on the domain route. Nothing is saved.
         """
         try:
             with transaction.atomic():
@@ -143,7 +144,12 @@ class Managing:
                         _("You already manage %(organization)s.")
                         % {"organization": self.organization}
                     )
-                if self.has_waiting_request(person):
+                waiting = OrganizationRequest.objects.filter(
+                    person=person,
+                    organization=self.organization,
+                    status=Status.PENDING,
+                ).first()
+                if waiting and route.kind != "domain":
                     raise ManagingRefused(
                         _(
                             "You already have a request to manage %(organization)s "
@@ -151,15 +157,16 @@ class Managing:
                         )
                         % {"organization": self.organization}
                     )
-                request = OrganizationRequest(
-                    person=person,
-                    organization=self.organization,
-                    evidence=Evidence.EMAIL_DOMAIN if route.email else Evidence.WORD,
-                    evidence_detail=route.email or "",
-                    goes_to=OrganizationRequest.GoesTo(route.kind),
-                    position=position,
-                    note=note,
+                request = waiting or OrganizationRequest(
+                    person=person, organization=self.organization
                 )
+                request.evidence = (
+                    Evidence.EMAIL_DOMAIN if route.email else Evidence.WORD
+                )
+                request.evidence_detail = route.email or ""
+                request.goes_to = OrganizationRequest.GoesTo(route.kind)
+                request.position = position or request.position
+                request.note = note or request.note
                 if route.kind == "domain":
                     self.raise_affiliation(person, Type.OWNER)
                     request.status = Status.APPROVED
