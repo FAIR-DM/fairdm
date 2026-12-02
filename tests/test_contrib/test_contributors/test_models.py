@@ -11,7 +11,7 @@ from django.contrib.auth.models import AnonymousUser, Group
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.gis.geos import Point as GEOSPoint
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.urls import resolve
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -27,6 +27,7 @@ from fairdm.contrib.contributors.models import (
     Contributor,
     ContributorIdentifier,
     Organization,
+    OrganizationRequest,
     Person,
 )
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
@@ -35,6 +36,7 @@ from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,
     OrganizationFactory,
+    OrganizationRequestFactory,
     PersonFactory,
     ProjectFactory,
 )
@@ -240,6 +242,29 @@ class TestClaimedPersonEmailRemoval:
         person.full_clean()
 
         assert person.email is None
+
+
+class TestOrganizationRequestUniqueness:
+    @pytest.mark.django_db
+    def test_a_second_waiting_request_for_the_same_person_and_organization_is_refused(
+        self, person, organization
+    ):
+        OrganizationRequestFactory(person=person, organization=organization)
+
+        with pytest.raises(IntegrityError), transaction.atomic():
+            OrganizationRequestFactory(person=person, organization=organization)
+
+    @pytest.mark.django_db
+    def test_a_decided_request_does_not_block_a_new_one(self, person, organization):
+        OrganizationRequestFactory(
+            person=person,
+            organization=organization,
+            status=OrganizationRequest.Status.DECLINED,
+        )
+
+        OrganizationRequestFactory(person=person, organization=organization)
+
+        assert organization.manage_requests.count() == 2
 
 
 class TestOrganizationCreationAndValidation:

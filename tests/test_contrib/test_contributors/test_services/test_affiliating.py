@@ -63,6 +63,35 @@ class TestHasConfirmedEmailAt:
         )
 
 
+class TestConfirmedEmailAt:
+    def test_the_first_verified_address_at_the_domains_is_returned(
+        self, somebody, organization
+    ):
+        confirm(somebody, "elsewhere@other.org")
+        confirm(somebody, "first@example.org")
+
+        assert Affiliating(somebody).confirmed_email_at(organization) == (
+            "first@example.org"
+        )
+
+    def test_an_unverified_address_never_counts(self, somebody, organization):
+        confirm(somebody, "user@example.org", verified=False)
+
+        assert Affiliating(somebody).confirmed_email_at(organization) is None
+
+    def test_none_is_returned_when_no_address_is_at_the_organization(
+        self, somebody, organization
+    ):
+        confirm(somebody, "user@other.org")
+
+        assert Affiliating(somebody).confirmed_email_at(organization) is None
+
+    def test_an_organization_with_no_domains_gives_none(self, somebody):
+        confirm(somebody, "user@example.org")
+
+        assert Affiliating(somebody).confirmed_email_at(OrganizationFactory()) is None
+
+
 class TestCreateOrganization:
     def test_the_organization_is_made_with_its_owner(self, somebody):
         organization = Affiliating(somebody).create_organization(
@@ -92,6 +121,44 @@ class TestCreateOrganization:
             Affiliating(somebody).create_organization("Open Lab", "nonprofit", "Bonn")
 
         assert Organization.objects.count() == before
+
+    def test_a_parent_makes_the_new_organization_part_of_it_with_its_owner(
+        self, somebody
+    ):
+        parent = OrganizationFactory()
+
+        organization = Affiliating(somebody).create_organization(
+            "Open Lab", "nonprofit", "Potsdam", parent=parent
+        )
+
+        organization.refresh_from_db()
+        assert organization.parent == parent
+        (owner,) = organization.affiliations.owners()
+        assert owner.person == somebody
+
+    def test_the_description_is_the_profile_and_the_website_the_only_link(
+        self, somebody
+    ):
+        organization = Affiliating(somebody).create_organization(
+            "Open Lab",
+            "nonprofit",
+            "Potsdam",
+            website="https://openlab.example.org",
+            profile="Open hardware for field work.",
+        )
+
+        organization.refresh_from_db()
+        assert organization.profile == "Open hardware for field work."
+        assert organization.links == ["https://openlab.example.org"]
+
+    def test_no_website_leaves_the_links_empty(self, somebody):
+        organization = Affiliating(somebody).create_organization(
+            "Open Lab", "nonprofit", "Potsdam"
+        )
+
+        organization.refresh_from_db()
+        assert not organization.links
+        assert organization.parent is None
 
 
 class TestAffiliate:
