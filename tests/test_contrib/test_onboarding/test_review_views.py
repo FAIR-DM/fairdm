@@ -4,8 +4,8 @@ import pytest
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
 from bs4 import BeautifulSoup
-from django.contrib.auth.models import AnonymousUser, Group
 from django.contrib import messages
+from django.contrib.auth.models import AnonymousUser, Group
 from django.core import mail
 from django.test import RequestFactory
 from django.urls import reverse
