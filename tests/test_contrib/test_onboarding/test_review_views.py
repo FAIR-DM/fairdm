@@ -5,6 +5,7 @@ from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
 from bs4 import BeautifulSoup
 from django.contrib.auth.models import AnonymousUser, Group
+from django.contrib import messages
 from django.core import mail
 from django.test import RequestFactory
 from django.urls import reverse
@@ -35,6 +36,11 @@ from fairdm.utils.choices import Visibility
 pytestmark = pytest.mark.django_db
 
 URL = "/review/requests/"
+
+
+def refusal_levels(response):
+    """Return the level of every message the page shows after a post."""
+    return [message.level for message in response.context["messages"]]
 
 
 def person_in(role=None, **given):
@@ -76,12 +82,18 @@ class TestAccess:
 
         assert client.get(URL).status_code == 403
 
-    def test_an_inactive_holder_is_refused(self, client, holder):
+    def test_an_inactive_holder_holds_no_role_and_is_sent_to_sign_in(
+        self, client, holder
+    ):
         holder.is_active = False
         holder.save()
+        assert PortalRoles.is_held_by(holder, PortalRoles.COMMUNITY_MANAGER) is False
         client.force_login(holder)
 
-        assert client.get(URL).status_code != 200
+        response = client.get(URL)
+
+        assert response.status_code == 302
+        assert reverse("account_login") in response.url
 
     def test_a_post_by_a_person_without_the_role_changes_nothing(
         self, client, profile_claim
@@ -301,8 +313,7 @@ class TestDecideClaim:
         waiting_claim.refresh_from_db()
         assert waiting_claim.status == ProfileClaim.Status.DECLINED
         assert Person.objects.filter(pk=waiting_claim.profile.pk).exists()
-        shown = [str(message) for message in response.context["messages"]]
-        assert shown == ["That claim is already decided."]
+        assert refusal_levels(response) == [messages.ERROR]
         assert mail.outbox == []
 
 
@@ -436,8 +447,7 @@ class TestDecideRequest:
         asked.refresh_from_db()
         assert asked.status == OrganizationRequest.Status.DECLINED
         assert not asked.organization.affiliations.filter(person=asked.person).exists()
-        shown = [str(message) for message in response.context["messages"]]
-        assert shown == ["That request is decided."]
+        assert refusal_levels(response) == [messages.ERROR]
 
     @pytest.mark.parametrize("action", ["approve-request", "decline-request"])
     def test_a_request_for_the_managers_is_refused_and_changes_nothing(
@@ -594,8 +604,7 @@ class TestDecideAnswer:
 
         response = client.post(URL, {"action": action, "pk": objected.pk}, follow=True)
 
-        shown = [str(message) for message in response.context["messages"]]
-        assert shown == ["That answer is already decided."]
+        assert refusal_levels(response) == [messages.ERROR]
         assert not WithheldProfile.objects.exists()
 
     def test_a_refusal_is_shown_and_changes_nothing(self, client, holder, said_not_me):
@@ -607,7 +616,7 @@ class TestDecideAnswer:
 
         said_not_me.refresh_from_db()
         assert said_not_me.reviewed is False
-        assert len(list(response.context["messages"])) == 1
+        assert refusal_levels(response) == [messages.ERROR]
 
     def test_a_pk_that_is_no_answer_is_a_404(self, client, holder):
         client.force_login(holder)

@@ -7,9 +7,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-WITHHELD_MESSAGE = "This profile's name is withheld, so it cannot be joined."
-"""What a person is told when the profile they try to join has its name withheld."""
-
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin
 
@@ -208,11 +205,6 @@ def join_profile(
             success=False,
             failure_reason=reason,
         )
-        if (
-            locked is not None
-            and WithheldProfile.objects.filter(person=locked).exists()
-        ):
-            raise ClaimingError(WITHHELD_MESSAGE)
         raise ClaimingError(
             "This profile is banned and cannot be claimed."
             if locked is not None and not locked.is_active and not locked.is_claimed

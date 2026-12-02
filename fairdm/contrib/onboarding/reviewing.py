@@ -174,8 +174,10 @@ class Reviewing:
                         ClaimMethod.ADMIN_MERGE,
                         initiated_by=self.by,
                     )
-                except ClaimingError as error:
-                    refusal = str(error)
+                except ClaimingError:
+                    refusal = _(
+                        "%(profile)s can no longer be joined. You can still decline."
+                    ) % {"profile": locked.profile_name}
                 else:
                     locked.status = ProfileClaim.Status.APPROVED
                     locked.decided_by = self.by

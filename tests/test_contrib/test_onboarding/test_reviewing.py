@@ -260,7 +260,7 @@ class TestApproveClaim:
 
         with (
             django_capture_on_commit_callbacks(execute=True),
-            pytest.raises(ReviewRefused, match="already been claimed"),
+            pytest.raises(ReviewRefused),
         ):
             reviewing.approve_claim(claim)
 
@@ -496,7 +496,7 @@ class TestDecideRequest:
         asked.refresh_from_db()
         decided, decided_by = asked.decided, asked.decided_by
 
-        with pytest.raises(ReviewRefused, match="That request is decided."):
+        with pytest.raises(ReviewRefused):
             reviewing.decide_request(asked, approve=approve)
 
         asked.refresh_from_db()

@@ -112,7 +112,7 @@ name, translatable strings, a `verbose_name` and `help_text` on every model fiel
 - [ ] T019 Documentation fixes: the `decline_claim` argument name, the users' guide's rule for which
   requests reach the page, the join refusals listed for a profile that has signed in, and a stage
   code removed from `plan.md`.
-- [ ] T020 The review page shows a translated refusal sentence, the tests of refusals assert the
+- [x] T020 The review page shows a translated refusal sentence, the tests of refusals assert the
   message level and the unchanged state instead of the wording, and the inactive-holder test fails
   when the role check ignores `is_active`.
 - [ ] T021 [US3] The sync task takes the lock before it checks the identifier and the withheld state,
