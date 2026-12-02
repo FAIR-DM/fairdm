@@ -1,21 +1,34 @@
 """Tests for the page where a community manager reviews what is waiting."""
 
 import pytest
+from allauth.account.models import EmailAddress
+from allauth.socialaccount.models import SocialAccount
+from bs4 import BeautifulSoup
 from django.contrib.auth.models import AnonymousUser, Group
+from django.core import mail
 from django.test import RequestFactory
 from django.urls import reverse
 from mvp.menus import AppMenu
 
-from fairdm.contrib.contributors.models import OrganizationRequest
+from fairdm.contrib.contributors.models import (
+    Contribution,
+    OrganizationRequest,
+    Person,
+)
 from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
 from fairdm.contrib.onboarding.review_views import ReviewRequestsView
 from fairdm.factories import (
+    AffiliationFactory,
+    ContributorIdentifierFactory,
+    DatasetFactory,
     InvitationFactory,
+    OrganizationFactory,
     OrganizationRequestFactory,
     PersonFactory,
     ProfileClaimFactory,
 )
 from fairdm.portal_roles import PortalRoles
+from fairdm.utils.choices import Visibility
 
 pytestmark = pytest.mark.django_db
 
@@ -110,6 +123,177 @@ class TestParts:
             0,
             0,
         ]
+
+
+@pytest.fixture
+def waiting_claim(db):
+    """A claim by name alone, on a profile credited at one organization."""
+    profile = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+    claimant = PersonFactory(is_claimed=True, email="claimant@example.com")
+    return ProfileClaimFactory(claimant=claimant, profile=profile)
+
+
+def claims_part(response):
+    """Return the claims card of a rendered page."""
+    return BeautifulSoup(response.content, "html.parser").find(id="claims")
+
+
+class TestClaimsPart:
+    def test_a_waiting_claim_shows_both_sides_with_what_each_has(
+        self, client, holder, waiting_claim
+    ):
+        profile, claimant = waiting_claim.profile, waiting_claim.claimant
+        ContributorIdentifierFactory(related=profile, value="0000-0001-5109-3700")
+        SocialAccount.objects.create(
+            user=profile, provider="orcid", uid="0000-0001-5109-3700"
+        )
+        AffiliationFactory(
+            person=profile, organization=OrganizationFactory(name="Gamma Institute")
+        )
+        public = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        Contribution.add_to(profile, public)
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        (entry,) = response.context["claims"]
+        assert entry["claim"] == waiting_claim
+        assert entry["sides"]["profile"]["orcid"] == "0000-0001-5109-3700"
+        text = claims_part(response).get_text(" ")
+        for shown in (
+            claimant.name,
+            waiting_claim.profile_name,
+            "0000-0001-5109-3700",
+            "Gamma Institute",
+            public.name,
+        ):
+            assert shown in text
+
+    def test_a_credit_on_a_record_that_is_not_public_is_not_named(
+        self, client, holder, waiting_claim
+    ):
+        private = DatasetFactory(visibility=Visibility.PRIVATE, name="Secret survey")
+        Contribution.add_to(waiting_claim.profile, private)
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        assert private.name not in response.content.decode()
+        (entry,) = response.context["claims"]
+        assert entry["sides"]["credits"]["hidden"] == 1
+
+    def test_an_email_at_an_organization_the_profile_is_credited_at_is_evidence(
+        self, client, holder, waiting_claim
+    ):
+        organization = OrganizationFactory(
+            name="Alpha Institute", synced_data={"domains": ["alpha.org"]}
+        )
+        Contribution.add_to(
+            waiting_claim.profile, DatasetFactory(), affiliation=organization
+        )
+        EmailAddress.objects.create(
+            user=waiting_claim.claimant,
+            email="me@alpha.org",
+            verified=True,
+            primary=False,
+        )
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        (alert,) = claims_part(response).select('[role="status"]')
+        assert "me@alpha.org" in alert.get_text()
+        assert "Alpha Institute" in alert.get_text()
+
+    def test_a_claim_with_no_matching_email_has_no_evidence_alert(
+        self, client, holder, waiting_claim
+    ):
+        organization = OrganizationFactory(
+            name="Alpha Institute", synced_data={"domains": ["alpha.org"]}
+        )
+        Contribution.add_to(
+            waiting_claim.profile, DatasetFactory(), affiliation=organization
+        )
+        EmailAddress.objects.create(
+            user=waiting_claim.claimant,
+            email="me@elsewhere.org",
+            verified=True,
+            primary=False,
+        )
+        client.force_login(holder)
+
+        response = client.get(URL)
+
+        assert claims_part(response).select('[role="status"]') == []
+
+    def test_an_empty_value_shows_a_dash_and_never_none(
+        self, client, holder, waiting_claim
+    ):
+        client.force_login(holder)
+
+        text = claims_part(client.get(URL)).get_text(" ")
+
+        assert "\u2014" in text
+        assert "None" not in text
+
+
+class TestDecideClaim:
+    def test_approving_joins_the_profile_and_emails_the_claimant(
+        self, client, holder, waiting_claim, django_capture_on_commit_callbacks
+    ):
+        profile, claimant = waiting_claim.profile, waiting_claim.claimant
+        Contribution.add_to(profile, DatasetFactory())
+        client.force_login(holder)
+
+        with django_capture_on_commit_callbacks(execute=True):
+            response = client.post(
+                URL, {"action": "approve-claim", "pk": waiting_claim.pk}
+            )
+
+        assert response.status_code == 302
+        waiting_claim.refresh_from_db()
+        assert waiting_claim.status == ProfileClaim.Status.APPROVED
+        assert not Person.objects.filter(pk=profile.pk).exists()
+        assert claimant.contributions.count() == 1
+        assert [message.to for message in mail.outbox] == [[claimant.email]]
+
+    def test_declining_with_a_reason_emails_the_reason(
+        self, client, holder, waiting_claim, django_capture_on_commit_callbacks
+    ):
+        client.force_login(holder)
+
+        with django_capture_on_commit_callbacks(execute=True):
+            client.post(
+                URL,
+                {
+                    "action": "decline-claim",
+                    "pk": waiting_claim.pk,
+                    "reason": "The names only look alike.",
+                },
+            )
+
+        waiting_claim.refresh_from_db()
+        assert waiting_claim.status == ProfileClaim.Status.DECLINED
+        assert Person.objects.filter(pk=waiting_claim.profile.pk).exists()
+        assert "The names only look alike." in mail.outbox[0].body
+
+    def test_a_claim_that_was_decided_is_refused_and_changes_nothing(
+        self, client, holder, waiting_claim
+    ):
+        waiting_claim.status = ProfileClaim.Status.DECLINED
+        waiting_claim.save()
+        client.force_login(holder)
+
+        response = client.post(
+            URL, {"action": "approve-claim", "pk": waiting_claim.pk}, follow=True
+        )
+
+        waiting_claim.refresh_from_db()
+        assert waiting_claim.status == ProfileClaim.Status.DECLINED
+        assert Person.objects.filter(pk=waiting_claim.profile.pk).exists()
+        shown = [str(message) for message in response.context["messages"]]
+        assert shown == ["That claim is already decided."]
+        assert mail.outbox == []
 
 
 class TestPost:
