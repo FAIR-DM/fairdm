@@ -11,10 +11,12 @@ from fairdm.contrib.autocomplete.fields import (
     PersonChoiceField,
     ProjectChoiceField,
     ProjectMultipleChoiceField,
+    RorChoiceField,
     SampleChoiceField,
     SampleMultipleChoiceField,
 )
 from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contrib.contributors.services.registries import RegistryUnavailable, Ror
 from fairdm.factories import UserFactory
 from fairdm.utils.choices import Visibility
 from tests.factories import ConcreteSampleFactory
@@ -538,3 +540,27 @@ class TestFieldSettings:
 
         assert accepted.is_valid(), accepted.errors
         assert refused.has_error("samples", code="invalid_choice")
+
+
+class RorForm(forms.Form):
+    ror = RorChoiceField()
+
+
+def unavailable(self, term):
+    raise RegistryUnavailable("ROR does not answer")
+
+
+class TestRorChoiceField:
+    def test_a_value_that_is_not_a_ror_id_is_refused(self):
+        form = RorForm(data={"ror": "not a ror id"})
+
+        assert form.has_error("ror", code="invalid_choice")
+
+    def test_a_chosen_ror_id_is_valid_while_ror_does_not_answer_a_search(
+        self, monkeypatch
+    ):
+        monkeypatch.setattr(Ror, "search", unavailable)
+
+        form = RorForm(data={"ror": "https://ror.org/04z8jg394"})
+
+        assert form.is_valid(), form.errors
