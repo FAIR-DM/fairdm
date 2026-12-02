@@ -9,6 +9,7 @@ from allauth.socialaccount.models import SocialAccount, SocialApp
 from bs4 import BeautifulSoup
 from django.contrib.messages import get_messages
 from django.contrib.sites.models import Site
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.template.loader import render_to_string
 from django.test import RequestFactory
@@ -17,7 +18,11 @@ from django.utils import timezone
 from django_cotton import render_component
 from PIL import Image
 
-from fairdm.contrib.contributors.models import Affiliation, Organization
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    ContributorIdentifier,
+    Organization,
+)
 from fairdm.contrib.contributors.services import registries
 from fairdm.contrib.contributors.services.registries import (
     Orcid,
@@ -28,7 +33,7 @@ from fairdm.contrib.contributors.services.registries import (
 from fairdm.contrib.onboarding import picker, views
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.contrib.onboarding.steps import STEPS
-from fairdm.core.vocabularies import ORCID, ROR
+from fairdm.core.vocabularies import ISNI, ORCID, RESEARCHER_ID, ROR
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
@@ -835,6 +840,7 @@ class TestConfirmPage:
             f"{reverse(NAME_URL)}?next=confirm",
             f"{reverse(AFFILIATIONS_URL)}?next=confirm",
             f"{reverse(IDENTIFIERS_URL)}?next=confirm",
+            f"{reverse(IDENTIFIERS_URL)}?next=confirm",
             f"{reverse(ABOUT_URL)}?next=confirm",
         ]
 
@@ -864,7 +870,7 @@ class TestConfirmPage:
         person.links = ["https://example.org/lab"]
         person.save(update_fields=["profile", "links"])
 
-        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[4]
+        about = page(client, reverse(CONFIRM_URL)).select("dl.ob-summary > div")[5]
 
         assert "—" not in about.select_one("dd").get_text()
         assert "https://example.org/lab" in about.select_one("dd").get_text()
@@ -2065,3 +2071,304 @@ class TestHomeList:
         link = soup.select_one(f'a[href="{reverse(IDENTIFIERS_URL)}"]')
         assert link is not None
         assert link.find_next_sibling("p", class_="dash-setup__why") is not None
+
+
+def rows_post(*rows, **changes):
+    """Return the identifier step's data for `rows`, each a (type, value) pair."""
+    data = {"ids-TOTAL_FORMS": str(len(rows)), "ids-INITIAL_FORMS": "0"}
+    for index, (type_, value) in enumerate(rows):
+        data[f"ids-{index}-type"] = type_
+        data[f"ids-{index}-value"] = value
+    data.update(changes)
+    return data
+
+
+def held_by(person):
+    """Return what the person holds of the offered types as a dict."""
+    return {
+        row.type_id: row.value
+        for row in ContributorIdentifier.objects.filter(
+            related=person, type_id__in=[RESEARCHER_ID, ISNI]
+        )
+    }
+
+
+class TestIdentifiersStepSaves:
+    """Posting valid rows to the identifiers step."""
+
+    def test_two_valid_rows_are_saved_on_the_profile_and_the_step_goes_on(
+        self, client, named
+    ):
+        response = client.post(
+            reverse(IDENTIFIERS_URL),
+            rows_post((RESEARCHER_ID, "a-1234-2008"), (ISNI, "0000 0001 2345 6789")),
+        )
+
+        assert response.status_code == 302
+        assert held_by(named.person) == {
+            RESEARCHER_ID: "A-1234-2008",
+            ISNI: "0000000123456789",
+        }
+        named.refresh_from_db()
+        assert "identifiers" in named.done
+        assert "identifiers" not in named.skipped
+
+    def test_an_empty_row_is_ignored_and_the_step_is_still_done(self, client, named):
+        response = client.post(reverse(IDENTIFIERS_URL), rows_post(("", "")))
+
+        assert response.status_code == 302
+        assert held_by(named.person) == {}
+        named.refresh_from_db()
+        assert "identifiers" in named.done
+
+    def test_a_removed_row_is_deleted_from_the_profile(self, client, named):
+        ContributorIdentifierFactory(
+            related=named.person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        client.post(
+            reverse(IDENTIFIERS_URL),
+            rows_post(
+                (RESEARCHER_ID, "A-1234-2008"),
+                **{"ids-INITIAL_FORMS": "1", "ids-0-DELETE": "on"},
+            ),
+        )
+
+        assert held_by(named.person) == {}
+
+    def test_an_identifier_of_another_type_is_untouched(self, client, named):
+        ContributorIdentifierFactory(related=named.person, type=ORCID, value=ORCID_ID)
+
+        client.post(reverse(IDENTIFIERS_URL), rows_post((RESEARCHER_ID, "A-1234-2008")))
+
+        assert ContributorIdentifier.objects.filter(
+            related=named.person, type_id=ORCID, value=ORCID_ID
+        ).exists()
+
+    def test_a_person_cannot_change_another_persons_identifiers(self, client, named):
+        other = PersonFactory()
+        ContributorIdentifierFactory(
+            related=other, type=RESEARCHER_ID, value="B-1234-2008"
+        )
+
+        client.post(
+            reverse(IDENTIFIERS_URL),
+            rows_post((RESEARCHER_ID, "A-1234-2008"), related=str(other.pk)),
+        )
+
+        assert held_by(other) == {RESEARCHER_ID: "B-1234-2008"}
+        assert held_by(named.person) == {RESEARCHER_ID: "A-1234-2008"}
+
+
+class TestIdentifiersStepRefuses:
+    """Posting rows the step refuses shows the page again and saves nothing."""
+
+    @pytest.fixture
+    def held_elsewhere(self, db):
+        """Values a person and an organization hold."""
+        ContributorIdentifierFactory(
+            related=PersonFactory(), type=RESEARCHER_ID, value="C-1234-2008"
+        )
+        ContributorIdentifierFactory(
+            related=OrganizationFactory(), type=ISNI, value="0000000123456789"
+        )
+
+    @pytest.mark.parametrize(
+        "rows",
+        [
+            [(RESEARCHER_ID, "not an id")],
+            [(RESEARCHER_ID, "c-1234-2008")],
+            [(ISNI, "0000 0001 2345 6789")],
+            [(RESEARCHER_ID, "A-1234-2008"), (RESEARCHER_ID, "B-1234-2008")],
+            [(RESEARCHER_ID, "")],
+            [("", "A-1234-2008")],
+        ],
+        ids=[
+            "bad-format",
+            "held-by-a-person",
+            "held-by-an-organization-with-spaces",
+            "second-row-of-one-type",
+            "type-without-value",
+            "value-without-type",
+        ],
+    )
+    def test_the_page_is_shown_again_with_what_was_typed_and_nothing_is_saved(
+        self, client, named, held_elsewhere, rows
+    ):
+        response = client.post(reverse(IDENTIFIERS_URL), rows_post(*rows))
+        soup = BeautifulSoup(response.content, "html.parser")
+
+        assert response.status_code == 200
+        assert held_by(named.person) == {}
+        named.refresh_from_db()
+        assert "identifiers" not in named.done
+        ids = response.context["ids"]
+        assert ids.is_bound
+        assert not ids.is_valid()
+        typed = soup.select_one('[name="ids-0-value"]')
+        assert typed is not None
+        assert typed.get("value", "") == rows[0][1]
+        assert any(form.errors for form in ids.forms)
+
+    def test_a_save_that_is_refused_is_shown_on_the_page(
+        self, client, named, monkeypatch
+    ):
+        def refuse(self, rows):
+            raise ValidationError("Another profile holds one of these.")
+
+        monkeypatch.setattr(
+            "fairdm.contrib.contributors.services.identifying.Identifying."
+            "save_other_identifiers",
+            refuse,
+        )
+
+        response = client.post(
+            reverse(IDENTIFIERS_URL), rows_post((RESEARCHER_ID, "A-1234-2008"))
+        )
+        soup = BeautifulSoup(response.content, "html.parser")
+
+        assert response.status_code == 200
+        assert held_by(named.person) == {}
+        named.refresh_from_db()
+        assert "identifiers" not in named.done
+        assert response.context["refused"]
+        assert soup.select_one("form#identifiers [data-refused]") is not None
+
+
+class TestIdentifiersStepSkips:
+    """Skipping the identifiers step."""
+
+    def test_skip_saves_nothing_from_the_rows_and_marks_the_step_skipped(
+        self, client, named
+    ):
+        response = client.post(
+            reverse(IDENTIFIERS_URL),
+            rows_post((RESEARCHER_ID, "A-1234-2008"), action="skip"),
+        )
+
+        assert response.status_code == 302
+        assert held_by(named.person) == {}
+        named.refresh_from_db()
+        assert "identifiers" in named.skipped
+
+
+class TestIdentifiersPage:
+    """The rows on the identifiers step's page."""
+
+    def test_the_form_holds_the_rows_the_buttons_and_the_token(self, client, named):
+        response, soup = step_page(client)
+
+        form = soup.select_one("form#identifiers")
+        assert form is not None
+        assert form["method"].lower() == "post"
+        assert form.select_one('input[name="csrfmiddlewaretoken"]') is not None
+        assert form.select_one('[name="ids-0-type"]') is not None
+        assert form.select_one('[name="ids-0-value"]') is not None
+        assert form.select_one('button[name="action"][value="skip"]').has_attr(
+            "formnovalidate"
+        )
+        assert response.context["ids"].is_bound is False
+
+    def test_the_rows_hold_what_is_stored(self, client, named):
+        ContributorIdentifierFactory(
+            related=named.person, type=ISNI, value="0000000123456789"
+        )
+
+        response, _soup = step_page(client)
+
+        rows = response.context["ids"].initial
+        assert rows == [{"type": ISNI, "value": "0000000123456789"}]
+
+    def test_the_form_posts_to_itself_unless_it_returns_to_confirm(self, client, named):
+        _response, soup = step_page(client, query="?next=confirm")
+
+        assert soup.select_one("form#identifiers")["action"] == "?next=confirm"
+
+    def test_with_both_types_held_the_rows_stop_the_add_button_at_two(
+        self, client, named
+    ):
+        ContributorIdentifierFactory(
+            related=named.person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+        ContributorIdentifierFactory(
+            related=named.person, type=ISNI, value="0000000123456789"
+        )
+
+        response, soup = step_page(client)
+
+        ids = response.context["ids"]
+        assert len(ids.forms) == 2
+        assert ids.max_num == 2
+        assert ids.management_form["TOTAL_FORMS"].value() == 2
+        counters = soup.select_one('form#identifiers [x-data^="mvpFormset"]')
+        assert counters["x-data"] == "mvpFormset(2, 2)"
+
+    def test_a_post_of_a_third_row_is_refused(self, client, named):
+        response = client.post(
+            reverse(IDENTIFIERS_URL),
+            rows_post(
+                (RESEARCHER_ID, "A-1234-2008"),
+                (ISNI, "0000000123456789"),
+                (ISNI, "0000000123456789"),
+            ),
+        )
+
+        assert response.status_code == 200
+        assert held_by(named.person) == {}
+
+
+class TestConfirmStepIdentifiers:
+    """The other identifiers on the confirm step."""
+
+    def test_it_lists_each_identifier_with_its_type_in_order(self, client, named):
+        ContributorIdentifierFactory(
+            related=named.person, type=ISNI, value="0000000123456789"
+        )
+        ContributorIdentifierFactory(
+            related=named.person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        response, soup = step_page(client, CONFIRM_URL)
+
+        row = soup.select_one("[data-identifiers-row]")
+        assert [value for _label, value in response.context["identifiers"]] == [
+            "0000000123456789",
+            "A-1234-2008",
+        ]
+        assert len(row.select("[data-identifier]")) == 2
+
+    def test_with_none_it_shows_a_dash_and_no_identifier(self, client, named):
+        response, soup = step_page(client, CONFIRM_URL)
+
+        row = soup.select_one("[data-identifiers-row]")
+        assert response.context["identifiers"] == []
+        assert row.select_one("[data-identifier]") is None
+        assert row.select_one("dd").get_text(strip=True) == "—"
+
+    def test_the_row_follows_the_orcid_row_and_changes_through_the_step(
+        self, client, named
+    ):
+        _response, soup = step_page(client, CONFIRM_URL)
+
+        rows = soup.select("dl.ob-summary > div")
+        flagged = [i for i, r in enumerate(rows) if r.has_attr("data-identifiers-row")]
+        assert flagged == [4]
+        assert rows[4].select_one("a.ob-change")["href"] == (
+            f"{reverse(IDENTIFIERS_URL)}?next=confirm"
+        )
+
+
+class TestIdentifiersStepWithoutRows:
+    """A post that carries none of the rows."""
+
+    def test_it_saves_nothing_and_leaves_what_is_held_and_goes_on(self, client, named):
+        ContributorIdentifierFactory(
+            related=named.person, type=RESEARCHER_ID, value="A-1234-2008"
+        )
+
+        response = client.post(reverse(IDENTIFIERS_URL), {"action": "continue"})
+
+        assert response.status_code == 302
+        assert held_by(named.person) == {RESEARCHER_ID: "A-1234-2008"}
+        named.refresh_from_db()
+        assert "identifiers" in named.done

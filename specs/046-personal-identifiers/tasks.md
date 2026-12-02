@@ -70,11 +70,11 @@ public name, no test of text content or design preferences, translatable strings
 
 ### Group 4
 
-- [ ] T009 [US2] Tests: the step's rows in `test_views.py` (save, refuse and show again with what
+- [x] T009 [US2] Tests: the step's rows in `test_views.py` (save, refuse and show again with what
   was typed, skip saves nothing, an identifier of another type untouched, one person acting only on
   themselves) and the confirm step's other identifiers row. They fail because the rows are not on
   the page.
-- [ ] T010 [US2] The rows on `welcome/identifiers.html` with django-mvp's formset, the step's
+- [x] T010 [US2] The rows on `welcome/identifiers.html` with django-mvp's formset, the step's
   post, and the confirm step's other identifiers row with em dash for none. The tests go green.
 - [ ] T015 [US2] Documentation: adding other identifiers in
   `docs/users/set-up-your-profile.md` and the identifier types in the developer reference.

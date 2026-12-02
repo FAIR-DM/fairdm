@@ -3,7 +3,7 @@
 from allauth.socialaccount.adapter import get_adapter
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.exceptions import SuspiciousOperation
+from django.core.exceptions import SuspiciousOperation, ValidationError
 from django.db import transaction
 from django.db.models import Case, F, Value, When
 from django.http import HttpResponse
@@ -32,6 +32,7 @@ from .forms import (
     AffiliationDetailsForm,
     NameForm,
     OtherNameFormSet,
+    identifier_formset,
     link_formset_class,
 )
 from .models import NAME_KEY, Onboarding
@@ -583,9 +584,10 @@ class IdentityContext:
 
 
 class IdentifiersStepView(IdentityContext, StepView):
-    """The personal identifiers step: linking an ORCID iD by signing in to ORCID.
+    """The personal identifiers step: an ORCID iD, and a ResearcherID and ISNI.
 
-    Skipping and continuing both go on, the first marking the step as skipped.
+    Skipping saves nothing and marks the step skipped. Continuing saves the rows
+    of other identifiers and marks the step done, also when there are none.
     Opening the step needs a name.
     """
 
@@ -604,10 +606,36 @@ class IdentifiersStepView(IdentityContext, StepView):
             return self.request.user.get_update_url()
         return super().next_url()
 
+    def get_context_data(self, **kwargs):
+        """Add `ids`, the rows of the person's other identifiers, and `refused`."""
+        context = super().get_context_data(**kwargs)
+        context.setdefault("ids", identifier_formset(self.request.user))
+        context.setdefault("refused", [])
+        return context
+
     def post(self, request, *args, **kwargs):
-        """Record the step as skipped or done and go on."""
-        self.record.mark(IDENTIFIERS_KEY, skipped=request.POST.get("action") == "skip")
-        return redirect(self.next_url())
+        """Skip the step, or save the rows and go on, or show the page again.
+
+        A post without the rows saves nothing and leaves what the person holds.
+        """
+        if request.POST.get("action") == "skip":
+            self.record.mark(IDENTIFIERS_KEY, skipped=True)
+            return redirect(self.next_url())
+        ids = identifier_formset(request.user, request.POST)
+        if f"{ids.prefix}-TOTAL_FORMS" not in request.POST:
+            self.record.mark(IDENTIFIERS_KEY)
+            return redirect(self.next_url())
+        refused = []
+        if ids.is_valid():
+            try:
+                with transaction.atomic():
+                    Identifying(request.user).save_other_identifiers(ids.rows())
+                    self.record.mark(IDENTIFIERS_KEY)
+            except ValidationError as error:
+                refused = error.messages
+            else:
+                return redirect(self.next_url())
+        return self.render_to_response(self.get_context_data(ids=ids, refused=refused))
 
 
 class AboutStepView(StepView):
@@ -681,6 +709,10 @@ class ConfirmStepView(IdentityContext, StepView):
         """Add the person whose profile is shown and their current organizations."""
         context = super().get_context_data(**kwargs)
         context["person"] = self.request.user
+        context["identifiers"] = [
+            (Identifying.FORMATS[row.type_id]["label"], row.value)
+            for row in Identifying(self.request.user).other_identifiers()
+        ]
         context["organizations"] = (
             self.request.user.affiliations.filter(end_date__isnull=True)
             .select_related("organization")
