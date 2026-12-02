@@ -274,7 +274,8 @@ Two database constraints apply:
 | `position` | `CharField` | Empty | The person's role at the organization | Text, 255 characters at most |
 | `note` | `TextField` | Empty | What the person adds for whoever decides | Text |
 | `status` | `CharField` | `pending` | Where the request stands | A value of `OrganizationRequest.Status`: `pending`, `approved` or `declined` |
-| `created` | `DateTimeField` | Now, when made | When the request was made | Set by the database |
+| `added` | `DateTimeField` | Set once, on creation | When the request was made. Requests are ordered by it | Not set by hand |
+| `modified` | `DateTimeField` | Set on every save | When the request was last saved | Not set by hand |
 | `decided_by` | `ForeignKey` to the user model | `None` | Who decided the request. Deleting that person leaves it empty. No reverse accessor | A person or `None` |
 | `decided` | `DateTimeField` | `None` | When it was decided | A date and time or `None` |
 | `decision_note` | `TextField` | Empty | What the decider adds for the person | Text |

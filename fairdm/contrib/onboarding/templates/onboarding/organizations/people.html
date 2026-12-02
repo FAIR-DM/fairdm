@@ -28,7 +28,7 @@
                 <c-slot name="meta">
                   <span>{{ request.position|default:"—" }}</span>
                   <span>{% blocktrans with email=request.evidence_detail|default:"—" %}Email {{ email }}{% endblocktrans %}</span>
-                  <span>{{ request.created|date:"j M" }}</span>
+                  <span>{{ request.added|date:"j M" }}</span>
                 </c-slot>
                 {% if request.note %}<span class="ob-small">“{{ request.note }}”</span>{% endif %}
                 <c-slot name="actions">

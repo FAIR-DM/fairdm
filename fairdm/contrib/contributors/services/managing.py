@@ -198,7 +198,7 @@ class Managing:
                 status=Status.PENDING, goes_to=OrganizationRequest.GoesTo.MANAGERS
             )
             .select_related("person")
-            .order_by("created", "pk")
+            .order_by("added", "pk")
         )
         return Waiting(list(affiliations), list(requests))
 

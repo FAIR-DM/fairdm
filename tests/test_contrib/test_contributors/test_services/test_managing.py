@@ -363,7 +363,7 @@ class TestPeopleWaiting:
         pending = manage(organization, PersonFactory(), Type.PENDING)
         earlier_request = OrganizationRequestFactory(organization=organization)
         OrganizationRequest.objects.filter(pk=earlier_request.pk).update(
-            created=later_request.created - timedelta(days=2)
+            added=later_request.added - timedelta(days=2)
         )
         manage(organization, PersonFactory(), Type.MEMBER)
         manage(organization, PersonFactory(), Type.PENDING, end_date="2018")

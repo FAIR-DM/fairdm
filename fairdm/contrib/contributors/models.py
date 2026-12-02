@@ -1386,7 +1386,6 @@ class OrganizationRequest(models.Model):
         position: The person's role at the organization, free text.
         note: What the person adds for whoever decides.
         status: Whether the request waits, is approved or is declined.
-        created: When the request was made.
         decided_by: The person who decided it, empty while it waits or when they have
             been deleted.
         decided: When it was decided.
@@ -1471,12 +1470,6 @@ class OrganizationRequest(models.Model):
         help_text=_("Whether the request waits, is approved or is declined."),
     )
 
-    created = models.DateTimeField(
-        _("created"),
-        auto_now_add=True,
-        help_text=_("When the request was made."),
-    )
-
     decided_by = models.ForeignKey(
         to=settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -1503,7 +1496,7 @@ class OrganizationRequest(models.Model):
     class Meta:
         verbose_name = _("organization request")
         verbose_name_plural = _("organization requests")
-        ordering = ["-created"]
+        ordering = ["-added"]
         constraints = [
             models.UniqueConstraint(
                 fields=["person", "organization"],
