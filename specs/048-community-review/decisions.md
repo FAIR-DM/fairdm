@@ -105,13 +105,18 @@ profile, and gives the profile the placeholder name "Name withheld". Credits sta
 contribution rows are untouched. Restoring copies the details back, so the decision can be undone.
 The email, the account state and the affiliations are not part of the name and stay.
 
+A withheld profile cannot be joined or merged, because deleting the profile would delete the kept
+details and joining would copy the placeholder into another person's other names. Duplicate detection
+leaves withheld profiles out. The sync task does not write a withheld name back. Restoring refuses
+when another profile now holds one of the identifiers.
+
 **ADR:** docs/adr/ is decided at the end of the build.
 
 ## D15. The page replaces the admin as the place a decision is made
 
 The claim admin's approve and decline actions, and the invitation admin's "mark as dealt with"
 action, decided without an email, without the reason and without a second decision changing nothing.
-They are removed. The admin still lists claims and invitations, read-only.
+They are removed. The admin only lists claims, invitations and withheld profiles: adding, changing and deleting there are refused, so a decision cannot be made or undone outside the page.
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
 
@@ -137,5 +142,19 @@ can only be kept or dealt with.
 `credits_of` lists the records a visitor may open and counts the rest. A Community Manager holds no
 right to open a record that is not public, so the same list is the answer to "which credits does the
 community manager see" (spec clarification, D9).
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## D19. A mail failure does not undo a decision
+
+The claimant's email is sent when the decision commits, with `robust=True`. A failure is logged and
+the decision stands. A decision is the community manager's act; the email is its notice.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## D20. An organization request is declined without a reason
+
+The prototype's organization row has Approve and Decline only, and no email goes to the person, so a
+reason has nowhere to go. `Managing.decline_request` still takes a note, which the page leaves empty.
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
