@@ -65,9 +65,9 @@ for the project's pages, this feature configures it rather than building a secon
 ### User Story 1 - Find a dataset (Priority: P1)
 
 Anyone, signed in or not, opens the dataset listing to see what a portal holds. They search by
-name, narrow the results by licence, project or the kinds of description and date a dataset
-carries, and sort by name or by when each dataset was added. The search, the licence and the sort
-are in the toolbar, and the other filters are in the filter panel. Selecting an entry opens that dataset.
+name, narrow the results by licence or project, and sort by name or by when each dataset was added.
+The search and the sort are in the toolbar, and the filters are in the filter panel. Selecting an
+entry opens that dataset.
 
 **Why this priority**: the listing is the only route into the dataset area for someone who does not
 already hold a link. Every other page in this feature is reached through it or through a dataset it
@@ -91,13 +91,11 @@ its dataset.
    **Then** they appear oldest first, and reversing the sort reverses the order.
 6. **Given** datasets under differing licences, **When** a licence is chosen, **Then** only
    datasets under it remain.
-7. **Given** datasets carrying dates of differing types, **When** a date type is chosen, **Then**
-   only datasets carrying a date of that type remain, and no error is raised.
-8. **Given** a visitor who may not see a particular project, **When** they open the listing's
+7. **Given** a visitor who may not see a particular project, **When** they open the listing's
    project filter, **Then** that project is not among the choices.
-9. **Given** a search that matches nothing, **When** the listing renders, **Then** it says so
+8. **Given** a search that matches nothing, **When** the listing renders, **Then** it says so
    rather than rendering an empty page.
-10. **Given** a listing entry, **When** it is selected, **Then** that dataset's page opens.
+9. **Given** a listing entry, **When** it is selected, **Then** that dataset's page opens.
 
 ---
 

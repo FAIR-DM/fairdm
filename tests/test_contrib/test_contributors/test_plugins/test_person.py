@@ -4,7 +4,7 @@ import pytest
 from django.urls import reverse
 
 from fairdm.core.utils import assign_perm
-from fairdm.factories import PersonFactory
+from fairdm.factories import OrganizationFactory, PersonFactory
 
 
 def _tab_url(contributor, tab):
@@ -71,3 +71,43 @@ class TestContributorTabs:
 
         assert response.status_code == 200
         assert list(response.context["object_list"]) == []
+
+
+def _lead(response):
+    return str(response.context["view"].get_page_lead())
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("tab", ["projects", "datasets"])
+class TestContributorTabLeads:
+    def test_a_persons_tab_names_them(self, get_page, tab):
+        person = PersonFactory(name="Ada Lindqvist")
+
+        response, _ = get_page(_tab_url(person, tab))
+
+        assert "Ada Lindqvist" in _lead(response)
+
+    def test_an_organisations_tab_names_it_in_words_of_its_own(self, get_page, tab):
+        person = PersonFactory(name="Ada Lindqvist")
+        organisation = OrganizationFactory(name="Rhine Institute")
+
+        for_person, _ = get_page(_tab_url(person, tab))
+        for_organisation, _ = get_page(_tab_url(organisation, tab))
+
+        lead = _lead(for_organisation)
+        assert "Rhine Institute" in lead
+        assert lead.replace("Rhine Institute", "") != _lead(for_person).replace(
+            "Ada Lindqvist", ""
+        )
+
+    def test_the_viewer_on_their_own_profile_is_addressed_not_named(
+        self, get_page, tab
+    ):
+        person = PersonFactory(name="Ada Lindqvist", is_active=True)
+
+        own, _ = get_page(_tab_url(person, tab), viewer=person)
+        visitor, _ = get_page(_tab_url(person, tab))
+
+        assert _lead(own)
+        assert "Ada Lindqvist" not in _lead(own)
+        assert _lead(own) != _lead(visitor)

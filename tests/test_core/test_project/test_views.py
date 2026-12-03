@@ -189,6 +189,25 @@ class TestProjectListing:
 
 
 @pytest.mark.django_db
+class TestProjectListingFilterPanel:
+    def test_the_status_filter_is_in_the_panel_not_the_toolbar(self, client):
+        response = client.get(reverse("project-list"))
+
+        panel = [field.name for field in response.context["panel_fields"]]
+        toolbar = [field["name"] for field in response.context["toolbar_fields"]]
+        assert "status" in panel
+        assert "status" not in toolbar
+
+
+@pytest.mark.django_db
+class TestProjectListingLead:
+    def test_the_portal_list_is_introduced(self, client):
+        response = client.get(reverse("project-list"))
+
+        assert response.context["view"].get_page_lead()
+
+
+@pytest.mark.django_db
 class TestListingOffersTheCreationLink:
     def test_a_signed_in_user_is_offered_the_link(self, client):
         # Within <main>: the navbar's own "Create new" widget carries the same href on

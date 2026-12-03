@@ -14,7 +14,7 @@ from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
-from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES, DESCRIPTION_TYPES
+from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DESCRIPTION_TYPES
 from fairdm.factories import (
     ContributionFactory,
     DatasetDescriptionFactory,
@@ -177,8 +177,6 @@ class TestDatasetListingFilters:
     # Narrowing by each filter is tested on the filterset in `test_filters.py`. This
     # checks that the listing applies every filter it offers.
     def test_every_offered_filter_is_applied_by_the_listing(self, client):
-        from fairdm.factories import DatasetDateFactory
-
         license_obj = License.objects.get(name="CC BY 4.0")
         project = ProjectFactory(visibility=Visibility.PUBLIC)
         dataset = DatasetFactory(
@@ -187,10 +185,6 @@ class TestDatasetListingFilters:
             project=project,
             visibility=Visibility.PUBLIC,
         )
-        DatasetDescriptionFactory(
-            related=dataset, type_id=f"{DESCRIPTION_TYPES}/abstract"
-        )
-        DatasetDateFactory(related=dataset, type_id=f"{DATE_TYPES}/available")
         other = DatasetFactory(
             name="Basalt Atlas",
             license=License.objects.get(name="CC0 1.0"),
@@ -202,8 +196,6 @@ class TestDatasetListingFilters:
             "o": "name",
             "license": license_obj.pk,
             "project": project.pk,
-            "description_type": f"{DESCRIPTION_TYPES}/abstract",
-            "date_type": f"{DATE_TYPES}/available",
             "image": "true",
         }
 
@@ -221,6 +213,25 @@ class TestDatasetListingFilters:
             assert dataset in entries, field_name
             if field_name not in ("o", "image"):
                 assert other not in entries, field_name
+
+
+@pytest.mark.django_db
+class TestDatasetListingFilterPanel:
+    def test_the_licence_filter_is_in_the_panel_not_the_toolbar(self, client):
+        response = client.get(reverse("dataset-list"))
+
+        panel = [field.name for field in response.context["panel_fields"]]
+        toolbar = [field["name"] for field in response.context["toolbar_fields"]]
+        assert "license" in panel
+        assert "license" not in toolbar
+
+
+@pytest.mark.django_db
+class TestDatasetListingLead:
+    def test_the_portal_list_is_introduced(self, client):
+        response = client.get(reverse("dataset-list"))
+
+        assert response.context["view"].get_page_lead()
 
 
 @pytest.mark.django_db

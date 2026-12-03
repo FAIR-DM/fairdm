@@ -71,7 +71,10 @@
   {% endblock landing.join %}
 {% endblock content %}
 
-{# A visitor who has not signed in has no use for the app's dock on this page. #}
+{# A visitor who has not signed in has no use for the app's sidebar or dock on this page. #}
+{% block app.sidebar %}
+{% endblock app.sidebar %}
+
 {% block app.dock %}
 {% endblock app.dock %}
 

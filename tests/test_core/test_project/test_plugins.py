@@ -1089,6 +1089,19 @@ class TestOverviewNotAvailableYet:
 
 
 @pytest.mark.django_db
+class TestDatasetsTabLead:
+    def test_it_introduces_the_projects_datasets_not_the_portals(self, client):
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+        tab = client.get(reverse("project:dataset-list", kwargs={"uuid": project.uuid}))
+        portal = client.get(reverse("dataset-list"))
+
+        lead = tab.context["view"].get_page_lead()
+
+        assert lead
+        assert lead != portal.context["view"].get_page_lead()
+
+
+@pytest.mark.django_db
 class TestDatasetsTabListsWhatTheViewerMaySee:
     """The tab agrees with the Overview's link and with the main dataset list."""
 

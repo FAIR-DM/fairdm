@@ -568,6 +568,10 @@ class DatasetList(PrivateRecordNotFoundMixin, Plugin, DatasetListView):
     page_title = _("Datasets")
     check = staticmethod(project_is_visible)
 
+    def get_page_lead(self):
+        """Say whose datasets these are. The project's name is already in the header above."""
+        return gettext("The datasets collected as part of this project.")
+
     def get_queryset(self, *args, **kwargs):
         """List the project's datasets the viewer may see, loaded for their cards."""
         datasets = Dataset.all_objects.filter(project=self.base_object)

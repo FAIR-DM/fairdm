@@ -7,12 +7,9 @@ from licensing.models import License
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.core.dataset.filters import DatasetFilter
-from fairdm.core.dataset.models import Dataset, DatasetDate, DatasetDescription
-from fairdm.core.project.models import ProjectDate
-from fairdm.core.vocabularies import DESCRIPTION_TYPES
+from fairdm.core.dataset.models import Dataset
 from fairdm.factories import (
     ContributionFactory,
-    DatasetDescriptionFactory,
     DatasetFactory,
     ProjectFactory,
     UserFactory,
@@ -83,47 +80,9 @@ class TestProjectFilter:
 
 
 @pytest.mark.django_db
-class TestCrossRelationshipFilters:
-    def test_filter_by_description_type(self):
-        matching = DatasetFactory(project=None)
-        DatasetDescriptionFactory(
-            related=matching, type_id=f"{DESCRIPTION_TYPES}/abstract"
-        )
-        other = DatasetFactory(project=None)
+class TestOfferedFilters:
+    def test_it_offers_no_description_type_or_date_type_filter(self):
+        offered = DatasetFilter().form.fields
 
-        filterset = DatasetFilter(
-            data={"description_type": f"{DESCRIPTION_TYPES}/abstract"},
-            queryset=Dataset.all_objects.all(),
-        )
-
-        assert filterset.is_valid()
-        assert matching in filterset.qs
-        assert other not in filterset.qs
-
-
-@pytest.mark.django_db
-class TestTypeFilterChoices:
-    def test_it_offers_the_collection_by_label_in_its_order(self):
-        concepts = DatasetDescription.get_type_concepts()
-
-        choices = list(DatasetFilter().form.fields["description_type"].choices)[1:]
-
-        assert concepts
-        assert choices == [(c.uri, c.display_label()) for c in concepts]
-
-    def test_a_value_outside_the_collection_is_refused(self):
-        filterset = DatasetFilter(
-            data={"description_type": "ABSTRACT"}, queryset=Dataset.all_objects.all()
-        )
-
-        assert filterset.form.has_error("description_type", code="invalid_choice")
-
-    def test_a_type_the_project_collection_holds_alone_is_not_offered(self):
-        dataset_types = {c.uri for c in DatasetDate.get_type_concepts()}
-        project_only = {c.uri for c in ProjectDate.get_type_concepts()} - dataset_types
-
-        field = DatasetFilter().form.fields["date_type"]
-        offered = {uri for uri, label in field.choices}
-
-        assert project_only
-        assert not project_only & offered
+        assert "description_type" not in offered
+        assert "date_type" not in offered

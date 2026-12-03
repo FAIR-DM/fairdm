@@ -52,6 +52,11 @@ class TestFairDMHomeView:
         assert response.status_code == 200
         assert "fairdm/landing.html" in [t.name for t in response.templates]
 
+    def test_a_visitor_gets_no_sidebar(self, client):
+        content = client.get(reverse("home")).content.decode()
+
+        assert "mvp-sidebar" not in content
+
     def test_a_signed_in_user_gets_the_dashboard(self, authenticated_client):
         response = authenticated_client.get(reverse("home"))
 
