@@ -200,7 +200,7 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPDeleteView`
 `````{py:class} FairDMTableView(**kwargs)
 :canonical: fairdm.views.base.FairDMTableView
 
-Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.integrations.django_tables.views.MVPTableView`
+Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp_tables.views.MVPTableView`
 
 ```{autodoc2-docstring} fairdm.views.base.FairDMTableView
 ```

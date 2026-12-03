@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`is_signed_in <fairdm.menus.is_signed_in>`
-  - ```{autodoc2-docstring} fairdm.menus.is_signed_in
-    :summary:
-    ```
 * - {py:obj}`reviews_requests <fairdm.menus.reviews_requests>`
   - ```{autodoc2-docstring} fairdm.menus.reviews_requests
     :summary:
@@ -26,13 +22,6 @@
 ````
 
 ### API
-
-````{py:function} is_signed_in(request, **kwargs)
-:canonical: fairdm.menus.is_signed_in
-
-```{autodoc2-docstring} fairdm.menus.is_signed_in
-```
-````
 
 ````{py:function} reviews_requests(request, **kwargs)
 :canonical: fairdm.menus.reviews_requests
