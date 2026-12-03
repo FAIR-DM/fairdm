@@ -1,0 +1,48 @@
+# {py:mod}`fairdm.core`
+
+```{py:module} fairdm.core
+```
+
+```{autodoc2-docstring} fairdm.core
+:allowtitles:
+```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.core.measurement
+fairdm.core.sample
+fairdm.core.dataset
+fairdm.core.project
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.core.models
+fairdm.core.utils
+fairdm.core.related_records
+fairdm.core.abstract
+fairdm.core.permissions
+fairdm.core.vocabularies
+fairdm.core.citation
+fairdm.core.formsets
+fairdm.core.admin
+fairdm.core.editing
+fairdm.core.managers
+fairdm.core.descriptions
+fairdm.core.plugins
+fairdm.core.filters
+fairdm.core.urls
+fairdm.core.forms
+fairdm.core.apps
+fairdm.core.choices
+fairdm.core.overview
+fairdm.core.image_utils
+```

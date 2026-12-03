@@ -1,0 +1,45 @@
+# {py:mod}`fairdm`
+
+```{py:module} fairdm
+```
+
+```{autodoc2-docstring} fairdm
+:allowtitles:
+```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.factories
+fairdm.registry
+fairdm.utils
+fairdm.core
+fairdm.templatetags
+fairdm.management
+fairdm.forms
+fairdm.api
+fairdm.db
+fairdm.views
+fairdm.contrib
+fairdm.backups
+fairdm.conf
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.models
+fairdm.config
+fairdm.permissions
+fairdm.menus
+fairdm.search
+fairdm.portal_roles
+fairdm.plugins
+fairdm.apps
+```

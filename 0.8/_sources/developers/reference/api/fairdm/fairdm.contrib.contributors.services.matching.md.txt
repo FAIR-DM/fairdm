@@ -1,0 +1,278 @@
+# {py:mod}`fairdm.contrib.contributors.services.matching`
+
+```{py:module} fairdm.contrib.contributors.services.matching
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Candidate <fairdm.contrib.contributors.services.matching.Candidate>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`find_duplicate_candidates <fairdm.contrib.contributors.services.matching.find_duplicate_candidates>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.find_duplicate_candidates
+    :summary:
+    ```
+* - {py:obj}`fold <fairdm.contrib.contributors.services.matching.fold>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.fold
+    :summary:
+    ```
+* - {py:obj}`name_parts <fairdm.contrib.contributors.services.matching.name_parts>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.name_parts
+    :summary:
+    ```
+* - {py:obj}`name_match <fairdm.contrib.contributors.services.matching.name_match>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.name_match
+    :summary:
+    ```
+* - {py:obj}`names_of <fairdm.contrib.contributors.services.matching.names_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.names_of
+    :summary:
+    ```
+* - {py:obj}`main_organization <fairdm.contrib.contributors.services.matching.main_organization>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.main_organization
+    :summary:
+    ```
+* - {py:obj}`organizations_of <fairdm.contrib.contributors.services.matching.organizations_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.organizations_of
+    :summary:
+    ```
+* - {py:obj}`candidates_for <fairdm.contrib.contributors.services.matching.candidates_for>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.candidates_for
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`EXACT <fairdm.contrib.contributors.services.matching.EXACT>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.EXACT
+    :summary:
+    ```
+* - {py:obj}`LOOSE <fairdm.contrib.contributors.services.matching.LOOSE>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.LOOSE
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} EXACT
+:canonical: fairdm.contrib.contributors.services.matching.EXACT
+:value: >
+   'exact'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.EXACT
+```
+
+````
+
+````{py:data} LOOSE
+:canonical: fairdm.contrib.contributors.services.matching.LOOSE
+:value: >
+   'loose'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.LOOSE
+```
+
+````
+
+````{py:function} find_duplicate_candidates(person: fairdm.contrib.contributors.models.Person, threshold: float = 0.85) -> list[dict]
+:canonical: fairdm.contrib.contributors.services.matching.find_duplicate_candidates
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.find_duplicate_candidates
+```
+````
+
+````{py:function} fold(text: str) -> str
+:canonical: fairdm.contrib.contributors.services.matching.fold
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.fold
+```
+````
+
+````{py:function} name_parts(name: str) -> tuple[str, str]
+:canonical: fairdm.contrib.contributors.services.matching.name_parts
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.name_parts
+```
+````
+
+````{py:function} name_match(mine: str, theirs: str) -> str | None
+:canonical: fairdm.contrib.contributors.services.matching.name_match
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.name_match
+```
+````
+
+````{py:function} names_of(person: fairdm.contrib.contributors.models.Person) -> list[str]
+:canonical: fairdm.contrib.contributors.services.matching.names_of
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.names_of
+```
+````
+
+`````{py:class} Candidate
+:canonical: fairdm.contrib.contributors.services.matching.Candidate
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate
+```
+
+````{py:attribute} ORCID
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.ORCID
+:type: typing.ClassVar[str]
+:value: >
+   'orcid'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.ORCID
+```
+
+````
+
+````{py:attribute} EMAIL
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.EMAIL
+:type: typing.ClassVar[str]
+:value: >
+   'email'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.EMAIL
+```
+
+````
+
+````{py:attribute} NAME
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.NAME
+:type: typing.ClassVar[str]
+:value: >
+   'name'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.NAME
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.profile
+:type: fairdm.contrib.contributors.models.Person
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.profile
+```
+
+````
+
+````{py:attribute} evidence
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.evidence
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.evidence
+```
+
+````
+
+````{py:attribute} match
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.match
+:type: str | None
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.match
+```
+
+````
+
+````{py:attribute} same_organization
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.same_organization
+:type: bool
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.same_organization
+```
+
+````
+
+````{py:attribute} organization
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.organization
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.organization
+```
+
+````
+
+````{py:property} strong
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.strong
+:type: bool
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.strong
+```
+
+````
+
+````{py:property} rank
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.rank
+:type: int
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.rank
+```
+
+````
+
+````{py:property} badges
+:canonical: fairdm.contrib.contributors.services.matching.Candidate.badges
+:type: list[tuple[str, str]]
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.Candidate.badges
+```
+
+````
+
+`````
+
+````{py:function} main_organization(profile: fairdm.contrib.contributors.models.Person) -> str
+:canonical: fairdm.contrib.contributors.services.matching.main_organization
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.main_organization
+```
+````
+
+````{py:function} organizations_of(profile: fairdm.contrib.contributors.models.Person) -> set
+:canonical: fairdm.contrib.contributors.services.matching.organizations_of
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.organizations_of
+```
+````
+
+````{py:function} candidates_for(person: fairdm.contrib.contributors.models.Person, exclude=()) -> list[fairdm.contrib.contributors.services.matching.Candidate]
+:canonical: fairdm.contrib.contributors.services.matching.candidates_for
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.matching.candidates_for
+```
+````

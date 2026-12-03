@@ -1,0 +1,28 @@
+# {py:mod}`fairdm.api`
+
+```{py:module} fairdm.api
+```
+
+```{autodoc2-docstring} fairdm.api
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.api.checks
+fairdm.api.throttling
+fairdm.api.permissions
+fairdm.api.schema
+fairdm.api.viewsets
+fairdm.api.pagination
+fairdm.api.settings
+fairdm.api.filters
+fairdm.api.urls
+fairdm.api.serializers
+fairdm.api.apps
+fairdm.api.router
+```

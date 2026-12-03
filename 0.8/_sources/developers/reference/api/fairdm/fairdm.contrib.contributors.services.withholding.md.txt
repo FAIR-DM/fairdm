@@ -1,0 +1,92 @@
+# {py:mod}`fairdm.contrib.contributors.services.withholding`
+
+```{py:module} fairdm.contrib.contributors.services.withholding
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Withholding <fairdm.contrib.contributors.services.withholding.Withholding>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.Withholding
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`WITHHELD_NAME <fairdm.contrib.contributors.services.withholding.WITHHELD_NAME>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.WITHHELD_NAME
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} WITHHELD_NAME
+:canonical: fairdm.contrib.contributors.services.withholding.WITHHELD_NAME
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.WITHHELD_NAME
+```
+
+````
+
+````{py:exception} WithholdingRefused()
+:canonical: fairdm.contrib.contributors.services.withholding.WithholdingRefused
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.WithholdingRefused
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.WithholdingRefused.__init__
+```
+
+````
+
+`````{py:class} Withholding(person: fairdm.contrib.contributors.models.Person)
+:canonical: fairdm.contrib.contributors.services.withholding.Withholding
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.Withholding
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.Withholding.__init__
+```
+
+````{py:method} withhold(by: fairdm.contrib.contributors.models.Person | None) -> fairdm.contrib.contributors.models.WithheldProfile
+:canonical: fairdm.contrib.contributors.services.withholding.Withholding.withhold
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.Withholding.withhold
+```
+
+````
+
+````{py:method} restore() -> fairdm.contrib.contributors.models.Person
+:canonical: fairdm.contrib.contributors.services.withholding.Withholding.restore
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.withholding.Withholding.restore
+```
+
+````
+
+`````

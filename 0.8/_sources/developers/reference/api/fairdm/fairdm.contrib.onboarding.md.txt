@@ -1,0 +1,34 @@
+# {py:mod}`fairdm.contrib.onboarding`
+
+```{py:module} fairdm.contrib.onboarding
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.onboarding.models
+fairdm.contrib.onboarding.review_forms
+fairdm.contrib.onboarding.menus
+fairdm.contrib.onboarding.invitations
+fairdm.contrib.onboarding.views
+fairdm.contrib.onboarding.admin
+fairdm.contrib.onboarding.picker
+fairdm.contrib.onboarding.signals
+fairdm.contrib.onboarding.organization_views
+fairdm.contrib.onboarding.review_views
+fairdm.contrib.onboarding.urls
+fairdm.contrib.onboarding.middleware
+fairdm.contrib.onboarding.forms
+fairdm.contrib.onboarding.reviewing
+fairdm.contrib.onboarding.steps
+fairdm.contrib.onboarding.apps
+fairdm.contrib.onboarding.joining
+fairdm.contrib.onboarding.organization_forms
+```
