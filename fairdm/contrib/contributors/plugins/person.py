@@ -30,10 +30,11 @@ class ContributorProjects(Plugin, ProjectListView):
         return super().get_page_title()
 
     def get_page_lead(self):
-        """Say whose projects these are, in the words that fit a person, an organisation or the viewer."""
+        """Say whose projects these are, to a visitor or to the person themselves."""
         if self.request.user == self.base_object:
             return gettext(
-                "The public projects you're credited on, as others see them on your profile."
+                "The public projects you're credited on, "
+                "as others see them on your profile."
             )
         if isinstance(self.base_object, Organization):
             return gettext("Public projects that %(name)s has contributed to.") % {
@@ -61,10 +62,11 @@ class ContributorDatasets(Plugin, DatasetListView):
         return super().get_page_title()
 
     def get_page_lead(self):
-        """Say whose datasets these are, in the words that fit a person, an organisation or the viewer."""
+        """Say whose datasets these are, to a visitor or to the person themselves."""
         if self.request.user == self.base_object:
             return gettext(
-                "The public datasets you're credited on, as others see them on your profile."
+                "The public datasets you're credited on, "
+                "as others see them on your profile."
             )
         if isinstance(self.base_object, Organization):
             return gettext("Public datasets that %(name)s has contributed to.") % {

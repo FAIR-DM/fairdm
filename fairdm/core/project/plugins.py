@@ -569,7 +569,7 @@ class DatasetList(PrivateRecordNotFoundMixin, Plugin, DatasetListView):
     check = staticmethod(project_is_visible)
 
     def get_page_lead(self):
-        """Say whose datasets these are. The project's name is already in the header above."""
+        """Say whose datasets these are. The project's name is in the header above."""
         return gettext("The datasets collected as part of this project.")
 
     def get_queryset(self, *args, **kwargs):

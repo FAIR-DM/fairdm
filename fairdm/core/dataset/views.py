@@ -56,13 +56,14 @@ class DatasetListView(FairDMListView):
     list_item_template = "dataset/dataset_card.html"
     grid = {"cols": 1, "gap": 4}
     toolbar_filters = ["q", "o"]
-    # One step narrower than a list's default, and the filters in a panel that slides in from the
-    # end at every width rather than a column beside the list on a wide screen.
+    # One step narrower than a list's default, and the filters in a panel that slides in
+    # from the end at every width rather than a column beside the list on a wide screen.
     page_width = PageWidth.MEDIUM
     filter_panel_attrs = {"position": "end", "breakpoint": False}
     page_class = "record-list"
     page_lead = _(
-        "Browse the datasets published in the portal. Open one to see what was collected, how, and by whom."
+        "Browse the datasets published in the portal. "
+        "Open one to see what was collected, how, and by whom."
     )
 
     def get_queryset(self) -> QuerySet[Dataset]:
