@@ -25,29 +25,11 @@
           crossorigin="anonymous"></script>
   <script type="text/javascript"
           src="{% url 'javascript-catalog' %}"></script>
-  {% comment %} temporary until spacing fixed in django-mvp {% endcomment %}
-  <style>
-    .mvp-header {
-      /* px-3 */
-      padding-inline: calc(var(--spacing) * 3);
-    }
-
-    .mvp-header>* {
-      padding: 0;
-    }
-  </style>
   <script src="{% static 'js/export-menu.js' %}" defer></script>
   <script src="{% static 'js/import.js' %}" defer></script>
   {{ plugin_media.css }}
   <script src="{% static 'django_tomselect/js/django-tomselect.min.js' %}"></script>
 {% endblock head %}
-
-{% block app.navbar.end %}
-  {# Both open the same search dialog: the field on a wide screen, the button on a narrow one. #}
-  <c-mvp.search.field />
-  <c-mvp.search.button />
-  <c-mvp.search.dialog />
-{% endblock app.navbar.end %}
 
 {% block app.header.tray %}
   {% if plugin_menu %}

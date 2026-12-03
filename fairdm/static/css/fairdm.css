@@ -489,6 +489,16 @@ button.record-tag:focus-visible {
   border-block-end: 3px solid var(--record);
 }
 
+/* A record's tabs scroll sideways with no scrollbar, as an overview's tabs do: swiped on a touch
+ * screen, scrolled with a trackpad or Shift and the wheel, and brought into view by Tab. */
+.record-tabs {
+  scrollbar-width: none;
+}
+
+.record-tabs::-webkit-scrollbar {
+  display: none;
+}
+
 /* A record's tabs: the active one is underlined in its type's colour, or the primary colour for a
  * record without one, rather than filled. */
 .record-tabs > li > a {

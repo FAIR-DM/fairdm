@@ -192,7 +192,14 @@ class TestDashboardOrganizations:
         )
 
         assert not panel.select("li.record-portal")
-        assert hrefs(panel) == [reverse("organization-list")]
+        assert reverse("organization-list") in hrefs(panel)
+
+    def test_the_panel_links_to_managing_an_organization(self, client):
+        panel = page_of(client, PersonFactory()).select_one(
+            '[data-card="organizations"]'
+        )
+
+        assert reverse("onboarding:organization-manage") in hrefs(panel)
 
 
 class TestDashboardTools:

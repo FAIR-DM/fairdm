@@ -27,7 +27,7 @@
 
 {% block page.content %}
   {% if record_state == "listed" %}
-    <c-mvp.addons.django-table :table="table" class="flex-1 min-h-0" />
+    <c-mvp-tables.django-table :table="table" class="flex-1 min-h-0" />
   {% else %}
     <div class="flex-1 flex items-center justify-center px-4">
         {% if kind == "sample" %}

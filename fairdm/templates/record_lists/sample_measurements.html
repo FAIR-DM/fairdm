@@ -11,7 +11,7 @@
         <span class="record-title record-measurement">{{ section.type.name }}</span>
         <span class="badge badge-ghost badge-sm">{{ section.type.count|intcomma }}</span>
       </h2>
-      <c-mvp.addons.django-table :table="section.table" label="{{ section.type.name }}" />
+      <c-mvp-tables.django-table :table="section.table" label="{{ section.type.name }}" />
       <c-mvp.page.list.footer :page_obj="section.table.page" param="{{ section.table.prefixed_page_field }}" size="sm" />
     </section>
   {% empty %}
