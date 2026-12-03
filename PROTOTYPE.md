@@ -13,12 +13,14 @@ All of this is resolve work: none of it gives anyone a new way to do something.
 | The dataset filters open in a panel from the right at every width | `fairdm/core/dataset/views.py` | `/datasets/`, press Filters |
 | The licence is a filter in the panel. The description type and date type filters are gone | `fairdm/core/dataset/filters.py` | `/datasets/` panel |
 | The dataset list is one step narrower (`PageWidth.MEDIUM`) | `fairdm/core/dataset/views.py` | `/datasets/` |
+| The project list takes the same toolbar, panel and width as the dataset list. Status moves into the panel | `fairdm/core/project/views.py`, `fairdm/static/css/fairdm.css` | `/projects/`, and a person's Projects tab |
 | A list at the top of the navigation draws no breadcrumb trail | `fairdm/views/base.py` | `/datasets/`, `/projects/`, `/people/`, `/organizations/` |
 | A record's active tab underline sits on the header's bottom line | `fairdm/static/css/fairdm.css` | any record page |
 
 ## The look
 
-- The one-row toolbar is a stylesheet rule scoped to `.dataset-list`. If other lists take it, it belongs in django-mvp's list toolbar.
+- The one-row toolbar is a stylesheet rule scoped to `.record-list`, the class both lists set. It belongs in django-mvp's list toolbar once the look is settled.
+- The lists inside a record (a person's projects and datasets, a project's datasets) inherit the same views, so they take the same layout.
 - The breadcrumb rule belongs in django-mvp: https://github.com/django-mvp/django-mvp/issues/804. Once that is released, fairdm's own rule in `FairDMListView.get_breadcrumbs()` goes.
 
 ## Faked or skipped
@@ -28,4 +30,5 @@ All of this is resolve work: none of it gives anyone a new way to do something.
 ## Sam's decisions
 
 - 2026-12-03: tables are left alone. Sam is reworking them in django-mvp-tables himself.
+- 2026-12-03: the dataset list's new layout is liked. Projects get the same, everywhere a project list appears.
 - 2026-12-03: which filters each list offers is a separate piece of work: https://github.com/FAIR-DM/fairdm/issues/828

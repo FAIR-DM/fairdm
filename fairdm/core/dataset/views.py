@@ -61,7 +61,7 @@ class DatasetListView(FairDMListView):
     # end at every width rather than a column beside the list on a wide screen.
     page_width = PageWidth.MEDIUM
     filter_panel_attrs = {"position": "end", "breakpoint": False}
-    page_class = "dataset-list"
+    page_class = "record-list"
 
     def get_queryset(self) -> QuerySet[Dataset]:
         """Load everything a card draws, so the query count does not grow with the page."""
