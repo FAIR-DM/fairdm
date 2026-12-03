@@ -7,6 +7,8 @@ from django.utils.translation import gettext_lazy as _
 
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.core.vocabularies import CONTACT_PERSON, CREATOR, PROJECT_MEMBER
+from mvp.views import PageWidth
+
 from fairdm.views import FairDMCreateView, FairDMListView
 
 from .filters import DatasetFilter
@@ -54,7 +56,12 @@ class DatasetListView(FairDMListView):
     page_icon = "dataset"
     list_item_template = "dataset/dataset_card.html"
     grid = {"cols": 1, "gap": 4}
-    toolbar_filters = ["q", "license"]
+    toolbar_filters = ["q", "o"]
+    # One step narrower than a list's default, and the filters in a panel that slides in from the
+    # end at every width rather than a column beside the list on a wide screen.
+    page_width = PageWidth.MEDIUM
+    filter_panel_attrs = {"position": "end", "breakpoint": False}
+    page_class = "dataset-list"
 
     def get_queryset(self) -> QuerySet[Dataset]:
         """Load everything a card draws, so the query count does not grow with the page."""

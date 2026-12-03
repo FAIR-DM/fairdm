@@ -499,6 +499,23 @@ button.record-tag:focus-visible {
   display: none;
 }
 
+/* A record's tabs end on the header's bottom line, so the active tab's underline sits on it. */
+.mvp-header-tray > .record-tabs {
+  padding-block-end: 0;
+}
+
+/* The dataset list's search, sort and filter button share one row at every width: the search takes
+ * what the two buttons leave. */
+.dataset-list .mvp-list-toolbar {
+  flex-wrap: nowrap;
+}
+
+.dataset-list .mvp-list-toolbar > form > div {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
 /* A record's tabs: the active one is underlined in its type's colour, or the primary colour for a
  * record without one, rather than filled. */
 .record-tabs > li > a {

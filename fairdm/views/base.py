@@ -131,6 +131,10 @@ class FairDMListView(MetadataMixin, MVPListView):
         from fairdm.contrib.plugins.base import record_kind
 
         trail = super().get_breadcrumbs()
+        # A page at the top of the site's navigation has no trail: its one step would only repeat
+        # the page's own title, and on a phone it costs a row.
+        if len(trail) == 1:
+            return []
         kind = record_kind(getattr(self, "model", None))
         if trail and kind:
             trail[0] = {**trail[0], "icon": kind}
