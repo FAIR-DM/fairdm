@@ -67,6 +67,14 @@ Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.core.project.vie
 
 ````
 
+````{py:method} get_page_lead()
+:canonical: fairdm.contrib.contributors.plugins.person.ContributorProjects.get_page_lead
+
+```{autodoc2-docstring} fairdm.contrib.contributors.plugins.person.ContributorProjects.get_page_lead
+```
+
+````
+
 `````
 
 `````{py:class} ContributorDatasets(**kwargs)
@@ -105,6 +113,14 @@ Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.core.dataset.vie
 :canonical: fairdm.contrib.contributors.plugins.person.ContributorDatasets.get_page_title
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.person.ContributorDatasets.get_page_title
+```
+
+````
+
+````{py:method} get_page_lead()
+:canonical: fairdm.contrib.contributors.plugins.person.ContributorDatasets.get_page_lead
+
+```{autodoc2-docstring} fairdm.contrib.contributors.plugins.person.ContributorDatasets.get_page_lead
 ```
 
 ````

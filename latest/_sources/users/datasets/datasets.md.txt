@@ -4,19 +4,17 @@ The Datasets screen lists the datasets in the portal as cards, with search, sort
 
 ## The toolbar
 
-The toolbar sits above the list and has these controls:
+A sentence under the title says what the list shows. The toolbar sits under it, on one row at every width, and has these controls:
 
 - **Search** matches the dataset's name, its portal ID, the values of its identifiers, the text of its descriptions and its keywords.
-- **License** keeps the datasets that carry the licences you choose.
 - **Sort** orders the list. The choices are Default order, Date created (newest first), Date created (oldest first), Recently Updated, Name A-Z and Name Z-A. Default order puts the most recently updated dataset first.
-- **Filters** opens a panel with the remaining filters.
+- **Filters** opens a panel from the side of the screen with the filters.
 
 The panel holds these filters:
 
+- **License** keeps the datasets that carry the licences you choose.
 - **Has image** keeps the datasets that have a cover image.
 - **Project** keeps the datasets that belong to the projects you choose. Everyone is offered the same public projects.
-- **Description Type** keeps the datasets that carry a description of the type you choose.
-- **Date Type** keeps the datasets that carry a date of the type you choose.
 
 Filters combine, so a dataset must match all of them. Under the toolbar a line gives the number of datasets that match and, when you have chosen a sort, the order the list is in.
 

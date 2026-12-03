@@ -67,26 +67,6 @@ Bases: {py:obj}`fairdm.core.filters.BaseListFilter`
 
 ````
 
-````{py:attribute} description_type
-:canonical: fairdm.core.dataset.filters.DatasetFilter.description_type
-:value: >
-   'ConceptTypeFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.dataset.filters.DatasetFilter.description_type
-```
-
-````
-
-````{py:attribute} date_type
-:canonical: fairdm.core.dataset.filters.DatasetFilter.date_type
-:value: >
-   'ConceptTypeFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.dataset.filters.DatasetFilter.date_type
-```
-
-````
-
 `````{py:class} Meta
 :canonical: fairdm.core.dataset.filters.DatasetFilter.Meta
 

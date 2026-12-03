@@ -4,16 +4,16 @@ The Projects screen lists the projects in the portal as cards, with search, sort
 
 ## The toolbar
 
-The toolbar sits above the list and has these controls:
+A sentence under the title says what the list shows. The toolbar sits under it, on one row at every width, and has these controls:
 
 - **Search** matches the project's name, its portal ID and the values of its identifiers.
-- **Status** keeps the projects at the stages you tick: Concept, Planning, In progress, Complete or Searching for collaborators.
 - **Sort** orders the list. The choices are Default order, Name (A-Z), Name (Z-A), Date created (oldest first) and Date created (newest first). Default order puts the most recently updated project first.
-- **Filters** opens a panel with the remaining filters.
+- **Filters** opens a panel from the side of the screen with the filters.
 - **Add** opens [Create a project](create-project.md). Only signed-in people see it.
 
 The panel holds these filters:
 
+- **Status** keeps the projects at the stages you tick: Concept, Planning, In progress, Complete or Searching for collaborators.
 - **Has image** keeps the projects that have a cover image.
 - **Owner** keeps the projects owned by the organizations you choose.
 - **Tag** keeps the projects carrying a tag.

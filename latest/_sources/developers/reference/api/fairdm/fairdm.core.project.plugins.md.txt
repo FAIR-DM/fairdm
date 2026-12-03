@@ -271,6 +271,14 @@ Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:o
 
 ````
 
+````{py:method} get_page_lead()
+:canonical: fairdm.core.project.plugins.DatasetList.get_page_lead
+
+```{autodoc2-docstring} fairdm.core.project.plugins.DatasetList.get_page_lead
+```
+
+````
+
 ````{py:method} get_queryset(*args, **kwargs)
 :canonical: fairdm.core.project.plugins.DatasetList.get_queryset
 

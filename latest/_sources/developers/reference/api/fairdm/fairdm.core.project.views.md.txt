@@ -84,9 +84,49 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 ````{py:attribute} toolbar_filters
 :canonical: fairdm.core.project.views.ProjectListView.toolbar_filters
 :value: >
-   ['q', 'status']
+   ['q', 'o']
 
 ```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.toolbar_filters
+```
+
+````
+
+````{py:attribute} page_width
+:canonical: fairdm.core.project.views.ProjectListView.page_width
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.page_width
+```
+
+````
+
+````{py:attribute} filter_panel_attrs
+:canonical: fairdm.core.project.views.ProjectListView.filter_panel_attrs
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.filter_panel_attrs
+```
+
+````
+
+````{py:attribute} page_class
+:canonical: fairdm.core.project.views.ProjectListView.page_class
+:value: >
+   'record-list'
+
+```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.page_class
+```
+
+````
+
+````{py:attribute} page_lead
+:canonical: fairdm.core.project.views.ProjectListView.page_lead
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.page_lead
 ```
 
 ````
