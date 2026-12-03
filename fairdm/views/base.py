@@ -123,14 +123,19 @@ class FairDMListView(MetadataMixin, MVPListView):
     grid = {"cols": 1, "gap": 2}
 
     def get_breadcrumbs(self):
-        """Lead a core record type's list with the type's icon.
+        """Draw no trail on a top-level list, and lead any other with its type's icon.
 
         Returns:
-            django-mvp's trail, its first step carrying the listed type's icon.
+            An empty list when django-mvp's trail is only the page's own step. Otherwise
+            that trail, its first step carrying the listed type's icon.
         """
         from fairdm.contrib.plugins.base import record_kind
 
         trail = super().get_breadcrumbs()
+        # A page at the top of the navigation has no trail: its one step would only
+        # repeat the page's own title, and on a phone it costs a row.
+        if len(trail) == 1:
+            return []
         kind = record_kind(getattr(self, "model", None))
         if trail and kind:
             trail[0] = {**trail[0], "icon": kind}

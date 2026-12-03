@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The dataset and project lists keep the search, the sort and the Filters button on one row, and every filter in a panel.** The panel opens from the side at every width, rather than standing beside the list on a wide screen. The licence filter and the project status filter move into it. Both lists are one step narrower (`PageWidth.MEDIUM`) and carry the `record-list` class. The lists inside a record, a contributor's Projects and Datasets tabs and a project's Datasets tab, take the same layout. See [Datasets](docs/users/datasets/datasets.md) and [Projects](docs/users/projects/projects.md).
+- **Every project and dataset list opens with a sentence saying what it shows there.** The portal's lists, a person's and an organization's Projects and Datasets tabs, and a project's Datasets tab each have their own, and on your own profile the sentence speaks to you. See [Your profile](docs/users/account/your-profile.md).
+- **A list at the top of the navigation draws no breadcrumb trail.** Its one step only repeated the page's title. `FairDMListView.get_breadcrumbs()` returns an empty list there.
+- **The landing page draws no sidebar for a visitor who is not signed in.** See [Home](docs/users/home.md).
+- **A record's active tab underline sits on the header's bottom line.**
+- Update django-mvp to 0.45.4 and django-mvp-layout to 0.4.1.
+
+### Removed
+
+- **The dataset list's Description Type and Date Type filters.** `DatasetFilter` no longer has `description_type` or `date_type`. `ConceptTypeFilter` is still available for a filter set of your own.
+
 ## [v0.8.0] - 2026-12-03
 
 ### Added

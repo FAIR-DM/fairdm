@@ -6,7 +6,7 @@ You reach it by opening the portal's address, or by selecting **Home** in the na
 
 ## The landing page
 
-The landing page is for visitors who have not signed in. It has no navigation bar, so the first thing on screen is the welcome section. Each section below the welcome section appears only when the portal has something to put in it, except where stated.
+The landing page is for visitors who have not signed in. It has no sidebar and no navigation bar, so the first thing on screen is the welcome section. Each section below the welcome section appears only when the portal has something to put in it, except where stated.
 
 ### Welcome
 

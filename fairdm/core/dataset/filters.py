@@ -5,13 +5,13 @@ from mvp.filters import SearchFilter, SortFilter
 
 from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
-from fairdm.core.filters import BaseListFilter, ConceptTypeFilter
+from fairdm.core.filters import BaseListFilter
 
-from .models import Dataset, DatasetDate, DatasetDescription
+from .models import Dataset
 
 
 class DatasetFilter(BaseListFilter):
-    """Filter for the dataset list, by licence, project, description type and date type.
+    """Filter for the dataset list, by licence and project.
 
     The project filter is a ``RecordMultipleFilter`` at public scope, so everyone is offered the
     same public projects. Ticking several keeps the datasets of any of them. All filters combine
@@ -28,8 +28,6 @@ class DatasetFilter(BaseListFilter):
         q: Match any word against the fields above.
         o: Order the list.
         project: Filter by the dataset's project.
-        description_type: Filter by the type of a description the dataset carries.
-        date_type: Filter by the type of a date the dataset carries.
 
     Example:
         ```python
@@ -64,22 +62,6 @@ class DatasetFilter(BaseListFilter):
         ProjectMultipleChoiceField,
         field_name="project",
         help_text=_("Filter by associated project"),
-    )
-
-    description_type = ConceptTypeFilter(
-        field_name="descriptions__type",
-        row_model=DatasetDescription,
-        label=_("Description Type"),
-        help_text=_("Keep the datasets with a description of this type"),
-        distinct=True,  # Prevent duplicate results from joins
-    )
-
-    date_type = ConceptTypeFilter(
-        field_name="dates__type",
-        row_model=DatasetDate,
-        label=_("Date Type"),
-        help_text=_("Keep the datasets with a date of this type"),
-        distinct=True,
     )
 
     class Meta:

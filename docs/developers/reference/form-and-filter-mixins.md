@@ -124,7 +124,7 @@ Module: `fairdm.core.measurement.filters`. The filter set for `Measurement` itse
 
 ### `ConceptTypeFilter`
 
-Module: `fairdm.core.filters`. A drop-down filter over the `type` of a typed row. Pass the row model as `row_model`, such as `DatasetDate`, and the path to the row's type as `field_name`, such as `dates__type`. It offers the concepts the row's collection holds, in the collection's order, each shown by name in the reading language. The value in the address is the concept's address. `DatasetFilter` uses it for `description_type` and `date_type`.
+Module: `fairdm.core.filters`. A drop-down filter over the `type` of a typed row. Pass the row model as `row_model`, such as `DatasetDate`, and the path to the row's type as `field_name`, such as `dates__type`. It offers the concepts the row's collection holds, in the collection's order, each shown by name in the reading language. The value in the address is the concept's address.
 
 ### `RecordTypeFilter`
 
