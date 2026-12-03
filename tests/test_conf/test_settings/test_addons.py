@@ -43,7 +43,13 @@ class TestSidebarFooterControls:
         sidebar = self.sidebar(client)
 
         assert sidebar is not None
-        assert sidebar.find(attrs={"data-toggle-theme": True}) is not None
+        assert sidebar.find(attrs={"data-theme-cycle": True}) is not None
+
+    def test_the_language_dialog_is_drawn_once(self, client):
+        response = client.get(reverse("project-list"))
+        soup = BeautifulSoup(response.content, "html.parser")
+
+        assert len(soup.find_all("dialog", id="languageModal")) == 1
 
 
 @pytest.mark.django_db

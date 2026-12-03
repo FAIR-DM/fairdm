@@ -60,7 +60,10 @@ MVP_CONFIG = {
         "sidebar": {"resizable": True},
         "navbar": {
             "end": ["mvp.actions.search"],
-            "actions": ["mvp.actions.theme-cycle", "mvp.actions.language-switcher-modal"],
+            "actions": [
+                "mvp.actions.theme-cycle",
+                "mvp.actions.language-switcher-modal",
+            ],
         },
     },
     # Installable as an app. The colour is the `fairdm` theme's header, and the images
