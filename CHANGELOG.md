@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.8.0] - 2026-12-03
+
 ### Added
 
 - **The review page keeps a readable width, and its answers part reads as designed.** The three parts stop at 56rem on a wide screen through the new `ob-stack--page` class. An answer's buttons read **Withhold their name**, **Keep as it is** and **Dealt with**, its answer in lower case, the day as `2 Dec` and the reason as **Didn't take part**, **Took part, wants no name shown** or **Something else**. See [Review requests](docs/users/community/review-requests.md).
