@@ -30,6 +30,10 @@ class ProjectListView(FairDMListView):
     page_width = PageWidth.MEDIUM
     filter_panel_attrs = {"position": "end", "breakpoint": False}
     page_class = "record-list"
+    page_lead = _(
+        "See what everyone in the portal is working on. Each project gathers the datasets collected "
+        "for one piece of research, and the people behind it."
+    )
     show_list_action = True
 
     def show_create_action(self, user):

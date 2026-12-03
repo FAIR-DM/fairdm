@@ -62,6 +62,9 @@ class DatasetListView(FairDMListView):
     page_width = PageWidth.MEDIUM
     filter_panel_attrs = {"position": "end", "breakpoint": False}
     page_class = "record-list"
+    page_lead = _(
+        "Browse the datasets published in the portal. Open one to see what was collected, how, and by whom."
+    )
 
     def get_queryset(self) -> QuerySet[Dataset]:
         """Load everything a card draws, so the query count does not grow with the page."""

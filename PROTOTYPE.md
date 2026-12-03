@@ -14,6 +14,7 @@ All of this is resolve work: none of it gives anyone a new way to do something.
 | The licence is a filter in the panel. The description type and date type filters are gone | `fairdm/core/dataset/filters.py` | `/datasets/` panel |
 | The dataset list is one step narrower (`PageWidth.MEDIUM`) | `fairdm/core/dataset/views.py` | `/datasets/` |
 | The project list takes the same toolbar, panel and width as the dataset list. Status moves into the panel | `fairdm/core/project/views.py`, `fairdm/static/css/fairdm.css` | `/projects/`, and a person's Projects tab |
+| Every project and dataset list has an introduction under its title that says what it shows in that place: the portal's lists, a person's or an organisation's tabs (worded for the viewer on their own profile), and a project's datasets | `fairdm/core/project/views.py`, `fairdm/core/dataset/views.py`, `fairdm/core/project/plugins.py`, `fairdm/contrib/contributors/plugins/person.py` | `/projects/`, `/datasets/`, a person's and an organisation's Projects and Datasets tabs, a project's Datasets tab |
 | A list at the top of the navigation draws no breadcrumb trail | `fairdm/views/base.py` | `/datasets/`, `/projects/`, `/people/`, `/organizations/` |
 | A record's active tab underline sits on the header's bottom line | `fairdm/static/css/fairdm.css` | any record page |
 
@@ -31,4 +32,5 @@ All of this is resolve work: none of it gives anyone a new way to do something.
 
 - 2026-12-03: tables are left alone. Sam is reworking them in django-mvp-tables himself.
 - 2026-12-03: the dataset list's new layout is liked. Projects get the same, everywhere a project list appears.
+- 2026-12-03: each project and dataset list gets one or two sentences of introduction, worded for where it appears.
 - 2026-12-03: which filters each list offers is a separate piece of work: https://github.com/FAIR-DM/fairdm/issues/828
