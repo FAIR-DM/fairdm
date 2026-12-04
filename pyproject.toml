@@ -53,7 +53,7 @@ dependencies = [
     'redis>=4.5.2,<9.0.0',
     'whitenoise (>=6.4.0,<7.0.0)',
     'dj-control-room[redis,cache,celery]>=1.8.1,<2',
-    'django-controlled-vocabularies (>=0.3.1,<0.4.0)',
+    'django-controlled-vocabularies (>=0.4.1,<0.5.0)',
     'shortuuid (>=1.0.13,<2.0.0)',
     'django-literature[ui] (>=0.4.0,<0.5.0)',
     'django-ordered-model (>=3.7.4,<4.0.0)',
@@ -93,7 +93,7 @@ dependencies = [
     "django-mvp-compliance (>=0.6.0,<0.7.0)",
     "django-mvp-community[activity] (>=0.1.4,<0.2.0)",
     "django-activity-stream (>=2.0,<3.0)",
-    "django-mvp-forms (>=0.11.0,<0.12)",
+    "django-mvp-forms (>=0.11.3,<0.12)",
     "django-object-preferences (>=0.3.1,<0.4.0)",
     # Imported directly (fairdm/contrib/collections/tables.py,
     # fairdm/contrib/contributors/models.py) and registered as a template
