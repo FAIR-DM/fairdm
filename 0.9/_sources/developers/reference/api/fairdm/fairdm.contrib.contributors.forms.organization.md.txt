@@ -1,0 +1,116 @@
+# {py:mod}`fairdm.contrib.contributors.forms.organization`
+
+```{py:module} fairdm.contrib.contributors.forms.organization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OrganizationProfileForm <fairdm.contrib.contributors.forms.organization.OrganizationProfileForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm
+    :summary:
+    ```
+````
+
+### API
+
+``````{py:class} OrganizationProfileForm(*args, **kwargs)
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm
+
+Bases: {py:obj}`fairdm.forms.ModelForm`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.__init__
+```
+
+````{py:attribute} country
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.country
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.country
+```
+
+````
+
+````{py:attribute} location
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.location
+:value: >
+   'LocationField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.location
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.model
+```
+
+````
+
+````{py:attribute} fields
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.fields
+:value: >
+   ['image', 'name', 'country', 'location', 'profile']
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.fields
+```
+
+````
+
+````{py:attribute} labels
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.labels
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.labels
+```
+
+````
+
+````{py:attribute} help_texts
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.help_texts
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.Meta.help_texts
+```
+
+````
+
+`````
+
+````{py:method} clean_location()
+:canonical: fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.clean_location
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.clean_location
+```
+
+````
+
+``````

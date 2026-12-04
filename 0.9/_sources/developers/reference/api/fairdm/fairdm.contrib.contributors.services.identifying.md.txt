@@ -1,0 +1,123 @@
+# {py:mod}`fairdm.contrib.contributors.services.identifying`
+
+```{py:module} fairdm.contrib.contributors.services.identifying
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Identifying <fairdm.contrib.contributors.services.identifying.Identifying>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Identifying(person)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.__init__
+```
+
+````{py:attribute} FORMATS
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.FORMATS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.FORMATS
+```
+
+````
+
+````{py:method} normalise(type_, value)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.normalise
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.normalise
+```
+
+````
+
+````{py:method} shown(type_, value)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.shown
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.shown
+```
+
+````
+
+````{py:method} holder_of(type_, value, exclude=None)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.holder_of
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.holder_of
+```
+
+````
+
+````{py:method} orcid_account()
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.orcid_account
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.orcid_account
+```
+
+````
+
+````{py:method} orcid()
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.orcid
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.orcid
+```
+
+````
+
+````{py:method} link_orcid(account)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.link_orcid
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.link_orcid
+```
+
+````
+
+````{py:method} other_identifiers()
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers
+```
+
+````
+
+````{py:method} save_other_identifiers(rows)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers
+```
+
+````
+
+````{py:method} unlink_orcid(account)
+:canonical: fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid
+```
+
+````
+
+`````

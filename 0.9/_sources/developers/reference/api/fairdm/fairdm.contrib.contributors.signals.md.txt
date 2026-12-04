@@ -1,0 +1,86 @@
+# {py:mod}`fairdm.contrib.contributors.signals`
+
+```{py:module} fairdm.contrib.contributors.signals
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`handle_email_confirmed <fairdm.contrib.contributors.signals.handle_email_confirmed>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
+    :summary:
+    ```
+* - {py:obj}`claim_verified_sign_up <fairdm.contrib.contributors.signals.claim_verified_sign_up>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.claim_verified_sign_up
+    :summary:
+    ```
+* - {py:obj}`link_orcid_on_connect <fairdm.contrib.contributors.signals.link_orcid_on_connect>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.link_orcid_on_connect
+    :summary:
+    ```
+* - {py:obj}`unlink_orcid_on_disconnect <fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`logger <fairdm.contrib.contributors.signals.logger>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.signals.logger
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} logger
+:canonical: fairdm.contrib.contributors.signals.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.logger
+```
+
+````
+
+````{py:function} handle_email_confirmed(sender, request=None, email_address=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.handle_email_confirmed
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.handle_email_confirmed
+```
+````
+
+````{py:function} claim_verified_sign_up(sender, request=None, user=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.claim_verified_sign_up
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.claim_verified_sign_up
+```
+````
+
+````{py:function} link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.link_orcid_on_connect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.link_orcid_on_connect
+```
+````
+
+````{py:function} unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwargs)
+:canonical: fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
+
+```{autodoc2-docstring} fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect
+```
+````

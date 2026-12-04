@@ -1,0 +1,126 @@
+# {py:mod}`fairdm.contrib.contributors.services.affiliating`
+
+```{py:module} fairdm.contrib.contributors.services.affiliating
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Affiliating <fairdm.contrib.contributors.services.affiliating.Affiliating>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating
+    :summary:
+    ```
+````
+
+### API
+
+````{py:exception} AffiliationRefused()
+:canonical: fairdm.contrib.contributors.services.affiliating.AffiliationRefused
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.AffiliationRefused
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.AffiliationRefused.__init__
+```
+
+````
+
+`````{py:class} Affiliating(person)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.__init__
+```
+
+````{py:method} has_confirmed_email_at(organization)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at
+```
+
+````
+
+````{py:method} confirmed_email_at(organization)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at
+```
+
+````
+
+````{py:method} create_organization(name, kind, city, *, parent=None, website='', profile='', department='', start='', end='', primary=False)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization
+```
+
+````
+
+````{py:method} affiliate(organization, *, department, start, end, primary)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate
+```
+
+````
+
+````{py:method} end(affiliation)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.end
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.end
+```
+
+````
+
+````{py:method} remove(affiliation)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.remove
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.remove
+```
+
+````
+
+````{py:method} make_primary(affiliation)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary
+```
+
+````
+
+````{py:method} require_theirs(affiliation)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs
+```
+
+````
+
+````{py:method} require_changeable(affiliation, action)
+:canonical: fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable
+```
+
+````
+
+`````

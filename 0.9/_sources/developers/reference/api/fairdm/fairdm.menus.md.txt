@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.menus`
+
+```{py:module} fairdm.menus
+```
+
+```{autodoc2-docstring} fairdm.menus
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`reviews_requests <fairdm.menus.reviews_requests>`
+  - ```{autodoc2-docstring} fairdm.menus.reviews_requests
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} reviews_requests(request, **kwargs)
+:canonical: fairdm.menus.reviews_requests
+
+```{autodoc2-docstring} fairdm.menus.reviews_requests
+```
+````
