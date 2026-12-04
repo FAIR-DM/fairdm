@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.9.0] - 2026-12-04
+
 ### Changed
 
 - **FairDM requires django-controlled-vocabularies 0.4.1 or a later 0.4 release.** The release lets one concept field take concepts from several vocabularies, keeps fetched vocabularies between `sync_vocabularies` runs, and no longer marks a concept widget's select `required` in the browser.
