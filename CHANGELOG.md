@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The landing page draws no sidebar for a visitor who is not signed in.** See [Home](docs/users/home.md).
 - **A record's active tab underline sits on the header's bottom line.**
 - Update django-mvp to 0.45.4 and django-mvp-layout to 0.4.1.
+- Update fairdm-docs to 0.0.2 and sphinx-daisyui to 0.3.0.
 
 ### Removed
 
