@@ -12,7 +12,7 @@
 <meta name="description" content="This page is for maintainers who change the view classes in fairdm/views/base.py. How a portal developer uses those classes is in Base views, and why they are layered is in How FairDM views are lay..." />
 
     <title>Changing the base views &#8212; fairdm 0.8.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=aedd34d4" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <script src="../_static/documentation_options.js?v=3219a462"></script>
@@ -245,8 +245,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          
-  <section id="changing-the-base-views">
+          <section id="changing-the-base-views">
 <h1>Changing the base views<a class="headerlink" aria-label="Link to this heading: Changing the base views" href="#changing-the-base-views" title="Link to this heading">¶</a></h1>
 <p>This page is for maintainers who change the view classes in <code class="docutils literal notranslate"><span class="pre">fairdm/views/base.py</span></code>. How a portal developer uses those classes is in <a class="reference internal" href="../developers/reference/base-views.html"><span class="std std-doc">Base views</span></a>, and why they are layered is in <a class="reference internal" href="../developers/explanation/how-fairdm-views-are-layered.html"><span class="std std-doc">How FairDM views are layered</span></a>.</p>
 <section id="keep-the-layer-thin">
@@ -269,7 +268,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">tests/test_views/test_base.py</span></code> holds a concrete subclass of each of the seven classes and checks that it answers, that <code class="docutils literal notranslate"><span class="pre">meta</span></code> is in the context, and that the context carries the object or form the view promises. <code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code> has a separate test for its default page size. Add a test there for each new behaviour.</p>
 </section>
 </section>
-
 
         </article>
         
@@ -303,7 +301,7 @@ commentsRunWhenDOMLoaded(addUtterances);
       <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
         <div class="flex flex-col gap-1"></div>
-        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.2.0.</p></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
       </div>
     </footer>
   </div>

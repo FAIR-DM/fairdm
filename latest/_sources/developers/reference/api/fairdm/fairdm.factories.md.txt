@@ -13,8 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.factories.contributors
 fairdm.factories.core
-fairdm.factories.onboarding
 fairdm.factories.utils
+fairdm.factories.contributors
+fairdm.factories.onboarding
 ```

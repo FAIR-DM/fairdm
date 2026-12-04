@@ -8,11 +8,11 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="changelog.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: The datase..." />
-<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: The datase..." />
+<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: FairDM req..." />
+<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: FairDM req..." />
 
     <title>Changelog &#8212; fairdm 0.8.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=aedd34d4" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=ecf1b168" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <script src="_static/documentation_options.js?v=3219a462"></script>
@@ -358,8 +358,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          
-  <section id="changelog">
+          <section id="changelog">
 <h1>Changelog<a class="headerlink" aria-label="Link to this heading: Changelog" href="#changelog" title="Link to this heading">¶</a></h1>
 <p>All notable changes to the FairDM project will be documented in this file.</p>
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
@@ -369,12 +368,15 @@ and this project adheres to <a class="reference external" href="https://semver.o
 <section id="changed">
 <h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>FairDM requires django-controlled-vocabularies 0.4.1 or a later 0.4 release.</strong> The release lets one concept field take concepts from several vocabularies, keeps fetched vocabularies between <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs, and no longer marks a concept widget’s select <code class="docutils literal notranslate"><span class="pre">required</span></code> in the browser.</p></li>
+<li><p><strong>FairDM requires django-mvp-forms 0.11.3 or a later 0.11 release.</strong> The release renders a controlled vocabulary’s concept fields with the vocabulary package’s own form widgets and adds country controls.</p></li>
 <li><p><strong>The dataset and project lists keep the search, the sort and the Filters button on one row, and every filter in a panel.</strong> The panel opens from the side at every width, rather than standing beside the list on a wide screen. The licence filter and the project status filter move into it. Both lists are one step narrower (<code class="docutils literal notranslate"><span class="pre">PageWidth.MEDIUM</span></code>) and carry the <code class="docutils literal notranslate"><span class="pre">record-list</span></code> class. The lists inside a record, a contributor’s Projects and Datasets tabs and a project’s Datasets tab, take the same layout. See <a class="reference internal" href="users/datasets/datasets.html"><span class="std std-doc">Datasets</span></a> and <a class="reference internal" href="users/projects/projects.html"><span class="std std-doc">Projects</span></a>.</p></li>
 <li><p><strong>Every project and dataset list opens with a sentence saying what it shows there.</strong> The portal’s lists, a person’s and an organization’s Projects and Datasets tabs, and a project’s Datasets tab each have their own, and on your own profile the sentence speaks to you. See <a class="reference internal" href="users/account/your-profile.html"><span class="std std-doc">Your profile</span></a>.</p></li>
 <li><p><strong>A list at the top of the navigation draws no breadcrumb trail.</strong> Its one step only repeated the page’s title. <code class="docutils literal notranslate"><span class="pre">FairDMListView.get_breadcrumbs()</span></code> returns an empty list there.</p></li>
 <li><p><strong>The landing page draws no sidebar for a visitor who is not signed in.</strong> See <a class="reference internal" href="users/home.html"><span class="std std-doc">Home</span></a>.</p></li>
 <li><p><strong>A record’s active tab underline sits on the header’s bottom line.</strong></p></li>
 <li><p>Update django-mvp to 0.45.4 and django-mvp-layout to 0.4.1.</p></li>
+<li><p>Update fairdm-docs to 0.0.2 and sphinx-daisyui to 0.3.0.</p></li>
 </ul>
 </section>
 <section id="removed">
@@ -1007,7 +1009,7 @@ published vocabulary.</strong> FairDM’s description, date and identifier types
 sample statuses are the concepts of the vocabularies in
 <a class="reference external" href="https://github.com/FAIR-DM/fairdm-vocabularies">FAIR-DM/fairdm-vocabularies</a>, each at an
 address under <code class="docutils literal notranslate"><span class="pre">https://w3id.org/fairdm/vocabularies/</span></code>, and are held through
-<a class="reference external" href="https://pypi.org/project/django-controlled-vocabularies/">django-controlled-vocabularies</a> 0.3.1
+<a class="reference external" href="https://pypi.org/project/django-controlled-vocabularies/">django-controlled-vocabularies</a> 0.4.1
 from PyPI. <code class="docutils literal notranslate"><span class="pre">Sample.status</span></code>, the <code class="docutils literal notranslate"><span class="pre">type</span></code> of every description, date and identifier row, and
 <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier.type</span></code> are <code class="docutils literal notranslate"><span class="pre">ConceptField</span></code>s limited to their record type’s collection, and
 <code class="docutils literal notranslate"><span class="pre">Contribution.roles</span></code> and the <code class="docutils literal notranslate"><span class="pre">keywords</span></code> of projects, datasets, samples, measurements and the
@@ -3313,7 +3315,6 @@ whose contents this feature does not define; existing data is cleared in the mig
 </section>
 </section>
 
-
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
@@ -3476,7 +3477,7 @@ whose contents this feature does not define; existing data is cleared in the mig
       <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
         <div class="flex flex-col gap-1"></div>
-        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.2.0.</p></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
       </div>
     </footer>
   </div>
