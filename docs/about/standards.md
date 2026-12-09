@@ -52,7 +52,9 @@ section says what the standard is and what a portal does with it.
 - What a controlled vocabulary is and why shared terms make data comparable.
 - The vocabularies a portal uses: description, date and identifier types, contributor roles,
   sample status.
-- Each term has a persistent web address.
+- The vocabularies are published as SKOS, and every term a record stores is the term's
+  persistent web address, so anyone reading the data can look the term up.
+- New terms reach a portal by importing the vocabulary again, with no new release of FairDM.
 - Free keywords alongside vocabulary keywords.
 
 ## Licences
