@@ -34,9 +34,7 @@ measurement types, with the fields, units and validation its field needs. Each t
 core. A rock sample is still a sample, with everything a sample has, plus the fields that make it
 a rock sample. The database keeps the shared fields in one common table and each type's own
 fields beside it. A query for samples returns every sample in the portal, whatever its type,
-and a query for rock samples returns only those, with all their fields.
-
-This is the balance the FAIR principles ask for when they say that data should meet the
+and a query for rock samples returns only those, with all their fields. This is the balance the FAIR principles ask for when they say that data should meet the
 standards of its own community {cite:p}`wilkinson2016fair`, without giving up the common
 structure that lets tools work across communities. The core makes portals interoperable. The
 community's own types make the data meaningful.
