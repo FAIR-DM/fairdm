@@ -6,6 +6,7 @@ Applied after the settings modules load when ``DJANGO_ENV=development``.
 import importlib.util
 
 env = globals()["env"]
+BASE_DIR = globals()["BASE_DIR"]
 
 INSTALLED_APPS = globals().get("INSTALLED_APPS", [])
 MIDDLEWARE = globals().get("MIDDLEWARE", [])
@@ -80,12 +81,17 @@ SECURE_HSTS_SECONDS = 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
 
+# Media and backups stay on the local disk, whatever the S3_* variables say.
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+    "dbbackup": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"location": env("BACKUP_DIR") or str(BASE_DIR / "backups")},
     },
 }
 

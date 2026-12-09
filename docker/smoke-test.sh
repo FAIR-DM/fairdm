@@ -74,6 +74,7 @@ fail() {
 }
 
 # Everything a portal container reads from its environment. The guide lists the same variables.
+# No check uploads a file, so the bucket is never reached and needs no S3 service.
 portal_env() {
     local secret_key
     secret_key=$(head -c 48 /dev/urandom | od -An -tx1 | tr -d ' \n')
@@ -85,7 +86,10 @@ portal_env() {
         "POSTGRES_DB=$db_name" \
         "POSTGRES_USER=$db_user" \
         "POSTGRES_PASSWORD=$db_password" \
-        "REDIS_URL=$redis_url"
+        "REDIS_URL=$redis_url" \
+        "S3_BUCKET_NAME=smoke-portal" \
+        "S3_ACCESS_KEY_ID=smoke-access-key" \
+        "S3_SECRET_ACCESS_KEY=smoke-secret-key"
 }
 
 # start_portal NAME [-e VAR=value ...] [-- COMMAND...]: start a detached portal container and

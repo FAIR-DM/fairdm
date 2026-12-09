@@ -270,6 +270,44 @@ def check_backup_key_usable(app_configs, **kwargs):
     ]
 
 
+#: The storages FairDM configures for files: uploaded media and backups.
+FILE_STORAGE_ALIASES = ("default", "dbbackup")
+
+
+@register(Tags.files, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+def check_s3_bucket_named(app_configs, **kwargs):
+    """Report fairdm.E702 when a file storage is on S3 and names no bucket."""
+    from django.utils.module_loading import import_string
+    from storages.backends.s3 import S3Storage
+
+    unnamed = []
+    for alias in FILE_STORAGE_ALIASES:
+        storage = settings.STORAGES.get(alias, {})
+        backend = storage.get("BACKEND", "")
+        if not (backend and issubclass(import_string(backend), S3Storage)):
+            continue
+        # An option given, even an empty one, replaces the setting in django-storages.
+        options = storage.get("OPTIONS", {})
+        bucket = options.get(
+            "bucket_name", getattr(settings, "AWS_STORAGE_BUCKET_NAME", "")
+        )
+        if not bucket:
+            unnamed.append(f"STORAGES['{alias}']")
+    if not unnamed:
+        return []
+    return [
+        Error(
+            f"{' and '.join(unnamed)} store files on S3, but no bucket is named.",
+            hint=(
+                "Set S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY, and "
+                "S3_ENDPOINT_URL for a provider other than AWS. To keep files elsewhere, "
+                "assign STORAGES in the portal's settings."
+            ),
+            id="fairdm.E702",
+        )
+    ]
+
+
 @register(Tags.security)
 def check_backup_storage_is_remote(app_configs, **kwargs):
     """Report fairdm.W700 when production keeps backups on the local disk."""
@@ -289,8 +327,8 @@ def check_backup_storage_is_remote(app_configs, **kwargs):
         CheckWarning(
             "Backups are written to the local disk, so they are lost with the server.",
             hint=(
-                "Put the media on S3 so backups go to the bucket, or point "
-                "STORAGES['dbbackup'] at storage that is off the server."
+                "Remove the portal's own STORAGES['dbbackup'] so backups go to the S3 "
+                "bucket, or point it at storage that is off the server."
             ),
             id="fairdm.W700",
         )

@@ -6,17 +6,19 @@ import pytest
 
 
 class TestStaticMedia:
-    def test_local_filesystem_storage_when_s3_unconfigured(
+    def test_production_keeps_media_and_backups_on_s3_when_s3_is_unconfigured(
         self, isolated_env, settings_module
     ):
         os.environ["DJANGO_ENV"] = "qa"
 
         module = settings_module()
 
-        assert (
-            module.STORAGES["default"]["BACKEND"]
-            == "django.core.files.storage.FileSystemStorage"
-        )
+        assert {
+            alias: module.STORAGES[alias]["BACKEND"] for alias in ("default", "dbbackup")
+        } == {
+            "default": "storages.backends.s3boto3.S3Boto3Storage",
+            "dbbackup": "storages.backends.s3boto3.S3Boto3Storage",
+        }
 
     def test_s3_storage_when_s3_vars_configured(self, isolated_env, settings_module):
         os.environ["DJANGO_ENV"] = "qa"
@@ -35,30 +37,26 @@ class TestStaticMedia:
         assert module.AWS_S3_REGION_NAME == "eu-west-1"
 
 
-class TestBackupStorage:
-    def test_local_media_backs_up_to_a_filesystem_storage_at_backup_dir(
-        self, isolated_env, settings_module, monkeypatch
+class TestS3Endpoint:
+    def test_s3_endpoint_url_points_storage_at_that_provider(
+        self, isolated_env, settings_module
     ):
         os.environ["DJANGO_ENV"] = "qa"
-        monkeypatch.setenv("BACKUP_DIR", "/var/lib/fairdm/backups")
+        os.environ["S3_ENDPOINT_URL"] = "http://seaweedfs:8333"
 
         module = settings_module()
 
-        assert module.STORAGES["dbbackup"] == {
-            "BACKEND": "django.core.files.storage.FileSystemStorage",
-            "OPTIONS": {"location": "/var/lib/fairdm/backups"},
-        }
+        assert module.AWS_S3_ENDPOINT_URL == "http://seaweedfs:8333"
 
-    def test_backup_dir_defaults_to_a_directory_beside_the_project(
-        self, isolated_env, settings_module, monkeypatch
+    def test_an_unset_endpoint_leaves_boto3_to_choose_the_aws_endpoint(
+        self, isolated_env, settings_module
     ):
         os.environ["DJANGO_ENV"] = "qa"
-        monkeypatch.delenv("BACKUP_DIR", raising=False)
+        os.environ["S3_ENDPOINT_URL"] = ""
 
         module = settings_module()
 
-        location = module.STORAGES["dbbackup"]["OPTIONS"]["location"]
-        assert location == str(module.BASE_DIR / "backups")
+        assert module.AWS_S3_ENDPOINT_URL is None
 
 
 class TestBackupStorageOnS3:
