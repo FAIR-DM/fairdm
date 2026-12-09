@@ -52,7 +52,35 @@ html_theme_options.update(
 )
 
 exclude_patterns = [*exclude_patterns, "agents/**"]
-extensions = [*extensions, 'sphinxcontrib.mermaid']
+extensions = [*extensions, 'sphinxcontrib.mermaid', 'sphinxcontrib.bibtex']
+
+# The About pages cite their sources author-year in round brackets, as a paper does, with a
+# reference list at the end of each page.
+import dataclasses  # noqa: E402
+
+import sphinxcontrib.bibtex.plugin  # noqa: E402
+from sphinxcontrib.bibtex.style.referencing import BracketStyle  # noqa: E402
+from sphinxcontrib.bibtex.style.referencing.author_year import AuthorYearReferenceStyle  # noqa: E402
+
+def _round_brackets() -> BracketStyle:
+    return BracketStyle(left="(", right=")")
+
+
+@dataclasses.dataclass
+class _RoundAuthorYearStyle(AuthorYearReferenceStyle):
+    bracket_parenthetical: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_textual: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_author: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_label: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_year: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+
+
+sphinxcontrib.bibtex.plugin.register_plugin(
+    "sphinxcontrib.bibtex.style.referencing", "author_year_round", _RoundAuthorYearStyle
+)
+bibtex_bibfiles = ["refs.bib"]
+bibtex_reference_style = "author_year_round"
+bibtex_default_style = "plain"
 
 # The API reference is large and slows every rebuild. A build with DOCS_SKIP_API=1,
 # such as the live-reload server, leaves it out. Every other build includes it.

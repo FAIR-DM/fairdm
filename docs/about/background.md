@@ -1,154 +1,306 @@
 # Background
 
-The background to the problem FairDM addresses, written like the background section of a
-paper. It is about research data, not about the project's history. Every claim is cited.
+Every field of research produces data, and much of it is lost or unusable within a few years of
+the work that produced it. The FAIR principles describe what good research data looks like. The
+harder question for most research communities is where their data can live so that it meets
+them.
 
 ## Why research data is shared
 
 ### Reproducibility and reuse
 
-- Shared data lets others check results and build on them.
-- Reuse of existing data instead of collecting it again.
-- *Sources to check:* Baker 2016 (Nature survey on reproducibility); Tenopir et al. 2011 (data
-  sharing practices and perceptions).
+Data is the evidence behind a result. When others can examine it, they can check how a
+conclusion was reached and ask new questions without collecting the same data again. When they
+can't, the result has to be taken on trust. In a survey of 1,576 researchers, more than 70% said
+they had tried and failed to reproduce another scientist's experiment
+{cite:p}`baker2016reproducibility`.
+
+Researchers are broadly willing to share. In a survey of 1,329 scientists, respondents said they
+would share their data if certain conditions were met, such as formal citation. Many still didn't
+make it available, giving reasons such as a lack of time and funding. Most were satisfied with
+how they collected and analysed their data in the short term, but not with how it was preserved
+in the long term {cite:p}`tenopir2011sharing`.
+
+Sharing isn't an end in itself. Its benefits only arrive when someone actually reuses the data,
+and whether they can depends on how the data was collected, described and formatted when it was
+released {cite:p}`pasquetto2017reuse`.
 
 ### Data that disappears
 
-- Data held by individual researchers is lost as articles age.
-- Data "available on request" often isn't.
-- *Sources to check:* Vines et al. 2014; Tedersoo et al. 2021.
+Data kept only by the people who produced it doesn't last. When Vines and colleagues requested
+the data behind 516 articles published between 2 and 22 years earlier, the odds that a dataset
+still existed fell by 17% for every year since publication. The odds of finding a working email
+address for its authors fell by 7% a year. They concluded that individual researchers can't
+reliably preserve research data over the long term {cite:p}`vines2014availability`.
 
-### What funders and institutions now require
+A promise that data is "available on request" does little to change this. In a study of 875
+articles in *Nature* and *Science*, the key data behind an article was fully available for 54%
+of them before the authors were contacted, ranging from 33% to 83% across nine disciplines. The
+authors concluded that availability on request is inefficient and that journals shouldn't accept
+it {cite:p}`tedersoo2021sharing`.
 
-- Funders expect data management and sharing as a condition of funding.
-- *Sources to check:* DFG Guidelines for Safeguarding Good Research Practice (2019); Horizon
-  Europe open science requirements; NIH Data Management and Sharing Policy (2023).
+Archiving data isn't enough on its own either. Of 100 datasets in ecology and evolution, archived
+under journal policies that required it, 56% were incomplete. And 64% were archived in a way
+that partly or entirely prevented reuse {cite:p}`roche2015archiving`. Data has to be shared in a
+form that others can understand and work with.
+
+### What funders expect
+
+Funders now treat data management as part of the research itself. The guidelines for good
+research practice of the German Research Foundation (DFG) ask researchers to make the research
+data behind a publication available, wherever possible, in recognised archives and repositories
+in accordance with the FAIR principles {cite:p}`dfg2019code`. In the United States, the National
+Institutes of Health requires a data management and sharing plan for the research it funds that
+generates scientific data {cite:p}`nih2020dms`. A European Commission expert group set out an
+action plan for making FAIR data a reality across European research
+{cite:p}`ec2018turningfair`.
 
 ## The FAIR principles
 
 ### Where they came from
 
-- Earlier statements on open access and access to research data: the Berlin Declaration (2003),
-  the OECD principles on access to research data from public funding (2007), the Joint
-  Declaration of Data Citation Principles (2014).
-- The Lorentz workshop and the FAIR principles paper.
-- *Sources to check:* Wilkinson et al. 2016; the primary documents above, each dated from the
-  original.
+The idea that publicly funded research should be openly available is older than FAIR. The Berlin
+Declaration of 2003 called for open access to knowledge in the sciences and humanities,
+including original research results and raw data {cite:p}`berlin2003declaration`. In 2007 the
+OECD published principles for access to research data from public funding
+{cite:p}`oecd2007principles`. In 2014 the Joint Declaration of Data Citation Principles asked
+that data be treated as a citable product of research, cited with the same importance as a
+publication {cite:p}`datacitation2014`.
+
+The FAIR principles came out of a workshop in Leiden in 2014 called "Jointly Designing a Data
+Fairport". A working group from the FORCE11 community refined the draft, and the principles were
+published in 2016 {cite:p}`wilkinson2016fair`.
 
 ### What they ask
 
-- Findable, Accessible, Interoperable, Reusable, and the sub-principles under each.
-- A table or short list. Quoted wording from the original paper where it matters.
+There are fifteen principles, grouped under four headings {cite:p}`wilkinson2016fair`.
+
+| | Principle |
+|---|---|
+| **Findable** | |
+| F1 | (Meta)data are assigned a globally unique and persistent identifier |
+| F2 | Data are described with rich metadata |
+| F3 | Metadata clearly and explicitly include the identifier of the data they describe |
+| F4 | (Meta)data are registered or indexed in a searchable resource |
+| **Accessible** | |
+| A1 | (Meta)data are retrievable by their identifier using a standardized communications protocol |
+| A1.1 | The protocol is open, free, and universally implementable |
+| A1.2 | The protocol allows for an authentication and authorization procedure, where necessary |
+| A2 | Metadata are accessible, even when the data are no longer available |
+| **Interoperable** | |
+| I1 | (Meta)data use a formal, accessible, shared, and broadly applicable language for knowledge representation |
+| I2 | (Meta)data use vocabularies that follow FAIR principles |
+| I3 | (Meta)data include qualified references to other (meta)data |
+| **Reusable** | |
+| R1 | (Meta)data are richly described with a plurality of accurate and relevant attributes |
+| R1.1 | (Meta)data are released with a clear and accessible data usage license |
+| R1.2 | (Meta)data are associated with detailed provenance |
+| R1.3 | (Meta)data meet domain-relevant community standards |
+
+The principles describe qualities, not technologies. They don't name a format, a database or a
+repository, and they leave each community to decide how to meet them. Two of them lead
+straight to the question this page is about. I2 asks for shared vocabularies, and R1.3 asks that
+data meet the standards of its own research community. Both assume a community that has agreed
+what its data should look like.
 
 ### Machines as readers
 
-- What sets FAIR apart: data and metadata a machine can find and act on without a person.
-- Why that matters as the volume of data grows.
+What sets FAIR apart from earlier statements is its attention to machines. Wilkinson and
+colleagues argue that people can't work at the scale, scope and speed that today's data
+demands, so they increasingly rely on software to find and combine data for them. They call data
+machine-actionable when software meeting it for the first time can tell what kind of object it
+is, whether it is useful and usable for the task at hand, and then act on it
+{cite:p}`wilkinson2016fair`.
+
+A spreadsheet with free-text column headings is easy for a colleague to read and close to
+opaque for software. Data becomes machine-actionable when its structure, its units and its terms
+are declared rather than implied.
 
 ### FAIR is not the same as open
 
-- Data can be FAIR and restricted. Metadata stays available when the data isn't.
-- *Sources to check:* Mons et al. 2017.
+FAIR is often read as another word for open, and it isn't. Data can be FAIR and still
+restricted, as long as the conditions for access are clear and the metadata stays available
+{cite:p}`mons2017cloudy`. Principles A1.2 and A2 say as much. Research groups can work on data
+that isn't ready to be public and still manage it in a FAIR way.
 
 ### Interpreting and measuring FAIR
 
-- The principles leave room for interpretation. How communities have read them.
-- Maturity indicators and automated assessment.
-- *Sources to check:* Jacobsen et al. 2020; Wilkinson et al. 2019.
+Because the principles are deliberately general, putting them into practice involves choices.
+Jacobsen and colleagues set out how each principle has been interpreted and what an
+implementation has to decide {cite:p}`jacobsen2020fair`. Maturity indicators and automated tests
+have since been developed to assess how FAIR a resource is, governed by the communities that use
+them {cite:p}`wilkinson2019maturity`.
 
 ### Related principles
 
-- CARE, for data about Indigenous peoples.
-- TRUST, for the repositories that keep data.
-- *Sources to check:* Carroll et al. 2020; Lin et al. 2020.
+FAIR is about the data itself. Other principles cover the people the data concerns and the
+organisations that keep it. The CARE principles for Indigenous data governance add collective
+benefit, authority to control, responsibility and ethics {cite:p}`carroll2020care`. The TRUST
+principles describe what makes a digital repository trustworthy: transparency, responsibility,
+user focus, sustainability and technology {cite:p}`lin2020trust`.
 
 ## From principles to practice
 
-- Adopting the principles in policy is not the same as having the infrastructure to meet them.
-- The gap between what a funder asks for and what a research group can actually do.
-- *Sources to check:* European Commission 2018, *Turning FAIR into Reality*.
+Endorsing the principles is easier than meeting them. A research group can't make its data FAIR
+through good intentions alone. It needs somewhere to keep the data, a structure to describe it,
+identifiers that last and people to keep all of it running. The Commission's expert group
+described FAIR data as the product of an ecosystem of policies, identifiers, standards,
+repositories and skills, not of individual researchers {cite:p}`ec2018turningfair`. Later
+recommendations set out what the services in such an ecosystem should provide
+{cite:p}`koers2020services`.
+
+That ecosystem is unevenly spread. In the survey above, many scientists said their organisations
+gave them no support for managing data, in the short term or the long term
+{cite:p}`tenopir2011sharing`.
 
 ## Where research data lives today
 
+Research data repositories come in many forms. The re3data registry, which began indexing them
+in 2012, listed 400 within its first year and sorted them into institutional, disciplinary,
+multidisciplinary and project-specific types {cite:p}`pampel2013re3data`.
+
 ### General repositories
 
-- Zenodo, Figshare, Dataverse and similar services: open to any discipline, low effort, citable.
-- What they do well: persistence, identifiers, a place for anything.
-- Their limits: they store files rather than records, with a generic metadata schema. They don't
-  know about the samples, methods or units of any one science. Spreadsheets, PDFs and raw files
-  go in, and nothing checks their contents.
-- Depositing becomes a one-way act at the end of a project, not a shared working space.
-- *Sources to check:* Assante et al. 2016; studies of metadata quality in general repositories.
+General-purpose repositories such as Zenodo {cite:p}`zenodo2013`, Figshare, Dryad and Dataverse
+accept data from any discipline {cite:p}`stall2020generalist`. With little effort, a researcher
+can deposit a dataset, get a persistent identifier and a citation, and rely on it being kept.
+That is a real service, and for many researchers it is the only one available.
+
+Their breadth is also their limit. A repository that must accept any kind of data can't assume
+anything about the field it comes from. Assante and colleagues found that general repositories
+apply practices well established for publications, which don't fully meet the needs of managing
+and using datasets {cite:p}`assante2016repositories`. Wilkinson and colleagues describe these
+repositories as accepting a wide range of data types in many formats, generally making no attempt
+to integrate or harmonise what is deposited, and placing few requirements on how it is
+described. The result, they argue, is a data ecosystem that is becoming more diverse and less
+integrated, which makes discovery and reuse harder for people and machines alike
+{cite:p}`wilkinson2016fair`.
+
+In practice, a deposit is a set of files with a title, an abstract and a few general fields. The
+repository holds the spreadsheets, PDFs and instrument files, but it knows nothing about the
+samples, methods or units inside them. Nothing checks that one lab's spreadsheet can be compared
+with another's. And deposit usually happens once, at the end of a project, to satisfy a journal
+or a funder. It is a one-way act, not part of how a community works with its data.
 
 ### Domain repositories and portals
 
-- Discipline-specific repositories and portals, for example PANGAEA in the Earth and
-  environmental sciences.
-- Their strengths: rich models, curation and vocabularies that fit the science.
-- Their costs: each one is designed and built from scratch, on its own technology, and many are
-  hard to keep running once the project that built them ends.
-- The result is a fragmented landscape: portals that can't be searched or read together.
-- *Sources to check:* Felden et al. 2023 (PANGAEA); re3data (Pampel et al. 2013) for the number
-  and spread of repositories.
+Some fields have repositories built for their own data. Wilkinson and colleagues point to
+GenBank, the Worldwide Protein Data Bank and UniProt as well-curated, deeply integrated examples
+in the life sciences. They also note that many important datasets don't fit the data models of
+these special-purpose repositories {cite:p}`wilkinson2016fair`. In the Earth and environmental
+sciences, PANGAEA archives and publishes georeferenced data with comprehensive metadata and a high
+degree of structural and semantic harmonisation, backed by the long-term commitment of its host
+institutions {cite:p}`felden2023pangaea`.
+
+Repositories like these show what a structure built for one science can achieve. They are also
+expensive. Each is designed for its own purpose, on its own technology, and needs lasting funding
+and skilled staff to stay online. Many don't get them. Imker traced 1,727 molecular biology
+databases described in the *Nucleic Acids Research* database issues between 1991 and 2016. Even
+among the most cited quarter, 20% were no longer accessible, and only 44% of the least cited
+quarter survived. Imker also reports a survey in which more than 90% of over 200 database
+providers had less than three years of secured funding {cite:p}`imker2018databases`.
 
 ### The long tail
 
-- Most research is done by small groups producing small, varied datasets with no infrastructure
-  of their own.
-- *Sources to check:* Heidorn 2008.
+Most research doesn't happen in fields large enough to have repositories of their own. Heidorn
+describes the long tail of science: the many small projects that between them produce a large
+share of scientific data, but whose data is rarely curated or indexed and so stays dark,
+invisible to anyone outside the group that made it {cite:p}`heidorn2008longtail`.
+
+A ten-year study of one such research centre found its data to be local, minimally structured
+and minimally documented. Few repositories existed for it, and it was shared mostly through
+personal exchanges between trusted colleagues. Researchers were willing to share if they
+received credit and kept the right to publish first {cite:p}`wallis2013share`.
 
 ## Why community data models matter
 
 ### Records, not files
 
-- A shared, validated structure makes each value comparable: the same field, the same unit, the
-  same vocabulary.
-- Contrast with a spreadsheet whose columns differ from lab to lab.
+A dataset in a spreadsheet is a table whose columns mean whatever its author intended. A dataset
+held as records in a shared model is different. Each value sits in a field with a defined
+meaning, a unit and, where it applies, a term from a controlled vocabulary. The same field means
+the same thing in every record, whoever entered it, so the values can be checked as they go in
+and compared once they are there.
+
+This is what principle R1.3 asks for: data that meets the standards of its own community
+{cite:p}`wilkinson2016fair`. A general repository can't supply those standards, because they
+differ from one field to the next. Only the community can define them.
 
 ### Precedent: minimum information standards
 
-- Communities have long defined what must be reported for a kind of experiment.
-- *Sources to check:* Taylor et al. 2008 (MIBBI).
+Communities have done this before. In the life sciences, groups have written minimum information
+checklists that set out what must be reported for a given kind of experiment. The MIBBI project
+gathered these checklists together so that they could be developed coherently rather than in
+isolation {cite:p}`taylor2008mibbi`. Registries such as FAIRsharing now catalogue standards like
+these, along with the repositories and policies that use them {cite:p}`sansone2019fairsharing`.
 
 ### Comparing and combining data
 
-- Global compilations and meta-analyses depend on a shared structure.
-- What it costs to harmonise data after the fact.
+A shared structure is what makes data from many sources comparable. In geochemistry, one
+relational structure was designed to hold any analytical value for any rock material from any
+tectonic setting. It carries the metadata needed to judge the quality of each value and links
+every value to its original reference. The same structure served two separate rock databases,
+RidgePetDB and GEOROC {cite:p}`lehnert2000geochemical`. Without an agreed structure, combining
+data from many studies means harmonising it by hand, one study at a time.
 
 ### The community as steward
 
-- The people who know the science are the ones who can define the model and judge the data.
-- A community's portal gives it a shared space to work in, private or public, rather than a
-  deposit box at the end of a project.
+The people best placed to define a field's data model are the people who produce and use the
+data. They know which fields matter, which units and methods are standard, and when a value
+looks wrong. They are also the people whose conditions for sharing are on record: credit for
+their work, and control over when it becomes public {cite:p}`tenopir2011sharing,wallis2013share`.
+A community that runs its own portal can meet those conditions. It can keep work private while it
+is in progress, credit everyone who contributed, and release the data when it is ready. The
+portal then becomes a place where the community works with its data, not only somewhere it
+deposits files at the end.
 
 ## Coordinated infrastructure
 
 ### European and international initiatives
 
-- European Open Science Cloud, Research Data Alliance, GO FAIR, Australian Research Data Commons.
-- What each provides: standards, services, policy and networks.
+Large programmes now work to connect research data infrastructure across borders. The European
+Open Science Cloud aims to bring Europe's existing research data infrastructures together into a
+single environment for open science {cite:p}`budroni2019eosc`, and the FAIR principles have been
+revisited with it in mind {cite:p}`mons2017cloudy`. The Research Data Alliance, launched in 2013,
+brings researchers and data professionals together worldwide to agree the social and technical
+groundwork that data sharing needs {cite:p}`berman2020rda`.
 
 ### Germany: the NFDI
 
-- The National Research Data Infrastructure and its discipline consortia.
-- *Sources to check:* RfII 2016, *Leistung aus Vielfalt*; NFDI and consortium publications.
+In Germany, the Council for Information Infrastructures (RfII) recommended a national research
+data infrastructure in 2016 {cite:p}`rfii2016vielfalt`. The National Research Data
+Infrastructure (NFDI) that followed is organised as consortia, each serving a group of
+disciplines {cite:p}`hartl2021nfdi`. Its association was founded in 2020 and now has more than
+300 member institutions, with the federal government and all 16 federal states as founding
+members {cite:p}`nfdi2026association`.
 
 ### Registries and services
 
-- FAIRsharing for standards and policies, re3data for repositories, DataCite and ORCID for
-  identifiers.
-- *Sources to check:* Sansone et al. 2019.
+Alongside these programmes, shared services help researchers and infrastructure providers find
+their way. re3data lists research data repositories {cite:p}`pampel2013re3data`. FAIRsharing
+links standards, repositories and policies {cite:p}`sansone2019fairsharing`. Identifier services
+give datasets, people and organisations references that outlast any single system.
 
 ### What is left to each community
 
-- These initiatives set standards and offer services. Each community still has to build and run
-  the portal that holds its own data.
+These initiatives set standards, build shared services and connect what already exists. They
+don't build the portal that holds a particular community's data. That still falls to the
+community: someone has to design the data model, build the software, run it and keep it running
+when the project that funded it ends.
 
 ## The gap FairDM addresses
 
-- One paragraph that leads into [The FairDM approach](approach.md): communities need their own
-  structured portals, and building one shouldn't mean starting from nothing.
+Research communities are asked to make their data FAIR. To do so, they need a structured home
+for it that reflects their own science, is shared with the rest of their community, and lasts.
+General repositories are lasting but know nothing about any one science. Domain repositories fit
+their science but are expensive to build and hard to keep running. Most of the long tail has
+neither. A community should be able to run a portal built around its own data model without
+building the whole system from nothing, and portals built that way should share enough structure
+to be read together. [The FairDM approach](approach.md) describes how FairDM sets out to do
+this.
 
 ## References
 
-- Generated from the bibliography once the sources are checked.
+```{bibliography}
+:filter: docname in docnames
+```
