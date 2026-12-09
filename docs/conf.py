@@ -14,6 +14,8 @@ from fairdm_docs.conf import *  # type: ignore  # noqa: F403, E402
 
 # Theme options: https://samueljennings.github.io/sphinx-daisyui/reference/options.html
 html_show_sphinx = False
+# Drops the empty sidebar column on the home page.
+html_css_files = [*html_css_files, "landing.css"]
 html_theme_options.update(
     {
         "logo": {

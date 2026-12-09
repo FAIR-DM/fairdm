@@ -16,16 +16,22 @@ html_theme.hide_page_heading: true
 :width: 420px
 ```
 
-Research data portals that are FAIR by design.
+Give your research community a home for its data that the world can find, cite and build on.
+Describe your samples and measurements in a few lines of Python and FairDM builds the portal
+around them.
 
-Research data is only useful when other people can find it, understand it and reuse it. Most
-research groups have nobody to build the portal that makes that possible, so their data stays in
-spreadsheets, shared drives and supplementary files that nobody can search.
+Every field of science produces data that only makes sense in context: where a sample came from,
+how it was measured and who did the work. Too often that context is lost in spreadsheets, shared
+drives and supplementary files that nobody else can search. A community that wanted better has
+had two choices. It could pay for a bespoke portal that works like no other, or settle for a
+general repository that stores files but knows nothing about its science.
 
-FairDM is a Django framework for building those portals. You describe your community's samples
-and measurements, and FairDM supplies the pages, permissions, metadata, contributor credit and
-dataset publication, so you spend your time on the data instead of the boilerplate.
-[Learn how FairDM works](about/index.md).
+FairDM exists to close that gap. It is an open-source Django framework that gives every portal
+the same solid backbone of projects, datasets, samples and measurements, with credit for
+contributors, access control and publication-ready metadata built in. Your community adds only
+what is unique to its science. Because every portal shares one structure, a tool written for one
+can read them all. And a research group with one person who knows some Python can run
+infrastructure that once took a whole team.
 
 ::::{grid} 1 2 2 2
 :gutter: 3
@@ -34,30 +40,179 @@ dataset publication, so you spend your time on the data instead of the boilerpla
 :link: about/index
 :link-type: doc
 
-What FairDM is for and how it works, with the roadmap and how to contribute.
+What FairDM is, why we built it and where it is heading. Read about the ideas behind the
+framework, the problems it sets out to solve and how you can help shape what comes next.
 :::
 
 :::{grid-item-card} {octicon}`people;1.5em` User guide
 :link: users/index
 :link-type: doc
 
-Add, edit and publish research data in a portal.
+Learn how to add, edit and publish research data in a FairDM-powered portal. Share your work
+with collaborators when you are ready and get credit for every contribution.
 :::
 
 :::{grid-item-card} {octicon}`code;1.5em` Developer guide
 :link: developers/index
 :link-type: doc
 
-Build a portal: define sample and measurement types, configure it and run it in production.
+Build a portal for your community from scratch with standard Python and Django. Describe the
+samples and measurements of your field as models and FairDM gives you the pages to go with them.
 :::
 
 :::{grid-item-card} {octicon}`shield-check;1.5em` Administrator guide
 :link: administrators/index
 :link-type: doc
 
-Run a portal: manage people and roles, review content and check the configuration.
+Learn how to run your FairDM-powered portal day to day. Manage people and their roles, review
+new content and keep your portal's configuration healthy.
 :::
 ::::
+
+## What every portal comes with
+
+Everything that doesn't depend on your science is already built, so your effort goes into what
+makes your data yours.
+
+::::{grid} 1 2 2 3
+:gutter: 4
+
+:::{grid-item}
+{octicon}`database;1.5em`
+
+**[A data model that fits your science](explanation/the-core-data-model.md)**
+
+A shared backbone of projects, datasets, samples and measurements. You add the fields your
+discipline needs and the database checks every value.
+:::
+
+:::{grid-item}
+{octicon}`mortar-board;1.5em`
+
+**[Credit where it's due](explanation/why-fairdm-records-contributors.md)**
+
+Every record names the people and organizations behind it and the role each one played.
+Contributors sign in with their ORCID.
+:::
+
+:::{grid-item}
+{octicon}`lock;1.5em`
+
+**[You decide who sees what](explanation/how-access-to-a-record-is-decided.md)**
+
+Keep work private while it is in progress. Give collaborators access record by record and
+publish when you are ready.
+:::
+
+:::{grid-item}
+{octicon}`plug;1.5em`
+
+**[An API for every record](users/api/read-a-datasets-samples-with-a-script.md)**
+
+Every record and every type you add can be read and changed through a REST API, so your
+scripts and analysis tools can work with the portal directly.
+:::
+
+:::{grid-item}
+{octicon}`location;1.5em`
+
+**[A place on the map](explanation/how-locations-are-stored-and-protected.md)**
+
+Every sample and measurement carries a location the database can search, and a location stays
+hidden from anyone who may not see the record.
+:::
+
+:::{grid-item}
+{octicon}`verified;1.5em`
+
+**[Ready for a DOI](explanation/dataset-publication-dois-and-datacite-metadata.md)**
+
+Datasets carry the metadata DataCite asks for, so the step from your portal to a citable DOI is
+a short one.
+:::
+::::
+
+## From model to portal
+
+A sample type is a Django model. Add the fields your science needs, register the model and your
+portal has everything to go with it.
+
+`````{tab-set}
+````{tab-item} models.py
+```python
+from fairdm.core.measurement.models import Measurement
+from fairdm.core.sample.models import Sample
+from fairdm.db import models
+
+
+class RockSample(Sample):
+    rock_type = models.CharField(max_length=100)
+    collection_date = models.DateField()
+    weight_grams = models.FloatField(null=True, blank=True)
+
+
+class DensityMeasurement(Measurement):
+    value = models.FloatField(help_text="Density in grams per cubic centimetre.")
+    uncertainty = models.FloatField(null=True, blank=True)
+    method = models.CharField(max_length=200, blank=True)
+```
+````
+
+````{tab-item} config.py
+```python
+from fairdm.core.measurement.config import BaseMeasurementConfiguration
+from fairdm.core.sample.config import BaseSampleConfiguration
+from fairdm.registry import register
+
+from .models import DensityMeasurement, RockSample
+
+
+@register
+class RockSampleConfig(BaseSampleConfiguration):
+    model = RockSample
+    fields = [
+        *BaseSampleConfiguration.fields,
+        "rock_type",
+        "collection_date",
+        "weight_grams",
+    ]
+
+
+@register
+class DensityMeasurementConfig(BaseMeasurementConfiguration):
+    model = DensityMeasurement
+    fields = [
+        *BaseMeasurementConfiguration.fields,
+        "value",
+        "uncertainty",
+        "method",
+    ]
+```
+````
+`````
+
+From those two files your portal gets pages to list and view each type, forms, tables, search
+filters, an API and data import and export. The [tutorial](developers/tutorial.md) walks you
+through it from an empty project.
+
+## Built on tools you can trust
+
+FairDM stands on tools with long track records and large communities: Python and Django,
+PostgreSQL with PostGIS, Redis and Celery. Pages are rendered on the server and styled with
+Tailwind CSS and daisyUI, so a portal looks finished without any frontend work. Container images
+take it from your laptop to a server. [The technology stack](explanation/the-technology-stack.md)
+explains each choice.
+
+## In use
+
+FairDM powers [heatflow.world](https://heatflow.world), the new home of the World Heat Flow
+Database and more than a century of heat flow measurements from around the world.
+
+## Free and open source
+
+FairDM is free to use under the MIT licence. The code, the issues and the plans for what comes
+next are all on [GitHub](https://github.com/FAIR-DM/fairdm). Whether you want to fix a typo,
+report a bug or propose a feature, [Contributing](contributing/index.md) shows you how to start.
 
 ```{toctree}
 :maxdepth: 1
