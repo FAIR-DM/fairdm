@@ -111,7 +111,7 @@ docker build -f docker/portal.Dockerfile --build-arg FAIRDM_IMAGE=fairdm-base \
 docker network create fairdm-smoke
 docker run -d --name fairdm-smoke-db --network fairdm-smoke -e POSTGRES_PASSWORD=postgres \
     -e POSTGRES_DB=fairdm postgis/postgis:17-3.5
-docker run -d --name fairdm-smoke-redis --network fairdm-smoke redis:7
+docker run -d --name fairdm-smoke-redis --network fairdm-smoke valkey/valkey:8
 SMOKE_NETWORK=fairdm-smoke SMOKE_DB_HOST=fairdm-smoke-db \
     SMOKE_REDIS_URL=redis://fairdm-smoke-redis:6379/0 \
     docker/smoke-test.sh fairdm-base:local fairdm-base:local-dev fairdm-demo:local
