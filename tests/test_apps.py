@@ -156,6 +156,7 @@ class TestParlerLanguagesCheck:
             "DATABASE_URL": "postgresql://portal:portal@localhost:5432/portal",
             "REDIS_URL": "redis://localhost:6379/0",
             "BACKUP_PUBLIC_KEY": BACKUP_PUBLIC_KEY,
+            "S3_BUCKET_NAME": "portal-files",
             "PYTHONPATH": f"{tmp_path}{os.pathsep}{REPO_ROOT}",
         }
         return subprocess.run(
