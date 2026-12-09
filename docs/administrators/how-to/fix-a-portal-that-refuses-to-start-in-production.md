@@ -76,6 +76,20 @@ A person holds the email address of a development account, and those accounts sh
 
 Delete the accounts the message names. Only a superuser can delete a person. If the portal really is a development portal, set `DJANGO_ENV=development` instead.
 
+## The message names fairdm.E702, or says no bucket is named
+
+A production portal keeps its uploaded files and its backups in S3, and no bucket is set for them.
+
+Set the bucket and its keys. For a provider other than AWS, set its address in `S3_ENDPOINT_URL` too.
+
+```bash
+S3_BUCKET_NAME=my-portal-files
+S3_ACCESS_KEY_ID=<access key>
+S3_SECRET_ACCESS_KEY=<secret key>
+```
+
+A portal that kept its files on the server's disk until now copies them into the bucket first, as [How to move a portal's files and backups to S3](../../developers/how-to/move-a-portals-files-and-backups-to-s3.md) describes.
+
 ## The message says "FairDM configuration is invalid" and names fairdm.E400
 
 `PARLER_LANGUAGES` names a language code that `LANGUAGES` does not include. This stops the portal in every environment, not only in production.

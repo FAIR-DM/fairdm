@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking for upgrades: a production portal keeps its uploaded files and its backups on S3, and
+  refuses to start without a bucket.** The production settings no longer fall back to the local
+  disk: `STORAGES["default"]` and `STORAGES["dbbackup"]` are S3 storages whatever the `S3_*`
+  variables hold, and a production portal with no `S3_BUCKET_NAME` stops at start-up with the new
+  `fairdm.E702`. Backups go to the media bucket under `backups/`, or to `BACKUP_S3_BUCKET_NAME`
+  when it is set. A portal that kept its files on a volume copies them into the bucket and sets the
+  `S3_*` variables; the database does not change. See
+  [How to move a portal's files and backups to S3](docs/developers/how-to/move-a-portals-files-and-backups-to-s3.md).
+  A portal that needs other storage assigns `STORAGES` in its own settings. `fairdm.W700` now only
+  reports a portal whose own settings keep production backups on the local disk. Development keeps
+  media and backups on the local disk. See
+  [How to deploy a portal in a container](docs/developers/how-to/deploy-a-portal-in-a-container.md)
+  and [ADR 0053](docs/adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.md).
+- Update django-flex-menus to 0.4.7 and fairdm-docs to its latest commit.
+
+### Added
+
+- **`S3_ENDPOINT_URL` points file storage at an S3-compatible provider other than AWS.** It sets
+  `AWS_S3_ENDPOINT_URL`, so a hosted provider or a store such as SeaweedFS run beside the portal
+  holds the media and the backups. See [Settings](docs/developers/reference/settings.md#s3_endpoint_url).
+
+### Fixed
+
+- **Development writes backups to the directory in `BACKUP_DIR`.** The development settings
+  replaced `STORAGES` without a `dbbackup` storage, so backups were written into the media
+  directory. They now go to `BACKUP_DIR`, or to `backups/` beside the project when that is empty.
+
 ## [v0.9.0] - 2026-12-04
 
 ### Changed
