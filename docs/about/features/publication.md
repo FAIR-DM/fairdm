@@ -45,8 +45,9 @@ it, and its page can point to the published record.
 ## The publication addon
 
 An addon, separate from the core, will prepare a dataset for submission to a data publisher
-*[planned]*. It will package the dataset as a self-contained data package with a DataCite XML
-metadata file, ready to hand to whichever publisher the community works with. It hands over to
+*[planned]*. It will export the dataset's tables as spreadsheets, a document that sets out its
+description and metadata, and a DataCite XML file, ready to hand to whichever publisher its
+authors choose. It hands over to
 existing publishing services and doesn't replace them. Datasets will also carry versions, so that
 a citation points to the exact state of the data that was cited, as comparable repositories
 already do *[planned]*.

@@ -1,29 +1,44 @@
 # Integrations
 
-A FairDM portal takes who people are and where they work from the registries research already
-trusts, rather than keeping its own version, and opens its own data to any system that wants to
-read it.
+A FairDM portal draws on the registries and services that research already relies on, and uses
+them with care, so that many portals running at once never become a burden on them.
+
+## Using services responsibly
+
+The services a portal draws on are shared by the whole research community, and most of them are
+free to use. ROR, for example, asks nothing of the people who use
+its API beyond staying within a limit on how many requests come from one address
+{cite:p}`ror2026api`. A single portal asking about every person and organisation each time a
+page is drawn would be wasteful. A hundred portals doing it at once would weigh on services that
+everyone else depends on as well.
+
+A FairDM portal therefore keeps its own copy of what it learns. When a person or organisation is
+added from a registry, the portal stores the registry's record in its own database, and its
+pages, search and exports work from that copy. Once a record is stored, the registry is asked
+about it again only on a schedule, at a limited rate, and when a service asks for a pause, the portal waits as long as the service
+asks before it tries again. Answers to searches are kept for a few minutes, so a repeated search
+asks the registry once, and each person can only search the registries so many times a minute.
+The portal reads a service in the ways its terms allow and stores what those terms let it keep.
 
 ## ORCID
 
 ORCID is where researchers keep their own identifier and the record that goes with it
-{cite:p}`haak2012orcid`, so a portal asks ORCID rather than asking people to type their details
-again. People can sign in with their ORCID iD. A portal offers this through ORCID's public API,
-whose credentials any ORCID account holder can register for at no cost
-{cite:p}`orcid2026publicapi`, so no membership or contract is needed. Signing in this way also
-proves that the iD belongs to the person, which is one of the ways they can claim a profile that
-already carries it.
+{cite:p}`haak2012orcid`. People can sign in to a portal with their ORCID iD. A portal offers
+this through ORCID's public API, whose credentials any ORCID account holder can register for at
+no cost {cite:p}`orcid2026publicapi`, so no membership or contract is needed. Signing in this
+way also proves that the iD belongs to the person, which is one of the ways they can claim a
+profile that already carries it.
 
-Adding someone to a record works the same way. A person can be found in ORCID by name, narrowed
+Adding someone to a record draws on ORCID too. A person can be found in ORCID by name, narrowed
 by an organisation on their record if the name is common, or by their iD. Only people whose name
-is public on ORCID are offered. The portal then reads the organisations on their ORCID record, past and
-present, and offers them as the organisation to name on the credit. ORCID names an
+is public on ORCID are offered. The portal then reads the organisations on their ORCID record,
+past and present, and offers them as the organisation to name on the credit. ORCID names an
 organisation by a ROR ID where it has one, or by a Funder Registry, Ringgold or GRID identifier,
 and the portal looks those up in ROR, so that the organisation it records is the same one
 another portal would record.
 
-Once a week, every profile with an ORCID iD is checked against ORCID again and its public record
-stored with the date it was fetched. The refresh fills in a name that is missing but never
+Once a week, the portal checks the profiles it holds against ORCID again and stores the latest
+public record with the date it was fetched. The refresh fills in a name that is missing but never
 overwrites one that someone has entered, and a profile whose details have been withheld at its
 owner's request is never refreshed. The portal only reads from ORCID. It never writes to anyone's
 ORCID record.
@@ -31,11 +46,11 @@ ORCID record.
 ## ROR
 
 The Research Organization Registry gives every research organisation an identifier and a public
-record of its name, location and web domains {cite:p}`lammey2020ror`. Its API needs no
-registration {cite:p}`ror2026api`. When someone adds an organisation to a portal, the portal
-searches ROR as they type and lists the organisations it doesn't yet hold. Choosing one creates
-it from ROR's record, with its ROR ID, name, other names and acronyms, location and website, so
-that most organisations in a portal are never typed in by hand. The same weekly refresh keeps each organisation's place up to date from ROR.
+record of its name, location and web domains {cite:p}`lammey2020ror`. When someone adds an
+organisation to a portal, the portal searches ROR as they type and lists the organisations it
+doesn't yet hold. Choosing one creates it from ROR's record, with its ROR ID, name, other names
+and acronyms, location and website, so that most organisations in a portal are never typed in by
+hand. The same weekly refresh keeps each organisation's location up to date.
 
 ROR also lists the email domains an organisation uses, and a portal puts them to work. A person
 who joins an organisation and has a verified email address at one of its domains becomes a
@@ -43,16 +58,25 @@ member straight away. Without one, and where the organisation already has people
 the membership waits for one of them to approve it. The same address lets someone become the
 first manager of an organisation that has none.
 
-## Data publishers
+## DataCite
 
-A portal has no connection to DataCite and doesn't register DOIs. A dataset reaches DataCite
-through a data publisher, which registers the DOI as a DataCite member
-{cite:p}`datacite2026membership`. What passes from a portal to a publisher today is a file. The
-portal holds a dataset's metadata in the shape the [DataCite Metadata Schema](standards.md)
-describes and exports it as DataCite XML, for the publisher to check and register. An addon will
-package a dataset and its DataCite XML together, ready to submit *[planned]*. When the publisher
-has issued a DOI, it is added to the dataset as an identifier, and from then on the dataset's
-citation and page use it.
+FairDM doesn't register DOIs and doesn't submit datasets to DataCite. DOIs are registered by
+DataCite's members, the data publishers, institutions and consortia that hold an agreement with
+it {cite:p}`datacite2026membership`, and a researcher chooses which of them to publish with.
+What a portal does is prepare a dataset so that it can go to any of them.
+
+An addon will export a dataset in the forms a data publisher works with *[planned]*. A
+researcher who wants to publish a dataset will receive every table of samples and measurements
+in it as spreadsheets, a document that sets out its description, methods, key dates, references,
+links and the rest of its metadata, and a metadata file in DataCite XML, ready to submit to the
+DataCite member of their choice. The export a dataset already has in DataCite XML will move into
+this addon. The addon will write standard DataCite XML in more than one version of the schema,
+to suit different publishers.
+
+FairDM directs no one to a particular publisher. A portal may, since many communities have a
+publisher they prefer, and a portal can send its members there. If that publisher needs its XML
+in a form of its own, the portal will be able to supply its own template for the file
+*[planned]*.
 
 ## Scripts and software
 
@@ -63,14 +87,18 @@ database can generate a client for it rather than having one written. It keeps t
 access rules, and it can return only what has changed since a client last asked, so another
 system can stay in step with a portal without copying everything each time. A community that
 needs a connection FairDM doesn't provide builds it on the API, without changing the framework.
+Once the API is stable, a Python package will let scripts work with any FairDM portal in the
+same way *[planned]*.
 
-## Maps
+## Geographic data
 
-Maps of where samples were taken are drawn in the reader's browser with MapLibre, an open-source
-map library, on tiles from OpenFreeMap. OpenFreeMap serves maps of OpenStreetMap data with no
-registration, no API keys and no cookies {cite:p}`openfreemap2026`. A reader's browser fetches
-the map from these services when a page shows one. A portal can serve the map library from its
-own server instead.
+Locations are stored the way geographic information systems expect them. A sample's location is
+a point in WGS 84, the coordinate system of GPS, held in a spatial database, with its elevation
+and uncertainty in metres where they are known. The API gives each location as a GeoJSON point
+{cite:p}`butler2016geojson`, the open format for geographic data that most GIS software reads,
+and spreadsheet exports give latitude and longitude in decimal degrees. Exports in formats that
+GIS software can open directly, with the locations of a dataset's samples ready to map, will
+follow *[planned]*.
 
 ## Other FairDM portals
 
