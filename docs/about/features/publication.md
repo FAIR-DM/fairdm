@@ -1,66 +1,52 @@
 # Publication
 
-"Publication" means two different things, and a FairDM portal only does one of them. This page
-says exactly what a portal provides, and what it leaves to the services that formally publish
-data.
-
-## Two meanings of "published"
-
-- **Made public:** a dataset is visible and discoverable in the portal. The portal does this.
-- **Formally published:** a data publisher reviews a dataset, takes responsibility for keeping
-  it, and registers a DOI. The portal does not do this, and doesn't try to.
+"Publication" means two different things for research data. A dataset can be made public, so
+that anyone can find and read it, or it can be formally published, so that a data publisher
+takes responsibility for keeping it and registers a DOI for it. A FairDM portal does the first,
+and prepares a dataset for the second. It doesn't do the second itself, and it doesn't try to.
 
 ## Making data public in a portal
 
-### Visibility and release
+A dataset is private while its team works on it. Its team can make its description public when
+they choose, so it can be found, read and cited, while its samples and measurements stay held
+back. Releasing the data itself is a separate step, taken in the portal's administration
+interface, so that it is never a single click on the dataset's page. Every dataset names a
+licence, and if its team doesn't choose one, the portal's default applies. Its page shows how to
+cite it, in DataCite's form, using its permanent address in the portal until it has a DOI
+{cite:p}`datacite2024schema`. *(Planned)* A checked process that a dataset passes through on its
+way from working state to visible.
 
-- A dataset's page can be made public, and the samples and measurements in it released
-  separately.
-- Releasing data is a deliberate step, not a single click.
-
-### Complete metadata and the readiness check
-
-- A checklist on each dataset shows what a data publisher will need: an abstract, methods,
-  creators, a contact, a licence, the collection period and so on.
-- Links to [Standards](../standards.md) for the DataCite properties behind each item.
-
-### Licences
-
-- Every dataset names its licence.
-
-### Citing a dataset before it has a DOI
-
-- A citation using the dataset's own stable address, replaced by the DOI once one exists.
+While a dataset isn't yet public, the people who manage it see a checklist on its page headed
+"Ready to publish?". It lists what a data publisher will need, drawn from DataCite's mandatory
+and recommended properties: an abstract, a description of the methods, at least one credited
+creator, a named contact, a licence, the collection period, and samples or measurements in the
+dataset, with keywords, related publications and public visibility as recommendations. Items with a
+page that fixes them link to it. [Standards](../standards.md) describes the
+DataCite schema behind it.
 
 ## Formal publication
 
-### Who registers DOIs
+Formal publication belongs to the data publishers and repositories that do it already. DOIs for
+research data are registered through DataCite, by its members: institutions that join directly,
+consortia that coordinate membership for a group of organisations, and the organisations within
+those consortia {cite:p}`datacite2026membership`. DataCite is run as a
+membership organisation, and its members' fees sustain its infrastructure
+{cite:p}`datacite2026membership`. Data publishers such as PANGAEA review and curate what they
+accept and commit to keeping it for the long term {cite:p}`felden2023pangaea`.
 
-- DOIs for data are registered through DataCite by its member organizations and consortia, and
-  in practice by the data publishers and repositories that work with them.
-- A portal is not one of these, and FairDM doesn't compete with them.
-- *Sources to check:* DataCite membership and consortium documentation.
-
-### What FairDM does not do
-
-- It doesn't register DOIs, connect to DataCite, or set publication standards of its own.
-- It doesn't review datasets or promise long-term preservation.
-
-### Preparing a dataset for a data publisher
-
-- Metadata held in the shape DataCite asks for, so a dataset can be described to a publisher
-  without retyping.
-- A dataset that has been published elsewhere records its DOI, and its page cites the DOI.
-- How a researcher takes a dataset from the portal to a publisher today.
+FairDM doesn't take any part of that role. A portal doesn't register DOIs, doesn't connect to
+DataCite, doesn't review datasets, doesn't promise long-term preservation and sets no
+publication standard of its own. What it does is make the step to a publisher as short as
+possible. A dataset's metadata is held in the shape DataCite asks for, credits carry the
+properties of a DataCite creator, and the readiness checklist shows what is still missing. Once a
+publisher has issued a DOI, the dataset records it as one of its identifiers, its citation uses
+it, and its page can point to the published record.
 
 ## The publication addon
 
-- *(planned)* An addon that packages a dataset as a self-contained data package with a DataCite
-  XML metadata file, ready to submit to a data publisher.
-- It hands over to existing publishing services and doesn't replace them.
-- *(planned)* Versions of a dataset, so a citation points to the exact state that was cited.
-
-## Available now and planned
-
-- Available: visibility and release, the readiness check, licences, citation, recording a DOI.
-- *(planned)* The publication addon, complete DataCite output and dataset versions.
+*(Planned)* An addon, separate from the core, that prepares a dataset for submission to a data
+publisher. It will package the dataset as a self-contained data package with a DataCite XML
+metadata file, ready to hand to whichever publisher the community works with. It hands over to
+existing publishing services and doesn't replace them. *(Planned)* Versions of a dataset, so
+that a citation points to the exact state of the data that was cited, as comparable repositories
+already do.

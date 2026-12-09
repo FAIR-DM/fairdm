@@ -1,6 +1,7 @@
 # Features
 
-What a FairDM portal provides. Each page says what is available now and what is planned.
+Everything that doesn't depend on a community's science comes with every FairDM portal. These
+pages describe what that includes, and mark the parts still being built as planned.
 
 ::::{grid} 1 2 2 3
 :gutter: 3
