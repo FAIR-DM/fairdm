@@ -52,4 +52,5 @@ new contributor joining, and only to people who may see the record itself.
 
 Two parts of this are still to come. *(Planned)* Discussion, news and collaboration around the
 data, so that a portal is somewhere a community works together and not only where its data is
-kept. *(Planned)* The interface in each contributor's own language and regional conventions.
+kept. *(Planned)* The interface in each contributor's own
+[language and regional conventions](accessibility-and-languages.md).

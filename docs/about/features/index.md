@@ -13,6 +13,13 @@ pages describe what that includes, and mark the parts still being built as plann
 Free to use, change and share, and built only on open software.
 :::
 
+:::{grid-item-card} Accessibility and languages
+:link: accessibility-and-languages
+:link-type: doc
+
+Built to work for everyone, with every interface text ready for translation.
+:::
+
 :::{grid-item-card} Community
 :link: community
 :link-type: doc
@@ -61,6 +68,7 @@ Making data public in the portal, and preparing it for formal publication elsewh
 :hidden:
 
 open-source
+accessibility-and-languages
 community
 attribution
 discovery
