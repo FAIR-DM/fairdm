@@ -20,7 +20,7 @@ html_theme_options.update(
             "image_light": "_static/fairdm_light.svg",
             "image_dark": "_static/fairdm_dark.svg",
         },
-        "header_links_before_dropdown": 0,
+        "header_links_before_dropdown": 4,
         "navbar_align": "left",
         "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
         # version_match is the folder this build is published to. The publishing
@@ -46,7 +46,15 @@ html_theme_options.update(
 )
 
 exclude_patterns = [*exclude_patterns, "agents/**"]
-extensions = [*extensions, 'sphinxcontrib.mermaid', "autodoc2"]
+extensions = [*extensions, 'sphinxcontrib.mermaid']
+
+# The API reference is large and slows every rebuild. A build with DOCS_SKIP_API=1,
+# such as the live-reload server, leaves it out. Every other build includes it.
+SKIP_API = os.environ.get("DOCS_SKIP_API") == "1"
+if SKIP_API:
+    exclude_patterns = [*exclude_patterns, "developers/reference/api/**"]
+else:
+    extensions = [*extensions, "autodoc2"]
 
 # The Python API reference is generated from FairDM's docstrings into
 # developers/reference/api/ on every build, so it is never edited by hand.
