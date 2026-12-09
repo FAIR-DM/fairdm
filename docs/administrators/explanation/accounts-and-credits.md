@@ -1,6 +1,6 @@
 # Accounts and credits
 
-This page explains how a FairDM portal treats a person who is credited on research data, how that person's account moves between states, how an organization is owned, and the rules that govern a credit on a record. It covers the model behind these rules and the reasons for them. It does not cover why a portal records contributors, which is in [Contributor credit](contributor-credit.md), how a credited person takes over their profile, which is in [Profile claims](profile-claims.md), or how a credit gives access to a record, which is in [Record access](record-access.md).
+This page explains how a FairDM portal treats a person who is credited on research data, how that person's account moves between states, how an organization is owned, and the rules that govern a credit on a record. It covers the model behind these rules and the reasons for them. It does not cover why a portal records contributors, which is in [Contributor credit](../../users/explanation/contributor-credit.md), how a credited person takes over their profile, which is in [Profile claims](../../users/explanation/profile-claims.md), or how a credit gives access to a record, which is in [Record access](../../users/explanation/record-access.md).
 
 ## A person is also the account
 
@@ -74,11 +74,11 @@ A superuser cannot be credited as a contributor, except in debug mode. Superuser
 
 ### A record keeps a manager
 
-The portal refuses to remove the last person who can manage a record. How that works is part of access, and is in [Record access](record-access.md).
+The portal refuses to remove the last person who can manage a record. How that works is part of access, and is in [Record access](../../users/explanation/record-access.md).
 
 ### Merging two profiles keeps one credit
 
-When two profiles are merged and both are credited on the same record, one credit remains, at the higher of the two levels. A person who was credited where the other was not keeps that credit and its level. Details are in [Profile claims](profile-claims.md).
+When two profiles are merged and both are credited on the same record, one credit remains, at the higher of the two levels. A person who was credited where the other was not keeps that credit and its level. Details are in [Profile claims](../../users/explanation/profile-claims.md).
 
 ## Why a superuser account and a person account stay apart
 
@@ -96,6 +96,6 @@ If your portal is subject to data-protection rules, plan for exporting or deleti
 
 ## Where to go next
 
-- [Contributor models](../developers/reference/contributor-models.md) lists the fields and methods.
-- [Crediting](../developers/reference/crediting.md) lists the methods that change who is credited.
-- [Portal roles](../administrators/reference/portal-roles.md) lists who may edit a profile.
+- [Contributor models](../../developers/reference/contributor-models.md) lists the fields and methods.
+- [Crediting](../../developers/reference/crediting.md) lists the methods that change who is credited.
+- [Portal roles](../reference/portal-roles.md) lists who may edit a profile.

@@ -20,7 +20,7 @@ You arrive on the **Dashboard**, headed with a greeting such as `Welcome, Ada`, 
 
 ## 2. Create a project
 
-A project groups related datasets. See [Core data model](../explanation/core-data-model.md) for how projects, datasets and records fit together.
+A project groups related datasets. See [Core data model](../about/data-model.md) for how projects, datasets and records fit together.
 
 1. Open **Projects**, then select **Add**.
 2. In **Project name**, type `My first project`.
@@ -47,7 +47,7 @@ The dataset's page opens. Its heading is `My first dataset`, with a **Private** 
 2. On the **Descriptions** screen, find the **Abstract** box and type a sentence or two about what the dataset will hold.
 3. Select **Save & continue**.
 
-The dataset's page opens again, with a message that begins **Saved**. The card that was titled **About** is titled **Abstract** and shows your text. See [Complete metadata](../explanation/complete-metadata.md) for why the other description areas exist.
+The dataset's page opens again, with a message that begins **Saved**. The card that was titled **About** is titled **Abstract** and shows your text. See [Complete metadata](explanation/complete-metadata.md) for why the other description areas exist.
 
 ## 5. Credit a colleague
 
@@ -58,7 +58,7 @@ The dataset's page opens again, with a message that begins **Saved**. The card t
 5. Leave the roles as they are and select **Add**. Your colleague joins at the **Can view** level.
 6. On your colleague's row, open the menu and select **Edit**. Under **Select their access**, choose **Can edit**, then select **Save**.
 
-The sheet closes with a message that your colleague was saved, and they appear under **People**. See [Record access](../explanation/record-access.md) for what each level allows.
+The sheet closes with a message that your colleague was saved, and they appear under **People**. See [Record access](explanation/record-access.md) for what each level allows.
 
 ## What you have created
 

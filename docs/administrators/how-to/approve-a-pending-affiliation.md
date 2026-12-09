@@ -24,6 +24,6 @@ To approve from a person's change form instead, open the person under **Communit
 
 The affiliation no longer appears under the **Pending** filter. The person holds the type **Member** for that organization. To reject an affiliation, delete it from the same screen, or leave it as **Pending**.
 
-No permission is written when you approve, because an organization's management right follows the owner affiliation only. See [Accounts and credits](../../explanation/accounts-and-credits.md).
+No permission is written when you approve, because an organization's management right follows the owner affiliation only. See [Accounts and credits](../explanation/accounts-and-credits.md).
 
 The screen is described in [Affiliations](../reference/affiliations.md).

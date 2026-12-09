@@ -41,4 +41,4 @@ The **Contributors** section on a sample's or a measurement's page in the admini
 
 ## Stored permissions are not the cause
 
-A permission stored for a person or a group against a project, dataset, sample or measurement grants nothing. You will not find the cause there. The reasoning is in [Record access](../../explanation/record-access.md).
+A permission stored for a person or a group against a project, dataset, sample or measurement grants nothing. You will not find the cause there. The reasoning is in [Record access](../../users/explanation/record-access.md).

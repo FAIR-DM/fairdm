@@ -1,6 +1,6 @@
 # Legal documents
 
-This page lists what a FairDM portal has for legal documents: the pages, the URL names, the permissions, the models you can query and the system checks. It does not describe the settings, which are in [Settings](settings.md), or who is asked to agree, which is in [Legal agreements](../../explanation/legal-agreements.md).
+This page lists what a FairDM portal has for legal documents: the pages, the URL names, the permissions, the models you can query and the system checks. It does not describe the settings, which are in [Settings](settings.md), or who is asked to agree, which is in [Legal agreements](../../administrators/explanation/legal-agreements.md).
 
 FairDM installs [django-mvp-compliance](https://github.com/django-mvp/django-mvp-compliance), the `mvp_compliance` app, and wires it in for every portal that calls `fairdm.setup()`:
 

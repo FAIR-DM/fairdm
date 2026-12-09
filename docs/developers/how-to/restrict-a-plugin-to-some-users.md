@@ -80,4 +80,4 @@ A person who fails the rule does not see the tab. If they type the address, they
 
 Each page states its own rule. An additional view in `extra_views` takes nothing from its plugin, so give each one its own `check` or `permission`. See [How to add pages to a plugin](add-pages-to-a-plugin.md). The reason is recorded in [Every page states its own access rules](../../adr/0012-every-page-states-its-own-access-rules.md).
 
-How a person comes to hold a permission on a record is explained in [Record access](../../explanation/record-access.md).
+How a person comes to hold a permission on a record is explained in [Record access](../../users/explanation/record-access.md).

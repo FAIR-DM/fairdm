@@ -96,4 +96,4 @@ A profile is claimed when its owner signs in with ORCID or confirms the email ad
 
 ## The result
 
-Your adapter and receiver run alongside the shipped claiming code, and a claim of your own appears in the claiming audit log, which administrators read in [Claiming audit logs](../../administrators/reference/claiming-audit-log.md). The functions, exceptions and models are listed in [Profile claiming](../reference/profile-claiming.md). The routes and the reasons for them are in [Profile claims](../../explanation/profile-claims.md).
+Your adapter and receiver run alongside the shipped claiming code, and a claim of your own appears in the claiming audit log, which administrators read in [Claiming audit logs](../../administrators/reference/claiming-audit-log.md). The functions, exceptions and models are listed in [Profile claiming](../reference/profile-claiming.md). The routes and the reasons for them are in [Profile claims](../../users/explanation/profile-claims.md).

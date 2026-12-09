@@ -1,6 +1,6 @@
 # Affiliations
 
-The affiliation screens of the administration interface list, add and change the links between people and organizations. An affiliation carries a type that says whether the link is verified and what the person may do for the organization, and it can carry dates. This page describes each part of the screens as FairDM configures them. It does not explain how ownership is worked out, which is in [Accounts and credits](../../explanation/accounts-and-credits.md).
+The affiliation screens of the administration interface list, add and change the links between people and organizations. An affiliation carries a type that says whether the link is verified and what the person may do for the organization, and it can carry dates. This page describes each part of the screens as FairDM configures them. It does not explain how ownership is worked out, which is in [Accounts and credits](../explanation/accounts-and-credits.md).
 
 You reach the screens from the administration index. Open **Community** and select **Affiliations**. The same rows also appear as inline sections on the [People](people.md) and [Organizations](organizations.md) forms, with fewer fields.
 

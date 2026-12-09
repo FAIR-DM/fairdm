@@ -13,7 +13,7 @@ Open the record's page and choose **Delete this** followed by the record's kind,
 | Sample | `/samples/<portal ID>/delete/` |
 | Measurement | `/measurements/<portal ID>/delete/` |
 
-You see the entry when you may delete the record, which needs more than the right to change it. Someone who can only edit the record sees the other **Edit** controls and no **Delete** line. See [Record access](../../explanation/record-access.md) for who may delete, and for what you are told when you ask for the screen without that right.
+You see the entry when you may delete the record, which needs more than the right to change it. Someone who can only edit the record sees the other **Edit** controls and no **Delete** line. See [Record access](../explanation/record-access.md) for who may delete, and for what you are told when you ask for the screen without that right.
 
 ## The warning
 

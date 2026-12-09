@@ -24,7 +24,7 @@ To add a person who has no email address, see [How to create a ghost person](../
 
 ## The result
 
-The person exists and appears in the **Users** list. Their account state is **Invited**, because the profile has an email address and has not been claimed. The profile is active, so the person can claim it. See [Profile claims](../../explanation/profile-claims.md).
+The person exists and appears in the **Users** list. Their account state is **Invited**, because the profile has an email address and has not been claimed. The profile is active, so the person can claim it. See [Profile claims](../../users/explanation/profile-claims.md).
 
 The person is not listed on any record yet. A manager credits them from a record's **Contributors** tab. See [How to add a person or organization](../../users/contributors/add-a-person-or-organization.md).
 

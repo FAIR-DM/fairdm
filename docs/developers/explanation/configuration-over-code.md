@@ -1,6 +1,6 @@
 # Configuration over code
 
-This page explains why FairDM asks you to declare a portal, with models, registration classes and settings, rather than write its views and templates. It covers the reasoning, what it buys you and what it costs. It does not show how to register a type, which is in [How to register a sample or measurement type](../developers/how-to/register-a-sample-or-measurement-type.md), or describe each registration option, which is in [Model configuration](../developers/reference/model-configuration.md).
+This page explains why FairDM asks you to declare a portal, with models, registration classes and settings, rather than write its views and templates. It covers the reasoning, what it buys you and what it costs. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md), or describe each registration option, which is in [Model configuration](../reference/model-configuration.md).
 
 ## The idea
 
@@ -41,15 +41,15 @@ class RockSampleConfig(ModelConfiguration):
 
 From that registration FairDM builds six components: a form, a table, a filter set, an API serializer, an import and export resource and an admin class. It registers the admin class unless you already registered one of your own. The portal adds the type to its collections and navigation and serves it through the API.
 
-You reach a component through an accessor such as `get_form_class()`, and the whole framework uses the same accessor. A change you make to one component therefore applies everywhere that component is used. The generated form and filter set also carry the framework's own mixins, so a type you register without writing either gets the same widgets and dataset scoping as one with hand-written classes. See [ADR 0006](../adr/0006-generated-components-carry-the-framework-mixins.md) and [What registering a type produces](../developers/explanation/what-registering-a-type-produces.md).
+You reach a component through an accessor such as `get_form_class()`, and the whole framework uses the same accessor. A change you make to one component therefore applies everywhere that component is used. The generated form and filter set also carry the framework's own mixins, so a type you register without writing either gets the same widgets and dataset scoping as one with hand-written classes. See [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md) and [What registering a type produces](what-registering-a-type-produces.md).
 
 ## Why FairDM works this way
 
 **The surface follows the schema.** A model is the source of truth for the shape of the data. Components generated from it cannot disagree with it, and a field you add appears in the form, the table, the API and the export once you list it.
 
-**Portals stay consistent and interoperable.** Every portal gets the same pages and the same API shape. A reuser who learns one FairDM portal can read another. Hand-written views would make each portal different, which is the fragmentation FairDM exists to reduce. See [FAIR data](fair-data.md).
+**Portals stay consistent and interoperable.** Every portal gets the same pages and the same API shape. A reuser who learns one FairDM portal can read another. Hand-written views would make each portal different, which is the fragmentation FairDM exists to reduce. See [FAIR data](../../about/background.md).
 
-**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [Introduction](introduction.md).
+**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [Introduction](../../about/introduction.md).
 
 **Mistakes appear early.** A registration is checked when it is built. A field name that does not exist, a model registered twice and a field list declared beside a class that would ignore it all stop the portal at start-up with a message that names the model and the attribute. The error is not found by a visitor on the first request.
 
@@ -70,7 +70,7 @@ A component's own field list and its own class cannot both be declared, because 
 The approach has limits, and you should know them before you choose it.
 
 - **FairDM is opinionated.** It owns the application shell, the page structure and the way records are listed and edited. If you want to assemble your own stack from independent parts, the framework is the wrong starting point.
-- **The core model is fixed.** You extend samples and measurements. You do not reshape projects and datasets. See [Core data model](core-data-model.md).
+- **The core model is fixed.** You extend samples and measurements. You do not reshape projects and datasets. See [Core data model](../../about/data-model.md).
 - **A generated component is a default.** It is correct for common cases, and a case it does not fit needs one of the steps above.
 
 ## Where the principle is written down
@@ -79,5 +79,5 @@ The principle is part of the project's constitution, which states that portal de
 
 ## Related pages
 
-- [The registry](../developers/reference/registry.md) lists how to find registered types in code.
-- [Model configuration](../developers/reference/model-configuration.md) describes each option.
+- [The registry](../reference/registry.md) lists how to find registered types in code.
+- [Model configuration](../reference/model-configuration.md) describes each option.

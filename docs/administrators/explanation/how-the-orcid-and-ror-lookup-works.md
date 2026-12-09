@@ -45,8 +45,8 @@ If managers report that the lookup is always unavailable, check from the portal'
 
 Adding a match makes a profile from the registry's record as the portal fetched it, or as it fetched it within the last five minutes.
 
-- A person made this way has the name and the ORCID iD, is active, and has no email address, an unusable password and no account. That is a ghost. Anyone who later signs in with that ORCID iD claims the profile. See [Profile claims](../../explanation/profile-claims.md).
+- A person made this way has the name and the ORCID iD, is active, and has no email address, an unusable password and no account. That is a ghost. Anyone who later signs in with that ORCID iD claims the profile. See [Profile claims](../../users/explanation/profile-claims.md).
 - An organization made this way has what ROR's record gives: its name, its other names and acronyms (so a search by any of them finds it), its city and country, its links, its ROR ID and the record itself, including the internet domains ROR lists for it.
 - A person entered by hand is made the same way, without the identifier. The page does not ask for an address, so such a person cannot be reached by email until they claim the profile.
 
-The identifier is saved on the profile, and saving it queues the usual background sync with the registry. That sync fills in the rest of the profile and needs a worker. Without a worker the profile keeps the name and the identifier. The account states are described in [Accounts and credits](../../explanation/accounts-and-credits.md).
+The identifier is saved on the profile, and saving it queues the usual background sync with the registry. That sync fills in the rest of the profile and needs a worker. Without a worker the profile keeps the name and the identifier. The account states are described in [Accounts and credits](accounts-and-credits.md).

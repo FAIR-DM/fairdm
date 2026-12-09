@@ -1,6 +1,6 @@
 # Location fields
 
-A sample and a measurement can say where they are, and an organization can say where it is based. This page describes the model fields that hold a location, the form field and widget that read one, the queryset lookups that find records by place, the spatial coverage of a dataset, and the columns, API fields and table columns that carry a location. For the reasoning, see [Location records](../../explanation/location-records.md). For the tasks, see [How to give a sample or measurement a location](../how-to/give-a-registered-type-a-location.md), [How to find records by where they are](../how-to/find-records-by-where-they-are.md), [How to place an organization on a map](../how-to/place-an-organization-on-a-map.md) and [How to import and export locations](../how-to/import-and-export-locations.md).
+A sample and a measurement can say where they are, and an organization can say where it is based. This page describes the model fields that hold a location, the form field and widget that read one, the queryset lookups that find records by place, the spatial coverage of a dataset, and the columns, API fields and table columns that carry a location. For the reasoning, see [Location records](../explanation/location-records.md). For the tasks, see [How to give a sample or measurement a location](../how-to/give-a-registered-type-a-location.md), [How to find records by where they are](../how-to/find-records-by-where-they-are.md), [How to place an organization on a map](../how-to/place-an-organization-on-a-map.md) and [How to import and export locations](../how-to/import-and-export-locations.md).
 
 ## Model fields
 
@@ -177,7 +177,7 @@ spatial_coverage(
 )
 ```
 
-A dataset's DataCite metadata carries its coverage for a visitor as one `geoLocationBox`, and none when nothing a visitor may see is located. See [Publication and DOIs](../../explanation/publication-and-dois.md).
+A dataset's DataCite metadata carries its coverage for a visitor as one `geoLocationBox`, and none when nothing a visitor may see is located. See [Publication and DOIs](../../users/explanation/publication-and-dois.md).
 
 ## Model helpers
 

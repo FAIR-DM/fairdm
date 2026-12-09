@@ -26,4 +26,4 @@ An organization a person was credited from stays under Organizations. Remove it 
 
 **Undo** puts the contributor back with the same roles, level, organization and place in the order. A person added again later starts at **Can view**.
 
-The screen is described on [Contributors](contributors-tab.md). For why a record keeps a manager, see [Record access](../../explanation/record-access.md).
+The screen is described on [Contributors](contributors-tab.md). For why a record keeps a manager, see [Record access](../explanation/record-access.md).

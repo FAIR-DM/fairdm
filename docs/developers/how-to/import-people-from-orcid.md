@@ -67,7 +67,7 @@ To import from a spreadsheet with names and affiliations instead, use the **Impo
 
 ## The result
 
-Each new person exists as an active, unclaimed profile with the name, the biography and the links from the ORCID record, an ORCID identifier, no email address and an unusable password. That is a ghost. Someone who later signs in with that iD claims the profile. See [Profile claims](../../explanation/profile-claims.md).
+Each new person exists as an active, unclaimed profile with the name, the biography and the links from the ORCID record, an ORCID identifier, no email address and an unusable password. That is a ghost. Someone who later signs in with that iD claims the profile. See [Profile claims](../../users/explanation/profile-claims.md).
 
 A person already in the portal under that iD is left alone when their record was synced within the last day, and is refreshed from ORCID otherwise. A refresh rewrites the name, the first and last names and the biography, as described in [How to sync a profile from ORCID or ROR without Celery](sync-a-profile-from-orcid-or-ror-without-celery.md).
 

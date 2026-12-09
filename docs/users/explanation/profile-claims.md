@@ -1,6 +1,6 @@
 # Profile claims
 
-This page explains how a person takes over a profile that was created for them before they had an account, why FairDM offers the routes it does, and what each route changes. It covers the routes a person can use in a portal today. It does not cover how to run a merge or correct a profile, which are tasks for administrators, or the account states themselves, which are in [Accounts and credits](accounts-and-credits.md).
+This page explains how a person takes over a profile that was created for them before they had an account, why FairDM offers the routes it does, and what each route changes. It covers the routes a person can use in a portal today. It does not cover how to run a merge or correct a profile, which are tasks for administrators, or the account states themselves, which are in [Accounts and credits](../../administrators/explanation/accounts-and-credits.md).
 
 ## Why profiles are claimed
 
@@ -57,7 +57,7 @@ A merge moves everything the discarded record held onto the kept one:
 
 Any active sessions of the discarded person are ended. A merge cannot be undone, which is why the choice of which record to keep matters.
 
-Merging belongs to administrators because it destroys an identity. Rather than limiting it to superusers, FairDM ties it to the permission to change people, which the Portal Administrator and Community Manager roles hold. See [ADR 0021](../adr/0021-claims-and-merges-belong-to-a-named-role.md).
+Merging belongs to administrators because it destroys an identity. Rather than limiting it to superusers, FairDM ties it to the permission to change people, which the Portal Administrator and Community Manager roles hold. See [ADR 0021](../../adr/0021-claims-and-merges-belong-to-a-named-role.md).
 
 To help an administrator find records that need merging, the administration page of an unclaimed person lists other people with a similar name. The list is only a pointer. Nothing is claimed or merged because two names look alike, since two people can share a name.
 
@@ -71,9 +71,9 @@ A deactivated profile refuses every route for a reason of the same kind. Deactiv
 
 ## Related pages
 
-- [Profile claiming](../developers/reference/profile-claiming.md) lists the functions and exceptions.
-- [Claiming audit logs](../administrators/reference/claiming-audit-log.md) describes the log an administrator reads.
-- [How to merge two person records](../administrators/how-to/merge-two-person-records.md) walks through a merge.
-- [How to set up your profile](../users/set-up-your-profile.md) describes the "Is this you?" step.
-- [How to claim your profile with ORCID](../users/account/claim-your-profile-with-orcid.md) is the user guide for the first route.
-- [Settings](../developers/reference/settings.md) lists the settings that affect claiming.
+- [Profile claiming](../../developers/reference/profile-claiming.md) lists the functions and exceptions.
+- [Claiming audit logs](../../administrators/reference/claiming-audit-log.md) describes the log an administrator reads.
+- [How to merge two person records](../../administrators/how-to/merge-two-person-records.md) walks through a merge.
+- [How to set up your profile](../set-up-your-profile.md) describes the "Is this you?" step.
+- [How to claim your profile with ORCID](../account/claim-your-profile-with-orcid.md) is the user guide for the first route.
+- [Settings](../../developers/reference/settings.md) lists the settings that affect claiming.

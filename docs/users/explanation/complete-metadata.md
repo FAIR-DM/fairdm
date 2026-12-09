@@ -1,6 +1,6 @@
 # Complete metadata
 
-This page explains why a FairDM portal asks for descriptions, dates, identifiers, licences and credits as well as the data itself, and what the portal does with them. It covers the reasoning. It does not tell you how to write good metadata, which is in [How to write metadata others can reuse](../users/datasets/write-metadata-others-can-reuse.md), and it does not describe each screen where metadata is entered.
+This page explains why a FairDM portal asks for descriptions, dates, identifiers, licences and credits as well as the data itself, and what the portal does with them. It covers the reasoning. It does not tell you how to write good metadata, which is in [How to write metadata others can reuse](../datasets/write-metadata-others-can-reuse.md), and it does not describe each screen where metadata is entered.
 
 ## Metadata is what makes a record usable
 
@@ -17,9 +17,9 @@ Four kinds of reader depend on it.
 - **Repositories and harvesters.** Services that index or publish datasets need a fixed set of properties. A dataset that lacks them cannot be submitted without someone filling the gaps by hand.
 - **Programs.** A script that reads a portal's API relies on typed fields it can parse. A date written as free text, or a unit left out of a value, is something a program cannot recover.
 
-These readers correspond to the FAIR principles. Findability needs identifiers and descriptive metadata. Reuse needs a licence, provenance and enough context to interpret the data. Interoperability needs typed fields and shared vocabularies. See [FAIR data](fair-data.md).
+These readers correspond to the FAIR principles. Findability needs identifiers and descriptive metadata. Reuse needs a licence, provenance and enough context to interpret the data. Interoperability needs typed fields and shared vocabularies. See [FAIR data](../../about/background.md).
 
-Metadata can be open when the data is not. The FAIR principles ask that metadata stay accessible even when the data is no longer available. A FairDM dataset keeps two controls, one for whether its own metadata may be read and one for whether the data beneath it is published. See [Core data model](core-data-model.md).
+Metadata can be open when the data is not. The FAIR principles ask that metadata stay accessible even when the data is no longer available. A FairDM dataset keeps two controls, one for whether its own metadata may be read and one for whether the data beneath it is published. See [Core data model](../../about/data-model.md).
 
 ## Provenance
 
@@ -47,7 +47,7 @@ The portal uses what is entered, so incomplete metadata shows up as visible gaps
 
 ## Typed and controlled where it helps
 
-The portal limits free text where a list of agreed terms serves better. A description is one of a fixed set of types, so every dataset's abstract can be found in the same place. A date has a type and can be partial, so a record can say "2021" when the day is not known. An identifier has a type, and its value is unique across the portal, so one DOI cannot name two records. Roles and sample status come from controlled vocabularies. See [Controlled vocabularies](controlled-vocabularies.md).
+The portal limits free text where a list of agreed terms serves better. A description is one of a fixed set of types, so every dataset's abstract can be found in the same place. A date has a type and can be partial, so a record can say "2021" when the day is not known. An identifier has a type, and its value is unique across the portal, so one DOI cannot name two records. Roles and sample status come from controlled vocabularies. See [Controlled vocabularies](../../about/standards.md).
 
 ## What a portal cannot do
 

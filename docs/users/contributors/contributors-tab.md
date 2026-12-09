@@ -13,7 +13,7 @@ Open the record's page and choose its **Contributors** tab, or choose **See all*
 | Sample | `/samples/<portal ID>/contributors/` |
 | Measurement | `/measurements/<portal ID>/contributors/` |
 
-The tab opens for exactly the people who may open the record's own page, and answers everyone else as if the record did not exist. Only people who manage the record are offered the controls for changing it. Everyone else who may open the record sees the two lists and nothing more. See [Record access](../../explanation/record-access.md).
+The tab opens for exactly the people who may open the record's own page, and answers everyone else as if the record did not exist. Only people who manage the record are offered the controls for changing it. Everyone else who may open the record sees the two lists and nothing more. See [Record access](../explanation/record-access.md).
 
 ## People
 
@@ -41,11 +41,11 @@ A person holds one level on a record. Each level includes the ones before it.
 | Can edit | Also change the record and the data in it |
 | Can manage | Also change its contributors and their levels, change its visibility, publish it and delete it |
 
-A person added from the tab starts at **Can view**. An organization holds no level. A role says how a person took part and never changes a level. The reasoning, and how a level reaches the records beneath, is in [Record access](../../explanation/record-access.md).
+A person added from the tab starts at **Can view**. An organization holds no level. A role says how a person took part and never changes a level. The reasoning, and how a level reaches the records beneath, is in [Record access](../explanation/record-access.md).
 
 ## The roles each kind offers
 
-The roles depend on the record's kind. What each one means is in [Contributor roles](../../reference/contributor-roles.md).
+The roles depend on the record's kind. What each one means is in [Contributor roles](../reference/contributor-roles.md).
 
 | Record | Roles |
 |---|---|
@@ -56,7 +56,7 @@ The roles depend on the record's kind. What each one means is in [Contributor ro
 
 Everyone added to a project or a dataset, person or organization, holds Project Member. The role is ticked and cannot be unticked, and someone who holds it keeps it when their roles are edited.
 
-The person who creates a project or a dataset is credited on it at the **Can manage** level with the roles Creator, Project Member and Contact Person. A superuser who creates one is not credited, because a superuser cannot be a contributor. See [Accounts and credits](../../explanation/accounts-and-credits.md).
+The person who creates a project or a dataset is credited on it at the **Can manage** level with the roles Creator, Project Member and Contact Person. A superuser who creates one is not credited, because a superuser cannot be a contributor. See [Accounts and credits](../../administrators/explanation/accounts-and-credits.md).
 
 ## Add a person
 

@@ -6,7 +6,7 @@ This page lists the fields, vocabularies, methods, querysets and rules of the `M
 from fairdm.core.measurement.models import Measurement
 ```
 
-`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a table of its own. See [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md). Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one.
+`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a table of its own. See [Sample and measurement storage](../explanation/sample-and-measurement-storage.md). Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one.
 
 ## Fields
 

@@ -25,4 +25,4 @@ The contributor is credited on the record, last in their list, and a notice conf
 
 The organization you chose for a person is listed under Organizations on the record too, once, however many people are credited from it.
 
-The screens are described on [Contributors](contributors-tab.md). A person's account and how a profile is claimed are explained in [Accounts and credits](../../explanation/accounts-and-credits.md).
+The screens are described on [Contributors](contributors-tab.md). A person's account and how a profile is claimed are explained in [Accounts and credits](../../administrators/explanation/accounts-and-credits.md).

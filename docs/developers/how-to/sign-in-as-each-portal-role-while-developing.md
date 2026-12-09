@@ -37,7 +37,7 @@ A portal role changes what a person sees, and you only notice when you sign in a
 
 ## The result
 
-You can sign in as each role and see what it is allowed to do. What each role may do is in [Portal roles](../../administrators/reference/portal-roles.md). Test with these accounts and not with a superuser, which bypasses the portal's ordinary workflows. The reason is in [Accounts and credits](../../explanation/accounts-and-credits.md).
+You can sign in as each role and see what it is allowed to do. What each role may do is in [Portal roles](../../administrators/reference/portal-roles.md). Test with these accounts and not with a superuser, which bypasses the portal's ordinary workflows. The reason is in [Accounts and credits](../../administrators/explanation/accounts-and-credits.md).
 
 ## If an address already exists
 

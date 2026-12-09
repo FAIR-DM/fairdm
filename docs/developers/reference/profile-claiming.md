@@ -1,6 +1,6 @@
 # Profile claiming
 
-This page lists the functions, exceptions, adapters and models that take an unclaimed profile over for a person: the claiming services, the merge service, the duplicate finder, `ClaimingError`, `ClaimMethod` and `ClaimingAuditLog`. It does not explain why claiming works as it does, which is in [Profile claims](../../explanation/profile-claims.md), and it does not list settings, which are in [Settings](settings.md). To change the flow, see [How to extend the profile-claiming flow](../how-to/extend-the-profile-claiming-flow.md).
+This page lists the functions, exceptions, adapters and models that take an unclaimed profile over for a person: the claiming services, the merge service, the duplicate finder, `ClaimingError`, `ClaimMethod` and `ClaimingAuditLog`. It does not explain why claiming works as it does, which is in [Profile claims](../../users/explanation/profile-claims.md), and it does not list settings, which are in [Settings](settings.md). To change the flow, see [How to extend the profile-claiming flow](../how-to/extend-the-profile-claiming-flow.md).
 
 | Module | Holds |
 |---|---|

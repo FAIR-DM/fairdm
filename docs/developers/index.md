@@ -292,6 +292,12 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
+explanation/configuration-over-code
+explanation/portal-settings
+explanation/sample-and-measurement-storage
+explanation/location-records
+explanation/rest-api
+explanation/file-import-and-export
 explanation/how-a-measurement-reports-its-value
 explanation/how-api-callers-are-limited
 explanation/how-fairdm-views-are-layered

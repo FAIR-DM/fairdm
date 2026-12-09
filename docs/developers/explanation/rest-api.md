@@ -21,5 +21,5 @@ more. The API answers by the same rules as the pages, so a private record stays 
 Each portal publishes an OpenAPI 3 description of its own API, with interactive documentation
 beside it. The documentation works without an internet connection, which suits a portal inside an
 institute's network. To start, see
-[how to read a dataset's samples with a script](../users/api/read-a-datasets-samples-with-a-script.md).
-The [REST API reference](../developers/reference/rest-api.md) lists every address.
+[how to read a dataset's samples with a script](../../users/api/read-a-datasets-samples-with-a-script.md).
+The [REST API reference](../reference/rest-api.md) lists every address.

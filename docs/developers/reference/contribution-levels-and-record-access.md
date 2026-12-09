@@ -1,6 +1,6 @@
 # Contribution levels and record access
 
-This page lists the classes, functions and querysets that turn a contribution level into a permission answer on a project, dataset, sample or measurement: `ContributionLevel`, `REQUIRED_LEVEL`, `RecordAccess`, `RecordLevelBackend`, the queryset methods `with_level`, `accessible_to` and `visible_to`, and `ManagerOnlyFieldsMixin`. It does not explain why access works this way, which is in [Record access](../../explanation/record-access.md) and in [ADR 0025](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), or the methods that change a level, which are in [Crediting](crediting.md).
+This page lists the classes, functions and querysets that turn a contribution level into a permission answer on a project, dataset, sample or measurement: `ContributionLevel`, `REQUIRED_LEVEL`, `RecordAccess`, `RecordLevelBackend`, the queryset methods `with_level`, `accessible_to` and `visible_to`, and `ManagerOnlyFieldsMixin`. It does not explain why access works this way, which is in [Record access](../../users/explanation/record-access.md) and in [ADR 0025](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), or the methods that change a level, which are in [Crediting](crediting.md).
 
 ## ContributionLevel
 

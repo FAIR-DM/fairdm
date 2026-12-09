@@ -19,4 +19,4 @@ can be undone. The template to fill in is the same Excel file the export writes,
 The columns of a file come from the type's table schema, built from its model. The portal
 publishes each schema as a [Frictionless Table Schema](https://specs.frictionlessdata.io/table-schema/),
 an open standard for describing tabular data, so other tools can check a file before it is sent.
-The [table schema reference](../developers/reference/table-schema.md) lists every column kind.
+The [table schema reference](../reference/table-schema.md) lists every column kind.

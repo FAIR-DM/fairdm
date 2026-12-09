@@ -78,7 +78,7 @@ makes your data yours.
 :gutter: 3
 
 :::{grid-item-card} {octicon}`database;1.5em` A data model that fits your science
-:link: explanation/core-data-model
+:link: about/data-model
 :link-type: doc
 
 A shared backbone of projects, datasets, samples and measurements. You add the fields your
@@ -86,7 +86,7 @@ discipline needs and the database checks every value.
 :::
 
 :::{grid-item-card} {octicon}`mortar-board;1.5em` Credit where it's due
-:link: explanation/contributor-credit
+:link: about/features/attribution
 :link-type: doc
 
 Every record names the people and organizations behind it and the role each one played.
@@ -94,7 +94,7 @@ Contributors sign in with their ORCID.
 :::
 
 :::{grid-item-card} {octicon}`lock;1.5em` You decide who sees what
-:link: explanation/record-access
+:link: about/features/community
 :link-type: doc
 
 Keep work private while it is in progress. Give collaborators access record by record and
@@ -102,7 +102,7 @@ publish when you are ready.
 :::
 
 :::{grid-item-card} {octicon}`plug;1.5em` An API for every record
-:link: users/api/read-a-datasets-samples-with-a-script
+:link: about/features/import-and-export
 :link-type: doc
 
 Every record and every type you add can be read and changed through a REST API, so your
@@ -110,7 +110,7 @@ scripts and analysis tools can work with the portal directly.
 :::
 
 :::{grid-item-card} {octicon}`location;1.5em` A place on the map
-:link: explanation/location-records
+:link: about/features/discovery
 :link-type: doc
 
 Every sample and measurement carries a location the database can search, and a location stays
@@ -118,7 +118,7 @@ hidden from anyone who may not see the record.
 :::
 
 :::{grid-item-card} {octicon}`verified;1.5em` Ready for a DOI
-:link: explanation/publication-and-dois
+:link: about/features/publication
 :link-type: doc
 
 Datasets carry the metadata DataCite asks for, so the step from your portal to a citable DOI is
@@ -194,7 +194,7 @@ through it from an empty project.
 FairDM stands on tools with long track records and large communities: Python and Django,
 PostgreSQL with PostGIS, Redis and Celery. Pages are rendered on the server and styled with
 Tailwind CSS and daisyUI, so a portal looks finished without any frontend work. Container images
-take it from your laptop to a server. [Technology stack](explanation/technology-stack.md)
+take it from your laptop to a server. [Technology and maintenance](about/technology.md)
 explains each choice.
 
 ## In use
@@ -255,4 +255,6 @@ developers/index
 users/index
 administrators/index
 changelog
+reference/glossary
+contributing/index
 ```

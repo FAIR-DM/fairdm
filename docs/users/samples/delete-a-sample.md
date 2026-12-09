@@ -4,7 +4,7 @@ Deleting a sample removes it from the portal for good, together with its descrip
 
 ## Before you start
 
-You need to be able to manage the sample, which means holding the **Can manage** level on it or on the record above it. Someone who can only edit the sample does not see **Delete this sample**. See [Record access](../../explanation/record-access.md).
+You need to be able to manage the sample, which means holding the **Can manage** level on it or on the record above it. Someone who can only edit the sample does not see **Delete this sample**. See [Record access](../explanation/record-access.md).
 
 Deletion cannot be undone. The sample's measurements are not deleted with it. A sample that has measurements cannot be deleted until they are gone.
 

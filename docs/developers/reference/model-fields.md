@@ -111,7 +111,7 @@ A year-only value is stored as the year alone and a year-and-month value as the 
 
 `vocabulary` is the address of a concept scheme, several addresses, or a `Vocabulary(uri)` from the same module. A slug raises `TypeError` when the field is declared. `collection` is the address of one of the vocabulary's collections and limits the field to its members, and `branch` is the address of a concept and limits the field to it and every concept below it. Each needs exactly one vocabulary.
 
-The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `python manage.py sync_vocabularies` loads the vocabulary. The vocabularies FairDM uses are described in [Controlled vocabularies](../../explanation/controlled-vocabularies.md).
+The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `python manage.py sync_vocabularies` loads the vocabulary. The vocabularies FairDM uses are described in [Controlled vocabularies](../../about/standards.md).
 
 ## MultiConceptField
 

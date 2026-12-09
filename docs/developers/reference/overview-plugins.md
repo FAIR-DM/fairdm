@@ -292,4 +292,4 @@ A sample or measurement overview decides who may open a record through the base 
 | `visible_to(user)` | The records in a dataset that is public and published and not in a private project, and those the user holds at least the view level on, on the record or from its dataset or that dataset's project. |
 | `with_level(user, level)` | The records the user holds at least that level on. |
 
-`SampleQuerySet` and `MeasurementQuerySet` have all three. A queryset of your own for a record with a `dataset` foreign key can use the mixin. See [Record access](../../explanation/record-access.md).
+`SampleQuerySet` and `MeasurementQuerySet` have all three. A queryset of your own for a record with a `dataset` foreign key can use the mixin. See [Record access](../../users/explanation/record-access.md).

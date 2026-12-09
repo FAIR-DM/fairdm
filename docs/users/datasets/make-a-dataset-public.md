@@ -4,7 +4,7 @@ Making a dataset public lets anyone, signed in or not, open its page and read it
 
 ## Before you start
 
-You need the **Can manage** level on the dataset or on the project above it. Only managers see the **Visibility** field. See [Record access](../../explanation/record-access.md).
+You need the **Can manage** level on the dataset or on the project above it. Only managers see the **Visibility** field. See [Record access](../explanation/record-access.md).
 
 ## Steps
 
@@ -18,6 +18,6 @@ You need the **Can manage** level on the dataset or on the project above it. Onl
 
 The dataset's page opens to everyone. It appears on the [Datasets](datasets.md) screen, and the **Private** badge and the private-dataset notice are gone. The badge reads **Unpublished** until the dataset is published.
 
-Making a dataset public does not release its samples and measurements. They stay hidden until the dataset is published, and the page tells visitors so. Publication is a separate step that a researcher cannot take from a portal screen. See [Publication and DOIs](../../explanation/publication-and-dois.md).
+Making a dataset public does not release its samples and measurements. They stay hidden until the dataset is published, and the page tells visitors so. Publication is a separate step that a researcher cannot take from a portal screen. See [Publication and DOIs](../explanation/publication-and-dois.md).
 
 When the dataset sits in a private project, visitors can open the dataset but do not see the project named or linked. Make the project public on its [Edit details](../projects/edit-details.md) screen if you want it shown.

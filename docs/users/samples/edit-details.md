@@ -6,7 +6,7 @@ The Edit details screen changes a sample's own fields, such as its name, its ima
 
 Open the sample's page and choose **Edit** in its header. The address is `/samples/` followed by the sample's portal ID and `/edit/`.
 
-You see the entry when you may change the sample. See [Record access](../../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
+You see the entry when you may change the sample. See [Record access](../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
 
 ## The form
 

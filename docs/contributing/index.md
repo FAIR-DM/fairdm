@@ -1,4 +1,4 @@
-# Framework Contributors
+# Contributing
 
 **For FairDM framework contributors** who want to contribute to the core framework itself.
 
@@ -45,4 +45,12 @@ standards/documentation
 documentation/index
 feature-documentation
 testing/index
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Project
+
+/adr/index
+/ROADMAP
 ```

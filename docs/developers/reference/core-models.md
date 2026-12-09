@@ -1,6 +1,6 @@
 # Core models
 
-This page lists the fields, choices, managers and rules of the two fixed core models, `Project` and `Dataset`, and the fields they share with samples and measurements. It does not cover the two models you extend, which are on [Sample model](sample-model.md) and [Measurement model](measurement-model.md), or why the four levels exist, which is in [Core data model](../../explanation/core-data-model.md). Methods are listed by name only. Their signatures are on the [Python API](python-api.md) page.
+This page lists the fields, choices, managers and rules of the two fixed core models, `Project` and `Dataset`, and the fields they share with samples and measurements. It does not cover the two models you extend, which are on [Sample model](sample-model.md) and [Measurement model](measurement-model.md), or why the four levels exist, which is in [Core data model](../../about/data-model.md). Methods are listed by name only. Their signatures are on the [Python API](python-api.md) page.
 
 Import the models from their own modules:
 
@@ -226,11 +226,11 @@ The roles a person or organization can hold on a record come from the contributo
 | Project | `creator`, `project-leader`, `project-member`, `project-manager`, `contact-person`, `other` |
 | Dataset | `creator`, `contact-person`, `data-collector`, `data-curator`, `data-manager`, `editor`, `producer`, `related-person`, `researcher`, `project-leader`, `project-manager`, `project-member`, `supervisor`, `work-package-leader`, `rights-holder`, `other` |
 
-The vocabularies' addresses are constants in `fairdm.core.vocabularies`, and `get_type_concepts()` on a row model returns the concepts its collection offers. See [Controlled vocabularies](../../explanation/controlled-vocabularies.md).
+The vocabularies' addresses are constants in `fairdm.core.vocabularies`, and `get_type_concepts()` on a row model returns the concepts its collection offers. See [Controlled vocabularies](../../about/standards.md).
 
 ## Permissions
 
-Both models declare these permissions beside Django's four. Who holds them on a record is decided by the level a person has on it, as described in [Record access](../../explanation/record-access.md).
+Both models declare these permissions beside Django's four. Who holds them on a record is decided by the level a person has on it, as described in [Record access](../../users/explanation/record-access.md).
 
 | Model | Permissions |
 |---|---|

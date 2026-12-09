@@ -1,6 +1,6 @@
 # Sample and measurement storage
 
-This page explains how the database holds the sample and measurement types you define, and why FairDM stores them this way. It covers inheritance, what that means for queries and what it rules out. It does not show how to write a type, which is in [How to add a sample type](../developers/how-to/add-a-sample-type.md) and [How to add a measurement type](../developers/how-to/add-a-measurement-type.md).
+This page explains how the database holds the sample and measurement types you define, and why FairDM stores them this way. It covers inheritance, what that means for queries and what it rules out. It does not show how to write a type, which is in [How to add a sample type](../how-to/add-a-sample-type.md) and [How to add a measurement type](../how-to/add-a-measurement-type.md).
 
 ## One base table and one table for each type
 
@@ -42,7 +42,7 @@ A measurement refers to a sample, not to a rock sample or a water sample, so it 
 
 **Shared things are written once.** A single base table means a dataset's samples can be listed, counted, related and credited without knowing in advance which types exist. A portal that adds a type later does not have to change how any of that works.
 
-**Types are ordinary Django models.** You write them as you would any model. They get migrations, the Django admin, validators and the ORM, and the registry can read their fields to build forms, tables, filters and API serializers. See [What registering a type produces](../developers/explanation/what-registering-a-type-produces.md).
+**Types are ordinary Django models.** You write them as you would any model. They get migrations, the Django admin, validators and the ORM, and the registry can read their fields to build forms, tables, filters and API serializers. See [What registering a type produces](what-registering-a-type-produces.md).
 
 ## What it rules out
 
@@ -50,15 +50,15 @@ A measurement refers to a sample, not to a rock sample or a water sample, so it 
 
 **The registry refuses the base models.** Registering `Sample` or `Measurement` itself, or an abstract model, is refused when the registration is read, so a mistake stops the portal at start-up.
 
-**A type cannot reuse a reserved name.** Every sample and measurement already has `location`, `location_elevation` and `location_uncertainty`. A type that declares a field of the same name clashes with the inherited one. See [ADR 0032](../adr/0032-a-location-is-a-value-on-each-record.md).
+**A type cannot reuse a reserved name.** Every sample and measurement already has `location`, `location_elevation` and `location_uncertainty`. A type that declares a field of the same name clashes with the inherited one. See [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
 **Reading a type's own fields costs a join.** The price of a table for each type is that a type's own fields live in a second table. A list of one type reads that table directly. A list that mixes types needs the extra query for each type described above.
 
 ## The same rule for the core levels
 
-Projects and datasets are not polymorphic. They have one shape in every portal, which is part of what makes portals interoperable. See [Core data model](core-data-model.md).
+Projects and datasets are not polymorphic. They have one shape in every portal, which is part of what makes portals interoperable. See [Core data model](../../about/data-model.md).
 
 ## Related pages
 
-- [Sample model](../developers/reference/sample-model.md) and [Measurement model](../developers/reference/measurement-model.md) list the base fields.
-- [How to register a sample or measurement type](../developers/how-to/register-a-sample-or-measurement-type.md) covers registration.
+- [Sample model](../reference/sample-model.md) and [Measurement model](../reference/measurement-model.md) list the base fields.
+- [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md) covers registration.

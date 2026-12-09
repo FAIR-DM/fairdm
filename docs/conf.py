@@ -22,10 +22,10 @@ html_theme_options.update(
             "image_light": "_static/fairdm_light.svg",
             "image_dark": "_static/fairdm_dark.svg",
         },
-        "header_links_before_dropdown": 5,
-        # fairdm-docs adds a Changelog link to GitHub by default. The changelog is
-        # a page of this site, so it is a plain link in the header and nothing is left
-        # for a "More" dropdown.
+        "header_links_before_dropdown": 4,
+        # fairdm-docs adds a Changelog link to GitHub by default. The changelog is a
+        # page of this site and sits in the More dropdown with the glossary and
+        # contributing pages.
         "external_links": [],
         "navbar_align": "left",
         "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],

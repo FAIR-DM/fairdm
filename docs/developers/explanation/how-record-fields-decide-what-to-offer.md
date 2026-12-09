@@ -1,6 +1,6 @@
 # How record fields decide what to offer
 
-This page explains why a record field offers the records it does, why it accepts only those, and what it shows for a record the person using it may not see. It covers the reasoning. It does not list the fields, arguments and addresses, which are in [Record fields](../reference/record-fields.md), and it does not describe how to add one to a form, which is in [How to add a record field to a form](../how-to/add-a-record-field-to-a-form.md). Who may open a record in the first place is decided elsewhere, in [Record access](../../explanation/record-access.md).
+This page explains why a record field offers the records it does, why it accepts only those, and what it shows for a record the person using it may not see. It covers the reasoning. It does not list the fields, arguments and addresses, which are in [Record fields](../reference/record-fields.md), and it does not describe how to add one to a form, which is in [How to add a record field to a form](../how-to/add-a-record-field-to-a-form.md). Who may open a record in the first place is decided elsewhere, in [Record access](../../users/explanation/record-access.md).
 
 ## A field is a search box that must not leak
 

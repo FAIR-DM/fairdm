@@ -18,4 +18,4 @@ The profile must hold your ORCID iD and must still be unclaimed. To check, find 
 
 The profile is your account. Open it from the [People](../community/people.md) screen. The badge reads **Claimed profile** where it read **Unclaimed profile**, the notice has gone and the credits that were already on the profile are listed under **Projects** and **Datasets**. See [Your profile](your-profile.md).
 
-If the profile does not change, see [How to fix a profile that will not claim](fix-a-profile-that-will-not-claim.md). For why the portal only trusts an ORCID iD on an unclaimed profile, see [Profile claims](../../explanation/profile-claims.md).
+If the profile does not change, see [How to fix a profile that will not claim](fix-a-profile-that-will-not-claim.md). For why the portal only trusts an ORCID iD on an unclaimed profile, see [Profile claims](../explanation/profile-claims.md).

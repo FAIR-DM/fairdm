@@ -24,7 +24,7 @@ None of the four [portal roles](../reference/portal-roles.md) holds the permissi
 
 The page confirms the publication and names the version's number, which is the year and the version's place among that year's versions, such as 2026.1. The text is served at `/legal/<slug>/` for everyone.
 
-A signed-in person who has not agreed to a document they must agree to is asked on their next page. Publishing sends nobody a message, so tell people yourself. Who is asked, and what happens to those who agreed to an earlier version, is explained in [Legal agreements](../../explanation/legal-agreements.md).
+A signed-in person who has not agreed to a document they must agree to is asked on their next page. Publishing sends nobody a message, so tell people yourself. Who is asked, and what happens to those who agreed to an earlier version, is explained in [Legal agreements](../explanation/legal-agreements.md).
 
 A published version can never be edited or deleted, and the document's slug cannot change once a version is published. To correct a text, open the version in force and choose **Start the next version**. The new draft opens with the wording of the version in force. Publishing a draft that says exactly what the version in force says is refused.
 

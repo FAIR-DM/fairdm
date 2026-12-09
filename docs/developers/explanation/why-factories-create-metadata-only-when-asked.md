@@ -36,4 +36,4 @@ An identifier's value must be unique across every record that carries identifier
 
 The same reasoning explains why a `MeasurementFactory` has no default sample. A default would have to be a sample of some concrete type, and the factory has none to choose. A test passes one, or the portal's factory declares one.
 
-For how the rest of the data model is arranged, see [Core data model](../../explanation/core-data-model.md) and [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md).
+For how the rest of the data model is arranged, see [Core data model](../../about/data-model.md) and [Sample and measurement storage](sample-and-measurement-storage.md).

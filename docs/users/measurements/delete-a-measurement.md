@@ -4,7 +4,7 @@ Deleting a measurement removes it from the portal for good, together with its de
 
 ## Before you start
 
-You need to be able to manage the measurement, which means holding the **Can manage** level on it or on the record above it. Someone who can only edit the measurement does not see **Delete this measurement**. See [Record access](../../explanation/record-access.md).
+You need to be able to manage the measurement, which means holding the **Can manage** level on it or on the record above it. Someone who can only edit the measurement does not see **Delete this measurement**. See [Record access](../explanation/record-access.md).
 
 Deletion cannot be undone.
 
