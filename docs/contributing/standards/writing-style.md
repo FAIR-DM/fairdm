@@ -57,7 +57,11 @@ plainly.
   bibliography is checked against its DOI or catalogue record before it is cited, and figures are
   checked against the source itself.
 - Every statement about what FairDM does is checked against the code.
-- Anything that isn't built yet is marked *(planned)* where it comes up.
+- Anything that isn't built yet is said to be planned, in a full sentence where it comes up:
+  "Ranked search is planned", "A planned addon will package the dataset". Never a
+  "(Planned)" label followed by a sentence fragment.
+- Never claim more than the code guarantees. A record's own identifier, for example, is kept
+  free to change until its dataset is published, so it is never described as permanent.
 - When naming initiatives, services or repositories, say that they are examples. The pages make
   a point. They don't try to list everything.
 

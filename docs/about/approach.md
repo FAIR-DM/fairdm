@@ -62,7 +62,7 @@ what a FairDM portal does for each of the four headings of the principles
 
 | Principle | What a FairDM portal does |
 |---|---|
-| Findable | Every record has a stable identifier and a permanent address in the portal. Records can carry identifiers issued elsewhere, such as DOIs, IGSNs, ORCID iDs and ROR IDs, each typed from a controlled list. Lists can be filtered and the portal can be searched. |
+| Findable | Every record has its own identifier and address in the portal. Records can carry identifiers issued elsewhere, such as DOIs, IGSNs, ORCID iDs and ROR IDs, each typed from a controlled list. Lists can be filtered and the portal can be searched. |
 | Accessible | Records are reached over standard web protocols, as pages and through a REST API, under the same access rules. People sign in, and scripts use tokens. A dataset's description can be public while its samples and measurements are still held back. |
 | Interoperable | Every portal shares the core model. Description, date, identifier and role types are terms from published vocabularies, each with its own persistent web address. Records link to related records, and to resources elsewhere, through typed identifiers. |
 | Reusable | Datasets carry a licence, typed descriptions such as an abstract and methods, and credited contributors with their roles. Samples record where they came from, and measurements name the sample they were made on. Each community's own types carry the standards of its field. |

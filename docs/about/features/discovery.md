@@ -16,9 +16,9 @@ Search covers the whole portal from the header. It finds projects, datasets, sam
 measurements, people, organisations and literature, matching names, portal identifiers and, for
 projects and datasets, external identifiers such as DOIs. Dataset searches also match
 descriptions and keywords. A record the person searching may not open is neither listed nor
-counted. Search today matches text directly and doesn't rank its results. *(Planned)* Search
-that ranks results and stays fast as a portal grows, and sorting that works the same way on
-every list.
+counted. Search today matches text directly and doesn't rank its results.
+Search that ranks its results and stays fast as a portal grows is planned, along with sorting
+that works the same way on every list.
 
 ## Place
 
@@ -43,8 +43,8 @@ qualified references to other data that the FAIR principles ask for {cite:p}`wil
 Every record is also reachable through the portal's [REST API](import-and-export.md), under the
 same access rules as its pages. Dataset search engines find
 datasets through structured metadata published in web pages, most commonly in the schema.org
-vocabulary {cite:p}`brickley2019datasetsearch`. *(Planned)* Each record's page will carry that
+vocabulary {cite:p}`brickley2019datasetsearch`. Each record's page is planned to carry that
 metadata, together with listings that crawlers can walk, so that a portal's datasets appear in
-dataset search services. *(Planned)* Other portals and services will be able to harvest a
-portal's records through the protocols the research data community already uses, rather than by
-exporting and importing files by hand.
+dataset search services. Harvesting is planned too, so that other portals and services can
+collect a portal's records through the protocols the research data community already uses,
+rather than by exporting and importing files by hand.

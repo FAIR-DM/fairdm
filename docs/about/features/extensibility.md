@@ -12,15 +12,15 @@ written once as an addon and each portal enables it with one line of configurati
 FairDM leaves out of its core, such as the planned
 [addon for formal publication](publication.md), are built this way. A community's sample and measurement types
 are ordinary Python code too, so they can already be packaged and installed in another portal.
-*(Planned)* Installing such a package will be all a receiving portal has to do, so that
-communities working on similar material can share one data model and the portals built on it can
-read each other's records.
+Making that installation all a receiving portal has to do is planned, so that communities working
+on similar material can share one data model and the portals built on it can read each other's
+records.
 
 A plugin adds a page to a kind of record. Registering one gives it an address under the record,
 an entry in the record's tabs and the record itself to work with, and a plugin can be limited to
 the people who should see it. A community could add an analysis page to every dataset, for
 example, or a page that plots a sample's measurements. Plugins attach today to the core record
-types. *(Planned)* Plugins that attach to any type a portal or an addon registers.
+types, and letting them attach to any type a portal or an addon registers is planned.
 
 ## Changing the defaults
 

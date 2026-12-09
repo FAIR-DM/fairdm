@@ -13,15 +13,15 @@ identifiers, licence and relations to literature use DataCite's types. Every cre
 properties DataCite defines for a creator or contributor, and a project's funding takes the shape
 of a DataCite funding reference. A dataset can be exported as DataCite XML, written against
 version 4.4 of the schema, and projects as DataCite JSON. The dataset export doesn't yet fill in
-every property, and *(planned)* making it complete enough to hand to a data publisher unaided is
-part of the work on [formal publication](features/publication.md).
+every property. Making it complete enough to hand to a data publisher unaided is planned as part
+of the work on [formal publication](features/publication.md).
 
 Search engines read a different vocabulary. Schema.org is a shared vocabulary for structured data
 in web pages, created by the major search engines {cite:p}`guha2016schemaorg`, and dataset
 search services find datasets through the schema.org metadata embedded in the pages that
-describe them {cite:p}`brickley2019datasetsearch`. FairDM can already describe people and
-organisations in schema.org JSON-LD. *(Planned)* Schema.org metadata in every record's page, so
-that a portal's datasets appear in dataset search services.
+describe them {cite:p}`brickley2019datasetsearch`. FairDM already describes people and
+organisations in schema.org JSON-LD, and the same kind of metadata is planned for every record's
+page, so that a portal's datasets can be found through dataset search services.
 
 ## Persistent identifiers
 
@@ -36,12 +36,16 @@ ISNI and ResearcherID where they have them, and organisations by ROR IDs
 straight to its resolver. A portal records and links these identifiers but never issues them.
 That is done by the registries that own them.
 
-Every record also has an identifier of its own within the portal. It is short, generated when
-the record is created, never changes, and starts with a letter that says what kind of record it
-is: `p` for a project, `d` for a dataset, `s` for a sample and `m` for a measurement. It gives
-the record a permanent address in the portal, whatever happens to the address of its pages. It
-is stable within the portal, but it isn't a global persistent identifier in the sense the FAIR
-principles mean.
+Every record also has a short identifier of its own, starting with a letter that says what kind
+of record it is: `p` for a project, `d` for a dataset, `s` for a sample and `m` for a
+measurement. It gives the record an address in the portal and is how the API refers to it, but it
+is deliberately not the database's key, and until a dataset is published its identifiers are
+treated as provisional. The same physical sample, or the same field site, may be described in two
+portals by people who don't know of each other. Where both records carry the same IGSN, they can
+be recognised as one, merged, and given a single identifier that holds in both portals. Detecting
+and merging duplicates across portals in this way is planned, and is the reason a record's own
+identifier is kept free to change. It is not a global persistent identifier in the sense the FAIR
+principles mean, and doesn't replace one.
 
 ## Controlled vocabularies
 
@@ -63,7 +67,7 @@ portal when it imports the vocabularies again, with no new release of FairDM. Ke
 same way, drawn from controlled vocabularies, with free tags alongside them for words a
 vocabulary doesn't hold.
 
-## Licences, dates and places
+## Licences, dates and locations
 
 Every dataset names its licence, from the Creative Commons licences and the CC0 public
 domain dedication, and portals that don't choose otherwise default to CC BY 4.0. In DataCite
@@ -113,9 +117,9 @@ accessibility in mind.
 FairDM is also written to be translated. Its development rules require every piece of interface
 text to be marked for translation with Django's standard translation system, and some of the
 text a portal's administrators enter, such as the portal's name, can already be held in several
-languages. *(Planned)* The translations themselves, which will follow the 1.0 release once the
-framework's text has settled, bringing the interface in contributors' own languages with their
-regional conventions for dates and numbers.
+languages. The translations themselves are planned to follow the 1.0 release, once the
+framework's text has settled, and will bring the interface in contributors' own languages with
+their regional conventions for dates and numbers.
 
 ## Research software
 

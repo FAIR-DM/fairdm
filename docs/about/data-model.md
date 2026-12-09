@@ -54,8 +54,8 @@ its sample.
 ## What every record carries
 
 All four levels share a common set of fields, so any tool can treat any record the same way.
-Every record has a name, an optional image and a short identifier that is generated when it is
-created, never changes and gives the record a permanent address in the portal. Its descriptions,
+Every record has a name, an optional image and a short identifier that gives it an address in
+the portal. Its descriptions,
 dates and identifiers are typed. An abstract, a methods statement, a collection period, a DOI or
 an IGSN is each one row of a named type, and the types are terms from published controlled
 vocabularies, each with its own persistent web address. Dates can be partial, so a record can say
@@ -114,7 +114,6 @@ be handed to a data publisher without being remapped for each portal. And becaus
 portals usually outlive the projects that fund them, a core that changes slowly and deliberately
 is one that a small community can keep running for years. Domain detail belongs in the
 community's own types, where there is room for as much of it as the science requires. Those types
-are ordinary Python code, so they can be packaged and installed in another portal. *(Planned)*
-Installing a package of types will be all a receiving portal needs to do, so
-that communities working on similar material can share one data model rather than each defining
-its own.
+are ordinary Python code, so they can be packaged and installed in another portal, and making
+that installation all a receiving portal needs to do is planned. Communities working on similar
+material will then be able to share one data model rather than each defining its own.

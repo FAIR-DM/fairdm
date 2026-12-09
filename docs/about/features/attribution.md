@@ -62,6 +62,6 @@ credit is kept.
 
 Each dataset's page shows how to cite it, in DataCite's form: its creators, the year, the title,
 the publisher and an identifier {cite:p}`datacite2024schema`. The identifier is the dataset's
-DOI once it has one, and its permanent address in the portal until then. A dataset that has been
+DOI once it has one, and its address in the portal until then. A dataset that has been
 described in a data paper or [published in a repository](publication.md) can point to that
 publication, and its page then cites the publication instead.
