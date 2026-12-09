@@ -1,75 +1,93 @@
 # Technology and maintenance
 
-What FairDM is built on, how a portal is run and kept safe, and who maintains the framework.
-This page may grow into a section of its own.
+FairDM is built from widely used, openly licensed software, so that a small team can run a
+portal safely and keep it running for years.
 
-## Built on established tools
+## Established foundations
 
-- Python and Django, PostgreSQL with PostGIS, Redis and Celery.
-- Why widely used, long-lived open-source tools: support, security fixes, people who know them.
+A research portal has to outlast the project that builds it, so FairDM is built on tools that
+have already lasted. It is written in Python with Django, a web framework whose releases
+receive security and data-loss fixes for three years {cite:p}`django2026release`. Data is held in PostgreSQL, whose major versions are
+supported for five years {cite:p}`postgresql2026versioning`, with the PostGIS extension for
+locations. Work that shouldn't hold up a page, such as fetching records from ORCID and ROR or
+writing backups, runs in the background in Celery, and a Redis-compatible store such as Valkey
+holds the cache and the queue of waiting tasks. All of these are [open source](features/open-source.md) and maintained by large
+communities. Security fixes arrive from the people who know the code best, and a portal's
+developers can find answers, documentation and help for the tools it is built on without relying
+on FairDM's maintainers alone.
 
-## How a portal is put together
+## How a portal is built
 
-- The framework, the portal built on it, and the addons the portal installs.
-- What a portal's own code contains.
+A portal has three parts. FairDM provides the core, with its records, people, permissions,
+interface, API and imports. A community's own code adds the sample and measurement types
+particular to its science and the settings that make the portal its own. Addons supply anything
+the core leaves out, and a portal installs only those it needs. FairDM itself is assembled from
+packages released and versioned on their own, among them django-mvp for the application layout
+and page components, django-literature for publications, django-content-license for licences and
+django-controlled-vocabularies for vocabularies, so that each can be improved and reused by
+projects that are not FairDM portals.
 
-## The interface
-
-- Pages rendered on the server, styled with Tailwind CSS and daisyUI.
-- No frontend work needed for a working portal.
+Pages are drawn on the server, in Django's own templates, from a library of shared components
+styled with daisyUI and Tailwind CSS. The styles come ready-built with the framework, so a
+working portal needs no JavaScript build step and no frontend developer. Parts of a page that
+change, such as a filtered table or a step in a form, update in place without a full reload.
 
 ## Running a portal
 
-- Container images and the stack FairDM ships for production.
-- Settings that refuse to start a production portal with an unsafe configuration.
-- Error tracking and a control room for the portal's services.
+FairDM publishes the container images a portal is built on, and each release names the database
+version it is tested with. A portal's production image starts from FairDM's runtime image, which
+holds no compiler and no development tools, and runs three processes from it: the web server, a
+background worker and the scheduler that starts the regular tasks. The database and the cache
+run beside them.
 
-## Keeping a community's data safe
+A production portal checks its own configuration before it starts. A missing secret key, an
+insecure setting or a backup without encryption stops it from starting at all, rather than
+leaving it running with a weakness no one has noticed. Each problem has a code and a page in
+the documentation that explains how to fix it. Once a portal is running, its errors can be sent
+to Sentry for the developers to follow up, and a control room in the administration interface
+shows whether the cache and the background workers are working.
 
-### Backups
+## Keeping data safe
 
-- The database and uploaded files are backed up on a schedule, weekly by default.
-- A set number of backups is kept, and older ones are removed.
+A community's portal may hold the only structured copy of decades of its data, so backups are
+part of the framework, not left for each portal to add. A portal backs up its database and its
+uploaded files every week without any configuration, keeps the four most recent backups of each
+by default, and removes older ones. The schedule and the number kept can be changed in the
+administration interface and the settings. Backups can be written to a volume on the server or to
+S3-compatible object storage, in a bucket of their own, kept apart from the portal's files. A
+production portal that keeps its backups only on its own disk is warned, since a backup on the
+same machine is lost with it.
 
-### Where backups are stored
+Every backup is encrypted. A production portal refuses to start without an encryption key, and
+it holds only the public half of that key. The private key, which is needed to read a backup,
+is kept away from the server. A backup copied from storage can't be read without it, and an
+attacker who takes over the portal itself still can't read its earlier backups.
 
-- On the server's disk or in S3-compatible object storage.
-- A bucket of their own, separate from the portal's files, and copies kept off the server.
-
-### Encryption
-
-- A production portal encrypts every backup and refuses to start without a key.
-- The portal holds only the public key, so a stolen backup can't be read, and the private key
-  is kept apart from the server.
-
-### Restoring
-
-- Restoring a portal from a backup, and testing that it works.
-
-### Security
-
-- Secure defaults, security releases of the tools FairDM is built on, and keeping a portal up to
-  date.
+A backup is only worth what can be restored from it. A portal is restored from its backups with
+the standard restore commands of the tools it is built on, and the same steps can be rehearsed
+in a separate, empty deployment, which proves that a backup and its key work without touching
+the running portal.
 
 ## How FairDM is developed
 
-- Open source under the MIT licence.
-- Tests and continuous integration on every change. Releases on PyPI.
-- Decisions recorded as architecture decision records.
-- The companion packages FairDM is built from.
+FairDM's code, issues and plans are public on GitHub, under the MIT licence. More than 5,000
+automated tests run on every change, including tests that drive a real browser, and they run
+inside FairDM's development image, the one a portal's production image is built from, against
+the database version a release declares. Updates to FairDM's own dependencies are proposed automatically each week and
+accepted only when the tests pass. Every release is published on the Python Package Index and
+recorded in the changelog, and the reasoning behind more than fifty design decisions is kept in
+published decision records.
 
 ## Status and direction
 
-- The current version and the path to 1.0.
-- Links to the goals and the [roadmap](../ROADMAP.md).
+FairDM's current release is 0.9.0, from December 2026. Before version 1.0, a release can still
+change how a portal is built. Version 1.0 will follow
+once every goal the [roadmap](../ROADMAP.md) marks as expected has been met, and from then on, a
+change that could break a portal will only arrive in a new major version
+{cite:p}`preston2013semver`.
 
 ## Who maintains FairDM
 
-- Developed and maintained at the GFZ Helmholtz Centre for Geosciences in Potsdam.
-- The maintainers.
-- Funding.
-
-## Getting involved
-
-- Reporting issues, contributing code and documentation. See
-  [Contributing](../contributing/index.md).
+FairDM is developed and maintained at the GFZ Helmholtz Centre for Geosciences in Potsdam,
+which supports its development. It is open to everyone else as well. Anyone can report a
+problem, propose a feature or [contribute code and documentation](../contributing/index.md).
