@@ -26,7 +26,7 @@ SHEET_ID = "contrib-sheet"
 in.
 """
 
-ROLES_DOCS_URL = "https://docs.fairdm.org/latest/reference/contributor-roles.html"
+ROLES_DOCS_URL = "https://docs.fairdm.org/latest/users/reference/contributor-roles.html"
 """Where the page that says what each contributor role means is published."""
 
 LEADER = "project-leader"
