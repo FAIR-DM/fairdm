@@ -84,4 +84,4 @@ You need the vocabulary as a SKOS file, in Turtle, RDF/XML or JSON-LD, and the a
 
 The field is a search box in the type's form and the administration page, offering the vocabulary's terms by name. `full_clean()` refuses a concept from any other vocabulary, and a concept a sample holds cannot be deleted. Filtering works on the stored address, as in `SedimentSample.objects.filter(texture=f"{SEDIMENT_TEXTURE}/clay")`.
 
-A new term reaches the portal when you replace the file with the vocabulary's new release and run `sync_vocabularies` again, with no migration. FairDM's own vocabularies are loaded the same way. See [Controlled vocabularies](../../explanation/controlled-vocabularies.md).
+A new term reaches the portal when you replace the file with the vocabulary's new release and run `sync_vocabularies` again, with no migration. FairDM's own vocabularies are loaded the same way. See [Controlled vocabularies](../../about/standards.md).

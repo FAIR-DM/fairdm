@@ -1,0 +1,15 @@
+/* The home page has no section navigation, so on wide screens its empty sidebar column is
+   dropped and the page is centred. Below 64rem the sidebar is the drawer that holds the
+   header links, so it is left alone there. */
+@media (min-width: 64rem) {
+  body[data-daisy-page="index"] .daisy-layout {
+    --daisy-areas-lg: "header header header" ". main ." "footer footer footer" !important;
+    --daisy-areas-xl: "header header header" ". main ." "footer footer footer" !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--daisy-main-width)) minmax(0, 1fr);
+  }
+
+  body[data-daisy-page="index"] .daisy-area-primary,
+  body[data-daisy-page="index"] .daisy-area-secondary {
+    display: none;
+  }
+}

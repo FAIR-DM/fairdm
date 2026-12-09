@@ -1,6 +1,6 @@
 # Portal roles
 
-FairDM ships four portal roles. This page lists each role, the permissions it holds, who may edit a profile, how a person reaches the administration interface, and how the roles are protected. It does not explain why access is divided this way, which is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md), and it does not give steps for assigning a role, which are in [How to assign a portal role](../how-to/assign-a-portal-role.md).
+FairDM ships four portal roles. This page lists each role, the permissions it holds, who may edit a profile, how a person reaches the administration interface, and how the roles are protected. It does not explain why access is divided this way, which is in [Record access](../../users/explanation/record-access.md), and it does not give steps for assigning a role, which are in [How to assign a portal role](../how-to/assign-a-portal-role.md).
 
 A portal role applies across the whole portal. The level a person holds on one record is a different thing, and the two add together without either changing the other.
 

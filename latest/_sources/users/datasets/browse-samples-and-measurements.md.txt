@@ -71,7 +71,7 @@ A dataset that holds no samples still has the tab. It says that the dataset has 
 
 ## Why the figures and the tabs agree
 
-The figures on the **Overview** of a dataset or a project, its charts and the tabs all count the records you may see, so the number on a figure is the number you find when you open the tab. The same holds for the number of datasets on a project. A person with more access sees larger numbers than a visitor does. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+The figures on the **Overview** of a dataset or a project, its charts and the tabs all count the records you may see, so the number on a figure is the number you find when you open the tab. The same holds for the number of datasets on a project. A person with more access sees larger numbers than a visitor does. See [Record access](../explanation/record-access.md).
 
 ## Related pages
 

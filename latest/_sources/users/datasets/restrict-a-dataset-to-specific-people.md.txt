@@ -4,7 +4,7 @@ Restricting a dataset closes its page to everyone except the people you choose. 
 
 ## Before you start
 
-You need the **Can manage** level on the dataset or on the project above it. Only managers see the **Visibility** field. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+You need the **Can manage** level on the dataset or on the project above it. Only managers see the **Visibility** field. See [Record access](../explanation/record-access.md).
 
 ## Steps
 

@@ -15,6 +15,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=7aa4e8fc" />
     <script src="../_static/documentation_options.js?v=20df9878"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -59,7 +60,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Create your first dataset" href="tutorial.html" />
-    <link rel="prev" title="How the ORCID and ROR lookup works" href="../administrators/explanation/how-the-orcid-and-ror-lookup-works.html" /> 
+    <link rel="prev" title="Why factories create metadata only when asked" href="../developers/explanation/why-factories-create-metadata-only-when-asked.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../_static/scripts/keys.js"></script>
@@ -88,35 +89,16 @@ commentsRunWhenDOMLoaded(addUtterances);
         </div>
         <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
 <nav aria-label="Sections" class="min-w-0">
-  <ul class="flex items-center gap-1"><li class="daisy-dropdown dropdown dropdown-end">
-    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+  <ul class="flex items-center gap-1">
+      <li><a href="../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
+      <li><a href="#" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Users</a></li>
+      <li><a href="../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
-            <li><a href="../developers/index.html">Developers</a></li>
-            <li><a href="../administrators/index.html">Administrators</a></li>
-            <li><a href="#" class="menu-active" aria-current="true">Users</a></li>
-            <li><a href="../explanation/what-fairdm-is-for.html">What FairDM is for</a></li>
-            <li><a href="../explanation/fair-data-and-research-data-infrastructure.html">FAIR data and research data infrastructure</a></li>
-            <li><a href="../explanation/the-technology-stack.html">The technology stack</a></li>
-            <li><a href="../explanation/the-core-data-model.html">The core data model</a></li>
-            <li><a href="../explanation/how-sample-and-measurement-types-are-stored.html">How sample and measurement types are stored</a></li>
-            <li><a href="../explanation/controlled-vocabularies.html">Controlled vocabularies</a></li>
-            <li><a href="../explanation/configuration-over-code.html">Configuration over code</a></li>
-            <li><a href="../explanation/why-complete-metadata-matters.html">Why complete metadata matters</a></li>
-            <li><a href="../explanation/how-access-to-a-record-is-decided.html">How access to a record is decided</a></li>
-            <li><a href="../explanation/why-fairdm-records-contributors.html">Why FairDM records contributors</a></li>
-            <li><a href="../explanation/how-contributor-accounts-and-credits-work.html">How contributor accounts and credits work</a></li>
-            <li><a href="../explanation/how-a-profile-is-claimed.html">How a profile is claimed</a></li>
-            <li><a href="../explanation/how-fairdm-configures-a-portal.html">How FairDM configures a portal</a></li>
-            <li><a href="../explanation/who-is-asked-to-agree-to-a-legal-document.html">Who is asked to agree to a legal document</a></li>
-            <li><a href="../explanation/how-locations-are-stored-and-protected.html">How locations are stored and protected</a></li>
-            <li><a href="../explanation/dataset-publication-dois-and-datacite-metadata.html">Dataset publication, DOIs and DataCite metadata</a></li>
-            <li><a href="../reference/glossary.html">Glossary</a></li>
-            <li><a href="../reference/contributor-roles.html">Contributor roles</a></li>
-            <li><a href="../contributing/index.html">Framework Contributors</a></li>
-            <li><a href="../adr/index.html">Architecture Decision Records</a></li>
-            <li><a href="../ROADMAP.html">Roadmap — FairDM</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
-            <li><a href="https://github.com/FAIR-DM/fairdm/blob/main/CHANGELOG.md">Changelog<svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg><span class="sr-only">(leads outside the site)</span></a></li></ul>
+            <li><a href="../reference/glossary.html">Glossary</a></li>
+            <li><a href="../contributing/index.html">Contributing</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -166,32 +148,13 @@ commentsRunWhenDOMLoaded(addUtterances);
         <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
+                <li><a href="../about/index.html">About</a></li>
                 <li><a href="../developers/index.html">Developers</a></li>
-                <li><a href="../administrators/index.html">Administrators</a></li>
                 <li><a href="#" class="menu-active" aria-current="true">Users</a></li>
-                <li><a href="../explanation/what-fairdm-is-for.html">What FairDM is for</a></li>
-                <li><a href="../explanation/fair-data-and-research-data-infrastructure.html">FAIR data and research data infrastructure</a></li>
-                <li><a href="../explanation/the-technology-stack.html">The technology stack</a></li>
-                <li><a href="../explanation/the-core-data-model.html">The core data model</a></li>
-                <li><a href="../explanation/how-sample-and-measurement-types-are-stored.html">How sample and measurement types are stored</a></li>
-                <li><a href="../explanation/controlled-vocabularies.html">Controlled vocabularies</a></li>
-                <li><a href="../explanation/configuration-over-code.html">Configuration over code</a></li>
-                <li><a href="../explanation/why-complete-metadata-matters.html">Why complete metadata matters</a></li>
-                <li><a href="../explanation/how-access-to-a-record-is-decided.html">How access to a record is decided</a></li>
-                <li><a href="../explanation/why-fairdm-records-contributors.html">Why FairDM records contributors</a></li>
-                <li><a href="../explanation/how-contributor-accounts-and-credits-work.html">How contributor accounts and credits work</a></li>
-                <li><a href="../explanation/how-a-profile-is-claimed.html">How a profile is claimed</a></li>
-                <li><a href="../explanation/how-fairdm-configures-a-portal.html">How FairDM configures a portal</a></li>
-                <li><a href="../explanation/who-is-asked-to-agree-to-a-legal-document.html">Who is asked to agree to a legal document</a></li>
-                <li><a href="../explanation/how-locations-are-stored-and-protected.html">How locations are stored and protected</a></li>
-                <li><a href="../explanation/dataset-publication-dois-and-datacite-metadata.html">Dataset publication, DOIs and DataCite metadata</a></li>
-                <li><a href="../reference/glossary.html">Glossary</a></li>
-                <li><a href="../reference/contributor-roles.html">Contributor roles</a></li>
-                <li><a href="../contributing/index.html">Framework Contributors</a></li>
-                <li><a href="../adr/index.html">Architecture Decision Records</a></li>
-                <li><a href="../ROADMAP.html">Roadmap — FairDM</a></li>
+                <li><a href="../administrators/index.html">Administrators</a></li>
                 <li><a href="../changelog.html">Changelog</a></li>
-                <li><a href="https://github.com/FAIR-DM/fairdm/blob/main/CHANGELOG.md">Changelog<svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg><span class="sr-only">(leads outside the site)</span></a></li>
+                <li><a href="../reference/glossary.html">Glossary</a></li>
+                <li><a href="../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -264,6 +227,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/create-a-record-with-the-api.html">How to create a record with the API</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/change-a-record-with-the-api.html">How to change a record with the API</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/delete-a-record-with-the-api.html">How to delete a record with the API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="explanation/record-access.html">Record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="explanation/contributor-credit.html">Contributor credit</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="explanation/complete-metadata.html">Complete metadata</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="explanation/publication-and-dois.html">Publication and DOIs</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="explanation/profile-claims.html">Profile claims</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="reference/contributor-roles.html">Contributor roles</a></li>
 </ul>
 </nav>
           
@@ -447,15 +416,19 @@ start with the tutorial.</p>
 </div>
 <div class="toctree-wrapper compound">
 </div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="../administrators/explanation/how-the-orcid-and-ror-lookup-works.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="../developers/explanation/why-factories-create-metadata-only-when-asked.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">How the ORCID and ROR lookup works</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Why factories create metadata only when asked</span></span>
               </a>
               <a href="tutorial.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Create your first dataset</span></span>

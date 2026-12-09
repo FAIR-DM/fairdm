@@ -50,6 +50,6 @@ Person.objects.ghost()
 Person.objects.ghost().filter(contributions__isnull=True, affiliations__isnull=True)
 ```
 
-A ghost becomes a claimed account when its owner claims the profile, as described in [How a profile is claimed](../../explanation/how-a-profile-is-claimed.md). To give a ghost an email address so that it is **Invited**, edit the person in the administration interface. See [People](../../administrators/reference/people.md).
+A ghost becomes a claimed account when its owner claims the profile, as described in [Profile claims](../../users/explanation/profile-claims.md). To give a ghost an email address so that it is **Invited**, edit the person in the administration interface. See [People](../../administrators/reference/people.md).
 
 The manager method and the fields are in [Contributor models](../reference/contributor-models.md). To create a person from an ORCID record in bulk, see [How to import people from a list of ORCID iDs](import-people-from-orcid.md).

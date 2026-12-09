@@ -88,7 +88,7 @@
 ````{py:data} ROLES_DOCS_URL
 :canonical: fairdm.contrib.contributors.plugins.tab_base.ROLES_DOCS_URL
 :value: >
-   'https://docs.fairdm.org/latest/reference/contributor-roles.html'
+   'https://docs.fairdm.org/latest/users/reference/contributor-roles.html'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.tab_base.ROLES_DOCS_URL
 ```

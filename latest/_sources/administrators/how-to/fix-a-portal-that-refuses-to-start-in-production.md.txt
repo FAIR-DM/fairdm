@@ -90,4 +90,4 @@ Install the addon package in the portal's environment, or correct the module its
 
 ## What to do next
 
-Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md).
+Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [Portal settings](../../developers/explanation/portal-settings.md).

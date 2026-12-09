@@ -172,7 +172,7 @@
 ````{py:data} CLAIM_DOCS_URL
 :canonical: fairdm.contrib.onboarding.views.CLAIM_DOCS_URL
 :value: >
-   'https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html'
+   'https://docs.fairdm.org/latest/users/explanation/profile-claims.html'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.CLAIM_DOCS_URL
 ```

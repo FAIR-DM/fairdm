@@ -13,7 +13,7 @@ Open the record's page and choose **Edit** beside its keywords in the header, or
 | Sample | `/samples/<portal ID>/keywords/` |
 | Measurement | `/measurements/<portal ID>/keywords/` |
 
-You see the entry when you may change the record. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) for who that is, and for what you are told when you ask for the screen without that right.
+You see the entry when you may change the record. See [Record access](../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
 
 ## The field
 

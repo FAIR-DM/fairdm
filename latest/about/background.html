@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Background" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="about/background.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="Every field of research produces data, and much of it is lost or unusable within a few years. The FAIR principles describe what good research data looks like, but most research communities still ha..." />
+<meta name="description" content="Every field of research produces data, and much of it is lost or unusable within a few years. The FAIR principles describe what good research data looks like, but most research communities still ha..." />
+
+    <title>Background &#8212; fairdm 0.9.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=7aa4e8fc" />
+    <script src="../_static/documentation_options.js?v=20df9878"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../_static/icon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The FairDM approach" href="approach.html" />
+    <link rel="prev" title="Introduction" href="introduction.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../_static/scripts/keys.js"></script>
+  <script defer src="../_static/scripts/page-address.js"></script>
+  <script defer src="../_static/scripts/versions.js"></script>
+  <script defer src="../_static/scripts/search.js"></script>
+  <script defer src="../_static/scripts/frame.js"></script>
+  <script defer src="../_static/scripts/back-to-top.js"></script>
+  <script defer src="../_static/scripts/announcement.js"></script>
+  <script defer src="../_static/scripts/navigation.js"></script>
+  <script defer src="../_static/scripts/theme-menu.js"></script>
+  <script defer src="../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="about/background">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar mx-auto min-h-16 max-w-[96rem] gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">About</a></li>
+      <li><a href="../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
+      <li><a href="../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../changelog.html">Changelog</a></li>
+            <li><a href="../reference/glossary.html">Glossary</a></li>
+            <li><a href="../contributing/index.html">Contributing</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+          
+<a href="../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+          <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+          <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+            <ul class="menu menu-sm w-full p-0">
+                <li><a href="index.html" class="menu-active" aria-current="true">About</a></li>
+                <li><a href="../developers/index.html">Developers</a></li>
+                <li><a href="../users/index.html">Users</a></li>
+                <li><a href="../administrators/index.html">Administrators</a></li>
+                <li><a href="../changelog.html">Changelog</a></li>
+                <li><a href="../reference/glossary.html">Glossary</a></li>
+                <li><a href="../contributing/index.html">Contributing</a></li>
+            </ul>
+          </nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="introduction.html">Introduction</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Background</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="approach.html">The FairDM approach</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="data-model.html">Data model</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="features/index.html">Features</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Features"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/open-source.html">Open source</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/community.html">Community</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/attribution.html">Attribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/discovery.html">Discovery</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/import-and-export.html">Data import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/extensibility.html">Extensibility</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/publication.html">Publication</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="standards.html">Standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="integrations.html">Integrations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="technology.html">Technology and maintenance</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="references.html">References</a></li>
+</ul>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-[46rem] pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="index.html">About</a></li>
+    <li aria-current="page"><span class="truncate">Background</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/about/background.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-fair-principles">The FAIR principles</a></li>
+<li><a class="daisy-toc-link reference internal" href="#from-principles-to-practice">From principles to practice</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-data-lives-today">Where data lives today</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#general-repositories">General repositories</a></li>
+<li><a class="daisy-toc-link reference internal" href="#domain-repositories-and-portals">Domain repositories and portals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-long-tail">The long tail</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#community-data-models">Community data models</a></li>
+<li><a class="daisy-toc-link reference internal" href="#coordinated-infrastructure">Coordinated infrastructure</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-gap-fairdm-addresses">The gap FairDM addresses</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="background">
+<h1>Background<a class="headerlink" aria-label="Link to this heading: Background" href="#background" title="Link to this heading">¶</a></h1>
+<p>Every field of research produces data, and much of it is lost or unusable within a few years.
+The FAIR principles describe what good research data looks like, but most research communities
+still have nowhere to keep their data that meets them.</p>
+<p>Research data is the evidence behind a result. When others can examine it, they can check how a
+conclusion was reached and ask new questions without collecting the same data again. When they
+can’t, the result has to be taken on trust, and that trust is often misplaced. In a survey of
+1,576 researchers, more than 70% said they had tried and failed to reproduce another scientist’s
+experiment <span class="bibtex-citation" id="id1">(<a class="reference internal" href="references.html#id12" title="Monya Baker. 1,500 scientists lift the lid on reproducibility. Nature, 533(7604):452–454, 2016. doi:10.1038/533452a.">Baker, 2016</a>)</span>. Researchers support sharing in principle. In a
+survey of 1,329 scientists, most said they would share their data if conditions such as formal
+citation were met, yet many didn’t, giving a lack of time and funding as their reasons. Most were
+satisfied with how they collected and analysed data in the short term, but not with how it was
+preserved in the long term <span class="bibtex-citation" id="id2">(<a class="reference internal" href="references.html#id8" title="Carol Tenopir, Suzie Allard, Kimberly Douglass, Arsev Umur Aydinoglu, Lei Wu, Eleanor Read, Maribeth Manoff, and Mike Frame. Data Sharing by Scientists: Practices and Perceptions. PLoS ONE, 6(6):e21101, 2011. doi:10.1371/journal.pone.0021101.">Tenopir <em>et al.</em>, 2011</a>)</span>.</p>
+<p>In practice, data that isn’t deposited somewhere lasting is soon lost, and data that is deposited
+is often of little use. When Vines and colleagues requested the data behind 516 articles
+published between 2 and 22 years earlier, the odds that a dataset still existed fell by 17% for
+every year since publication, and the odds of reaching its authors by email fell by 7% a year
+<span class="bibtex-citation" id="id3">(<a class="reference internal" href="references.html#id9" title="Timothy H. Vines, Arianne Y. K. Albert, Rose L. Andrew, Florence Débarre, and others. The Availability of Research Data Declines Rapidly with Article Age. Current Biology, 24(1):94–97, 2014. doi:10.1016/j.cub.2013.11.014.">Vines <em>et al.</em>, 2014</a>)</span>. Promising that data is “available on request” does little to
+help. Across 875 articles in <em>Nature</em> and <em>Science</em>, the key data was fully available for 54%
+before the authors were contacted, ranging from 33% to 83% between disciplines, and the authors
+of that study concluded that journals shouldn’t accept such statements
+<span class="bibtex-citation" id="id4">(<a class="reference internal" href="references.html#id10" title="Leho Tedersoo, Rainer Küngas, Ester Oras, Kajar Köster, and others. Data sharing practices and data availability upon request differ across scientific disciplines. Scientific Data, 8:192, 2021. doi:10.1038/s41597-021-00981-0.">Tedersoo <em>et al.</em>, 2021</a>)</span>. Even where journals require archiving, the result can fall short.
+Of 100 datasets in ecology and evolution archived under such policies, 56% were incomplete and
+64% were archived in a way that partly or entirely prevented reuse
+<span class="bibtex-citation" id="id5">(<a class="reference internal" href="references.html#id11" title="Dominique G. Roche, Loeske E. B. Kruuk, Robert Lanfear, and Sandra A. Binning. Public Data Archiving in Ecology and Evolution: How Well Are We Doing? PLoS Biology, 13(11):e1002295, 2015. doi:10.1371/journal.pbio.1002295.">Roche <em>et al.</em>, 2015</a>)</span>.</p>
+<p>Sharing only pays off when someone can reuse the data, and that depends on how the data was
+collected, described and formatted when it was released <span class="bibtex-citation" id="id6">(<a class="reference internal" href="references.html#id13" title="Irene V. Pasquetto, Bernadette M. Randles, and Christine L. Borgman. On the Reuse of Scientific Data. Data Science Journal, 16:8, 2017. doi:10.5334/dsj-2017-008.">Pasquetto <em>et al.</em>, 2017</a>)</span>. Funders
+now expect researchers to plan for this. The guidelines for good research practice of the German
+Research Foundation (DFG) ask researchers to make the data behind a publication available,
+wherever possible, in recognised archives and repositories in accordance with the FAIR
+principles <span class="bibtex-citation" id="id7">(<a class="reference internal" href="references.html#id30" title="Deutsche Forschungsgemeinschaft. Guidelines for Safeguarding Good Research Practice. Code of Conduct. 2019. doi:10.5281/zenodo.3923602.">Deutsche Forschungsgemeinschaft, 2019</a>)</span>. The US National Institutes of Health requires a data management
+and sharing plan for the research it funds that generates scientific data <span class="bibtex-citation" id="id8">(<a class="reference internal" href="references.html#id31" title="National Institutes of Health. Final NIH Policy for Data Management and Sharing (NOT-OD-21-013). 2020. URL: https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-013.html.">National Institutes of Health, 2020</a>)</span>,
+and a European Commission expert group has set out an action plan for making FAIR data a reality
+across European research <span class="bibtex-citation" id="id9">(<a class="reference internal" href="references.html#id26" title="European Commission Expert Group on FAIR Data. Turning FAIR into reality: final report and action plan from the European Commission expert group on FAIR data. Publications Office of the European Union, Luxembourg, 2018. doi:10.2777/1524.">European Commission Expert Group on FAIR Data, 2018</a>)</span>.</p>
+<section id="the-fair-principles">
+<h2>The FAIR principles<a class="headerlink" aria-label="Link to this heading: The FAIR principles" href="#the-fair-principles" title="Link to this heading">¶</a></h2>
+<p>The FAIR principles build on a longer history of open science. The Berlin Declaration of 2003
+called for open access to knowledge in the sciences and humanities, including original research
+results and raw data <span class="bibtex-citation" id="id10">(<a class="reference internal" href="references.html#id29" title="Max Planck Society. Berlin Declaration on Open Access to Knowledge in the Sciences and Humanities. 2003. URL: https://openaccess.mpg.de/Berlin-Declaration.">Max Planck Society, 2003</a>)</span>. In 2007 the OECD published principles for
+access to research data from public funding <span class="bibtex-citation" id="id11">(<a class="reference internal" href="references.html#id27" title="OECD. OECD Principles and Guidelines for Access to Research Data from Public Funding. OECD Publishing, Paris, 2007. doi:10.1787/9789264034020-en-fr.">OECD, 2007</a>)</span>, and in 2014 the Joint
+Declaration of Data Citation Principles asked that data be cited with the same importance as a
+publication <span class="bibtex-citation" id="id12">(<a class="reference internal" href="references.html#id28" title="Data Citation Synthesis Group. Joint Declaration of Data Citation Principles. 2014. doi:10.25490/a97f-egyk.">Data Citation Synthesis Group, 2014</a>)</span>. The FAIR principles themselves came out of a workshop in
+Leiden in 2014, “Jointly Designing a Data Fairport”. A working group from the FORCE11 community
+refined the draft, and the principles were published in 2016 as fifteen statements under four
+headings <span class="bibtex-citation" id="id13">(<a class="reference internal" href="references.html#id2" title="Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg, Gabrielle Appleton, and others. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3:160018, 2016. doi:10.1038/sdata.2016.18.">Wilkinson <em>et al.</em>, 2016</a>)</span>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Principle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Findable</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>F1</p></td>
+<td><p>(Meta)data are assigned a globally unique and persistent identifier</p></td>
+</tr>
+<tr class="row-even"><td><p>F2</p></td>
+<td><p>Data are described with rich metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>F3</p></td>
+<td><p>Metadata clearly and explicitly include the identifier of the data they describe</p></td>
+</tr>
+<tr class="row-even"><td><p>F4</p></td>
+<td><p>(Meta)data are registered or indexed in a searchable resource</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Accessible</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>A1</p></td>
+<td><p>(Meta)data are retrievable by their identifier using a standardized communications protocol</p></td>
+</tr>
+<tr class="row-odd"><td><p>A1.1</p></td>
+<td><p>The protocol is open, free, and universally implementable</p></td>
+</tr>
+<tr class="row-even"><td><p>A1.2</p></td>
+<td><p>The protocol allows for an authentication and authorization procedure, where necessary</p></td>
+</tr>
+<tr class="row-odd"><td><p>A2</p></td>
+<td><p>Metadata are accessible, even when the data are no longer available</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Interoperable</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>I1</p></td>
+<td><p>(Meta)data use a formal, accessible, shared, and broadly applicable language for knowledge representation</p></td>
+</tr>
+<tr class="row-even"><td><p>I2</p></td>
+<td><p>(Meta)data use vocabularies that follow FAIR principles</p></td>
+</tr>
+<tr class="row-odd"><td><p>I3</p></td>
+<td><p>(Meta)data include qualified references to other (meta)data</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Reusable</strong></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>R1</p></td>
+<td><p>(Meta)data are richly described with a plurality of accurate and relevant attributes</p></td>
+</tr>
+<tr class="row-even"><td><p>R1.1</p></td>
+<td><p>(Meta)data are released with a clear and accessible data usage license</p></td>
+</tr>
+<tr class="row-odd"><td><p>R1.2</p></td>
+<td><p>(Meta)data are associated with detailed provenance</p></td>
+</tr>
+<tr class="row-even"><td><p>R1.3</p></td>
+<td><p>(Meta)data meet domain-relevant community standards</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What sets FAIR apart from earlier statements is its attention to machines. Wilkinson and
+colleagues argue that people can’t work at the scale, scope and speed that today’s data demands,
+so they increasingly rely on software to find and combine data for them. They call data
+machine-actionable when software meeting it for the first time can tell what kind of object it
+is, whether it is useful and usable for the task at hand, and then act on it
+<span class="bibtex-citation" id="id14">(<a class="reference internal" href="references.html#id2" title="Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg, Gabrielle Appleton, and others. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3:160018, 2016. doi:10.1038/sdata.2016.18.">Wilkinson <em>et al.</em>, 2016</a>)</span>. A spreadsheet with free-text column headings is easy for a colleague
+to read and close to opaque for software. Data becomes machine-actionable when its structure, its
+units and its terms are declared rather than implied.</p>
+<p>The principles describe qualities, not technologies. They don’t name a format, a database or a
+repository, so putting them into practice involves choices. Jacobsen and colleagues set out how
+each principle has been interpreted and what an implementation has to decide
+<span class="bibtex-citation" id="id15">(<a class="reference internal" href="references.html#id4" title="Annika Jacobsen, Ricardo de Miranda Azevedo, Nick Juty, Dominique Batista, and others. FAIR Principles: Interpretations and Implementation Considerations. Data Intelligence, 2(1-2):10–29, 2020. doi:10.1162/dint_r_00024.">Jacobsen <em>et al.</em>, 2020</a>)</span>, and maturity indicators with automated tests, governed by the
+communities that use them, have since been developed to assess how FAIR a resource is
+<span class="bibtex-citation" id="id16">(<a class="reference internal" href="references.html#id5" title="Mark D. Wilkinson, Michel Dumontier, Susanna-Assunta Sansone, Luiz Olavo Bonino da Silva Santos, and others. Evaluating FAIR maturity through a scalable, automated, community-governed framework. Scientific Data, 6:174, 2019. doi:10.1038/s41597-019-0184-5.">Wilkinson <em>et al.</em>, 2019</a>)</span>. Several of the choices are left explicitly to research
+communities. I2 asks for shared vocabularies, and R1.3 asks that data meet the standards of its
+own research community. Both assume a community that has agreed what its data should look like.</p>
+<p>FAIR is also narrower than it is sometimes taken to be. The principles are about how data is
+described and reached, not about who may reach it, so FAIR is not another word for open. Data can
+be FAIR and still restricted, as long as the conditions for access are clear and the metadata
+stays available <span class="bibtex-citation" id="id17">(<a class="reference internal" href="references.html#id3" title="Barend Mons, Cameron Neylon, Jan Velterop, Michel Dumontier, Luiz Olavo Bonino da Silva Santos, and Mark D. Wilkinson. Cloudy, increasingly FAIR; revisiting the FAIR Data guiding principles for the European Open Science Cloud. Information Services and Use, 37(1):49–56, 2017. doi:10.3233/ISU-170824.">Mons <em>et al.</em>, 2017</a>)</span>, which is what A1.2 and A2 provide for. Nor do the
+principles cover the people the data concerns or the organisations that keep it. The CARE
+principles for Indigenous data governance add collective benefit, authority to control,
+responsibility and ethics <span class="bibtex-citation" id="id18">(<a class="reference internal" href="references.html#id6" title="Stephanie Russo Carroll, Ibrahim Garba, Oscar L. Figueroa-Rodríguez, Jarita Holbrook, and others. The CARE Principles for Indigenous Data Governance. Data Science Journal, 19:43, 2020. doi:10.5334/dsj-2020-043.">Carroll <em>et al.</em>, 2020</a>)</span>, and the TRUST principles describe what makes
+a digital repository trustworthy: transparency, responsibility, user focus, sustainability and
+technology <span class="bibtex-citation" id="id19">(<a class="reference internal" href="references.html#id7" title="Dawei Lin, Jonathan Crabtree, Ingrid Dillo, Robert R. Downs, and others. The TRUST Principles for digital repositories. Scientific Data, 7:144, 2020. doi:10.1038/s41597-020-0486-7.">Lin <em>et al.</em>, 2020</a>)</span>.</p>
+</section>
+<section id="from-principles-to-practice">
+<h2>From principles to practice<a class="headerlink" aria-label="Link to this heading: From principles to practice" href="#from-principles-to-practice" title="Link to this heading">¶</a></h2>
+<p>Endorsing the principles is easier than meeting them. A research group can’t make its data FAIR
+through good intentions alone. It needs somewhere to keep the data, a structure to describe it,
+identifiers that last and people to keep all of it running. The Commission’s expert group
+described FAIR data as the product of an ecosystem of policies, identifiers, standards,
+repositories and skills, not of individual researchers <span class="bibtex-citation" id="id20">(<a class="reference internal" href="references.html#id26" title="European Commission Expert Group on FAIR Data. Turning FAIR into reality: final report and action plan from the European Commission expert group on FAIR data. Publications Office of the European Union, Luxembourg, 2018. doi:10.2777/1524.">European Commission Expert Group on FAIR Data, 2018</a>)</span>, and later
+recommendations set out what the services in such an ecosystem should provide
+<span class="bibtex-citation" id="id21">(<a class="reference internal" href="references.html#id36" title="Hylke Koers, Daniel Bangert, Emilie Hermans, René van Horik, Maaike de Jong, and Mustapha Mokrane. Recommendations for Services in a FAIR Data Ecosystem. Patterns, 1(5):100058, 2020. doi:10.1016/j.patter.2020.100058.">Koers <em>et al.</em>, 2020</a>)</span>. That support is unevenly spread. In the survey cited above, many
+scientists said their organisations gave them no help with managing data, in the short term or
+the long term <span class="bibtex-citation" id="id22">(<a class="reference internal" href="references.html#id8" title="Carol Tenopir, Suzie Allard, Kimberly Douglass, Arsev Umur Aydinoglu, Lei Wu, Eleanor Read, Maribeth Manoff, and Mike Frame. Data Sharing by Scientists: Practices and Perceptions. PLoS ONE, 6(6):e21101, 2011. doi:10.1371/journal.pone.0021101.">Tenopir <em>et al.</em>, 2011</a>)</span>.</p>
+</section>
+<section id="where-data-lives-today">
+<h2>Where data lives today<a class="headerlink" aria-label="Link to this heading: Where data lives today" href="#where-data-lives-today" title="Link to this heading">¶</a></h2>
+<p>Research data repositories come in many forms. The re3data registry, which began indexing them
+in 2012, listed 400 within its first year and sorted them into institutional, disciplinary,
+multidisciplinary and project-specific types <span class="bibtex-citation" id="id23">(<a class="reference internal" href="references.html#id18" title="Heinz Pampel, Paul Vierkant, Frank Scholze, Roland Bertelmann, Maxi Kindling, Jens Klump, Hans-Jürgen Goebelbecker, Jens Gundlach, Peter Schirmbacher, and Uwe Dierolf. Making Research Data Repositories Visible: The re3data.org Registry. PLoS ONE, 8(11):e78080, 2013. doi:10.1371/journal.pone.0078080.">Pampel <em>et al.</em>, 2013</a>)</span>. For a given dataset,
+the choice usually comes down to a general-purpose repository, a repository built for its
+discipline, or, for much of research, nothing suitable at all.</p>
+<section id="general-repositories">
+<h3>General repositories<a class="headerlink" aria-label="Link to this heading: General repositories" href="#general-repositories" title="Link to this heading">¶</a></h3>
+<p>General-purpose repositories such as Zenodo <span class="bibtex-citation" id="id24">(<a class="reference internal" href="references.html#id35" title="European Organization For Nuclear Research and OpenAIRE. Zenodo. 2013. doi:10.25495/7GXK-RD71.">European Organization For Nuclear Research and OpenAIRE, 2013</a>)</span>, Figshare, Dryad and Dataverse
+accept data from any discipline <span class="bibtex-citation" id="id25">(<a class="reference internal" href="references.html#id34" title="Shelley Stall, Maryann E. Martone, Ishwar Chandramouliswaran, Mercè Crosas, and others. Generalist Repository Comparison Chart. 2020. doi:10.5281/zenodo.3946720.">Stall <em>et al.</em>, 2020</a>)</span>. With little effort, a researcher
+can deposit a dataset, get a persistent identifier and a citation, and rely on it being kept. For
+many researchers this is the only service available, and it does important work. Its breadth is
+also its limit, because a repository that must accept any kind of data can’t assume anything
+about the field it comes from. Assante and colleagues found that general repositories apply
+practices well established for publications, which don’t fully meet the needs of managing and
+using datasets <span class="bibtex-citation" id="id26">(<a class="reference internal" href="references.html#id17" title="Massimiliano Assante, Leonardo Candela, Donatella Castelli, and Alice Tani. Are Scientific Data Repositories Coping with Research Data Publishing? Data Science Journal, 15:6, 2016. doi:10.5334/dsj-2016-006.">Assante <em>et al.</em>, 2016</a>)</span>. Wilkinson and colleagues describe them as
+accepting a wide range of data types in many formats, generally making no attempt to integrate or
+harmonise what is deposited, and placing few requirements on how it is described. The result,
+they argue, is a data ecosystem that is becoming more diverse and less integrated, which makes
+discovery and reuse harder for people and machines alike <span class="bibtex-citation" id="id27">(<a class="reference internal" href="references.html#id2" title="Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg, Gabrielle Appleton, and others. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3:160018, 2016. doi:10.1038/sdata.2016.18.">Wilkinson <em>et al.</em>, 2016</a>)</span>.</p>
+<p>What a general repository receives is a set of files with a title, an abstract and a few general
+fields. It holds the spreadsheets, PDFs and instrument files, but it knows nothing about the
+samples, methods or units inside them, and nothing checks that one lab’s spreadsheet can be
+compared with another’s. Deposit often happens once, at publication, to meet a
+journal’s requirement, as with the datasets Roche and colleagues examined
+<span class="bibtex-citation" id="id28">(<a class="reference internal" href="references.html#id11" title="Dominique G. Roche, Loeske E. B. Kruuk, Robert Lanfear, and Sandra A. Binning. Public Data Archiving in Ecology and Evolution: How Well Are We Doing? PLoS Biology, 13(11):e1002295, 2015. doi:10.1371/journal.pbio.1002295.">Roche <em>et al.</em>, 2015</a>)</span>. It is not part of how a community works with its data.</p>
+</section>
+<section id="domain-repositories-and-portals">
+<h3>Domain repositories and portals<a class="headerlink" aria-label="Link to this heading: Domain repositories and portals" href="#domain-repositories-and-portals" title="Link to this heading">¶</a></h3>
+<p>Some fields have repositories built for their own data. Wilkinson and colleagues point to
+GenBank, the Worldwide Protein Data Bank and UniProt as well-curated, deeply integrated examples
+in the life sciences. They also note that many important datasets don’t fit the data models of
+these special-purpose repositories <span class="bibtex-citation" id="id29">(<a class="reference internal" href="references.html#id2" title="Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg, Gabrielle Appleton, and others. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3:160018, 2016. doi:10.1038/sdata.2016.18.">Wilkinson <em>et al.</em>, 2016</a>)</span>. In the Earth and environmental
+sciences, PANGAEA archives and publishes georeferenced data with comprehensive metadata and a high
+degree of structural and semantic harmonisation, backed by the long-term commitment of its host
+institutions <span class="bibtex-citation" id="id30">(<a class="reference internal" href="references.html#id19" title="Janine Felden, Lars Möller, Uwe Schindler, Robert Huber, Stefanie Schumacher, Roland Koppe, Michael Diepenbroek, and Frank Oliver Glöckner. PANGAEA – Data Publisher for Earth &amp; Environmental Science. Scientific Data, 10:347, 2023. doi:10.1038/s41597-023-02269-x.">Felden <em>et al.</em>, 2023</a>)</span>.</p>
+<p>Repositories like these show what a structure built for one science can achieve. They are also
+expensive. Each is designed for its own purpose, on its own technology, and needs lasting funding
+and skilled staff to stay online. Many don’t get them. Imker traced 1,727 molecular biology
+databases described in the <em>Nucleic Acids Research</em> database issues between 1991 and 2016. Even
+among the most cited quarter, 20% were no longer accessible, and only 44% of the least cited
+quarter survived. Imker also reports a survey in which more than 90% of over 200 database
+providers had less than three years of secured funding <span class="bibtex-citation" id="id31">(<a class="reference internal" href="references.html#id38" title="Heidi J. Imker. 25 Years of Molecular Biology Databases: A Study of Proliferation, Impact, and Maintenance. Frontiers in Research Metrics and Analytics, 3:18, 2018. doi:10.3389/frma.2018.00018.">Imker, 2018</a>)</span>.</p>
+</section>
+<section id="the-long-tail">
+<h3>The long tail<a class="headerlink" aria-label="Link to this heading: The long tail" href="#the-long-tail" title="Link to this heading">¶</a></h3>
+<p>Most research doesn’t happen in fields large enough to have repositories of their own. Heidorn
+describes the long tail of science: the many small projects that between them produce a large
+share of scientific data, but whose data is rarely curated or indexed and so stays dark,
+invisible to anyone outside the group that made it <span class="bibtex-citation" id="id32">(<a class="reference internal" href="references.html#id15" title="P. Bryan Heidorn. Shedding Light on the Dark Data in the Long Tail of Science. Library Trends, 57(2):280–299, 2008. doi:10.1353/lib.0.0036.">Heidorn, 2008</a>)</span>. A ten-year
+study of one such research centre found its data to be local, minimally structured and minimally
+documented. Few repositories existed for it, and it was shared mostly through personal exchanges
+between trusted colleagues. Its researchers were willing to share if they received credit and
+kept the right to publish first <span class="bibtex-citation" id="id33">(<a class="reference internal" href="references.html#id16" title="Jillian C. Wallis, Elizabeth Rolando, and Christine L. Borgman. If We Share Data, Will Anyone Use Them? Data Sharing and Reuse in the Long Tail of Science and Technology. PLoS ONE, 8(7):e67332, 2013. doi:10.1371/journal.pone.0067332.">Wallis <em>et al.</em>, 2013</a>)</span>.</p>
+</section>
+</section>
+<section id="community-data-models">
+<h2>Community data models<a class="headerlink" aria-label="Link to this heading: Community data models" href="#community-data-models" title="Link to this heading">¶</a></h2>
+<p>Each of these problems comes back to how data is structured. A dataset in a spreadsheet is a
+table whose columns mean whatever its author intended. A dataset held as records in a shared
+model is different. Each value sits in a field with a defined meaning, a unit and, where it
+applies, a term from a controlled vocabulary. The same field means the same thing in every
+record, whoever entered it, so values can be checked as they go in and compared once they are
+there. This is what principle R1.3 asks for when it says that data should meet the standards of
+its own community <span class="bibtex-citation" id="id34">(<a class="reference internal" href="references.html#id2" title="Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg, Gabrielle Appleton, and others. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3:160018, 2016. doi:10.1038/sdata.2016.18.">Wilkinson <em>et al.</em>, 2016</a>)</span>. A general repository can’t supply those
+standards, because they differ from one field to the next. Only the community can define them.</p>
+<p>Communities have done this before, and it is what makes their data comparable. In the life
+sciences, groups have written minimum information checklists that set out what must be reported
+for a given kind of experiment, and the MIBBI project gathered these checklists together so that
+they could be developed coherently rather than in isolation <span class="bibtex-citation" id="id35">(<a class="reference internal" href="references.html#id20" title="Chris F. Taylor, Dawn Field, Susanna-Assunta Sansone, Jan Aerts, and others. Promoting coherent minimum reporting guidelines for biological and biomedical investigations: the MIBBI project. Nature Biotechnology, 26(8):889–896, 2008. doi:10.1038/nbt.1411.">Taylor <em>et al.</em>, 2008</a>)</span>. Registries
+such as FAIRsharing now catalogue standards like these <span class="bibtex-citation" id="id36">(<a class="reference internal" href="references.html#id22" title="FAIRsharing Community, Susanna-Assunta Sansone, Peter McQuilton, Philippe Rocca-Serra, Alejandra Gonzalez-Beltran, Massimiliano Izzo, Allyson L. Lister, and Milo Thurston. FAIRsharing as a community approach to standards, repositories and policies. Nature Biotechnology, 37(4):358–367, 2019. doi:10.1038/s41587-019-0080-8.">FAIRsharing Community <em>et al.</em>, 2019</a>)</span>. In
+geochemistry, a single relational structure was designed to hold any analytical value for any
+rock material from any tectonic setting, with the metadata needed to judge the quality of each
+value and a link to its original reference. The same structure served two separate rock
+databases, RidgePetDB and GEOROC <span class="bibtex-citation" id="id37">(<a class="reference internal" href="references.html#id21" title="K. Lehnert, Y. Su, C. H. Langmuir, B. Sarbas, and U. Nohl. A global geochemical database structure for rocks. Geochemistry, Geophysics, Geosystems, 2000. doi:10.1029/1999GC000026.">Lehnert <em>et al.</em>, 2000</a>)</span>. Without an agreed structure,
+combining data from many studies means harmonising it by hand, one study at a time.</p>
+<p>The people best placed to define a field’s data model are the people who produce and use the
+data. They know which fields matter, which units and methods are standard, and when a value
+looks wrong. They are also the people whose conditions for sharing are on record: credit for
+their work, and control over when it becomes public <span class="bibtex-citation" id="id38">(<a class="reference internal" href="references.html#id8" title="Carol Tenopir, Suzie Allard, Kimberly Douglass, Arsev Umur Aydinoglu, Lei Wu, Eleanor Read, Maribeth Manoff, and Mike Frame. Data Sharing by Scientists: Practices and Perceptions. PLoS ONE, 6(6):e21101, 2011. doi:10.1371/journal.pone.0021101.">Tenopir <em>et al.</em>, 2011</a>, <a class="reference internal" href="references.html#id16" title="Jillian C. Wallis, Elizabeth Rolando, and Christine L. Borgman. If We Share Data, Will Anyone Use Them? Data Sharing and Reuse in the Long Tail of Science and Technology. PLoS ONE, 8(7):e67332, 2013. doi:10.1371/journal.pone.0067332.">Wallis <em>et al.</em>, 2013</a>)</span>.
+A community that runs its own portal can meet those conditions. It can keep work private while it
+is in progress, credit everyone who contributed, and release the data when it is ready. The
+portal then becomes a place where the community works with its data, not only somewhere it
+deposits files at the end.</p>
+</section>
+<section id="coordinated-infrastructure">
+<h2>Coordinated infrastructure<a class="headerlink" aria-label="Link to this heading: Coordinated infrastructure" href="#coordinated-infrastructure" title="Link to this heading">¶</a></h2>
+<p>Funders, governments and research organisations run many initiatives to connect research data
+across institutions, disciplines and countries. There are far more of them than can fairly be
+described here, and the few named are examples of the kind of work being done, not a
+survey of it. In Europe, the European Open Science Cloud aims to bring existing research data
+infrastructures together into a single environment for open science <span class="bibtex-citation" id="id39">(<a class="reference internal" href="references.html#id23" title="Paolo Budroni, Jean-Claude Burgelman, and Michel Schouppe. Architectures of Knowledge: The European Open Science Cloud. ABI Technik, 39(2):130–141, 2019. doi:10.1515/abitech-2019-2006.">Budroni <em>et al.</em>, 2019</a>)</span>,
+and the FAIR principles have been revisited with it in mind <span class="bibtex-citation" id="id40">(<a class="reference internal" href="references.html#id3" title="Barend Mons, Cameron Neylon, Jan Velterop, Michel Dumontier, Luiz Olavo Bonino da Silva Santos, and Mark D. Wilkinson. Cloudy, increasingly FAIR; revisiting the FAIR Data guiding principles for the European Open Science Cloud. Information Services and Use, 37(1):49–56, 2017. doi:10.3233/ISU-170824.">Mons <em>et al.</em>, 2017</a>)</span>. Worldwide,
+the Research Data Alliance, launched in 2013, brings researchers and data professionals together
+to agree the social and technical groundwork that data sharing needs <span class="bibtex-citation" id="id41">(<a class="reference internal" href="references.html#id24" title="Francine Berman and Mercè Crosas. The Research Data Alliance: Benefits and Challenges of Building a Community Organization. Harvard Data Science Review, 2020. doi:10.1162/99608f92.5e126552.">Berman and Crosas, 2020</a>)</span>. In
+Germany, the Council for Information Infrastructures (RfII) recommended a national research data
+infrastructure in 2016 <span class="bibtex-citation" id="id42">(<a class="reference internal" href="references.html#id32" title="Rat für Informationsinfrastrukturen. Leistung aus Vielfalt: Empfehlungen zu Strukturen, Prozessen und Finanzierung des Forschungsdatenmanagements in Deutschland. Rat für Informationsinfrastrukturen, Göttingen, 2016. URL: https://nbn-resolving.org/urn:nbn:de:101:1-201606229098.">Rat für Informationsinfrastrukturen, 2016</a>)</span>. The National Research Data Infrastructure
+(NFDI) that followed is organised as consortia, each serving a group of disciplines
+<span class="bibtex-citation" id="id43">(<a class="reference internal" href="references.html#id25" title="Nathalie Hartl, Elena Wössner, and York Sure-Vetter. Nationale Forschungsdateninfrastruktur (NFDI). Informatik Spektrum, 44(5):370–373, 2021. doi:10.1007/s00287-021-01392-6.">Hartl <em>et al.</em>, 2021</a>)</span>. Its association was founded in 2020 and now has more than 300 member
+institutions, with the federal government and all 16 federal states as founding members
+<span class="bibtex-citation" id="id44">(<a class="reference internal" href="references.html#id33" title="NFDI. Association. Nationale Forschungsdateninfrastruktur (NFDI) e.V., 2026. Accessed 8 December 2026. URL: https://www.nfdi.de/association/?lang=en.">NFDI, 2026</a>)</span>.</p>
+<p>Around these programmes sit shared services. Registries such as re3data list research data
+repositories <span class="bibtex-citation" id="id45">(<a class="reference internal" href="references.html#id18" title="Heinz Pampel, Paul Vierkant, Frank Scholze, Roland Bertelmann, Maxi Kindling, Jens Klump, Hans-Jürgen Goebelbecker, Jens Gundlach, Peter Schirmbacher, and Uwe Dierolf. Making Research Data Repositories Visible: The re3data.org Registry. PLoS ONE, 8(11):e78080, 2013. doi:10.1371/journal.pone.0078080.">Pampel <em>et al.</em>, 2013</a>)</span>, FAIRsharing links standards, repositories and policies
+<span class="bibtex-citation" id="id46">(<a class="reference internal" href="references.html#id22" title="FAIRsharing Community, Susanna-Assunta Sansone, Peter McQuilton, Philippe Rocca-Serra, Alejandra Gonzalez-Beltran, Massimiliano Izzo, Allyson L. Lister, and Milo Thurston. FAIRsharing as a community approach to standards, repositories and policies. Nature Biotechnology, 37(4):358–367, 2019. doi:10.1038/s41587-019-0080-8.">FAIRsharing Community <em>et al.</em>, 2019</a>)</span>, and identifier services give datasets, people and
+organisations references that outlast any single system. Together these initiatives set
+standards, build shared services and connect what already exists. What they don’t build is the
+portal that holds a particular community’s data. That still falls to the community, which has to
+design the data model, build the software, run it and keep it running when the project that
+funded it ends.</p>
+</section>
+<section id="the-gap-fairdm-addresses">
+<h2>The gap FairDM addresses<a class="headerlink" aria-label="Link to this heading: The gap FairDM addresses" href="#the-gap-fairdm-addresses" title="Link to this heading">¶</a></h2>
+<p>Research communities are asked to make their data FAIR. To do so, they need a structured home
+for it that reflects their own science, is shared with the rest of their community, and lasts.
+General repositories are lasting but know nothing about any one science. Domain repositories fit
+their science but are expensive to build and hard to keep running. Most of the long tail has
+neither. A community should be able to run a portal built around its own data model without
+building the whole system from nothing, and portals built that way should share enough structure
+to be read together.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="introduction.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Introduction</span></span>
+              </a>
+              <a href="approach.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">The FairDM approach</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-fair-principles">The FAIR principles</a></li>
+<li><a class="daisy-toc-link reference internal" href="#from-principles-to-practice">From principles to practice</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-data-lives-today">Where data lives today</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#general-repositories">General repositories</a></li>
+<li><a class="daisy-toc-link reference internal" href="#domain-repositories-and-portals">Domain repositories and portals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-long-tail">The long tail</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#community-data-models">Community data models</a></li>
+<li><a class="daisy-toc-link reference internal" href="#coordinated-infrastructure">Coordinated infrastructure</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-gap-fairdm-addresses">The gap FairDM addresses</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../_static/language_data.js"
+  data-daisy-searchtools="../_static/searchtools.js"
+  data-daisy-searchindex="../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

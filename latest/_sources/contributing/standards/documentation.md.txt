@@ -236,8 +236,14 @@ describes how something works is fine. A list of things to do is a how-to guide.
 | Portal user | `users/` | Adds, edits and publishes research data in a portal | the site's sections |
 
 The portal user's guide follows the sections a portal shows in its navigation: projects,
-datasets, samples, measurements and the account pages. Explanation that every reader needs, such
-as why FairDM favours configuration over code, lives in `docs/explanation/`.
+datasets, samples, measurements and the account pages. Explanation for one reader lives in that
+reader's `explanation/` folder.
+
+### The About section
+
+`about/` explains what FairDM is and why to adopt it, to readers who haven't decided yet. It is
+written to its own [writing style](writing-style.md), which takes precedence over the rules above
+for those pages.
 
 ### Shared reference
 

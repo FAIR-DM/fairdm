@@ -43,4 +43,4 @@ Nothing else is copied. The names, links, alternative names, languages and email
 
 The merge is recorded in the claiming audit log with the method **Admin-Initiated Merge**. Because the discarded record no longer exists, its **Source person** shows no name. See [Claiming audit logs](../reference/claiming-audit-log.md).
 
-Why a merge is limited to a role rather than to superusers is in [ADR 0021](../../adr/0021-claims-and-merges-belong-to-a-named-role.md). What a merge means for a profile is in [How a profile is claimed](../../explanation/how-a-profile-is-claimed.md).
+Why a merge is limited to a role rather than to superusers is in [ADR 0021](../../adr/0021-claims-and-merges-belong-to-a-named-role.md). What a merge means for a profile is in [Profile claims](../../users/explanation/profile-claims.md).

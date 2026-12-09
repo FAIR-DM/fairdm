@@ -43,4 +43,4 @@ If the cache cannot be reached, a request is not counted and none is refused for
 
 ## What the limits are not
 
-The limits do not decide who may read or change a record. That is the job of the record's own access rules, described in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md). They also do not tell one script from another behind the same address. Two scripts run from one office share the anonymous allowance, and the way out is a token, which counts each person separately.
+The limits do not decide who may read or change a record. That is the job of the record's own access rules, described in [Record access](../../users/explanation/record-access.md). They also do not tell one script from another behind the same address. Two scripts run from one office share the anonymous allowance, and the way out is a token, which counts each person separately.

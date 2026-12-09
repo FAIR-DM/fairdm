@@ -6,7 +6,7 @@ In this tutorial you build a new portal that records rock samples and the densit
 
 You need:
 
-- [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. The portal runs on PostGIS and needs the GDAL libraries, and the images used below hold both. See [The technology stack](../explanation/the-technology-stack.md).
+- [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. The portal runs on PostGIS and needs the GDAL libraries, and the images used below hold both. See [Technology stack](../about/technology.md).
 - Port 8000 free on your machine.
 - Some Django. The [Django tutorial](https://docs.djangoproject.com/en/stable/intro/tutorial01/) covers the models and migrations used here.
 - A terminal and a text editor.
@@ -102,7 +102,7 @@ The first run pulls the image, which takes a few minutes. It ends with a list of
    docker compose run --rm django django-admin startapp rocks
    ```
 
-2. Replace the contents of `config/settings.py`. One call to `fairdm.setup()` gives the portal its whole configuration, and `apps` lists your own apps. See [How FairDM configures a portal](../explanation/how-fairdm-configures-a-portal.md).
+2. Replace the contents of `config/settings.py`. One call to `fairdm.setup()` gives the portal its whole configuration, and `apps` lists your own apps. See [Portal settings](explanation/portal-settings.md).
 
    ```python
    """Settings for yourportal."""
@@ -233,7 +233,7 @@ Open <http://localhost:8000>. Under **Samples and measurements**, the home page 
 
 2. Open <http://localhost:8000/admin/> and sign in. The page, headed **Portal Administration**, has a group headed **ROCKS** that lists **Density Measurements** and **Rock Samples**. Your two types are there.
 3. In the **PROJECT** group, select **Add** beside **Projects**. In **Name**, type `Rock study` and select **Save**.
-4. In the **DATASET** group, select **Add** beside **Datasets**. In **Name**, type `Granite survey`. In **Project**, choose **Rock study**. Set **Visibility** to **Public**, tick **Published** and select **Save**. A listing shows only records in published datasets. See [How access to a record is decided](../explanation/how-access-to-a-record-is-decided.md).
+4. In the **DATASET** group, select **Add** beside **Datasets**. In **Name**, type `Granite survey`. In **Project**, choose **Rock study**. Set **Visibility** to **Public**, tick **Published** and select **Save**. A listing shows only records in published datasets. See [Record access](../users/explanation/record-access.md).
 5. In the **ROCKS** group, select **Add** beside **Rock Samples**. In **Name**, type `Granite G-1`. In **Dataset**, choose **Granite survey**. In **Rock type**, type `Igneous`. In **Collection date**, type `2026-10-01`. In **Weight grams**, type `512.5`. Select **Save**.
 6. In the **ROCKS** group, select **Add** beside **Density Measurements**. In **Name**, type `Bulk density`. In **Sample**, choose **Granite G-1**. In **Dataset**, choose **Granite survey**. In **Value**, type `2.65`. In the **Uncertainty** that follows **Value**, type `0.05`. In **Method**, type `Archimedes`. Select **Save**.
 

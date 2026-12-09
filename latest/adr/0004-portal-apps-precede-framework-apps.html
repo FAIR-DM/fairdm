@@ -15,6 +15,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=7aa4e8fc" />
     <script src="../_static/documentation_options.js?v=20df9878"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -88,35 +89,16 @@ commentsRunWhenDOMLoaded(addUtterances);
         </div>
         <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
 <nav aria-label="Sections" class="min-w-0">
-  <ul class="flex items-center gap-1"><li class="daisy-dropdown dropdown dropdown-end">
+  <ul class="flex items-center gap-1">
+      <li><a href="../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
+      <li><a href="../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
-            <li><a href="../developers/index.html">Developers</a></li>
-            <li><a href="../administrators/index.html">Administrators</a></li>
-            <li><a href="../users/index.html">Users</a></li>
-            <li><a href="../explanation/what-fairdm-is-for.html">What FairDM is for</a></li>
-            <li><a href="../explanation/fair-data-and-research-data-infrastructure.html">FAIR data and research data infrastructure</a></li>
-            <li><a href="../explanation/the-technology-stack.html">The technology stack</a></li>
-            <li><a href="../explanation/the-core-data-model.html">The core data model</a></li>
-            <li><a href="../explanation/how-sample-and-measurement-types-are-stored.html">How sample and measurement types are stored</a></li>
-            <li><a href="../explanation/controlled-vocabularies.html">Controlled vocabularies</a></li>
-            <li><a href="../explanation/configuration-over-code.html">Configuration over code</a></li>
-            <li><a href="../explanation/why-complete-metadata-matters.html">Why complete metadata matters</a></li>
-            <li><a href="../explanation/how-access-to-a-record-is-decided.html">How access to a record is decided</a></li>
-            <li><a href="../explanation/why-fairdm-records-contributors.html">Why FairDM records contributors</a></li>
-            <li><a href="../explanation/how-contributor-accounts-and-credits-work.html">How contributor accounts and credits work</a></li>
-            <li><a href="../explanation/how-a-profile-is-claimed.html">How a profile is claimed</a></li>
-            <li><a href="../explanation/how-fairdm-configures-a-portal.html">How FairDM configures a portal</a></li>
-            <li><a href="../explanation/who-is-asked-to-agree-to-a-legal-document.html">Who is asked to agree to a legal document</a></li>
-            <li><a href="../explanation/how-locations-are-stored-and-protected.html">How locations are stored and protected</a></li>
-            <li><a href="../explanation/dataset-publication-dois-and-datacite-metadata.html">Dataset publication, DOIs and DataCite metadata</a></li>
-            <li><a href="../reference/glossary.html">Glossary</a></li>
-            <li><a href="../reference/contributor-roles.html">Contributor roles</a></li>
-            <li><a href="../contributing/index.html">Framework Contributors</a></li>
-            <li><a href="index.html" class="menu-active" aria-current="true">Architecture Decision Records</a></li>
-            <li><a href="../ROADMAP.html">Roadmap — FairDM</a></li>
             <li><a href="../changelog.html">Changelog</a></li>
-            <li><a href="https://github.com/FAIR-DM/fairdm/blob/main/CHANGELOG.md">Changelog<svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg><span class="sr-only">(leads outside the site)</span></a></li></ul>
+            <li><a href="../reference/glossary.html">Glossary</a></li>
+            <li><a href="../contributing/index.html" class="menu-active" aria-current="true">Contributing</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -166,37 +148,36 @@ commentsRunWhenDOMLoaded(addUtterances);
         <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
+                <li><a href="../about/index.html">About</a></li>
                 <li><a href="../developers/index.html">Developers</a></li>
-                <li><a href="../administrators/index.html">Administrators</a></li>
                 <li><a href="../users/index.html">Users</a></li>
-                <li><a href="../explanation/what-fairdm-is-for.html">What FairDM is for</a></li>
-                <li><a href="../explanation/fair-data-and-research-data-infrastructure.html">FAIR data and research data infrastructure</a></li>
-                <li><a href="../explanation/the-technology-stack.html">The technology stack</a></li>
-                <li><a href="../explanation/the-core-data-model.html">The core data model</a></li>
-                <li><a href="../explanation/how-sample-and-measurement-types-are-stored.html">How sample and measurement types are stored</a></li>
-                <li><a href="../explanation/controlled-vocabularies.html">Controlled vocabularies</a></li>
-                <li><a href="../explanation/configuration-over-code.html">Configuration over code</a></li>
-                <li><a href="../explanation/why-complete-metadata-matters.html">Why complete metadata matters</a></li>
-                <li><a href="../explanation/how-access-to-a-record-is-decided.html">How access to a record is decided</a></li>
-                <li><a href="../explanation/why-fairdm-records-contributors.html">Why FairDM records contributors</a></li>
-                <li><a href="../explanation/how-contributor-accounts-and-credits-work.html">How contributor accounts and credits work</a></li>
-                <li><a href="../explanation/how-a-profile-is-claimed.html">How a profile is claimed</a></li>
-                <li><a href="../explanation/how-fairdm-configures-a-portal.html">How FairDM configures a portal</a></li>
-                <li><a href="../explanation/who-is-asked-to-agree-to-a-legal-document.html">Who is asked to agree to a legal document</a></li>
-                <li><a href="../explanation/how-locations-are-stored-and-protected.html">How locations are stored and protected</a></li>
-                <li><a href="../explanation/dataset-publication-dois-and-datacite-metadata.html">Dataset publication, DOIs and DataCite metadata</a></li>
-                <li><a href="../reference/glossary.html">Glossary</a></li>
-                <li><a href="../reference/contributor-roles.html">Contributor roles</a></li>
-                <li><a href="../contributing/index.html">Framework Contributors</a></li>
-                <li><a href="index.html" class="menu-active" aria-current="true">Architecture Decision Records</a></li>
-                <li><a href="../ROADMAP.html">Roadmap — FairDM</a></li>
+                <li><a href="../administrators/index.html">Administrators</a></li>
                 <li><a href="../changelog.html">Changelog</a></li>
-                <li><a href="https://github.com/FAIR-DM/fairdm/blob/main/CHANGELOG.md">Changelog<svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg><span class="sr-only">(leads outside the site)</span></a></li>
+                <li><a href="../reference/glossary.html">Glossary</a></li>
+                <li><a href="../contributing/index.html" class="menu-active" aria-current="true">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
           
 <nav class="daisy-nav" aria-label="Documentation"><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/before_you_start.html">Before You Start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/registry-system.html">Registry System Architecture</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/getting_started.html">Contributing to FairDM</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/django_dev.html">Python Code Development</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/standards/testing.html">Testing standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/standards/code-documentation.html">Code documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/standards/django.html">Django standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/standards/documentation.html">Documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/standards/writing-style.html">Writing style for the About pages</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../contributing/documentation/index.html">Working on the documentation</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Working on the documentation"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/documentation/cross-references.html">Cross-references</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/documentation/validation-rules.html">Validation rules</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/feature-documentation.html">Documenting features</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../contributing/testing/index.html">Running the tests</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Architecture Decision Records</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Architecture Decision Records"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0001-environment-overrides-are-found-by-existence.html">ADR 0001 — Environment overrides are found by existence, beside a known anchor</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0002-configuration-checks-run-in-production-only.html">ADR 0002 — Configuration checks run automatically in production, and nowhere else</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0003-no-working-default-for-a-security-critical-value.html">ADR 0003 — The baseline ships no working default for a security-critical value</a></li>
@@ -250,6 +231,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0051-the-setting-up-place-holds-one-element.html">ADR 0051 — The setting-up place holds one element and sits in the dashboard’s body</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 </ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../ROADMAP.html">Roadmap — FairDM</a></li>
+</ul>
 </nav>
           
         </div>
@@ -263,6 +247,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
   <ul>
     <li><a href="../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../contributing/index.html">Contributing</a></li>
     <li><a href="index.html">Architecture Decision Records</a></li>
     <li aria-current="page"><span class="truncate">ADR 0004 — A portal’s apps are registered ahead of FairDM’s</span></li>
   </ul>

@@ -5,7 +5,7 @@ your community's sample and measurement types, configure and extend the portal's
 it in production. If you are new, start with the tutorial. How-to guides take you through one
 task each, reference pages describe the settings, models, components and APIs, and the
 explanation covers why parts of FairDM work as they do. Explanation every reader needs is in the
-[shared explanation](../index.md#shared-explanation).
+[about pages](../about/index.md).
 
 ## Tutorial
 
@@ -292,6 +292,12 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
+explanation/configuration-over-code
+explanation/portal-settings
+explanation/sample-and-measurement-storage
+explanation/location-records
+explanation/rest-api
+explanation/file-import-and-export
 explanation/how-a-measurement-reports-its-value
 explanation/how-api-callers-are-limited
 explanation/how-fairdm-views-are-layered

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Integrations" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="about/integrations.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A FairDM portal draws on the registries and services that research already relies on, and uses them with care, so that many portals running at once never become a burden on them. The services a por..." />
+<meta name="description" content="A FairDM portal draws on the registries and services that research already relies on, and uses them with care, so that many portals running at once never become a burden on them. The services a por..." />
+
+    <title>Integrations &#8212; fairdm 0.9.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/landing.css?v=7aa4e8fc" />
+    <script src="../_static/documentation_options.js?v=20df9878"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../_static/icon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Technology and maintenance" href="technology.html" />
+    <link rel="prev" title="Standards" href="standards.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../_static/scripts/keys.js"></script>
+  <script defer src="../_static/scripts/page-address.js"></script>
+  <script defer src="../_static/scripts/versions.js"></script>
+  <script defer src="../_static/scripts/search.js"></script>
+  <script defer src="../_static/scripts/frame.js"></script>
+  <script defer src="../_static/scripts/back-to-top.js"></script>
+  <script defer src="../_static/scripts/announcement.js"></script>
+  <script defer src="../_static/scripts/navigation.js"></script>
+  <script defer src="../_static/scripts/theme-menu.js"></script>
+  <script defer src="../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="about/integrations">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar mx-auto min-h-16 max-w-[96rem] gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">About</a></li>
+      <li><a href="../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
+      <li><a href="../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../changelog.html">Changelog</a></li>
+            <li><a href="../reference/glossary.html">Glossary</a></li>
+            <li><a href="../contributing/index.html">Contributing</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+          
+<a href="../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+          <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+          <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+            <ul class="menu menu-sm w-full p-0">
+                <li><a href="index.html" class="menu-active" aria-current="true">About</a></li>
+                <li><a href="../developers/index.html">Developers</a></li>
+                <li><a href="../users/index.html">Users</a></li>
+                <li><a href="../administrators/index.html">Administrators</a></li>
+                <li><a href="../changelog.html">Changelog</a></li>
+                <li><a href="../reference/glossary.html">Glossary</a></li>
+                <li><a href="../contributing/index.html">Contributing</a></li>
+            </ul>
+          </nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="introduction.html">Introduction</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="background.html">Background</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="approach.html">The FairDM approach</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="data-model.html">Data model</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="features/index.html">Features</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Features"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/open-source.html">Open source</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/community.html">Community</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/attribution.html">Attribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/discovery.html">Discovery</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/import-and-export.html">Data import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/extensibility.html">Extensibility</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="features/publication.html">Publication</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="standards.html">Standards</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Integrations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="technology.html">Technology and maintenance</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="references.html">References</a></li>
+</ul>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-[46rem] pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="index.html">About</a></li>
+    <li aria-current="page"><span class="truncate">Integrations</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/about/integrations.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#orcid">ORCID</a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror">ROR</a></li>
+<li><a class="daisy-toc-link reference internal" href="#datacite">DataCite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#scripts-and-software">Scripts and software</a></li>
+<li><a class="daisy-toc-link reference internal" href="#geographic-data">Geographic data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#other-fairdm-portals">Other FairDM portals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#wider-research-infrastructure">Wider research infrastructure</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="integrations">
+<h1>Integrations<a class="headerlink" aria-label="Link to this heading: Integrations" href="#integrations" title="Link to this heading">¶</a></h1>
+<p>A FairDM portal draws on the registries and services that research already relies on, and uses
+them with care, so that many portals running at once never become a burden on them.</p>
+<p>The services a portal draws on are shared by the whole research community, and most of them are
+free to use. ROR, for example, asks nothing of the people who use
+its API beyond staying within a limit on how many requests come from one address
+<span class="bibtex-citation" id="id1">(<a class="reference internal" href="references.html#id57" title="Research Organization Registry. About the ROR REST API. 2026. Accessed 9 December 2026. URL: https://ror.readme.io/docs/rest-api.">Research Organization Registry, 2026</a>)</span>. A single portal asking about every person and organisation each time a
+page is drawn would be wasteful. A hundred portals doing it at once would weigh on services that
+everyone else depends on as well.</p>
+<p>A FairDM portal therefore keeps its own copy of what it learns. When a person or organisation is
+added from a registry, the portal stores the registry’s record in its own database, and its
+pages, search and exports work from that copy. Once a record is stored, the registry is asked
+about it again only on a schedule, at a limited rate, and when a service asks for a pause, the portal waits as long as the service
+asks before it tries again. Answers to searches are kept for a few minutes, so a repeated search
+asks the registry once, and each person can only search the registries so many times a minute.
+The portal reads a service in the ways its terms allow and stores what those terms let it keep.</p>
+<section id="orcid">
+<h2>ORCID<a class="headerlink" aria-label="Link to this heading: ORCID" href="#orcid" title="Link to this heading">¶</a></h2>
+<p>ORCID is where researchers keep their own identifier and the record that goes with it
+<span class="bibtex-citation" id="id2">(<a class="reference internal" href="references.html#id43" title="Laurel L. Haak, Martin Fenner, Laura Paglione, Ed Pentz, and Howard Ratner. ORCID: a system to uniquely identify researchers. Learned Publishing, 25(4):259–264, 2012. doi:10.1087/20120404.">Haak <em>et al.</em>, 2012</a>)</span>. People can sign in to a portal with their ORCID iD. A portal offers
+this through ORCID’s public API, whose credentials any ORCID account holder can register for at
+no cost <span class="bibtex-citation" id="id3">(<a class="reference internal" href="references.html#id56" title="ORCID. Public API. 2026. Accessed 9 December 2026. URL: https://info.orcid.org/what-is-orcid/services/public-api/.">ORCID, 2026</a>)</span>, so no membership or contract is needed. Signing in this
+way also proves that the iD belongs to the person, which is one of the ways they can claim a
+profile that already carries it.</p>
+<p>Adding someone to a record draws on ORCID too. A person can be found in ORCID by name, narrowed
+by an organisation on their record if the name is common, or by their iD. Only people whose name
+is public on ORCID are offered. The portal then reads the organisations on their ORCID record,
+past and present, and offers them as the organisation to name on the credit. ORCID names an
+organisation by a ROR ID where it has one, or by a Funder Registry, Ringgold or GRID identifier,
+and the portal looks those up in ROR, so that the organisation it records is the same one
+another portal would record.</p>
+<p>Once a week, the portal checks the profiles it holds against ORCID again and stores the latest
+public record with the date it was fetched. The refresh fills in a name that is missing but never
+overwrites one that someone has entered, and a profile whose details have been withheld at its
+owner’s request is never refreshed. The portal only reads from ORCID. It never writes to anyone’s
+ORCID record.</p>
+</section>
+<section id="ror">
+<h2>ROR<a class="headerlink" aria-label="Link to this heading: ROR" href="#ror" title="Link to this heading">¶</a></h2>
+<p>The Research Organization Registry gives every research organisation an identifier and a public
+record of its name, location and web domains <span class="bibtex-citation" id="id4">(<a class="reference internal" href="references.html#id44" title="Rachael Lammey. Solutions for identification problems: a look at the Research Organization Registry. Science Editing, 7(1):65–69, 2020. doi:10.6087/kcse.192.">Lammey, 2020</a>)</span>. When someone adds an
+organisation to a portal, the portal searches ROR as they type and lists the organisations it
+doesn’t yet hold. Choosing one creates it from ROR’s record, with its ROR ID, name, other names
+and acronyms, location and website, so that most organisations in a portal are never typed in by
+hand. The same weekly refresh keeps each organisation’s location up to date.</p>
+<p>ROR also lists the email domains an organisation uses, and a portal puts them to work. A person
+who joins an organisation and has a verified email address at one of its domains becomes a
+member straight away. Without one, and where the organisation already has people who manage it,
+the membership waits for one of them to approve it. The same address lets someone become the
+first manager of an organisation that has none.</p>
+</section>
+<section id="datacite">
+<h2>DataCite<a class="headerlink" aria-label="Link to this heading: DataCite" href="#datacite" title="Link to this heading">¶</a></h2>
+<p>FairDM doesn’t register DOIs and doesn’t submit datasets to DataCite. DOIs are registered by
+DataCite’s members, the data publishers, institutions and consortia that hold an agreement with
+it <span class="bibtex-citation" id="id5">(<a class="reference internal" href="references.html#id46" title="DataCite. Become a Member. 2026. Accessed 9 December 2026. URL: https://datacite.org/become-a-member/.">DataCite, 2026</a>)</span>, and a researcher chooses which of them to publish with.
+What a portal does is prepare a dataset so that it can go to any of them.</p>
+<p>An addon will export a dataset in the forms a data publisher works with <em>[planned]</em>. A
+researcher who wants to publish a dataset will receive every table of samples and measurements
+in it as spreadsheets, a document that sets out its description, methods, key dates, references,
+links and the rest of its metadata, and a metadata file in DataCite XML, ready to submit to the
+DataCite member of their choice. The export a dataset already has in DataCite XML will move into
+this addon. The addon will write standard DataCite XML in more than one version of the schema,
+to suit different publishers.</p>
+<p>FairDM directs no one to a particular publisher. A portal may, since many communities have a
+publisher they prefer, and a portal can send its members there. If that publisher needs its XML
+in a form of its own, the portal will be able to supply its own template for the file
+<em>[planned]</em>.</p>
+</section>
+<section id="scripts-and-software">
+<h2>Scripts and software<a class="headerlink" aria-label="Link to this heading: Scripts and software" href="#scripts-and-software" title="Link to this heading">¶</a></h2>
+<p>Every system a community already runs can reach a portal through the same
+<a class="reference internal" href="features/import-and-export.html"><span class="std std-doc">REST API</span></a> its members use from scripts. The API describes itself
+in OpenAPI <span class="bibtex-citation" id="id6">(<a class="reference internal" href="references.html#id54" title="OpenAPI Initiative. OpenAPI Specification. 2026. Accessed 9 December 2026. URL: https://spec.openapis.org/oas/latest.html.">OpenAPI Initiative, 2026</a>)</span>, so a laboratory system, an analysis notebook or another
+database can generate a client for it rather than having one written. It keeps the portal’s
+access rules, and it can return only what has changed since a client last asked, so another
+system can stay in step with a portal without copying everything each time. A community that
+needs a connection FairDM doesn’t provide builds it on the API, without changing the framework.
+Once the API is stable, a Python package will let scripts work with any FairDM portal in the
+same way <em>[planned]</em>.</p>
+</section>
+<section id="geographic-data">
+<h2>Geographic data<a class="headerlink" aria-label="Link to this heading: Geographic data" href="#geographic-data" title="Link to this heading">¶</a></h2>
+<p>Locations are stored the way geographic information systems expect them. A sample’s location is
+a point in WGS 84, the coordinate system of GPS, held in a spatial database, with its elevation
+and uncertainty in metres where they are known. The API gives each location as a GeoJSON point
+<span class="bibtex-citation" id="id7">(<a class="reference internal" href="references.html#id60" title="H. Butler, M. Daly, A. Doyle, S. Gillies, S. Hagen, and T. Schaub. The GeoJSON Format. RFC 7946, RFC Editor, 2016. doi:10.17487/RFC7946.">Butler <em>et al.</em>, 2016</a>)</span>, the open format for geographic data that most GIS software reads,
+and spreadsheet exports give latitude and longitude in decimal degrees. Exports in formats that
+GIS software can open directly, with the locations of a dataset’s samples ready to map, will
+follow <em>[planned]</em>.</p>
+<p>A FairDM portal is not a place to store or share geographic files. It holds research data and
+its metadata, and a location is one property of the records that need one, such as a sample
+taken in the field. The only geographic form a portal stores is a point. It doesn’t hold raster
+images, lines, areas or collections of features, and support for them won’t be added. Many
+other tools exist to create maps and geographic files and to publish them online, each with its
+own strengths, and FairDM doesn’t compete with them. Their aims are different. A file deposited
+with a general service is usually checked, at most, for whether it opens and is in the format
+it claims to be, while a portal’s records are entered field by field against a data model its
+community has agreed, and each value is checked against what the model allows. Locations are
+stored in standard form so that this data can be used in GIS software alongside the files those
+other tools provide.</p>
+</section>
+<section id="other-fairdm-portals">
+<h2>Other FairDM portals<a class="headerlink" aria-label="Link to this heading: Other FairDM portals" href="#other-fairdm-portals" title="Link to this heading">¶</a></h2>
+<p>Every FairDM portal shares the same core records, the same controlled vocabularies and the same
+identifiers for people and organisations, so records from two portals already mean the same
+thing by the same words. Portals will be able to find and reuse each other’s records through
+the harvesting protocols that research data repositories already use to share metadata
+<em>[planned]</em>.</p>
+</section>
+<section id="wider-research-infrastructure">
+<h2>Wider research infrastructure<a class="headerlink" aria-label="Link to this heading: Wider research infrastructure" href="#wider-research-infrastructure" title="Link to this heading">¶</a></h2>
+<p>A portal also has a place among the services that research data infrastructure already runs,
+although it exchanges nothing with them automatically. A portal that makes its data public can
+be suggested for re3data, the registry researchers, funders and publishers use to find a
+repository for their field <span class="bibtex-citation" id="id8">(<a class="reference internal" href="references.html#id58" title="re3data. About re3data. 2026. Accessed 9 December 2026. URL: https://www.re3data.org/about.">re3data, 2026</a>)</span>, and its entry there can say which
+standards it follows. Programmes such as NFDI in Germany and the European Open Science Cloud
+connect services that communities already run, and these are only two examples among many
+<span class="bibtex-citation" id="id9">(<a class="reference internal" href="references.html#id23" title="Paolo Budroni, Jean-Claude Burgelman, and Michel Schouppe. Architectures of Knowledge: The European Open Science Cloud. ABI Technik, 39(2):130–141, 2019. doi:10.1515/abitech-2019-2006.">Budroni <em>et al.</em>, 2019</a>, <a class="reference internal" href="references.html#id25" title="Nathalie Hartl, Elena Wössner, and York Sure-Vetter. Nationale Forschungsdateninfrastruktur (NFDI). Informatik Spektrum, 44(5):370–373, 2021. doi:10.1007/s00287-021-01392-6.">Hartl <em>et al.</em>, 2021</a>)</span>. A community’s portal can take its place among them on
+the same terms as any other domain resource, and its open standards and documented API make it
+easier to connect.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="standards.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Standards</span></span>
+              </a>
+              <a href="technology.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Technology and maintenance</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#orcid">ORCID</a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror">ROR</a></li>
+<li><a class="daisy-toc-link reference internal" href="#datacite">DataCite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#scripts-and-software">Scripts and software</a></li>
+<li><a class="daisy-toc-link reference internal" href="#geographic-data">Geographic data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#other-fairdm-portals">Other FairDM portals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#wider-research-infrastructure">Wider research infrastructure</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../_static/language_data.js"
+  data-daisy-searchtools="../_static/searchtools.js"
+  data-daisy-searchindex="../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

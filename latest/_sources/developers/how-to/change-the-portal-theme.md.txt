@@ -68,4 +68,4 @@ python manage.py mvp_pwa_icons
 
 The command writes `brand/pwa/` into the first entry of `STATICFILES_DIRS`. After changing the theme's header colour, set `MVP_CONFIG["pwa"]["theme_color"]` to match and run the command again.
 
-`MVP_CONFIG` is described in [Settings](../reference/settings.md), and the theme keys in django-mvp's documentation. To override a FairDM setting in general, see [How to override a FairDM setting](override-a-fairdm-setting.md). Why a portal is configured this way is explained in [How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md), and the styling stack in [The technology stack](../../explanation/the-technology-stack.md).
+`MVP_CONFIG` is described in [Settings](../reference/settings.md), and the theme keys in django-mvp's documentation. To override a FairDM setting in general, see [How to override a FairDM setting](override-a-fairdm-setting.md). Why a portal is configured this way is explained in [Portal settings](../explanation/portal-settings.md), and the styling stack in [Technology stack](../../about/technology.md).

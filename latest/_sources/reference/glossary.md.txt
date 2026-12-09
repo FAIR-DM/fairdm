@@ -11,7 +11,7 @@ myst:
 
 This page defines the terms a portal developer, administrator or user meets in a FairDM portal.
 It does not explain how the parts fit together. For that, start with
-[the core data model](../explanation/the-core-data-model.md).
+[the core data model](../about/data-model.md).
 
 :::{glossary}
 :sorted:
@@ -31,7 +31,7 @@ API token
 
 Claimed
     The {term}`account state` of a person who has taken over their profile and can sign in. See
-    [how a profile is claimed](../explanation/how-a-profile-is-claimed.md).
+    [how a profile is claimed](../users/explanation/profile-claims.md).
 
 Community Manager
     A {term}`portal role`. It lets the holder view and change people, organizations,
@@ -45,14 +45,14 @@ Contribution level
     What a person may do on one record: Can view, Can edit or Can manage. Each level includes the
     ones before it. A person holds a level through their {term}`contribution` to the record or to
     the record above it. See
-    [how access to a record is decided](../explanation/how-access-to-a-record-is-decided.md).
+    [how access to a record is decided](../users/explanation/record-access.md).
 
 Contributor
     A {term}`person` or an {term}`organization` that can be credited on a record.
 
 Controlled vocabulary
     A fixed list of terms, each with a definition, that a field accepts instead of free text.
-    See [controlled vocabularies](../explanation/controlled-vocabularies.md).
+    See [controlled vocabularies](../about/standards.md).
 
 Data Curator
     A {term}`portal role`. It lets the holder view, add, change and delete projects, datasets,
