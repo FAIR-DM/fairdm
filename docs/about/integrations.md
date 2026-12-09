@@ -100,6 +100,18 @@ and spreadsheet exports give latitude and longitude in decimal degrees. Exports 
 GIS software can open directly, with the locations of a dataset's samples ready to map, will
 follow *[planned]*.
 
+A FairDM portal is not a place to store or share geographic files. It holds research data and
+its metadata, and a location is one property of the records that need one, such as a sample
+taken in the field. The only geographic form a portal stores is a point. It doesn't hold raster
+images, lines, areas or collections of features, and support for them won't be added. Many
+other tools exist to create maps and geographic files and to publish them online, each with its
+own strengths, and FairDM doesn't compete with them. Their aims are different. A file deposited
+with a general service is usually checked, at most, for whether it opens and is in the format
+it claims to be, while a portal's records are entered field by field against a data model its
+community has agreed, and each value is checked against what the model allows. Locations are
+stored in standard form so that this data can be used in GIS software alongside the files those
+other tools provide.
+
 ## Other FairDM portals
 
 Every FairDM portal shares the same core records, the same controlled vocabularies and the same
