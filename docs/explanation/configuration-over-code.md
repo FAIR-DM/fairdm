@@ -49,7 +49,7 @@ You reach a component through an accessor such as `get_form_class()`, and the wh
 
 **Portals stay consistent and interoperable.** Every portal gets the same pages and the same API shape. A reuser who learns one FairDM portal can read another. Hand-written views would make each portal different, which is the fragmentation FairDM exists to reduce. See [FAIR data](fair-data.md).
 
-**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [Purpose and scope](purpose-and-scope.md).
+**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [Introduction](introduction.md).
 
 **Mistakes appear early.** A registration is checked when it is built. A field name that does not exist, a model registered twice and a field list declared beside a class that would ignore it all stop the portal at start-up with a message that names the model and the attribute. The error is not found by a visitor on the first request.
 

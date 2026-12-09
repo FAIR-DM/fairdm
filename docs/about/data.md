@@ -1,10 +1,9 @@
 # Data
 
-How a portal holds projects, datasets, samples and measurements, and the values that describe them.
+How a portal holds projects, datasets, samples and measurements, and where they were found.
 
 - [Core data model](../explanation/core-data-model.md)
 - [Sample and measurement storage](../explanation/sample-and-measurement-storage.md)
-- [Controlled vocabularies](../explanation/controlled-vocabularies.md)
 - [Location records](../explanation/location-records.md)
 
 ```{toctree}
@@ -13,6 +12,5 @@ How a portal holds projects, datasets, samples and measurements, and the values 
 
 /explanation/core-data-model
 /explanation/sample-and-measurement-storage
-/explanation/controlled-vocabularies
 /explanation/location-records
 ```

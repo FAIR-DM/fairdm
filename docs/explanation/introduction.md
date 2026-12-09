@@ -1,4 +1,4 @@
-# Purpose and scope
+# Introduction
 
 This page explains the problem FairDM solves, who it is for and where its edges are. It covers the purpose of the framework as a whole. It does not list every feature, which the [reference pages](../developers/reference/core-models.md) and the guides for each reader do, and it does not explain the FAIR principles in depth, which is in [FAIR data](fair-data.md).
 

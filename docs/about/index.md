@@ -8,10 +8,10 @@ These pages explain how FairDM works and why. Every reader may need them, whethe
 portal, run one or use one. Guides for each of those readers are under Users, Developers and
 Administrators in the main menu.
 
-## [Introduction](introduction.md)
+Start with the [Introduction](../explanation/introduction.md).
 
-- [Purpose and scope](../explanation/purpose-and-scope.md)
-- [FAIR data](../explanation/fair-data.md)
+## [Background](background.md)
+
 - [Technology stack](../explanation/technology-stack.md)
 - [Configuration over code](../explanation/configuration-over-code.md)
 - [Portal settings](../explanation/portal-settings.md)
@@ -20,8 +20,21 @@ Administrators in the main menu.
 
 - [Core data model](../explanation/core-data-model.md)
 - [Sample and measurement storage](../explanation/sample-and-measurement-storage.md)
-- [Controlled vocabularies](../explanation/controlled-vocabularies.md)
 - [Location records](../explanation/location-records.md)
+
+## [Standards](standards.md)
+
+- [FAIR data](../explanation/fair-data.md)
+- [Metadata formats](../explanation/metadata-formats.md)
+- [Persistent identifiers](../explanation/identifiers.md)
+- [Controlled vocabularies](../explanation/controlled-vocabularies.md)
+
+## [Integrations](integrations.md)
+
+- [ORCID](../explanation/orcid.md)
+- [ROR](../explanation/ror.md)
+- [REST API](../explanation/rest-api.md)
+- [File import and export](../explanation/file-import-and-export.md)
 
 ## [Publishing](publishing.md)
 
@@ -53,8 +66,11 @@ These pages are for the people who work on FairDM itself.
 :maxdepth: 1
 :hidden:
 
-introduction
+/explanation/introduction
+background
 data
+standards
+integrations
 publishing
 people-and-access
 reference

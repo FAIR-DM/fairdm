@@ -1,9 +1,7 @@
-# Introduction
+# Background
 
-What FairDM sets out to do, the tools it is built on and how a portal is put together.
+The ideas FairDM is built on, the tools it uses and how a portal is set up.
 
-- [Purpose and scope](../explanation/purpose-and-scope.md)
-- [FAIR data](../explanation/fair-data.md)
 - [Technology stack](../explanation/technology-stack.md)
 - [Configuration over code](../explanation/configuration-over-code.md)
 - [Portal settings](../explanation/portal-settings.md)
@@ -12,8 +10,6 @@ What FairDM sets out to do, the tools it is built on and how a portal is put tog
 :maxdepth: 1
 :hidden:
 
-/explanation/purpose-and-scope
-/explanation/fair-data
 /explanation/technology-stack
 /explanation/configuration-over-code
 /explanation/portal-settings

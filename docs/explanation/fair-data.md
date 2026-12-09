@@ -1,6 +1,6 @@
 # FAIR data
 
-This page gives the background FairDM is built against. It explains what the FAIR principles ask of data, why general-purpose repositories and isolated domain portals fall short of them, and where FairDM sits between the two. It does not describe FairDM's features in full, which [Purpose and scope](purpose-and-scope.md) summarises, and it does not explain how a portal publishes a dataset, which is in [Publication and DOIs](publication-and-dois.md).
+This page gives the background FairDM is built against. It explains what the FAIR principles ask of data, why general-purpose repositories and isolated domain portals fall short of them, and where FairDM sits between the two. It does not describe FairDM's features in full, which [Introduction](introduction.md) summarises, and it does not explain how a portal publishes a dataset, which is in [Publication and DOIs](publication-and-dois.md).
 
 ## What the FAIR principles ask
 
