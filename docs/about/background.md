@@ -7,7 +7,8 @@ them.
 
 ## Why research data is shared
 
-### Reproducibility and reuse
+Sharing research data is now expected almost everywhere. Studies of what actually happens to
+data after a paper is published show how far practice still falls short of that expectation.
 
 Data is the evidence behind a result. When others can examine it, they can check how a
 conclusion was reached and ask new questions without collecting the same data again. When they
@@ -24,8 +25,6 @@ in the long term {cite:p}`tenopir2011sharing`.
 Sharing isn't an end in itself. Its benefits only arrive when someone actually reuses the data,
 and whether they can depends on how the data was collected, described and formatted when it was
 released {cite:p}`pasquetto2017reuse`.
-
-### Data that disappears
 
 Data kept only by the people who produced it doesn't last. When Vines and colleagues requested
 the data behind 516 articles published between 2 and 22 years earlier, the odds that a dataset
@@ -44,8 +43,6 @@ under journal policies that required it, 56% were incomplete. And 64% were archi
 that partly or entirely prevented reuse {cite:p}`roche2015archiving`. Data has to be shared in a
 form that others can understand and work with.
 
-### What funders expect
-
 Funders now treat data management as part of the research itself. The guidelines for good
 research practice of the German Research Foundation (DFG) ask researchers to make the research
 data behind a publication available, wherever possible, in recognised archives and repositories
@@ -56,8 +53,6 @@ action plan for making FAIR data a reality across European research
 {cite:p}`ec2018turningfair`.
 
 ## The FAIR principles
-
-### Where they came from
 
 The idea that publicly funded research should be openly available is older than FAIR. The Berlin
 Declaration of 2003 called for open access to knowledge in the sciences and humanities,
@@ -70,8 +65,6 @@ publication {cite:p}`datacitation2014`.
 The FAIR principles came out of a workshop in Leiden in 2014 called "Jointly Designing a Data
 Fairport". A working group from the FORCE11 community refined the draft, and the principles were
 published in 2016 {cite:p}`wilkinson2016fair`.
-
-### What they ask
 
 There are fifteen principles, grouped under four headings {cite:p}`wilkinson2016fair`.
 
@@ -103,8 +96,6 @@ straight to the question this page is about. I2 asks for shared vocabularies, an
 data meet the standards of its own research community. Both assume a community that has agreed
 what its data should look like.
 
-### Machines as readers
-
 What sets FAIR apart from earlier statements is its attention to machines. Wilkinson and
 colleagues argue that people can't work at the scale, scope and speed that today's data
 demands, so they increasingly rely on software to find and combine data for them. They call data
@@ -116,22 +107,16 @@ A spreadsheet with free-text column headings is easy for a colleague to read and
 opaque for software. Data becomes machine-actionable when its structure, its units and its terms
 are declared rather than implied.
 
-### FAIR is not the same as open
-
-FAIR is often read as another word for open, and it isn't. Data can be FAIR and still
-restricted, as long as the conditions for access are clear and the metadata stays available
-{cite:p}`mons2017cloudy`. Principles A1.2 and A2 say as much. Research groups can work on data
+The principles are about how data is described and reached, not about who may reach it, so
+FAIR is not another word for open. Data can be FAIR and still restricted, as long as the
+conditions for access are clear and the metadata stays available {cite:p}`mons2017cloudy`. Principles A1.2 and A2 say as much. Research groups can work on data
 that isn't ready to be public and still manage it in a FAIR way.
-
-### Interpreting and measuring FAIR
 
 Because the principles are deliberately general, putting them into practice involves choices.
 Jacobsen and colleagues set out how each principle has been interpreted and what an
 implementation has to decide {cite:p}`jacobsen2020fair`. Maturity indicators and automated tests
 have since been developed to assess how FAIR a resource is, governed by the communities that use
 them {cite:p}`wilkinson2019maturity`.
-
-### Related principles
 
 FAIR is about the data itself. Other principles cover the people the data concerns and the
 organisations that keep it. The CARE principles for Indigenous data governance add collective
@@ -214,7 +199,8 @@ received credit and kept the right to publish first {cite:p}`wallis2013share`.
 
 ## Why community data models matter
 
-### Records, not files
+The previous sections point to the same need. Data has to be described in a way its own field
+understands, and in a way that holds from one dataset to the next.
 
 A dataset in a spreadsheet is a table whose columns mean whatever its author intended. A dataset
 held as records in a shared model is different. Each value sits in a field with a defined
@@ -226,15 +212,11 @@ This is what principle R1.3 asks for: data that meets the standards of its own c
 {cite:p}`wilkinson2016fair`. A general repository can't supply those standards, because they
 differ from one field to the next. Only the community can define them.
 
-### Precedent: minimum information standards
-
 Communities have done this before. In the life sciences, groups have written minimum information
 checklists that set out what must be reported for a given kind of experiment. The MIBBI project
 gathered these checklists together so that they could be developed coherently rather than in
 isolation {cite:p}`taylor2008mibbi`. Registries such as FAIRsharing now catalogue standards like
 these, along with the repositories and policies that use them {cite:p}`sansone2019fairsharing`.
-
-### Comparing and combining data
 
 A shared structure is what makes data from many sources comparable. In geochemistry, one
 relational structure was designed to hold any analytical value for any rock material from any
@@ -242,8 +224,6 @@ tectonic setting. It carries the metadata needed to judge the quality of each va
 every value to its original reference. The same structure served two separate rock databases,
 RidgePetDB and GEOROC {cite:p}`lehnert2000geochemical`. Without an agreed structure, combining
 data from many studies means harmonising it by hand, one study at a time.
-
-### The community as steward
 
 The people best placed to define a field's data model are the people who produce and use the
 data. They know which fields matter, which units and methods are standard, and when a value
@@ -256,36 +236,31 @@ deposits files at the end.
 
 ## Coordinated infrastructure
 
-### European and international initiatives
+Research communities don't work alone. Funders, governments and research organisations run many
+initiatives to connect research data across institutions, disciplines and countries. There are
+far more of them than this page could fairly describe, and the few named here are examples of
+the kind of work being done, not a survey of it.
 
-Large programmes now work to connect research data infrastructure across borders. The European
-Open Science Cloud aims to bring Europe's existing research data infrastructures together into a
-single environment for open science {cite:p}`budroni2019eosc`, and the FAIR principles have been
-revisited with it in mind {cite:p}`mons2017cloudy`. The Research Data Alliance, launched in 2013,
-brings researchers and data professionals together worldwide to agree the social and technical
-groundwork that data sharing needs {cite:p}`berman2020rda`.
+In Europe, the European Open Science Cloud aims to bring existing research data infrastructures
+together into a single environment for open science {cite:p}`budroni2019eosc`, and the FAIR
+principles have been revisited with it in mind {cite:p}`mons2017cloudy`. Worldwide, the Research
+Data Alliance, launched in 2013, brings researchers and data professionals together to agree the
+social and technical groundwork that data sharing needs {cite:p}`berman2020rda`. In Germany, the
+Council for Information Infrastructures (RfII) recommended a national research data
+infrastructure in 2016 {cite:p}`rfii2016vielfalt`. The National Research Data Infrastructure
+(NFDI) that followed is organised as consortia, each serving a group of disciplines
+{cite:p}`hartl2021nfdi`. Its association was founded in 2020 and now has more than 300 member
+institutions, with the federal government and all 16 federal states as founding members
+{cite:p}`nfdi2026association`.
 
-### Germany: the NFDI
-
-In Germany, the Council for Information Infrastructures (RfII) recommended a national research
-data infrastructure in 2016 {cite:p}`rfii2016vielfalt`. The National Research Data
-Infrastructure (NFDI) that followed is organised as consortia, each serving a group of
-disciplines {cite:p}`hartl2021nfdi`. Its association was founded in 2020 and now has more than
-300 member institutions, with the federal government and all 16 federal states as founding
-members {cite:p}`nfdi2026association`.
-
-### Registries and services
-
-Alongside these programmes, shared services help researchers and infrastructure providers find
-their way. re3data lists research data repositories {cite:p}`pampel2013re3data`. FAIRsharing
-links standards, repositories and policies {cite:p}`sansone2019fairsharing`. Identifier services
-give datasets, people and organisations references that outlast any single system.
-
-### What is left to each community
+Shared services sit alongside these programmes. Registries such as re3data list research data
+repositories {cite:p}`pampel2013re3data`, FAIRsharing links standards, repositories and policies
+{cite:p}`sansone2019fairsharing`, and identifier services give datasets, people and
+organisations references that outlast any single system.
 
 These initiatives set standards, build shared services and connect what already exists. They
 don't build the portal that holds a particular community's data. That still falls to the
-community: someone has to design the data model, build the software, run it and keep it running
+community. Someone has to design the data model, build the software, run it and keep it running
 when the project that funded it ends.
 
 ## The gap FairDM addresses
