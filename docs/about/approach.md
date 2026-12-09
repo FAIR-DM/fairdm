@@ -3,8 +3,6 @@
 FairDM gives each research community a portal of its own, built on a core that every portal
 shares, so that a community only has to describe what is particular to its science.
 
-## One framework, many portals
-
 FairDM is not a repository. It doesn't hold anyone's data, and there is no central FairDM
 service to deposit into. It is the software a community uses to build and run a portal of its
 own: a website and database for its projects, datasets, samples and measurements, under its own
