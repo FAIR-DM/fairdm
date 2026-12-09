@@ -14,8 +14,8 @@ back. Releasing the data itself is a separate step, taken in the portal's admini
 interface, so that it is never a single click on the dataset's page. Every dataset names a
 licence, and if its team doesn't choose one, the portal's default applies. Its page shows how to
 cite it, in DataCite's form, using its address in the portal until it has a DOI
-{cite:p}`datacite2024schema`. A checked process that each dataset passes through on its way from
-working state to visible is planned.
+{cite:p}`datacite2024schema`. Each dataset will pass through a checked process on its way from
+working state to visible *[planned]*.
 
 While a dataset isn't yet public, the people who manage it see a checklist on its page headed
 "Ready to publish?". It lists what a data publisher will need, drawn from
@@ -44,9 +44,9 @@ it, and its page can point to the published record.
 
 ## The publication addon
 
-A planned addon, separate from the core, will prepare a dataset for submission to a data
-publisher. It will package the dataset as a self-contained data package with a DataCite XML
+An addon, separate from the core, will prepare a dataset for submission to a data publisher
+*[planned]*. It will package the dataset as a self-contained data package with a DataCite XML
 metadata file, ready to hand to whichever publisher the community works with. It hands over to
-existing publishing services and doesn't replace them. Versions of a dataset are planned too,
-so that a citation points to the exact state of the data that was cited, as comparable
-repositories already do.
+existing publishing services and doesn't replace them. Datasets will also carry versions, so that
+a citation points to the exact state of the data that was cited, as comparable repositories
+already do *[planned]*.

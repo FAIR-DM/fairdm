@@ -13,15 +13,15 @@ identifiers, licence and relations to literature use DataCite's types. Every cre
 properties DataCite defines for a creator or contributor, and a project's funding takes the shape
 of a DataCite funding reference. A dataset can be exported as DataCite XML, written against
 version 4.4 of the schema, and projects as DataCite JSON. The dataset export doesn't yet fill in
-every property. Making it complete enough to hand to a data publisher unaided is planned as part
-of the work on [formal publication](features/publication.md).
+every property. As part of the work on [formal publication](features/publication.md), it will
+become complete enough to hand to a data publisher unaided *[planned]*.
 
 Search engines read a different vocabulary. Schema.org is a shared vocabulary for structured data
 in web pages, created by the major search engines {cite:p}`guha2016schemaorg`, and dataset
 search services find datasets through the schema.org metadata embedded in the pages that
 describe them {cite:p}`brickley2019datasetsearch`. FairDM already describes people and
-organisations in schema.org JSON-LD, and the same kind of metadata is planned for every record's
-page, so that a portal's datasets can be found through dataset search services.
+organisations in schema.org JSON-LD. Every record's page will carry the same kind of metadata,
+so that a portal's datasets can be found through dataset search services *[planned]*.
 
 ## Persistent identifiers
 
@@ -42,9 +42,8 @@ measurement. It gives the record an address in the portal and is how the API ref
 is deliberately not the database's key, and until a dataset is published its identifiers are
 treated as provisional. The same physical sample, or the same field site, may be described in two
 portals by people who don't know of each other. Where both records carry the same IGSN, they can
-be recognised as one, merged, and given a single identifier that holds in both portals. Detecting
-and merging duplicates across portals in this way is planned, and is the reason a record's own
-identifier is kept free to change. It is not a global persistent identifier in the sense the FAIR
+be recognised as one, merged, and given a single identifier that holds in both portals *[planned]*.
+That is the reason a record's own identifier is kept free to change. It is not a global persistent identifier in the sense the FAIR
 principles mean, and doesn't replace one.
 
 ## Controlled vocabularies
@@ -117,9 +116,9 @@ accessibility in mind.
 FairDM is also written to be translated. Its development rules require every piece of interface
 text to be marked for translation with Django's standard translation system, and some of the
 text a portal's administrators enter, such as the portal's name, can already be held in several
-languages. The translations themselves are planned to follow the 1.0 release, once the
-framework's text has settled, and will bring the interface in contributors' own languages with
-their regional conventions for dates and numbers.
+languages. The translations themselves will follow the 1.0 release, once the framework's text
+has settled, and will bring the interface in contributors' own languages with their regional
+conventions for dates and numbers *[planned]*.
 
 ## Research software
 

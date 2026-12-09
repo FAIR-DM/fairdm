@@ -27,7 +27,7 @@ infrastructure. This page only names integrations that exist, and says which one
 
 ## Other FairDM portals
 
-- *(planned)* Portals finding and reusing each other's records through standard harvesting
+- *[planned]* Portals finding and reusing each other's records through standard harvesting
   protocols.
 
 ## Alongside other infrastructure

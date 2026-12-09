@@ -35,6 +35,6 @@ regular synchronisation with other systems cheap.
 
 A dataset can be exported as DataCite XML and projects as DataCite JSON
 {cite:p}`datacite2024schema`. These files describe the records for other systems. They don't
-submit anything anywhere. The dataset export doesn't yet fill in every DataCite property, and
-making a dataset's metadata complete enough to hand to a data publisher unaided is planned as part
-of the work on [formal publication](publication.md).
+submit anything anywhere. The dataset export doesn't yet fill in every DataCite property. As part
+of the work on [formal publication](publication.md), a dataset's metadata will become complete
+enough to hand to a data publisher unaided *[planned]*.

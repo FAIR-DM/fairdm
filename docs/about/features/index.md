@@ -1,7 +1,7 @@
 # Features
 
 Everything that doesn't depend on a community's science comes with every FairDM portal. These
-pages describe what that includes, and mark the parts still being built as planned.
+pages describe what that includes, and label the parts still being built *[planned]*.
 
 ::::{grid} 1 2 2 2
 :gutter: 3

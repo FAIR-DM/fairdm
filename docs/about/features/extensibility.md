@@ -9,18 +9,18 @@ A capability that every portal needs belongs in the framework. One that only som
 belongs in an addon or in the portal's own code. An addon is a Python package that adds apps, settings or middleware to any portal that names
 it. When several portals need the same setup, such as a connection to an outside service, it is
 written once as an addon and each portal enables it with one line of configuration. Capabilities
-FairDM leaves out of its core, such as the planned
-[addon for formal publication](publication.md), are built this way. A community's sample and measurement types
+FairDM leaves out of its core, such as the
+[addon for formal publication](publication.md) *[planned]*, are built this way. A community's sample and measurement types
 are ordinary Python code too, so they can already be packaged and installed in another portal.
-Making that installation all a receiving portal has to do is planned, so that communities working
-on similar material can share one data model and the portals built on it can read each other's
-records.
+Installing such a package will be all a receiving portal has to do *[planned]*, so that communities
+working on similar material can share one data model and the portals built on it can read each
+other's records.
 
 A plugin adds a page to a kind of record. Registering one gives it an address under the record,
 an entry in the record's tabs and the record itself to work with, and a plugin can be limited to
 the people who should see it. A community could add an analysis page to every dataset, for
 example, or a page that plots a sample's measurements. Plugins attach today to the core record
-types, and letting them attach to any type a portal or an addon registers is planned.
+types, and will attach to any type a portal or an addon registers *[planned]*.
 
 ## Changing the defaults
 

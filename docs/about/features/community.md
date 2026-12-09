@@ -50,7 +50,7 @@ who have no account, and a Team page names who runs the portal and whom to ask a
 project and dataset pages show recent activity, such as an edit, a dataset being published or a
 new contributor joining, and only to people who may see the record itself.
 
-Two parts of this are still to come. Discussion, news and collaboration around the data are
-planned, so that a portal becomes somewhere a community works together and not only where its
-data is kept. So is the interface in each contributor's own
-[language and regional conventions](../standards.md#accessibility-and-language).
+Two parts of this are still to come. Discussion, news and collaboration around the data will make
+a portal somewhere a community works together and not only where its data is kept *[planned]*. The
+interface will be available in each contributor's own
+[language and regional conventions](../standards.md#accessibility-and-language) *[planned]*.
