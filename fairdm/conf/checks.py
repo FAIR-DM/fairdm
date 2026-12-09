@@ -297,7 +297,7 @@ def check_s3_bucket_named(app_configs, **kwargs):
         return []
     return [
         Error(
-            f"{' and '.join(unnamed)} store files on S3, but no bucket is named.",
+            f"No S3 bucket is named for {' or '.join(unnamed)}.",
             hint=(
                 "Set S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY, and "
                 "S3_ENDPOINT_URL for a provider other than AWS. To keep files elsewhere, "
