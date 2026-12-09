@@ -4,6 +4,8 @@ import os
 
 import pytest
 
+S3_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+
 
 class TestStaticMedia:
     def test_production_keeps_media_and_backups_on_s3_when_s3_is_unconfigured(
@@ -13,14 +15,8 @@ class TestStaticMedia:
 
         module = settings_module()
 
-        backends = {
-            alias: module.STORAGES[alias]["BACKEND"] for alias in ("default", "dbbackup")
-        }
-
-        assert backends == {
-            "default": "storages.backends.s3boto3.S3Boto3Storage",
-            "dbbackup": "storages.backends.s3boto3.S3Boto3Storage",
-        }
+        assert module.STORAGES["default"]["BACKEND"] == S3_STORAGE
+        assert module.STORAGES["dbbackup"]["BACKEND"] == S3_STORAGE
 
     def test_s3_storage_when_s3_vars_configured(self, isolated_env, settings_module):
         os.environ["DJANGO_ENV"] = "qa"
