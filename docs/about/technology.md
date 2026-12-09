@@ -1,18 +1,19 @@
 # Technology and maintenance
 
-FairDM is built from widely used, openly licensed software, so that a small team can run a
-portal safely and keep it running for years.
-
-## Established foundations
+FairDM is built from widely used open source software, so that a small team can run a portal
+safely and keep it running for years.
 
 A research portal has to outlast the project that builds it, so FairDM is built on tools that
-have already lasted. It is written in Python with Django, a web framework whose releases
-receive security and data-loss fixes for three years {cite:p}`django2026release`. Data is held in PostgreSQL, whose major versions are
-supported for five years {cite:p}`postgresql2026versioning`, with the PostGIS extension for
-locations. Work that shouldn't hold up a page, such as fetching records from ORCID and ROR or
-writing backups, runs in the background in Celery, and a Redis-compatible store such as Valkey
-holds the cache and the queue of waiting tasks. All of these are [open source](features/open-source.md) and maintained by large
-communities. Security fixes arrive from the people who know the code best, and a portal's
+have already lasted. It is written in [Python](https://www.python.org/) with
+[Django](https://www.djangoproject.com/), a web framework whose releases receive security and
+data-loss fixes for three years {cite:p}`django2026release`. Data is held in
+[PostgreSQL](https://www.postgresql.org/), whose major versions are supported for five years
+{cite:p}`postgresql2026versioning`, with the [PostGIS](https://postgis.net/) extension for
+locations. Work that shouldn't hold up a page, such as writing backups, runs in the background
+in [Celery](https://docs.celeryq.dev/), and [Redis](https://redis.io/) holds the cache and the
+queue of waiting tasks. FairDM's own container setup runs [Valkey](https://valkey.io/), an open
+source fork of Redis that works in its place. All of these are open source and maintained by
+large communities. Security fixes arrive from the people who know the code best, and a portal's
 developers can find answers, documentation and help for the tools it is built on without relying
 on FairDM's maintainers alone.
 
@@ -22,9 +23,12 @@ A portal has three parts. FairDM provides the core, with its records, people, pe
 interface, API and imports. A community's own code adds the sample and measurement types
 particular to its science and the settings that make the portal its own. Addons supply anything
 the core leaves out, and a portal installs only those it needs. FairDM itself is assembled from
-packages released and versioned on their own, among them django-mvp for the application layout
-and page components, django-literature for publications, django-content-license for licences and
-django-controlled-vocabularies for vocabularies, so that each can be improved and reused by
+packages released and versioned on their own, among them [django-mvp](https://github.com/django-mvp/django-mvp)
+for the application layout and page components,
+[django-literature](https://github.com/SamuelJennings/django-literature) for publications,
+[django-content-license](https://github.com/SamuelJennings/django-content-license) for licences
+and [django-controlled-vocabularies](https://github.com/FAIR-DM/django-controlled-vocabularies)
+for vocabularies, so that each can be improved and reused by
 projects that are not FairDM portals.
 
 Pages are drawn on the server, in Django's own templates, from a library of shared components
@@ -88,6 +92,11 @@ change that could break a portal will only arrive in a new major version
 
 ## Who maintains FairDM
 
-FairDM is developed and maintained at the GFZ Helmholtz Centre for Geosciences in Potsdam,
-which supports its development. It is open to everyone else as well. Anyone can report a
+FairDM is developed and maintained at the [GFZ Helmholtz Centre for
+Geosciences](https://www.gfz.de/en/) in Potsdam, which supports its development. It is developed
+as part of the [World Heat Flow Database Project](https://heatflow.world), funded by the German
+Research Foundation (DFG) under project number 491795283, and powers the project's
+[portal for the Global Heat Flow Database](https://portal.heatflow.world).
+
+The code is free and open to everyone else as well. Anyone can report a
 problem, propose a feature or [contribute code and documentation](../contributing/index.md).
