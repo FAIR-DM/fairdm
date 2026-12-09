@@ -1111,7 +1111,7 @@ class TestS3BucketCheck:
 
     @pytest.fixture
     def storages_in(self, settings):
-        """Return a function that sets the media and backup storages and the bucket setting."""
+        """Return a function that sets the media and backup storages and the bucket."""
 
         def configure(default, dbbackup, bucket=""):
             settings.AWS_STORAGE_BUCKET_NAME = bucket

@@ -13,9 +13,11 @@ class TestStaticMedia:
 
         module = settings_module()
 
-        assert {
+        backends = {
             alias: module.STORAGES[alias]["BACKEND"] for alias in ("default", "dbbackup")
-        } == {
+        }
+
+        assert backends == {
             "default": "storages.backends.s3boto3.S3Boto3Storage",
             "dbbackup": "storages.backends.s3boto3.S3Boto3Storage",
         }

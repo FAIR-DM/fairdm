@@ -51,7 +51,7 @@ env = Env(
     S3_SECRET_ACCESS_KEY=(str, ""),
     # The address of an S3-compatible provider other than AWS. Empty uses AWS.
     S3_ENDPOINT_URL=(str, ""),
-    # Where development writes its backups. Empty keeps the directory beside the project.
+    # Where development writes its backups. Empty keeps them beside the project.
     BACKUP_DIR=(str, ""),
     # The bucket production backups go to. Empty uses the media bucket.
     BACKUP_S3_BUCKET_NAME=(str, ""),

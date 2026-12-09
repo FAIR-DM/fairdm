@@ -300,8 +300,8 @@ def check_s3_bucket_named(app_configs, **kwargs):
             f"No S3 bucket is named for {' or '.join(unnamed)}.",
             hint=(
                 "Set S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY, and "
-                "S3_ENDPOINT_URL for a provider other than AWS. To keep files elsewhere, "
-                "assign STORAGES in the portal's settings."
+                "S3_ENDPOINT_URL for a provider other than AWS. To keep files "
+                "elsewhere, assign STORAGES in the portal's settings."
             ),
             id="fairdm.E702",
         )
