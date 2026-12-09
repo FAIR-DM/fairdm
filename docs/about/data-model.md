@@ -62,13 +62,12 @@ vocabularies, each with its own persistent web address. Dates can be partial, so
 "2021" or "June 2021" when the day isn't known. Keywords are drawn from controlled vocabularies,
 and free tags sit beside them for the terms a vocabulary doesn't yet hold.
 
-Every record also names the people and organisations behind it. A credit links a person or an
+Every record also names the [people and organisations](features/attribution.md) behind it. A credit links a person or an
 organisation to a record with one or more roles, such as creator, data collector or project
 leader, and records the organisation a person was working for at the time. People and
 organisations carry their own identifiers, an ORCID iD or a ROR ID, so that a credit points to
 the same person or institution wherever it appears. The shape of a credit follows what DataCite
-asks of a creator or contributor {cite:p}`datacite2024schema`. [Attribution](features/attribution.md)
-describes how credit works in a portal.
+asks of a creator or contributor {cite:p}`datacite2024schema`.
 
 ## Extending the core
 
@@ -97,9 +96,7 @@ A water sample is still a sample, with a name, a location, credits, identifiers 
 else the core provides, plus the fields that make it a water sample. The database enforces those
 fields, so every value goes in with the meaning, type and constraints the community set. Once a
 type is registered with the portal, it gets its own pages, forms, tables, filters, API endpoint
-and spreadsheet import and export with no further code. [The FairDM approach](approach.md)
-explains why the framework works this way, and the
-[developer tutorial](../developers/tutorial.md) builds a portal from such types step by step.
+and spreadsheet import and export with no further code.
 
 In the database, the fields every sample shares sit in one common table and each type keeps its
 own fields in a table beside it. A query for samples returns every sample in the portal, each as
@@ -107,7 +104,7 @@ its own type, while a query for water samples returns only those. A portal can h
 as its community needs, side by side, and records of different types can still be listed,
 searched and linked together.
 
-## Why the core is fixed
+## A fixed core
 
 A community can add as many types as it likes, but it can't change the shape of projects and
 datasets or the way the four levels connect. That restriction is deliberate. Because every

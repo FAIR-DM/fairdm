@@ -1,12 +1,13 @@
 # Publication
 
+A FairDM portal makes data public and prepares it for formal publication, and leaves formal
+publication itself to the data publishers who already do it.
+
+## Making data public
+
 "Publication" means two different things for research data. A dataset can be made public, so
 that anyone can find and read it, or it can be formally published, so that a data publisher
-takes responsibility for keeping it and registers a DOI for it. A FairDM portal does the first,
-and prepares a dataset for the second. It doesn't do the second itself, and it doesn't try to.
-
-## Making data public in a portal
-
+takes responsibility for keeping it and registers a DOI for it. A portal does the first itself.
 A dataset is private while its team works on it. Its team can make its description public when
 they choose, so it can be found, read and cited, while its samples and measurements stay held
 back. Releasing the data itself is a separate step, taken in the portal's administration
@@ -17,12 +18,11 @@ cite it, in DataCite's form, using its permanent address in the portal until it 
 way from working state to visible.
 
 While a dataset isn't yet public, the people who manage it see a checklist on its page headed
-"Ready to publish?". It lists what a data publisher will need, drawn from DataCite's mandatory
-and recommended properties: an abstract, a description of the methods, at least one credited
+"Ready to publish?". It lists what a data publisher will need, drawn from
+[DataCite's mandatory and recommended properties](../standards.md): an abstract, a description of the methods, at least one credited
 creator, a named contact, a licence, the collection period, and samples or measurements in the
 dataset, with keywords, related publications and public visibility as recommendations. Items with a
-page that fixes them link to it. [Standards](../standards.md) describes the
-DataCite schema behind it.
+page that fixes them link to it.
 
 ## Formal publication
 

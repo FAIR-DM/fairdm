@@ -1,13 +1,12 @@
 # Discovery
 
-Findable is the first of the FAIR principles, and it applies to people browsing a portal as much
-as to the software that searches it {cite:p}`wilkinson2016fair`. A FairDM portal makes every
-record reachable from lists, search, maps and the links between records, and it never shows
-anyone a record they aren't allowed to open.
+A FairDM portal makes every record reachable from lists, search, maps and the links between
+records, and never shows anyone a record they aren't allowed to open.
 
 ## Browsing and searching
 
-Projects and datasets each have their own list, and so does every sample and measurement type a
+Findable is the first of the FAIR principles, and it applies to people browsing a portal as much
+as to the software that searches it {cite:p}`wilkinson2016fair`. Projects and datasets each have their own list, and so does every sample and measurement type a
 community registers. Each type also has a collection, a single table of all its published
 records across the whole portal, so that someone interested in, say, rock samples can see every
 one of them regardless of which dataset holds it. The filters on each list are generated from the
@@ -41,8 +40,8 @@ qualified references to other data that the FAIR principles ask for {cite:p}`wil
 
 ## Found by machines
 
-Every record is also reachable through the portal's REST API, under the same access rules as its
-pages. [Data import and export](import-and-export.md) describes it. Dataset search engines find
+Every record is also reachable through the portal's [REST API](import-and-export.md), under the
+same access rules as its pages. Dataset search engines find
 datasets through structured metadata published in web pages, most commonly in the schema.org
 vocabulary {cite:p}`brickley2019datasetsearch`. *(Planned)* Each record's page will carry that
 metadata, together with listings that crawlers can walk, so that a portal's datasets appear in

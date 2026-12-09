@@ -3,8 +3,15 @@
 Everything that doesn't depend on a community's science comes with every FairDM portal. These
 pages describe what that includes, and mark the parts still being built as planned.
 
-::::{grid} 1 2 2 3
+::::{grid} 1 2 2 2
 :gutter: 3
+
+:::{grid-item-card} Open source
+:link: open-source
+:link-type: doc
+
+Free to use, change and share, and built only on open software.
+:::
 
 :::{grid-item-card} Community
 :link: community
@@ -53,6 +60,7 @@ Making data public in the portal, and preparing it for formal publication elsewh
 ```{toctree}
 :hidden:
 
+open-source
 community
 attribution
 discovery

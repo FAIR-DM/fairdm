@@ -1,9 +1,7 @@
 # Attribution
 
-Every record in a FairDM portal says who made it, in what role and for which organisation. That
-record of credit is part of the data, not an afterthought, and it is designed to travel: to the
-dataset's citation, to the metadata handed to a data publisher and to the identifiers people and
-institutions use everywhere else.
+Every record in a FairDM portal says who made it, in what role and for which organisation, and
+that credit travels with the data wherever it goes.
 
 ## Why credit matters
 
@@ -39,7 +37,7 @@ is a personal or organisational name, given and family names, identifiers with t
 and the affiliation {cite:p}`datacite2024schema`. Credits can therefore be handed to a data
 publisher without being rewritten.
 
-## Identifiers that follow people and institutions
+## Persistent identifiers
 
 Names are ambiguous and change. Persistent identifiers solve this. ORCID gives each researcher
 an identifier that stays with them across institutions and name changes
@@ -50,7 +48,7 @@ added. Profiles are kept current from ORCID and ROR, so a portal's record of a p
 institution doesn't fall behind the source. Organisations can carry other identifiers too, such
 as a Crossref Funder ID or a Wikidata entry.
 
-## Credit for people without an account
+## People without accounts
 
 A community's data is often older than its portal, and many of the people credited on it will
 never sign in. A portal can credit anyone, whether or not they have an account, and keeps a
@@ -65,6 +63,5 @@ credit is kept.
 Each dataset's page shows how to cite it, in DataCite's form: its creators, the year, the title,
 the publisher and an identifier {cite:p}`datacite2024schema`. The identifier is the dataset's
 DOI once it has one, and its permanent address in the portal until then. A dataset that has been
-described in a data paper or published in a repository can point to that publication, and its
-page then cites the publication instead. [Publication](publication.md) describes how a dataset
-reaches a data publisher.
+described in a data paper or [published in a repository](publication.md) can point to that
+publication, and its page then cites the publication instead.

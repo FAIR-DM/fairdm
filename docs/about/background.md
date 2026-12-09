@@ -1,11 +1,10 @@
 # Background
 
-Every field of research produces data, and much of it is lost or unusable within a few years of
-the work that produced it. The FAIR principles describe what good research data looks like. The
-harder question for most research communities is where their data can live so that it meets
-them.
+Every field of research produces data, and much of it is lost or unusable within a few years.
+The FAIR principles describe what good research data looks like, but most research communities
+still have nowhere to keep their data that meets them.
 
-## Why research data is shared
+## Why data is shared
 
 Research data is the evidence behind a result. When others can examine it, they can check how a
 conclusion was reached and ask new questions without collecting the same data again. When they
@@ -114,7 +113,7 @@ recommendations set out what the services in such an ecosystem should provide
 scientists said their organisations gave them no help with managing data, in the short term or
 the long term {cite:p}`tenopir2011sharing`.
 
-## Where research data lives today
+## Where data lives today
 
 Research data repositories come in many forms. The re3data registry, which began indexing them
 in 2012, listed 400 within its first year and sorted them into institutional, disciplinary,
@@ -173,7 +172,7 @@ documented. Few repositories existed for it, and it was shared mostly through pe
 between trusted colleagues. Its researchers were willing to share if they received credit and
 kept the right to publish first {cite:p}`wallis2013share`.
 
-## Why community data models matter
+## Community data models
 
 Each of these problems comes back to how data is structured. A dataset in a spreadsheet is a
 table whose columns mean whatever its author intended. A dataset held as records in a shared
@@ -207,8 +206,8 @@ deposits files at the end.
 ## Coordinated infrastructure
 
 Funders, governments and research organisations run many initiatives to connect research data
-across institutions, disciplines and countries. There are far more of them than this page could
-fairly describe, and the few named here are examples of the kind of work being done, not a
+across institutions, disciplines and countries. There are far more of them than can fairly be
+described here, and the few named are examples of the kind of work being done, not a
 survey of it. In Europe, the European Open Science Cloud aims to bring existing research data
 infrastructures together into a single environment for open science {cite:p}`budroni2019eosc`,
 and the FAIR principles have been revisited with it in mind {cite:p}`mons2017cloudy`. Worldwide,
@@ -238,5 +237,4 @@ General repositories are lasting but know nothing about any one science. Domain 
 their science but are expensive to build and hard to keep running. Most of the long tail has
 neither. A community should be able to run a portal built around its own data model without
 building the whole system from nothing, and portals built that way should share enough structure
-to be read together. [The FairDM approach](approach.md) describes how FairDM sets out to do
-this.
+to be read together.

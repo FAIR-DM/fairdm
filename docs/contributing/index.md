@@ -42,6 +42,7 @@ standards/testing
 standards/code-documentation
 standards/django
 standards/documentation
+standards/writing-style
 documentation/index
 feature-documentation
 testing/index

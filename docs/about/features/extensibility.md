@@ -1,16 +1,16 @@
 # Extensibility
 
-FairDM keeps its core small and grows through extensions. A capability that every portal needs
-belongs in the framework. One that only some portals need belongs in an addon or in the portal's
-own code, and a portal adds it without changing FairDM itself.
+FairDM keeps its core small and grows through extensions, so a portal can add what its community
+needs without changing the framework.
 
 ## Addons and plugins
 
-An addon is a Python package that adds apps, settings or middleware to any portal that names
+A capability that every portal needs belongs in the framework. One that only some portals need
+belongs in an addon or in the portal's own code. An addon is a Python package that adds apps, settings or middleware to any portal that names
 it. When several portals need the same setup, such as a connection to an outside service, it is
 written once as an addon and each portal enables it with one line of configuration. Capabilities
-FairDM leaves out of its core, such as the planned addon for formal publication described in
-[Publication](publication.md), are built this way. A community's sample and measurement types
+FairDM leaves out of its core, such as the planned
+[addon for formal publication](publication.md), are built this way. A community's sample and measurement types
 are ordinary Python code too, so they can already be packaged and installed in another portal.
 *(Planned)* Installing such a package will be all a receiving portal has to do, so that
 communities working on similar material can share one data model and the portals built on it can
