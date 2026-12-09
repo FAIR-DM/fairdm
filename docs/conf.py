@@ -54,8 +54,8 @@ html_theme_options.update(
 exclude_patterns = [*exclude_patterns, "agents/**"]
 extensions = [*extensions, 'sphinxcontrib.mermaid', 'sphinxcontrib.bibtex']
 
-# The About pages cite their sources author-year in round brackets, as a paper does, with a
-# reference list at the end of each page.
+# The About pages cite their sources author-year in round brackets, as a paper does, and share
+# one reference list on about/references.md.
 import dataclasses  # noqa: E402
 
 import sphinxcontrib.bibtex.plugin  # noqa: E402

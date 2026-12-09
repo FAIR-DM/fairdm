@@ -273,9 +273,3 @@ neither. A community should be able to run a portal built around its own data mo
 building the whole system from nothing, and portals built that way should share enough structure
 to be read together. [The FairDM approach](approach.md) describes how FairDM sets out to do
 this.
-
-## References
-
-```{bibliography}
-:filter: docname in docnames
-```
