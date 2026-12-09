@@ -1,63 +1,71 @@
-```{figure} _static/fairdm_horizontal.svg
-:align: center
-:target: https://www.fairdm.org
-:width: 100%
-```
+---
+html_theme.hide_page_heading: true
+---
 
 # FairDM
 
-FairDM is an open-source web framework for building research data portals that follow the FAIR
-data principles. A portal records projects, datasets, samples and measurements, the people and
-organizations credited on them, and who may see and change each record. These pages are split by
-who is reading, so start with the entry that matches what you do.
+```{image} _static/fairdm_light.svg
+:alt: FairDM
+:class: only-light
+:width: 420px
+```
 
-## About
+```{image} _static/fairdm_dark.svg
+:alt: FairDM
+:class: only-dark
+:width: 420px
+```
 
-[About](about/index.md) explains what FairDM is for and how it works. Every reader may need it.
+Research data portals that are FAIR by design.
 
-## Portal developer
+Research data is only useful when other people can find it, understand it and reuse it. Most
+research groups have nobody to build the portal that makes that possible, so their data stays in
+spreadsheets, shared drives and supplementary files that nobody can search.
 
-[Developers](developers/index.md) is for you if you build a research data portal on FairDM and
-deploy it. It covers defining sample and measurement types, configuring a portal, extending its
-pages and running it in production.
+FairDM is a Django framework for building those portals. You describe your community's samples
+and measurements, and FairDM supplies the pages, permissions, metadata, contributor credit and
+dataset publication, so you spend your time on the data instead of the boilerplate.
+[Learn how FairDM works](about/index.md).
 
-## Portal administrator
+::::{grid} 1 2 2 2
+:gutter: 3
 
-[Administrators](administrators/index.md) is for you if you run a portal that already exists. It
-covers the people and roles, the review of content and the checks on a portal's configuration.
+:::{grid-item-card} {octicon}`info;1.5em` About
+:link: about/index
+:link-type: doc
 
-## Portal user
+What FairDM is for and how it works, with the roadmap and how to contribute.
+:::
 
-[Users](users/index.md) is for you if you add, edit and publish research data in a portal. It
-follows the sections a portal shows in its navigation.
+:::{grid-item-card} {octicon}`people;1.5em` User guide
+:link: users/index
+:link-type: doc
 
-## For maintainers
+Add, edit and publish research data in a portal.
+:::
 
-These pages are for the people who work on FairDM itself.
+:::{grid-item-card} {octicon}`code;1.5em` Developer guide
+:link: developers/index
+:link-type: doc
 
-- [Contributing](contributing/index.md)
-- [Decision records](adr/index.md)
-- [Roadmap](ROADMAP.md)
-- [Changelog](changelog.md)
+Build a portal: define sample and measurement types, configure it and run it in production.
+:::
+
+:::{grid-item-card} {octicon}`shield-check;1.5em` Administrator guide
+:link: administrators/index
+:link-type: doc
+
+Run a portal: manage people and roles, review content and check the configuration.
+:::
+::::
 
 ```{toctree}
 :maxdepth: 1
 :hidden:
-:caption: Guides
 
 about/index
 developers/index
 users/index
 administrators/index
-```
-
-```{toctree}
-:maxdepth: 1
-:hidden:
-:caption: Maintainers
-
-contributing/index
-adr/index
-ROADMAP
 changelog
 ```

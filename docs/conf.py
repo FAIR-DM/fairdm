@@ -20,7 +20,11 @@ html_theme_options.update(
             "image_light": "_static/fairdm_light.svg",
             "image_dark": "_static/fairdm_dark.svg",
         },
-        "header_links_before_dropdown": 4,
+        "header_links_before_dropdown": 5,
+        # fairdm-docs adds a Changelog link to GitHub by default. The changelog is
+        # a page of this site, so it is a plain link in the header and nothing is left
+        # for a "More" dropdown.
+        "external_links": [],
         "navbar_align": "left",
         "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
         # version_match is the folder this build is published to. The publishing

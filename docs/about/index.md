@@ -5,8 +5,16 @@ data principles. A portal records projects, datasets, samples and measurements, 
 organizations credited on them, and who may see and change each record.
 
 These pages explain how FairDM works and why. Every reader may need them, whether you build a
-portal, run one or use one. Guides for each of those readers are under Developers, Users and
+portal, run one or use one. Guides for each of those readers are under Users, Developers and
 Administrators in the main menu.
+
+## For maintainers
+
+These pages are for the people who work on FairDM itself.
+
+- [Contributing](../contributing/index.md)
+- [Decision records](../adr/index.md)
+- [Roadmap](../ROADMAP.md)
 
 ## Explanation
 
@@ -64,3 +72,12 @@ Administrators in the main menu.
 /reference/contributor-roles
 ```
 
+```{toctree}
+:maxdepth: 1
+:hidden:
+:caption: Maintainers
+
+/contributing/index
+/adr/index
+/ROADMAP
+```
