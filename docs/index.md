@@ -75,57 +75,51 @@ Everything that doesn't depend on your science is already built, so your effort 
 makes your data yours.
 
 ::::{grid} 1 2 2 3
-:gutter: 4
+:gutter: 3
 
-:::{grid-item}
-{octicon}`database;1.5em`
-
-**[A data model that fits your science](explanation/the-core-data-model.md)**
+:::{grid-item-card} {octicon}`database;1.5em` A data model that fits your science
+:link: explanation/the-core-data-model
+:link-type: doc
 
 A shared backbone of projects, datasets, samples and measurements. You add the fields your
 discipline needs and the database checks every value.
 :::
 
-:::{grid-item}
-{octicon}`mortar-board;1.5em`
-
-**[Credit where it's due](explanation/why-fairdm-records-contributors.md)**
+:::{grid-item-card} {octicon}`mortar-board;1.5em` Credit where it's due
+:link: explanation/why-fairdm-records-contributors
+:link-type: doc
 
 Every record names the people and organizations behind it and the role each one played.
 Contributors sign in with their ORCID.
 :::
 
-:::{grid-item}
-{octicon}`lock;1.5em`
-
-**[You decide who sees what](explanation/how-access-to-a-record-is-decided.md)**
+:::{grid-item-card} {octicon}`lock;1.5em` You decide who sees what
+:link: explanation/how-access-to-a-record-is-decided
+:link-type: doc
 
 Keep work private while it is in progress. Give collaborators access record by record and
 publish when you are ready.
 :::
 
-:::{grid-item}
-{octicon}`plug;1.5em`
-
-**[An API for every record](users/api/read-a-datasets-samples-with-a-script.md)**
+:::{grid-item-card} {octicon}`plug;1.5em` An API for every record
+:link: users/api/read-a-datasets-samples-with-a-script
+:link-type: doc
 
 Every record and every type you add can be read and changed through a REST API, so your
 scripts and analysis tools can work with the portal directly.
 :::
 
-:::{grid-item}
-{octicon}`location;1.5em`
-
-**[A place on the map](explanation/how-locations-are-stored-and-protected.md)**
+:::{grid-item-card} {octicon}`location;1.5em` A place on the map
+:link: explanation/how-locations-are-stored-and-protected
+:link-type: doc
 
 Every sample and measurement carries a location the database can search, and a location stays
 hidden from anyone who may not see the record.
 :::
 
-:::{grid-item}
-{octicon}`verified;1.5em`
-
-**[Ready for a DOI](explanation/dataset-publication-dois-and-datacite-metadata.md)**
+:::{grid-item-card} {octicon}`verified;1.5em` Ready for a DOI
+:link: explanation/dataset-publication-dois-and-datacite-metadata
+:link-type: doc
 
 Datasets carry the metadata DataCite asks for, so the step from your portal to a citable DOI is
 a short one.
@@ -213,6 +207,42 @@ Database and more than a century of heat flow measurements from around the world
 FairDM is free to use under the MIT licence. The code, the issues and the plans for what comes
 next are all on [GitHub](https://github.com/FAIR-DM/fairdm). Whether you want to fix a typo,
 report a bug or propose a feature, [Contributing](contributing/index.md) shows you how to start.
+
+## Acknowledgements
+
+FairDM is built at the [GFZ Helmholtz Centre for Geosciences](https://www.gfz.de/en/) in
+Potsdam, which supports its development. It started as the software behind the
+[World Heat Flow Database Project](https://heatflow.world). The German Research Foundation (DFG)
+funds that project under number 491795283. Thank you to all three for making
+FairDM possible.
+
+::::{grid} 1 3 3 3
+:gutter: 3
+
+:::{grid-item-card}
+:link: https://www.gfz.de/en/
+:img-top: _static/supporters/gfz.png
+:img-alt: GFZ Helmholtz Centre for Geosciences
+
+Develops FairDM and supports its work.
+:::
+
+:::{grid-item-card}
+:link: https://heatflow.world
+:img-top: _static/supporters/whfd.png
+:img-alt: World Heat Flow Database Project
+
+The project FairDM grew out of.
+:::
+
+:::{grid-item-card}
+:link: https://www.dfg.de/en/
+:img-top: _static/supporters/dfg.png
+:img-alt: Deutsche Forschungsgemeinschaft, German Research Foundation
+
+Funds the World Heat Flow Database Project.
+:::
+::::
 
 ```{toctree}
 :maxdepth: 1
