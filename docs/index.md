@@ -210,37 +210,39 @@ report a bug or propose a feature, [Contributing](contributing/index.md) shows y
 
 ## Acknowledgements
 
-FairDM is built at the [GFZ Helmholtz Centre for Geosciences](https://www.gfz.de/en/) in
-Potsdam, which supports its development. It started as the software behind the
-[World Heat Flow Database Project](https://heatflow.world). The German Research Foundation (DFG)
-funds that project under number 491795283. Thank you to all three for making
-FairDM possible.
+FairDM is developed at the [GFZ Helmholtz Centre for Geosciences](https://www.gfz.de/en/) in
+Potsdam, which supports its development. It is the framework powering the
+[World Heat Flow Database Project](https://heatflow.world) and the Global Heat Flow Database. The
+German Research Foundation (DFG) funds that project under project number 491795283.
 
 ::::{grid} 1 3 3 3
 :gutter: 3
 
 :::{grid-item-card}
 :link: https://www.gfz.de/en/
-:img-top: _static/supporters/gfz.png
-:img-alt: GFZ Helmholtz Centre for Geosciences
+:class-body: sd-d-flex-row sd-align-major-center sd-align-minor-center
 
-Develops FairDM and supports its work.
+```{image} _static/supporters/gfz.png
+:alt: GFZ Helmholtz Centre for Geosciences
+```
 :::
 
 :::{grid-item-card}
 :link: https://heatflow.world
-:img-top: _static/supporters/whfd.png
-:img-alt: World Heat Flow Database Project
+:class-body: sd-d-flex-row sd-align-major-center sd-align-minor-center
 
-The project FairDM grew out of.
+```{image} _static/supporters/whfd.png
+:alt: World Heat Flow Database Project
+```
 :::
 
 :::{grid-item-card}
 :link: https://www.dfg.de/en/
-:img-top: _static/supporters/dfg.png
-:img-alt: Deutsche Forschungsgemeinschaft, German Research Foundation
+:class-body: sd-d-flex-row sd-align-major-center sd-align-minor-center
 
-Funds the World Heat Flow Database Project.
+```{image} _static/supporters/dfg.png
+:alt: Deutsche Forschungsgemeinschaft, German Research Foundation
+```
 :::
 ::::
 
