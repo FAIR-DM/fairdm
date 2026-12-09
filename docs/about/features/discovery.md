@@ -3,8 +3,6 @@
 A FairDM portal makes every record reachable from lists, search, maps and the links between
 records, and never shows anyone a record they aren't allowed to open.
 
-## Browsing and searching
-
 Findable is the first of the FAIR principles, and it applies to people browsing a portal as much
 as to the software that searches it {cite:p}`wilkinson2016fair`. Projects and datasets each have their own list, and so does every sample and measurement type a
 community registers. Each type also has a collection, a single table of all its published

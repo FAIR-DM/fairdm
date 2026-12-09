@@ -5,8 +5,6 @@ measurements. Each research community extends that core with the kinds of sample
 its own science needs, and the shared core is what lets portals built by different communities
 be read together.
 
-## The four levels
-
 The core has four levels of record, which nest in the order a research effort usually unfolds.
 
 ```{mermaid}
@@ -115,5 +113,5 @@ portals usually outlive the projects that fund them, a core that changes slowly 
 is one that a small community can keep running for years. Domain detail belongs in the
 community's own types, where there is room for as much of it as the science requires. Those types
 are ordinary Python code, so they can be packaged and installed in another portal. Installing
-such a package will be all a receiving portal needs to do *[planned]*, so that communities working on
-similar material can share one data model rather than each defining its own.
+such a package will be all a receiving portal needs to do, so that communities working on
+similar material can share one data model rather than each defining its own *[planned]*.

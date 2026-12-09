@@ -11,8 +11,6 @@ of sample and measurement its own science needs. Everything that doesn't depend 
 comes with the framework, from pages, forms and search to accounts, credit for contributors, an
 API, spreadsheet import and export, and backups.
 
-## The problem
-
 Funders and publishers now expect research data to be findable, accessible, interoperable and
 reusable {cite:p}`wilkinson2016fair,ec2018turningfair`, and research communities have two common places to put it.
 A general repository will take any file from any discipline and keep it for the long term, but it
@@ -24,8 +22,6 @@ molecular biology databases, a fifth of even the most cited were no longer acces
 loss of structure that comes with a general repository, and much of their data stays invisible
 to anyone outside the group that made it {cite:p}`heidorn2008longtail`.
 
-## The approach
-
 FairDM takes the expensive part of a domain portal and builds it once, for every community. The
 shared core of projects, datasets, samples and measurements follows the DataCite schema at the
 dataset level, so its metadata is ready for formal publication, and the
@@ -35,7 +31,7 @@ tables, filters, API and file import from that description. Because every portal
 core and the same open standards, portals built by different communities can be read the same
 way, by people and by software.
 
-## Who it is for
+## Who is it for?
 
 FairDM is for research communities and groups that need a structured home for their data, and
 for the institutes, data centres and infrastructure programmes that support them. It is also for

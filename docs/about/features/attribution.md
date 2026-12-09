@@ -3,8 +3,6 @@
 Every record in a FairDM portal says who made it, in what role and for which organisation, and
 that credit travels with the data wherever it goes.
 
-## Why credit matters
-
 Credit is one of the conditions researchers set for sharing their data, alongside control over
 when it is released {cite:p}`tenopir2011sharing,wallis2013share`. The Joint Declaration of Data
 Citation Principles asks that data be cited with the same importance as a publication

@@ -67,8 +67,8 @@ what a FairDM portal does for each of the four headings of the principles
 | Interoperable | Every portal shares the core model. Description, date, identifier and role types are terms from published vocabularies, each with its own persistent web address. Records link to related records, and to resources elsewhere, through typed identifiers. |
 | Reusable | Datasets carry a licence, typed descriptions such as an abstract and methods, and credited contributors with their roles. Samples record where they came from, and measurements name the sample they were made on. Each community's own types carry the standards of its field. |
 
-Some of this is still being built. Each record's page will carry metadata for search engines
-*[planned]*, and other services will be able to harvest a portal's records *[planned]*. Other things only
+Some of this is still being built. Each record's page will carry metadata for search engines,
+and other services will be able to harvest a portal's records *[planned]*. Other things only
 people can supply. A portal can ask for an abstract and a licence and
 show what is missing, but it can't judge whether the abstract is accurate or the data is sound.
 That stays with the people who made it.

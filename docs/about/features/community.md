@@ -3,8 +3,6 @@
 A FairDM portal is where a research community's members keep their data while they work, decide
 together who takes part and what is public, and see what their colleagues have contributed.
 
-## Its own space
-
 This is the main difference between a portal and a general repository, which receives finished
 files from anyone but gives no group a space of its own. Researchers attach conditions to sharing their data. They want credit for it, and they want to
 decide when it becomes public {cite:p}`tenopir2011sharing,wallis2013share`. A community portal

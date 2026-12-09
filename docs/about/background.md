@@ -4,8 +4,6 @@ Every field of research produces data, and much of it is lost or unusable within
 The FAIR principles describe what good research data looks like, but most research communities
 still have nowhere to keep their data that meets them.
 
-## Why data is shared
-
 Research data is the evidence behind a result. When others can examine it, they can check how a
 conclusion was reached and ask new questions without collecting the same data again. When they
 can't, the result has to be taken on trust, and that trust is often misplaced. In a survey of

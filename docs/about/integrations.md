@@ -3,8 +3,6 @@
 A FairDM portal draws on the registries and services that research already relies on, and uses
 them with care, so that many portals running at once never become a burden on them.
 
-## Using services responsibly
-
 The services a portal draws on are shared by the whole research community, and most of them are
 free to use. ROR, for example, asks nothing of the people who use
 its API beyond staying within a limit on how many requests come from one address

@@ -17,7 +17,7 @@ large communities. Security fixes arrive from the people who know the code best,
 developers can find answers, documentation and help for the tools it is built on without relying
 on FairDM's maintainers alone.
 
-## How a portal is built
+## Building a portal
 
 A portal has three parts. FairDM provides the core, with its records, people, permissions,
 interface, API and imports. A community's own code adds the sample and measurement types

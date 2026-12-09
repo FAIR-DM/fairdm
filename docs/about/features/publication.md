@@ -3,8 +3,6 @@
 A FairDM portal makes data public and prepares it for formal publication, and leaves formal
 publication itself to the data publishers who already do it.
 
-## Making data public
-
 "Publication" means two different things for research data. A dataset can be made public, so
 that anyone can find and read it, or it can be formally published, so that a data publisher
 takes responsibility for keeping it and registers a DOI for it. A portal does the first itself.

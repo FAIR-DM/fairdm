@@ -20,7 +20,15 @@ The lead is the text under a page's title, before its first heading. It is one o
 long. It states the page's main point, the thing a reader should take away if they read nothing
 else, and it is written to draw them in. A lead never contains a link, never says what the page
 covers or what it leaves out, and never tells the reader where else to look. Anything longer
-belongs in the first paragraph of the first section.
+belongs in the opening paragraph.
+
+## Opening paragraph
+
+Most pages follow the lead with an opening paragraph, before the first heading, that introduces
+the reader to the page: why its subject matters and the problem it answers. A page goes straight
+from its lead to a heading only when its sections are parallel parts with nothing to introduce
+them, such as a set of separate services. Where the first section already does the work of an
+opening paragraph, drop its heading rather than writing a new paragraph above it.
 
 ## Paragraphs
 
@@ -35,6 +43,7 @@ plainly.
 - A heading has four words or fewer, and five at most. Short headings read better and leave the
   explaining to the paragraph beneath them: "Configuration first", not "Built from
   configuration so that one person can run a portal".
+- A heading can be a question, with its question mark: "Who is it for?".
 - A subheading is only used for a subtopic that runs to several paragraphs. Never put one
   heading over each paragraph.
 - A heading is never followed directly by a subheading. Every section opens with at least one

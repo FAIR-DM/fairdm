@@ -3,6 +3,13 @@
 A FairDM portal describes its data with open, widely used standards, so that software and
 services that have never seen the portal can still find, read and reuse what it holds.
 
+Standards are what let data outlive the system it was entered in. A record described in a shared
+schema, with shared identifiers and shared terms, can be read by software written without any
+knowledge of the portal, and moved to another system without being rewritten. The FAIR
+principles ask for this directly. They call for metadata in a formal, shared language, for
+vocabularies that are themselves FAIR, and for data that meets the standards of its community
+{cite:p}`wilkinson2016fair`.
+
 ## Metadata
 
 The DataCite Metadata Schema is the most widely used description of research datasets. It sets

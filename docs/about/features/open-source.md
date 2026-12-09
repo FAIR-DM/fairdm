@@ -3,8 +3,6 @@
 FairDM is free and open source, and so is everything it is built on, so any research community
 can run, study, change and share it without asking anyone's permission or paying a fee.
 
-## An open licence
-
 FairDM is published under the MIT licence, one of the most permissive open-source licences in
 use. Anyone may use it, copy it, change it and pass it on, for any purpose, including in
 commercial settings, as long as the copyright notice travels with it. It meets the Open Source

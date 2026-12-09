@@ -4,6 +4,11 @@ Research data moves between spreadsheets, scripts, instruments and portals. A Fa
 takes data in and gives it back out in the formats researchers already use, and offers the
 same data to software through a documented API.
 
+Research data rarely starts in a portal. It is recorded in spreadsheets, written out by
+instruments and held in other databases, and once it is in a portal it is analysed in scripts and
+other software. A portal is only useful if data can move in and out of it without being typed
+again, and if what it gives back can be read by someone who has never seen the portal.
+
 ## Spreadsheets in and out
 
 Every table of samples or measurements can be exported as CSV, Excel, OpenDocument, TSV or
