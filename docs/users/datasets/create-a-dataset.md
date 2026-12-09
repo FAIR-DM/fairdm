@@ -20,7 +20,7 @@ A dataset holds a body of data together with the metadata that describes it: who
 
 You land on the new dataset's page, and a message says "Dataset successfully created." The dataset lists you on its [Contributors](../contributors/contributors-tab.md) tab with the **Can manage** level and the roles Creator, Project Member and Contact Person.
 
-Visibility covers the dataset's page and metadata only. The dataset holds no data yet, and a dataset's samples and measurements stay hidden from visitors until the dataset is published. See [Dataset publication, DOIs and DataCite metadata](../../explanation/dataset-publication-dois-and-datacite-metadata.md).
+Visibility covers the dataset's page and metadata only. The dataset holds no data yet, and a dataset's samples and measurements stay hidden from visitors until the dataset is published. See [Publication and DOIs](../explanation/publication-and-dois.md).
 
 To finish the dataset:
 

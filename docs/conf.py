@@ -14,13 +14,19 @@ from fairdm_docs.conf import *  # type: ignore  # noqa: F403, E402
 
 # Theme options: https://samueljennings.github.io/sphinx-daisyui/reference/options.html
 html_show_sphinx = False
+# Drops the empty sidebar column on the home page.
+html_css_files = [*html_css_files, "landing.css"]
 html_theme_options.update(
     {
         "logo": {
             "image_light": "_static/fairdm_light.svg",
             "image_dark": "_static/fairdm_dark.svg",
         },
-        "header_links_before_dropdown": 0,
+        "header_links_before_dropdown": 4,
+        # fairdm-docs adds a Changelog link to GitHub by default. The changelog is a
+        # page of this site and sits in the More dropdown with the glossary and
+        # contributing pages.
+        "external_links": [],
         "navbar_align": "left",
         "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
         # version_match is the folder this build is published to. The publishing
@@ -46,7 +52,43 @@ html_theme_options.update(
 )
 
 exclude_patterns = [*exclude_patterns, "agents/**"]
-extensions = [*extensions, 'sphinxcontrib.mermaid', "autodoc2"]
+extensions = [*extensions, 'sphinxcontrib.mermaid', 'sphinxcontrib.bibtex']
+
+# The About pages cite their sources author-year in round brackets, as a paper does, and share
+# one reference list on about/references.md.
+import dataclasses  # noqa: E402
+
+import sphinxcontrib.bibtex.plugin  # noqa: E402
+from sphinxcontrib.bibtex.style.referencing import BracketStyle  # noqa: E402
+from sphinxcontrib.bibtex.style.referencing.author_year import AuthorYearReferenceStyle  # noqa: E402
+
+def _round_brackets() -> BracketStyle:
+    return BracketStyle(left="(", right=")")
+
+
+@dataclasses.dataclass
+class _RoundAuthorYearStyle(AuthorYearReferenceStyle):
+    bracket_parenthetical: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_textual: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_author: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_label: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_year: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+
+
+sphinxcontrib.bibtex.plugin.register_plugin(
+    "sphinxcontrib.bibtex.style.referencing", "author_year_round", _RoundAuthorYearStyle
+)
+bibtex_bibfiles = ["refs.bib"]
+bibtex_reference_style = "author_year_round"
+bibtex_default_style = "plain"
+
+# The API reference is large and slows every rebuild. A build with DOCS_SKIP_API=1,
+# such as the live-reload server, leaves it out. Every other build includes it.
+SKIP_API = os.environ.get("DOCS_SKIP_API") == "1"
+if SKIP_API:
+    exclude_patterns = [*exclude_patterns, "developers/reference/api/**"]
+else:
+    extensions = [*extensions, "autodoc2"]
 
 # The Python API reference is generated from FairDM's docstrings into
 # developers/reference/api/ on every build, so it is never edited by hand.

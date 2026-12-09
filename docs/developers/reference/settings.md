@@ -1324,7 +1324,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 ## Legal documents
 
-django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](legal-documents.md) describes the pages, and [Who is asked to agree to a legal document](../../explanation/who-is-asked-to-agree-to-a-legal-document.md) explains the rules.
+django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
 
 ### `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL`
 

@@ -1,6 +1,6 @@
 # Edit details
 
-The Edit details screen changes a dataset's own fields: its cover image, name, licence and data publication and, for managers, its project and visibility. Open [the dataset page](dataset.md), and choose **Edit** in its header. The **Change visibility** button in the private-dataset notice opens the same screen. The entry appears only for people who may change the dataset. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) for who that is.
+The Edit details screen changes a dataset's own fields: its cover image, name, licence and data publication and, for managers, its project and visibility. Open [the dataset page](dataset.md), and choose **Edit** in its header. The **Change visibility** button in the private-dataset notice opens the same screen. The entry appears only for people who may change the dataset. See [Record access](../explanation/record-access.md) for who that is.
 
 ## The form
 
@@ -15,7 +15,7 @@ The form has these fields, in this order:
 
 A manager is someone who holds the **Can manage** level on the dataset or on the project above it, or holds a portal role that can change every dataset, such as Data Curator. If you hold only **Can edit**, the form shows the first four fields. The two hidden fields change who has rights over the dataset, which is why they stay with managers. See [Contributors](../contributors/contributors-tab.md) for the levels.
 
-Visibility governs the dataset's page and metadata. It does not publish the samples and measurements held in the dataset. See [Dataset publication, DOIs and DataCite metadata](../../explanation/dataset-publication-dois-and-datacite-metadata.md).
+Visibility governs the dataset's page and metadata. It does not publish the samples and measurements held in the dataset. See [Publication and DOIs](../explanation/publication-and-dois.md).
 
 A change of project is refused when it would leave the dataset with nobody who can manage it.
 

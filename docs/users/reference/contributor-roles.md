@@ -69,4 +69,4 @@ meanings below are the definitions in the portal's contributor roles vocabulary.
 
 Roles decide who a record's citation names. A project's and a dataset's citation names the people
 with the Creator role, a sample's names its Collectors, and a measurement's names the people with
-the Collection role. See [How to set a contributor's roles](../users/contributors/set-a-contributors-roles.md).
+the Collection role. See [How to set a contributor's roles](../contributors/set-a-contributors-roles.md).

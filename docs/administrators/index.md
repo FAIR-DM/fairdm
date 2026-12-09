@@ -104,5 +104,7 @@ reference/samples
 :hidden:
 :caption: Explanation
 
+explanation/accounts-and-credits
+explanation/legal-agreements
 explanation/how-the-orcid-and-ror-lookup-works
 ```

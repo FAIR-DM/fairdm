@@ -1,6 +1,6 @@
 # What registering a type produces
 
-This page explains what the registry builds from the configuration of a sample or measurement type, where each part appears in the portal and what a type's listing shows. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md), or list the options, which are on [Model configuration](../reference/model-configuration.md). The reasons for declaring a portal instead of coding it are in [Configuration over code](../../explanation/configuration-over-code.md).
+This page explains what the registry builds from the configuration of a sample or measurement type, where each part appears in the portal and what a type's listing shows. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md), or list the options, which are on [Model configuration](../reference/model-configuration.md). The reasons for declaring a portal instead of coding it are in [Configuration over code](configuration-over-code.md).
 
 ## One configuration, six components
 
@@ -56,7 +56,7 @@ A portal that has registered a type and published no dataset has empty listings.
 
 - **A screen for creating a record.** The portal has no screen that creates a sample or a measurement. Records arrive through the administration interface or the API.
 - **An import or export page.** The resource is built, and the portal serves no page that uses it for a type.
-- **A registrable base.** `Sample` and `Measurement` are never registered, only their types. See [How sample and measurement types are stored](../../explanation/how-sample-and-measurement-types-are-stored.md).
+- **A registrable base.** `Sample` and `Measurement` are never registered, only their types. See [Sample and measurement storage](sample-and-measurement-storage.md).
 
 ## Mistakes appear at start-up
 

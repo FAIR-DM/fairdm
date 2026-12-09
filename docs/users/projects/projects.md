@@ -1,6 +1,6 @@
 # Projects
 
-The Projects screen lists the projects in the portal as cards, with search, sorting and filters. Open it from **Projects** in the navigation menu. Anyone can open it, signed in or not, and everyone sees the same list: the projects whose visibility is Public. A private project never appears here, not even for the people who work on it. They reach their private projects from the project's own page. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) for the reasoning.
+The Projects screen lists the projects in the portal as cards, with search, sorting and filters. Open it from **Projects** in the navigation menu. Anyone can open it, signed in or not, and everyone sees the same list: the projects whose visibility is Public. A private project never appears here, not even for the people who work on it. They reach their private projects from the project's own page. See [Record access](../explanation/record-access.md) for the reasoning.
 
 ## The toolbar
 

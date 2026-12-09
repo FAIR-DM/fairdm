@@ -1,4 +1,4 @@
-# Framework Contributors
+# Contributing
 
 **For FairDM framework contributors** who want to contribute to the core framework itself.
 
@@ -42,7 +42,16 @@ standards/testing
 standards/code-documentation
 standards/django
 standards/documentation
+standards/writing-style
 documentation/index
 feature-documentation
 testing/index
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Project
+
+/adr/index
+/ROADMAP
 ```

@@ -4,7 +4,7 @@ Removing someone's access takes them off the dataset's list so they can no longe
 
 ## Before you start
 
-You need the **Can manage** level on the dataset or on the project above it. Only managers see the controls on the **Contributors** tab. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+You need the **Can manage** level on the dataset or on the project above it. Only managers see the controls on the **Contributors** tab. See [Record access](../explanation/record-access.md).
 
 ## Steps
 

@@ -4,7 +4,7 @@ This guide gives the project list one filter for each controlled vocabulary you 
 
 ## Before you start
 
-- The vocabulary is loaded into the portal, declared in `CONTROLLED_VOCABULARIES` and loaded with `python manage.py sync_vocabularies`. See [How to use a controlled vocabulary in a model](use-a-controlled-vocabulary-in-a-model.md). For what a controlled vocabulary is, see [Controlled vocabularies](../../explanation/controlled-vocabularies.md).
+- The vocabulary is loaded into the portal, declared in `CONTROLLED_VOCABULARIES` and loaded with `python manage.py sync_vocabularies`. See [How to use a controlled vocabulary in a model](use-a-controlled-vocabulary-in-a-model.md). For what a controlled vocabulary is, see [Controlled vocabularies](../../about/standards.md).
 - You know the address of the vocabulary's concept scheme.
 - At least one project carries a concept of the vocabulary as a keyword. The filter offers only the concepts that a project uses.
 

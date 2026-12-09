@@ -230,3 +230,21 @@ api/create-a-record-with-the-api
 api/change-a-record-with-the-api
 api/delete-a-record-with-the-api
 ```
+
+```{toctree}
+:hidden:
+:caption: Explanation
+
+explanation/record-access
+explanation/contributor-credit
+explanation/complete-metadata
+explanation/publication-and-dois
+explanation/profile-claims
+```
+
+```{toctree}
+:hidden:
+:caption: Reference
+
+reference/contributor-roles
+```

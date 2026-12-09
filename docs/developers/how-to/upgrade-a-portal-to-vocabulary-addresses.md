@@ -25,7 +25,7 @@ FairDM now stores every controlled term as the address of a concept in a publish
    project.add_contributor(person, with_roles=[CREATOR])
    ```
 
-   The `type` of a description, date or identifier row and `Sample.status` return the concept. Read `row.type_id` for its address and `row.get_type_label()` for its name. The roles of a contribution and the keywords of a record are concepts too. A concept's address is its vocabulary's address, a slash and the concept's identifier, and the name it used to be stored under is its `skos:notation` in the vocabulary's file: `Abstract` is `https://w3id.org/fairdm/vocabularies/description-types/abstract`. [Controlled vocabularies](../../explanation/controlled-vocabularies.md) explains the layout.
+   The `type` of a description, date or identifier row and `Sample.status` return the concept. Read `row.type_id` for its address and `row.get_type_label()` for its name. The roles of a contribution and the keywords of a record are concepts too. A concept's address is its vocabulary's address, a slash and the concept's identifier, and the name it used to be stored under is its `skos:notation` in the vocabulary's file: `Abstract` is `https://w3id.org/fairdm/vocabularies/description-types/abstract`. [Controlled vocabularies](../../about/standards.md) explains the layout.
 
 2. Change the `FAIRDM_PROJECT["keywords"]` setting, if the portal sets it, so that it lists the addresses of the keyword vocabularies rather than Python classes:
 

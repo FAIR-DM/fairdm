@@ -1,6 +1,6 @@
 # Configuration checks
 
-This page lists every configuration check FairDM adds to Django's check framework. Each entry gives the check's id, its severity, its tags, what it reports and how to fix it. It does not explain why the portal refuses to start in production, which is in [How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md), and it does not list the checks Django itself provides.
+This page lists every configuration check FairDM adds to Django's check framework. Each entry gives the check's id, its severity, its tags, what it reports and how to fix it. It does not explain why the portal refuses to start in production, which is in [Portal settings](../../developers/explanation/portal-settings.md), and it does not list the checks Django itself provides.
 
 ## Tags
 

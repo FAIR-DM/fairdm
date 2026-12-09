@@ -8,7 +8,7 @@ Deleting a dataset that holds samples and measurements destroys that data. It ca
 
 ## Before you start
 
-You need the **Can manage** level on the dataset, or on the project above it. Only people who may delete the dataset see **Delete this dataset** in the **Details** panel. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+You need the **Can manage** level on the dataset, or on the project above it. Only people who may delete the dataset see **Delete this dataset** in the **Details** panel. See [Record access](../explanation/record-access.md).
 
 ## Steps
 

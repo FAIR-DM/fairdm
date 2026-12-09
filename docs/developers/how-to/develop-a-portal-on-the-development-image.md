@@ -28,7 +28,7 @@ You need Docker with Compose, and a portal repository with a `pyproject.toml` an
          retries: 20
 
      redis:
-       image: redis:7
+       image: valkey/valkey:8
 
      django: &django
        image: ghcr.io/fair-dm/fairdm:<image version>-dev

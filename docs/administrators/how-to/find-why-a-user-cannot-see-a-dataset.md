@@ -29,7 +29,7 @@ A dataset's page and the data beneath it are released by two separate flags. Vis
 2. Read **Published** in the first section. If it is not ticked, the data is hidden from everyone who holds no level.
 3. Tick **Published** only when the data is ready to be seen, and choose **Save**.
 
-See [Dataset publication, DOIs and DataCite metadata](../../explanation/dataset-publication-dois-and-datacite-metadata.md).
+See [Publication and DOIs](../../users/explanation/publication-and-dois.md).
 
 ## The dataset is missing from the portal's list of datasets
 
@@ -46,4 +46,4 @@ A level travels down from a project to its datasets, never up. A person listed o
 
 A superuser sees an **impersonate user** column on the **Users** list. It signs you in as the person, so you see exactly what they see. Sign out of their account when you finish.
 
-For the order in which the portal asks its questions, and what each refusal means, see [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+For the order in which the portal asks its questions, and what each refusal means, see [Record access](../../users/explanation/record-access.md).

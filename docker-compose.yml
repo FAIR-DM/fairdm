@@ -24,7 +24,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7
+    image: valkey/valkey:8
     ports:
       - "6379:6379"
 

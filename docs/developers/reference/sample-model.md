@@ -6,7 +6,7 @@ This page lists the fields, vocabularies, relations, querysets and rules of the 
 from fairdm.core.sample.models import Sample
 ```
 
-`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a table of its own. See [How sample and measurement types are stored](../../explanation/how-sample-and-measurement-types-are-stored.md). The base model cannot be saved. Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error.
+`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a table of its own. See [Sample and measurement storage](../explanation/sample-and-measurement-storage.md). The base model cannot be saved. Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error.
 
 ## Fields
 

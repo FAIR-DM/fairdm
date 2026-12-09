@@ -23,4 +23,4 @@ Each dataset is judged on its own. Who may open the measurement is decided by th
 
 If the measurement has no location of its own, the portal shows the sample's location for it, but only to a viewer who may open the sample. See [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md).
 
-The reasoning is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md). To move a measurement into a different dataset later, change its **Dataset**. The portal refuses a move that would leave the measurement with nobody who can manage it. The message reads "Nobody who can sign in would be able to manage this measurement there."
+The reasoning is in [Record access](../../users/explanation/record-access.md). To move a measurement into a different dataset later, change its **Dataset**. The portal refuses a move that would leave the measurement with nobody who can manage it. The message reads "Nobody who can sign in would be able to manage this measurement there."

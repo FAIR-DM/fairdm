@@ -10,7 +10,7 @@ A type's screen is at `/collections/measurements/` followed by the type's name i
 
 ## Which rows you see
 
-The table lists the measurements held in published datasets, and it lists the same rows for every visitor, signed in or not. Your own unpublished measurements are not mixed in. You find those on the page of the dataset that holds them. The reasoning is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+The table lists the measurements held in published datasets, and it lists the same rows for every visitor, signed in or not. Your own unpublished measurements are not mixed in. You find those on the page of the dataset that holds them. The reasoning is in [Record access](../explanation/record-access.md).
 
 ## The toolbar
 

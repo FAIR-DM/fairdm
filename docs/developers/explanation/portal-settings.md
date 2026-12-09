@@ -1,6 +1,6 @@
-# How FairDM configures a portal
+# Portal settings
 
-This page explains how a FairDM portal gets its Django settings, why the settings are layered the way they are, and why a portal in production refuses to start when its configuration is unsafe. It covers the design. It does not list the arguments of `fairdm.setup()` or the settings FairDM defines, which are in [Configuration](../developers/reference/configuration.md) and [Settings](../developers/reference/settings.md), and it does not list each configuration check, which is in [Configuration checks](../administrators/reference/configuration-checks.md).
+This page explains how a FairDM portal gets its Django settings, why the settings are layered the way they are, and why a portal in production refuses to start when its configuration is unsafe. It covers the design. It does not list the arguments of `fairdm.setup()` or the settings FairDM defines, which are in [Configuration](../reference/configuration.md) and [Settings](../reference/settings.md), and it does not list each configuration check, which is in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## One entry point
 
@@ -56,13 +56,13 @@ An addon's settings are applied to a private copy, and merged only if its module
 
 ## A portal's apps come first
 
-Apps a portal declares through `setup()` are registered ahead of FairDM's own apps. Django's template and static file loaders return the first match in the order of `INSTALLED_APPS`. A portal that ships a template at the same path as a FairDM one has its own file served. Overriding a framework template is the ordinary way a portal makes itself its own, and a framework that could not be overridden at that point would push portals towards forks. See [ADR 0004](../adr/0004-portal-apps-precede-framework-apps.md).
+Apps a portal declares through `setup()` are registered ahead of FairDM's own apps. Django's template and static file loaders return the first match in the order of `INSTALLED_APPS`. A portal that ships a template at the same path as a FairDM one has its own file served. Overriding a framework template is the ordinary way a portal makes itself its own, and a framework that could not be overridden at that point would push portals towards forks. See [ADR 0004](../../adr/0004-portal-apps-precede-framework-apps.md).
 
 ## No safe default for an unsafe value
 
 FairDM ships no working default for a value whose absence would weaken a deployment: the secret key, the site domain, the allowed-hosts list that is composed from it, and any administrative password. Each resolves to an empty string until the deployment sets it.
 
-The settings do not raise when one is missing. The baseline is layer 1, and a later layer could supply the value, so a failure at the baseline would stop development and the test suite before the development layer ran. Instead the production checks described below refuse to start the portal. A default that is safe only because a check elsewhere might catch it is safe only while that check runs. Removing the default makes the failure structural. See [ADR 0003](../adr/0003-no-working-default-for-a-security-critical-value.md).
+The settings do not raise when one is missing. The baseline is layer 1, and a later layer could supply the value, so a failure at the baseline would stop development and the test suite before the development layer ran. Instead the production checks described below refuse to start the portal. A default that is safe only because a check elsewhere might catch it is safe only while that check runs. Removing the default makes the failure structural. See [ADR 0003](../../adr/0003-no-working-default-for-a-security-critical-value.md).
 
 ## Why a production portal refuses to start
 
@@ -92,7 +92,7 @@ A portal can legitimately run without a background worker. A guard that stops a 
 
 ### Why the roles check stands down for `migrate`
 
-The portal roles are installed after migration. The roles check fires before that, so blocking `migrate` on a missing role would leave the portal with no way back. The check stands down for the `migrate` command. An absent or unmigrated group table reports nothing, because a database that has never been migrated is a different condition from a portal that is missing its roles. See [ADR 0020](../adr/0020-a-missing-role-is-answered-four-ways.md).
+The portal roles are installed after migration. The roles check fires before that, so blocking `migrate` on a missing role would leave the portal with no way back. The check stands down for the `migrate` command. An absent or unmigrated group table reports nothing, because a database that has never been migrated is a different condition from a portal that is missing its roles. See [ADR 0020](../../adr/0020-a-missing-role-is-answered-four-ways.md).
 
 ### Why one check runs in every environment
 
@@ -100,11 +100,11 @@ The portal roles are installed after migration. The roles check fires before tha
 
 ### What the guard does not do
 
-The full check set, including the recommendations outside the production-critical subset, is available on demand through `manage.py check --deploy`. It always assesses against production standards, whatever the current environment. Silencing a production-critical check in a report hides it from the report. It does not stop the check running at start-up. The decision record is [ADR 0002](../adr/0002-configuration-checks-run-in-production-only.md), and the rule for environments is in [ADR 0001](../adr/0001-environment-overrides-are-found-by-existence.md).
+The full check set, including the recommendations outside the production-critical subset, is available on demand through `manage.py check --deploy`. It always assesses against production standards, whatever the current environment. Silencing a production-critical check in a report hides it from the report. It does not stop the check running at start-up. The decision record is [ADR 0002](../../adr/0002-configuration-checks-run-in-production-only.md), and the rule for environments is in [ADR 0001](../../adr/0001-environment-overrides-are-found-by-existence.md).
 
 ## Where to go next
 
-- [How to override a FairDM setting](../developers/how-to/override-a-fairdm-setting.md)
-- [How to add an environment override module](../developers/how-to/add-an-environment-override-module.md)
-- [How to create an addon](../developers/how-to/create-an-addon.md)
-- [How to fix a portal that refuses to start in production](../administrators/how-to/fix-a-portal-that-refuses-to-start-in-production.md)
+- [How to override a FairDM setting](../how-to/override-a-fairdm-setting.md)
+- [How to add an environment override module](../how-to/add-an-environment-override-module.md)
+- [How to create an addon](../how-to/create-an-addon.md)
+- [How to fix a portal that refuses to start in production](../../administrators/how-to/fix-a-portal-that-refuses-to-start-in-production.md)

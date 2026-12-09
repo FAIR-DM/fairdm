@@ -1,6 +1,6 @@
-# Why FairDM records contributors
+# Contributor credit
 
-This page explains why a FairDM portal keeps a record of who took part in each piece of research data, and what a credit on a record holds. It covers the reasoning behind people, organizations and credits. It does not explain how accounts and sign-in work, which is in [How contributor accounts and credits work](how-contributor-accounts-and-credits-work.md), or how a credit controls access, which is in [How access to a record is decided](how-access-to-a-record-is-decided.md).
+This page explains why a FairDM portal keeps a record of who took part in each piece of research data, and what a credit on a record holds. It covers the reasoning behind people, organizations and credits. It does not explain how accounts and sign-in work, which is in [Accounts and credits](../../administrators/explanation/accounts-and-credits.md), or how a credit controls access, which is in [Record access](record-access.md).
 
 ## Why a portal records contributors at all
 
@@ -43,9 +43,9 @@ Adding an organization to a credit also does not add anything to the person's ow
 
 DataCite is the metadata schema that many repositories and harvesters use to exchange descriptions of datasets. A credit carries the properties DataCite defines for a creator or contributor: a name, whether it is a personal or organizational name, given and family names for a person, name identifiers with their scheme, and the one affiliation recorded on the credit. A credit therefore maps onto DataCite field for field, and a caller can cite a dataset without first requesting every author and then every author's institution.
 
-The credit does not decide which roles make someone a DataCite creator, and it carries no DataCite contributor type. The portal's roles are finer than DataCite's types, and a portal can add its own. Fixing one mapping into every credit would fix it for good, so the choice is left to whatever exports a record as DataCite metadata. See [Dataset publication, DOIs and DataCite metadata](dataset-publication-dois-and-datacite-metadata.md).
+The credit does not decide which roles make someone a DataCite creator, and it carries no DataCite contributor type. The portal's roles are finer than DataCite's types, and a portal can add its own. Fixing one mapping into every credit would fix it for good, so the choice is left to whatever exports a record as DataCite metadata. See [Publication and DOIs](publication-and-dois.md).
 
-The credit never exposes the level of access it grants, and it carries nothing else from the contributor's profile. The reasoning is in [ADR 0030](../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md).
+The credit never exposes the level of access it grants, and it carries nothing else from the contributor's profile. The reasoning is in [ADR 0030](../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md).
 
 ## Consequences of how credits are stored
 
@@ -56,7 +56,7 @@ The credit never exposes the level of access it grants, and it carries nothing e
 
 ## Where to go next
 
-- [How contributor accounts and credits work](how-contributor-accounts-and-credits-work.md) covers account states and how an organization is owned.
-- [How a profile is claimed](how-a-profile-is-claimed.md) covers how a credited person takes over their profile.
-- [Contributor models](../developers/reference/contributor-models.md) lists the fields.
-- [Contributors](../users/contributors/contributors-tab.md) describes the tab where people are credited.
+- [Accounts and credits](../../administrators/explanation/accounts-and-credits.md) covers account states and how an organization is owned.
+- [Profile claims](profile-claims.md) covers how a credited person takes over their profile.
+- [Contributor models](../../developers/reference/contributor-models.md) lists the fields.
+- [Contributors](../contributors/contributors-tab.md) describes the tab where people are credited.

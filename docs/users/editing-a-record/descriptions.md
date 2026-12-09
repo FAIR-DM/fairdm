@@ -13,7 +13,7 @@ Open the record's page and choose **Edit** on its descriptions panel, or on the 
 | Sample | `/samples/<portal ID>/descriptions/` |
 | Measurement | `/measurements/<portal ID>/descriptions/` |
 
-You see the entry when you may change the record. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) for who that is, and for what you are told when you ask for the screen without that right.
+You see the entry when you may change the record. See [Record access](../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
 
 ## The text areas
 

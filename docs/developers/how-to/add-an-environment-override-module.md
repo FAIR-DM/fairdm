@@ -65,4 +65,4 @@ Your module is layer 4. It overrides FairDM's defaults, FairDM's own `developmen
 
 A name with no FairDM module, such as `staging`, composes the production baseline with your module on top. FairDM therefore checks a `staging` portal as production when it starts. It needs a real secret key, a database and a shared cache, as [Configuration checks](../../administrators/reference/configuration-checks.md) lists. Only `development` skips those checks.
 
-The environment name also selects the environment file `stack.<environment>.env`, which [Configuration](../reference/configuration.md#environment-files) describes. [How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md) explains why a module is chosen by existing.
+The environment name also selects the environment file `stack.<environment>.env`, which [Configuration](../reference/configuration.md#environment-files) describes. [Portal settings](../explanation/portal-settings.md) explains why a module is chosen by existing.

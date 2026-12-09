@@ -10,7 +10,7 @@ You need to manage the record, which means holding the **Can manage** level on i
 
 1. Open the record's page and choose its **Contributors** tab.
 2. Choose **Edit** beside the person, or **Edit roles** on the organization's row.
-3. Under **Select roles**, tick every role that applies. Untick a role to take it away. On a project or a dataset, Project Member is ticked and cannot be unticked. Beside the roles, **What each role means** opens [Contributor roles](../../reference/contributor-roles.md).
+3. Under **Select roles**, tick every role that applies. Untick a role to take it away. On a project or a dataset, Project Member is ticked and cannot be unticked. Beside the roles, **What each role means** opens [Contributor roles](../reference/contributor-roles.md).
 4. Choose **Save**.
 
 ## The result
