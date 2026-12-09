@@ -22,7 +22,7 @@ You must be able to change people. The Portal Administrator and Community Manage
 
 The profile leaves the **Inactive** account state and returns to the state its other fields give it. A claimed profile is **Claimed**, an unclaimed one with an email address is **Invited**, and an unclaimed one with none is a **Ghost**. The **Account state** column of the list shows the outcome.
 
-Reactivating does not claim the profile. The person still claims it by one of the usual routes, described in [How a profile is claimed](../../explanation/how-a-profile-is-claimed.md). Until then a Community Manager can still correct the profile, as described in [How to correct a profile that nobody has claimed](correct-an-unclaimed-profile.md).
+Reactivating does not claim the profile. The person still claims it by one of the usual routes, described in [Profile claims](../../explanation/profile-claims.md). Until then a Community Manager can still correct the profile, as described in [How to correct a profile that nobody has claimed](correct-an-unclaimed-profile.md).
 
 Signing in with ORCID never reactivates a deactivated profile by itself. A failed claim against a deactivated profile is recorded in the audit log, and its reason reads "Person is banned (is_active=False)." See [Claiming audit logs](../reference/claiming-audit-log.md).
 

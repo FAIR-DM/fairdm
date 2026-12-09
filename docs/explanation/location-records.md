@@ -1,4 +1,4 @@
-# How locations are stored and protected
+# Location records
 
 This page explains how a FairDM portal holds the place a sample, measurement or organization is, why each record keeps its own copy, and how the portal keeps the position of an unpublished sample from leaking through something that is public. It covers the reasoning. It does not list the fields, lookups and file columns, which are in [Location fields](../developers/reference/location-fields.md), and it does not describe how to use them, which is in [How to give a sample or measurement a location](../developers/how-to/give-a-registered-type-a-location.md) and [How to find records by where they are](../developers/how-to/find-records-by-where-they-are.md).
 
@@ -39,7 +39,7 @@ A measurement's **effective location** is its own where it has one, and its samp
 
 A measurement can belong to a different dataset from its sample. It can be public while the sample is not. If the effective location always fell back to the sample, a visitor could read where an unpublished sample was taken from a public measurement. They could also work it out from which area searches return the measurement.
 
-So the sample's location counts only for a viewer who may open the sample, which is the rule that decides who may see a sample at all. For anyone else, a measurement with no location of its own has none, and no area contains it. A published measurement never gives away where an unpublished sample was taken. The rule for who may open a sample is in [How access to a record is decided](how-access-to-a-record-is-decided.md).
+So the sample's location counts only for a viewer who may open the sample, which is the rule that decides who may see a sample at all. For anyone else, a measurement with no location of its own has none, and no area contains it. A published measurement never gives away where an unpublished sample was taken. The rule for who may open a sample is in [Record access](record-access.md).
 
 A consequence is that the same question has different answers for different viewers. A search for measurements by place, and the spatial coverage of a dataset, differ between a visitor and a member of the team. That is the point.
 
@@ -61,7 +61,7 @@ Samples at 176 and -176 degrees of longitude lie four degrees apart across the 1
 
 ## What DataCite output says about place
 
-A dataset's DataCite metadata describes its spatial coverage as a single box, so a repository receiving the metadata can index the dataset by place. The metadata is published, so the box is the coverage for a visitor, whoever asks for it. A location the public may not see does not count towards it. A dataset with nothing a visitor may see located has no geographic section at all. See [Dataset publication, DOIs and DataCite metadata](dataset-publication-dois-and-datacite-metadata.md).
+A dataset's DataCite metadata describes its spatial coverage as a single box, so a repository receiving the metadata can index the dataset by place. The metadata is published, so the box is the coverage for a visitor, whoever asks for it. A location the public may not see does not count towards it. A dataset with nothing a visitor may see located has no geographic section at all. See [Publication and DOIs](publication-and-dois.md).
 
 ## Limits
 

@@ -56,7 +56,7 @@ A portal that has registered a type and published no dataset has empty listings.
 
 - **A screen for creating a record.** The portal has no screen that creates a sample or a measurement. Records arrive through the administration interface or the API.
 - **An import or export page.** The resource is built, and the portal serves no page that uses it for a type.
-- **A registrable base.** `Sample` and `Measurement` are never registered, only their types. See [How sample and measurement types are stored](../../explanation/how-sample-and-measurement-types-are-stored.md).
+- **A registrable base.** `Sample` and `Measurement` are never registered, only their types. See [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md).
 
 ## Mistakes appear at start-up
 

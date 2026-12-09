@@ -6,7 +6,7 @@ The Edit details screen changes a measurement's own fields, such as its name, it
 
 Open the measurement's page and choose **Edit** in its header. The address is `/measurements/` followed by the measurement's portal ID and `/edit/`.
 
-You see the entry when you may change the measurement. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) for who that is, and for what you are told when you ask for the screen without that right.
+You see the entry when you may change the measurement. See [Record access](../../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
 
 ## The form
 

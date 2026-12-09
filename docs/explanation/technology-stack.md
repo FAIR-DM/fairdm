@@ -1,4 +1,4 @@
-# The technology stack
+# Technology stack
 
 This page explains what a FairDM portal is built on and why each part is there. It covers the parts FairDM chooses for you. It does not cover the parts it leaves to you, such as the server, the reverse proxy and backups, and it does not list settings, which are on the [settings reference](../developers/reference/settings.md).
 
@@ -56,7 +56,7 @@ FairDM records the image version and the PostGIS version it was tested on in its
 
 ## Configuration through the environment
 
-Deployment-specific values such as the database address, the secret key, the Redis address and the allowed hosts come from environment variables, read with django-environ. This keeps secrets and per-server values out of the code and lets one image run in development, testing and production. See [How FairDM configures a portal](how-fairdm-configures-a-portal.md).
+Deployment-specific values such as the database address, the secret key, the Redis address and the allowed hosts come from environment variables, read with django-environ. This keeps secrets and per-server values out of the code and lets one image run in development, testing and production. See [Portal settings](portal-settings.md).
 
 ## Error tracking
 

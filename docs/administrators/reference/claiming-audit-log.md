@@ -1,6 +1,6 @@
 # Claiming audit logs
 
-The claiming audit log records every attempt to claim a profile, and every merge of two people. This page describes the log's screen in the administration interface as FairDM configures it, and the values its columns hold. It does not explain what each claiming route does, which is in [How a profile is claimed](../../explanation/how-a-profile-is-claimed.md).
+The claiming audit log records every attempt to claim a profile, and every merge of two people. This page describes the log's screen in the administration interface as FairDM configures it, and the values its columns hold. It does not explain what each claiming route does, which is in [Profile claims](../../explanation/profile-claims.md).
 
 You reach the screen from the administration index. Open **Community** and select **Claiming audit logs**.
 

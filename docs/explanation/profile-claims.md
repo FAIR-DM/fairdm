@@ -1,6 +1,6 @@
-# How a profile is claimed
+# Profile claims
 
-This page explains how a person takes over a profile that was created for them before they had an account, why FairDM offers the routes it does, and what each route changes. It covers the routes a person can use in a portal today. It does not cover how to run a merge or correct a profile, which are tasks for administrators, or the account states themselves, which are in [How contributor accounts and credits work](how-contributor-accounts-and-credits-work.md).
+This page explains how a person takes over a profile that was created for them before they had an account, why FairDM offers the routes it does, and what each route changes. It covers the routes a person can use in a portal today. It does not cover how to run a merge or correct a profile, which are tasks for administrators, or the account states themselves, which are in [Accounts and credits](accounts-and-credits.md).
 
 ## Why profiles are claimed
 

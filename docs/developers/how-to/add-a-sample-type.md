@@ -87,6 +87,6 @@ You need a portal app listed in `fairdm.setup(apps=[...])`. This guide uses an a
 
 The portal has a sediment sample type. In the administration interface, adding a sample offers the sediment sample type in its list of types, and the form shows the fields you named. The type has a table, a filter set and a serializer too. See [What registering a type produces](../explanation/what-registering-a-type-produces.md).
 
-The base `Sample` cannot be saved, so every sample in the portal is of a registered type. The reason is in [How sample and measurement types are stored](../../explanation/how-sample-and-measurement-types-are-stored.md).
+The base `Sample` cannot be saved, so every sample in the portal is of a registered type. The reason is in [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md).
 
 To describe the same sample with terms from a fixed list, see [How to use a controlled vocabulary in a model](use-a-controlled-vocabulary-in-a-model.md). To relate one sample to another, see [How to record sample relationships](record-sample-relationships.md). To test the type, see [How to test a portal with FairDM factories](test-a-portal-with-fairdm-factories.md).

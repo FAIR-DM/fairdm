@@ -25,6 +25,6 @@ Each description, date, identifier, contributor and relationship has a section f
 
 The sample is listed under **Samples** with its type. It has a portal ID that begins with `s`, shown in the collapsed **Metadata** section.
 
-The sample takes its access from its dataset. Whoever holds a level on the dataset or on its project holds it on the sample, and the sample opens to everyone only when the dataset is public and published. The administration interface credits nobody for you. To give a person their own level on the sample, add a row to the **Contributors** section and set its **Level**. A row saved with an empty level credits the person with no access. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+The sample takes its access from its dataset. Whoever holds a level on the dataset or on its project holds it on the sample, and the sample opens to everyone only when the dataset is public and published. The administration interface credits nobody for you. To give a person their own level on the sample, add a row to the **Contributors** section and set its **Level**. A row saved with an empty level credits the person with no access. See [Record access](../../explanation/record-access.md).
 
 To record that the sample came from another sample, follow [How to record that a sample came from another sample](record-where-a-sample-came-from.md).

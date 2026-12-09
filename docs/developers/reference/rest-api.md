@@ -132,7 +132,7 @@ A record names another by its short identifier and its address in the API, and n
 
 ### Credits
 
-A credit holds what a harvester needs to attribute a record without asking the API anything else. Its fields follow the properties DataCite asks of a creator or contributor. [ADR 0030](../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md) records why, and [Dataset publication, DOIs and DataCite metadata](../../explanation/dataset-publication-dois-and-datacite-metadata.md) explains how credits become DataCite fields.
+A credit holds what a harvester needs to attribute a record without asking the API anything else. Its fields follow the properties DataCite asks of a creator or contributor. [ADR 0030](../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md) records why, and [Publication and DOIs](../../explanation/publication-and-dois.md) explains how credits become DataCite fields.
 
 ```json
 {
@@ -402,7 +402,7 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 
 ## Permissions
 
-For a project, dataset, sample or measurement, the level a person holds on the record, or on a record above it, decides what they may do. [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) explains the levels.
+For a project, dataset, sample or measurement, the level a person holds on the record, or on a record above it, decides what they may do. [Record access](../../explanation/record-access.md) explains the levels.
 
 | Level | May |
 |---|---|

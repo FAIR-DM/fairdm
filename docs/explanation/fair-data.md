@@ -1,6 +1,6 @@
-# FAIR data and research data infrastructure
+# FAIR data
 
-This page gives the background FairDM is built against. It explains what the FAIR principles ask of data, why general-purpose repositories and isolated domain portals fall short of them, and where FairDM sits between the two. It does not describe FairDM's features in full, which [What FairDM is for](what-fairdm-is-for.md) summarises, and it does not explain how a portal publishes a dataset, which is in [Dataset publication, DOIs and DataCite metadata](dataset-publication-dois-and-datacite-metadata.md).
+This page gives the background FairDM is built against. It explains what the FAIR principles ask of data, why general-purpose repositories and isolated domain portals fall short of them, and where FairDM sits between the two. It does not describe FairDM's features in full, which [Purpose and scope](purpose-and-scope.md) summarises, and it does not explain how a portal publishes a dataset, which is in [Publication and DOIs](publication-and-dois.md).
 
 ## What the FAIR principles ask
 
@@ -44,8 +44,8 @@ FairDM takes the position that each research community should define, enforce an
 
 A FairDM portal has two layers:
 
-- **A core model that every portal shares.** Projects, datasets, samples, measurements and contributors have the same structure in every portal. See [The core data model](the-core-data-model.md).
-- **Domain models that each community defines.** A sample or measurement type adds the fields, vocabularies and validation particular to the discipline. See [How sample and measurement types are stored](how-sample-and-measurement-types-are-stored.md).
+- **A core model that every portal shares.** Projects, datasets, samples, measurements and contributors have the same structure in every portal. See [Core data model](core-data-model.md).
+- **Domain models that each community defines.** A sample or measurement type adds the fields, vocabularies and validation particular to the discipline. See [Sample and measurement storage](sample-and-measurement-storage.md).
 
 The shared layer is what lets a tool, an API client or a harvester work across portals. The domain layer is what makes the data meaningful within a discipline. Containers and affordable hosting make it realistic for a community to run its own portal, and a framework that supplies the shared parts leaves the community to do the part only it can do.
 
@@ -55,11 +55,11 @@ FairDM does not make data FAIR on its own. It gives a portal the machinery, and 
 
 **Findable.** Every record has a short, stable identifier and its own page. Projects, datasets and each registered type have list pages with search and filters. Records carry typed external identifiers, such as DOIs, IGSNs, ORCID iDs and ROR identifiers, from controlled lists. Free and vocabulary keywords help searches.
 
-**Accessible.** Records are reachable through a REST API as well as through pages, using the same permission rules. A record is private or public, and a dataset carries a separate flag for whether the data beneath it is published. See [How access to a record is decided](how-access-to-a-record-is-decided.md). Each dataset names its licence.
+**Accessible.** Records are reachable through a REST API as well as through pages, using the same permission rules. A record is private or public, and a dataset carries a separate flag for whether the data beneath it is published. See [Record access](record-access.md). Each dataset names its licence.
 
 **Interoperable.** The core structure is shared. Description, date, identifier and role types come from controlled vocabularies, which makes terms mean the same across portals. See [Controlled vocabularies](controlled-vocabularies.md). Credits follow the shape DataCite asks of a creator, and a project can be exported as DataCite JSON from the administration interface.
 
-**Reusable.** A dataset carries a licence, typed descriptions such as an abstract and methods, dates and a list of credited contributors with their roles. Samples record where they came from, and a measurement names the sample it was made on. See [Why complete metadata matters](why-complete-metadata-matters.md) and [Why FairDM records contributors](why-fairdm-records-contributors.md).
+**Reusable.** A dataset carries a licence, typed descriptions such as an abstract and methods, dates and a list of credited contributors with their roles. Samples record where they came from, and a measurement names the sample it was made on. See [Complete metadata](complete-metadata.md) and [Contributor credit](contributor-credit.md).
 
 ## Limits
 

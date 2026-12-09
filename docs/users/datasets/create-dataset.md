@@ -11,7 +11,7 @@ The form has these fields, in this order:
 - **License.** Required. The portal's default licence is chosen when the form opens, which is CC BY 4.0 unless the portal names another. See [settings](../../developers/reference/settings.md). The help text explains that CC BY 4.0 allows sharing and adaptation with attribution.
 - **Visibility.** Two options, **Private** and **Public**. Public is selected when the form opens. The help text reads "Whether this dataset's metadata may be read by anyone using the portal. The data held beneath the dataset is governed separately."
 
-Visibility governs the dataset's page and its metadata: the name, descriptions, dates and the rest. It does not release the samples and measurements held in the dataset. Those stay hidden until the dataset is published, and a researcher cannot publish from any portal screen. See [Dataset publication, DOIs and DataCite metadata](../../explanation/dataset-publication-dois-and-datacite-metadata.md).
+Visibility governs the dataset's page and its metadata: the name, descriptions, dates and the rest. It does not release the samples and measurements held in the dataset. Those stay hidden until the dataset is published, and a researcher cannot publish from any portal screen. See [Publication and DOIs](../../explanation/publication-and-dois.md).
 
 The form preselects Public, but the dataset itself defaults to Private, so a dataset that is created without this form starts private. The form and the dataset decide their defaults separately. See [ADR 0009](../../adr/0009-a-form-default-and-a-model-default-may-differ.md).
 

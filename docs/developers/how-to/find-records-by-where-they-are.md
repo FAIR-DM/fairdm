@@ -64,4 +64,4 @@ from fairdm.core.sample.models import Sample
 
 ## The result
 
-Each call returns a queryset. A measurement with no location of its own is found by its sample's location only for a viewer who may open the sample, so a lookup never gives away where an unpublished sample was taken. For the reasoning and the index the lookups read, see [How locations are stored and protected](../../explanation/how-locations-are-stored-and-protected.md).
+Each call returns a queryset. A measurement with no location of its own is found by its sample's location only for a viewer who may open the sample, so a lookup never gives away where an unpublished sample was taken. For the reasoning and the index the lookups read, see [Location records](../../explanation/location-records.md).

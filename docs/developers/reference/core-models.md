@@ -1,6 +1,6 @@
 # Core models
 
-This page lists the fields, choices, managers and rules of the two fixed core models, `Project` and `Dataset`, and the fields they share with samples and measurements. It does not cover the two models you extend, which are on [Sample model](sample-model.md) and [Measurement model](measurement-model.md), or why the four levels exist, which is in [The core data model](../../explanation/the-core-data-model.md). Methods are listed by name only. Their signatures are on the [Python API](python-api.md) page.
+This page lists the fields, choices, managers and rules of the two fixed core models, `Project` and `Dataset`, and the fields they share with samples and measurements. It does not cover the two models you extend, which are on [Sample model](sample-model.md) and [Measurement model](measurement-model.md), or why the four levels exist, which is in [Core data model](../../explanation/core-data-model.md). Methods are listed by name only. Their signatures are on the [Python API](python-api.md) page.
 
 Import the models from their own modules:
 
@@ -230,7 +230,7 @@ The vocabularies' addresses are constants in `fairdm.core.vocabularies`, and `ge
 
 ## Permissions
 
-Both models declare these permissions beside Django's four. Who holds them on a record is decided by the level a person has on it, as described in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+Both models declare these permissions beside Django's four. Who holds them on a record is decided by the level a person has on it, as described in [Record access](../../explanation/record-access.md).
 
 | Model | Permissions |
 |---|---|

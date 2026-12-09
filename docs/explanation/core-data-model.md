@@ -1,6 +1,6 @@
-# The core data model
+# Core data model
 
-This page explains how FairDM organises research data into projects, datasets, samples and measurements, and why the structure is fixed. It covers what each level is for and how the levels relate. It does not list every field, which the [core models reference](../developers/reference/core-models.md) does, and it does not explain how your own sample and measurement types are stored, which is in [How sample and measurement types are stored](how-sample-and-measurement-types-are-stored.md).
+This page explains how FairDM organises research data into projects, datasets, samples and measurements, and why the structure is fixed. It covers what each level is for and how the levels relate. It does not list every field, which the [core models reference](../developers/reference/core-models.md) does, and it does not explain how your own sample and measurement types are stored, which is in [Sample and measurement storage](sample-and-measurement-storage.md).
 
 ## Four levels
 
@@ -31,7 +31,7 @@ All four levels share a base of fields and related rows, so a tool can treat any
 - **A short identifier** with a prefix that tells the level apart: `p` for projects, `d` for datasets, `s` for samples and `m` for measurements. It is generated when the record is created and cannot be edited, and the API and addresses refer to records by it.
 - **Keywords and tags.** Keywords point at concepts in a controlled vocabulary. Tags are free words a person types. See [Controlled vocabularies](controlled-vocabularies.md).
 - **Descriptions, dates and identifiers.** Each is a typed row, such as an abstract, a start date or a DOI. A record holds at most one row of each type, and the types come from vocabularies set for that level. An identifier value is unique across every record in the portal.
-- **Credits.** A credit says that a person or organization took part, in which roles. See [Why FairDM records contributors](why-fairdm-records-contributors.md).
+- **Credits.** A credit says that a person or organization took part, in which roles. See [Contributor credit](contributor-credit.md).
 
 Dates are partial dates, so a record can say "2021" or "June 2021" when the day is not known.
 
@@ -58,7 +58,7 @@ A sample belongs to the dataset it first appeared in. It has an optional local i
 
 A sample can be related to other samples. A relation says that one sample is a child of another, so a borehole core can be divided into depth intervals and each interval stay a sample in its own right. A sample cannot relate to itself, and two samples cannot each be the child of the other.
 
-A sample holds its own location, with an optional elevation and uncertainty. Its identifier rows accept an IGSN, the persistent identifier for physical specimens, which is a DataCite DOI. See [How locations are stored and protected](how-locations-are-stored-and-protected.md).
+A sample holds its own location, with an optional elevation and uncertainty. Its identifier rows accept an IGSN, the persistent identifier for physical specimens, which is a DataCite DOI. See [Location records](location-records.md).
 
 ## Measurement
 
@@ -80,7 +80,7 @@ The [constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) 
 
 ## Related pages
 
-- [How sample and measurement types are stored](how-sample-and-measurement-types-are-stored.md)
-- [How access to a record is decided](how-access-to-a-record-is-decided.md)
+- [Sample and measurement storage](sample-and-measurement-storage.md)
+- [Record access](record-access.md)
 - [Sample model](../developers/reference/sample-model.md) and [Measurement model](../developers/reference/measurement-model.md) list the fields.
 - [Build your first sample and measurement types](../developers/tutorial.md) builds a portal on this model.

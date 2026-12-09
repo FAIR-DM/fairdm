@@ -1,6 +1,6 @@
 # Portal roles in code
 
-This page lists the classes, functions and signal receivers that declare, install, protect and read the four portal roles: `PortalRole`, `PortalRoles`, `PortalRolePermissionBackend`, the receivers that guard the role groups, the administration site that admits role holders, and `TeamView`. It does not list what each role may do, which is in [Portal roles](../../administrators/reference/portal-roles.md), or why access is divided this way, which is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) and [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md). To sign in as each role while you develop, see [Development accounts](development-accounts.md).
+This page lists the classes, functions and signal receivers that declare, install, protect and read the four portal roles: `PortalRole`, `PortalRoles`, `PortalRolePermissionBackend`, the receivers that guard the role groups, the administration site that admits role holders, and `TeamView`. It does not list what each role may do, which is in [Portal roles](../../administrators/reference/portal-roles.md), or why access is divided this way, which is in [Record access](../../explanation/record-access.md) and [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md). To sign in as each role while you develop, see [Development accounts](development-accounts.md).
 
 ## PortalRole
 

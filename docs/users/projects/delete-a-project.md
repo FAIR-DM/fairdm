@@ -8,7 +8,7 @@ Deleting a project destroys every dataset, sample and measurement in it. It cann
 
 ## Before you start
 
-- You need the **Can manage** level on the project. Only people who may delete the project see **Delete this project** in the **Details** panel. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+- You need the **Can manage** level on the project. Only people who may delete the project see **Delete this project** in the **Details** panel. See [Record access](../../explanation/record-access.md).
 - Every dataset in the project must be private. A project with a public dataset cannot be deleted. If one is public, make it private first, as described in [How to restrict a dataset to specific people](../datasets/restrict-a-dataset-to-specific-people.md), or delete the dataset.
 
 ## Steps

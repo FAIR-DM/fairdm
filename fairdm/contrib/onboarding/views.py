@@ -62,7 +62,7 @@ IDENTIFIERS_KEY = "identifiers"
 PROFILES_KEY = "profiles"
 """The key of the is this you step."""
 CLAIM_DOCS_URL = (
-    "https://docs.fairdm.org/latest/explanation/how-a-profile-is-claimed.html"
+    "https://docs.fairdm.org/latest/explanation/profile-claims.html"
 )
 """The page that explains how a profile is claimed."""
 ABOUT_KEY = "about"

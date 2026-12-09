@@ -1,4 +1,4 @@
-# How sample and measurement types are stored
+# Sample and measurement storage
 
 This page explains how the database holds the sample and measurement types you define, and why FairDM stores them this way. It covers inheritance, what that means for queries and what it rules out. It does not show how to write a type, which is in [How to add a sample type](../developers/how-to/add-a-sample-type.md) and [How to add a measurement type](../developers/how-to/add-a-measurement-type.md).
 
@@ -56,7 +56,7 @@ A measurement refers to a sample, not to a rock sample or a water sample, so it 
 
 ## The same rule for the core levels
 
-Projects and datasets are not polymorphic. They have one shape in every portal, which is part of what makes portals interoperable. See [The core data model](the-core-data-model.md).
+Projects and datasets are not polymorphic. They have one shape in every portal, which is part of what makes portals interoperable. See [Core data model](core-data-model.md).
 
 ## Related pages
 

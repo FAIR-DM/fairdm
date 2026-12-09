@@ -1,6 +1,6 @@
-# What FairDM is for
+# Purpose and scope
 
-This page explains the problem FairDM solves, who it is for and where its edges are. It covers the purpose of the framework as a whole. It does not list every feature, which the [reference pages](../developers/reference/core-models.md) and the guides for each reader do, and it does not explain the FAIR principles in depth, which is in [FAIR data and research data infrastructure](fair-data-and-research-data-infrastructure.md).
+This page explains the problem FairDM solves, who it is for and where its edges are. It covers the purpose of the framework as a whole. It does not list every feature, which the [reference pages](../developers/reference/core-models.md) and the guides for each reader do, and it does not explain the FAIR principles in depth, which is in [FAIR data](fair-data.md).
 
 ## The problem
 
@@ -26,14 +26,14 @@ You describe two things. The first is the samples and measurements particular to
 
 FairDM supplies the rest. A registered type gets a form, a table, a filter set, an API serializer, an import and export resource and an admin class, and the portal gives it list and overview pages and a place in the navigation. Around those it supplies:
 
-- **A fixed core data model** of projects, datasets, samples and measurements, which every portal shares. See [The core data model](the-core-data-model.md).
-- **Contributors and credits**, so each record says who took part and in which role. See [Why FairDM records contributors](why-fairdm-records-contributors.md).
-- **Access control** that separates private from public records and gives each person a level on each record. See [How access to a record is decided](how-access-to-a-record-is-decided.md).
+- **A fixed core data model** of projects, datasets, samples and measurements, which every portal shares. See [Core data model](core-data-model.md).
+- **Contributors and credits**, so each record says who took part and in which role. See [Contributor credit](contributor-credit.md).
+- **Access control** that separates private from public records and gives each person a level on each record. See [Record access](record-access.md).
 - **Controlled vocabularies** for description, date and identifier types, roles and sample status. See [Controlled vocabularies](controlled-vocabularies.md).
-- **Locations** held on every sample and measurement and queried in the database. See [How locations are stored and protected](how-locations-are-stored-and-protected.md).
+- **Locations** held on every sample and measurement and queried in the database. See [Location records](location-records.md).
 - **A REST API** for every core record and every registered type.
 - **Sign-in** with email verification and with ORCID.
-- **Container images** and a documented platform to run a portal on. See [The technology stack](the-technology-stack.md).
+- **Container images** and a documented platform to run a portal on. See [Technology stack](technology-stack.md).
 
 The interface is server-rendered. It is built on the django-mvp application shell with Tailwind CSS and daisyUI, and a portal gets it with no frontend work.
 
@@ -52,11 +52,11 @@ FairDM keeps a narrow scope on purpose.
 - **It is not a library of parts.** It is opinionated and owns the application shell. If you want to assemble your own stack from independent components, it is the wrong starting point.
 - **It is not a generic content management system.** The core model is fixed, because that is what makes portals interoperable and citable.
 - **It is not a single portal.** Domain-specific schemas belong in the portals built on FairDM, not in the framework.
-- **It is not a formal publisher.** Publishing a dataset makes it visible to other users of the portal. Sending metadata to a data publisher and receiving a DOI is a separate act. See [Dataset publication, DOIs and DataCite metadata](dataset-publication-dois-and-datacite-metadata.md).
+- **It is not a formal publisher.** Publishing a dataset makes it visible to other users of the portal. Sending metadata to a data publisher and receiving a DOI is a separate act. See [Publication and DOIs](publication-and-dois.md).
 - **It is not the home of every feature.** The core stays small, and capabilities that only some portals need are addons.
 
 ## Where to go next
 
 - [Build your first sample and measurement types](../developers/tutorial.md) takes you from an empty project to a working portal page.
-- [FAIR data and research data infrastructure](fair-data-and-research-data-infrastructure.md) gives the background to the problem.
+- [FAIR data](fair-data.md) gives the background to the problem.
 - The goals the framework steers by are in [GOALS.md](https://github.com/FAIR-DM/fairdm/blob/main/GOALS.md).

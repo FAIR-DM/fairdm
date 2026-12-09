@@ -1,6 +1,6 @@
 # How to write metadata others can reuse
 
-Metadata is what lets someone who has never met you judge a dataset, find it and cite it. Follow these steps when you fill in a dataset, and again before you ask for it to be published. The reasons are in [Why complete metadata matters](../../explanation/why-complete-metadata-matters.md).
+Metadata is what lets someone who has never met you judge a dataset, find it and cite it. Follow these steps when you fill in a dataset, and again before you ask for it to be published. The reasons are in [Complete metadata](../../explanation/complete-metadata.md).
 
 ## Before you start
 

@@ -1,4 +1,4 @@
-# Who is asked to agree to a legal document
+# Legal agreements
 
 This page explains which people a FairDM portal asks to agree to a legal document, which people it lets through, and why the check works the way it does. It covers the rules that decide who is held up. It does not cover how to write and publish a document or link to one, which are tasks in [How to write and publish a legal document](../administrators/how-to/write-and-publish-a-legal-document.md) and [How to link to a legal document](../developers/how-to/link-to-a-legal-document.md), and it does not list the settings, which are in [Settings](../developers/reference/settings.md).
 

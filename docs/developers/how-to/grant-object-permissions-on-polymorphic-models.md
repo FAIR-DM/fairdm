@@ -5,7 +5,7 @@ A permission declared on a polymorphic base is stored under the base's content t
 ## Before you start
 
 - The helpers cover models that name their polymorphic base with `type_of`. `Contributor` does, so its subclasses `Person` and `Organization` are covered. A model of your own is covered when it declares `type_of` in the same way.
-- Do not use them to give a person access to a project, dataset, sample or measurement. A permission stored for one of those four grants nothing. List the person as a contributor at the level they need instead. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md) and [Contribution levels and record access](../reference/contribution-levels-and-record-access.md).
+- Do not use them to give a person access to a project, dataset, sample or measurement. A permission stored for one of those four grants nothing. List the person as a contributor at the level they need instead. See [Record access](../../explanation/record-access.md) and [Contribution levels and record access](../reference/contribution-levels-and-record-access.md).
 - Do not grant `manage_organization`. A person holds it through a current owner affiliation and no stored row is honoured.
 
 ## Steps

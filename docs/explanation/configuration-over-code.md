@@ -16,7 +16,7 @@ You declare three things.
 
 - **Models.** Your sample and measurement types are Django models that extend FairDM's base models, with the fields and validators your science needs.
 - **Registration.** A short class names a model and the fields that matter for it.
-- **Settings.** Values such as the database, the allowed hosts and the Redis address come from the environment and the settings layers. See [How FairDM configures a portal](how-fairdm-configures-a-portal.md).
+- **Settings.** Values such as the database, the allowed hosts and the Redis address come from the environment and the settings layers. See [Portal settings](portal-settings.md).
 
 A complete registration looks like this.
 
@@ -47,9 +47,9 @@ You reach a component through an accessor such as `get_form_class()`, and the wh
 
 **The surface follows the schema.** A model is the source of truth for the shape of the data. Components generated from it cannot disagree with it, and a field you add appears in the form, the table, the API and the export once you list it.
 
-**Portals stay consistent and interoperable.** Every portal gets the same pages and the same API shape. A reuser who learns one FairDM portal can read another. Hand-written views would make each portal different, which is the fragmentation FairDM exists to reduce. See [FAIR data and research data infrastructure](fair-data-and-research-data-infrastructure.md).
+**Portals stay consistent and interoperable.** Every portal gets the same pages and the same API shape. A reuser who learns one FairDM portal can read another. Hand-written views would make each portal different, which is the fragmentation FairDM exists to reduce. See [FAIR data](fair-data.md).
 
-**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [What FairDM is for](what-fairdm-is-for.md).
+**Researchers can build portals.** The person who knows the data usually has basic Python and no frontend training. Declaring a model needs the first and not the second. See [Purpose and scope](purpose-and-scope.md).
 
 **Mistakes appear early.** A registration is checked when it is built. A field name that does not exist, a model registered twice and a field list declared beside a class that would ignore it all stop the portal at start-up with a message that names the model and the attribute. The error is not found by a visitor on the first request.
 
@@ -70,7 +70,7 @@ A component's own field list and its own class cannot both be declared, because 
 The approach has limits, and you should know them before you choose it.
 
 - **FairDM is opinionated.** It owns the application shell, the page structure and the way records are listed and edited. If you want to assemble your own stack from independent parts, the framework is the wrong starting point.
-- **The core model is fixed.** You extend samples and measurements. You do not reshape projects and datasets. See [The core data model](the-core-data-model.md).
+- **The core model is fixed.** You extend samples and measurements. You do not reshape projects and datasets. See [Core data model](core-data-model.md).
 - **A generated component is a default.** It is correct for common cases, and a case it does not fit needs one of the steps above.
 
 ## Where the principle is written down

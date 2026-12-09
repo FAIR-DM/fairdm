@@ -78,7 +78,7 @@ makes your data yours.
 :gutter: 3
 
 :::{grid-item-card} {octicon}`database;1.5em` A data model that fits your science
-:link: explanation/the-core-data-model
+:link: explanation/core-data-model
 :link-type: doc
 
 A shared backbone of projects, datasets, samples and measurements. You add the fields your
@@ -86,7 +86,7 @@ discipline needs and the database checks every value.
 :::
 
 :::{grid-item-card} {octicon}`mortar-board;1.5em` Credit where it's due
-:link: explanation/why-fairdm-records-contributors
+:link: explanation/contributor-credit
 :link-type: doc
 
 Every record names the people and organizations behind it and the role each one played.
@@ -94,7 +94,7 @@ Contributors sign in with their ORCID.
 :::
 
 :::{grid-item-card} {octicon}`lock;1.5em` You decide who sees what
-:link: explanation/how-access-to-a-record-is-decided
+:link: explanation/record-access
 :link-type: doc
 
 Keep work private while it is in progress. Give collaborators access record by record and
@@ -110,7 +110,7 @@ scripts and analysis tools can work with the portal directly.
 :::
 
 :::{grid-item-card} {octicon}`location;1.5em` A place on the map
-:link: explanation/how-locations-are-stored-and-protected
+:link: explanation/location-records
 :link-type: doc
 
 Every sample and measurement carries a location the database can search, and a location stays
@@ -118,7 +118,7 @@ hidden from anyone who may not see the record.
 :::
 
 :::{grid-item-card} {octicon}`verified;1.5em` Ready for a DOI
-:link: explanation/dataset-publication-dois-and-datacite-metadata
+:link: explanation/publication-and-dois
 :link-type: doc
 
 Datasets carry the metadata DataCite asks for, so the step from your portal to a citable DOI is
@@ -194,7 +194,7 @@ through it from an empty project.
 FairDM stands on tools with long track records and large communities: Python and Django,
 PostgreSQL with PostGIS, Redis and Celery. Pages are rendered on the server and styled with
 Tailwind CSS and daisyUI, so a portal looks finished without any frontend work. Container images
-take it from your laptop to a server. [The technology stack](explanation/the-technology-stack.md)
+take it from your laptop to a server. [Technology stack](explanation/technology-stack.md)
 explains each choice.
 
 ## In use

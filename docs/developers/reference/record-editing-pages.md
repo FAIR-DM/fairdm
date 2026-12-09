@@ -53,7 +53,7 @@ The class every page inherits. It holds who may open a page and where the page l
 
 ### Who may open a page
 
-A page opens for whoever holds the permission its `access` names on the record: change for the five editing pages, delete for the delete page. These are the permissions the portal already checks, whether the level is held on the record, on a record above it or comes from a portal role. See [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+A page opens for whoever holds the permission its `access` names on the record: change for the five editing pages, delete for the delete page. These are the permissions the portal already checks, whether the level is held on the record, on a record above it or comes from a portal role. See [Record access](../../explanation/record-access.md).
 
 Every request is answered in this order, on a view and again on a save:
 

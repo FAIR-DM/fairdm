@@ -1,4 +1,4 @@
-# Dataset publication, DOIs and DataCite metadata
+# Publication and DOIs
 
 This page explains what "published" means for a dataset in a FairDM portal, what a portal does and does not do about DOIs, and how a portal describes a dataset in the DataCite metadata schema so that an external service can publish it. It covers the design and its limits. It does not walk through recording an identifier or exporting metadata, which are tasks for the dataset's team and for the portal's developers.
 
@@ -9,7 +9,7 @@ The word is used in two senses, and a portal only does one of them.
 - **Released inside the portal.** A dataset has a `published` flag, set in the administration interface. It decides whether the samples and measurements held in the dataset may be shown to people outside its team. This is what the portal means by "published" in its listings and in its API.
 - **Formally published with a DOI.** A data repository, such as a service that registers DOIs with DataCite, accepts the dataset, assigns it a persistent identifier and commits to keeping it. A FairDM portal does not do this.
 
-The flag is separate from the dataset's visibility, which decides whether its own page can be read. The two flags and the reasons for keeping them apart are explained in [How access to a record is decided](how-access-to-a-record-is-decided.md). The flag is set in the administration interface and nowhere a researcher can reach, so that releasing data is never a single click on the dataset page. Putting the control with administrators is deliberate: a control on the researcher's own page is where they would look for it, and that is the argument against placing it there. Every dataset starts unpublished. See [ADR 0014](../adr/0014-publication-is-a-separate-flag-from-visibility.md).
+The flag is separate from the dataset's visibility, which decides whether its own page can be read. The two flags and the reasons for keeping them apart are explained in [Record access](record-access.md). The flag is set in the administration interface and nowhere a researcher can reach, so that releasing data is never a single click on the dataset page. Putting the control with administrators is deliberate: a control on the researcher's own page is where they would look for it, and that is the argument against placing it there. Every dataset starts unpublished. See [ADR 0014](../adr/0014-publication-is-a-separate-flag-from-visibility.md).
 
 ## What a portal does about DOIs
 
@@ -49,7 +49,7 @@ Items with a page that fixes them link to it.
 
 ### Credits in DataCite's shape
 
-A credit on a record carries the properties DataCite defines for a creator or contributor: a name, whether it is a personal or organizational name, given and family names for a person, identifiers with their scheme, and the organization the person was credited from. The reasoning is in [Why FairDM records contributors](why-fairdm-records-contributors.md) and [ADR 0030](../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md).
+A credit on a record carries the properties DataCite defines for a creator or contributor: a name, whether it is a personal or organizational name, given and family names for a person, identifiers with their scheme, and the organization the person was credited from. The reasoning is in [Contributor credit](contributor-credit.md) and [ADR 0030](../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md).
 
 Which credits are creators and which are contributors is decided by the export, not by the credit. The portal's roles are finer than DataCite's contributor types, and a portal can add its own. In the exports a portal ships, a credit with the Creator role becomes a DataCite creator. Any other role becomes a contributor.
 
@@ -66,7 +66,7 @@ Neither export submits anything. They produce a file for a person or a service t
 
 ### Where a dataset is on the map
 
-The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The reasoning is in [How locations are stored and protected](how-locations-are-stored-and-protected.md).
+The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The reasoning is in [Location records](location-records.md).
 
 ## Limits
 

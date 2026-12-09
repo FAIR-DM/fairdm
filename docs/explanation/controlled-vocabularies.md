@@ -50,9 +50,9 @@ The split keeps wrong choices out of reach. A sample can carry an IGSN but not a
 
 Four places in a record draw on a vocabulary.
 
-**Typed rows.** A description, a date and an identifier each have a `type`, a concept field limited to the collection for that level, and a record can hold one row of each type. See [The core data model](the-core-data-model.md).
+**Typed rows.** A description, a date and an identifier each have a `type`, a concept field limited to the collection for that level, and a record can hold one row of each type. See [Core data model](core-data-model.md).
 
-**Roles on a credit.** The roles a contributor holds on a record come from the contributor roles vocabulary, and each record type offers its own collection of them. See [Why FairDM records contributors](why-fairdm-records-contributors.md).
+**Roles on a credit.** The roles a contributor holds on a record come from the contributor roles vocabulary, and each record type offers its own collection of them. See [Contributor credit](contributor-credit.md).
 
 **Concept fields.** A sample's `status` is a concept field on the sample status vocabulary. A sample type you define can use the same field with a vocabulary of its own, for example a published list of rock types.
 
@@ -71,4 +71,4 @@ A portal can filter its project list by the terms of chosen vocabularies. See [H
 
 ## Why FairDM leans on vocabularies
 
-The FAIR principles ask for metadata that uses shared vocabularies with resolvable identifiers. FairDM applies that in two places in particular. In the core, it limits what a record can say about itself to published terms with definitions, so that every portal describes a dataset's abstract or a creator's role the same way and by the same address. In your types, it makes it easy to name the vocabulary for a field when the values are a known list. See [FAIR data and research data infrastructure](fair-data-and-research-data-infrastructure.md).
+The FAIR principles ask for metadata that uses shared vocabularies with resolvable identifiers. FairDM applies that in two places in particular. In the core, it limits what a record can say about itself to published terms with definitions, so that every portal describes a dataset's abstract or a creator's role the same way and by the same address. In your types, it makes it easy to name the vocabulary for a field when the values are a known list. See [FAIR data](fair-data.md).

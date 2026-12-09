@@ -1,4 +1,4 @@
-# How FairDM configures a portal
+# Portal settings
 
 This page explains how a FairDM portal gets its Django settings, why the settings are layered the way they are, and why a portal in production refuses to start when its configuration is unsafe. It covers the design. It does not list the arguments of `fairdm.setup()` or the settings FairDM defines, which are in [Configuration](../developers/reference/configuration.md) and [Settings](../developers/reference/settings.md), and it does not list each configuration check, which is in [Configuration checks](../administrators/reference/configuration-checks.md).
 

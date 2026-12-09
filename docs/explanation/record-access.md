@@ -1,4 +1,4 @@
-# How access to a record is decided
+# Record access
 
 This page explains how a FairDM portal decides who may see and change a project, dataset, sample or measurement, and what the three refusals (a 404, a request to sign in, a 403) tell you. It covers the reasoning and the order in which the questions are asked. It does not tell you how to give someone access, which is a task covered in [How to let a colleague into a private record](../users/contributors/let-a-colleague-into-a-private-record.md), and it does not list the code that answers each question, which is in [Contribution levels and record access](../developers/reference/contribution-levels-and-record-access.md).
 
@@ -132,4 +132,4 @@ A rule that silently does not apply is worse than no rule, because the page carr
 - [Portal roles](../administrators/reference/portal-roles.md) lists what each role holds.
 - [How to find why a user cannot see a dataset](../administrators/how-to/find-why-a-user-cannot-see-a-dataset.md) works through a missing-access report step by step.
 - [Contributors](../users/contributors/contributors-tab.md) describes the tab where levels are set.
-- [How contributor accounts and credits work](how-contributor-accounts-and-credits-work.md) explains the credit that carries a level.
+- [Accounts and credits](accounts-and-credits.md) explains the credit that carries a level.

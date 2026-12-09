@@ -27,4 +27,4 @@ The portal keeps the same two refusals for you as for any manager:
 - The last person who counts as able to manage a record cannot be removed or lowered.
 - An organization that people on the record are credited from cannot be removed.
 
-Your own portal role never counts towards a record's managers, so the record never depends on portal staff to stay manageable. The reasoning is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md). The screens are described on [Contributors](../../users/contributors/contributors-tab.md).
+Your own portal role never counts towards a record's managers, so the record never depends on portal staff to stay manageable. The reasoning is in [Record access](../../explanation/record-access.md). The screens are described on [Contributors](../../users/contributors/contributors-tab.md).

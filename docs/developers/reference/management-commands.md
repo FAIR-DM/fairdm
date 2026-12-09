@@ -113,7 +113,7 @@ Takes one optional argument, the name of a setting.
 - With a name it prints the setting's value and the layer that produced it, as `NAME = value (layer)`. A setting no layer produced is reported as `unattributed`.
 - The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
 
-[How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md) explains the layers.
+[Portal settings](../../explanation/portal-settings.md) explains the layers.
 
 ### upgrade_vocabularies
 

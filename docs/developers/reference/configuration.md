@@ -1,6 +1,6 @@
 # Configuration
 
-This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [How FairDM configures a portal](../../explanation/how-fairdm-configures-a-portal.md). The checks that stop a production portal from starting are in [Configuration checks](../../administrators/reference/configuration-checks.md).
+This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Portal settings](../../explanation/portal-settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## `fairdm.setup()`
 

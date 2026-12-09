@@ -1,6 +1,6 @@
 # Plugins
 
-This page lists everything the plugin framework gives you: the registration decorator, the `Plugin` base class, the registry, the helper functions and the errors a refused registration raises. It does not show how to build a plugin, which is in [How to create a plugin](../how-to/create-a-plugin.md), or how access to a record is decided, which is in [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md).
+This page lists everything the plugin framework gives you: the registration decorator, the `Plugin` base class, the registry, the helper functions and the errors a refused registration raises. It does not show how to build a plugin, which is in [How to create a plugin](../how-to/create-a-plugin.md), or how access to a record is decided, which is in [Record access](../../explanation/record-access.md).
 
 A plugin is a Django view attached to a core record type. Registering it gives the view an address under the record, an entry in the record's tab navigation, and the record itself as `base_object`.
 

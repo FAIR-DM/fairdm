@@ -36,4 +36,4 @@ Ask an administrator to look at the claim. They can read the claiming audit log 
 
 The portal writes a refused claim to its claiming audit log and does not show it to you.
 
-Read the profile's badge and notice to find which entry above applies, then ask an administrator. See [How a profile is claimed](../../explanation/how-a-profile-is-claimed.md) for why each case is refused.
+Read the profile's badge and notice to find which entry above applies, then ask an administrator. See [Profile claims](../../explanation/profile-claims.md) for why each case is refused.

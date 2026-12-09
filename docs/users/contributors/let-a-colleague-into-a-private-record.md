@@ -26,4 +26,4 @@ Your colleague can open the record while it is private. They are listed on the C
 
 To close the record to them again, [remove them](remove-a-contributor.md). Unless they hold a level on a record above, the private record answers them as if it did not exist.
 
-For what each level allows and how a level reaches the records beneath, see [How access to a record is decided](../../explanation/how-access-to-a-record-is-decided.md). The screens are described on [Contributors](contributors-tab.md).
+For what each level allows and how a level reaches the records beneath, see [Record access](../../explanation/record-access.md). The screens are described on [Contributors](contributors-tab.md).

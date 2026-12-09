@@ -29,6 +29,6 @@ If the transfer is refused, an error message gives the reason and nothing change
 - You did not choose a new owner in the **New owner** field.
 - The chosen person fails one of the conditions above. The message names the one that failed.
 
-Ownership is not stored as a permission. It follows the owner affiliation, so the previous owner loses the right the moment they are demoted. See [How contributor accounts and credits work](../../explanation/how-contributor-accounts-and-credits-work.md#ownership-is-derived-from-the-affiliation).
+Ownership is not stored as a permission. It follows the owner affiliation, so the previous owner loses the right the moment they are demoted. See [Accounts and credits](../../explanation/accounts-and-credits.md#ownership-is-derived-from-the-affiliation).
 
 The screen's other action and its fields are listed in [Organizations](../reference/organizations.md).
