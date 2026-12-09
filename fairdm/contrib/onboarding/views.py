@@ -61,9 +61,7 @@ IDENTIFIERS_KEY = "identifiers"
 """The key of the personal identifiers step."""
 PROFILES_KEY = "profiles"
 """The key of the is this you step."""
-CLAIM_DOCS_URL = (
-    "https://docs.fairdm.org/latest/explanation/profile-claims.html"
-)
+CLAIM_DOCS_URL = "https://docs.fairdm.org/latest/users/explanation/profile-claims.html"
 """The page that explains how a profile is claimed."""
 ABOUT_KEY = "about"
 """The key of the about you step."""

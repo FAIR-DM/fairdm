@@ -5,7 +5,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).parent.parent.resolve()
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "tests.settings")
 os.environ.setdefault("DJANGO_ENV", "development")
-os.environ.setdefault("DATABASE_URL", "postgresql://username:password@hostname:5555/database_name")
+os.environ.setdefault(
+    "DATABASE_URL", "postgresql://username:password@hostname:5555/database_name"
+)
 
 sys.path.append(str(BASE_DIR / "tests"))
 
@@ -52,7 +54,7 @@ html_theme_options.update(
 )
 
 exclude_patterns = [*exclude_patterns, "agents/**"]
-extensions = [*extensions, 'sphinxcontrib.mermaid', 'sphinxcontrib.bibtex']
+extensions = [*extensions, "sphinxcontrib.mermaid", "sphinxcontrib.bibtex"]
 
 # The About pages cite their sources author-year in round brackets, as a paper does, and share
 # one reference list on about/references.md.
@@ -62,13 +64,16 @@ import sphinxcontrib.bibtex.plugin  # noqa: E402
 from sphinxcontrib.bibtex.style.referencing import BracketStyle  # noqa: E402
 from sphinxcontrib.bibtex.style.referencing.author_year import AuthorYearReferenceStyle  # noqa: E402
 
+
 def _round_brackets() -> BracketStyle:
     return BracketStyle(left="(", right=")")
 
 
 @dataclasses.dataclass
 class _RoundAuthorYearStyle(AuthorYearReferenceStyle):
-    bracket_parenthetical: BracketStyle = dataclasses.field(default_factory=_round_brackets)
+    bracket_parenthetical: BracketStyle = dataclasses.field(
+        default_factory=_round_brackets
+    )
     bracket_textual: BracketStyle = dataclasses.field(default_factory=_round_brackets)
     bracket_author: BracketStyle = dataclasses.field(default_factory=_round_brackets)
     bracket_label: BracketStyle = dataclasses.field(default_factory=_round_brackets)
@@ -137,15 +142,15 @@ mermaid_d3_zoom = True
 # Link checking configuration
 linkcheck_ignore = [
     # Ignore localhost and example domains
-    r'http://localhost:\d+/',
-    r'http://127.0.0.1:\d+/',
-    r'https?://example\.(com|org|net)',
+    r"http://localhost:\d+/",
+    r"http://127.0.0.1:\d+/",
+    r"https?://example\.(com|org|net)",
     # Ignore temporary or flaky external sites (add as needed)
     # Ignore sites that consistently fail or are slow
-    r'https://unesdoc\.unesco\.org/.*',  # Returns 403 Forbidden
-    r'https://docs\.fairdm\.org.*',  # DNS resolution fails (domain not registered yet)
-    r'https://vocabularies\.example\.org.*',  # Example domain
-    r'https://github\.com/.*/discussions.*',  # GitHub discussions may not be enabled
+    r"https://unesdoc\.unesco\.org/.*",  # Returns 403 Forbidden
+    r"https://docs\.fairdm\.org.*",  # DNS resolution fails (domain not registered yet)
+    r"https://vocabularies\.example\.org.*",  # Example domain
+    r"https://github\.com/.*/discussions.*",  # GitHub discussions may not be enabled
 ]
 
 # Treat internal link failures as hard errors
@@ -158,14 +163,14 @@ linkcheck_workers = 10  # Increased from 5 to parallelize better
 
 # MyST Parser configuration for cross-references
 myst_enable_extensions = [
-    "colon_fence",      # Allow ::: fence style
-    "deflist",          # Definition lists
-    "html_image",       # Parse HTML img tags
+    "colon_fence",  # Allow ::: fence style
+    "deflist",  # Definition lists
+    "html_image",  # Parse HTML img tags
     # "linkify",          # Auto-link URLs (requires linkify-it-py package)
-    "replacements",     # Text replacements
-    "smartquotes",      # Smart quotes
-    "substitution",     # Variable substitutions
-    "tasklist",         # Task lists with [ ] and [x]
+    "replacements",  # Text replacements
+    "smartquotes",  # Smart quotes
+    "substitution",  # Variable substitutions
+    "tasklist",  # Task lists with [ ] and [x]
 ]
 
 myst_heading_anchors = 3  # Auto-generate anchors for H1-H3
