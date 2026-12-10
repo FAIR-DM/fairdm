@@ -39,10 +39,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.collections.plugins.DatasetColumn
     :summary:
     ```
-* - {py:obj}`SampleColumn <fairdm.contrib.collections.plugins.SampleColumn>`
-  - ```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleColumn
-    :summary:
-    ```
 * - {py:obj}`RecordsTab <fairdm.contrib.collections.plugins.RecordsTab>`
   - ```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab
     :summary:
@@ -69,6 +65,10 @@
 
 * - {py:obj}`type_counts <fairdm.contrib.collections.plugins.type_counts>`
   - ```{autodoc2-docstring} fairdm.contrib.collections.plugins.type_counts
+    :summary:
+    ```
+* - {py:obj}`all_types <fairdm.contrib.collections.plugins.all_types>`
+  - ```{autodoc2-docstring} fairdm.contrib.collections.plugins.all_types
     :summary:
     ```
 * - {py:obj}`records_are_offered <fairdm.contrib.collections.plugins.records_are_offered>`
@@ -260,6 +260,13 @@
 ```
 ````
 
+````{py:function} all_types(base_model: type[django.db.models.Model], counts: list[fairdm.contrib.collections.plugins.RecordType]) -> list[fairdm.contrib.collections.plugins.RecordType]
+:canonical: fairdm.contrib.collections.plugins.all_types
+
+```{autodoc2-docstring} fairdm.contrib.collections.plugins.all_types
+```
+````
+
 ````{py:class} NoRecords(data=None, order_by=None, orderable=None, empty_text=None, exclude=None, attrs=None, row_attrs=None, pinned_row_attrs=None, sequence=None, prefix=None, order_by_field=None, page_field=None, per_page_field=None, template_name=None, default=None, request=None, show_header=None, show_footer=True, extra_columns=None)
 :canonical: fairdm.contrib.collections.plugins.NoRecords
 
@@ -327,38 +334,6 @@ Bases: {py:obj}`django_tables2.Column`
 :canonical: fairdm.contrib.collections.plugins.DatasetColumn.render
 
 ```{autodoc2-docstring} fairdm.contrib.collections.plugins.DatasetColumn.render
-```
-
-````
-
-`````
-
-`````{py:class} SampleColumn(**kwargs: typing.Any)
-:canonical: fairdm.contrib.collections.plugins.SampleColumn
-
-Bases: {py:obj}`django_tables2.Column`
-
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleColumn
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleColumn.__init__
-```
-
-````{py:method} render(record: django.db.models.Model, value: fairdm.core.sample.models.Sample) -> str
-:canonical: fairdm.contrib.collections.plugins.SampleColumn.render
-
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleColumn.render
-```
-
-````
-
-````{py:method} order(queryset: django.db.models.QuerySet, is_descending: bool) -> tuple[django.db.models.QuerySet, bool]
-:canonical: fairdm.contrib.collections.plugins.SampleColumn.order
-
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleColumn.order
 ```
 
 ````
@@ -573,14 +548,6 @@ Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:o
 
 ````
 
-````{py:method} get_table_kwargs()
-:canonical: fairdm.contrib.collections.plugins.RecordsTab.get_table_kwargs
-
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab.get_table_kwargs
-```
-
-````
-
 ````{py:property} toolbar_filters
 :canonical: fairdm.contrib.collections.plugins.RecordsTab.toolbar_filters
 :type: list[str]
@@ -598,10 +565,10 @@ Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:o
 
 ````
 
-````{py:method} get_filterset(filterset_class=None)
-:canonical: fairdm.contrib.collections.plugins.RecordsTab.get_filterset
+````{py:method} scope_filters(filterset)
+:canonical: fairdm.contrib.collections.plugins.RecordsTab.scope_filters
 
-```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab.get_filterset
+```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab.scope_filters
 ```
 
 ````

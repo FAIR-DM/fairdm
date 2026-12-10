@@ -25,7 +25,29 @@
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SEARCH_FIELDS <fairdm.core.sample.filters.SEARCH_FIELDS>`
+  - ```{autodoc2-docstring} fairdm.core.sample.filters.SEARCH_FIELDS
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} SEARCH_FIELDS
+:canonical: fairdm.core.sample.filters.SEARCH_FIELDS
+:value: >
+   ['name', 'local_id', 'uuid']
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SEARCH_FIELDS
+```
+
+````
 
 ``````{py:class} SampleFilterMixin(data=None, queryset=None, *, request=None, prefix=None)
 :canonical: fairdm.core.sample.filters.SampleFilterMixin
@@ -41,20 +63,72 @@ Bases: {py:obj}`django_filters.FilterSet`
 ```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.__init__
 ```
 
-````{py:attribute} image
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.image
+````{py:attribute} toolbar_filters
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.toolbar_filters
 :value: >
-   'BooleanFilter(...)'
+   ('q', 'status', 'dataset')
 
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.image
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.toolbar_filters
 ```
 
 ````
 
-````{py:method} filter_has_image(queryset, name, value)
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.filter_has_image
+````{py:attribute} status
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.status
+:value: >
+   'ModelChoiceFilter(...)'
 
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.filter_has_image
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.status
+```
+
+````
+
+````{py:attribute} dataset
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.dataset
+:value: >
+   'RecordMultipleFilter(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.dataset
+```
+
+````
+
+````{py:attribute} q
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.q
+:value: >
+   'SearchFilter(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.q
+```
+
+````
+
+````{py:attribute} description
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.description
+:value: >
+   'CharFilter(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.description
+```
+
+````
+
+````{py:attribute} date_after
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.date_after
+:value: >
+   'PartialDateFilter(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.date_after
+```
+
+````
+
+````{py:attribute} date_before
+:canonical: fairdm.core.sample.filters.SampleFilterMixin.date_before
+:value: >
+   'PartialDateFilter(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.date_before
 ```
 
 ````
@@ -93,72 +167,12 @@ Bases: {py:obj}`fairdm.core.sample.filters.SampleFilterMixin`, {py:obj}`django_f
 ```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.__init__
 ```
 
-````{py:attribute} status
-:canonical: fairdm.core.sample.filters.SampleFilter.status
-:value: >
-   'ModelChoiceFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.status
-```
-
-````
-
-````{py:attribute} dataset
-:canonical: fairdm.core.sample.filters.SampleFilter.dataset
-:value: >
-   'RecordMultipleFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.dataset
-```
-
-````
-
 ````{py:attribute} polymorphic_ctype
 :canonical: fairdm.core.sample.filters.SampleFilter.polymorphic_ctype
 :value: >
    'RecordTypeFilter(...)'
 
 ```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.polymorphic_ctype
-```
-
-````
-
-````{py:attribute} q
-:canonical: fairdm.core.sample.filters.SampleFilter.q
-:value: >
-   'SearchFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.q
-```
-
-````
-
-````{py:attribute} description
-:canonical: fairdm.core.sample.filters.SampleFilter.description
-:value: >
-   'CharFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.description
-```
-
-````
-
-````{py:attribute} date_after
-:canonical: fairdm.core.sample.filters.SampleFilter.date_after
-:value: >
-   'PartialDateFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.date_after
-```
-
-````
-
-````{py:attribute} date_before
-:canonical: fairdm.core.sample.filters.SampleFilter.date_before
-:value: >
-   'PartialDateFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilter.date_before
 ```
 
 ````

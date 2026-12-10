@@ -837,10 +837,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation.Meta">Affiliation.Meta (class in fairdm.contrib.contributors.models)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices">affiliation_choices() (in module fairdm.contrib.contributors.plugins.tab_base)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.AddPersonStep.affiliation_flow">affiliation_flow() (AddPersonStep method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.CreditAffiliationSerializer.affiliation_identifier">affiliation_identifier (CreditAffiliationSerializer attribute)</a>
@@ -914,6 +914,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.definitions.html#fairdm.contrib.import_export.definitions.ImportDefinitions.all">all() (ImportDefinitions method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.all_objects">all_objects (Dataset attribute)</a>
+</li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.all_types">all_types() (in module fairdm.contrib.collections.plugins)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Orcid.all_words">all_words() (Orcid class method)</a>
 </li>
@@ -2260,7 +2262,7 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.dataset">(SampleFactory attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.dataset">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.dataset">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.Meta">Dataset.Meta (class in fairdm.core.dataset.models)</a>
@@ -2380,13 +2382,13 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developers/reference/api/fairdm/fairdm.core.measurement.filters.html#fairdm.core.measurement.filters.MeasurementFilterMixin.date_after">date_after (MeasurementFilterMixin attribute)</a>
 
       <ul>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.date_after">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.date_after">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.measurement.filters.html#fairdm.core.measurement.filters.MeasurementFilterMixin.date_before">date_before (MeasurementFilterMixin attribute)</a>
 
       <ul>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.date_before">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.date_before">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.DATE_FORMATS">DATE_FORMATS (in module fairdm.contrib.import_export.widgets)</a>
@@ -2744,7 +2746,7 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.search.html#fairdm.search.ProjectKind.description">(ProjectKind attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.description">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.description">(SampleFilterMixin attribute)</a>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.search.html#fairdm.search.SampleKind.description">(SampleKind attribute)</a>
 </li>
@@ -5758,8 +5760,6 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.api.filters.html#fairdm.api.filters.IdentifierFilter.filter">filter() (IdentifierFilter method)</a>
 </li>
-      <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.filter_has_image">filter_has_image() (SampleFilterMixin method)</a>
-</li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.dataset.views.html#fairdm.core.dataset.views.DatasetListView.filter_panel_attrs">filter_panel_attrs (DatasetListView attribute)</a>
 
       <ul>
@@ -6528,8 +6528,6 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_file_fields">get_file_fields() (FieldInspector method)</a>
 </li>
-      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.get_filterset">get_filterset() (RecordsTab method)</a>
-</li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.views.html#fairdm.contrib.collections.views.DataTableView.get_filterset_class">get_filterset_class() (DataTableView method)</a>
 
       <ul>
@@ -7067,11 +7065,7 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.get_table_data">get_table_data() (RecordsTab method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.views.html#fairdm.contrib.collections.views.DataTableView.get_table_kwargs">get_table_kwargs() (DataTableView method)</a>
-
-      <ul>
-        <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.get_table_kwargs">(RecordsTab method)</a>
 </li>
-      </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_schema">get_table_schema() (ModelConfiguration method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.SampleMeasurements.get_tables">get_tables() (SampleMeasurements method)</a>
@@ -7637,8 +7631,6 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.core.project.forms.html#fairdm.core.project.forms.ProjectForm.image">(ProjectForm attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.image">(SampleFilterMixin attribute)</a>
-</li>
         <li><a href="developers/reference/api/fairdm/fairdm.core.sample.forms.html#fairdm.core.sample.forms.SampleForm.image">(SampleForm attribute)</a>
 </li>
       </ul></li>
@@ -7738,10 +7730,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.undo.html#fairdm.contrib.import_export.undo.ImportUndo">ImportUndo (class in fairdm.contrib.import_export.undo)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution.in_citation">in_citation (Contribution attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.ContributorsBase.in_default_order">in_default_order() (ContributorsBase method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.GenericModelManager.in_order">in_order() (GenericModelManager method)</a>
@@ -10393,8 +10385,6 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.ORCIDTransform">ORCIDTransform (class in fairdm.contrib.contributors.utils.transforms)</a>
 </li>
-      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.SampleColumn.order">order() (SampleColumn method)</a>
-</li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta.order_by">order_by (MeasurementTable.Meta attribute)</a>
 
       <ul>
@@ -10402,6 +10392,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.StableOrderData.order_by">order_by() (StableOrderData method)</a>
+</li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.order_sample">order_sample() (MeasurementTable method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate.Meta.ordering">ordering (AbstractDate.Meta attribute)</a>
 
@@ -11552,7 +11544,7 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.core.project.filters.html#fairdm.core.project.filters.ProjectFilter.q">(ProjectFilter attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.q">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.q">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.QUANTITY">QUANTITY (in module fairdm.contrib.import_export.widgets)</a>
@@ -12016,14 +12008,16 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.SampleCellWidget.render">(SampleCellWidget method)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.SampleColumn.render">(SampleColumn method)</a>
-</li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.render_cell">render_cell() (in module fairdm.contrib.import_export.widgets)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.render_concept_many_to_many">render_concept_many_to_many() (in module fairdm.contrib.collections.tables)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_dataset">render_dataset() (BaseTable method)</a>
+</li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_latitude">render_latitude() (BaseTable method)</a>
+</li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_longitude">render_longitude() (BaseTable method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.render_sample">render_sample() (MeasurementTable method)</a>
 </li>
@@ -12241,6 +12235,12 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.models.html#fairdm.contrib.import_export.models.ImportJob.row_count">row_count (ImportJob attribute)</a>
 </li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta.row_headers">row_headers (MeasurementTable.Meta attribute)</a>
+
+      <ul>
+        <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta.row_headers">(SampleTable.Meta attribute)</a>
+</li>
+      </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.runner.html#fairdm.contrib.import_export.runner.ImportRun.row_of">row_of() (ImportRun method)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.resources.html#fairdm.contrib.import_export.resources.RowProblem">RowProblem</a>
@@ -12314,8 +12314,6 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.SampleCellWidget">SampleCellWidget (class in fairdm.contrib.import_export.widgets)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleChildAdmin">SampleChildAdmin (class in fairdm.core.sample.admin)</a>
-</li>
-      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.SampleColumn">SampleColumn (class in fairdm.contrib.collections.plugins)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.SampleConfig">SampleConfig (class in fairdm.registry.config)</a>
 </li>
@@ -12481,6 +12479,8 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.scope">scope() (RecordsTab method)</a>
 </li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.scope_filters">scope_filters() (RecordsTab method)</a>
+</li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.scoped_view">scoped_view() (in module fairdm.contrib.autocomplete.views)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.SCOPES">SCOPES (in module fairdm.contrib.autocomplete.views)</a>
@@ -12510,8 +12510,16 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="developers/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DatasetAdmin.search_fields">(DatasetAdmin attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.contrib.onboarding.admin.html#fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields">(InvitationAdmin attribute)</a>
+      </ul></li>
+      <li><a href="developers/reference/api/fairdm/fairdm.core.measurement.filters.html#fairdm.core.measurement.filters.SEARCH_FIELDS">SEARCH_FIELDS (in module fairdm.core.measurement.filters)</a>
+
+      <ul>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SEARCH_FIELDS">(in module fairdm.core.sample.filters)</a>
 </li>
+      </ul></li>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.onboarding.admin.html#fairdm.contrib.onboarding.admin.InvitationAdmin.search_fields">search_fields (InvitationAdmin attribute)</a>
+
+      <ul>
         <li><a href="developers/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.ItemAdmin.search_fields">(ItemAdmin attribute)</a>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementChildAdmin.search_fields">(MeasurementChildAdmin attribute)</a>
@@ -12645,8 +12653,12 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.conf.settings.logging.html#fairdm.conf.settings.logging.SENTRY_LOG_LEVEL">SENTRY_LOG_LEVEL (in module fairdm.conf.settings.logging)</a>
 </li>
-      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta.sequence">sequence (SampleTable.Meta attribute)</a>
+      <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta.sequence">sequence (MeasurementTable.Meta attribute)</a>
+
+      <ul>
+        <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta.sequence">(SampleTable.Meta attribute)</a>
 </li>
+      </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DatasetViewSet.serializer_class">serializer_class (DatasetViewSet attribute)</a>
 
       <ul>
@@ -12946,7 +12958,7 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.status">(Sample attribute)</a>
 </li>
-        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilter.status">(SampleFilter attribute)</a>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.status">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.status_action_description">status_action_description() (in module fairdm.core.project.admin)</a>
@@ -13303,10 +13315,10 @@ window.runMermaid = runMermaid;</script>
         <li><a href="developers/reference/api/fairdm/fairdm.core.project.transforms.html#fairdm.core.project.transforms.to_datacite">(in module fairdm.core.project.transforms)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordReferenceField.to_internal_value">to_internal_value() (RecordReferenceField method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developers/reference/api/fairdm/fairdm.core.project.transforms.html#fairdm.core.project.transforms.to_json_ld">to_json_ld() (in module fairdm.core.project.transforms)</a>
 </li>
       <li><a href="developers/reference/api/fairdm/fairdm.db.fields.html#fairdm.db.fields.BigIntegerQuantityField.to_number_type">to_number_type (BigIntegerQuantityField attribute)</a>
@@ -13366,6 +13378,8 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.views.html#fairdm.contrib.collections.views.DataTableView.toolbar_filters">(DataTableView property)</a>
 </li>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.measurement.filters.html#fairdm.core.measurement.filters.MeasurementFilterMixin.toolbar_filters">(MeasurementFilterMixin attribute)</a>
+</li>
         <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.views.organization.html#fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters">(OrganizationListView attribute)</a>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.contrib.contributors.views.person.html#fairdm.contrib.contributors.views.person.PersonListView.toolbar_filters">(PersonListView attribute)</a>
@@ -13373,6 +13387,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="developers/reference/api/fairdm/fairdm.core.project.views.html#fairdm.core.project.views.ProjectListView.toolbar_filters">(ProjectListView attribute)</a>
 </li>
         <li><a href="developers/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.RecordsTab.toolbar_filters">(RecordsTab property)</a>
+</li>
+        <li><a href="developers/reference/api/fairdm/fairdm.core.sample.filters.html#fairdm.core.sample.filters.SampleFilterMixin.toolbar_filters">(SampleFilterMixin attribute)</a>
 </li>
       </ul></li>
       <li><a href="developers/reference/api/fairdm/fairdm.api.filters.html#fairdm.api.filters.OrganizationFilterSet.top_level">top_level (OrganizationFilterSet attribute)</a>

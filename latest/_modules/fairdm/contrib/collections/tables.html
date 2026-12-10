@@ -536,6 +536,8 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">django_tables2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tables</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">controlled_vocabularies.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiConceptField</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldDoesNotExist</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">When</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.template.defaultfilters</span><span class="w"> </span><span class="kn">import</span> <span class="n">floatformat</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_html</span><span class="p">,</span> <span class="n">format_html_join</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django_tables2.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Accessor</span>
@@ -615,6 +617,20 @@ window.runMermaid = runMermaid;</script>
                 <span class="s1">'&lt;a href="</span><span class="si">{}</span><span class="s1">"&gt;</span><span class="si">{}</span><span class="s1">&lt;/a&gt;'</span><span class="p">,</span> <span class="n">value</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">(),</span> <span class="n">icon</span><span class="p">(</span><span class="s2">"dataset"</span><span class="p">)</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">icon</span><span class="p">(</span><span class="s2">"dataset"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BaseTable.render_latitude">
+<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_latitude">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_latitude</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Show the latitude to five decimal places, about a metre, as a record's page does."""</span>
+        <span class="k">return</span> <span class="n">floatformat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BaseTable.render_longitude">
+<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_longitude">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_longitude</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Show the longitude to five decimal places, about a metre, as a record's page does."""</span>
+        <span class="k">return</span> <span class="n">floatformat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseTable.value_dataset">
@@ -707,9 +723,11 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover overflow-auto align-middle mb-0"</span>
+            <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"</span>
         <span class="p">}</span>
-        <span class="n">sequence</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"..."</span><span class="p">)</span>
+        <span class="n">sequence</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"..."</span><span class="p">)</span>
+        <span class="c1"># Kept in view while the table scrolls sideways.</span>
+        <span class="n">row_headers</span> <span class="o">=</span> <span class="s2">"dataset"</span>
         <span class="c1"># `added` is not unique, so paging needs `id` as a tie-break. `id` is always a column.</span>
         <span class="n">order_by</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"added"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span></div>
 </div>
@@ -736,16 +754,69 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover overflow-auto align-middle mb-0"</span>
+            <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"</span>
         <span class="p">}</span>
+        <span class="n">sequence</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"..."</span><span class="p">)</span>
+        <span class="c1"># Kept in view while the table scrolls sideways.</span>
+        <span class="n">row_headers</span> <span class="o">=</span> <span class="s2">"dataset"</span>
         <span class="c1"># `modified` is not unique, so paging needs `id` as a tie-break.</span>
         <span class="n">order_by</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"-modified"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="MeasurementTable.order_sample">
+<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.order_sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">order_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queryset</span><span class="p">,</span> <span class="n">is_descending</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Order by the sample's name, with the samples the viewer may not open last.</span>
+
+<span class="sd">        Where the rows carry ``sample_open``, only the rows with an openable sample are ordered by</span>
+<span class="sd">        name. The rest sort as one block after them, left to the table's primary-key tie-break in</span>
+<span class="sd">        either direction, so the order reveals neither which measurements share a hidden sample</span>
+<span class="sd">        nor where its name would fall. Elsewhere the rows are ordered by the sample's name.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            queryset: The rows to order.</span>
+<span class="sd">            is_descending: Whether the reader asked for the descending order.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The ordered rows, and ``True`` to say the column ordered them itself.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="s2">"sample_open"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">queryset</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">annotations</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="n">queryset</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-sample__name"</span> <span class="k">if</span> <span class="n">is_descending</span> <span class="k">else</span> <span class="s2">"sample__name"</span><span class="p">),</span>
+                <span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="n">When</span><span class="p">(</span><span class="n">sample_open</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">then</span><span class="o">=</span><span class="n">F</span><span class="p">(</span><span class="s2">"sample__name"</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">queryset</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span>
+                <span class="s2">"-sample_open"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">desc</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_descending</span> <span class="k">else</span> <span class="n">name</span><span class="o">.</span><span class="n">asc</span><span class="p">()</span>
+            <span class="p">),</span>
+            <span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="MeasurementTable.render_sample">
 <a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.render_sample">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">render_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Link the sample only when its dataset is published and no private project hides it."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Link the sample only when its dataset is published and no private project hides it.</span>
+
+<span class="sd">        A listing that marks its rows with ``sample_open`` (the tabs of a dataset, project or</span>
+<span class="sd">        contributor) decides by that alone: the sample is named and linked exactly when the</span>
+<span class="sd">        viewer may open it, which includes a viewer credited on it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            value: The measurement's sample.</span>
+<span class="sd">            record: The measurement's row.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The sample's name as a link, or a word saying it is not open to the viewer.</span>
+<span class="sd">        """</span>
+        <span class="n">sample_open</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s2">"sample_open"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sample_open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">sample_open</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">format_html</span><span class="p">(</span>
+                    <span class="s1">'&lt;a href="</span><span class="si">{}</span><span class="s1">"&gt;</span><span class="si">{}</span><span class="s1">&lt;/a&gt;'</span><span class="p">,</span> <span class="n">value</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">(),</span> <span class="n">value</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Unpublished"</span><span class="p">)</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">dataset</span>
         <span class="n">hidden_by_project</span> <span class="o">=</span> <span class="p">(</span>
             <span class="n">dataset</span><span class="o">.</span><span class="n">project</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>

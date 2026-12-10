@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="users/measurements/measurements.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The measurements screen is a table of the measurements of one measurement type, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screen..." />
-<meta name="description" content="The measurements screen is a table of the measurements of one measurement type, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screen..." />
+<meta property="og:description" content="The measurements screen is a table of the measurements of one measurement type, under a row of tabs that move between the types, such as the XRF results a portal records. A portal registers its own..." />
+<meta name="description" content="The measurements screen is a table of the measurements of one measurement type, under a row of tabs that move between the types, such as the XRF results a portal records. A portal registers its own..." />
 
     <title>Measurements &#8212; fairdm 0.9.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
@@ -275,7 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="measurements">
 <h1>Measurements<a class="headerlink" aria-label="Link to this heading: Measurements" href="#measurements" title="Link to this heading">¶</a></h1>
-<p>The measurements screen is a table of the measurements of one measurement type, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single measurement, which is on <a class="reference internal" href="measurement.html"><span class="std std-doc">The measurement page</span></a>.</p>
+<p>The measurements screen is a table of the measurements of one measurement type, under a row of tabs that move between the types, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single measurement, which is on <a class="reference internal" href="measurement.html"><span class="std std-doc">The measurement page</span></a>.</p>
 <section id="how-to-reach-it">
 <h2>How to reach it<a class="headerlink" aria-label="Link to this heading: How to reach it" href="#how-to-reach-it" title="Link to this heading">¶</a></h2>
 <p>Open <strong>Measurements</strong> in the navigation menu. It holds one entry for each measurement type the portal has registered, named with the type’s plural name. A portal that has registered no measurement types has no <strong>Measurements</strong> entry.</p>
@@ -289,16 +289,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The toolbar<a class="headerlink" aria-label="Link to this heading: The toolbar" href="#the-toolbar" title="Link to this heading">¶</a></h2>
 <p>The toolbar sits above the table.</p>
 <ul class="simple">
-<li><p>The heading is the type’s plural name, followed by a count of the rows that match. When the portal has more than one measurement type, the heading is a menu listing every measurement screen with its number of published records, most first, with the one you are on marked.</p></li>
-<li><p>A search box narrows the rows by the fields the type’s registration lists for search. Unless the registration lists others, that is the measurement’s name.</p></li>
+<li><p>A row of tabs above the table, one for each measurement type the portal has registered, each with its number of published records, most first. The tab of the type you are on is marked. Choosing a tab opens that type’s table without reloading the page. A type with no published records has a tab too, with a count of 0.</p></li>
+<li><p>A search box narrows the rows by the measurement’s name and UUID, and by the other fields the type’s registration lists for search.</p></li>
+<li><p>A filter for the measurement’s dataset. It offers only published datasets.</p></li>
+<li><p>A filter for the sample the measurement was made on. It offers only samples in published datasets.</p></li>
+<li><p>An <strong>Export</strong> menu, where the portal allows it.</p></li>
 <li><p>A <strong>Filters</strong> button opens the filter panel beside the table. It shows how many filters are applied.</p></li>
 </ul>
 <section id="the-filter-panel">
 <h3>The filter panel<a class="headerlink" aria-label="Link to this heading: The filter panel" href="#the-filter-panel" title="Link to this heading">¶</a></h3>
 <p>The panel holds the filters that are not in the toolbar. Every measurement type has:</p>
 <ul class="simple">
-<li><p>A filter for the measurement’s dataset. It offers only published datasets.</p></li>
-<li><p>A filter for the sample the measurement was made on. It offers only samples in published datasets.</p></li>
 <li><p><strong>Measurement Type</strong>, headed <strong>Any type</strong> when nothing is chosen.</p></li>
 <li><p><strong>Description contains</strong>, which searches the text of the measurement’s descriptions.</p></li>
 <li><p><strong>Date after</strong> and <strong>Date before</strong>, which take a year (<code class="docutils literal notranslate"><span class="pre">2024</span></code>), a year and month (<code class="docutils literal notranslate"><span class="pre">2024-06</span></code>) or a full date (<code class="docutils literal notranslate"><span class="pre">2024-06-01</span></code>).</p></li>
@@ -310,11 +311,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The table<a class="headerlink" aria-label="Link to this heading: The table" href="#the-table" title="Link to this heading">¶</a></h2>
 <p>Each row is one measurement. The columns, from the left, are:</p>
 <ul class="simple">
-<li><p>A dataset icon with no heading. It links to the measurement’s dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.</p></li>
-<li><p><strong>Name</strong>, which links to the measurement’s page.</p></li>
+<li><p>A dataset icon with no heading, which stays in view while the table scrolls sideways. It links to the measurement’s dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.</p></li>
+<li><p><strong>Name</strong>, which links to the measurement’s page and also stays in view.</p></li>
 <li><p><strong>Sample</strong>, which links to the sample the measurement was made on. When the sample’s dataset is not published the cell reads “Unpublished” and has no link.</p></li>
 <li><p>The type’s own fields, in the order its registration lists them.</p></li>
-<li><p><strong>Latitude</strong> and <strong>Longitude</strong>, in decimal degrees. They give the measurement’s own location, or its sample’s when the measurement has none and you may open the sample. Both are empty otherwise.</p></li>
+<li><p><strong>Latitude</strong> and <strong>Longitude</strong>, in decimal degrees with five decimal places. They give the measurement’s own location, or its sample’s when the measurement has none and you may open the sample. Both are empty otherwise.</p></li>
 </ul>
 <p>Choose a column heading to sort by it. The table shows up to 100 rows a page, with a pager beneath it.</p>
 <section id="when-there-are-no-rows">
@@ -327,7 +328,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p>Open a measurement by choosing its name. See <a class="reference internal" href="measurement.html"><span class="std std-doc">The measurement page</span></a>.</p></li>
 <li><p>Open the sample a measurement was made on. See <a class="reference internal" href="../samples/sample.html"><span class="std std-doc">The sample page</span></a>.</p></li>
-<li><p>Switch to another measurement screen from the heading’s menu. For samples, open <strong>Samples</strong> in the navigation menu. See <a class="reference internal" href="../samples/samples.html"><span class="std std-doc">Samples</span></a>.</p></li>
+<li><p>Switch to another measurement screen with the row of tabs above the table. For samples, open <strong>Samples</strong> in the navigation menu. See <a class="reference internal" href="../samples/samples.html"><span class="std std-doc">Samples</span></a>.</p></li>
 <li><p>Narrow the rows with the search box and the filters.</p></li>
 </ul>
 </section>

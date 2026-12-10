@@ -114,6 +114,22 @@ Bases: {py:obj}`django_tables2.Table`
 
 ````
 
+````{py:method} render_latitude(value)
+:canonical: fairdm.contrib.collections.tables.BaseTable.render_latitude
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.BaseTable.render_latitude
+```
+
+````
+
+````{py:method} render_longitude(value)
+:canonical: fairdm.contrib.collections.tables.BaseTable.render_longitude
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.BaseTable.render_longitude
+```
+
+````
+
 ````{py:method} value_dataset(value)
 :canonical: fairdm.contrib.collections.tables.BaseTable.value_dataset
 
@@ -203,9 +219,19 @@ Bases: {py:obj}`fairdm.contrib.collections.tables.BaseTable`
 ````{py:attribute} sequence
 :canonical: fairdm.contrib.collections.tables.SampleTable.Meta.sequence
 :value: >
-   ('dataset', '...')
+   ('dataset', 'name', '...')
 
 ```{autodoc2-docstring} fairdm.contrib.collections.tables.SampleTable.Meta.sequence
+```
+
+````
+
+````{py:attribute} row_headers
+:canonical: fairdm.contrib.collections.tables.SampleTable.Meta.row_headers
+:value: >
+   'dataset'
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.SampleTable.Meta.row_headers
 ```
 
 ````
@@ -294,6 +320,26 @@ Bases: {py:obj}`fairdm.contrib.collections.tables.BaseTable`
 
 ````
 
+````{py:attribute} sequence
+:canonical: fairdm.contrib.collections.tables.MeasurementTable.Meta.sequence
+:value: >
+   ('dataset', 'name', '...')
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.MeasurementTable.Meta.sequence
+```
+
+````
+
+````{py:attribute} row_headers
+:canonical: fairdm.contrib.collections.tables.MeasurementTable.Meta.row_headers
+:value: >
+   'dataset'
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.MeasurementTable.Meta.row_headers
+```
+
+````
+
 ````{py:attribute} order_by
 :canonical: fairdm.contrib.collections.tables.MeasurementTable.Meta.order_by
 :value: >
@@ -306,7 +352,15 @@ Bases: {py:obj}`fairdm.contrib.collections.tables.BaseTable`
 
 `````
 
-````{py:method} render_sample(value)
+````{py:method} order_sample(queryset, is_descending)
+:canonical: fairdm.contrib.collections.tables.MeasurementTable.order_sample
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.MeasurementTable.order_sample
+```
+
+````
+
+````{py:method} render_sample(value, record)
 :canonical: fairdm.contrib.collections.tables.MeasurementTable.render_sample
 
 ```{autodoc2-docstring} fairdm.contrib.collections.tables.MeasurementTable.render_sample

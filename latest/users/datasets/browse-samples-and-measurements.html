@@ -278,29 +278,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ol class="arabic simple">
 <li><p>Open the dataset’s page. See <a class="reference internal" href="dataset.html"><span class="std std-doc">The dataset page</span></a>.</p></li>
 <li><p>Open <strong>Samples</strong> or <strong>Measurements</strong> in the row of tabs under the header. You can also select the <strong>Samples</strong> or <strong>Measurements</strong> figure on the <strong>Overview</strong> tab, which links to the same tab.</p></li>
-<li><p>If the dataset holds more than one type, the heading is a menu. Select it and choose a type. The menu gives the number of records of each type, and the most numerous type is shown first.</p></li>
-<li><p>Search or filter the table. The search box in the toolbar looks in the fields the type’s registration lists for search. The <strong>Filters</strong> button opens the other filters of the type.</p></li>
+<li><p>A row of tabs above the table has one tab for every type the portal registers, with the number of records the dataset holds of it, and the most numerous type first. Choose a tab to see that type. A type with no records has a tab with a count of 0, and its table says there are none yet.</p></li>
+<li><p>Search or filter the table. The search box in the toolbar looks in the name, the local ID and the UUID, and in the other fields the type’s registration lists for search. The <strong>Filters</strong> button opens the other filters of the type. If you may import into the dataset, the toolbar also has an <strong>Import</strong> button that opens the import page of the type shown.</p></li>
 <li><p>Select a column heading to sort by it. Select a name to open the record.</p></li>
 </ol>
-<p>A measurement’s second column is its sample. It is a link when you may open the sample, and a dash when you may not. A measurement can be made on a sample of another dataset.</p>
+<p>The first column of the table is the record’s dataset, as an icon, and the second is its name. Both stay in view while the table scrolls sideways. A measurement’s table has a <strong>Sample</strong> column. It is a link when you may open the sample, and reads “Unpublished” when you may not. A measurement can be made on a sample of another dataset.</p>
 </section>
 <section id="browse-a-projects-samples-and-measurements">
 <h2>Browse a project’s samples and measurements<a class="headerlink" aria-label="Link to this heading: Browse a project’s samples and measurements" href="#browse-a-projects-samples-and-measurements" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Open the project’s page.</p></li>
 <li><p>Open <strong>Samples</strong> or <strong>Measurements</strong> in the row of tabs under the header, or select the matching figure on the <strong>Overview</strong> tab.</p></li>
-<li><p>The tab lists the records of all the project’s datasets that you may see. The column after the name gives each record’s dataset. It is a link when you may open the dataset.</p></li>
+<li><p>The tab lists the records of all the project’s datasets that you may see. The first column gives each record’s dataset as an icon. It is a link when you may open the dataset.</p></li>
 <li><p>Choose a type, search, filter and sort as on a dataset’s tab. The <strong>Dataset</strong> filter narrows the list to the datasets you choose.</p></li>
 </ol>
 <p>A project’s <strong>Measurements</strong> tab lists the measurements made in the project’s datasets, including those made on a sample of another project. That sample is not on the project’s <strong>Samples</strong> tab.</p>
-<p>A project’s tabs are open to everyone who may open the project. If you may see no record in any of its datasets, because they are not published or are private, the tab says there is nothing to list, as it does for a project with no records.</p>
+<p>A project’s tabs are open to everyone who may open the project. If you may see no record in any of its datasets, because they are not published or are private, every type shows a count of 0, as it does for a project with no records.</p>
 </section>
 <section id="browse-a-persons-or-an-organizations-samples-and-measurements">
 <h2>Browse a person’s or an organization’s samples and measurements<a class="headerlink" aria-label="Link to this heading: Browse a person’s or an organization’s samples and measurements" href="#browse-a-persons-or-an-organizations-samples-and-measurements" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Open the person’s or organization’s page.</p></li>
 <li><p>Open <strong>Samples</strong> or <strong>Measurements</strong> in the row of tabs under the header.</p></li>
-<li><p>Choose a type, search, filter and sort as on a dataset’s tab. The column after the name gives each record’s dataset, a link when you may open it.</p></li>
+<li><p>Choose a type, search, filter and sort as on a dataset’s tab. The first column gives each record’s dataset as an icon, a link when you may open it.</p></li>
 </ol>
 <p>The tabs list a record in these cases:</p>
 <ul class="simple">
@@ -310,8 +310,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>For an organization, the project that holds the record’s dataset is owned by the organization.</p></li>
 </ul>
 <p>Credit does not spread any further. Being credited on a sample does not list other people’s measurements of it, and an organization does not list the records its members are credited on. A record that qualifies in several ways is listed once.</p>
-<p>Everyone sees the records that are published and public. A person who opens their own page also sees the records they hold a level on, such as those in a private dataset or an unpublished one, and the filters offer their own records. An organization’s page lists only published public records, even for the members of its team. A person or organization with nothing you may see gets the same message as one with no records.</p>
-<p>A <strong>Measurements</strong> tab can list a measurement made in a published dataset on a sample whose own dataset is not published. The <strong>Sample</strong> column then shows a dash.</p>
+<p>Everyone sees the records that are published and public. A person who opens their own page also sees the records they hold a level on, such as those in a private dataset or an unpublished one, and the filters offer their own records. An organization’s page lists only published public records, even for the members of its team. A person or organization with nothing you may see gets the same tabs, all with a count of 0, as one with no records.</p>
+<p>A <strong>Measurements</strong> tab can list a measurement made in a published dataset on a sample whose own dataset is not published. The <strong>Sample</strong> column then reads “Unpublished”.</p>
 </section>
 <section id="browse-a-samples-measurements">
 <h2>Browse a sample’s measurements<a class="headerlink" aria-label="Link to this heading: Browse a sample’s measurements" href="#browse-a-samples-measurements" title="Link to this heading">¶</a></h2>
@@ -326,7 +326,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="find-records-of-a-type-the-portal-no-longer-registers">
 <h2>Find records of a type the portal no longer registers<a class="headerlink" aria-label="Link to this heading: Find records of a type the portal no longer registers" href="#find-records-of-a-type-the-portal-no-longer-registers" title="Link to this heading">¶</a></h2>
-<p>When a dataset holds records of a type the portal has stopped registering, the heading menu has one more entry, <strong>Other</strong>. It lists them in a basic table with the columns every sample, or every measurement, has. On a sample’s <strong>Measurements</strong> tab they come last, in a table headed <strong>Measurements</strong>.</p>
+<p>When a dataset holds records of a type the portal has stopped registering, the row of tabs has one more tab, <strong>Other</strong>. It lists them in a basic table with the columns every sample, or every measurement, has. On a sample’s <strong>Measurements</strong> tab they come last, in a table headed <strong>Measurements</strong>.</p>
 </section>
 <section id="when-a-tab-is-missing">
 <h2>When a tab is missing<a class="headerlink" aria-label="Link to this heading: When a tab is missing" href="#when-a-tab-is-missing" title="Link to this heading">¶</a></h2>
@@ -338,7 +338,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>A private project is closed to strangers, with all its tabs.</p></li>
 </ul>
 <p>A person’s or organization’s page always has both tabs. They list only what you may see.</p>
-<p>A dataset that holds no samples still has the tab. It says that the dataset has none.</p>
+<p>A dataset that holds no samples still has the tab. Every sample type has a tab with a count of 0.</p>
 </section>
 <section id="why-the-figures-and-the-tabs-agree">
 <h2>Why the figures and the tabs agree<a class="headerlink" aria-label="Link to this heading: Why the figures and the tabs agree" href="#why-the-figures-and-the-tabs-agree" title="Link to this heading">¶</a></h2>

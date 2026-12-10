@@ -765,8 +765,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            own. Names may use Django's double-underscore paths, and may be grouped</span>
 <span class="sd">            in tuples for layout. An empty list means the framework decides.</span>
 <span class="sd">        exclude: Names to leave out of every component.</span>
-<span class="sd">        search_fields: Field paths the listing's ``q`` filter matches. ``None``</span>
-<span class="sd">            (the default) resolves to ``["name"]`` via ``get_search_fields()``.</span>
+<span class="sd">        search_fields: Field paths the listing's ``q`` filter matches as well as the</span>
+<span class="sd">            ones every record of its kind is searched by: a sample's name, local ID</span>
+<span class="sd">            and UUID, a measurement's name and UUID (``get_search_fields()``).</span>
 <span class="sd">            Every entry must resolve to a text field, ``CharField`` or</span>
 <span class="sd">            ``TextField``, the same test ``AdminFactory._get_search_fields`` applies</span>
 <span class="sd">            when it picks the admin's own search fields. A numeric, boolean or date</span>
@@ -1077,8 +1078,23 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="ModelConfiguration.get_search_fields">
 <a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_search_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_search_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return the fields the listing's `q` filter searches, `["name"]` by default."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_fields</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">]</span></div>
+<span class="w">        </span><span class="sd">"""Return the fields the listing's `q` filter searches.</span>
+
+<span class="sd">        Every sample is searched by its name, local ID and UUID, and every measurement by its</span>
+<span class="sd">        name and UUID. A registration's `search_fields` are searched as well as those.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEARCH_FIELDS</span> <span class="k">as</span> <span class="n">MEASUREMENT_SEARCH</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEARCH_FIELDS</span> <span class="k">as</span> <span class="n">SAMPLE_SEARCH</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+
+        <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">Sample</span><span class="p">):</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">SAMPLE_SEARCH</span>
+        <span class="k">elif</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">):</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">MEASUREMENT_SEARCH</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="o">*</span><span class="n">base</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">search_fields</span> <span class="ow">or</span> <span class="p">[])]))</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_component_class</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">factory_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">:</span>

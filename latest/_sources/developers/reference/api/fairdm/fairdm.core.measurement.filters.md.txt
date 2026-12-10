@@ -33,7 +33,29 @@
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SEARCH_FIELDS <fairdm.core.measurement.filters.SEARCH_FIELDS>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.filters.SEARCH_FIELDS
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} SEARCH_FIELDS
+:canonical: fairdm.core.measurement.filters.SEARCH_FIELDS
+:value: >
+   ['name', 'uuid']
+
+```{autodoc2-docstring} fairdm.core.measurement.filters.SEARCH_FIELDS
+```
+
+````
 
 `````{py:class} PartialDateFilterField(*, max_length=None, min_length=None, strip=True, empty_value='', **kwargs)
 :canonical: fairdm.core.measurement.filters.PartialDateFilterField
@@ -98,6 +120,16 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ```{autodoc2-docstring} fairdm.core.measurement.filters.MeasurementFilterMixin.__init__
 ```
+
+````{py:attribute} toolbar_filters
+:canonical: fairdm.core.measurement.filters.MeasurementFilterMixin.toolbar_filters
+:value: >
+   ('q', 'dataset', 'sample')
+
+```{autodoc2-docstring} fairdm.core.measurement.filters.MeasurementFilterMixin.toolbar_filters
+```
+
+````
 
 ````{py:attribute} dataset
 :canonical: fairdm.core.measurement.filters.MeasurementFilterMixin.dataset
