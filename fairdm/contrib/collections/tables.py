@@ -152,9 +152,11 @@ class SampleTable(BaseTable):
 
     class Meta:
         attrs = {
-            "class": "table table-striped table-hover overflow-auto align-middle mb-0"
+            "class": "table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"
         }
-        sequence = ("dataset", "...")
+        sequence = ("dataset", "name", "...")
+        # Kept in view while the table scrolls sideways.
+        row_headers = ("dataset", "name")
         # `added` is not unique, so paging needs `id` as a tie-break. `id` is always a column.
         order_by = ("added", "id")
 
@@ -175,8 +177,11 @@ class MeasurementTable(BaseTable):
 
     class Meta:
         attrs = {
-            "class": "table table-striped table-hover overflow-auto align-middle mb-0"
+            "class": "table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"
         }
+        sequence = ("dataset", "name", "...")
+        # Kept in view while the table scrolls sideways.
+        row_headers = ("dataset", "name")
         # `modified` is not unique, so paging needs `id` as a tie-break.
         order_by = ("-modified", "id")
 

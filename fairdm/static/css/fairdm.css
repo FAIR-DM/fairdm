@@ -1938,3 +1938,21 @@ a.ov-row__title:hover { text-decoration: underline; }
 .fdm-type-tabs .tabs-lift > .tab-active {
   --tab-bg: var(--color-base-100);
 }
+
+/* A record table pins two columns, the dataset icon and the name. The icon column has a set width,
+   and the name column sticks just after it rather than on top of it. */
+.mvp-table-region .table-pin-cols {
+  --fdm-pin-icon: 2.75rem;
+}
+
+.mvp-table-region .table-pin-cols :is(thead, tbody, tfoot) th[data-row-header]:first-child,
+.mvp-table-region .table-pin-cols tbody th:first-child {
+  width: var(--fdm-pin-icon);
+  min-width: var(--fdm-pin-icon);
+  max-width: var(--fdm-pin-icon);
+}
+
+.mvp-table-region .table-pin-cols :is(thead, tfoot) th[data-row-header] + th[data-row-header],
+.mvp-table-region .table-pin-cols tbody th + th {
+  left: var(--fdm-pin-icon);
+}

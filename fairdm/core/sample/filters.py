@@ -2,7 +2,6 @@
 
 import django_filters
 from controlled_vocabularies.models import Record
-from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from mvp.filters import SearchFilter
 
@@ -40,7 +39,6 @@ class SampleFilterMixin(django_filters.FilterSet):
         description: Search in the description text.
         date_after: Filter to dates on or after a date.
         date_before: Filter to dates on or before a date.
-        image: Filter to samples that do, or do not, carry an image.
 
     Example:
         ```python
@@ -53,7 +51,7 @@ class SampleFilterMixin(django_filters.FilterSet):
 
     #: The filters a table of samples draws in its toolbar: the ones every sample type has. A
     #: type's own filters go in the filter panel.
-    toolbar_filters = ("q", "status", "dataset", "image")
+    toolbar_filters = ("q", "status", "dataset")
 
     # Chosen by the concept's slug, so the address of a filtered list stays readable.
     status = django_filters.ModelChoiceFilter(
@@ -87,29 +85,6 @@ class SampleFilterMixin(django_filters.FilterSet):
         lookup_expr="lte",
         label=_("Date before"),
     )
-
-    image = django_filters.BooleanFilter(
-        method="filter_has_image",
-        label=_("Has image"),
-    )
-
-    def filter_has_image(self, queryset, name, value):
-        """Narrow to samples that do, or do not, carry an image.
-
-        Args:
-            queryset: The queryset to filter.
-            name: The filter name (unused).
-            value: True for samples with an image, False for those without, ``None`` for all.
-
-        Returns:
-            The filtered queryset.
-        """
-        # An unset `FileField` is stored as "" even where NULL is allowed, so `isnull` alone
-        # never matches it. Both count as "no image".
-        if value is None:
-            return queryset
-        no_image = Q(image="") | Q(image__isnull=True)
-        return queryset.exclude(no_image) if value else queryset.filter(no_image)
 
     class Meta:
         fields = ["status", "dataset", "polymorphic_ctype"]

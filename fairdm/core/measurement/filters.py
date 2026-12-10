@@ -14,7 +14,6 @@ from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import RecordTypeFilter
 from fairdm.core.measurement.models import Measurement
 
-
 #: The fields every measurement search matches. A registered type's own search fields are added
 #: to them.
 SEARCH_FIELDS = ["name", "uuid"]
