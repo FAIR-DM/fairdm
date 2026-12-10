@@ -233,6 +233,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named">The message names fairdm.E702, or says no bucket is named</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">The message says “FairDM configuration is invalid” and names fairdm.E400</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-an-addon-and-says-its-setup-module-could-not-be-found-or-raised-an-error">The message names an addon and says its setup module could not be found or raised an error</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-to-do-next">What to do next</a></li>
@@ -302,6 +303,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A person holds the email address of a development account, and those accounts share a published password.</p>
 <p>Delete the accounts the message names. Only a superuser can delete a person. If the portal really is a development portal, set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> instead.</p>
 </section>
+<section id="the-message-names-fairdm-e702-or-says-no-bucket-is-named">
+<h2>The message names fairdm.E702, or says no bucket is named<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E702, or says no bucket is named" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named" title="Link to this heading">¶</a></h2>
+<p>A production portal keeps its uploaded files and its backups in S3, and no bucket is set for them.</p>
+<p>Set the bucket and its keys. For a provider other than AWS, set its address in <code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code> too.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">S3_BUCKET_NAME</span><span class="o">=</span>my-portal-files
+<span class="nv">S3_ACCESS_KEY_ID</span><span class="o">=</span>&lt;access<span class="w"> </span>key&gt;
+<span class="nv">S3_SECRET_ACCESS_KEY</span><span class="o">=</span>&lt;secret<span class="w"> </span>key&gt;
+</pre></div>
+</div>
+<p>A portal that kept its files on the server’s disk until now copies them into the bucket first, as <a class="reference internal" href="../../developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">How to move a portal’s files and backups to S3</span></a> describes.</p>
+</section>
 <section id="the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">
 <h2>The message says “FairDM configuration is invalid” and names fairdm.E400<a class="headerlink" aria-label="Link to this heading: The message says “FairDM configuration is invalid” and names fairdm.E400" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> names a language code that <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include. This stops the portal in every environment, not only in production.</p>
@@ -347,6 +359,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named">The message names fairdm.E702, or says no bucket is named</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">The message says “FairDM configuration is invalid” and names fairdm.E400</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-an-addon-and-says-its-setup-module-could-not-be-found-or-raised-an-error">The message names an addon and says its setup module could not be found or raised an error</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-to-do-next">What to do next</a></li>

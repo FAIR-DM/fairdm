@@ -67,6 +67,10 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.check_backup_key_usable
     :summary:
     ```
+* - {py:obj}`check_s3_bucket_named <fairdm.conf.checks.check_s3_bucket_named>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_s3_bucket_named
+    :summary:
+    ```
 * - {py:obj}`check_backup_storage_is_remote <fairdm.conf.checks.check_backup_storage_is_remote>`
   - ```{autodoc2-docstring} fairdm.conf.checks.check_backup_storage_is_remote
     :summary:
@@ -141,6 +145,10 @@
     ```
 * - {py:obj}`MINIMUM_SECRET_KEY_LENGTH <fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH>`
   - ```{autodoc2-docstring} fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH
+    :summary:
+    ```
+* - {py:obj}`FILE_STORAGE_ALIASES <fairdm.conf.checks.FILE_STORAGE_ALIASES>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.FILE_STORAGE_ALIASES
     :summary:
     ```
 * - {py:obj}`BROWSER_ENFORCED_SECURE_COOKIE_PREFIXES <fairdm.conf.checks.BROWSER_ENFORCED_SECURE_COOKIE_PREFIXES>`
@@ -324,6 +332,23 @@ Bases: {py:obj}`django.core.checks.Tags`
 :canonical: fairdm.conf.checks.check_backup_key_usable
 
 ```{autodoc2-docstring} fairdm.conf.checks.check_backup_key_usable
+```
+````
+
+````{py:data} FILE_STORAGE_ALIASES
+:canonical: fairdm.conf.checks.FILE_STORAGE_ALIASES
+:value: >
+   ('default', 'dbbackup')
+
+```{autodoc2-docstring} fairdm.conf.checks.FILE_STORAGE_ALIASES
+```
+
+````
+
+````{py:function} check_s3_bucket_named(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_s3_bucket_named
+
+```{autodoc2-docstring} fairdm.conf.checks.check_s3_bucket_named
 ```
 ````
 

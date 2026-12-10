@@ -14,15 +14,15 @@
 :maxdepth: 1
 
 fairdm.api.settings
-fairdm.api.throttling
+fairdm.api.viewsets
 fairdm.api.schema
-fairdm.api.checks
-fairdm.api.urls
 fairdm.api.pagination
 fairdm.api.router
-fairdm.api.apps
-fairdm.api.permissions
+fairdm.api.urls
 fairdm.api.serializers
+fairdm.api.permissions
 fairdm.api.filters
-fairdm.api.viewsets
+fairdm.api.throttling
+fairdm.api.apps
+fairdm.api.checks
 ```

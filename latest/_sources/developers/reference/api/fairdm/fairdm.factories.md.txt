@@ -15,6 +15,6 @@
 
 fairdm.factories.core
 fairdm.factories.utils
-fairdm.factories.onboarding
 fairdm.factories.contributors
+fairdm.factories.onboarding
 ```

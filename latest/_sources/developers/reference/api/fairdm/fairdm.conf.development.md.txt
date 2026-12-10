@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.conf.development.env
     :summary:
     ```
+* - {py:obj}`BASE_DIR <fairdm.conf.development.BASE_DIR>`
+  - ```{autodoc2-docstring} fairdm.conf.development.BASE_DIR
+    :summary:
+    ```
 * - {py:obj}`INSTALLED_APPS <fairdm.conf.development.INSTALLED_APPS>`
   - ```{autodoc2-docstring} fairdm.conf.development.INSTALLED_APPS
     :summary:
@@ -105,6 +109,16 @@
    None
 
 ```{autodoc2-docstring} fairdm.conf.development.env
+```
+
+````
+
+````{py:data} BASE_DIR
+:canonical: fairdm.conf.development.BASE_DIR
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.development.BASE_DIR
 ```
 
 ````

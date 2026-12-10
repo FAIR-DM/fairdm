@@ -57,10 +57,9 @@ A community's portal may hold the only structured copy of decades of its data, s
 part of the framework, not left for each portal to add. A portal backs up its database and its
 uploaded files every week without any configuration, keeps the four most recent backups of each
 by default, and removes older ones. The schedule and the number kept can be changed in the
-administration interface and the settings. Backups can be written to a volume on the server or to
-S3-compatible object storage, in a bucket of their own, kept apart from the portal's files. A
-production portal that keeps its backups only on its own disk is warned, since a backup on the
-same machine is lost with it.
+administration interface and the settings. A production portal keeps its uploaded files and its
+backups in S3-compatible object storage rather than on its own disk, either at a commercial
+provider or in a store the group runs itself.
 
 Every backup is encrypted. A production portal refuses to start without an encryption key, and
 it holds only the public half of that key. The private key, which is needed to read a backup,

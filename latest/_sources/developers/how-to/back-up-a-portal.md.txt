@@ -16,11 +16,9 @@ Migrating the portal creates two periodic tasks. You see them in the admin under
 | Back up the database (`fairdm.backups.tasks.backup_database`) | Writes a dump of the database in PostgreSQL's custom format |
 | Back up the media (`fairdm.backups.tasks.backup_media`) | Writes a compressed archive of the media files |
 
-Each runs on Sunday at 03:00 in the portal's [`TIME_ZONE`](../reference/settings.md#time_zone). With media on the local disk, the backups go to the directory in [`BACKUP_DIR`](../reference/settings.md#backup_dir), `/var/lib/fairdm/backups` in the container images. With media on S3, they go to the media bucket under `backups/`, or to the bucket in [`BACKUP_S3_BUCKET_NAME`](../reference/settings.md#backup_s3_bucket_name) when you set it. Set it to a bucket of its own: a backup kept in the media bucket is lost with that bucket. After each backup the oldest beyond [`BACKUP_KEEP`](../reference/settings.md#backup_keep) are removed, four of each kind by default.
+Each runs on Sunday at 03:00 in the portal's [`TIME_ZONE`](../reference/settings.md#time_zone). In production the backups go to the media bucket, [`S3_BUCKET_NAME`](../reference/settings.md#s3_bucket_name), under `backups/`, or to the bucket in [`BACKUP_S3_BUCKET_NAME`](../reference/settings.md#backup_s3_bucket_name) when you set it. In development they go to the directory in [`BACKUP_DIR`](../reference/settings.md#backup_dir). After each backup the oldest beyond [`BACKUP_KEEP`](../reference/settings.md#backup_keep) are removed, four of each kind by default.
 
-```{warning}
-Mount a volume at the backup directory. Without one, the backups are lost when the container is replaced. A production portal that keeps backups on its local disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk).
-```
+A production portal whose own settings point `STORAGES["dbbackup"]` at its local disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server.
 
 When the media and the backups share a bucket, the media archive leaves out everything under `backups/`, so a backup never contains the earlier ones. A worker builds the media archive on its local disk before it uploads it, so it needs free disk of about twice the size of the media.
 

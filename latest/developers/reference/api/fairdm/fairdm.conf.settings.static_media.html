@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="developers/reference/api/fairdm/fairdm.conf.settings.static_media.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Static and media file settings: WhiteNoise, storages and thumbnails. Owns static serving via WhiteNoise, with hashed file names, and media storage. Media storage is the local filesystem, switching ..." />
-<meta name="description" content="Static and media file settings: WhiteNoise, storages and thumbnails. Owns static serving via WhiteNoise, with hashed file names, and media storage. Media storage is the local filesystem, switching ..." />
+<meta property="og:description" content="Static and media file settings: WhiteNoise, storages and thumbnails. Owns static serving via WhiteNoise, with hashed file names, and file storage. A production portal keeps uploaded media and backu..." />
+<meta name="description" content="Static and media file settings: WhiteNoise, storages and thumbnails. Owns static serving via WhiteNoise, with hashed file names, and file storage. A production portal keeps uploaded media and backu..." />
 
     <title>fairdm.conf.settings.static_media &#8212; fairdm 0.9.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.conf.settings.database" href="fairdm.conf.settings.database.html" />
-    <link rel="prev" title="fairdm.conf.settings" href="fairdm.conf.settings.html" /> 
+    <link rel="next" title="fairdm.conf.settings.security" href="fairdm.conf.settings.security.html" />
+    <link rel="prev" title="fairdm.conf.settings.cache" href="fairdm.conf.settings.cache.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -215,6 +215,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/link-to-a-legal-document.html">How to link to a legal document</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/load-development-data-for-the-overview-pages.html">How to load development data for the overview pages</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/loop-over-the-registered-types.html">How to loop over the registered types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/move-a-portals-files-and-backups-to-s3.html">How to move a portal’s files and backups to S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/narrow-a-record-field-by-another-field.html">How to narrow a record field by another field</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/override-a-fairdm-setting.html">How to override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../how-to/place-an-organization-on-a-map.html">How to place an organization on a map</a></li>
@@ -283,27 +284,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../registry.html">The registry</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -357,7 +358,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.env"><code class="docutils literal notranslate"><span class="pre">env</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.BASE_DIR"><code class="docutils literal notranslate"><span class="pre">BASE_DIR</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.SITE_DOMAIN"><code class="docutils literal notranslate"><span class="pre">SITE_DOMAIN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATIC_ROOT"><code class="docutils literal notranslate"><span class="pre">STATIC_ROOT</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATIC_URL"><code class="docutils literal notranslate"><span class="pre">STATIC_URL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATICFILES_FINDERS"><code class="docutils literal notranslate"><span class="pre">STATICFILES_FINDERS</span></code></a></li>
@@ -369,6 +369,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY"><code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME"><code class="docutils literal notranslate"><span class="pre">AWS_STORAGE_BUCKET_NAME</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_REGION_NAME"><code class="docutils literal notranslate"><span class="pre">AWS_S3_REGION_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL"><code class="docutils literal notranslate"><span class="pre">AWS_S3_ENDPOINT_URL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE"><code class="docutils literal notranslate"><span class="pre">DATA_UPLOAD_MAX_MEMORY_SIZE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.THUMBNAIL_CACHE_DIMENSIONS"><code class="docutils literal notranslate"><span class="pre">THUMBNAIL_CACHE_DIMENSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.THUMBNAIL_SUBDIR"><code class="docutils literal notranslate"><span class="pre">THUMBNAIL_SUBDIR</span></code></a></li>
@@ -387,13 +388,13 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="module-fairdm.conf.settings.static_media">
 <span id="fairdm-conf-settings-static-media"></span><h1><a class="reference internal" href="#module-fairdm.conf.settings.static_media" title="fairdm.conf.settings.static_media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.static_media</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.conf.settings.static_media" href="#module-fairdm.conf.settings.static_media" title="Link to this heading">¶</a></h1>
 <p>Static and media file settings: WhiteNoise, storages and thumbnails.</p>
-<p>Owns static serving via WhiteNoise, with hashed file names, and media storage.
-Media storage is the local filesystem, switching to S3 when <code class="docutils literal notranslate"><span class="pre">S3_ACCESS_KEY_ID</span></code>,
-<code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code> and <code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code> are all present. Static files stay
-with WhiteNoise either way. Backups follow the media: the local backup directory, or
-the media bucket under <code class="docutils literal notranslate"><span class="pre">backups</span></code> (<code class="docutils literal notranslate"><span class="pre">BACKUP_S3_BUCKET_NAME</span></code> names another
-bucket). A portal supplies thumbnail aliases beyond the four core content types, and
-any STORAGES entry it wants to add.</p>
+<p>Owns static serving via WhiteNoise, with hashed file names, and file storage. A
+production portal keeps uploaded media and backups in one S3 bucket, the backups under
+<code class="docutils literal notranslate"><span class="pre">backups</span></code>, configured by the <code class="docutils literal notranslate"><span class="pre">S3_*</span></code> variables. <code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code> points them at a
+provider other than AWS, and <code class="docutils literal notranslate"><span class="pre">BACKUP_S3_BUCKET_NAME</span></code> names another bucket for the
+backups. Development keeps both on the local disk (<code class="docutils literal notranslate"><span class="pre">conf/development.py</span></code>). A portal
+supplies thumbnail aliases beyond the four core content types, and any STORAGES entry
+it wants to add or replace.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="data">
@@ -409,40 +410,40 @@ any STORAGES entry it wants to add.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.SITE_DOMAIN" title="fairdm.conf.settings.static_media.SITE_DOMAIN"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SITE_DOMAIN</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.logger" title="fairdm.conf.settings.static_media.logger"><code class="xref py py-obj docutils literal notranslate"><span class="pre">logger</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATIC_ROOT" title="fairdm.conf.settings.static_media.STATIC_ROOT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATIC_ROOT</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATIC_ROOT" title="fairdm.conf.settings.static_media.STATIC_ROOT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATIC_ROOT</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATIC_URL" title="fairdm.conf.settings.static_media.STATIC_URL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATIC_URL</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATIC_URL" title="fairdm.conf.settings.static_media.STATIC_URL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATIC_URL</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATICFILES_FINDERS" title="fairdm.conf.settings.static_media.STATICFILES_FINDERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATICFILES_FINDERS</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STATICFILES_FINDERS" title="fairdm.conf.settings.static_media.STATICFILES_FINDERS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STATICFILES_FINDERS</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.MEDIA_ROOT" title="fairdm.conf.settings.static_media.MEDIA_ROOT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MEDIA_ROOT</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.MEDIA_ROOT" title="fairdm.conf.settings.static_media.MEDIA_ROOT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MEDIA_ROOT</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.MEDIA_URL" title="fairdm.conf.settings.static_media.MEDIA_URL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.MEDIA_URL" title="fairdm.conf.settings.static_media.MEDIA_URL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.WHITENOISE_MANIFEST_STRICT" title="fairdm.conf.settings.static_media.WHITENOISE_MANIFEST_STRICT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WHITENOISE_MANIFEST_STRICT</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.WHITENOISE_MANIFEST_STRICT" title="fairdm.conf.settings.static_media.WHITENOISE_MANIFEST_STRICT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WHITENOISE_MANIFEST_STRICT</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STORAGES" title="fairdm.conf.settings.static_media.STORAGES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STORAGES</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.STORAGES" title="fairdm.conf.settings.static_media.STORAGES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STORAGES</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_ACCESS_KEY_ID" title="fairdm.conf.settings.static_media.AWS_ACCESS_KEY_ID"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_ACCESS_KEY_ID" title="fairdm.conf.settings.static_media.AWS_ACCESS_KEY_ID"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY" title="fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY" title="fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME" title="fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_STORAGE_BUCKET_NAME</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME" title="fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_STORAGE_BUCKET_NAME</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_REGION_NAME" title="fairdm.conf.settings.static_media.AWS_S3_REGION_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_S3_REGION_NAME</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_REGION_NAME" title="fairdm.conf.settings.static_media.AWS_S3_REGION_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_S3_REGION_NAME</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL" title="fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AWS_S3_ENDPOINT_URL</span></code></a></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE" title="fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DATA_UPLOAD_MAX_MEMORY_SIZE</span></code></a></p></td>
@@ -488,12 +489,6 @@ any STORAGES entry it wants to add.</p>
 <dt class="sig sig-object py" id="fairdm.conf.settings.static_media.SITE_DOMAIN">
 <span class="sig-name descname"><span class="pre">SITE_DOMAIN</span></span><a class="headerlink" aria-label="Link to this definition: SITE_DOMAIN" href="#fairdm.conf.settings.static_media.SITE_DOMAIN" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.conf.settings.static_media.logger">
-<span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" aria-label="Link to this definition: logger" href="#fairdm.conf.settings.static_media.logger" title="Link to this definition">¶</a></dt>
-<dd><p>‘getLogger(…)’</p>
 </dd></dl>
 
 <dl class="py data">
@@ -563,6 +558,12 @@ any STORAGES entry it wants to add.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL">
+<span class="sig-name descname"><span class="pre">AWS_S3_ENDPOINT_URL</span></span><a class="headerlink" aria-label="Link to this definition: AWS_S3_ENDPOINT_URL" href="#fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE">
 <span class="sig-name descname"><span class="pre">DATA_UPLOAD_MAX_MEMORY_SIZE</span></span><a class="headerlink" aria-label="Link to this definition: DATA_UPLOAD_MAX_MEMORY_SIZE" href="#fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
@@ -611,12 +612,12 @@ any STORAGES entry it wants to add.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.conf.settings.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.conf.settings.cache.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.cache</span></code></span></span>
               </a>
-              <a href="fairdm.conf.settings.database.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.database</span></code></span></span>
+              <a href="fairdm.conf.settings.security.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.security</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -634,7 +635,6 @@ any STORAGES entry it wants to add.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.env"><code class="docutils literal notranslate"><span class="pre">env</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.BASE_DIR"><code class="docutils literal notranslate"><span class="pre">BASE_DIR</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.SITE_DOMAIN"><code class="docutils literal notranslate"><span class="pre">SITE_DOMAIN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATIC_ROOT"><code class="docutils literal notranslate"><span class="pre">STATIC_ROOT</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATIC_URL"><code class="docutils literal notranslate"><span class="pre">STATIC_URL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.STATICFILES_FINDERS"><code class="docutils literal notranslate"><span class="pre">STATICFILES_FINDERS</span></code></a></li>
@@ -646,6 +646,7 @@ any STORAGES entry it wants to add.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_SECRET_ACCESS_KEY"><code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_STORAGE_BUCKET_NAME"><code class="docutils literal notranslate"><span class="pre">AWS_STORAGE_BUCKET_NAME</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_REGION_NAME"><code class="docutils literal notranslate"><span class="pre">AWS_S3_REGION_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL"><code class="docutils literal notranslate"><span class="pre">AWS_S3_ENDPOINT_URL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE"><code class="docutils literal notranslate"><span class="pre">DATA_UPLOAD_MAX_MEMORY_SIZE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.THUMBNAIL_CACHE_DIMENSIONS"><code class="docutils literal notranslate"><span class="pre">THUMBNAIL_CACHE_DIMENSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.static_media.THUMBNAIL_SUBDIR"><code class="docutils literal notranslate"><span class="pre">THUMBNAIL_SUBDIR</span></code></a></li>

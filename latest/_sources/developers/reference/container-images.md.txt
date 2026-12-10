@@ -42,7 +42,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 | `DJANGO_ENV` | `production` in the runtime image, `development` in the development image | See [DJANGO_ENV](settings.md#django_env) |
 | `DJANGO_SETTINGS_MODULE` | `config.settings` | Set another value in a portal whose settings module is elsewhere |
 | `PORT` | `8000` | gunicorn listens on `0.0.0.0:$PORT` |
-| `BACKUP_DIR` | `/var/lib/fairdm/backups` | Where a portal with local media writes its backups. Mount a volume here. See [BACKUP_DIR](settings.md#backup_dir) |
+| `BACKUP_DIR` | `/var/lib/fairdm/backups` | Where the development image writes its backups. A production portal writes them to the S3 bucket. See [BACKUP_DIR](settings.md#backup_dir) |
 | `UV_PROJECT_ENVIRONMENT` | `/opt/venv` | Keeps the environment outside `/app`, so a source tree mounted at `/app` never hides it |
 | `UV_LINK_MODE` | `copy` | |
 | `UV_PYTHON_DOWNLOADS` | `never` | uv uses the image's Python |
@@ -71,6 +71,10 @@ The `web` command starts the portal on the production baseline, so [the producti
 | [`POSTGRES_HOST`](settings.md#postgres_host), [`POSTGRES_DB`](settings.md#postgres_db), [`POSTGRES_USER`](settings.md#postgres_user), [`POSTGRES_PASSWORD`](settings.md#postgres_password) | Yes, or `DATABASE_URL` | [`POSTGRES_PORT`](settings.md#postgres_port) defaults to `5432` |
 | [`DATABASE_URL`](settings.md#database_url) | Yes, or the `POSTGRES_*` variables | |
 | [`REDIS_URL`](settings.md#redis_url) | Yes | The cache and the Celery broker |
+| [`BACKUP_PUBLIC_KEY`](settings.md#backup_public_key) | Yes | The public key backups are encrypted to |
+| [`S3_BUCKET_NAME`](settings.md#s3_bucket_name) | Yes | The bucket that holds uploaded files and backups |
+| [`S3_ACCESS_KEY_ID`](settings.md#s3_access_key_id), [`S3_SECRET_ACCESS_KEY`](settings.md#s3_secret_access_key) | Yes, unless the server supplies credentials another way | The key the portal reads and writes the bucket with |
+| [`S3_ENDPOINT_URL`](settings.md#s3_endpoint_url) | For a provider other than AWS | The address of the provider's S3 service |
 
 ## Commands
 

@@ -67,6 +67,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [How to link to a legal document](how-to/link-to-a-legal-document.md)
 - [How to load development data for the overview pages](how-to/load-development-data-for-the-overview-pages.md)
 - [How to loop over the registered types](how-to/loop-over-the-registered-types.md)
+- [How to move a portal's files and backups to S3](how-to/move-a-portals-files-and-backups-to-s3.md)
 - [How to narrow a record field by another field](how-to/narrow-a-record-field-by-another-field.md)
 - [How to override a FairDM setting](how-to/override-a-fairdm-setting.md)
 - [How to place an organization on a map](how-to/place-an-organization-on-a-map.md)
@@ -213,6 +214,7 @@ how-to/import-people-from-orcid
 how-to/link-to-a-legal-document
 how-to/load-development-data-for-the-overview-pages
 how-to/loop-over-the-registered-types
+how-to/move-a-portals-files-and-backups-to-s3
 how-to/narrow-a-record-field-by-another-field
 how-to/override-a-fairdm-setting
 how-to/place-an-organization-on-a-map

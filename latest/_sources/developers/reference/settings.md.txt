@@ -541,8 +541,15 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 - **Type**: `str`
 - **Default**: `""`, from `S3_ACCESS_KEY_ID`
-- **What it does**: The access key for S3 media storage.
+- **What it does**: The access key for the S3 bucket that holds the media and the backups.
 - **Accepts**: An access key. Set `S3_ACCESS_KEY_ID`.
+
+### `AWS_S3_ENDPOINT_URL`
+
+- **Type**: `str` or `None`
+- **Default**: `None`, from `S3_ENDPOINT_URL`, which uses AWS
+- **What it does**: The address of the S3-compatible service that holds the bucket.
+- **Accepts**: An address such as `"https://s3.example.org"`. Set `S3_ENDPOINT_URL`.
 
 ### `AWS_S3_REGION_NAME`
 
@@ -555,14 +562,14 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 - **Type**: `str`
 - **Default**: `""`, from `S3_SECRET_ACCESS_KEY`
-- **What it does**: The secret key for S3 media storage.
+- **What it does**: The secret key for the S3 bucket that holds the media and the backups.
 - **Accepts**: A secret key. Set `S3_SECRET_ACCESS_KEY` and keep it out of the repository.
 
 ### `AWS_STORAGE_BUCKET_NAME`
 
 - **Type**: `str`
 - **Default**: `""`, from `S3_BUCKET_NAME`
-- **What it does**: The S3 bucket that holds the media files.
+- **What it does**: The S3 bucket that holds the media files, and the backups under `backups/` unless [`BACKUP_S3_BUCKET_NAME`](#backup_s3_bucket_name) names another.
 - **Accepts**: A bucket name.
 
 ### `DATA_UPLOAD_MAX_MEMORY_SIZE`
@@ -576,14 +583,14 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 - **Type**: `str`
 - **Default**: `str(BASE_DIR / "media")`
-- **What it does**: The directory uploaded files are written to when media storage is the local file system. A production portal serves static files itself but not `MEDIA_URL`, so serve this directory from the proxy or use S3 storage.
+- **What it does**: The directory uploaded files are written to in development. A production portal keeps them in S3, as [`STORAGES`](#storages) describes.
 - **Accepts**: An absolute directory path.
 
 ### `MEDIA_URL`
 
 - **Type**: `str`
 - **Default**: `"/media/"`
-- **What it does**: The address that media files are served from. FairDM serves it only when `DEBUG` is on.
+- **What it does**: The address that media files are served from in development, where FairDM serves it with `DEBUG` on. In production each file's address points at the S3 bucket.
 - **Accepts**: A path that ends in a slash, or a full address.
 
 ### `STATIC_ROOT`
@@ -617,9 +624,9 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 ### `STORAGES`
 
 - **Type**: `dict`
-- **Default**: Production: `default` is `FileSystemStorage` at `BASE_DIR / "media"`, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`, which S3 does not change. When `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `S3_BUCKET_NAME` are all set, `default` is `storages.backends.s3boto3.S3Boto3Storage`. Development: Django's plain file storage for both, and no S3. `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. When the three `S3_*` variables are set, `dbbackup` is `S3Boto3Storage` in the bucket `BACKUP_S3_BUCKET_NAME`, or in `S3_BUCKET_NAME` when that is empty, under the location `backups`.
+- **Default**: Production: `default` is `storages.backends.s3boto3.S3Boto3Storage` in the bucket `S3_BUCKET_NAME`, `dbbackup` is `S3Boto3Storage` in the same bucket under the location `backups`, or in `BACKUP_S3_BUCKET_NAME` when that is set, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`. Development: `default` and `staticfiles` are Django's plain file storage, and `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. Development uses no S3, whatever the `S3_*` variables say.
 - **What it does**: The storage for uploaded files (`default`), collected static files (`staticfiles`) and backups (`dbbackup`). In production, `collectstatic` writes each static file under a name that carries a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, with a compressed copy beside it, and `{% static %}` gives that name. A changed file gets a new address on every deploy, so browsers never keep a stale stylesheet or script, and WhiteNoise lets them cache each file for good. The names come from the manifest `collectstatic` writes, so `{% static %}` and `static()` must name a file that exists, and must not run as a module is imported. A path to a missing file stops the page with an error, and a `static()` call at import time stops `collectstatic`. A stylesheet whose `url()` points at a missing file stops `collectstatic` too. Development uses plain storage, so a test needs no collected files.
-- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where backups go by assigning `STORAGES["dbbackup"]`. The `BACKUP_DIR` container image variable sets the directory the container writes backups to; see [Container images](container-images.md). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk) for them.
+- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdm-e702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk) for them.
 
 ### `THUMBNAIL_ALIASES`
 
@@ -1482,7 +1489,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`, which keeps backups in `BASE_DIR / "backups"`. The [container images](container-images.md) set it to `/var/lib/fairdm/backups`.
-- **What it does**: The directory the local `dbbackup` storage in [`STORAGES`](#storages) writes backups to. It has no effect when the media is on S3, because the backups then go to a bucket.
+- **What it does**: The directory development writes backups to, through the `dbbackup` storage in [`STORAGES`](#storages). It has no effect in production, where backups go to the S3 bucket.
 - **Accepts**: A directory path the portal can write to.
 
 ### `BACKUP_KEEP`
@@ -1496,7 +1503,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`, which keeps backups in the media bucket, `S3_BUCKET_NAME`
-- **What it does**: The S3 bucket backups are written to, under the location `backups`. It applies only when the media is on S3. Set it to a bucket of its own: a backup kept in the media bucket is lost with that bucket. With a bucket of its own, the media archive is not affected by the backups, and the bucket can have its own access rules and lifecycle. It uses the same credentials as the media, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`.
+- **What it does**: The S3 bucket production backups are written to, under the location `backups`. Left empty, backups go to the media bucket under `backups/`, and the media archive leaves that location out. It uses the same credentials and endpoint as the media, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `S3_ENDPOINT_URL`.
 - **Accepts**: The name of a bucket the media credentials can read and write.
 
 ### `BACKUP_SERVER_NAME`
@@ -1699,15 +1706,22 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_ACCESS_KEY_ID`](#aws_access_key_id). Media storage moves to S3 when this, `S3_SECRET_ACCESS_KEY` and `S3_BUCKET_NAME` are all set.
+- **What it does**: Sets [`AWS_ACCESS_KEY_ID`](#aws_access_key_id), the access key a production portal reads and writes its bucket with. Leave it and `S3_SECRET_ACCESS_KEY` empty only when the server gives boto3 credentials another way, such as an instance role.
 - **Accepts**: An access key.
 
 ### `S3_BUCKET_NAME`
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name).
+- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdm-e702-a-file-storage-on-s3-names-no-bucket)).
 - **Accepts**: A bucket name.
+
+### `S3_ENDPOINT_URL`
+
+- **Type**: `str`
+- **Default**: `""`, which uses AWS
+- **What it does**: Sets [`AWS_S3_ENDPOINT_URL`](#aws_s3_endpoint_url), the address of an S3-compatible service other than AWS, such as a hosted provider or a store such as SeaweedFS run beside the portal. The address of each uploaded file starts with it, so visitors' browsers must be able to reach it.
+- **Accepts**: An address with its scheme, such as `"https://s3.example.org"`.
 
 ### `S3_REGION_NAME`
 
@@ -1720,7 +1734,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_SECRET_ACCESS_KEY`](#aws_secret_access_key).
+- **What it does**: Sets [`AWS_SECRET_ACCESS_KEY`](#aws_secret_access_key), the secret that goes with `S3_ACCESS_KEY_ID`.
 - **Accepts**: A secret key.
 
 ### `SENTRY_ENVIRONMENT`

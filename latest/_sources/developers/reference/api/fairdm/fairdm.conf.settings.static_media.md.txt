@@ -27,10 +27,6 @@
   - ```{autodoc2-docstring} fairdm.conf.settings.static_media.SITE_DOMAIN
     :summary:
     ```
-* - {py:obj}`logger <fairdm.conf.settings.static_media.logger>`
-  - ```{autodoc2-docstring} fairdm.conf.settings.static_media.logger
-    :summary:
-    ```
 * - {py:obj}`STATIC_ROOT <fairdm.conf.settings.static_media.STATIC_ROOT>`
   - ```{autodoc2-docstring} fairdm.conf.settings.static_media.STATIC_ROOT
     :summary:
@@ -73,6 +69,10 @@
     ```
 * - {py:obj}`AWS_S3_REGION_NAME <fairdm.conf.settings.static_media.AWS_S3_REGION_NAME>`
   - ```{autodoc2-docstring} fairdm.conf.settings.static_media.AWS_S3_REGION_NAME
+    :summary:
+    ```
+* - {py:obj}`AWS_S3_ENDPOINT_URL <fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL>`
+  - ```{autodoc2-docstring} fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL
     :summary:
     ```
 * - {py:obj}`DATA_UPLOAD_MAX_MEMORY_SIZE <fairdm.conf.settings.static_media.DATA_UPLOAD_MAX_MEMORY_SIZE>`
@@ -133,16 +133,6 @@
    None
 
 ```{autodoc2-docstring} fairdm.conf.settings.static_media.SITE_DOMAIN
-```
-
-````
-
-````{py:data} logger
-:canonical: fairdm.conf.settings.static_media.logger
-:value: >
-   'getLogger(...)'
-
-```{autodoc2-docstring} fairdm.conf.settings.static_media.logger
 ```
 
 ````
@@ -253,6 +243,16 @@
    'env(...)'
 
 ```{autodoc2-docstring} fairdm.conf.settings.static_media.AWS_S3_REGION_NAME
+```
+
+````
+
+````{py:data} AWS_S3_ENDPOINT_URL
+:canonical: fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.settings.static_media.AWS_S3_ENDPOINT_URL
 ```
 
 ````

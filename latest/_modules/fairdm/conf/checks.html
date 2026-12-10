@@ -837,6 +837,47 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<span class="c1">#: The storages FairDM configures for files: uploaded media and backups.</span>
+<span class="n">FILE_STORAGE_ALIASES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"dbbackup"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="check_s3_bucket_named">
+<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_s3_bucket_named">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">files</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_s3_bucket_named</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E702 when a file storage is on S3 and names no bucket."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.module_loading</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_string</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">storages.backends.s3</span><span class="w"> </span><span class="kn">import</span> <span class="n">S3Storage</span>
+
+    <span class="n">unnamed</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">alias</span> <span class="ow">in</span> <span class="n">FILE_STORAGE_ALIASES</span><span class="p">:</span>
+        <span class="n">storage</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">STORAGES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">alias</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">backend</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"BACKEND"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">backend</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">import_string</span><span class="p">(</span><span class="n">backend</span><span class="p">),</span> <span class="n">S3Storage</span><span class="p">)):</span>
+            <span class="k">continue</span>
+        <span class="c1"># An option given, even an empty one, replaces the setting in django-storages.</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"OPTIONS"</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">bucket</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">"bucket_name"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"AWS_STORAGE_BUCKET_NAME"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">bucket</span><span class="p">:</span>
+            <span class="n">unnamed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"STORAGES['</span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2">']"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">unnamed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">Error</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"No S3 bucket is named for </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unnamed</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+            <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">"Set S3_BUCKET_NAME, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY, and "</span>
+                <span class="s2">"S3_ENDPOINT_URL for a provider other than AWS. To keep files "</span>
+                <span class="s2">"elsewhere, assign STORAGES in the portal's settings."</span>
+            <span class="p">),</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E702"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span></div>
+
+
+
 <div class="viewcode-block" id="check_backup_storage_is_remote">
 <a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_storage_is_remote">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">)</span>
@@ -858,8 +899,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">CheckWarning</span><span class="p">(</span>
             <span class="s2">"Backups are written to the local disk, so they are lost with the server."</span><span class="p">,</span>
             <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
-                <span class="s2">"Put the media on S3 so backups go to the bucket, or point "</span>
-                <span class="s2">"STORAGES['dbbackup'] at storage that is off the server."</span>
+                <span class="s2">"Remove the portal's own STORAGES['dbbackup'] so backups go to the S3 "</span>
+                <span class="s2">"bucket, or point it at storage that is off the server."</span>
             <span class="p">),</span>
             <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.W700"</span><span class="p">,</span>
         <span class="p">)</span>

@@ -244,6 +244,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.W601: the number of proxies in front of the API is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
 </ul>
@@ -269,19 +270,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">caches</span></code></p></td>
 <td><p>The cache settings.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">security</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">files</span></code></p></td>
+<td><p>Where uploaded files and backups are stored.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">security</span></code></p></td>
 <td><p>Secrets, hosts, debug mode and cookies.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
 <td><p>The language settings.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">models</span></code></p></td>
 <td><p>The portal’s registered sample and measurement types.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
 <td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
 <td><p>A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting.</p></td>
 </tr>
 </tbody>
@@ -380,17 +384,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Yes</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></p></td>
 <td><p>Warning</p></td>
 <td><p>No</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></p></td>
 <td><p>Error</p></td>
 <td><p>No</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W601</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W601</span></code></p></td>
 <td><p>Warning</p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
@@ -607,13 +616,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Fix</strong>: Export the public key with <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code>, and set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to its text. Remove a private key from the environment. In a custom image, install <code class="docutils literal notranslate"><span class="pre">gnupg</span></code>.</p></li>
 </ul>
 </section>
+<section id="fairdm-e702-a-file-storage-on-s3-names-no-bucket">
+<h2>fairdm.E702: a file storage on S3 names no bucket<a class="headerlink" aria-label="Link to this heading: fairdm.E702: a file storage on S3 names no bucket" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The media storage (<code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;default&quot;]</span></code>) or the backup storage (<code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.</p></li>
+<li><p><strong>Fix</strong>: Set <a class="reference internal" href="../../developers/reference/settings.html#s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code></span></a>, <a class="reference internal" href="../../developers/reference/settings.html#s3-access-key-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_ACCESS_KEY_ID</span></code></span></a> and <a class="reference internal" href="../../developers/reference/settings.html#s3-secret-access-key"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code></span></a>, and <a class="reference internal" href="../../developers/reference/settings.html#s3-endpoint-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code></span></a> for a provider other than AWS. To keep the files somewhere else, assign <a class="reference internal" href="../../developers/reference/settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a> in the portal’s settings. A portal that kept its media on the server’s disk moves it with <a class="reference internal" href="../../developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">How to move a portal’s files and backups to S3</span></a>.</p></li>
+</ul>
+</section>
 <section id="fairdm-w700-backups-are-kept-on-the-local-disk">
 <h2>fairdm.W700: backups are kept on the local disk<a class="headerlink" aria-label="Link to this heading: fairdm.W700: backups are kept on the local disk" href="#fairdm-w700-backups-are-kept-on-the-local-disk" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Warning.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage in <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> is a <code class="docutils literal notranslate"><span class="pre">FileSystemStorage</span></code> and the portal runs in production. Backups on the server’s own disk are lost with the server. The check does not stop the portal starting, and <code class="docutils literal notranslate"><span class="pre">migrate</span></code> prints it.</p></li>
-<li><p><strong>Fix</strong>: Put the media on S3, so backups go to the bucket as well (see <a class="reference internal" href="../../developers/reference/settings.html#backup-s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BACKUP_S3_BUCKET_NAME</span></code></span></a>), or assign <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> to <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage in <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> is a <code class="docutils literal notranslate"><span class="pre">FileSystemStorage</span></code> and the portal runs in production. FairDM’s production settings put backups in the S3 bucket, so the warning comes from a portal whose own settings assign <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>. Backups on the server’s own disk are lost with the server. The check does not stop the portal starting, and <code class="docutils literal notranslate"><span class="pre">migrate</span></code> prints it.</p></li>
+<li><p><strong>Fix</strong>: Remove the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>, so backups go to the S3 bucket under <code class="docutils literal notranslate"><span class="pre">backups/</span></code>, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> to <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>.</p></li>
 </ul>
 </section>
 <section id="what-you-can-do-with-the-checks">
@@ -666,6 +684,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.W601: the number of proxies in front of the API is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
 </ul>
