@@ -354,8 +354,8 @@ that `search_fields` builds. The tab then changes four things:
 - Fifty rows are shown to a page.
 
 The filter set's choices are scoped as on the portal-wide listings, through
-`PublishedChoicesMixin`. `RecordsTab.get_filterset()` then changes two things on the filter set it
-builds:
+`PublishedChoicesMixin`. `RecordsTab.scope_filters()` then changes two things on each filter set as
+it is built, before its form is drawn:
 
 - On a dataset's own tab the `dataset` filter is removed, since every row is in that dataset.
 - The dataset and sample filters of a registered type search records through the autocomplete. On a
