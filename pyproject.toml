@@ -411,3 +411,8 @@ non-mirror-paths = [
     "tests/test_browser/",
     "tests/test_field_labels.py",
 ]
+
+[tool.forge.docs]
+# The settings modules are configuration, read into a portal's settings by fairdm.setup().
+# Each setting they define is documented in docs/developers/reference/settings.md.
+exempt-paths = ["fairdm/conf/settings/"]

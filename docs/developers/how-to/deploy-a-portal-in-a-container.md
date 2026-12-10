@@ -9,6 +9,7 @@ You need:
 - Docker.
 - A portal repository with a `pyproject.toml` and a `uv.lock` that lock FairDM among the dependencies.
 - A PostGIS database and a Redis server that the container can reach.
+- An S3 bucket the portal can read and write, at AWS or at another S3-compatible provider. A production portal keeps its uploaded files and its backups there, the backups under `backups/`, and does not start without it. A store such as SeaweedFS, run beside the portal, works too.
 - A reverse proxy or load balancer that ends TLS and sets the `X-Forwarded-Proto` header.
 
 ## Steps
@@ -58,17 +59,20 @@ You need:
    POSTGRES_PASSWORD=<database password>
    REDIS_URL=redis://<redis host>:6379/0
    BACKUP_PUBLIC_KEY=<the armoured public key on one line, with \n in place of each line break>
+   S3_BUCKET_NAME=<bucket name>
+   S3_ACCESS_KEY_ID=<access key>
+   S3_SECRET_ACCESS_KEY=<secret key>
+   S3_ENDPOINT_URL=<the provider's S3 address, left out for AWS>
    ```
 
    [Container images](../reference/container-images.md#variables-a-production-portal-needs) lists the variables the production checks require, and [Settings](../reference/settings.md#environment-variables) describes each one.
 
-   The portal refuses to start in production without `BACKUP_PUBLIC_KEY`. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line.
+   The portal refuses to start in production without `BACKUP_PUBLIC_KEY` or `S3_BUCKET_NAME`. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line.
 
-6. Start the portal, with a volume at the directory it writes backups to.
+6. Start the portal.
 
    ```bash
-   docker run --rm --publish 8000:8000 --env-file /etc/my-portal/portal.env \
-     --volume my-portal-backups:/var/lib/fairdm/backups my-portal
+   docker run --rm --publish 8000:8000 --env-file /etc/my-portal/portal.env my-portal
    ```
 
 7. Point your proxy at port 8000 of the container. The portal redirects plain HTTP to HTTPS and trusts `X-Forwarded-Proto` for the original scheme. A request that reaches the container without the header gets a redirect and not a page.
@@ -81,7 +85,7 @@ You need:
 
 ## Run the worker and the scheduler
 
-Backups run as scheduled tasks, so the portal needs a Celery worker and Celery beat, the process that sends the tasks on their schedule. Start both from the same image and environment file, with the same volume at the backup directory. Run one beat for each portal: a second beat sends every task twice.
+Backups run as scheduled tasks, so the portal needs a Celery worker and Celery beat, the process that sends the tasks on their schedule. Start both from the same image and environment file, so they write to the same bucket as the web container. Run one beat for each portal: a second beat sends every task twice.
 
 ```yaml
 services:
@@ -89,22 +93,13 @@ services:
     image: my-portal
     env_file: /etc/my-portal/portal.env
     command: worker --loglevel INFO
-    volumes:
-      - backups:/var/lib/fairdm/backups
   beat:
     image: my-portal
     env_file: /etc/my-portal/portal.env
     command: beat --loglevel INFO
-    volumes:
-      - backups:/var/lib/fairdm/backups
-
-volumes:
-  backups:
-    name: my-portal-backups
-    external: true
 ```
 
-The volume is the `my-portal-backups` volume of step 6, which Docker created when the web container started, so Compose uses it and does not create a second one. The web, worker and beat containers share it (add it to the web service too, as in step 6) so that `manage.py backup` run in any of them writes where the others look. With media on S3, backups go to the bucket and the volume holds nothing. A worker still builds the media archive on its own local disk before it uploads it, so give it free disk of about twice the size of the media. See [How to back up a portal](back-up-a-portal.md).
+A worker builds the media archive on its own local disk before it uploads it to the bucket, so give it free disk of about twice the size of the media. See [How to back up a portal](back-up-a-portal.md).
 
 ## The result
 
@@ -112,6 +107,6 @@ The container applies the database migrations, collects the static files and sta
 
 `check --deploy` exits with `0` when every check passes and `1` when it finds an error. It reports `fairdm.W601` until you tell the portal how many proxies stand in front of it. See [How to count API callers behind a proxy](count-api-callers-behind-a-proxy.md). Each check and its fix is in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
-The container serves static files but not `/media/`. Uploaded files are written to `/app/media` inside the container and are lost when it is replaced. Mount a volume at that path and have your proxy serve it, or set the `S3_*` variables to store media in S3. See [`STORAGES`](../reference/settings.md#storages).
+The container serves static files itself. Uploaded files and backups go to the bucket, so a replaced container loses neither, and the proxy serves nothing but the portal: each uploaded file's address points at the bucket, and the visitor's browser fetches it from there. With [`S3_ENDPOINT_URL`](../reference/settings.md#s3_endpoint_url) set, that address starts with the endpoint, so a store run beside the portal must be reachable from outside at the same address. To keep files anywhere else, assign [`STORAGES`](../reference/settings.md#storages) in the portal's settings. A portal that kept its files on a volume moves them with [How to move a portal's files and backups to S3](move-a-portals-files-and-backups-to-s3.md).
 
 To change the port, set `PORT`, as [Container images](../reference/container-images.md#environment-variables-the-entrypoint-reads) describes. To run work of your own before the server starts, see [How to add a start step to a container](add-a-start-step-to-a-container.md). To run a background worker, see [How to run a background worker in a container](run-a-background-worker-in-a-container.md). Why the images have a version of their own is in [How the container images are versioned](../explanation/how-the-container-images-are-versioned.md).

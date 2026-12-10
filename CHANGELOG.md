@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking for upgrades: a production portal keeps its uploaded files and its backups on S3, and
+  refuses to start without a bucket.** The production settings no longer fall back to the local
+  disk: `STORAGES["default"]` and `STORAGES["dbbackup"]` are S3 storages whatever the `S3_*`
+  variables hold, and a production portal with no `S3_BUCKET_NAME` stops at start-up with the new
+  `fairdm.E702`. Backups go to the media bucket under `backups/`, or to `BACKUP_S3_BUCKET_NAME`
+  when it is set. A portal that kept its files on a volume copies them into the bucket and sets the
+  `S3_*` variables; the database does not change. See
+  [How to move a portal's files and backups to S3](docs/developers/how-to/move-a-portals-files-and-backups-to-s3.md).
+  A portal that needs other storage assigns `STORAGES` in its own settings. `fairdm.W700` now only
+  reports a portal whose own settings keep production backups on the local disk. Development keeps
+  media and backups on the local disk. See
+  [How to deploy a portal in a container](docs/developers/how-to/deploy-a-portal-in-a-container.md)
+  and [ADR 0053](docs/adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.md).
 - **FairDM requires django-mvp 0.48, django-mvp-tables 0.2, django-mvp-accounts 0.6, django-mvp-charts 0.3.7, django-mvp-community 0.1.10, django-mvp-compliance 0.6.5 and django-literature 0.4.4.** Update them together. django-mvp-accounts 0.6 keeps the `api` extra.
 - **The Samples and Measurements tables fill the page under the app header.** The record tabs of a dataset, project, person and organization, and the portal's sample and measurement listings, draw the table edge to edge on a white ground, with no card around it. A template of your own that extends `collections/listing.html` or `record_lists/records.html` overrides the blocks of `table_view_fill.html`.
 - **A row of tabs, one for each type, replaces the type menu above a listing.** Every registered sample type, or measurement type, has a tab with its number of records in a badge, and the tab of the type shown is marked. Choosing one swaps the page in place. A type that holds no records has a tab too, with a count of 0, and its table says "No <type> here yet". A record's Samples and Measurements tabs always answer 200 for a registered type, so a project's or contributor's tab no longer answers 404 for a type only a private dataset holds. There is no title bar: the export menu, and on a dataset's tab the Import button for a person who may import, sit in the toolbar. The `<c-list.type-heading>` component is removed, and so is FairDM's own `<c-tabs>` component. Use django-mvp's `<c-tabs>`, and `<c-list.type-tabs>` for a row of type tabs.
@@ -26,11 +39,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **django-mvp no longer draws a dock, so FairDM draws its own.** `MobileFooterMenu`, `DockMenu`, the `"dock"` renderer, `layout.dock` and `<c-mvp.dock.item>` are removed from django-mvp. FairDM's `base.html` fills `{% block app.dock %}` with `<c-app.dock />`, and the dock's items are `<c-app.dock-item>`, which takes the same `section`, `active`, `current-icon` and `toggle` attributes `<c-mvp.dock.item>` took. A portal that overrides `cotton/app/dock.html` should use it, or daisy-cotton's `<c-dock.item>`. `layout.navbar.mobile.sidebar_toggle` is `False`, because the dock carries the sidebar's button.
 - Update django-flex-menus to 0.4.7 and fairdm-docs to 7ede0db.
 
+### Added
+
+- **`S3_ENDPOINT_URL` points file storage at an S3-compatible provider other than AWS.** It sets
+  `AWS_S3_ENDPOINT_URL`, so a hosted provider or a store such as SeaweedFS run beside the portal
+  holds the media and the backups. See [Settings](docs/developers/reference/settings.md#s3_endpoint_url).
+
+### Fixed
+
+- **Development writes backups to the directory in `BACKUP_DIR`.** The development settings
+  replaced `STORAGES` without a `dbbackup` storage, so backups were written into the media
+  directory. They now go to `BACKUP_DIR`, or to `backups/` beside the project when that is empty.
+
 ### Removed
 
 - **The "Has image" filter of the sample tables.** `SampleFilterMixin` no longer declares `image`, so a request with `?image=true` no longer narrows a sample list, and a portal's filter set that named `image` in its fields must drop it.
 - **FairDM's `<c-tabs>` and `<c-tabs.tab>` components, `<c-list.type-heading>` and `SampleColumn`.**
-
 
 ## [v0.9.0] - 2026-12-04
 

@@ -10,6 +10,7 @@ Every check carries the tags shown in its entry. You pass a tag to `manage.py ch
 |---|---|
 | `database` | The database settings. |
 | `caches` | The cache settings. |
+| `files` | Where uploaded files and backups are stored. |
 | `security` | Secrets, hosts, debug mode and cookies. |
 | `translation` | The language settings. |
 | `models` | The portal's registered sample and measurement types. |
@@ -38,6 +39,7 @@ A check registered as a deployment check runs only when you pass `--deploy`. A c
 | `fairdm.E501` | Error | Yes | No |
 | `fairdm.E700` | Error | Yes | No |
 | `fairdm.E701` | Error | Yes | No |
+| `fairdm.E702` | Error | Yes | No |
 | `fairdm.W700` | Warning | No | Yes |
 | `fairdm.E600` | Error | No | Yes |
 | `fairdm.W601` | Warning | No | No |
@@ -211,12 +213,19 @@ REST_FRAMEWORK["NUM_PROXIES"] = 1
 - **Reports**: One of these. `BACKUP_PUBLIC_KEY` is not an armoured public key. The key cannot encrypt, as with a key that only signs. The value holds a private key, which the portal refuses so that it never holds the key that decrypts its backups. Or `gpg` is not installed, as in a custom image without `gnupg`.
 - **Fix**: Export the public key with `gpg --armor --export`, and set `BACKUP_PUBLIC_KEY` to its text. Remove a private key from the environment. In a custom image, install `gnupg`.
 
+## fairdm.E702: a file storage on S3 names no bucket
+
+- **Severity**: Error.
+- **Tags**: `files`, `deploy`, `production_critical`.
+- **Reports**: The media storage (`STORAGES["default"]`) or the backup storage (`STORAGES["dbbackup"]`) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.
+- **Fix**: Set [`S3_BUCKET_NAME`](../../developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../developers/how-to/move-a-portals-files-and-backups-to-s3.md).
+
 ## fairdm.W700: backups are kept on the local disk
 
 - **Severity**: Warning.
 - **Tags**: `security`.
-- **Reports**: The `dbbackup` storage in `STORAGES` is a `FileSystemStorage` and the portal runs in production. Backups on the server's own disk are lost with the server. The check does not stop the portal starting, and `migrate` prints it.
-- **Fix**: Put the media on S3, so backups go to the bucket as well (see [`BACKUP_S3_BUCKET_NAME`](../../developers/reference/settings.md#backup_s3_bucket_name)), or assign `STORAGES["dbbackup"]` a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add `fairdm.W700` to `SILENCED_SYSTEM_CHECKS`.
+- **Reports**: The `dbbackup` storage in `STORAGES` is a `FileSystemStorage` and the portal runs in production. FairDM's production settings put backups in the S3 bucket, so the warning comes from a portal whose own settings assign `STORAGES["dbbackup"]`. Backups on the server's own disk are lost with the server. The check does not stop the portal starting, and `migrate` prints it.
+- **Fix**: Remove the portal's own `STORAGES["dbbackup"]`, so backups go to the S3 bucket under `backups/`, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add `fairdm.W700` to `SILENCED_SYSTEM_CHECKS`.
 
 ## What you can do with the checks
 

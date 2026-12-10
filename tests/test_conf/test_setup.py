@@ -456,6 +456,7 @@ class TestBundledPortalBoots:
             "DATABASE_URL": "postgresql://portal:portal@localhost:5432/portal",
             "REDIS_URL": "redis://localhost:6379/0",
             "BACKUP_PUBLIC_KEY": BACKUP_PUBLIC_KEY,
+            "S3_BUCKET_NAME": "portal-files",
         }
         result = subprocess.run(
             [sys.executable, "-c", "import django; django.setup()"],

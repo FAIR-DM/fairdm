@@ -1103,3 +1103,89 @@ class TestBackupStorageCheck:
         )
 
         assert "fairdm.W700" not in [message.id for message in gate]
+
+
+class TestS3BucketCheck:
+    S3 = "storages.backends.s3boto3.S3Boto3Storage"
+    LOCAL = "django.core.files.storage.FileSystemStorage"
+
+    @pytest.fixture
+    def storages_in(self, settings):
+        """Return a function that sets the media and backup storages and the bucket."""
+
+        def configure(default, dbbackup, bucket=""):
+            settings.AWS_STORAGE_BUCKET_NAME = bucket
+            settings.STORAGES = {
+                **settings.STORAGES,
+                "default": default,
+                "dbbackup": dbbackup,
+            }
+
+        return configure
+
+    def test_s3_storage_with_no_bucket_reports_e702(self, storages_in):
+        from fairdm.conf.checks import check_s3_bucket_named
+
+        storages_in(
+            {"BACKEND": self.S3},
+            {"BACKEND": self.S3, "OPTIONS": {"bucket_name": "", "location": "backups"}},
+        )
+
+        messages = check_s3_bucket_named(app_configs=None)
+
+        assert [message.id for message in messages] == ["fairdm.E702"]
+        assert isinstance(messages[0], Error)
+
+    def test_s3_storage_with_the_bucket_named_reports_nothing(self, storages_in):
+        from fairdm.conf.checks import check_s3_bucket_named
+
+        storages_in(
+            {"BACKEND": self.S3},
+            {
+                "BACKEND": self.S3,
+                "OPTIONS": {"bucket_name": "my-bucket", "location": "backups"},
+            },
+            bucket="my-bucket",
+        )
+
+        assert check_s3_bucket_named(app_configs=None) == []
+
+    def test_an_empty_bucket_option_is_not_filled_from_the_bucket_setting(
+        self, storages_in
+    ):
+        from fairdm.conf.checks import check_s3_bucket_named
+
+        storages_in(
+            {"BACKEND": self.LOCAL},
+            {"BACKEND": self.S3, "OPTIONS": {"bucket_name": ""}},
+            bucket="my-bucket",
+        )
+
+        assert [m.id for m in check_s3_bucket_named(app_configs=None)] == [
+            "fairdm.E702"
+        ]
+
+    def test_storage_off_s3_reports_nothing(self, storages_in):
+        from fairdm.conf.checks import check_s3_bucket_named
+
+        storages_in({"BACKEND": self.LOCAL}, {"BACKEND": self.LOCAL})
+
+        assert check_s3_bucket_named(app_configs=None) == []
+
+    @override_settings(
+        DJANGO_ENV="production",
+        AWS_STORAGE_BUCKET_NAME="",
+        STORAGES={
+            "default": {"BACKEND": "storages.backends.s3boto3.S3Boto3Storage"},
+            "staticfiles": {
+                "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+            },
+        },
+    )
+    def test_a_production_boot_with_no_bucket_refuses_and_names_it(self):
+        from django.apps import apps
+
+        with pytest.raises(SystemCheckError) as exc_info:
+            apps.get_app_config("fairdm").ready()
+
+        assert "fairdm.E702" in str(exc_info.value)

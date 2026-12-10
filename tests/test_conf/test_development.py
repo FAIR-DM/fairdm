@@ -87,6 +87,39 @@ class TestDevelopmentCookieNames:
 
 
 LOCMEM = "django.core.cache.backends.locmem.LocMemCache"
+LOCAL_STORAGE = "django.core.files.storage.FileSystemStorage"
+
+
+class TestDevelopmentStorage:
+    def test_development_keeps_media_and_backups_on_the_local_disk_with_s3_configured(
+        self, isolated_env, settings_module, monkeypatch
+    ):
+        os.environ["DJANGO_ENV"] = "development"
+        os.environ["S3_ACCESS_KEY_ID"] = "access-key"
+        os.environ["S3_SECRET_ACCESS_KEY"] = "secret-key"
+        os.environ["S3_BUCKET_NAME"] = "my-bucket"
+        monkeypatch.setenv("BACKUP_DIR", "/var/lib/fairdm/backups")
+
+        module = settings_module()
+
+        assert module.STORAGES["default"]["BACKEND"] == LOCAL_STORAGE
+        assert module.STORAGES["dbbackup"] == {
+            "BACKEND": LOCAL_STORAGE,
+            "OPTIONS": {"location": "/var/lib/fairdm/backups"},
+        }
+
+    def test_backup_dir_defaults_to_a_directory_beside_the_project(
+        self, isolated_env, settings_module, monkeypatch
+    ):
+        os.environ["DJANGO_ENV"] = "development"
+        monkeypatch.delenv("BACKUP_DIR", raising=False)
+
+        module = settings_module()
+
+        location = module.STORAGES["dbbackup"]["OPTIONS"]["location"]
+        assert location == str(module.BASE_DIR / "backups")
+
+
 REDIS = "django_redis.cache.RedisCache"
 
 

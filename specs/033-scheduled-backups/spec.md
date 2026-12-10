@@ -84,10 +84,9 @@ putting it to him again. The longer reasoning is in [decisions.md](decisions.md)
 - Q: Is the warning about backups on the database's machine an error? → A: No, a warning. A group
   may copy its backup directory off the machine by other means, and it can silence the warning in
   the usual way.
-- Q: When media is in S3, are its backups stored in the same bucket? → A: By default, yes, under
-  a prefix of their own, so a portal that already stores media off the machine needs no new
-  credentials. A portal can name a different bucket for backups. The documentation recommends one,
-  since a backup kept in the bucket it protects is lost along with that bucket.
+- Q: Are a production portal's backups stored in the media bucket? → A: Yes, under a prefix of
+  their own, so a production portal needs one bucket and one set of credentials. A portal can name
+  a different bucket for backups.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -97,10 +96,10 @@ A portal developer deploys a portal on FairDM's images, with the scheduler runni
 server and the worker as the deployment guide shows. They write no backup configuration. Every
 week the portal backs up its database and, separately, its media files. Every backup is encrypted
 to the public key the developer supplies, and a production portal without a key refuses to start.
-Backups go wherever the portal's storage settings point. When media is in S3, backups go to that
-bucket under a prefix of their own, or to a bucket the developer names. Otherwise they go to a
-local directory on a named volume, and in production the portal warns at every start that its
-backups are kept on the machine they protect. Only the most recent backups of each kind are kept.
+A production portal keeps its media and its backups in S3: backups go to the media bucket under a
+prefix of their own, or to a bucket the developer names. In development they go to a local
+directory. A production portal whose own settings send backups to a local directory warns at every
+start that its backups are kept on the machine they protect. Only the most recent backups of each kind are kept.
 
 After deployment the developer adjusts the backups in the administration interface's periodic
 tasks: they change a schedule, disable one, or run a backup there and then, for instance before an
@@ -149,16 +148,16 @@ changes stand.
 
 *Where backups go*
 
-11. **Given** a portal with media stored locally and no backup location configured, **When** it is
-    deployed in a container, **Then** backups are written to a location that survives the
-    container being replaced.
+11. **Given** a production portal with no backup location configured, **When** it is deployed in a
+    container, **Then** backups are written to its S3 bucket, which survives the container being
+    replaced.
 12. **Given** a portal storing media in S3, **When** a backup is taken, **Then** it is written to
     the media bucket under a prefix that holds only backups, and no media file is overwritten.
 13. **Given** a portal storing media in S3 that names a separate backup bucket, **When** a backup
     is taken, **Then** it is written to that bucket.
 14. **Given** a portal storing media in S3, **When** retention removes old backups, **Then** only
     backups are removed, never media files.
-15. **Given** a production portal whose backups go to a local directory, **When** it starts,
+15. **Given** a production portal whose own settings send backups to a local directory, **When** it starts,
     **Then** a warning says its backups are kept on the machine they protect, and the portal still
     starts. A portal that silences the warning does not see it.
 16. **Given** a production portal whose backups go to S3, **When** it starts, **Then** no such
@@ -244,8 +243,8 @@ another portal, and check that the restored portal shows the original records an
   changed through the portal's environment.
 - **FR-005** (US1): A failed backup MUST NOT remove any existing backup and MUST end as a failed
   task.
-- **FR-006** (US1): With no backup location configured and media stored locally, backups MUST be
-  written to a local directory that the documented container stack keeps on a named volume.
+- **FR-006** (US1): In development, with no backup location configured, backups MUST be written
+  to a local directory.
 - **FR-007** (US1): Both base images MUST carry PostgreSQL client tools able to back up and restore
   the PostgreSQL major version FairDM's stack runs.
 - **FR-008** (US1): The runtime image MUST be able to run the periodic task scheduler, and the
@@ -264,8 +263,8 @@ another portal, and check that the restored portal shows the original records an
   of a default task that already exists.
 - **FR-015** (US1): When a backup runs MUST be decided by its periodic task alone. No environment
   variable or setting decides it.
-- **FR-016** (US1): When media is stored in S3 and no backup location is configured, backups MUST
-  be written to the media bucket under a prefix that holds only backups.
+- **FR-016** (US1): In production, when no backup bucket is configured, backups MUST be written to
+  the media bucket under a prefix that holds only backups.
 - **FR-017** (US1): A portal MUST be able to send backups to a different S3 bucket through its
   environment.
 - **FR-018** (US1): Removing old backups MUST NOT remove anything outside the backup location.
@@ -285,10 +284,11 @@ another portal, and check that the restored portal shows the original records an
 - **Default backup task**: one of the two periodic tasks FairDM creates, one for the database and
   one for the media. A portal developer owns its schedule and enabled state from the moment it
   exists.
-- **Backup location**: where backups are written. A local directory on a named volume, or a prefix
+- **Backup location**: where backups are written. A local directory in development, or a prefix
   in an S3 bucket.
 - **Off-site backup**: a backup kept somewhere other than the machine the database runs on. A
-  backup in S3 is off-site, and a local directory is not.
+  backup in an S3 bucket at a provider is off-site. A local directory, or an S3 store on the same
+  machine, is not.
 - **Encryption key**: the public key every backup is encrypted to. The matching private key is
   needed to restore a backup and is kept away from the portal.
 

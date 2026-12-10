@@ -1,22 +1,19 @@
 """Static and media file settings: WhiteNoise, storages and thumbnails.
 
-Owns static serving via WhiteNoise, with hashed file names, and media storage.
-Media storage is the local filesystem, switching to S3 when ``S3_ACCESS_KEY_ID``,
-``S3_SECRET_ACCESS_KEY`` and ``S3_BUCKET_NAME`` are all present. Static files stay
-with WhiteNoise either way. Backups follow the media: the local backup directory, or
-the media bucket under ``backups`` (``BACKUP_S3_BUCKET_NAME`` names another
-bucket). A portal supplies thumbnail aliases beyond the four core content types, and
-any STORAGES entry it wants to add.
+Owns static serving via WhiteNoise, with hashed file names, and file storage. A
+production portal keeps uploaded media and backups in one S3 bucket, the backups under
+``backups``, configured by the ``S3_*`` variables. ``S3_ENDPOINT_URL`` points them at a
+provider other than AWS, and ``BACKUP_S3_BUCKET_NAME`` names another bucket for the
+backups. Development keeps both on the local disk (``conf/development.py``). A portal
+supplies thumbnail aliases beyond the four core content types, and any STORAGES entry
+it wants to add or replace.
 """
 
-import logging
 import os
 
 env = globals()["env"]
 BASE_DIR = globals()["BASE_DIR"]
 SITE_DOMAIN = globals()["SITE_DOMAIN"]
-
-logger = logging.getLogger(__name__)
 
 STATIC_ROOT = str(BASE_DIR / "static")
 
@@ -48,40 +45,24 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-        "LOCATION": str(BASE_DIR / "media"),
-    },
-}
-
-# django-dbbackup 5 reads its storage from here, not from DBBACKUP_STORAGE.
-STORAGES["dbbackup"] = {
-    "BACKEND": "django.core.files.storage.FileSystemStorage",
-    "OPTIONS": {"location": env("BACKUP_DIR") or str(BASE_DIR / "backups")},
-}
-
-if all(
-    [
-        env("S3_ACCESS_KEY_ID"),
-        env("S3_SECRET_ACCESS_KEY"),
-        env("S3_BUCKET_NAME"),
-    ]
-):
-    logger.info("Media storage: Using S3")
-    STORAGES["default"] = {
         "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
-    }
-    STORAGES["dbbackup"] = {
+    },
+    # django-dbbackup 5 reads its storage from here, not from DBBACKUP_STORAGE.
+    "dbbackup": {
         "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
         "OPTIONS": {
             "bucket_name": env("BACKUP_S3_BUCKET_NAME") or env("S3_BUCKET_NAME"),
             "location": "backups",
         },
-    }
+    },
+}
 
 AWS_ACCESS_KEY_ID = env("S3_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = env("S3_SECRET_ACCESS_KEY")
 AWS_STORAGE_BUCKET_NAME = env("S3_BUCKET_NAME")
 AWS_S3_REGION_NAME = env("S3_REGION_NAME")
+# None rather than "", so boto3 picks the AWS endpoint for the region.
+AWS_S3_ENDPOINT_URL = env("S3_ENDPOINT_URL") or None
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
