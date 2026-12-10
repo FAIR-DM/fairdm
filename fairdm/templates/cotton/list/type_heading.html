@@ -11,10 +11,12 @@
     kind    – "sample" or "measurement", which sets the underline colour
     entries – the types offered, as dicts of name, url, count and is_current
     boost   – swap the page's <main> in place when a type is chosen, rather than load a new page
+    switcher – draw only the dropdown, with no heading, for a title that already names the type;
+               nothing is drawn when fewer than two types are offered
 {% endcomment %}
-<c-vars name kind entries boost />
+<c-vars name kind entries boost switcher />
 {% if entries|length > 1 %}
-  <h1 class="text-xl font-semibold leading-tight min-w-0">
+  {% if switcher %}<div class="min-w-0">{% else %}<h1 class="text-xl font-semibold leading-tight min-w-0">{% endif %}
     <c-mvp.dropdown id="type-switcher" class="min-w-0">
       <c-slot name="button">
         <button type="button"
@@ -22,7 +24,11 @@
                 aria-controls="type-switcher-menu"
                 class="inline-flex items-center gap-1 px-2 py-1 rounded-box cursor-pointer font-semibold hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2"
                 style="margin-inline: -0.5rem">
-          <span class="truncate record-title record-{{ kind }}">{{ name }}</span>
+          {% if switcher %}
+            <span class="sr-only">{% if kind == 'measurement' %}{% translate 'Measurement types' %}{% else %}{% translate 'Sample types' %}{% endif %}</span>
+          {% else %}
+            <span class="truncate record-title record-{{ kind }}">{{ name }}</span>
+          {% endif %}
           <c-icon name="chevron-down" class="text-base text-base-content/60" aria-hidden="true" />
         </button>
       </c-slot>
@@ -38,7 +44,7 @@
         </c-menu>
       </div>
     </c-mvp.dropdown>
-  </h1>
-{% else %}
+  {% if switcher %}</div>{% else %}</h1>{% endif %}
+{% elif not switcher %}
   <h1 class="text-xl font-semibold leading-tight truncate"><span class="record-title record-{{ kind }}">{{ name }}</span></h1>
 {% endif %}

@@ -1,9 +1,10 @@
 {% extends "table_view.html" %}
-{% comment %}The heading is the switcher between the portal's listings of the same kind, as on a record's Samples and Measurements tabs.{% endcomment %}
-{% block page.title %}
-  <c-list.type-heading name="{{ page.title }}" kind="{{ kind }}" :entries="type_entries" />
-{% endblock page.title %}
-{% block page.actions %}
-  {% if export_menu %}<div class="ie-tools"><c-import.export-menu :menu="export_menu" /></div>{% endif %}
-  {{ block.super }}
-{% endblock page.actions %}
+{% comment %}The title bar's title names the listed type, and beside it sits the switcher between the portal's listings of the same kind, as on a record's Samples and Measurements tabs.{% endcomment %}
+{% block page.title_bar %}
+  <c-mvp-tables.table.title-bar>
+    <c-list.type-heading name="{{ page.title }}" kind="{{ kind }}" :entries="type_entries" switcher />
+    {% if export_menu %}
+      <c-slot name="actions"><div class="ie-tools"><c-import.export-menu :menu="export_menu" /></div></c-slot>
+    {% endif %}
+  </c-mvp-tables.table.title-bar>
+{% endblock page.title_bar %}

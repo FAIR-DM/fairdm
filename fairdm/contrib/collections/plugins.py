@@ -495,19 +495,34 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         return [name for name in ("q", "status") if name in filterset.base_filters]
 
     def get_filterset_class(self):
-        """Return the chosen type's filter set, its choices scoped as the listings scope them.
+        """Return the chosen type's filter set, scoped for who this list is for.
+
+        The choices are scoped as the listings scope them, and the scoping is applied as each
+        instance is built: the table view draws the form as soon as it has the instance, so a
+        change made to the filters after that would not reach the form.
 
         Returns:
             The filter set class, or ``None`` when no type is listed.
         """
         if self.chosen is None:
             return None
-        return PublishedChoicesMixin.applied_to(
+        base = PublishedChoicesMixin.applied_to(
             self.chosen.config.get_filterset_class()
         )
+        view = self
 
-    def get_filterset(self, filterset_class=None):
-        """Build the filter set, with its record searches set to who this list is for.
+        class ScopedFilterSet(base):
+            """The filter set with its record searches set to who this list is for."""
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                view.scope_filters(self)
+
+        ScopedFilterSet.__name__ = base.__name__
+        return ScopedFilterSet
+
+    def scope_filters(self, filterset):
+        """Set a filter set's record searches to who this list is for.
 
         A dataset's own tab has no dataset filter, since every row is in that dataset. The
         dataset and sample searches offer what the viewer may see on a dataset or a project,
@@ -515,14 +530,8 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         contributor's page.
 
         Args:
-            filterset_class: The filter set to build, or ``None`` for this tab's.
-
-        Returns:
-            The filter set, or ``None`` when no type is listed.
+            filterset: The filter set just built, before its form is.
         """
-        filterset = super().get_filterset(filterset_class)
-        if filterset is None:
-            return None
         if self.holder == "dataset":
             filterset.filters.pop("dataset", None)
         for filter_ in filterset.filters.values():
@@ -535,7 +544,6 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
                 filter_.extra["owner"] = self.base_object
             else:
                 filter_.extra["scope"] = "public"
-        return filterset
 
     def get_listing_entries(self):
         """Offer no switcher between the portal's listings: this page has its own."""
