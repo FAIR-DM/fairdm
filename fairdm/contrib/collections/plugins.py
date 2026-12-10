@@ -488,11 +488,20 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
 
     @property
     def toolbar_filters(self) -> list[str]:
-        """Draw the search and the status in the toolbar, where the filter set has them."""
+        """Draw the filters every type of the kind has in the toolbar, as the listings do.
+
+        A dataset's own tab has no dataset filter (``scope_filters``), so the toolbar has none.
+        """
         filterset = self.get_filterset_class()
         if filterset is None:
             return []
-        return [name for name in ("q", "status") if name in filterset.base_filters]
+        names = getattr(filterset, "toolbar_filters", ("q",))
+        return [
+            name
+            for name in names
+            if name in filterset.base_filters
+            and not (name == "dataset" and self.holder == "dataset")
+        ]
 
     def get_filterset_class(self):
         """Return the chosen type's filter set, scoped for who this list is for.

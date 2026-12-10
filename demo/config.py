@@ -235,7 +235,7 @@ class RockSampleConfig(BaseSampleConfiguration):
         "hardness_mohs",
         "mineral_content",
     ]
-    # Narrower than the default: `name` is not searched.
+    # Searched as well as the name, local ID and UUID every sample is searched by.
     search_fields = ["rock_type"]
 
 

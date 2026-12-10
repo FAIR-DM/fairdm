@@ -15,6 +15,10 @@ from fairdm.core.filters import RecordTypeFilter
 from fairdm.core.measurement.models import Measurement
 
 
+#: The fields every measurement search matches. A registered type's own search fields are added
+#: to them.
+SEARCH_FIELDS = ["name", "uuid"]
+
 class PartialDateFilterField(forms.CharField):
     """A ``CharField`` that validates its value as a year, a year and month, or a full date.
 
@@ -71,6 +75,10 @@ class MeasurementFilterMixin(django_filters.FilterSet):
         ```
     """
 
+    #: The filters a table of measurements draws in its toolbar: the ones every measurement type
+    #: has. A type's own filters go in the filter panel.
+    toolbar_filters = ("q", "dataset", "sample")
+
     dataset = RecordMultipleFilter(DatasetMultipleChoiceField, field_name="dataset")
 
     sample = RecordMultipleFilter(SampleMultipleChoiceField, field_name="sample")
@@ -82,7 +90,7 @@ class MeasurementFilterMixin(django_filters.FilterSet):
         empty_label=_("Any type"),
     )
 
-    q = SearchFilter(fields=["name", "uuid"], label=_("Search"))
+    q = SearchFilter(fields=SEARCH_FIELDS, label=_("Search"))
 
     description = django_filters.CharFilter(
         field_name="descriptions__value",

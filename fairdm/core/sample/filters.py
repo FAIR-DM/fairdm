@@ -13,6 +13,9 @@ from fairdm.core.measurement.filters import PartialDateFilter
 from fairdm.core.sample.models import Sample
 from fairdm.core.vocabularies import SAMPLE_STATUS
 
+#: The fields every sample search matches. A registered type's own search fields are added to them.
+SEARCH_FIELDS = ["name", "local_id", "uuid"]
+
 
 class SampleFilterMixin(django_filters.FilterSet):
     """Reusable base carrying the filters every sample type inherits.
@@ -31,6 +34,12 @@ class SampleFilterMixin(django_filters.FilterSet):
         **kwargs: Keyword arguments passed to ``FilterSet``.
 
     Attributes:
+        q: Search across name, local_id and uuid.
+        status: Filter by custody status.
+        dataset: Filter by parent dataset.
+        description: Search in the description text.
+        date_after: Filter to dates on or after a date.
+        date_before: Filter to dates on or before a date.
         image: Filter to samples that do, or do not, carry an image.
 
     Example:
@@ -41,6 +50,43 @@ class SampleFilterMixin(django_filters.FilterSet):
                 fields = SampleFilterMixin.Meta.fields + ["custom_field"]
         ```
     """
+
+    #: The filters a table of samples draws in its toolbar: the ones every sample type has. A
+    #: type's own filters go in the filter panel.
+    toolbar_filters = ("q", "status", "dataset", "image")
+
+    # Chosen by the concept's slug, so the address of a filtered list stays readable.
+    status = django_filters.ModelChoiceFilter(
+        field_name="status",
+        label=_("Status"),
+        queryset=Record.objects.filter(
+            scheme__uri=SAMPLE_STATUS, type=Record.Type.CONCEPT
+        ).order_by("pref_label"),
+        to_field_name="slug",
+        empty_label=_("Any status"),
+    )
+
+    dataset = RecordMultipleFilter(DatasetMultipleChoiceField, field_name="dataset")
+
+    q = SearchFilter(fields=SEARCH_FIELDS, label=_("Search"))
+
+    description = django_filters.CharFilter(
+        field_name="descriptions__value",
+        lookup_expr="icontains",
+        label=_("Description contains"),
+    )
+
+    date_after = PartialDateFilter(
+        field_name="dates__value",
+        lookup_expr="gte",
+        label=_("Date after"),
+    )
+
+    date_before = PartialDateFilter(
+        field_name="dates__value",
+        lookup_expr="lte",
+        label=_("Date before"),
+    )
 
     image = django_filters.BooleanFilter(
         method="filter_has_image",
@@ -77,53 +123,14 @@ class SampleFilter(SampleFilterMixin, django_filters.FilterSet):
         **kwargs: Keyword arguments passed to ``FilterSet``.
 
     Attributes:
-        status: Filter by custody status.
-        dataset: Filter by parent dataset.
         polymorphic_ctype: Filter by sample type.
-        q: Search across name, local_id and uuid.
-        description: Search in the description text.
-        date_after: Filter to dates on or after a date.
-        date_before: Filter to dates on or before a date.
     """
-
-    # Chosen by the concept's slug, so the address of a filtered list stays readable.
-    status = django_filters.ModelChoiceFilter(
-        field_name="status",
-        label=_("Status"),
-        queryset=Record.objects.filter(
-            scheme__uri=SAMPLE_STATUS, type=Record.Type.CONCEPT
-        ).order_by("pref_label"),
-        to_field_name="slug",
-        empty_label=_("Any status"),
-    )
-
-    dataset = RecordMultipleFilter(DatasetMultipleChoiceField, field_name="dataset")
 
     polymorphic_ctype = RecordTypeFilter(
         field_name="polymorphic_ctype",
         label=_("Sample Type"),
         queryset=None,
         empty_label=_("Any type"),
-    )
-
-    q = SearchFilter(fields=["name", "local_id", "uuid"], label=_("Search"))
-
-    description = django_filters.CharFilter(
-        field_name="descriptions__value",
-        lookup_expr="icontains",
-        label=_("Description contains"),
-    )
-
-    date_after = PartialDateFilter(
-        field_name="dates__value",
-        lookup_expr="gte",
-        label=_("Date after"),
-    )
-
-    date_before = PartialDateFilter(
-        field_name="dates__value",
-        lookup_expr="lte",
-        label=_("Date before"),
     )
 
     def __init__(self, *args, **kwargs):

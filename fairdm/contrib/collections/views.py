@@ -43,9 +43,16 @@ class DataTableView(RecordExportMixin, FairDMTableView):
 
     @property
     def toolbar_filters(self) -> list[str]:
-        """Draw the search and the status in the toolbar, wherever the filter set has them."""
-        available = self.get_filterset_class().base_filters
-        return [name for name in ("q", "status") if name in available]
+        """Draw the filters every type of the kind has in the toolbar, and the rest in the panel.
+
+        The filter set names them on ``toolbar_filters``, as ``SampleFilterMixin`` and
+        ``MeasurementFilterMixin`` do. A filter set that names none draws only its search there.
+        """
+        filterset = self.get_filterset_class()
+        if filterset is None:
+            return []
+        names = getattr(filterset, "toolbar_filters", ("q",))
+        return [name for name in names if name in filterset.base_filters]
 
     def get_filterset_class(self) -> type[FilterSet] | None:
         """Return the type's filter set with publication scoping applied last."""
