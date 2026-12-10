@@ -177,6 +177,7 @@ def all_types(base_model: type[Model], counts: list[RecordType]) -> list[RecordT
     entries.sort(key=lambda entry: (-entry.count, entry.name))
     return entries + [entry for entry in counts if entry.unregistered]
 
+
 class NoRecords(tables.Table):
     """The table of a tab with nothing to list. It has no columns and takes no rows."""
 
