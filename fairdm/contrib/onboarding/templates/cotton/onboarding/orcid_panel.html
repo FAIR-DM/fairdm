@@ -5,7 +5,7 @@
 {% if card %}
   <c-card border id="orcid">
     <c-card.header title="{% translate 'ORCID iD' %}">
-      <c-slot name="badges">{% if orcid %}<c-badge size="sm" variant="success" soft text="{% translate 'Linked' %}" />{% elif orcid_available %}<c-badge size="sm" soft text="{% translate 'Recommended' %}" />{% endif %}</c-slot>
+      {% if orcid %}<c-badge size="sm" variant="success" soft text="{% translate 'Linked' %}" />{% elif orcid_available %}<c-badge size="sm" soft text="{% translate 'Recommended' %}" />{% endif %}
     </c-card.header>
     <c-card.body>
       <c-onboarding.orcid-body card />

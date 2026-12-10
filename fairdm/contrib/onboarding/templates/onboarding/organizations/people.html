@@ -70,7 +70,7 @@
 
     <c-card border id="members">
       <c-card.header title="{% trans 'Members' %}">
-        <c-slot name="badges"><c-badge size="sm" soft text="{{ members|length }}" /></c-slot>
+        <c-badge size="sm" soft text="{{ members|length }}" />
       </c-card.header>
       <c-card.body>
         {% if members %}

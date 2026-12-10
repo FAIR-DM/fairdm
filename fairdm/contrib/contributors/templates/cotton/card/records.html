@@ -14,10 +14,8 @@
 <c-vars title records kind all_url empty class />
 <c-card class="bg-base-100 min-w-0 {{ class }}" data-card="{{ kind }}s" only>
   <c-card.header title="{{ title }}">
-    <c-slot name="badges">
-      {% if records.total %}<span class="badge badge-ghost badge-sm">{{ records.total }}</span>{% endif %}
-    </c-slot>
-    <c-slot name="actions">
+    {% if records.total %}<span class="badge badge-ghost badge-sm">{{ records.total }}</span>{% endif %}
+    <c-slot name="end">
       {% if records.total and all_url %}
         <c-more-link href="{{ all_url }}" text="{% translate 'View all' %}" only />
       {% endif %}
