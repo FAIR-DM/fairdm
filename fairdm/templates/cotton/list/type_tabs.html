@@ -1,0 +1,24 @@
+{% load i18n humanize %}
+{% comment %}
+  <c-list.type-tabs> — the row of tabs above a listing of one sample or measurement type.
+
+  One tab per type, each a link to that type's listing, with its record count in a badge. The
+  current type's tab is lifted onto the table below it. Choosing a tab swaps the page's <main> in
+  place, so moving between types does not reload the page.
+
+  Attributes:
+    kind    – "sample" or "measurement", which names the row for assistive technology
+    entries – the types offered, as dicts of name, url, count and is_current
+{% endcomment %}
+<c-vars kind entries />
+<nav class="fdm-type-tabs"
+     aria-label="{% if kind == 'measurement' %}{% translate 'Measurement types' %}{% else %}{% translate 'Sample types' %}{% endif %}"
+     hx-boost="true" hx-target="main" hx-select="main" hx-swap="outerHTML">
+  <c-tabs lift links>
+    {% for entry in entries %}
+      <c-tabs.tab href="{{ entry.url }}" text="{{ entry.name }}" :active="entry.is_current" class="gap-2 whitespace-nowrap">
+        <span class="badge badge-sm badge-soft badge-neutral">{{ entry.count|intcomma }}</span>
+      </c-tabs.tab>
+    {% endfor %}
+  </c-tabs>
+</nav>

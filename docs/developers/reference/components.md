@@ -818,30 +818,3 @@ A daisyUI strip of figures read as one group. Put `c-stats.item` children inside
 </c-stats>
 ```
 
-### `c-tabs`
-
-Tabs built from radio inputs, so they switch with no JavaScript and every panel stays in the page. Put `c-tabs.tab` children inside.
-
-| Attribute | Type | Default | Accepts |
-|---|---|---|---|
-| `variant` | string | `border` | `border`, `lift` or `box`. |
-| `size` | string | | `sm` for a compact set. |
-| `label` | string | | The set's accessible name. |
-| `class` | string | | Extra classes on the tab list. |
-
-`<c-tabs.tab>` is one tab and its panel.
-
-| Attribute | Type | Default | Accepts |
-|---|---|---|---|
-| `group` | string | | A name shared by every tab in the set. Required. |
-| `label` | string | | The tab's text. |
-| `checked` | boolean | | Marks the tab shown first. |
-| `flush` | boolean | `False` | Removes the leading padding. |
-| `class` | string | | Extra classes on the panel. |
-
-```django
-<c-tabs group="about" label="About">
-  <c-tabs.tab group="about" label="Abstract" checked>An abstract.</c-tabs.tab>
-  <c-tabs.tab group="about" label="Methods">The methods.</c-tabs.tab>
-</c-tabs>
-```
