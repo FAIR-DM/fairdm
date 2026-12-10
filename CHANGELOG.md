@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **FairDM requires django-mvp 0.48, django-mvp-tables 0.2, django-mvp-accounts 0.6, django-mvp-charts 0.3.7, django-mvp-community 0.1.10, django-mvp-compliance 0.6.5 and django-literature 0.4.4.** Update them together. django-mvp-accounts 0.6 keeps the `api` extra.
+- **A Samples or Measurements table page is one card with its own title bar.** The record tabs of a dataset, project, person and organization, and the portal's sample and measurement listings, draw the table in a card. The title bar starts with the title and the row count in a badge, and the Export and Import buttons sit in it before Add. On a record's tab the sample or measurement type shown follows the title and is the switcher between types. On a portal listing the switcher is a button beside the title. The search, the filters and the Filters button are in a toolbar under the title bar, and the pager is under the rows. A tab with nothing to list shows its empty state in the card in place of the table.
+- **A table view's filter fields have ids that start `id_filter_`.** A stylesheet or script that selects a filter field by its `id_<name>` id selects `id_filter_<name>` now.
+- **A template that extends `table_view.html` overrides different blocks.** `page.summary`, `page.side`, `page.panel`, `page.actions`, `page.footer`, `page.controls`, `page.filters`, `page.refinements`, `page.header`, `page.eyebrow`, `page.heading`, `page.lead`, `page.info` and `page.content-wrapper` are gone, and `page.title` is empty. Override `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` or `page.table_container`. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>`, and buttons before Filters go in the `actions` slot of `<c-mvp-tables.table.toolbar>`. `<c-mvp-tables.toolbar>` is removed. See [Base views](docs/developers/reference/base-views.md).
+- **A table view takes `table_fit` and `table_filters_as`, and `template_name = "table_view_fill.html"` draws the table straight on the page.** `FairDMTableView` no longer needs a template of its own, since the default page draws the table.
+- **A card header takes its badges in its default slot and its end-aligned content in `end`.** In a portal's own templates, `<c-slot name="badges">` on `<c-card.header>` and `<c-modal.header>` is removed (put its content directly inside the header) and `<c-slot name="actions">` becomes `<c-slot name="end">`. A link card takes `href` and `label` on `<c-card>` and no longer takes `href` on its header. The `mvp-card-*`, `mvp-modal-*` and `mvp-box-layout` classes are removed.
+- **The mobile dock is gone.** `MobileFooterMenu`, `DockMenu`, the `"dock"` renderer and `layout.dock` are removed from django-mvp, and `layout.navbar.mobile.sidebar_toggle` is `True` by default. A portal that listed the `"dock"` renderer should drop it and declare any dock in `{% block app.dock %}`.
+- Update django-flex-menus to 0.4.7 and fairdm-docs to 7ede0db.
+
 ## [v0.9.0] - 2026-12-04
 
 ### Changed
