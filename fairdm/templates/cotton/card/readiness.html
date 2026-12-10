@@ -16,7 +16,7 @@
 <c-vars title summary about badge readiness class />
 <c-card class="bg-base-100 border border-primary {{ class }}" data-card="readiness" only>
   <c-card.header title="{{ title }}">
-    <c-slot name="badges"><span class="badge badge-ghost badge-sm">{{ badge|default:_("Edit access only") }}</span></c-slot>
+    <span class="badge badge-ghost badge-sm">{{ badge|default:_("Edit access only") }}</span>
   </c-card.header>
   <c-card.body>
     <div class="flex flex-col gap-2">

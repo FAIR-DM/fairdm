@@ -16,7 +16,7 @@
 <c-vars title icon message wide=False class />
 <c-card class="bg-base-100 {{ class }}" only>
   <c-card.header title="{{ title }}">
-    <c-slot name="badges"><span class="badge badge-soft badge-neutral badge-sm">{% translate "Coming soon" %}</span></c-slot>
+    <span class="badge badge-soft badge-neutral badge-sm">{% translate "Coming soon" %}</span>
   </c-card.header>
   <c-card.body>
     <c-mvp.placeholder.card icon="{{ icon }}" message="{{ message }}" class="{% if wide %}aspect-video{% endif %}" only />

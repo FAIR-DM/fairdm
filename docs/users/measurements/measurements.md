@@ -1,6 +1,6 @@
 # Measurements
 
-The measurements screen is a table of the measurements of one measurement type, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single measurement, which is on [The measurement page](measurement.md).
+The measurements screen is a table of the measurements of one measurement type, under a row of tabs that move between the types, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single measurement, which is on [The measurement page](measurement.md).
 
 ## How to reach it
 
@@ -16,16 +16,17 @@ The table lists the measurements held in published datasets, and it lists the sa
 
 The toolbar sits above the table.
 
-- The heading is the type's plural name, followed by a count of the rows that match. When the portal has more than one measurement type, the heading is a menu listing every measurement screen with its number of published records, most first, with the one you are on marked.
-- A search box narrows the rows by the fields the type's registration lists for search. Unless the registration lists others, that is the measurement's name.
+- A row of tabs above the table, one for each measurement type the portal has registered, each with its number of published records, most first. The tab of the type you are on is marked. Choosing a tab opens that type's table without reloading the page. A type with no published records has a tab too, with a count of 0.
+- A search box narrows the rows by the measurement's name and UUID, and by the other fields the type's registration lists for search.
+- A filter for the measurement's dataset. It offers only published datasets.
+- A filter for the sample the measurement was made on. It offers only samples in published datasets.
+- An **Export** menu, where the portal allows it.
 - A **Filters** button opens the filter panel beside the table. It shows how many filters are applied.
 
 ### The filter panel
 
 The panel holds the filters that are not in the toolbar. Every measurement type has:
 
-- A filter for the measurement's dataset. It offers only published datasets.
-- A filter for the sample the measurement was made on. It offers only samples in published datasets.
 - **Measurement Type**, headed **Any type** when nothing is chosen.
 - **Description contains**, which searches the text of the measurement's descriptions.
 - **Date after** and **Date before**, which take a year (`2024`), a year and month (`2024-06`) or a full date (`2024-06-01`).
@@ -36,11 +37,11 @@ A type adds one filter for each field its registration lists. A date field takes
 
 Each row is one measurement. The columns, from the left, are:
 
-- A dataset icon with no heading. It links to the measurement's dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.
-- **Name**, which links to the measurement's page.
+- A dataset icon with no heading, which stays in view while the table scrolls sideways. It links to the measurement's dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.
+- **Name**, which links to the measurement's page and also stays in view.
 - **Sample**, which links to the sample the measurement was made on. When the sample's dataset is not published the cell reads "Unpublished" and has no link.
 - The type's own fields, in the order its registration lists them.
-- **Latitude** and **Longitude**, in decimal degrees. They give the measurement's own location, or its sample's when the measurement has none and you may open the sample. Both are empty otherwise.
+- **Latitude** and **Longitude**, in decimal degrees with five decimal places. They give the measurement's own location, or its sample's when the measurement has none and you may open the sample. Both are empty otherwise.
 
 Choose a column heading to sort by it. The table shows up to 100 rows a page, with a pager beneath it.
 
@@ -52,5 +53,5 @@ The table reads "No published" followed by the type's plural name and "yet", for
 
 - Open a measurement by choosing its name. See [The measurement page](measurement.md).
 - Open the sample a measurement was made on. See [The sample page](../samples/sample.md).
-- Switch to another measurement screen from the heading's menu. For samples, open **Samples** in the navigation menu. See [Samples](../samples/samples.md).
+- Switch to another measurement screen with the row of tabs above the table. For samples, open **Samples** in the navigation menu. See [Samples](../samples/samples.md).
 - Narrow the rows with the search box and the filters.

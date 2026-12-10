@@ -101,10 +101,19 @@ class TestRegistryUsesTheMixins:
 
         assert isinstance(form.fields["dataset"], DatasetChoiceField)
 
-    def test_generated_filterset_carries_the_sample_filter_mixins_image_filter(self):
+    def test_generated_filterset_carries_the_sample_filter_mixins_filters(self):
         from demo.models import RockSample
 
         config = self._config_for(RockSample, ["name", "rock_type"])
         filterset_class = config.get_filterset_class()
 
-        assert "image" in filterset_class.base_filters
+        assert {
+            "q",
+            "status",
+            "dataset",
+            "description",
+            "date_after",
+            "date_before",
+        } <= set(filterset_class.base_filters)
+        assert "image" not in filterset_class.base_filters
+        assert "name" not in filterset_class.base_filters

@@ -43,9 +43,16 @@ class DataTableView(RecordExportMixin, FairDMTableView):
 
     @property
     def toolbar_filters(self) -> list[str]:
-        """Draw the search and the status in the toolbar, wherever the filter set has them."""
-        available = self.get_filterset_class().base_filters
-        return [name for name in ("q", "status") if name in available]
+        """Draw the filters every type of the kind has in the toolbar, and the rest in the panel.
+
+        The filter set names them on ``toolbar_filters``, as ``SampleFilterMixin`` and
+        ``MeasurementFilterMixin`` do. A filter set that names none draws only its search there.
+        """
+        filterset = self.get_filterset_class()
+        if filterset is None:
+            return []
+        names = getattr(filterset, "toolbar_filters", ("q",))
+        return [name for name in names if name in filterset.base_filters]
 
     def get_filterset_class(self) -> type[FilterSet] | None:
         """Return the type's filter set with publication scoping applied last."""
@@ -69,7 +76,7 @@ class DataTableView(RecordExportMixin, FairDMTableView):
         return queryset
 
     def get_context_data(self, **kwargs):
-        """Add the registry, the listed kind and the switcher's entries."""
+        """Add the registry, the listed kind and the entries of the row of type tabs."""
         context = super().get_context_data(**kwargs)
         context["registry"] = registry
         context["kind"] = (
@@ -83,7 +90,7 @@ class DataTableView(RecordExportMixin, FairDMTableView):
         return self.model_config.get_verbose_name_plural()
 
     def get_listing_entries(self):
-        """Build the switcher entries: every listing of the same kind, most records first.
+        """Build the tab entries: every listing of the same kind, most records first.
 
         A tie is broken by the types' names, so the order is stable. A type with no published
         records is still offered, with a count of nought.

@@ -20,7 +20,7 @@ from fairdm.factories import (
     DatasetFactory,
     ProjectFactory,
 )
-from fairdm.registry import ModelConfiguration
+from fairdm.registry import ModelConfiguration, registry
 from fairdm.registry.factories import (
     AdminFactory,
     FilterFactory,
@@ -29,6 +29,11 @@ from fairdm.registry.factories import (
 )
 from fairdm.utils.choices import Visibility
 from tests.registry_models.models import ConcreteMeasurement, ConcreteSample
+
+
+def registry_search_fields(model):
+    """Return the fields the registered model's search looks in."""
+    return registry.get_for_model(model).get_search_fields()
 
 
 @pytest.fixture
@@ -356,6 +361,16 @@ class TestFilterFactoryMeasurementBranch:
 
         assert "q" in filterset_class.base_filters
         assert "sample" in filterset_class.base_filters
+
+    def test_no_name_filter_is_generated_because_the_search_covers_the_name(self):
+        from demo.models import XRFMeasurement
+
+        filterset_class = FilterFactory(
+            XRFMeasurement, fields=["name", "dataset"]
+        ).generate()
+
+        assert "name" not in filterset_class.base_filters
+        assert "name" in registry_search_fields(XRFMeasurement)
 
 
 @pytest.mark.django_db

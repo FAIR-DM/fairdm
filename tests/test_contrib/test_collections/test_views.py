@@ -265,6 +265,34 @@ class TestSearch:
 
         assert list(response.context["object_list"]) == [target]
 
+    def test_a_name_is_still_found_when_the_registration_names_other_search_fields(
+        self, client, published_dataset
+    ):
+        target = RockSampleFactory(
+            name="Needle outcrop",
+            rock_type="Granite",
+            mineral_content="Feldspar",
+            dataset=published_dataset,
+        )
+        RockSampleFactory(name="Haystack", dataset=published_dataset)
+        config = registry.get_for_model(RockSample)
+        assert "rock_type" in config.search_fields
+        assert "name" not in config.search_fields
+
+        slug = config.get_slug()
+        response = self._search(client, slug, "Needle")
+
+        assert list(response.context["object_list"]) == [target]
+
+    def test_a_sample_is_found_by_its_local_id(self, client, published_dataset):
+        target = RockSampleFactory(local_id="LID-4711", dataset=published_dataset)
+        RockSampleFactory(local_id="LID-0001", dataset=published_dataset)
+
+        slug = registry.get_for_model(RockSample).get_slug()
+        response = self._search(client, slug, "LID-4711")
+
+        assert list(response.context["object_list"]) == [target]
+
     def test_a_word_held_only_by_an_undeclared_field_does_not_match(
         self, client, published_dataset
     ):
@@ -460,18 +488,18 @@ class TestSwitcher:
         listed = {entry["url"] for entry in response.context["type_entries"]}
         assert listed == self._listing_urls(registry.measurements)
 
-    def test_the_switcher_control_links_to_every_other_listing_of_its_kind(
-        self, client
+    def test_the_tabs_link_to_every_listing_of_the_kind_and_mark_the_current_one(
+        self, client, published_dataset, type_tabs
     ):
+        RockSampleFactory.create_batch(2, dataset=published_dataset)
         current_url = self._url(RockSample)
 
-        response = client.get(current_url)
+        tabs = type_tabs(client.get(current_url))
 
-        switcher = BeautifulSoup(response.content, "html.parser").find(
-            id="type-switcher"
-        )
-        links = {a["href"] for a in switcher.find_all("a", href=True)}
-        assert links == self._listing_urls(registry.samples)
+        assert {tab["url"] for tab in tabs} == self._listing_urls(registry.samples)
+        assert [tab["url"] for tab in tabs if tab["current"]] == [current_url]
+        rock = next(tab for tab in tabs if tab["url"] == current_url)
+        assert rock["count"] == "2"
 
     def test_each_entry_counts_the_published_records_of_its_type(
         self, client, published_dataset, unpublished_dataset
@@ -524,8 +552,8 @@ class TestSwitcher:
         )
         assert "?" not in water["url"]
 
-    def test_with_exactly_one_type_of_the_kind_no_switcher_control_is_rendered(
-        self, client, monkeypatch
+    def test_with_exactly_one_type_of_the_kind_there_is_one_tab(
+        self, client, monkeypatch, type_tabs
     ):
         monkeypatch.setattr(
             type(registry), "samples", property(lambda self: [RockSample])
@@ -536,7 +564,7 @@ class TestSwitcher:
         assert [entry["url"] for entry in response.context["type_entries"]] == [
             self._url(RockSample)
         ]
-        assert 'id="type-switcher"' not in response.content.decode()
+        assert [tab["url"] for tab in type_tabs(response)] == [self._url(RockSample)]
 
 
 @pytest.mark.django_db
@@ -551,6 +579,25 @@ class TestToolbar:
 
         assert "q" in toolbar
         assert "depth_cm_0" in panel
+
+    @pytest.mark.parametrize(
+        ("model", "mixin"),
+        [
+            (RockSample, "fairdm.core.sample.filters.SampleFilterMixin"),
+            (XRFMeasurement, "fairdm.core.measurement.filters.MeasurementFilterMixin"),
+        ],
+    )
+    def test_the_toolbar_draws_exactly_the_filters_the_mixin_names(
+        self, client, published_dataset, filter_placement, model, mixin
+    ):
+        from django.utils.module_loading import import_string
+
+        slug = registry.get_for_model(model).get_slug()
+
+        toolbar, panel = filter_placement(client.get(reverse(f"{slug}-list")))
+
+        assert toolbar == set(import_string(mixin).toolbar_filters)
+        assert not toolbar & panel
 
     def test_a_range_filter_renders_a_pair_of_inputs(self, client, published_dataset):
         SoilSampleFactory(dataset=published_dataset)
@@ -687,19 +734,22 @@ class TestImportOnPages:
         return BeautifulSoup(client.get(url).content, "html.parser")
 
     @pytest.mark.parametrize(
-        ("tab", "kind"), [("samples", "sample"), ("measurements", "measurement")]
+        ("tab", "model"), [("samples", RockSample), ("measurements", XRFMeasurement)]
     )
-    def test_an_editor_has_the_dialog_of_the_kind_beside_the_export_menu(
-        self, client, dataset, tab, kind
+    def test_an_editor_has_the_import_link_of_the_shown_type_beside_the_export_menu(
+        self, client, dataset, tab, model
     ):
         self.sign_in(client, dataset, ContributionLevel.EDIT)
 
         page = self.page(client, records_tab(dataset, tab))
 
         tools = page.select_one(".ie-tools")
+        name = registry.get_for_model(model).get_slug()
         assert tools.select_one("[data-ie-menu]")
-        assert tools.select_one(IMPORT_BUTTON)
-        assert page.select_one(f"dialog#ie-import-{kind}")
+        assert tools.select_one("a.btn-primary")["href"] == record_reverse(
+            dataset, "import", type=name
+        )
+        assert not page.select_one(IMPORT_DIALOG)
 
     @pytest.mark.parametrize(
         ("tab", "model", "kind"),
@@ -734,18 +784,39 @@ class TestImportOnPages:
 
         assert not page.select_one(IMPORT_DIALOG)
 
-    @pytest.mark.parametrize(
-        ("tab", "kind"), [("samples", "sample"), ("measurements", "measurement")]
-    )
-    def test_an_empty_tab_has_the_button_in_its_empty_state(self, client, tab, kind):
+    @pytest.mark.parametrize("tab", ["samples", "measurements"])
+    def test_an_empty_type_still_links_to_its_own_import_page(
+        self, client, tab, type_tabs
+    ):
         empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         self.sign_in(client, empty, ContributionLevel.EDIT)
 
-        page = self.page(client, records_tab(empty, tab))
+        response = client.get(records_tab(empty, tab))
 
-        assert not page.select_one("[data-ie-menu]")
-        assert page.select_one(".ie-empty-state " + IMPORT_BUTTON)
-        assert page.select_one(f"dialog#ie-import-{kind}")
+        page = BeautifulSoup(response.content, "html.parser")
+        shown = response.context["current_type"]
+        assert shown["count"] == 0
+        link = page.select_one("a.btn-primary[href*='/import/']")
+        assert link is not None
+        assert (
+            link["href"].rstrip("/").rsplit("/", 1)[-1]
+            == (shown["url"].rstrip("/").rsplit("/", 1)[-1])
+        )
+        assert not page.select_one(IMPORT_DIALOG)
+
+    def test_the_dialog_of_the_kind_is_offered_only_where_no_type_is_registered(
+        self, client, monkeypatch
+    ):
+        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        self.sign_in(client, empty, ContributionLevel.EDIT)
+        monkeypatch.setattr(type(registry), "samples", property(lambda self: []))
+
+        response = client.get(records_tab(empty, "samples"))
+
+        page = BeautifulSoup(response.content, "html.parser")
+        assert response.context["import_url"] is None
+        assert response.context["import_chooser"] is not None
+        assert not page.select_one("a.btn-primary[href*='/import/']")
 
     def test_an_empty_tab_has_no_button_for_a_person_who_may_only_view(self, client):
         empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)

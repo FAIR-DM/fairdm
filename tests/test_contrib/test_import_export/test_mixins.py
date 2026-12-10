@@ -50,9 +50,20 @@ class TestExportRequest:
         assert response.status_code == 404
         assert "Content-Disposition" not in response
 
-    def test_a_tab_with_no_types_answers_404_and_sends_no_file(
-        self, client, tab_url, open_dataset
+    def test_a_tab_holding_nothing_exports_the_shown_types_headings_and_no_rows(
+        self, client, tab_url, csv_rows, open_dataset
     ):
+        response = client.get(tab_url(open_dataset, "samples"), {"export": "csv"})
+
+        assert response.status_code == 200
+        assert response["Content-Disposition"].startswith("attachment")
+        assert csv_rows(response) == []
+
+    def test_a_tab_with_no_type_registered_answers_404_and_sends_no_file(
+        self, client, tab_url, open_dataset, monkeypatch
+    ):
+        monkeypatch.setattr(type(registry), "samples", property(lambda self: []))
+
         response = client.get(tab_url(open_dataset, "samples"), {"export": "csv"})
 
         assert response.status_code == 404

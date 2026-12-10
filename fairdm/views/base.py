@@ -302,9 +302,20 @@ class FairDMTableView(MetadataMixin, MVPTableView):
             that defines the columns to display.
         filterset_class: A ``django_filters.FilterSet`` subclass for column
             filtering. Optional but strongly recommended.
-        template_name (str): The template responsible for rendering the
-            ``{{ table }}`` object. The template must explicitly render the
-            table — no automatic table rendering is provided.
+        template_name (str): Optional. Without it the page is
+            ``table_view.html``: the table in a card, with its title, row
+            count, Add button, search, filters and pager drawn for you. Set it
+            to ``table_view_fill.html`` to draw the table straight on the
+            page, or to a template that extends either and overrides the
+            blocks ``page.title_bar``, ``page.toolbar``, ``page.pager``,
+            ``page.table`` or ``page.table_container``.
+        table_fit (str): ``"screen"`` (the default) fits the card under the app
+            header so only the rows scroll, ``"content"`` lets it grow with its
+            rows.
+        table_filters_as (str): ``"drawer"`` (the default) opens the filters
+            from the Filters button, ``"beside"`` puts them in a column next to
+            the table.
+        toolbar_filters (list[str]): The filterset fields drawn in the toolbar.
         paginate_by (int): Number of rows per page. Default: ``100``.
             ``paginate_by`` is the only page-size control a table view has —
             ``MVPTableView`` switches pagination off entirely when it is

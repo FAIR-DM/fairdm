@@ -8,7 +8,7 @@
   <div class="ob-stack ob-stack--page">
     <c-card border id="claims">
       <c-card.header title="{% trans 'Profiles people say are theirs' %}">
-        <c-slot name="badges"><c-badge size="sm" soft text="{{ claims|length }}" /></c-slot>
+        <c-badge size="sm" soft text="{{ claims|length }}" />
       </c-card.header>
       <c-card.body>
         <p class="ob-small ob-muted">{% trans "These match only by name. A match by ORCID iD or a confirmed email joins without review." %}</p>
@@ -48,7 +48,7 @@
 
     <c-card border id="requests">
       <c-card.header title="{% trans 'Organisations nobody manages yet' %}">
-        <c-slot name="badges"><c-badge size="sm" soft text="{{ requests|length }}" /></c-slot>
+        <c-badge size="sm" soft text="{{ requests|length }}" />
       </c-card.header>
       <c-card.body>
         {% if requests %}
@@ -78,7 +78,7 @@
 
     <c-card border id="answers">
       <c-card.header title="{% trans 'People who answered an invitation' %}">
-        <c-slot name="badges"><c-badge size="sm" soft text="{{ answers|length }}" /></c-slot>
+        <c-badge size="sm" soft text="{{ answers|length }}" />
       </c-card.header>
       <c-card.body>
         {% if answers %}

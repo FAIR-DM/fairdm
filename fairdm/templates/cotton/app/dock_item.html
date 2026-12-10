@@ -1,0 +1,36 @@
+{# @description One item of FairDM's dock. A link marked current on every page of its section, drawing a second icon while it is current, or the button that opens the sidebar. #}
+{# @prop section:text | description:"The URL namespaces and view names the item holds, separated by spaces, such as 'dataset-list dataset'. The item is current on a page whose view is named in it or sits in a namespace named in it." #}
+{# @prop active:boolean | description:"Mark the item as current, for what a section cannot express." #}
+{# @prop icon:text | description:"Name of the icon drawn above the label." #}
+{# @prop current-icon:text | description:"Name of the icon drawn in place of icon while the item is current." #}
+{# @prop label:text | description:"Text under the icon." #}
+{# @prop href:text | description:"Link address." #}
+{# @prop toggle:boolean | description:"Draw the button that opens and closes the sidebar, in place of a link." #}
+{# @prop class:text | description:"Extra classes on the item." #}
+{% load mvp %}
+<c-vars active="" section="" icon current-icon="" label href="" toggle="" class />
+{% in_section section as in_section %}
+{% with current=active|default:in_section %}
+  {% if current %}{% firstof current_icon icon as shown_icon %}{% else %}{% firstof icon as shown_icon %}{% endif %}
+  {% if toggle %}
+    {# The dock sits outside the shell's layout, so its sidebar button names the layout it toggles. #}
+    <button type="button"
+            data-mvpl-toggle="left"
+            data-mvpl-layout="mvp-app"
+            {% if label %}aria-label="{{ label }}"{% endif %}
+            aria-expanded="false"
+            class="{% if current %}dock-active{% endif %} {{ class }}"
+            {{ attrs }}>
+      {% if shown_icon %}<c-icon :name="shown_icon" aria-hidden="true" only />{% endif %}
+      {% if label %}<span class="dock-label">{{ label }}</span>{% endif %}
+    </button>
+  {% else %}
+    <c-dock.item :active="current"
+                 :icon="shown_icon"
+                 :label="label"
+                 :href="href"
+                 :class="class"
+                 :attrs="attrs"
+                 only />
+  {% endif %}
+{% endwith %}

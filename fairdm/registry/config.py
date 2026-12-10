@@ -215,8 +215,9 @@ class ModelConfiguration:
             own. Names may use Django's double-underscore paths, and may be grouped
             in tuples for layout. An empty list means the framework decides.
         exclude: Names to leave out of every component.
-        search_fields: Field paths the listing's ``q`` filter matches. ``None``
-            (the default) resolves to ``["name"]`` via ``get_search_fields()``.
+        search_fields: Field paths the listing's ``q`` filter matches as well as the
+            ones every record of its kind is searched by: a sample's name, local ID
+            and UUID, a measurement's name and UUID (``get_search_fields()``).
             Every entry must resolve to a text field, ``CharField`` or
             ``TextField``, the same test ``AdminFactory._get_search_fields`` applies
             when it picks the admin's own search fields. A numeric, boolean or date
@@ -519,8 +520,23 @@ class ModelConfiguration:
         return [name for name in flatten_fields(chosen) if name not in excluded]
 
     def get_search_fields(self) -> list[str]:
-        """Return the fields the listing's `q` filter searches, `["name"]` by default."""
-        return self.search_fields or ["name"]
+        """Return the fields the listing's `q` filter searches.
+
+        Every sample is searched by its name, local ID and UUID, and every measurement by its
+        name and UUID. A registration's `search_fields` are searched as well as those.
+        """
+        from fairdm.core.measurement.filters import SEARCH_FIELDS as MEASUREMENT_SEARCH
+        from fairdm.core.measurement.models import Measurement
+        from fairdm.core.sample.filters import SEARCH_FIELDS as SAMPLE_SEARCH
+        from fairdm.core.sample.models import Sample
+
+        if issubclass(self.model, Sample):
+            base = SAMPLE_SEARCH
+        elif issubclass(self.model, Measurement):
+            base = MEASUREMENT_SEARCH
+        else:
+            base = ["name"]
+        return list(dict.fromkeys([*base, *(self.search_fields or [])]))
 
     def _component_class(self, component: str, **factory_kwargs: Any) -> type:
         """Resolve or build one component's class, never cached.

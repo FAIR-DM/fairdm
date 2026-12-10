@@ -64,6 +64,8 @@ MVP_CONFIG = {
                 "mvp.actions.theme-cycle",
                 "mvp.actions.language-switcher-modal",
             ],
+            # The dock below the breakpoint carries the sidebar's button.
+            "mobile": {"sidebar_toggle": False},
         },
     },
     # Installable as an app. The colour is the `fairdm` theme's header, and the images

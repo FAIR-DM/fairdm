@@ -11,7 +11,7 @@ from typing import Any
 
 import django_tables2 as tables
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Case, Count, Exists, F, Model, OuterRef, QuerySet, When
+from django.db.models import Count, Exists, Model, OuterRef, QuerySet
 from django.http import Http404, HttpRequest
 from django.urls import path
 from django.utils.html import format_html
@@ -154,6 +154,32 @@ def type_counts(queryset: QuerySet) -> list[RecordType]:
     return entries
 
 
+def all_types(base_model: type[Model], counts: list[RecordType]) -> list[RecordType]:
+    """Return every registered type of a kind, with its count, most numerous first.
+
+    A type with nothing listed is offered with a count of nought, so a tab shows every type
+    and a person can open an empty one, to import into it for instance.
+
+    Args:
+        base_model: ``Sample`` or ``Measurement``.
+        counts: The counts :func:`type_counts` found, which may end with the fallback entry
+            for records of types no longer registered.
+
+    Returns:
+        One entry per registered type, and the fallback entry when ``counts`` has one, most
+        numerous first, so a page holding only unregistered records opens on them.
+    """
+    models = registry.samples if base_model is Sample else registry.measurements
+    found = {entry.model: entry for entry in counts if not entry.unregistered}
+    entries = [
+        found.get(model) or RecordType(model, registry.get_for_model(model), 0)
+        for model in models
+    ]
+    entries += [entry for entry in counts if entry.unregistered]
+    entries.sort(key=lambda entry: (-entry.count, entry.name))
+    return entries
+
+
 class NoRecords(tables.Table):
     """The table of a tab with nothing to list. It has no columns and takes no rows."""
 
@@ -208,46 +234,6 @@ class DatasetColumn(tables.Column):
         if record.dataset_open:  # type: ignore[attr-defined]
             return format_html('<a href="{}">{}</a>', value.get_absolute_url(), value)
         return str(value)
-
-
-class SampleColumn(tables.Column):
-    """A measurement's sample, named and linked only where the viewer may open it.
-
-    It reads the ``sample_open`` annotation the tab puts on every row, never the database.
-    The sample's name is never drawn for a viewer who may not open it.
-    """
-
-    def __init__(self, **kwargs: Any) -> None:
-        kwargs.setdefault("verbose_name", _("Sample"))
-        super().__init__(accessor="sample", **kwargs)
-
-    def render(self, record: Model, value: Sample) -> str:
-        """Link the sample where the viewer may open it, else give a dash."""
-        if record.sample_open:  # type: ignore[attr-defined]
-            return format_html('<a href="{}">{}</a>', value.get_absolute_url(), value)
-        return "—"
-
-    def order(self, queryset: QuerySet, is_descending: bool) -> tuple[QuerySet, bool]:
-        """Order by the sample's name, with the samples the viewer may not open last.
-
-        Only the rows with an openable sample are ordered by name. The rest sort as one block
-        after them, left to the table's primary-key tie-break in either direction, so the order
-        reveals neither which measurements share a hidden sample nor where its name would fall.
-
-        Args:
-            queryset: The rows to order.
-            is_descending: Whether the reader asked for the descending order.
-
-        Returns:
-            The ordered rows, and ``True`` to say the column ordered them itself.
-        """
-        name = Case(When(sample_open=True, then=F("sample__name")))
-        return (
-            queryset.order_by(
-                "-sample_open", name.desc() if is_descending else name.asc()
-            ),
-            True,
-        )
 
 
 def records_are_offered(request: HttpRequest, obj: Model | None) -> bool:
@@ -321,9 +307,9 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
     Attributes:
         base_model: ``Sample`` or ``Measurement``.
         kind_label: The plural name of the kind, used as the page heading.
-        record_state: ``"listed"`` when the viewer may see records, ``"empty"`` when there
-            are none to show.
-        type_entries: The types offered in the switcher, as dicts for the template.
+        record_state: ``"listed"`` when a type is registered to list, ``"empty"`` when none is.
+        type_entries: The types offered as tabs, one for each registered type and the
+            fallback, as dicts for the template.
         chosen: The type this request lists, or ``None`` when the state is ``"empty"``.
     """
 
@@ -416,7 +402,7 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         Raises:
             Http404: The address names a type that is not listed.
         """
-        counts = type_counts(self.visible_records())
+        counts = all_types(self.base_model, type_counts(self.visible_records()))
         wanted = self.kwargs.get("type")
         self.chosen = None
         self.type_entries = []
@@ -427,7 +413,7 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
             if wanted:
                 self.chosen = next((e for e in counts if e.slug == wanted), None)
         if wanted and self.chosen is None:
-            raise Http404("Nothing of that type is listed here.")
+            raise Http404("No type of that name is registered.")
         if self.chosen is None:
             self.model = self.base_model
             self.model_config = KindName(str(self.kind_label))
@@ -461,53 +447,52 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
             return NoRecords
         return self.chosen.config.get_table_class()
 
-    def get_table_kwargs(self):
-        """Lead with the record's name, then its dataset on a project, then its sample.
-
-        The dataset icon column is dropped: a dataset's rows are all in the page's dataset, and
-        a project's name theirs in a column of its own.
-        """
-        kwargs = super().get_table_kwargs()
-        if self.chosen is None:
-            return kwargs
-        lead = ["name"]
-        extra = []
-        # The registration's own order puts a measurement's name last, so the lead is pinned.
-        kwargs["exclude"] = [*kwargs["exclude"], "dataset"]
-        if self.holder != "dataset":
-            extra.append(("dataset_name", DatasetColumn()))
-            lead.append("dataset_name")
-        if self.base_model is Measurement:
-            # The base table renders ``sample`` with its own method, which a column cannot override.
-            extra.append(("sample_name", SampleColumn()))
-            kwargs["exclude"] = [*kwargs["exclude"], "sample"]
-            lead.append("sample_name")
-        kwargs["extra_columns"] = extra
-        kwargs["sequence"] = (*lead, "...")
-        return kwargs
-
     @property
     def toolbar_filters(self) -> list[str]:
-        """Draw the search and the status in the toolbar, where the filter set has them."""
+        """Draw the filters every type of the kind has in the toolbar, as the listings do.
+
+        A dataset's own tab has no dataset filter (``scope_filters``), so the toolbar has none.
+        """
         filterset = self.get_filterset_class()
         if filterset is None:
             return []
-        return [name for name in ("q", "status") if name in filterset.base_filters]
+        names = getattr(filterset, "toolbar_filters", ("q",))
+        return [
+            name
+            for name in names
+            if name in filterset.base_filters
+            and not (name == "dataset" and self.holder == "dataset")
+        ]
 
     def get_filterset_class(self):
-        """Return the chosen type's filter set, its choices scoped as the listings scope them.
+        """Return the chosen type's filter set, scoped for who this list is for.
+
+        The choices are scoped as the listings scope them, and the scoping is applied as each
+        instance is built: the table view draws the form as soon as it has the instance, so a
+        change made to the filters after that would not reach the form.
 
         Returns:
             The filter set class, or ``None`` when no type is listed.
         """
         if self.chosen is None:
             return None
-        return PublishedChoicesMixin.applied_to(
+        base = PublishedChoicesMixin.applied_to(
             self.chosen.config.get_filterset_class()
         )
+        view = self
 
-    def get_filterset(self, filterset_class=None):
-        """Build the filter set, with its record searches set to who this list is for.
+        class ScopedFilterSet(base):
+            """The filter set with its record searches set to who this list is for."""
+
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                view.scope_filters(self)
+
+        ScopedFilterSet.__name__ = base.__name__
+        return ScopedFilterSet
+
+    def scope_filters(self, filterset):
+        """Set a filter set's record searches to who this list is for.
 
         A dataset's own tab has no dataset filter, since every row is in that dataset. The
         dataset and sample searches offer what the viewer may see on a dataset or a project,
@@ -515,14 +500,8 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         contributor's page.
 
         Args:
-            filterset_class: The filter set to build, or ``None`` for this tab's.
-
-        Returns:
-            The filter set, or ``None`` when no type is listed.
+            filterset: The filter set just built, before its form is.
         """
-        filterset = super().get_filterset(filterset_class)
-        if filterset is None:
-            return None
         if self.holder == "dataset":
             filterset.filters.pop("dataset", None)
         for filter_ in filterset.filters.values():
@@ -535,20 +514,20 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
                 filter_.extra["owner"] = self.base_object
             else:
                 filter_.extra["scope"] = "public"
-        return filterset
 
     def get_listing_entries(self):
-        """Offer no switcher between the portal's listings: this page has its own."""
+        """Offer no portal listings as tabs: this page builds its own from the records it lists."""
         return []
 
     def get_empty_state_heading(self):
-        """Say that nothing matches, since an empty table here always follows a search or filter."""
-        return _("No %(type)s match") % {
-            "type": self.model_config.get_verbose_name_plural()
-        }
+        """Say that nothing matches a search or filter, or that the type has nothing here."""
+        names = {"type": self.model_config.get_verbose_name_plural()}
+        if self.chosen is not None and self.chosen.count == 0:
+            return _("No %(type)s here yet") % names
+        return _("No %(type)s match") % names
 
     def get_context_data(self, **kwargs):
-        """Add the type switcher, the state of the list and the page heading."""
+        """Add the type tabs, the state of the list and the page heading."""
         context = super().get_context_data(**kwargs)
         context["type_entries"] = self.type_entries
         context["current_type"] = next(
@@ -565,24 +544,23 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         """Say where the Import button leads, for a person who may import here.
 
         Returns:
-            A dict with ``import_url``, the import page of the listed type, when the
-            address names a type, else ``import_chooser``, the dialog of the kind's
-            types. Both are None unless this is a dataset's tab and the user holds
+            A dict with ``import_url``, the import page of the type the table shows, or
+            ``import_chooser``, the dialog of the kind's types, where no type is registered.
+            Both are None unless this is a dataset's tab and the user holds
             ``dataset.import_data`` on it.
         """
         offer = {"import_url": None, "import_chooser": None}
         if self.holder != "dataset" or not can_import(self.request, self.base_object):
             return offer
-        definition = None
-        if self.chosen is not None and self.kwargs.get("type"):
-            definition = get_definition(self.model._meta.model_name)
+        if self.chosen is None:
+            kind = self.base_model.__name__.lower()
+            offer["import_chooser"] = import_chooser(self.base_object, kind)
+            return offer
+        definition = get_definition(self.model._meta.model_name)
         if definition is not None:
             offer["import_url"] = reverse(
                 self.base_object, "import", type=definition.name
             )
-        else:
-            kind = self.base_model.__name__.lower()
-            offer["import_chooser"] = import_chooser(self.base_object, kind)
         return offer
 
     def get_page_title(self):
