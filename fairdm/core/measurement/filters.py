@@ -18,6 +18,7 @@ from fairdm.core.measurement.models import Measurement
 #: to them.
 SEARCH_FIELDS = ["name", "uuid"]
 
+
 class PartialDateFilterField(forms.CharField):
     """A ``CharField`` that validates its value as a year, a year and month, or a full date.
 
