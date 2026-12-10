@@ -40,8 +40,9 @@ these two by default; a registration only needs its own `table_class` to replace
 ## Templates
 
 - **`templates/collections/listing.html`**: the page `DataTableView` renders. Extends the
-  application shell's own `table_view.html` and adds the cross-listing switcher - a control
-  offering every other registered type's listing - whenever more than one type is registered.
+  application shell's own `table_view.html` and fills the title bar of its table card with the
+  cross-listing switcher - a control offering every other registered type's listing - whenever
+  more than one type is registered, and with the export menu before the Add button.
 
 ## Integration
 
