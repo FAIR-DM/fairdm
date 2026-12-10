@@ -76,7 +76,7 @@ class DataTableView(RecordExportMixin, FairDMTableView):
         return queryset
 
     def get_context_data(self, **kwargs):
-        """Add the registry, the listed kind and the switcher's entries."""
+        """Add the registry, the listed kind and the entries of the row of type tabs."""
         context = super().get_context_data(**kwargs)
         context["registry"] = registry
         context["kind"] = (
@@ -90,7 +90,7 @@ class DataTableView(RecordExportMixin, FairDMTableView):
         return self.model_config.get_verbose_name_plural()
 
     def get_listing_entries(self):
-        """Build the switcher entries: every listing of the same kind, most records first.
+        """Build the tab entries: every listing of the same kind, most records first.
 
         A tie is broken by the types' names, so the order is stable. A type with no published
         records is still offered, with a count of nought.

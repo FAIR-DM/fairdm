@@ -305,9 +305,9 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
     Attributes:
         base_model: ``Sample`` or ``Measurement``.
         kind_label: The plural name of the kind, used as the page heading.
-        record_state: ``"listed"`` when the viewer may see records, ``"empty"`` when there
-            are none to show.
-        type_entries: The types offered in the switcher, as dicts for the template.
+        record_state: ``"listed"`` when a type is registered to list, ``"empty"`` when none is.
+        type_entries: The types offered as tabs, one for each registered type and the
+            fallback, as dicts for the template.
         chosen: The type this request lists, or ``None`` when the state is ``"empty"``.
     """
 
@@ -514,7 +514,7 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
                 filter_.extra["scope"] = "public"
 
     def get_listing_entries(self):
-        """Offer no switcher between the portal's listings: this page has its own."""
+        """Offer no portal listings as tabs: this page builds its own from the records it lists."""
         return []
 
     def get_empty_state_heading(self):
@@ -525,7 +525,7 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         return _("No %(type)s match") % names
 
     def get_context_data(self, **kwargs):
-        """Add the type switcher, the state of the list and the page heading."""
+        """Add the type tabs, the state of the list and the page heading."""
         context = super().get_context_data(**kwargs)
         context["type_entries"] = self.type_entries
         context["current_type"] = next(

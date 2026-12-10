@@ -193,7 +193,7 @@ class ExampleMeasurementConfig(BaseMeasurementConfiguration):
         "decimal_field",
         "float_field",
     ]
-    # Narrower than the default: `name` is not searched.
+    # Searched as well as the name and UUID every measurement is searched by.
     search_fields = ["char_field"]
 
 
