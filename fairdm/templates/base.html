@@ -37,6 +37,11 @@
   {% endif %}
 {% endblock app.header.tray %}
 
+{% comment %}django-mvp draws no dock; this is FairDM's own, shown below the sidebar's breakpoint.{% endcomment %}
+{% block app.dock %}
+  <c-app.dock />
+{% endblock app.dock %}
+
 {% block extra_js %}
   {{ block.super }}
   {{ plugin_media.js }}
