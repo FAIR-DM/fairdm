@@ -3,6 +3,7 @@
 import django_tables2 as tables
 from controlled_vocabularies.fields import MultiConceptField
 from django.core.exceptions import FieldDoesNotExist
+from django.template.defaultfilters import floatformat
 from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 from django_tables2.utils import Accessor
@@ -75,6 +76,14 @@ class BaseTable(tables.Table):
                 '<a href="{}">{}</a>', value.get_absolute_url(), icon("dataset")
             )
         return icon("dataset")
+
+    def render_latitude(self, value):
+        """Show the latitude to five decimal places, about a metre, as a record's page does."""
+        return floatformat(value, 5)
+
+    def render_longitude(self, value):
+        """Show the longitude to five decimal places, about a metre, as a record's page does."""
+        return floatformat(value, 5)
 
     def value_dataset(self, value):
         """Export the dataset's UUID."""
@@ -156,7 +165,7 @@ class SampleTable(BaseTable):
         }
         sequence = ("dataset", "name", "...")
         # Kept in view while the table scrolls sideways.
-        row_headers = ("dataset", "name")
+        row_headers = "dataset"
         # `added` is not unique, so paging needs `id` as a tie-break. `id` is always a column.
         order_by = ("added", "id")
 
@@ -181,7 +190,7 @@ class MeasurementTable(BaseTable):
         }
         sequence = ("dataset", "name", "...")
         # Kept in view while the table scrolls sideways.
-        row_headers = ("dataset", "name")
+        row_headers = "dataset"
         # `modified` is not unique, so paging needs `id` as a tie-break.
         order_by = ("-modified", "id")
 
