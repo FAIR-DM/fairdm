@@ -8,7 +8,7 @@ from demo.factories import RockSampleFactory
 from demo.filters import RockSampleFilter
 from demo.models import RockSample, WaterSample
 from fairdm.core.models import Dataset, Sample
-from fairdm.core.sample.filters import SampleFilter
+from fairdm.core.sample.filters import SampleFilter, SampleFilterMixin
 from fairdm.core.vocabularies import DATE_TYPES, SAMPLE_STATUS
 from fairdm.factories import ProjectFactory, SampleDateFactory, SampleDescriptionFactory
 from fairdm.utils.choices import Visibility
@@ -209,25 +209,21 @@ class TestSampleFilterDateRangeFiltering:
         assert set(filterset.qs) == {inside}
 
 
-class TestSampleFilterBehaviour:
-    def test_image_filter_narrows_to_samples_with_an_image(self, dataset):
-        with_image = RockSample.objects.create(
-            name="Rock With Image",
-            dataset=dataset,
-            rock_type="igneous",
-            collection_date="2024-01-01",
-            image="samples/has-image.jpg",
-        )
-        without_image = RockSample.objects.create(
-            name="Rock Without Image",
-            dataset=dataset,
-            rock_type="igneous",
-            collection_date="2024-01-01",
-        )
+class TestSampleFilterMixin:
+    def test_a_type_s_filter_set_inherits_the_common_filters_and_has_no_image_filter(
+        self,
+    ):
+        assert {
+            "q",
+            "status",
+            "dataset",
+            "description",
+            "date_after",
+            "date_before",
+        } <= set(RockSampleFilter.base_filters)
+        assert "image" not in RockSampleFilter.base_filters
 
-        filterset = RockSampleFilter(
-            data={"image": "true"}, queryset=RockSample.objects.all()
+    def test_the_toolbar_names_only_filters_the_mixin_declares(self):
+        assert set(SampleFilterMixin.toolbar_filters) <= set(
+            SampleFilterMixin.declared_filters
         )
-        assert filterset.is_valid(), filterset.errors
-        assert with_image in filterset.qs
-        assert without_image not in filterset.qs

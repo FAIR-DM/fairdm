@@ -209,13 +209,19 @@ class TestNameIndex:
         )
 
     def test_every_registered_types_default_search_field_is_indexed(self):
+        from fairdm.core.measurement.filters import (
+            SEARCH_FIELDS as MEASUREMENT_SEARCH,
+        )
+        from fairdm.core.sample.filters import SEARCH_FIELDS as SAMPLE_SEARCH
         from fairdm.registry import registry
 
         for model_class in [*registry.samples, *registry.measurements]:
             config = registry.get_for_model(model_class)
-            if config.search_fields:
-                continue
-            assert config.get_search_fields() == ["name"]
+            base = (
+                SAMPLE_SEARCH if issubclass(model_class, Sample) else MEASUREMENT_SEARCH
+            )
+            assert config.get_search_fields()[: len(base)] == base
+            assert "name" in config.get_search_fields()
 
         assert self._has_index_on_name(Sample._meta.db_table)
         assert self._has_index_on_name(Measurement._meta.db_table)
