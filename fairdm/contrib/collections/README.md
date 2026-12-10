@@ -40,9 +40,10 @@ these two by default; a registration only needs its own `table_class` to replace
 ## Templates
 
 - **`templates/collections/listing.html`**: the page `DataTableView` renders. Extends the
-  application shell's own `table_view.html` and fills the title bar of its table card with the
-  cross-listing switcher - a control offering every other registered type's listing - whenever
-  more than one type is registered, and with the export menu before the Add button.
+  application shell's `table_view_fill.html`, which draws the table straight on the page. A row of
+  tabs above the table, one for each registered type of the kind with its count of records, takes
+  the place of the title bar, and the export menu sits in the toolbar. A record's Samples and
+  Measurements tabs extend it and add the Import button beside the export menu.
 
 ## Integration
 
@@ -67,7 +68,7 @@ from fairdm.core.sample.config import BaseSampleConfiguration
 class RockSampleConfig(BaseSampleConfiguration):
     model = RockSample
     fields = ["name", "location", "rock_type"]
-    search_fields = ["rock_type"]
+    search_fields = ["rock_type"]  # searched as well as name, local ID and UUID
 ```
 
 ### Custom Table Classes

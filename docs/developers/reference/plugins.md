@@ -314,44 +314,60 @@ dataset is not listed.
 
 A project's tabs are offered to anyone who may open the project, and a private project answers 404
 to everyone else. What a project's datasets hold is decided row by row, so a viewer who may see none
-of them gets the same `"empty"` page as a project with no records.
+of them gets the same page as a project with no records: every type with a count of nought.
 
 ### Types and the address
 
 `type_counts(queryset)` counts a queryset's records per registered type, most numerous first, and
 returns a list of `RecordType` entries. Each carries the model, its registry configuration, the
-count the viewer may see and the slug that names it in the address. The tab lists the most
-numerous type unless the address names another:
+count the viewer may see and the slug that names it in the address. `all_types(base_model, counts)`
+adds an entry with a count of nought for every registered type that holds none, so the tab offers
+every registered type of the kind, most numerous first and then by name. The tab lists the first
+type unless the address names another:
 
 | Address | Lists |
 |---|---|
-| `…/samples/` | The most numerous sample type |
-| `…/samples/<slug>/` | The type with that slug. It has the tab's own URL name, reversed with a `type` argument, so the tab strip marks the tab there too. 404 when the type is not listed |
+| `…/samples/` | The most numerous sample type, or the first by name when none holds a record |
+| `…/samples/<slug>/` | The type with that slug. It has the tab's own URL name, reversed with a `type` argument, so the tab strip marks the tab there too. A registered type that holds no record answers 200 with an empty table. 404 when no registered type has the slug |
 
 Records of a type that is no longer registered are listed under one more entry, `FallbackType`,
 with the slug `other`. It carries `SampleTable` or `MeasurementTable`, `SampleFilter` or
 `MeasurementFilter` and the plural name of the base model, and is offered only when such records
 exist.
 
-A tab with nothing to list builds no table and no filter set. Its table is `NoRecords`, which has
-no columns, and `KindName` stands in for the registry configuration so the page can still name the
-kind. The page answers 200 and `record_state` is `"empty"` in its context. The context also holds
-`type_entries`, one dict per listed type with its name, address and count, `kind` and `holder`.
+A tab builds no table and no filter set only when no type of the kind is registered. Its table is
+`NoRecords`, which has no columns, and `KindName` stands in for the registry configuration so the
+page can still name the kind. The page answers 200 and `record_state` is `"empty"` in its context.
+Otherwise `record_state` is `"listed"`, even when the shown type holds no record, and the table's
+empty state reads "No <type> here yet". The context holds `type_entries`, one dict per type with its
+name, address, count and `is_current`, `current_type`, `kind` and `holder`.
+
+### The page
+
+`RecordsTab` renders `record_lists/records.html`, which extends the template of the portal's own
+listings, `collections/listing.html`. Both draw `<c-list.type-tabs>`, a row of link tabs with the
+count of each type in a badge, above a table that fills the space under the app header. The current
+type's tab is marked with `aria-current="page"`, and choosing one swaps the page's `main` in place
+through `hx-boost`. There is no title bar. The export menu, and on a dataset's tab for a person who
+may import, the Import button, sit in the actions slot of the toolbar. The Import button links
+straight to the import page of the type shown. Only where no type is registered does it open the
+dialog that lists the kind's types (`import_chooser`).
 
 ### Columns, filters and search
 
 The table is the one generated for the type's registration, so the tab and the portal-wide listing
-of that type show the same columns. The filter set and the search come from the registration in the
-same way: `ModelConfiguration.get_table_class()` and `get_filterset_class()`, and the `q` filter
-that `search_fields` builds. The tab then changes four things:
+of that type show the same table: the pinned dataset icon, the name and the type's own columns. The
+filter set and the search come from the registration in the same way:
+`ModelConfiguration.get_table_class()` and `get_filterset_class()`, and the `q` filter that the
+registration's `search_fields` add to the search by name, local ID and UUID. The tab then changes two things:
 
-- The first columns are the record's name and, on measurements, `SampleColumn`. It links a sample
-  only where the viewer may open it and shows a dash otherwise, and it orders the samples the viewer
-  may not open as one block after the named ones.
-- `DatasetColumn` names a record's dataset and links it where the viewer may open it. A project's
-  and a contributor's tabs add it right after the name, as `dataset_name`. A dataset's own tab does not.
 - `StableOrderData` ends every ordering with the primary key, so a page never repeats a row.
 - Fifty rows are shown to a page.
+
+Each row carries `dataset_open` and, on measurements, `sample_open`. A measurement's sample is
+named and linked in the table only where the viewer may open it, and the cell reads "Unpublished"
+otherwise. The toolbar draws the filters the type's filter set names on `toolbar_filters`
+(`SampleFilterMixin` and `MeasurementFilterMixin` set them), and leaves the dataset filter out on a dataset's own tab. The panel holds the others.
 
 The filter set's choices are scoped as on the portal-wide listings, through
 `PublishedChoicesMixin`. `RecordsTab.scope_filters()` then changes two things on each filter set as

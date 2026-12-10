@@ -6,28 +6,28 @@ A dataset's page, a project's page and a person's or organization's page each ha
 
 1. Open the dataset's page. See [The dataset page](dataset.md).
 2. Open **Samples** or **Measurements** in the row of tabs under the header. You can also select the **Samples** or **Measurements** figure on the **Overview** tab, which links to the same tab.
-3. If the dataset holds more than one type, the heading is a menu. Select it and choose a type. The menu gives the number of records of each type, and the most numerous type is shown first.
-4. Search or filter the table. The search box in the toolbar looks in the fields the type's registration lists for search. The **Filters** button opens the other filters of the type.
+3. A row of tabs above the table has one tab for every type the portal registers, with the number of records the dataset holds of it, and the most numerous type first. Choose a tab to see that type. A type with no records has a tab with a count of 0, and its table says there are none yet.
+4. Search or filter the table. The search box in the toolbar looks in the name, the local ID and the UUID, and in the other fields the type's registration lists for search. The **Filters** button opens the other filters of the type. If you may import into the dataset, the toolbar also has an **Import** button that opens the import page of the type shown.
 5. Select a column heading to sort by it. Select a name to open the record.
 
-A measurement's second column is its sample. It is a link when you may open the sample, and a dash when you may not. A measurement can be made on a sample of another dataset.
+The first column of the table is the record's dataset, as an icon, and the second is its name. Both stay in view while the table scrolls sideways. A measurement's table has a **Sample** column. It is a link when you may open the sample, and reads "Unpublished" when you may not. A measurement can be made on a sample of another dataset.
 
 ## Browse a project's samples and measurements
 
 1. Open the project's page.
 2. Open **Samples** or **Measurements** in the row of tabs under the header, or select the matching figure on the **Overview** tab.
-3. The tab lists the records of all the project's datasets that you may see. The column after the name gives each record's dataset. It is a link when you may open the dataset.
+3. The tab lists the records of all the project's datasets that you may see. The first column gives each record's dataset as an icon. It is a link when you may open the dataset.
 4. Choose a type, search, filter and sort as on a dataset's tab. The **Dataset** filter narrows the list to the datasets you choose.
 
 A project's **Measurements** tab lists the measurements made in the project's datasets, including those made on a sample of another project. That sample is not on the project's **Samples** tab.
 
-A project's tabs are open to everyone who may open the project. If you may see no record in any of its datasets, because they are not published or are private, the tab says there is nothing to list, as it does for a project with no records.
+A project's tabs are open to everyone who may open the project. If you may see no record in any of its datasets, because they are not published or are private, every type shows a count of 0, as it does for a project with no records.
 
 ## Browse a person's or an organization's samples and measurements
 
 1. Open the person's or organization's page.
 2. Open **Samples** or **Measurements** in the row of tabs under the header.
-3. Choose a type, search, filter and sort as on a dataset's tab. The column after the name gives each record's dataset, a link when you may open it.
+3. Choose a type, search, filter and sort as on a dataset's tab. The first column gives each record's dataset as an icon, a link when you may open it.
 
 The tabs list a record in these cases:
 
@@ -38,9 +38,9 @@ The tabs list a record in these cases:
 
 Credit does not spread any further. Being credited on a sample does not list other people's measurements of it, and an organization does not list the records its members are credited on. A record that qualifies in several ways is listed once.
 
-Everyone sees the records that are published and public. A person who opens their own page also sees the records they hold a level on, such as those in a private dataset or an unpublished one, and the filters offer their own records. An organization's page lists only published public records, even for the members of its team. A person or organization with nothing you may see gets the same message as one with no records.
+Everyone sees the records that are published and public. A person who opens their own page also sees the records they hold a level on, such as those in a private dataset or an unpublished one, and the filters offer their own records. An organization's page lists only published public records, even for the members of its team. A person or organization with nothing you may see gets the same tabs, all with a count of 0, as one with no records.
 
-A **Measurements** tab can list a measurement made in a published dataset on a sample whose own dataset is not published. The **Sample** column then shows a dash.
+A **Measurements** tab can list a measurement made in a published dataset on a sample whose own dataset is not published. The **Sample** column then reads "Unpublished".
 
 ## Browse a sample's measurements
 
@@ -54,7 +54,7 @@ The tab lists the measurements whose own dataset you may see. Being on the team 
 
 ## Find records of a type the portal no longer registers
 
-When a dataset holds records of a type the portal has stopped registering, the heading menu has one more entry, **Other**. It lists them in a basic table with the columns every sample, or every measurement, has. On a sample's **Measurements** tab they come last, in a table headed **Measurements**.
+When a dataset holds records of a type the portal has stopped registering, the row of tabs has one more tab, **Other**. It lists them in a basic table with the columns every sample, or every measurement, has. On a sample's **Measurements** tab they come last, in a table headed **Measurements**.
 
 ## When a tab is missing
 
@@ -67,7 +67,7 @@ A tab is shown only to people who may see the dataset's records.
 
 A person's or organization's page always has both tabs. They list only what you may see.
 
-A dataset that holds no samples still has the tab. It says that the dataset has none.
+A dataset that holds no samples still has the tab. Every sample type has a tab with a count of 0.
 
 ## Why the figures and the tabs agree
 
