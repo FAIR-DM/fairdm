@@ -265,7 +265,7 @@ class TestDashboardStart:
         opener = page.select_one('[data-card="start"] [aria-haspopup="dialog"]')
         dialog = page.select_one('[data-card="start"] dialog')
         assert opener is not None
-        assert dialog.select_one(".mvp-modal-title").get_text(strip=True)
+        assert dialog.select_one("[data-modal-part=header] h2").get_text(strip=True)
         rows = dialog.select("[data-search]")
         assert {row.select_one("a")["href"] for row in rows} == {
             reverse("dataset:imports", kwargs={"uuid": d.uuid}) for d in (mine, other)

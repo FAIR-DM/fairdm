@@ -1,34 +1,40 @@
-{% extends "table_view.html" %}
+{% extends "collections/listing.html" %}
 {% load i18n humanize %}
 {% comment %}
   The Samples and Measurements tabs of a dataset, a project, a person and an organization: one
-  registered type's table at a time. The heading names the type shown and, where several are listed,
-  is the switcher between them.
+  registered type's table at a time, on the same page as the portal's listings. The row of tabs
+  above the table moves between the types listed here, and the export and import menus sit in the
+  toolbar. With nothing to list, the empty state replaces the table.
 {% endcomment %}
-{% block page.title %}
-  {% if current_type %}
-    <c-list.type-heading name="{{ current_type.name }}" kind="{{ kind }}" :entries="type_entries" boost />
-  {% else %}
-    <h1 class="text-xl font-semibold leading-tight truncate">{{ page.title }}</h1>
+{% block page.toolbar %}{% if record_state == "listed" %}{{ block.super }}{% endif %}{% endblock page.toolbar %}
+
+{% block page.toolbar_actions %}
+  {% if export_menu or import_url or import_chooser %}
+    <div class="ie-tools">
+      <c-import.export-menu :menu="export_menu" />
+      {% if import_url %}
+        <a class="btn btn-sm btn-primary" href="{{ import_url }}"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {% translate "Import" %}</a>
+      {% elif import_chooser %}
+        {% translate "Import" as import_label %}
+        <c-import.import-menu :chooser="import_chooser" label="{{ import_label }}" />
+      {% endif %}
+    </div>
   {% endif %}
-{% endblock page.title %}
+{% endblock page.toolbar_actions %}
 
-{% block page.summary %}
-  {% if record_state == "listed" %}{{ block.super }}{% endif %}
-{% endblock page.summary %}
+{% block page.pager %}{% if record_state == "listed" %}{{ block.super }}{% endif %}{% endblock page.pager %}
 
-{% block page.side %}
-  {% if record_state == "listed" %}{{ block.super }}{% endif %}
-{% endblock page.side %}
-
-{% block page.panel %}
-  {% if record_state == "listed" %}{{ block.super }}{% endif %}
-{% endblock page.panel %}
-
-{% block page.content %}
+{% block page.table %}
   {% if record_state == "listed" %}
-    <c-mvp-tables.django-table :table="table" class="flex-1 min-h-0" />
+    {{ block.super }}
   {% else %}
+    <c-list.type-tabs kind="{{ kind }}" :entries="type_entries" />
+    <header class="mvpl-header mvp-table-title-bar">
+      <c-title :title="page.title" />
+      <div class="mvp-table-actions">
+        <c-mvp.page.list.actions.create compact size="sm" :directory="directory" :create_form="create_form" :create_modal_title="create_modal_title" />
+      </div>
+    </header>
     <div class="flex-1 flex items-center justify-center px-4">
         {% if kind == "sample" %}
           {% if holder == "dataset" %}
@@ -68,23 +74,4 @@
         </div>
     </div>
   {% endif %}
-{% endblock page.content %}
-
-{% block page.actions %}
-  {% if record_state == "listed" and export_menu or record_state == "listed" and import_url or record_state == "listed" and import_chooser %}
-    <div class="ie-tools">
-      <c-import.export-menu :menu="export_menu" />
-      {% if import_url %}
-        <a class="btn btn-sm btn-primary" href="{{ import_url }}"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {% translate "Import" %}</a>
-      {% elif import_chooser %}
-        {% translate "Import" as import_label %}
-        <c-import.import-menu :chooser="import_chooser" label="{{ import_label }}" />
-      {% endif %}
-    </div>
-  {% endif %}
-  {{ block.super }}
-{% endblock page.actions %}
-
-{% block page.footer %}
-  {% if record_state == "listed" %}{{ block.super }}{% endif %}
-{% endblock page.footer %}
+{% endblock page.table %}

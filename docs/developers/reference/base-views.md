@@ -141,7 +141,7 @@ class ProjectListView(FairDMListView):
 
 ## `FairDMTableView`
 
-A paginated list drawn as a table by django-tables2. The template must render `{{ table }}`. Nothing renders it for you.
+A paginated list drawn as a table by django-tables2. The default page draws the table in a card, with its title, row count, Add button, search, filters and pager. A subclass of the page overrides the block of the part it changes.
 
 - Based on: `MetadataMixin`, `MVPTableView`.
 - Context: `meta`, `page`, `table`, `filter`.
@@ -150,10 +150,16 @@ A paginated list drawn as a table by django-tables2. The template must render `{
 |---|---|---|---|
 | `model` | model class | None | The model to list |
 | `table_class` | `django_tables2.Table` subclass | None | The columns. Required |
-| `template_name` | `str` | None | The template that renders `{{ table }}`. Required |
+| `template_name` | `str` | `"table_view.html"` | The page. `"table_view_fill.html"` draws the table straight on the page, with no card, filling the height under the app header |
+| `table_fit` | `str` | `"screen"` | `"screen"` fits the card under the app header so only the rows scroll. `"content"` lets the card grow with its rows |
+| `table_filters_as` | `str` | `"drawer"` | `"drawer"` opens the filters from the Filters button. `"beside"` puts them in a column next to the table |
 | `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset that holds the search and the filters. A `SortFilter` on it is ignored, because the column headers sort |
 | `toolbar_filters` | list of `str` | `[]` | The names of the filterset fields drawn in the toolbar |
 | `paginate_by` | `int` | `100` | Rows per page. It is the only page-size control. It takes precedence over `Table.Meta.per_page` |
+
+The filter fields are drawn with ids that start `id_filter_`, such as `id_filter_status`, so a field never shares an id with the same field of the create form on the page.
+
+A page that extends `table_view.html` overrides these blocks: `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` and `page.table_container`. Emptying a block leaves its part out. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>`, and buttons before Filters go in the `actions` slot of `<c-mvp-tables.table.toolbar>`.
 
 A view that declares `order_by` raises `ImproperlyConfigured`. Put the ordering on the table class.
 
@@ -175,7 +181,6 @@ class StationTableView(FairDMTableView):
     model = Station
     table_class = StationTable
     filterset_class = StationFilter
-    template_name = "stations/station_table.html"
 ```
 
 ## `FairDMDetailView`

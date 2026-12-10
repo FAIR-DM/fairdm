@@ -518,9 +518,10 @@ class FilterFactory(ComponentFactory):
 
         fields = self.get_fields()
 
-        # django-filter rejects names that are not model fields.
+        # django-filter rejects names that are not model fields. The name has no filter of its
+        # own: the search covers it.
         model_field_names = {f.name for f in self.model._meta.get_fields()}
-        fields = [f for f in fields if f in model_field_names]
+        fields = [f for f in fields if f in model_field_names and f != "name"]
 
         filter_overrides = self._get_smart_filters(fields)
 

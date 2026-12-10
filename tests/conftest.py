@@ -80,7 +80,7 @@ def filter_placement():
         """
         soup = BeautifulSoup(response.content, "html.parser")
         form = soup.select_one("form#filterForm")
-        panel = soup.select_one("#filters")
+        panel = soup.select_one("#filters, .mvp-table-filter-panel")
         in_panel = {tag["name"] for tag in panel.select("[name]")} if panel else set()
         in_form = {tag["name"] for tag in form.select("[name]")}
         return in_form - in_panel, in_panel

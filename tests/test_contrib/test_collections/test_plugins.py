@@ -72,6 +72,11 @@ def tab_links(response, dataset):
     return wanted & set(strip)
 
 
+def held(response):
+    """Return the counts of the types a tab holds records of, in the order offered."""
+    return [e["count"] for e in response.context["type_entries"] if e["count"]]
+
+
 def query_count(client, url):
     """Return how many queries a page costs once the per-process caches are warm."""
     client.get(url)
@@ -115,29 +120,31 @@ class TestDatasetRecords:
         assert {type(r) for r in listed(measurements)} == {XRFMeasurement}
         assert len(listed(measurements)) == 3
 
-    def test_exactly_the_types_the_dataset_holds_are_offered_with_their_counts(
+    def test_every_registered_type_is_offered_with_its_count_and_the_held_ones_lead(
         self, client, dataset
     ):
         samples = client.get(address(dataset, "samples"))
         measurements = client.get(address(dataset, "measurements"))
 
-        assert [e["count"] for e in samples.context["type_entries"]] == [3, 2]
-        assert [e["count"] for e in measurements.context["type_entries"]] == [3, 2]
-        assert [e["url"] for e in samples.context["type_entries"]] == [
+        assert held(samples) == [3, 2]
+        assert held(measurements) == [3, 2]
+        assert len(samples.context["type_entries"]) == len(registry.samples)
+        assert len(measurements.context["type_entries"]) == len(registry.measurements)
+        assert [e["url"] for e in samples.context["type_entries"]][:2] == [
             address(dataset, "samples", RockSample),
             address(dataset, "samples", SoilSample),
         ]
+        assert {e["count"] for e in samples.context["type_entries"][2:]} == {0}
 
     def test_a_tie_in_counts_is_ordered_by_name(self, client):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         SoilSampleFactory(dataset=dataset)
         RockSampleFactory(dataset=dataset)
 
-        response = client.get(address(dataset, "samples"))
+        entries = client.get(address(dataset, "samples")).context["type_entries"]
 
-        names = [e["name"] for e in response.context["type_entries"]]
-        assert len(names) == 2
-        assert names == sorted(names)
+        assert [e["count"] for e in entries][:2] == [1, 1]
+        assert entries == sorted(entries, key=lambda e: (-e["count"], e["name"]))
 
     def test_a_types_own_address_shows_that_type(self, client, dataset):
         response = client.get(address(dataset, "samples", SoilSample))
@@ -148,13 +155,19 @@ class TestDatasetRecords:
         current = [e for e in response.context["type_entries"] if e["is_current"]]
         assert [e["count"] for e in current] == [2]
 
-    def test_a_type_the_dataset_holds_none_of_is_not_found(self, client):
+    def test_a_type_the_dataset_holds_none_of_is_shown_with_a_count_of_nought(
+        self, client
+    ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         RockSampleFactory(dataset=dataset)
 
         response = client.get(address(dataset, "samples", SoilSample))
 
-        assert response.status_code == 404
+        assert response.status_code == 200
+        assert listed(response) == []
+        current = response.context["current_type"]
+        assert current["url"] == address(dataset, "samples", SoilSample)
+        assert current["count"] == 0
 
     def test_an_unregistered_slug_is_not_found(self, client, dataset):
         url = reverse(
@@ -249,26 +262,36 @@ class TestRecordState:
         assert len(listed(samples)) == 1
         assert len(listed(measurements)) == 1
 
-    @pytest.mark.parametrize("kind", ["samples", "measurements"])
-    def test_a_dataset_holding_nothing_is_empty_for_everyone(self, client, kind):
+    @pytest.mark.parametrize(
+        ("kind", "types"), [("samples", "samples"), ("measurements", "measurements")]
+    )
+    def test_a_dataset_holding_nothing_still_offers_every_type_with_a_count_of_nought(
+        self, client, kind, types
+    ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
 
         overview = client.get(dataset.get_absolute_url())
         response = client.get(address(dataset, kind))
 
+        entries = response.context["type_entries"]
         assert len(tab_links(overview, dataset)) == 2
         assert response.status_code == 200
-        assert response.context["record_state"] == "empty"
-        assert response.context["type_entries"] == []
+        assert response.context["record_state"] == "listed"
+        assert len(entries) == len(getattr(registry, types))
+        assert {e["count"] for e in entries} == {0}
+        assert [e["is_current"] for e in entries].count(True) == 1
+        assert listed(response) == []
 
-    def test_an_unpublished_dataset_holding_nothing_is_empty_for_its_team(self, client):
+    def test_an_unpublished_dataset_holding_nothing_lists_every_type_for_its_team(
+        self, client
+    ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         client.force_login(team_member(dataset))
 
         response = client.get(address(dataset, "samples"))
 
         assert response.status_code == 200
-        assert response.context["record_state"] == "empty"
+        assert {e["count"] for e in response.context["type_entries"]} == {0}
         assert len(tab_links(client.get(dataset.get_absolute_url()), dataset)) == 2
 
     def test_with_no_measurement_type_registered_the_tab_is_empty(
@@ -332,67 +355,46 @@ def sample_dataset():
 
 
 class TestRecordTable:
-    def test_measurements_lead_with_name_then_sample_and_have_no_dataset(
+    def test_the_tab_draws_the_listings_table_pinning_the_dataset_then_the_name(
         self, client, sample_dataset
     ):
-        response = client.get(address(sample_dataset, "measurements"))
+        measurements = client.get(address(sample_dataset, "measurements"))
+        samples = client.get(address(sample_dataset, "samples"))
 
-        names = [column.name for column in table_of(response).columns]
-        assert names[:2] == ["name", "sample_name"]
-        assert "dataset" not in names
-        assert "sample" not in names
-
-    def test_samples_lead_with_name_and_have_no_dataset(self, client, dataset):
-        response = client.get(address(dataset, "samples"))
-
-        names = [column.name for column in table_of(response).columns]
-        assert names[0] == "name"
-        assert "dataset" not in names
+        for response in (measurements, samples):
+            table = table_of(response)
+            assert [c.name for c in table.columns][:2] == ["dataset", "name"]
+        assert "sample" in [c.name for c in table_of(measurements).columns]
 
     def test_a_sample_the_viewer_may_open_is_linked(self, client, sample_dataset):
         shown = sample_dataset.records["shown"]
         response = client.get(address(sample_dataset, "measurements"))
 
-        drawn = cell(response, sample_dataset.records["own"], "sample_name")
+        drawn = cell(response, sample_dataset.records["own"], "sample")
 
         assert f'href="{shown.get_absolute_url()}"' in drawn
 
-    def test_a_sample_the_viewer_may_not_see_is_a_dash_and_never_named(
+    def test_a_sample_the_viewer_may_not_see_is_never_named_or_linked(
         self, client, sample_dataset
     ):
         response = client.get(address(sample_dataset, "measurements"))
 
-        assert cell(response, sample_dataset.records["behind"], "sample_name") == "—"
+        drawn = cell(response, sample_dataset.records["behind"], "sample")
+        assert "Zq-hidden-sample" not in drawn
+        assert "href" not in drawn
         assert "Zq-hidden-sample" not in response.content.decode()
         assert "Zq-also-hidden" not in response.content.decode()
 
-    def test_the_sample_is_opened_by_the_viewers_own_credit_on_that_sample_alone(
-        self, client, sample_dataset
-    ):
-        hidden = sample_dataset.records["hidden"]
-        user = UserFactory()
-        ContributionFactory(
-            content_object=hidden, contributor=user, level=ContributionLevel.VIEW
-        )
-        client.force_login(user)
+    def test_a_sample_in_a_private_dataset_is_never_named_to_a_visitor(self, client):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        hidden = RockSampleFactory(dataset=private, name="Zq-private-name")
+        run = XRFMeasurementFactory(dataset=dataset, sample=hidden)
 
-        response = client.get(address(sample_dataset, "measurements"))
+        response = client.get(address(dataset, "measurements"))
 
-        opened = cell(response, sample_dataset.records["behind"], "sample_name")
-        assert f'href="{hidden.get_absolute_url()}"' in opened
-        assert (
-            cell(response, sample_dataset.records["behind_too"], "sample_name") == "—"
-        )
-
-    def test_the_team_of_the_samples_dataset_may_open_the_sample(
-        self, client, sample_dataset
-    ):
-        client.force_login(team_member(sample_dataset.other))
-
-        response = client.get(address(sample_dataset, "measurements"))
-
-        opened = cell(response, sample_dataset.records["behind"], "sample_name")
-        assert "href=" in opened
+        assert run.pk in {r.pk for r in listed(response)}
+        assert "Zq-private-name" not in response.content.decode()
 
     def test_search_filter_and_sort_stay_within_the_dataset(
         self, client, sample_dataset
@@ -423,7 +425,62 @@ class TestRecordTable:
 
         assert [r.pk for r in rows] == [sample_dataset.records["own"].pk]
 
-    @pytest.mark.parametrize("sort", ["sample_name", "-sample_name"])
+    def test_the_order_of_a_generated_table_ends_in_a_unique_key(
+        self, client, sample_dataset
+    ):
+        url = address(sample_dataset, "measurements")
+
+        for params in ({}, {"sort": "name"}, {"sort": "-sample"}):
+            ordering = table_of(client.get(url, params)).data.data.query.order_by
+            assert str(ordering[-1]).lstrip("-") in ("pk", "id")
+
+    def test_the_order_of_a_declared_table_with_no_order_by_ends_in_a_unique_key(
+        self, client, sample_dataset, monkeypatch
+    ):
+        class Plain(tables.Table):
+            name = tables.Column()
+
+            class Meta:
+                model = XRFMeasurement
+                fields = ("name",)
+
+        monkeypatch.setattr(Measurements, "get_table_class", lambda self: Plain)
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        ordering = table_of(response).data.data.query.order_by
+        assert str(ordering[-1]).lstrip("-") in ("pk", "id")
+
+    def test_the_sample_is_opened_by_the_viewers_own_credit_on_that_sample_alone(
+        self, client, sample_dataset
+    ):
+        hidden = sample_dataset.records["hidden"]
+        user = UserFactory()
+        ContributionFactory(
+            content_object=hidden, contributor=user, level=ContributionLevel.VIEW
+        )
+        client.force_login(user)
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        opened = cell(response, sample_dataset.records["behind"], "sample")
+        assert f'href="{hidden.get_absolute_url()}"' in opened
+        assert (
+            cell(response, sample_dataset.records["behind_too"], "sample")
+            == "Unpublished"
+        )
+
+    def test_the_team_of_the_samples_dataset_may_open_the_sample(
+        self, client, sample_dataset
+    ):
+        client.force_login(team_member(sample_dataset.other))
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        opened = cell(response, sample_dataset.records["behind"], "sample")
+        assert "href=" in opened
+
+    @pytest.mark.parametrize("sort", ["sample", "-sample"])
     def test_sorting_by_sample_puts_the_hidden_samples_in_one_block_after_the_named(
         self, client, sample_dataset, sort
     ):
@@ -445,35 +502,9 @@ class TestRecordTable:
             rows = listed(client.get(url, {"sort": sort}))
             return [r.pk for r in rows if not r.sample_open]
 
-        ascending = hidden_block("sample_name")
+        ascending = hidden_block("sample")
         assert len(ascending) == 2
-        assert hidden_block("-sample_name") == ascending
-
-    def test_the_order_of_a_generated_table_ends_in_a_unique_key(
-        self, client, sample_dataset
-    ):
-        url = address(sample_dataset, "measurements")
-
-        for params in ({}, {"sort": "name"}, {"sort": "-sample_name"}):
-            ordering = table_of(client.get(url, params)).data.data.query.order_by
-            assert str(ordering[-1]).lstrip("-") in ("pk", "id")
-
-    def test_the_order_of_a_declared_table_with_no_order_by_ends_in_a_unique_key(
-        self, client, sample_dataset, monkeypatch
-    ):
-        class Plain(tables.Table):
-            name = tables.Column()
-
-            class Meta:
-                model = XRFMeasurement
-                fields = ("name",)
-
-        monkeypatch.setattr(Measurements, "get_table_class", lambda self: Plain)
-
-        response = client.get(address(sample_dataset, "measurements"))
-
-        ordering = table_of(response).data.data.query.order_by
-        assert str(ordering[-1]).lstrip("-") in ("pk", "id")
+        assert hidden_block("-sample") == ascending
 
 
 class TestRecordColumns:
@@ -560,37 +591,59 @@ class TestRecordPage:
             assert [crumb["text"] for crumb in trail[-2:]] == [str(dataset), label]
             assert trail[-2]["href"] == dataset.get_absolute_url()
 
-    def test_the_switcher_links_each_listed_type_to_its_address(self, client, dataset):
-        response = client.get(address(dataset, "samples"))
+    def test_the_tabs_link_every_registered_type_and_mark_the_current_one(
+        self, client, dataset, type_tabs
+    ):
+        response = client.get(address(dataset, "samples", SoilSample))
 
-        switcher = self.page(response).find(id="type-switcher")
-        links = {a["href"] for a in switcher.find_all("a", href=True)}
-        assert links == {
+        tabs = type_tabs(response)
+        assert len(tabs) == len(registry.samples)
+        assert {t["url"] for t in tabs} >= {
             address(dataset, "samples", RockSample),
             address(dataset, "samples", SoilSample),
         }
+        assert [t["url"] for t in tabs if t["current"]] == [
+            address(dataset, "samples", SoilSample)
+        ]
+        counts = {t["url"]: t["count"] for t in tabs}
+        assert counts[address(dataset, "samples", RockSample)] == "3"
+        assert counts[address(dataset, "samples", SoilSample)] == "2"
 
-    def test_one_listed_type_has_no_switcher(self, client):
+    def test_one_held_type_still_has_a_tab_for_every_registered_type(
+        self, client, type_tabs
+    ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         RockSampleFactory(dataset=dataset)
 
-        response = client.get(address(dataset, "samples"))
+        tabs = type_tabs(client.get(address(dataset, "samples")))
 
-        assert response.status_code == 200
-        assert self.page(response).find(id="type-switcher") is None
+        assert len(tabs) == len(registry.samples) > 1
 
     def test_the_filter_panel_is_drawn_where_records_are_listed(self, client, dataset):
         response = client.get(address(dataset, "samples"))
 
         assert self.page(response).find(id="filterForm") is not None
 
-    def test_an_empty_tab_has_no_filter_panel(self, client):
+    def test_an_empty_type_keeps_its_filter_panel_and_toolbar_search(
+        self, client, filter_placement
+    ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
 
-        response = client.get(address(dataset, "samples"))
+        toolbar, _panel = filter_placement(client.get(address(dataset, "samples")))
 
-        assert response.status_code == 200
-        assert self.page(response).find(id="filterForm") is None
+        assert "q" in toolbar
+
+    def test_the_toolbar_draws_the_mixins_filters_and_leaves_out_the_datasets_own(
+        self, client, dataset, filter_placement
+    ):
+        from fairdm.core.measurement.filters import MeasurementFilterMixin
+        from fairdm.core.sample.filters import SampleFilterMixin
+
+        samples, _ = filter_placement(client.get(address(dataset, "samples")))
+        measurements, _ = filter_placement(client.get(address(dataset, "measurements")))
+
+        assert samples == set(SampleFilterMixin.toolbar_filters) - {"dataset"}
+        assert measurements == set(MeasurementFilterMixin.toolbar_filters) - {"dataset"}
 
 
 class TestUnregisteredType:
@@ -628,13 +681,16 @@ class TestUnregisteredType:
         assert len(listed(response)) == 2
         assert type(response.context["table"]) is SampleTable
 
-    def test_a_dataset_holding_only_unregistered_records_answers_200_and_lists_them(
+    def test_a_dataset_holding_only_unregistered_records_lists_them_under_the_fallback(
         self, client, soils_unregistered
     ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         SoilSampleFactory.create_batch(3, dataset=dataset)
+        fallback = reverse(
+            "dataset:samples", kwargs={"uuid": dataset.uuid, "type": "other"}
+        )
 
-        response = client.get(address(dataset, "samples"))
+        response = client.get(fallback)
 
         assert response.status_code == 200
         assert len(listed(response)) == 3
@@ -734,8 +790,8 @@ class TestProjectRecords:
 
         assert samples.status_code == measurements.status_code == 200
         assert {r.pk for r in listed(samples)} == {r.pk for r in project.rocks}
-        assert [e["count"] for e in samples.context["type_entries"]] == [2]
-        assert [e["count"] for e in measurements.context["type_entries"]] == [3]
+        assert held(samples) == [2]
+        assert held(measurements) == [3]
         everything = samples.content.decode() + measurements.content.decode()
         assert project.private.name not in everything
         assert project.unpublished.name not in everything
@@ -748,12 +804,12 @@ class TestProjectRecords:
         samples = client.get(project_address(project, "samples"))
         measurements = client.get(project_address(project, "measurements"))
 
-        assert [e["count"] for e in samples.context["type_entries"]] == [3, 2]
-        assert [e["count"] for e in measurements.context["type_entries"]] == [3, 1]
+        assert held(samples) == [3, 2]
+        assert held(measurements) == [3, 1]
         assert {type(r) for r in listed(samples)} == {SoilSample}
         assert project.unpublished.name not in samples.content.decode()
 
-    def test_each_row_names_its_dataset_after_its_own_name_and_links_it_where_it_opens(
+    def test_each_row_pins_its_dataset_and_links_it_unless_the_dataset_is_private(
         self, client, project
     ):
         client.force_login(team_member(project.private))
@@ -762,15 +818,12 @@ class TestProjectRecords:
         rocks = client.get(project_address(project, "samples", RockSample))
 
         names = [column.name for column in table_of(samples).columns]
-        assert names[:2] == ["name", "dataset_name"]
-        assert "dataset" not in names
+        assert names[:2] == ["dataset", "name"]
         soil = listed(samples)[0]
-        assert f'href="{project.private.get_absolute_url()}"' in cell(
-            samples, soil, "dataset_name"
-        )
+        assert "href" not in cell(samples, soil, "dataset")
         rock = listed(rocks)[0]
         assert f'href="{project.published.get_absolute_url()}"' in cell(
-            rocks, rock, "dataset_name"
+            rocks, rock, "dataset"
         )
 
     def test_a_measurement_on_another_projects_sample_is_listed_and_the_sample_is_not(
@@ -782,19 +835,19 @@ class TestProjectRecords:
         assert project.borrowing.pk in {r.pk for r in listed(measurements)}
         assert project.foreign_rock.pk not in {r.pk for r in listed(samples)}
 
-    def test_a_type_only_a_private_dataset_holds_is_not_found_to_a_visitor(
+    def test_a_type_only_a_private_dataset_holds_lists_nothing_to_a_visitor(
         self, client, project
     ):
-        assert (
-            client.get(project_address(project, "samples", SoilSample)).status_code
-            == 404
-        )
-        assert (
-            client.get(
-                project_address(project, "measurements", ICP_MS_Measurement)
-            ).status_code
-            == 404
-        )
+        for kind, model in (
+            ("samples", SoilSample),
+            ("measurements", ICP_MS_Measurement),
+        ):
+            response = client.get(project_address(project, kind, model))
+
+            assert response.status_code == 200
+            assert listed(response) == []
+            assert response.context["current_type"]["count"] == 0
+            assert project.private.name not in response.content.decode()
 
     @pytest.mark.parametrize("kind", ["samples", "measurements"])
     def test_no_visible_record_is_the_same_empty_as_no_record_at_all(
@@ -820,12 +873,15 @@ class TestProjectRecords:
                 (
                     response.status_code,
                     response.context["record_state"],
-                    response.context["type_entries"],
+                    [e["count"] for e in response.context["type_entries"]],
                     len(listed(response)),
                 )
             )
 
-        assert answers == [(200, "empty", [], 0)] * 3
+        assert len(set(map(str, answers))) == 1
+        status, state, counts, rows = answers[0]
+        assert (status, state, rows) == (200, "listed", 0)
+        assert counts and set(counts) == {0}
 
     def test_a_private_project_is_not_found_to_a_visitor_and_open_to_its_team(
         self, client
@@ -1076,7 +1132,9 @@ class TestContributorRecords:
 
         run = credited.runs_listed[1]
         assert run.pk in {r.pk for r in listed(response)}
-        assert cell(response, run, "sample_name") == "—"
+        drawn = cell(response, run, "sample")
+        assert "href" not in drawn
+        assert run.sample.name not in drawn
 
     def test_each_rows_dataset_is_linked_where_it_opens(self, client, credited):
         response = client.get(contributor_address(credited, "samples"))
@@ -1085,7 +1143,7 @@ class TestContributorRecords:
             r for r in listed(response) if r.dataset_id == credited.held["own"].pk
         )
         assert f'href="{credited.held["own"].get_absolute_url()}"' in cell(
-            response, row, "dataset_name"
+            response, row, "dataset"
         )
 
     def test_an_organization_lists_the_records_of_a_project_it_owns_and_not_its_members(
@@ -1146,9 +1204,8 @@ class TestContributorViewer:
         for kind in ("samples", "measurements"):
             response = client.get(contributor_address(hidden, kind))
 
-            assert response.context["record_state"] == "empty", kind
             assert listed(response) == [], kind
-            assert response.context["type_entries"] == [], kind
+            assert {e["count"] for e in response.context["type_entries"]} == {0}, kind
             page = response.content.decode()
             assert not any(d.name in page for d in hidden.hidden.values()), kind
 
@@ -1209,20 +1266,19 @@ class TestContributorViewer:
         response = client.get(contributor_address(organization, "samples"))
 
         assert response.status_code == 200
-        assert response.context["record_state"] == "empty"
         assert listed(response) == []
 
     @pytest.mark.parametrize("kind", ["samples", "measurements"])
-    def test_a_contributor_with_nothing_the_viewer_may_see_is_empty(self, client, kind):
+    def test_a_contributor_with_nothing_the_viewer_may_see_lists_nothing(
+        self, client, kind
+    ):
         person = PersonFactory()
 
         response = client.get(contributor_address(person, kind))
 
-        assert (
-            response.status_code,
-            response.context["record_state"],
-            response.context["type_entries"],
-        ) == (200, "empty", [])
+        assert response.status_code == 200
+        assert listed(response) == []
+        assert {e["count"] for e in response.context["type_entries"]} == {0}
 
 
 class TestContributorRecordQueries:

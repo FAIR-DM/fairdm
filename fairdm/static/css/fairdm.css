@@ -1915,3 +1915,26 @@ a.ov-row__title:hover { text-decoration: underline; }
 .dash-modal__lead { margin: 0 0 0.75rem; font-size: 0.875rem; color: var(--ov-muted); }
 .dash-pick { max-height: min(60vh, 26rem); overflow-y: auto; }
 .dash-pick > li { grid-template-columns: auto minmax(0, 1fr) auto; }
+
+/* Table pages fill the space under the app header edge to edge, on the white ground the table
+   card had, so the header row and the pinned cells keep the colours they have in a card. */
+.mvp-table-page-fill {
+  background-color: var(--color-base-100);
+}
+
+.mvp-table-page-fill .mvp-table {
+  --mvp-table-surface: var(--color-base-100);
+}
+
+/* The tabs between the listings of one kind: the row runs the page's width above the table, and
+   the current tab is lifted onto the table's white ground. */
+.fdm-type-tabs {
+  flex: none;
+  padding: 0.75rem 1rem 0;
+  overflow-x: auto;
+  background-color: var(--color-base-200);
+}
+
+.fdm-type-tabs .tabs-lift > .tab-active {
+  --tab-bg: var(--color-base-100);
+}

@@ -6,7 +6,7 @@ You reach a collection in any of these ways:
 
 - Open **Samples** or **Measurements** in the navigation menu and choose a kind.
 - Select the name of a kind in the **Samples and measurements** section of the [Home](home.md) screen.
-- Choose another kind of sample or measurement from the heading of a collection of the same kind.
+- Choose another kind of sample or measurement from the row of tabs above a collection of the same kind.
 
 Each table has its own address, `collections/samples/` or `collections/measurements/` followed by the name of the kind. Anyone can open a collection, signed in or not. It lists published records only, whoever is looking, and leaves out those in a private project. See [Publication and DOIs](explanation/publication-and-dois.md) for what publishing means.
 

@@ -1,9 +1,16 @@
-{% extends "table_view.html" %}
-{% comment %}The heading is the switcher between the portal's listings of the same kind, as on a record's Samples and Measurements tabs.{% endcomment %}
-{% block page.title %}
-  <c-list.type-heading name="{{ page.title }}" kind="{{ kind }}" :entries="type_entries" />
-{% endblock page.title %}
-{% block page.actions %}
-  {% if export_menu %}<div class="ie-tools"><c-import.export-menu :menu="export_menu" /></div>{% endif %}
+{% extends "table_view_fill.html" %}
+{% comment %}
+  A table of one sample or measurement type. A row of tabs above the table, one per type of the
+  same kind, takes the place of the table's title bar, and the export menu sits in the toolbar.
+  The portal's listings use it as it is, and a record's Samples and Measurements tabs extend it.
+{% endcomment %}
+{% block page.table %}
+  <c-list.type-tabs kind="{{ kind }}" :entries="type_entries" />
   {{ block.super }}
-{% endblock page.actions %}
+{% endblock page.table %}
+{% block page.title_bar %}{% endblock page.title_bar %}
+{% block page.toolbar %}
+  <c-mvp-tables.table.toolbar>
+    <c-slot name="actions">{% block page.toolbar_actions %}{% if export_menu %}<div class="ie-tools"><c-import.export-menu :menu="export_menu" /></div>{% endif %}{% endblock page.toolbar_actions %}</c-slot>
+  </c-mvp-tables.table.toolbar>
+{% endblock page.toolbar %}

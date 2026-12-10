@@ -1,6 +1,7 @@
 """Shared fixtures for the collections listing tests."""
 
 import pytest
+from bs4 import BeautifulSoup
 
 from demo.factories import RockSampleFactory
 from fairdm.contrib.contributors.choices import ContributionLevel
@@ -51,3 +52,34 @@ def dataset_contributor(db, unpublished_dataset):
 @pytest.fixture
 def staff_user(db):
     return UserFactory(is_staff=True)
+
+
+@pytest.fixture
+def type_tabs():
+    """Return a function reading the row of type tabs a listing or records tab draws."""
+
+    def read(response):
+        """Return each tab as a dict of its name, address, count and whether it is current.
+
+        Args:
+            response: The rendered listing or records tab.
+
+        Returns:
+            One dict per tab, in the order drawn, or an empty list where no row is drawn.
+        """
+        nav = BeautifulSoup(response.content, "html.parser").select_one(
+            "nav.fdm-type-tabs"
+        )
+        if nav is None:
+            return []
+        return [
+            {
+                "name": link.find(string=True, recursive=False).strip(),
+                "url": link["href"],
+                "count": link.select_one(".badge").get_text(strip=True),
+                "current": link.get("aria-current") == "page",
+            }
+            for link in nav.select("a.tab")
+        ]
+
+    return read

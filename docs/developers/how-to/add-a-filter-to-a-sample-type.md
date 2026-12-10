@@ -34,7 +34,7 @@ class CoreSample(Sample):
            fields = [*SampleFilterMixin.Meta.fields, "lithology"]
    ```
 
-   A `Meta` that does not extend the mixin's keeps the mixin's `image` filter but loses its `fields` list. See [Form and filter mixins](../reference/form-and-filter-mixins.md).
+   A `Meta` that does not extend the mixin's keeps the mixin's filters but loses its `fields` list. See [Form and filter mixins](../reference/form-and-filter-mixins.md).
 
 2. Add a range filter with two number filters over one field.
 

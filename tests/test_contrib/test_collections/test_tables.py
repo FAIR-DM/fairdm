@@ -229,7 +229,17 @@ class TestLocationColumns:
 
         response = client.get(reverse(f"{slug}-list"))
 
-        assert self.cells(response, sample) == (41.9, 12.5)
+        assert self.cells(response, sample) == ("41.90000", "12.50000")
+
+    def test_coordinates_are_drawn_to_five_decimal_places(self, client, released):
+        sample = RockSampleFactory(
+            dataset=released, location=Point(12.3456789, 41.1234567, srid=4326)
+        )
+        slug = registry.get_for_model(RockSample).get_slug()
+
+        response = client.get(reverse(f"{slug}-list"))
+
+        assert self.cells(response, sample) == ("41.12346", "12.34568")
 
     def test_a_sample_with_no_location_still_lists(self, client, released):
         sample = RockSampleFactory(dataset=released)
@@ -253,7 +263,7 @@ class TestLocationColumns:
 
         response = client.get(reverse(f"{slug}-list"))
 
-        assert self.cells(response, measurement) == (52.5, 13.4)
+        assert self.cells(response, measurement) == ("52.50000", "13.40000")
 
     def test_a_measurement_with_none_shows_its_samples_location(self, client, released):
         sample = RockSampleFactory(
@@ -264,7 +274,7 @@ class TestLocationColumns:
 
         response = client.get(reverse(f"{slug}-list"))
 
-        assert self.cells(response, measurement) == (41.9, 12.5)
+        assert self.cells(response, measurement) == ("41.90000", "12.50000")
 
     def test_a_samples_location_is_not_shown_to_a_viewer_who_may_not_open_it(
         self, client, released, hidden
@@ -295,7 +305,7 @@ class TestLocationColumns:
 
         response = client.get(reverse(f"{slug}-list"))
 
-        assert self.cells(response, measurement) == (41.9, 12.5)
+        assert self.cells(response, measurement) == ("41.90000", "12.50000")
 
     @pytest.mark.parametrize("model", [RockSample, ExampleMeasurement])
     def test_sorting_by_another_column_still_answers(self, client, released, model):

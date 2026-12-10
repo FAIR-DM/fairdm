@@ -3,6 +3,8 @@
 import django_tables2 as tables
 from controlled_vocabularies.fields import MultiConceptField
 from django.core.exceptions import FieldDoesNotExist
+from django.db.models import Case, F, When
+from django.template.defaultfilters import floatformat
 from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 from django_tables2.utils import Accessor
@@ -75,6 +77,14 @@ class BaseTable(tables.Table):
                 '<a href="{}">{}</a>', value.get_absolute_url(), icon("dataset")
             )
         return icon("dataset")
+
+    def render_latitude(self, value):
+        """Show the latitude to five decimal places, about a metre, as a record's page does."""
+        return floatformat(value, 5)
+
+    def render_longitude(self, value):
+        """Show the longitude to five decimal places, about a metre, as a record's page does."""
+        return floatformat(value, 5)
 
     def value_dataset(self, value):
         """Export the dataset's UUID."""
@@ -152,9 +162,11 @@ class SampleTable(BaseTable):
 
     class Meta:
         attrs = {
-            "class": "table table-striped table-hover overflow-auto align-middle mb-0"
+            "class": "table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"
         }
-        sequence = ("dataset", "...")
+        sequence = ("dataset", "name", "...")
+        # Kept in view while the table scrolls sideways.
+        row_headers = "dataset"
         # `added` is not unique, so paging needs `id` as a tie-break. `id` is always a column.
         order_by = ("added", "id")
 
@@ -175,13 +187,63 @@ class MeasurementTable(BaseTable):
 
     class Meta:
         attrs = {
-            "class": "table table-striped table-hover overflow-auto align-middle mb-0"
+            "class": "table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"
         }
+        sequence = ("dataset", "name", "...")
+        # Kept in view while the table scrolls sideways.
+        row_headers = "dataset"
         # `modified` is not unique, so paging needs `id` as a tie-break.
         order_by = ("-modified", "id")
 
-    def render_sample(self, value):
-        """Link the sample only when its dataset is published and no private project hides it."""
+    def order_sample(self, queryset, is_descending):
+        """Order by the sample's name, with the samples the viewer may not open last.
+
+        Where the rows carry ``sample_open``, only the rows with an openable sample are ordered by
+        name. The rest sort as one block after them, left to the table's primary-key tie-break in
+        either direction, so the order reveals neither which measurements share a hidden sample
+        nor where its name would fall. Elsewhere the rows are ordered by the sample's name.
+
+        Args:
+            queryset: The rows to order.
+            is_descending: Whether the reader asked for the descending order.
+
+        Returns:
+            The ordered rows, and ``True`` to say the column ordered them itself.
+        """
+        if "sample_open" not in queryset.query.annotations:
+            return (
+                queryset.order_by("-sample__name" if is_descending else "sample__name"),
+                True,
+            )
+        name = Case(When(sample_open=True, then=F("sample__name")))
+        return (
+            queryset.order_by(
+                "-sample_open", name.desc() if is_descending else name.asc()
+            ),
+            True,
+        )
+
+    def render_sample(self, value, record):
+        """Link the sample only when its dataset is published and no private project hides it.
+
+        A listing that marks its rows with ``sample_open`` (the tabs of a dataset, project or
+        contributor) decides by that alone: the sample is named and linked exactly when the
+        viewer may open it, which includes a viewer credited on it.
+
+        Args:
+            value: The measurement's sample.
+            record: The measurement's row.
+
+        Returns:
+            The sample's name as a link, or a word saying it is not open to the viewer.
+        """
+        sample_open = getattr(record, "sample_open", None)
+        if sample_open is not None:
+            if sample_open:
+                return format_html(
+                    '<a href="{}">{}</a>', value.get_absolute_url(), value
+                )
+            return _("Unpublished")
         dataset = value.dataset
         hidden_by_project = (
             dataset.project is not None
