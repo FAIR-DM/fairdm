@@ -542,7 +542,8 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
 
         Returns:
             A dict with ``import_url``, the import page of the type the table shows, or
-            ``import_chooser``, the dialog of the kind's types, where no type is registered. Both are None unless this is a dataset's tab and the user holds
+            ``import_chooser``, the dialog of the kind's types, where no type is registered.
+            Both are None unless this is a dataset's tab and the user holds
             ``dataset.import_data`` on it.
         """
         offer = {"import_url": None, "import_chooser": None}
@@ -557,17 +558,6 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
             offer["import_url"] = reverse(
                 self.base_object, "import", type=definition.name
             )
-        return offer
-        definition = None
-        if self.chosen is not None and self.kwargs.get("type"):
-            definition = get_definition(self.model._meta.model_name)
-        if definition is not None:
-            offer["import_url"] = reverse(
-                self.base_object, "import", type=definition.name
-            )
-        else:
-            kind = self.base_model.__name__.lower()
-            offer["import_chooser"] = import_chooser(self.base_object, kind)
         return offer
 
     def get_page_title(self):
