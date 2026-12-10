@@ -451,6 +451,61 @@ class TestRecordTable:
         ordering = table_of(response).data.data.query.order_by
         assert str(ordering[-1]).lstrip("-") in ("pk", "id")
 
+    def test_the_sample_is_opened_by_the_viewers_own_credit_on_that_sample_alone(
+        self, client, sample_dataset
+    ):
+        hidden = sample_dataset.records["hidden"]
+        user = UserFactory()
+        ContributionFactory(
+            content_object=hidden, contributor=user, level=ContributionLevel.VIEW
+        )
+        client.force_login(user)
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        opened = cell(response, sample_dataset.records["behind"], "sample")
+        assert f'href="{hidden.get_absolute_url()}"' in opened
+        assert (
+            cell(response, sample_dataset.records["behind_too"], "sample")
+            == "Unpublished"
+        )
+
+    def test_the_team_of_the_samples_dataset_may_open_the_sample(
+        self, client, sample_dataset
+    ):
+        client.force_login(team_member(sample_dataset.other))
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        opened = cell(response, sample_dataset.records["behind"], "sample")
+        assert "href=" in opened
+
+    @pytest.mark.parametrize("sort", ["sample", "-sample"])
+    def test_sorting_by_sample_puts_the_hidden_samples_in_one_block_after_the_named(
+        self, client, sample_dataset, sort
+    ):
+        response = client.get(address(sample_dataset, "measurements"), {"sort": sort})
+
+        rows = listed(response)
+        hidden_flags = [bool(r.sample_open) for r in rows]
+        assert hidden_flags == sorted(hidden_flags, reverse=True)
+        assert hidden_flags.count(False) == 2
+        named = [r.sample.name for r in rows if r.sample_open]
+        assert named == sorted(named, reverse=sort.startswith("-"))
+
+    def test_the_hidden_samples_keep_one_order_whichever_way_the_sort_runs(
+        self, client, sample_dataset
+    ):
+        url = address(sample_dataset, "measurements")
+
+        def hidden_block(sort):
+            rows = listed(client.get(url, {"sort": sort}))
+            return [r.pk for r in rows if not r.sample_open]
+
+        ascending = hidden_block("sample")
+        assert len(ascending) == 2
+        assert hidden_block("-sample") == ascending
+
 
 class TestRecordColumns:
     def test_a_dataset_the_viewer_may_open_is_linked_and_otherwise_only_named(

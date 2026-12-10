@@ -166,7 +166,8 @@ def all_types(base_model: type[Model], counts: list[RecordType]) -> list[RecordT
             for records of types no longer registered.
 
     Returns:
-        One entry per registered type, then the fallback entry when ``counts`` has one.
+        One entry per registered type, and the fallback entry when ``counts`` has one, most
+        numerous first, so a page holding only unregistered records opens on them.
     """
     models = registry.samples if base_model is Sample else registry.measurements
     found = {entry.model: entry for entry in counts if not entry.unregistered}
@@ -174,8 +175,9 @@ def all_types(base_model: type[Model], counts: list[RecordType]) -> list[RecordT
         found.get(model) or RecordType(model, registry.get_for_model(model), 0)
         for model in models
     ]
+    entries += [entry for entry in counts if entry.unregistered]
     entries.sort(key=lambda entry: (-entry.count, entry.name))
-    return entries + [entry for entry in counts if entry.unregistered]
+    return entries
 
 
 class NoRecords(tables.Table):
