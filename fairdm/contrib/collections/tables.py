@@ -194,8 +194,21 @@ class MeasurementTable(BaseTable):
         # `modified` is not unique, so paging needs `id` as a tie-break.
         order_by = ("-modified", "id")
 
-    def render_sample(self, value):
-        """Link the sample only when its dataset is published and no private project hides it."""
+    def render_sample(self, value, record):
+        """Link the sample only when its dataset is published and no private project hides it.
+
+        A listing that marks its rows with ``sample_open`` (the tabs of a dataset, project or
+        contributor) also names the sample only to a viewer who may open it.
+
+        Args:
+            value: The measurement's sample.
+            record: The measurement's row.
+
+        Returns:
+            The sample's name as a link, or a word saying it is not open to the viewer.
+        """
+        if getattr(record, "sample_open", True) is False:
+            return _("Unpublished")
         dataset = value.dataset
         hidden_by_project = (
             dataset.project is not None
