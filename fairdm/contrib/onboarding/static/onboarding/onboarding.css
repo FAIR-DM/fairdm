@@ -84,6 +84,7 @@
 .ob-candidate { display: flex; flex-direction: column; gap: .5rem; }
 .ob-candidate__badges { display: flex; flex-wrap: wrap; gap: .25rem; }
 fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ob-claim-side { display: flex; flex-direction: column; }
 .ob-stack-sm { display: flex; flex-direction: column; gap: .5rem; }
 .ob-label { font-weight: 600; font-size: .95rem; }
 .ob-candidates [data-choice-row] > label { align-items: flex-start; padding: 1rem; }
@@ -116,3 +117,11 @@ form.ob-org-form .ob-quiet > .label { display: none; }
 .ob-result__main { flex: 1; min-width: 0; }
 .ob-result__name { font-weight: 600; display: block; }
 .ob-result__meta { font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); display: block; }
+/* An organization's mark: the first two letters of its name on a tile. */
+.ob-org-mark { width: 2.5rem; height: 2.5rem; border-radius: .5rem; background: var(--color-base-300); display: grid; place-items: center; flex: none; font-weight: 700; font-size: .9rem; }
+/* The pages of the Account Center and the organization pages keep a narrow column, centred; the widths are the column's width less the container's 50px of gutter. On a phone every page is 8px wider on each side. */
+.ob-page--identity, .ob-page--manage, .ob-page--people { width: 100%; margin-inline: auto; }
+.ob-page--identity { max-width: calc(42rem - 50px); }
+.ob-page--manage { max-width: calc(46rem - 50px); }
+.ob-page--people { max-width: calc(52rem - 50px); }
+@media (max-width: 40rem) { .ob-page { margin-inline: -.5rem; } .ob-page--identity, .ob-page--manage, .ob-page--people { width: auto; } }

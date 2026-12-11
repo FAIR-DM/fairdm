@@ -241,7 +241,7 @@ class ProfileClaimManager(models.Manager):
     """Queries about claims on profiles."""
 
     def waiting(self):
-        """Return the claims that wait for a community manager, the oldest first.
+        """Return the claims that wait for a community manager, the newest first.
 
         Returns:
             A queryset of pending claims with the claimant and the profile fetched.
@@ -249,7 +249,7 @@ class ProfileClaimManager(models.Manager):
         return (
             self.filter(status=ProfileClaim.Status.PENDING)
             .select_related("claimant", "profile")
-            .order_by("created")
+            .order_by("-created")
         )
 
 
@@ -366,7 +366,7 @@ class InvitationManager(models.Manager):
         """Return the answers a community manager has not yet dealt with.
 
         These are the answers "this isn't me" and "don't list me" that no community
-        manager has reviewed, the oldest first.
+        manager has reviewed, the newest first.
 
         Returns:
             A queryset of invitations with the profile and the sender fetched.
@@ -377,7 +377,7 @@ class InvitationManager(models.Manager):
                 reviewed=False,
             )
             .select_related("profile", "invited_by")
-            .order_by("created")
+            .order_by("-created")
         )
 
 

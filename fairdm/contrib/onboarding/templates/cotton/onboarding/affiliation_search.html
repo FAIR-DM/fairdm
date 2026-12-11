@@ -1,6 +1,7 @@
 {# @description The organization picker: the search kept at the top and the results under it. Picking a row swaps in the next step. Reads here (the address with a query in it), query, retry and what the results component reads from the page. #}
 {# @prop label:text | description:"A visible label for the search. Without one the search has a magnifier and no label, as in the where you work step." #}
 {# @prop placeholder:text | description:"The text in the empty search. Defaults to Search organizations." #}
+{# @prop hint:text | description:"A line under the labelled search saying what it searches." #}
 {# @prop organizations:boolean | description:"Draw the results as the organization pages do: portal organizations with their facts, then the registry's, and a link to add the typed name." #}
 {% load i18n %}
 {% translate "Search organizations" as default_placeholder %}
@@ -9,7 +10,7 @@
   {% if retry %}
     <c-alert variant="error" soft data-retry role="alert"><span>{% translate "ROR did not answer. Try again in a moment." %}</span></c-alert>
   {% endif %}
-  <div class="flex flex-col gap-2 pb-1">
+  <div class="flex flex-col gap-2{% if not label %} pb-1{% endif %}">
     {% if label %}
       <div class="ob-field">
         <label for="contrib-affiliation-query">{{ label }}</label>
@@ -24,6 +25,7 @@
                hx-trigger="input changed delay:250ms, search"
                hx-target="#contrib-affiliation-results"
                hx-swap="innerHTML">
+        {% if hint %}<p class="ob-why">{{ hint }}</p>{% endif %}
       </div>
     {% else %}
       <label class="input contrib-search w-full">

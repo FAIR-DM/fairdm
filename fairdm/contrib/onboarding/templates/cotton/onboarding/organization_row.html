@@ -1,12 +1,12 @@
-{# @description One organization in a list of an organization page: its own avatar, its name (a link when it leads somewhere), a line of facts and buttons at the end. Use it inside a c-list. #}
-{# @prop organization:text | description:"The Organization drawn as the row's avatar and named." #}
+{# @description One organization in a list of an organization page: its mark of two letters, its name (a link when it leads somewhere), a line of facts and buttons at the end. Use it inside a c-list. #}
+{# @prop organization:text | description:"The Organization drawn as the row's mark and named." #}
 {# @prop href:text | description:"Where the name leads. Leave empty for a name that is not a link." #}
 {# @slot:meta <span>Owner</span> — Short facts on the line under the name. #}
 {# @slot:actions <a class="btn btn-sm">Open</a> — The buttons at the end of the row. #}
 {# @slot:default <span class="ob-small">A note.</span> — Anything under the facts. #}
 <c-vars organization href meta="" actions="" />
 <c-list.row class="items-start">
-  <c-contributor.avatar :contributor="organization" size="sm" />
+  <span class="ob-org-mark" aria-hidden="true">{{ organization.name|slice:":2"|upper }}</span>
   <div class="list-col-grow flex flex-col gap-1">
     {% if href %}<a class="ob-row__name link" href="{{ href }}">{{ organization.name }}</a>{% else %}<span class="ob-row__name">{{ organization.name }}</span>{% endif %}
     {% if meta %}<span class="ob-row__meta">{{ meta }}</span>{% endif %}

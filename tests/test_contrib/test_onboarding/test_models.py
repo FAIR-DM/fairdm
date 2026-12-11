@@ -274,14 +274,14 @@ class TestProfileClaimWaiting:
 
         assert not ProfileClaim.objects.waiting().exists()
 
-    def test_the_oldest_comes_first(self):
+    def test_the_newest_comes_first(self):
         newer = ProfileClaimFactory()
         older = ProfileClaimFactory()
         ProfileClaim.objects.filter(pk=older.pk).update(
             created=timezone.now() - timedelta(days=2)
         )
 
-        assert list(ProfileClaim.objects.waiting()) == [older, newer]
+        assert list(ProfileClaim.objects.waiting()) == [newer, older]
 
     def test_the_people_are_fetched_with_the_claims(
         self, profile_claim, django_assert_num_queries
@@ -315,14 +315,14 @@ class TestInvitationWaiting:
 
         assert not Invitation.objects.waiting().exists()
 
-    def test_the_oldest_comes_first(self):
+    def test_the_newest_comes_first(self):
         newer = InvitationFactory(answer=Invitation.Answer.NOT_ME)
         older = InvitationFactory(answer=Invitation.Answer.NOT_ME)
         Invitation.objects.filter(pk=older.pk).update(
             created=timezone.now() - timedelta(days=2)
         )
 
-        assert list(Invitation.objects.waiting()) == [older, newer]
+        assert list(Invitation.objects.waiting()) == [newer, older]
 
     def test_the_people_are_fetched_with_the_answers(self, django_assert_num_queries):
         InvitationFactory(answer=Invitation.Answer.NOT_ME)

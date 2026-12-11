@@ -505,15 +505,14 @@ class TestOrganizationPickerPortalRows:
         assert row["organization"] == held
         assert query_of(row["url"]) == {"org": str(held.uuid)}
 
-    def test_a_row_names_what_makes_the_query_match(self, person, ror_says):
+    def test_a_row_names_its_parent_and_its_registry_id(self, person, ror_says):
         parent = OrganizationFactory(name="Helmholtz Association")
-        OrganizationFactory(
-            name="Alfred Wegener Institute",
-            parent=parent,
-            alternative_names=["AWI Bremerhaven"],
+        held = OrganizationFactory(name="Alfred Wegener Institute", parent=parent)
+        ContributorIdentifierFactory(
+            related=held, type=ROR, value="https://ror.org/032e6b942"
         )
 
-        facts = organization_results(person, "awi")["portal"][0]["facts"]
+        facts = organization_results(person, "wegener")["portal"][0]["facts"]
 
-        assert "AWI Bremerhaven" in facts
         assert "Helmholtz Association" in facts
+        assert "ROR 032e6b942" in facts

@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="{% static 'contributors/tab.css' %}" />
 {% endblock styles %}
 {% block page.content %}
-  <div class="ob-stack">
+  <div class="ob-stack ob-page ob-page--manage">
     {% if managed %}
       <c-card border id="managed">
         <c-card.header title="{% trans 'Organisations you manage' %}" />
@@ -48,8 +48,7 @@
     <c-card border id="find">
       <c-card.header title="{% trans 'Find an organisation' %}" />
       <c-card.body>
-        <p class="ob-why">{% trans "Searches the portal and the Research Organization Registry. Choose one to see how you can manage its page." %}</p>
-        <c-onboarding.affiliation-search :label="picker.label" :placeholder="picker.placeholder" :organizations="picker.organizations" />
+        <c-onboarding.affiliation-search :label="picker.label" :placeholder="picker.placeholder" :organizations="picker.organizations" hint="{% trans "Searches the portal and the Research Organization Registry. Choose one to see how you can manage its page." %}" />
       </c-card.body>
     </c-card>
 

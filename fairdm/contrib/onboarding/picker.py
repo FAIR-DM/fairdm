@@ -46,6 +46,22 @@ PARENT_PICKER = {
 """What the search of the parent of a new organization reads."""
 
 
+def registry_id_of(organization):
+    """Return the registry ID an organization holds.
+
+    Args:
+        organization: The organization.
+
+    Returns:
+        The bare ROR ID, the identifier as stored when it is not in the form of one,
+        or None when the organization holds none.
+    """
+    held = organization.identifiers.filter(type_id=ROR).first()
+    if held is None:
+        return None
+    return Ror().identifier_in(held.value) or held.value
+
+
 class AffiliationPicker:
     """Build the results of the organization picker for one person and one search.
 
@@ -365,7 +381,7 @@ class OrganizationPicker(AffiliationPicker):
             organization: The portal organization.
 
         Returns:
-            Its place, its kind, what it is part of, its other names and, unless the
+            Its place, its kind, what it is part of, its registry ID and, unless the
             rows choose a parent, whether it has managers, joined with a dot.
         """
         place = ", ".join(
@@ -374,9 +390,9 @@ class OrganizationPicker(AffiliationPicker):
         facts = [place, organization.get_type_display()]
         if organization.parent_id:
             facts.append(_("part of %(parent)s") % {"parent": organization.parent.name})
-        if organization.alternative_names:
-            others = ", ".join(organization.alternative_names)
-            facts.append(_("also %(names)s") % {"names": others})
+        registry_id = registry_id_of(organization)
+        if registry_id:
+            facts.append(_("ROR %(id)s") % {"id": registry_id})
         if not self.parent:
             facts.append(
                 _("has managers")

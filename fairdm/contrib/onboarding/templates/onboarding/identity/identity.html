@@ -10,7 +10,7 @@
 {% block account.content %}
   <c-mvp.page>
     <c-mvp.page.title :title="page.title_args.title" :lead="page.title_args.lead" />
-    <div class="flex flex-col gap-4">
+    <div class="ob-page ob-page--identity flex flex-col gap-4">
       <c-onboarding.orcid-panel card />
 
       <c-card border id="sign-in">
@@ -47,7 +47,7 @@
       <c-card border id="emails">
         <c-card.header title="{% trans 'Email addresses' %}" />
         <c-card.body>
-          <p class="ob-why">{% trans "An email at your organization confirms that you work there, and finds records you were credited on under that address. Only you and the portal's staff see your emails." %}</p>
+          <p class="ob-why">{% trans "An email at your organisation confirms that you work there, and finds records you were credited on under that address. Only you and the portal's staff see your emails." %}</p>
           <c-list class="ob-rows ob-rows--tight">
             {% for row in email_rows %}
               <c-list.row>

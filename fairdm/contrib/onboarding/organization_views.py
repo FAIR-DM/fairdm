@@ -25,25 +25,14 @@ from fairdm.core.vocabularies import ROR
 from fairdm.views import FairDMTemplateView
 
 from .organization_forms import NewOrganizationForm, TakeControlForm
-from .picker import MANAGE_PICKER, PARENT_PICKER, organization_results
+from .picker import (
+    MANAGE_PICKER,
+    PARENT_PICKER,
+    organization_results,
+    registry_id_of,
+)
 
 Type = Affiliation.MembershipType
-
-
-def registry_id_of(organization):
-    """Return the registry ID an organization holds.
-
-    Args:
-        organization: The organization.
-
-    Returns:
-        The bare ROR ID, the identifier as stored when it is not in the form of one,
-        or None when the organization holds none.
-    """
-    held = organization.identifiers.filter(type_id=ROR).first()
-    if held is None:
-        return None
-    return Ror().identifier_in(held.value) or held.value
 
 
 class ManageOrganizationsView(LoginRequiredMixin, FairDMTemplateView):

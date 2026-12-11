@@ -258,7 +258,7 @@ class TestClaimsPart:
 
         assert claims_part(response).select('[role="status"]') == []
 
-    def test_an_empty_value_shows_a_dash_and_never_none(
+    def test_an_empty_value_is_left_out_and_never_none(
         self, client, holder, waiting_claim
     ):
         client.force_login(holder)
@@ -266,9 +266,6 @@ class TestClaimsPart:
         part = claims_part(client.get(URL))
 
         profile_side = part.select(".ob-grid-2 > div")[1]
-        assert [dd.get_text(strip=True) for dd in profile_side.select("dd")] == [
-            "\u2014"
-        ] * 3
         assert profile_side.select("ul.ob-credit-list") == []
         assert profile_side.select("p.ob-muted")[-1].get_text(strip=True) == "\u2014"
         assert "None" not in part.get_text(" ")
@@ -377,7 +374,7 @@ class TestRequestsPart:
         assert evidence["data-evidence"] == "none"
         assert "None" not in part.get_text(" ")
 
-    def test_an_empty_value_shows_a_dash_and_never_none(self, client, holder, asked):
+    def test_an_empty_value_is_left_out_and_never_none(self, client, holder, asked):
         asked.position = ""
         asked.note = ""
         asked.save()
@@ -388,10 +385,8 @@ class TestRequestsPart:
         facts = [
             span.get_text(strip=True) for span in part.select(".ob-row__meta span")
         ]
-        assert facts[0] == "\u2014"
-        assert [n.get_text(strip=True) for n in part.select("span.ob-muted")] == [
-            "\u2014"
-        ]
+        assert len(facts) == 1
+        assert part.select("span.ob-muted") == []
         assert "None" not in part.get_text(" ")
 
     def test_a_request_that_goes_to_the_managers_is_not_listed(self, client, holder):
@@ -521,7 +516,7 @@ class TestAnswersPart:
         (posted,) = part.select('input[name="pk"]')
         assert posted["value"] == str(objected.pk)
 
-    def test_an_empty_value_shows_a_dash_and_never_none(self, client, holder):
+    def test_an_empty_value_is_left_out_and_never_none(self, client, holder):
         InvitationFactory(answer=Invitation.Answer.NOT_ME, invited_by=None)
         client.force_login(holder)
 
@@ -530,11 +525,8 @@ class TestAnswersPart:
         facts = [
             span.get_text(strip=True) for span in part.select(".ob-row__meta span")
         ]
-        assert "\u2014" in facts[0]
-        assert facts[1:] == ["\u2014", "\u2014"]
-        assert [n.get_text(strip=True) for n in part.select("span.ob-muted")] == [
-            "\u2014"
-        ]
+        assert len(facts) == 1
+        assert part.select("span.ob-muted") == []
         assert "None" not in part.get_text(" ")
 
     def test_each_answer_kind_is_offered_only_the_actions_it_allows(

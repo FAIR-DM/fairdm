@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
 {% endblock styles %}
 {% block page.content %}
-  <div class="ob-stack ob-stack--page">
+  <div class="ob-stack ob-stack--page ob-page">
     <c-card border id="claims">
       <c-card.header title="{% trans 'Profiles people say are theirs' %}">
         <c-badge size="sm" soft text="{{ claims|length }}" />
@@ -15,10 +15,10 @@
         {% for entry in claims %}
           <div class="ob-stack-sm ob-claim" id="claim-{{ entry.claim.pk }}">
             <div class="ob-grid-2">
-              <c-onboarding.claim-side label="{% trans 'Asked by' %}" name="{{ entry.claim.claimant.name }}" :side="entry.sides.claimant" />
-              <c-onboarding.claim-side label="{% trans 'The profile' %}" name="{{ entry.claim.profile_name }}" :side="entry.sides.profile">
+              <c-onboarding.claim-side label="{% trans 'Asked by' %}" name="{{ entry.claim.claimant.name }}" :side="entry.sides.claimant" emails />
+              <c-onboarding.claim-side label="{% trans 'The profile' %}" name="{{ entry.claim.profile_name }}" :side="entry.sides.profile" :credited_under="entry.claim.profile.email">
                 {% if entry.sides.credits.rows or entry.sides.credits.hidden %}
-                  <c-onboarding.credit-list :credits="entry.sides.credits" />
+                  <c-onboarding.credit-list :credits="entry.sides.credits" plain />
                 {% else %}
                   <p class="ob-small ob-muted">—</p>
                 {% endif %}
@@ -54,12 +54,12 @@
         {% if requests %}
           <c-list class="ob-rows">
             {% for asked in requests %}
-              <c-onboarding.person-row :person="asked.person" name="{% blocktrans with person=asked.person.name organization=asked.organization.name %}{{ person }} → {{ organization }}{% endblocktrans %}">
+              <c-onboarding.person-row :person="asked.person" :avatar="False" name="{% blocktrans with person=asked.person.name organization=asked.organization.name %}{{ person }} → {{ organization }}{% endblocktrans %}">
                 <c-slot name="meta">
-                  <span>{{ asked.position|default:"—" }}</span>
+                  {% if asked.position %}<span>{{ asked.position }}</span>{% endif %}
                   <span data-evidence="none">{% trans "No email at its domains" %}</span>
                 </c-slot>
-                {% if asked.note %}<span class="ob-small">“{{ asked.note }}”</span>{% else %}<span class="ob-small ob-muted">—</span>{% endif %}
+                {% if asked.note %}<span class="ob-small">“{{ asked.note }}”</span>{% endif %}
                 <c-slot name="actions">
                   <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
                     <input type="hidden" name="pk" value="{{ asked.pk }}">
@@ -84,13 +84,13 @@
         {% if answers %}
           <c-list class="ob-rows">
             {% for answer in answers %}
-              <c-onboarding.person-row :person="answer.profile" name="{% blocktrans with person=answer.profile.name answer=answer.get_answer_display|lower %}{{ person }}: {{ answer }}{% endblocktrans %}">
+              <c-onboarding.person-row :person="answer.profile" :avatar="False" name="{% blocktrans with person=answer.profile.name answer=answer.get_answer_display|lower %}{{ person }}: {{ answer }}{% endblocktrans %}">
                 <c-slot name="meta">
                   <span>{% blocktrans with sender=answer.invited_by.name|default:"—" %}Credited by {{ sender }}{% endblocktrans %}</span>
-                  <span>{{ answer.answered|date:"j M"|default:"—" }}</span>
-                  <span>{% if answer.objection == "wrong-credit" %}{% trans "Didn't take part" %}{% elif answer.objection == "no-name" %}{% trans "Took part, wants no name shown" %}{% elif answer.objection %}{% trans "Something else" %}{% else %}—{% endif %}</span>
+                  {% if answer.answered %}<span>{{ answer.answered|date:"j M" }}</span>{% endif %}
+                  {% if answer.objection %}<span>{% if answer.objection == "wrong-credit" %}{% trans "Didn't take part" %}{% elif answer.objection == "no-name" %}{% trans "Took part, wants no name shown" %}{% else %}{% trans "Something else" %}{% endif %}</span>{% endif %}
                 </c-slot>
-                {% if answer.note %}<span class="ob-small">“{{ answer.note }}”</span>{% else %}<span class="ob-small ob-muted">—</span>{% endif %}
+                {% if answer.note %}<span class="ob-small">“{{ answer.note }}”</span>{% endif %}
                 <c-slot name="actions">
                   <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
                     <input type="hidden" name="pk" value="{{ answer.pk }}">
