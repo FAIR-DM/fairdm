@@ -12,7 +12,7 @@ from import_export.formats.base_formats import DEFAULT_FORMATS
 
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.core.dataset.models import DatasetDate
-from fairdm.core.vocabularies import DATE_TYPES
+from fairdm.core.vocabularies import DATE_TYPES, DOI
 from fairdm.views.permalink import get_permalink
 
 DATACITE_DATE_TYPES = {
@@ -90,6 +90,25 @@ def datacite_dates(dataset):
     ]
 
 
+def recorded_doi(dataset):
+    """Return the DOI recorded on a dataset's identifiers page, without a resolver address.
+
+    Args:
+        dataset: The dataset to describe.
+
+    Returns:
+        The DOI as DataCite writes it, such as ``10.1234/example``, or an empty string
+        when none is recorded.
+    """
+    identifier = dataset.identifiers.filter(type_id=DOI).first()
+    if identifier is None:
+        return ""
+    value = identifier.value.strip()
+    for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
+        value = value.removeprefix(prefix)
+    return value
+
+
 def build_metadata(dataset, request):
     """Render a dataset's DataCite metadata as indented XML.
 
@@ -106,6 +125,8 @@ def build_metadata(dataset, request):
     context = {
         "dataset": dataset,
         "uri": uri,
+        "doi": recorded_doi(dataset),
+        "publisher": settings.SITE_NAME or "",
         "dates": datacite_dates(dataset),
         "spdx_identifier": SPDX_IDENTIFIERS.get(license_url),
     }

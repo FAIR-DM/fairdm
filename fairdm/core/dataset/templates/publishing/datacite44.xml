@@ -3,14 +3,15 @@
 
 {% spaceless %}
 <resource {% block resource_attrs %} xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://datacite.org/schema/kernel-4" xsi:schemaLocation="http://datacite.org/schema/kernel-4 https://schema.datacite.org/meta/kernel-4.4/metadata.xsd" {% endblock resource_attrs %}>
+  {% block identifier %}{% if doi %}<identifier identifierType="DOI">{{ doi }}</identifier>{% endif %}{% endblock identifier %}
   <resourceType resourceTypeGeneral="Dataset"></resourceType>
-  <language>{{ dataset.lang }}</language>
+  {% if dataset.lang %}<language>{{ dataset.lang }}</language>{% endif %}
   <version>{{ dataset.version|default:1.0 }}</version>
   <formats>
     <format>csv</format>
   </formats>
   {% block publisher %}
-    <publisher xml:lang="en"></publisher>
+    <publisher xml:lang="en">{{ publisher }}</publisher>
   {% endblock publisher %}
   <publicationYear>{% now "Y" %}</publicationYear>
   <titles>

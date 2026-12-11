@@ -20,6 +20,7 @@ from fairdm.contrib.import_export.utils import (
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES
 from fairdm.factories import DatasetFactory, OrganizationFactory, PersonFactory
+from fairdm.factories.core import DatasetIdentifierFactory
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
@@ -103,6 +104,41 @@ class TestBuildMetadata:
             NS,
         )
         assert related.text == f"http://testserver/{dataset.uuid}/"
+
+
+class TestBuildMetadataRequiredElements:
+    """What the schema requires of a record is written where the portal knows it."""
+
+    def test_a_dataset_with_no_known_language_has_no_language_element(self, dataset):
+        assert metadata(dataset).find("d:language", NS) is None
+
+    def test_a_recorded_doi_is_written_as_the_identifier(self, dataset):
+        DatasetIdentifierFactory(related=dataset, value="10.1234/example")
+
+        identifier = metadata(dataset).find("d:identifier", NS)
+
+        assert (identifier.text, identifier.get("identifierType")) == (
+            "10.1234/example",
+            "DOI",
+        )
+
+    def test_a_doi_recorded_as_an_address_is_written_without_it(self, dataset):
+        DatasetIdentifierFactory(related=dataset, value="https://doi.org/10.1234/x")
+
+        assert metadata(dataset).find("d:identifier", NS).text == "10.1234/x"
+
+    def test_a_dataset_with_no_doi_has_no_identifier_element(self, dataset):
+        assert metadata(dataset).find("d:identifier", NS) is None
+
+    def test_the_publisher_is_the_portals_own_name(self, dataset, settings):
+        settings.SITE_NAME = "Potsdam Data Portal"
+
+        assert metadata(dataset).find("d:publisher", NS).text == "Potsdam Data Portal"
+
+    def test_a_portal_with_no_name_leaves_the_publisher_empty(self, dataset, settings):
+        settings.SITE_NAME = ""
+
+        assert not metadata(dataset).find("d:publisher", NS).text
 
 
 class TestBuildMetadataNameType:
