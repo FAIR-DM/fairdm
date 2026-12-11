@@ -27,6 +27,22 @@ BOOKKEEPING_COLUMNS = (
 )
 
 
+def hidden_columns(table_class, *names):
+    """Return the columns a table leaves out: its own ``Meta.exclude`` and ``names``.
+
+    A table given ``exclude`` when it is built drops its ``Meta.exclude``, so every
+    listing passes the two together.
+
+    Args:
+        table_class: The table the listing draws.
+        *names: Columns the listing leaves out in addition.
+
+    Returns:
+        The column names, each once.
+    """
+    return list(dict.fromkeys([*table_class._meta.exclude, *names]))
+
+
 class DataTableView(RecordExportMixin, FairDMTableView):
     """Display the published records of one Sample or Measurement sub-type as a filterable table.
 
@@ -135,7 +151,9 @@ class DataTableView(RecordExportMixin, FairDMTableView):
 
     def get_table_kwargs(self):
         """Exclude bookkeeping columns and set the empty-state text."""
-        kwargs = {"exclude": list(BOOKKEEPING_COLUMNS)}
+        kwargs = {
+            "exclude": hidden_columns(self.get_table_class(), *BOOKKEEPING_COLUMNS)
+        }
         kwargs["empty_text"] = self.get_empty_state_heading()
         return kwargs
 

@@ -24,7 +24,11 @@ from django_tables2.views import MultiTableMixin
 from fairdm import plugins
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.contrib.collections.tables import MeasurementTable, SampleTable
-from fairdm.contrib.collections.views import BOOKKEEPING_COLUMNS, DataTableView
+from fairdm.contrib.collections.views import (
+    BOOKKEEPING_COLUMNS,
+    DataTableView,
+    hidden_columns,
+)
 from fairdm.contrib.contributors.models import Contributor
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.contrib.import_export.plugins import can_import, import_chooser
@@ -637,13 +641,22 @@ class SampleMeasurements(Plugin, MultiTableMixin, FairDMTemplateView):
         records = Measurement.objects.filter(sample=self.base_object).visible_to(user)
         self.sections = []
         for entry in type_counts(records):
-            table = entry.config.get_table_class()(
+            table_class = entry.config.get_table_class()
+            # A table that leaves the name out is not led by it.
+            lead = (
+                ("name", "dataset_name")
+                if "name" in table_class.base_columns
+                else ("dataset_name",)
+            )
+            table = table_class(
                 StableOrderData(type_rows(entry, records, user)),
                 prefix=f"{entry.slug}-",
                 # Every row is on this sample, so the sample is no column.
-                exclude=[*BOOKKEEPING_COLUMNS, "dataset", "sample"],
+                exclude=hidden_columns(
+                    table_class, *BOOKKEEPING_COLUMNS, "dataset", "sample"
+                ),
                 extra_columns=[("dataset_name", DatasetColumn())],
-                sequence=("name", "dataset_name", "..."),
+                sequence=(*lead, "..."),
             )
             self.sections.append({"type": entry, "table": table})
         return [section["table"] for section in self.sections]
