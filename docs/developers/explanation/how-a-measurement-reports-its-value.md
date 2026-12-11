@@ -1,12 +1,10 @@
 # How a measurement reports its value
 
-This page explains how a measurement turns its result into the text a portal shows, and why a measurement type names its result rather than formatting it. It covers the `value` and `uncertainty` convention and the formatter behind it. It does not show how to declare the fields, which is in [How to add a measurement type](../how-to/sample-and-measurement-types/add-a-measurement-type.md), or list the methods, which are on [Measurement model](../reference/sample-and-measurement-types/measurement-model.md).
+A measurement type names its result in a field called `value`, and FairDM decides how to write it. Every portal then shows results in one format, with no formatting code in the type.
 
-## A type names its result
+Measurement types differ in what they record, but the portal needs one way to show a measurement's result in a list, on its page and in text. FairDM settles this by convention. A measurement type that has a headline result [declares a field](../how-to/sample-and-measurement-types/add-a-measurement-type.md) called `value`, and it may declare a field called `uncertainty` beside it. The base [`Measurement` model](../reference/sample-and-measurement-types/measurement-model.md) reads those two fields and does the rest.
 
-Measurement types differ in what they record, but the portal needs one way to show a measurement's result in a list, on its page and in text. FairDM settles this by convention. A measurement type that has a headline result declares a field called `value`, and it may declare a field called `uncertainty` beside it. The base `Measurement` model reads those two fields and does the rest.
-
-The base model supplies two methods, and a type does not override either.
+The base model supplies two methods, and a type has no need to override either.
 
 - `get_value()` returns the result.
 - `print_value()` returns the result as text for a person.
@@ -26,13 +24,13 @@ A type that declares `value` but leaves it empty on a record gets `None`. `str()
 
 `print_value()` turns whatever `get_value()` returned into text. A measurement's page shows that text as its result when the type declares a `value` that is set.
 
-## Why the type does not format it
+## Why types don't format
 
 The alternative is to have every type override a method and return its own formatted string. That puts presentation in the model layer once for each type. Every portal then writes the same formatting by hand, gets it slightly differently, and the framework cannot show a measurement it did not define.
 
-Naming a field is the smaller thing to ask of a portal developer, and the framework already knows how to show a quantity with an uncertainty. A type declares what its result is, and the framework decides how to write it. The decision is recorded in [ADR 0005](../../adr/0005-a-measurement-type-nominates-its-value.md).
+Naming a field is the smaller thing to ask of a portal developer, and the framework already knows how to show a quantity with an uncertainty. A type declares what its result is, and the framework decides how to write it, as [a recorded decision](../../adr/0005-a-measurement-type-nominates-its-value.md) sets out.
 
-## One format for the whole portal
+## One format everywhere
 
 A quantity is formatted with two decimals, the unit's symbol and spaces around the "±". FairDM installs that formatter on the shared unit registry when the application starts, and not when a template first loads it.
 
@@ -40,6 +38,6 @@ The difference matters. A formatter installed by importing a template tag module
 
 ## Where the convention stops
 
-The convention is single-valued. A type with more than one result per measurement, such as a spectrum with several peak heights, has no second special field to name. It records the extra results as ordinary fields and fills the result block of the measurement's page itself, as described on [Overview page blocks](../reference/record-pages/overview-page-blocks.md). `value` stays the one headline figure.
+The convention is single-valued. A type with more than one result per measurement, such as a spectrum with several peak heights, has no second special field to name. It records the extra results as ordinary fields and fills [the result block of the measurement's page](../reference/record-pages/overview-page-blocks.md) itself. `value` stays the one headline figure.
 
-A type also decides whether `value` is a quantity. A quantity field gives the formatted "value ± uncertainty unit" text, so declare both fields as quantity fields in the same units to get it. See [Model fields](../reference/sample-and-measurement-types/model-fields.md#quantity-fields).
+A type also decides whether `value` is a quantity. A quantity field gives the formatted "value ± uncertainty unit" text, so declare both fields as [quantity fields](../reference/sample-and-measurement-types/model-fields.md#quantity-fields) in the same units to get it.

@@ -1,10 +1,12 @@
 # How FairDM views are layered
 
-This page explains why every FairDM view sits on top of a django-mvp view, which sits on top of a Django view, and which layer your portal's views should extend. It covers the reasoning and the choice between a list view and a table view. It does not list the classes and their attributes, which are in [Base views](../reference/record-pages/base-views.md).
+Every FairDM view adds page metadata to a django-mvp view, which adds the portal's page shell to a Django view. Your portal's views should extend the FairDM layer and never the ones beneath it.
+
+A portal's pages need to look and behave alike, and Django's views know nothing about the portal. FairDM stacks its views on django-mvp's so that every page gets the same shell, and so that your own code has one place to extend.
 
 ## Three layers
 
-Every FairDM view is a three-layer stack:
+Every one of [FairDM's base views](../reference/record-pages/base-views.md) is a three-layer stack:
 
 | Django view | django-mvp view | FairDM view |
 |---|---|---|
@@ -22,7 +24,7 @@ Every FairDM view is a three-layer stack:
 
 **FairDM** puts django-meta's `MetadataMixin` first, ahead of the django-mvp view. Every page then carries a `meta` object that describes it for search engines and for link previews.
 
-## Why there is a FairDM layer
+## Why FairDM adds a layer
 
 A portal has three needs that Django's views do not meet alone:
 
@@ -30,17 +32,17 @@ A portal has three needs that Django's views do not meet alone:
 2. **Every page can describe itself.** Search engines and link previews read metadata, and portal content should be found.
 3. **Your code has one stable place to extend.** When your views extend the FairDM class, a change that FairDM makes for every page lands in one place, and your views get it without edits.
 
-The third need has a visible example. `FairDMDeleteView` changes two behaviours of the layer beneath it, and every portal view that extends it receives both. A record that something else relies on is refused with an explanation, whether the relation is `PROTECT` or `RESTRICT`. The back link follows only an address on the same site.
+The third need has a visible example. `FairDMListView` changes how the breadcrumb trail is drawn, and every portal list view that extends it receives the change. A list at the top of the navigation draws no trail, because its one step would only repeat the page's title. Any other list leads its trail with the icon of the record type it lists.
 
-Because the FairDM layer is thin, a view that extends it behaves as the django-mvp view would, plus metadata. `FairDMCreateView` and `FairDMDetailView` add nothing else.
+Because the FairDM layer is thin, a view that extends it behaves as the django-mvp view would, plus metadata. `FairDMCreateView`, `FairDMDetailView` and `FairDMUpdateView` add nothing else.
 
 ## Which layer to extend
 
 Extend the FairDM class. Do not extend `MVPListView` or Django's `ListView` directly. A view that skips the FairDM layer has no `meta` object and misses any change FairDM makes there.
 
-A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view, so the page gets its address, its tab and its record from the plugin machinery and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own. See [Plugins](../reference/plugins-and-addons/plugins.md).
+A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view such as `FairDMTemplateView`, so the page gets its address, its tab and its record from [the plugin machinery](../reference/plugins-and-addons/plugins.md) and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own.
 
-## A list view or a table view
+## List or table view
 
 Both show a collection, but they answer different needs.
 
