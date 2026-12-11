@@ -245,6 +245,21 @@ reader's `explanation/` folder.
 written to its own [writing style](writing-style.md), which takes precedence over the rules above
 for those pages.
 
+### The developer guide
+
+`developers/` has more pages of each type than a reader can scan, so how-to guides and reference
+pages are grouped by topic:
+
+- **Its contents page has four toctrees**, one for each type, with the captions Tutorial, How
+  to, Reference and Explanation, in that order. The sidebar shows each caption over its pages.
+- **A topic is a folder** in `how-to/` or `reference/`, with an `index.md` that holds the topic's
+  title, a lead and a toctree of its pages.
+- **How-to guides and reference share their topics**, in the same order, so a reader finds a
+  topic under the same name in both. A topic that has one page of a type has no folder of that
+  type, and the page sits in the type's toctree in the topic's place.
+- **Explanation is not grouped.** Its pages are listed in the order of the topics.
+- How-to guide titles leave off "How to", as the [writing style](writing-style.md) sets out.
+
 ### Shared reference
 
 Reference that every reader needs, such as the glossary, lives in `docs/reference/`.

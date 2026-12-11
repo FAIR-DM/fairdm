@@ -1,11 +1,13 @@
-# Writing style for the About pages
+# Writing style
 
-The About pages explain FairDM to people who haven't yet decided to use it: specialists in
-research data, researchers weighing up whether their community needs a portal, developers asked
-to build one, and people from other research data initiatives. They are written like a
-scientific paper that makes a case with evidence, not like a manual. These rules apply to every
-page under `docs/about/`, and where they differ from the general rules in
-[Documentation standards](documentation.md), they take precedence there.
+These rules cover the About pages and the developer guide. The About pages explain FairDM to
+people who haven't yet decided to use it: specialists in research data, researchers weighing up
+whether their community needs a portal, developers asked to build one, and people from other
+research data initiatives. They are written like a scientific paper that makes a case with
+evidence, not like a manual. The developer guide, under `docs/developers/`, is for the people
+building a portal. Every rule applies to the About pages. The rules that also apply to the
+developer guide are listed under **The developer guide** at the end. Where these rules differ
+from the general rules in [Documentation standards](documentation.md), they take precedence.
 
 ## The section reads as one document
 
@@ -83,3 +85,14 @@ plainly.
   pages.
 - Anything shaped like a card uses a sphinx-design `grid-item-card`. A grid of cards on a page
   in the main text is two columns wide.
+
+## The developer guide
+
+These rules apply to every page under `docs/developers/`, and so does **Lead text** above.
+
+- **A how-to guide's title is the task alone**, starting with its verb: "Narrow a record field by
+  another field", never "How to narrow a record field by another field". The sidebar groups the
+  guides under the caption "How to", which reads as the start of every title below it. A link to
+  a guide uses the same words.
+- **A topic page's title is the topic**, such as "Forms and filters", and its lead says what the
+  pages in it have in common.
