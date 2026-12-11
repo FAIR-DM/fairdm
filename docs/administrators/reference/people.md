@@ -116,5 +116,5 @@ The page is titled **Merge Person** and warns that the merge cannot be undone. I
 - Merge two records. See [How to merge two person records](../how-to/merge-two-person-records.md).
 - Reactivate a deactivated profile. See [How to reactivate a deactivated profile](../how-to/reactivate-a-deactivated-profile.md).
 - Correct an unclaimed profile. See [How to correct a profile that nobody has claimed](../how-to/correct-an-unclaimed-profile.md).
-- Import people from ORCID with a script. See [How to import people from a list of ORCID iDs](../../developers/how-to/import-people-from-orcid.md).
+- Import people from ORCID with a script. See [How to import people from a list of ORCID iDs](../../framework/how-to/people-and-accounts/import-people-from-orcid.md).
 - Give a person a portal role. See [Portal roles](portal-roles.md).

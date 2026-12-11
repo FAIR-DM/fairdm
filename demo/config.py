@@ -14,13 +14,13 @@ The examples in this module illustrate:
 
 ## Related Documentation
 
-- **Getting Started Guide**: `docs/developers/tutorial.md`
+- **Getting Started Guide**: `docs/portal-developers/tutorial.md`
   - Basic registration walkthrough and first model creation
 
-- **Model Configuration Guide**: `docs/developers/reference/model-configuration.md`
+- **Model Configuration Guide**: `docs/framework/reference/registering-types/model-configuration.md`
   - Complete API reference for ModelConfiguration options
 
-- **Registry Usage**: `docs/developers/reference/registry.md`
+- **Registry Usage**: `docs/framework/reference/registering-types/registry.md`
   - Advanced patterns and introspection capabilities
 """
 
@@ -52,7 +52,7 @@ class CustomParentSampleConfig(BaseSampleConfiguration):
     - Grouped field layouts using tuples for visual organization
     - Custom resource class for specialized import/export handling
 
-    See: docs/developers/reference/model-configuration.md
+    See: docs/framework/reference/registering-types/model-configuration.md
     """
 
     model = CustomParentSample
@@ -98,7 +98,7 @@ class CustomSampleConfig(ModelConfiguration):
     Pattern: Use this approach when you need fine-grained control over
     different UI components while maintaining auto-generation benefits.
 
-    See: docs/developers/reference/model-configuration.md
+    See: docs/framework/reference/registering-types/model-configuration.md
     """
 
     model = CustomSample
@@ -389,7 +389,7 @@ class XRFMeasurementConfig(BaseMeasurementConfiguration):
     description for all ``/api/v1/measurements/xrf-measurements/`` endpoints.
 
     See: Developer Guide > RESTful API > Model Descriptions in the API Docs
-    (docs/developers/reference/rest-api.md)
+    (docs/framework/reference/rest-api.md)
     """
 
     model = XRFMeasurement
@@ -425,7 +425,7 @@ class ICP_MS_MeasurementConfig(BaseMeasurementConfiguration):
     description for all ``/api/v1/measurements/icp-ms-measurements/`` endpoints.
 
     See: Developer Guide > RESTful API > Model Descriptions in the API Docs
-    (docs/developers/reference/rest-api.md)
+    (docs/framework/reference/rest-api.md)
     """
 
     model = ICP_MS_Measurement

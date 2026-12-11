@@ -19,7 +19,7 @@ docker compose run --rm --no-deps django sh -c "uv sync --locked && pytest"
 ```
 
 To run it on your own machine instead, install GDAL, GEOS and PROJ (see
-[Before you start](../before_you_start.md)), start the databases with
+[Run FairDM outside Docker](../run-fairdm-outside-docker.md)), start the databases with
 `docker compose up postgres redis`, and install the development dependencies with:
 
 ```bash

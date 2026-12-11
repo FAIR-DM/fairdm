@@ -70,4 +70,4 @@ A record that someone deleted does not appear in any list, so this finds new and
 ## Next
 
 - To read only records changed before a moment, send `modified_before` with the same kind of value.
-- The [REST API reference](../../developers/reference/rest-api.md) describes both filters, including how a date without a time, and a time without an offset, are read.
+- The [REST API reference](../../framework/reference/rest-api.md) describes both filters, including how a date without a time, and a time without an offset, are read.

@@ -51,7 +51,7 @@ An organization cannot be part of itself or of any organization beneath it, at a
 
 The form does not change the organization's ROR identifier, its members or its owner.
 
-A portal can add fields to the form or take some away. See [How to customise the profile form](../../developers/how-to/customise-the-profile-form.md).
+A portal can add fields to the form or take some away. See [How to customise the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md).
 
 ## The buttons
 

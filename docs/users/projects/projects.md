@@ -18,7 +18,7 @@ The panel holds these filters:
 - **Owner** keeps the projects owned by the organizations you choose.
 - **Tag** keeps the projects carrying a tag.
 - **Contributor** keeps the projects the people you choose are credited on.
-- **Keywords** keeps the projects carrying the keywords you tick. When the portal names keyword vocabularies, there is one filter for each vocabulary, labelled with the vocabulary's name. See [settings](../../developers/reference/settings.md).
+- **Keywords** keeps the projects carrying the keywords you tick. When the portal names keyword vocabularies, there is one filter for each vocabulary, labelled with the vocabulary's name. See [settings](../../framework/reference/settings-and-deployment/settings.md).
 
 Filters combine, so a project must match all of them. Under the toolbar a line gives the number of projects that match and, when you have chosen a sort, the order the list is in.
 

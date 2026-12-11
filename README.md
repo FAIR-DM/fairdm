@@ -143,7 +143,7 @@ fairdm.setup(apps=["myportal"], addons=["fairdm_discussions"])
 
 FairDM's settings are production-grade in every environment. Each environment is an override layered on top, named by `DJANGO_ENV` and applied only if it exists — so `config/development.py` beside your settings module tunes development, and an environment nobody ships a module for simply gets the production baseline. In production, configuration that would leave the portal unsafe stops it starting.
 
-See [Configuration](https://github.com/FAIR-DM/fairdm/blob/main/docs/developers/reference/configuration.md) for the layer order, the environment variables and `manage.py show_config`.
+See [Configuration](https://github.com/FAIR-DM/fairdm/blob/main/docs/framework/reference/settings-and-deployment/configuration.md) for the layer order, the environment variables and `manage.py show_config`.
 
 ### Model Registration
 
@@ -255,10 +255,10 @@ Full documentation is available at: **<https://docs.fairdm.org/latest/>**
 
 ### Documentation Sections
 
-- **[Developers](https://docs.fairdm.org/latest/developers/)** — Build and deploy a research portal on FairDM
-- **[Administrators](https://docs.fairdm.org/latest/administrators/)** — Run a portal: people, roles, content review and configuration checks
 - **[Users](https://docs.fairdm.org/latest/users/)** — Add, edit and publish research data in a portal
-- **[Contributing](https://docs.fairdm.org/latest/contributing/)** — Contribute to FairDM framework development
+- **[Administrators](https://docs.fairdm.org/latest/administrators/)** — Run a portal: people, roles, content review and configuration checks
+- **[Portal developers](https://docs.fairdm.org/latest/portal-developers/)** — Build and deploy a research portal on FairDM
+- **[Framework](https://docs.fairdm.org/latest/framework/)** — How FairDM works, how to extend it and how to contribute to it
 
 ---
 

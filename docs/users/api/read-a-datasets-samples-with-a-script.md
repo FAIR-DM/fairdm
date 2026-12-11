@@ -68,4 +68,4 @@ If a reference reads `None`, the record it names is private and you may not see 
 
 - [How to read only what changed](read-only-what-changed.md) to keep a copy up to date
 - The [API documentation](api-docs.md) screen, which lists the filters each type offers
-- The [REST API reference](../../developers/reference/rest-api.md) for the addresses, filters, page sizes and request limits
+- The [REST API reference](../../framework/reference/rest-api.md) for the addresses, filters, page sizes and request limits

@@ -66,7 +66,7 @@ Neither export submits anything. They produce a file for a person or a service t
 
 ### Where a dataset is on the map
 
-The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The reasoning is in [Location records](../../developers/explanation/location-records.md).
+The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The reasoning is in [Location records](../../framework/explanation/location-records.md).
 
 ## Limits
 
@@ -79,4 +79,4 @@ The geographic section of the XML is a single box that holds the locations of th
 
 - [Datasets](../datasets/datasets.md) and [Identifiers](../editing-a-record/identifiers.md) describe the screens where a team records a DOI.
 - [How to export projects as JSON or DataCite JSON](../../administrators/how-to/export-projects.md) covers the project export.
-- [REST API](../../developers/reference/rest-api.md) lists how credits and identifiers appear in the API.
+- [REST API](../../framework/reference/rest-api.md) lists how credits and identifiers appear in the API.

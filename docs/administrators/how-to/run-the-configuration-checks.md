@@ -42,4 +42,4 @@ The command prints "System check identified no issues" when every check passes. 
 
 A production portal with a failing production-critical check cannot run the command at all. It stops with "FairDM production configuration is invalid" and lists the failing checks. Fix those first, then run the command again to see the checks that are not part of the start-up guard. See [How to fix a portal that refuses to start in production](fix-a-portal-that-refuses-to-start-in-production.md).
 
-The tags are listed in [Configuration checks](../reference/configuration-checks.md#tags). Why some checks run at start-up and others only on request is explained in [Portal settings](../../developers/explanation/portal-settings.md).
+The tags are listed in [Configuration checks](../reference/configuration-checks.md#tags). Why some checks run at start-up and others only on request is explained in [Portal settings](../../framework/explanation/portal-settings.md).

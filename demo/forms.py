@@ -53,9 +53,9 @@ def save(self, commit=True):
 
 ## Related Documentation
 
-- **Form Guide**: `docs/developers/how-to/customise-a-sample-form.md`
+- **Form Guide**: `docs/portal-developers/how-to/forms-filters-and-the-api/customise-a-sample-form.md`
 - **Dataset Form Reference**: `fairdm/core/dataset/forms.py`
-- **Widget Customization**: `docs/developers/how-to/customise-a-sample-form.md`
+- **Widget Customization**: `docs/portal-developers/how-to/forms-filters-and-the-api/customise-a-sample-form.md`
 
 ## Integration with FairDM Registry
 
@@ -73,7 +73,7 @@ class MySampleConfig(ModelConfiguration):
     fields = ["name", "location", "date"]
 ```
 
-See `docs/developers/reference/registry.md` for details.
+See `docs/framework/reference/registering-types/registry.md` for details.
 
 ## Best Practices
 

@@ -62,4 +62,4 @@ A project or dataset you create is private until you send `visibility` as `1`. D
 ## Next
 
 - [How to change a record with the API](change-a-record-with-the-api.md)
-- The [REST API reference](../../developers/reference/rest-api.md) for the fields of each record and the answers a request can get
+- The [REST API reference](../../framework/reference/rest-api.md) for the fields of each record and the answers a request can get

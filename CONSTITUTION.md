@@ -1,9 +1,9 @@
 <!--
 Sync Impact Report
-- Version change: 3.2.0 → 3.2.1
-- PATCH: Article VIII now says it covers the package only. The demo app is never
-  translated, translation markup there is a blocking review comment, and message
-  extraction runs over the package source and never the demo app.
+- Version change: 3.2.2 → 3.2.3
+- PATCH: The documentation articles and quality gates name the documentation's current
+  sections: portal-developers/, administrators/, users/ and framework/, for the four readers
+  CONTEXT.md and the documentation standard define. No principle changes.
 -->
 
 # FairDM Constitution
@@ -194,7 +194,7 @@ Testing, including the URL smoke tests every URL-registering app carries, follow
 
 **Documentation & Community**:
 
-- Documentation (developer, admin, and User Guides) MUST be updated alongside new features or breaking changes so that research teams with modest technical skills can remain productive.
+- Documentation for portal users, portal administrators, portal developers and framework contributors MUST be updated alongside new features or breaking changes so that research teams with modest technical skills can remain productive.
 - Accessibility, internationalisation readiness, and usability SHOULD be considered non-optional; regressions in these areas MUST be treated as bugs.
 - Community contributions MUST respect this constitution and the published User Guidelines; maintainers MUST clearly communicate rationale for accepting or rejecting proposals with reference to these principles.
 - Privacy and protection of sensitive research data MUST be treated as first-class concerns: portals MUST be able to restrict access appropriately and MUST NOT require public exposure of data to use core features.
@@ -287,7 +287,7 @@ This section governs how new capabilities are proposed, designed, and implemente
     - Run demo app tests (e.g., `pytest demo/tests/`) and ensure all tests pass before considering the feature complete.
     - Admin views SHOULD be tested by making HTTP requests to list, add, and change views to ensure they load without errors.
   - **Documentation Currency**: Documentation MUST be updated as features are implemented, not deferred to the end:
-    - When implementing a user story that changes behavior visible to portal developers, admins, or contributors, update the relevant documentation section (developer-guide/, portal-administration/, or user-guide/) in the same pull request.
+    - When implementing a user story that changes behavior visible to portal developers, admins, or contributors, update the section of `docs/` written for them in the same pull request: `portal-developers/`, `administrators/`, `users/` or `framework/`, as the documentation standard's reader table sets out.
     - New public APIs, settings, template blocks, or components MUST be documented with usage examples before the feature is considered complete.
     - Breaking changes MUST include migration guidance documenting the upgrade path from the previous version.
   - **Validation Frequency**: For multi-phase feature implementations:
@@ -295,7 +295,7 @@ This section governs how new capabilities are proposed, designed, and implemente
     - When a phase modifies models, admin, or registry, test the demo app immediately to catch integration issues early.
     - Update documentation incrementally as capabilities are added, ensuring docs reflect the current state of the implementation.
 - **Documentation Critical**:
-  - Developer, admin, and contributor documentation MUST be updated when behavior, configuration, or workflows change in user-visible ways, as defined in Article VI.
+  - Documentation for portal developers, administrators and framework contributors MUST be updated when behavior, configuration, or workflows change in user-visible ways, as defined in Article VI.
   - Public APIs, settings, template blocks, and Cotton components MUST include usage examples.
   - Breaking changes MUST include migration guides.
   - Speckit templates (plan-template, spec-template, tasks-template, checklist-template, command templates when present) MUST remain consistent with this constitution; any divergence MUST be corrected as part of the change.
@@ -347,4 +347,4 @@ The constitution defines how FairDM is evolved and how compliance is enforced.
   - Maintainers SHOULD provide clear, written rationale when accepting or rejecting significant changes with explicit reference to this document.
   - As additional maintainers and institutional stakeholders join the project, a more formal governance structure (e.g., a small core team or steering group with an RFC process) SHOULD be established and documented as an amendment to this section.
 
-**Version**: 3.2.2 | **Ratified**: 2025-12-30 | **Last Amended**: 2026-11-11
+**Version**: 3.2.3 | **Ratified**: 2025-12-30 | **Last Amended**: 2026-12-11
