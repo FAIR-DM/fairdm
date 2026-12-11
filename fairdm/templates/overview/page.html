@@ -6,7 +6,7 @@
   One anatomy on all four, so a reader finds the same fact in the same place. A header band in the
   record's colour says what it is, who made it, its key facts and its headline figures. Beneath it
   the content sits in a wide column, and the facts a reuser checks before going further sit beside
-  it: how to cite it first, then one fact sheet, then the people credited, then what is particular
+  it: one fact sheet, then the people credited, then what is particular
   to the record. Below `lg` the columns stack, content first.
 
   A record with an image shows it filling the header's trailing side, opening at full size. A
@@ -26,13 +26,13 @@
     overview.byline         header: the people behind the record, by name
     overview.facts          header: a line of key facts, label then value, as <li> items
     overview.keywords       header: keywords, with their own Edit
-    overview.actions        header: Cite and Share, then the header's own Edit
+    overview.actions        header: Metadata (the formats and the citation) and Share, then the header's own Edit
       overview.manage         the header's Edit, which opens the details; fill it to add buttons
     overview.figures        header foot: the headline figures, or a measurement's result
     overview.main           the wide column; each record fills it with its own blocks
     overview.side           the facts column, which holds, in this order:
       overview.readiness      what the team still has to add (team only)
-      overview.cite           how to cite it
+      overview.cite           empty: the citation is in the Metadata viewer
       overview.details        the fact sheet: details, identifiers, funding, machine access
         overview.details_extra  rows added to the details section
       overview.timeline       key dates, where a record shows them beside the content
@@ -135,8 +135,7 @@
 
           <div class="ov-hero__actions">
             {% block overview.actions %}
-              <a href="#cite" class="btn btn-sm" data-jump-cite><c-icon name="cite" aria-hidden="true" only />{% translate "Cite" %}</a>
-              <c-overview.formats :formats="record_formats" kind="{{ record_kind }}" name="{{ record_title|default:record.name }}" />
+              <c-overview.formats :formats="record_formats" name="{{ record_title|default:record.name }}" note="{{ citation.note|default:'' }}" note_url="{{ citation.note_url|default:'' }}" note_link="{{ citation.note_link|default:'' }}" />
               {% permalink record as permalink %}
               <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
               {% block overview.manage %}
@@ -166,9 +165,7 @@
             {% if readiness %}<c-overview.readiness :readiness="readiness" />{% endif %}
           {% endblock overview.readiness %}
 
-          {% block overview.cite %}
-            <c-overview.cite :formats="citation.formats">{{ citation.note }}{% if citation.note_url %} <a href="{{ citation.note_url }}" class="ov-link">{{ citation.note_link }}</a>{% endif %}</c-overview.cite>
-          {% endblock overview.cite %}
+          {% block overview.cite %}{% endblock overview.cite %}
 
           {% block overview.details %}
             {% permalink record as permalink %}
@@ -181,8 +178,7 @@
                               local_id="{{ record.local_id|default:'' }}"
                               :funding="funding"
                               :can_manage="can_manage"
-                              api_url="{{ record_formats_api|default:api_url|default:'' }}"
-                              :formats="record_formats">{% block overview.details_extra %}{% endblock overview.details_extra %}</c-overview.sheet>
+                              api_url="{{ api_url|default:'' }}">{% block overview.details_extra %}{% endblock overview.details_extra %}</c-overview.sheet>
           {% endblock overview.details %}
 
           {% block overview.timeline %}{% endblock overview.timeline %}

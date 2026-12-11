@@ -219,6 +219,44 @@ def register_defaults():
 
     register(
         RecordFormat(
+            key="text",
+            label=_("Citation"),
+            media_type="text/x-bibliography",
+            extension="txt",
+            summary=_("The citation as a reader writes it, to paste into a reference list."),
+            group="citation",
+            kinds=CORE,
+            language="prose",
+        )
+    )
+    register(
+        RecordFormat(
+            key="bibtex",
+            label="BibTeX",
+            media_type="application/x-bibtex",
+            extension="bib",
+            summary=_("The citation, for LaTeX and most reference managers."),
+            group="citation",
+            kinds=CORE,
+            language="text",
+        )
+    )
+    register(
+        RecordFormat(
+            key="ris",
+            label="RIS",
+            media_type="application/x-research-info-systems",
+            extension="ris",
+            summary=_("The citation, for EndNote, Zotero and Mendeley."),
+            group="citation",
+            kinds=CORE,
+            language="text",
+        )
+    )
+
+
+    register(
+        RecordFormat(
             key="json",
             label="JSON",
             media_type="application/json",
@@ -257,34 +295,14 @@ def register_defaults():
             media_type="application/vnd.datacite.datacite+xml",
             extension="xml",
             summary=_("The same metadata as XML, the form repositories harvest."),
+            # Not for a person or organization: DataCite describes people and organizations only
+            # as the creators, contributors and affiliations inside a record's metadata. There is
+            # no DataCite resource for one on its own, so there is no XML document to serve. The
+            # JSON entry gives the creator object a record would carry.
             kinds=CORE,
             export=exporters.datacite,
             language="xml",
             spec_url="https://schema.datacite.org/meta/kernel-4/",
-        )
-    )
-    register(
-        RecordFormat(
-            key="bibtex",
-            label="BibTeX",
-            media_type="application/x-bibtex",
-            extension="bib",
-            summary=_("The citation, for LaTeX and most reference managers."),
-            group="citation",
-            kinds=CORE,
-            language="text",
-        )
-    )
-    register(
-        RecordFormat(
-            key="ris",
-            label="RIS",
-            media_type="application/x-research-info-systems",
-            extension="ris",
-            summary=_("The citation, for EndNote, Zotero and Mendeley."),
-            group="citation",
-            kinds=CORE,
-            language="text",
         )
     )
 

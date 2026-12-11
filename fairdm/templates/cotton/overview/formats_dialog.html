@@ -1,47 +1,48 @@
-{# @description The viewer the Metadata menu opens: a switch between the record's formats, what each is for, the address it is served from, and the record in that format, with Copy, Download and Open. Opened by any element with data-rf-open="<format key>", and by the address's #metadata-<key> fragment. #}
+{# @description The record's metadata and citation viewer: a tab per format, what it is for, the address it is served from, and the record in that format, with Copy, Open and Download. Opened by any element with data-rf-open (a format's key, or empty for the last one used), and by the address's #metadata-<key> fragment. #}
 {# @prop formats:list | description:"The record's formats, as fairdm.contrib.formats.registry.menu_entries gives them." #}
-{# @prop name:text | description:"The record's name, shown under the title." #}
+{# @prop name:text | description:"The record's name, shown beside the title." #}
+{# @prop note:text | description:"Shown under a citation format's description." #}
 {% load i18n %}
-<c-vars formats name />
+<c-vars formats name note note_url note_link />
 {{ formats|json_script:"rf-formats" }}
 <c-modal id="rf-dialog" size="lg" closable class="rf-dialog" content_class="rf-dialog__box" data-rf-dialog>
   <c-modal.header title="{% translate 'Metadata' %}" icon="api">
-    <span class="rf-dialog__name">{{ name }}</span>
+    <span class="ov-sub rf-dialog__name">{{ name }}</span>
   </c-modal.header>
   <c-modal.body class="rf-dialog__body">
-    <div class="ov-seg rf-switch" role="tablist" aria-label="{% translate 'Format' %}">
-      {% for f in formats %}
-        <button type="button" role="tab" id="rf-tab-{{ f.key }}" data-rf-tab="{{ f.key }}" aria-selected="false" aria-controls="rf-panel" tabindex="-1">{{ f.label }}</button>
-      {% endfor %}
-    </div>
+    <c-tabs box size="sm" class="rf-tabs" aria-label="{% translate 'Format' %}">
+      {% for f in formats %}<c-tabs.tab text="{{ f.label }}" data-rf-tab="{{ f.key }}" tabindex="-1" />{% endfor %}
+    </c-tabs>
 
-    <div id="rf-panel" role="tabpanel" class="rf-panel" tabindex="-1">
-      <p class="rf-summary"><span data-rf-summary></span> <a data-rf-spec class="ov-link" target="_blank" rel="noopener" hidden>{% translate "About the format" %}</a></p>
+    <div id="rf-panel" role="tabpanel" class="rf-panel">
+      <p class="ov-note">
+        <span data-rf-summary></span>
+        <a data-rf-spec class="ov-link" target="_blank" rel="noopener" hidden>{% translate "About the format" %}</a>
+        <c-badge size="sm" data-rf-type />
+        {% if note %}<span data-rf-note hidden><br />{{ note }}{% if note_url %} <a href="{{ note_url }}" class="ov-link">{{ note_link }}</a>{% endif %}</span>{% endif %}
+      </p>
 
-      <div class="rf-address">
-        <span class="rf-address__label">{% translate "Address" %}</span>
-        <code class="rf-address__url" id="rf-address" data-rf-address></code>
+      <div class="ov-id">
+        <code id="rf-address" data-rf-address title=""></code>
         <button type="button" class="ov-copy" data-copy-from="rf-address" aria-label="{% translate 'Copy the address' %}" title="{% translate 'Copy the address' %}"><c-icon name="copy" aria-hidden="true" only /></button>
-        <span class="rf-address__type" data-rf-type></span>
       </div>
 
       <div class="rf-view" data-rf-state="loading">
-        <div class="rf-view__loading" aria-live="polite"><span class="loading loading-spinner loading-sm" aria-hidden="true"></span>{% translate "Loading" %}</div>
-        <div class="rf-view__error" role="alert">
-          <c-icon name="warning" aria-hidden="true" only />
+        <c-loading spinner size="sm" class="rf-view__loading" />
+        <c-alert variant="warning" icon="warning" soft class="rf-view__error">
           <span data-rf-error>{% translate "This format could not be loaded." %}</span>
-          <button type="button" class="btn btn-xs" data-rf-retry>{% translate "Try again" %}</button>
-        </div>
-        <pre class="rf-code" id="rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code data-rf-code></code></pre>
+          <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
+        </c-alert>
+        <pre class="ov-cite__text rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code data-rf-code></code></pre>
       </div>
     </div>
   </c-modal.body>
-  <c-modal.footer class="rf-dialog__foot">
-    <button type="button" class="btn btn-sm" data-rf-copy><c-icon name="copy" aria-hidden="true" only />{% translate "Copy" %}</button>
+  <c-modal.footer>
+    <c-button size="sm" icon="copy" text="{% translate 'Copy' %}" data-rf-copy />
     <span class="ov-copied" role="status" hidden>{% translate "Copied" %}</span>
     <c-slot name="end">
-      <a class="btn btn-sm btn-ghost" data-rf-raw target="_blank" rel="noopener"><c-icon name="link" aria-hidden="true" only />{% translate "Open" %}</a>
-      <a class="btn btn-sm btn-primary" data-rf-download><c-icon name="download" aria-hidden="true" only />{% translate "Download" %}</a>
+      <c-button href="#" size="sm" ghost icon="link" text="{% translate 'Open' %}" data-rf-raw target="_blank" rel="noopener" />
+      <c-button href="#" size="sm" variant="primary" icon="download" text="{% translate 'Download' %}" data-rf-download />
     </c-slot>
   </c-modal.footer>
 </c-modal>

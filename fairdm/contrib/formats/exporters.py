@@ -19,6 +19,8 @@ from .registry import record_kind
 RESOURCE_TYPE = {
     "project": "Project",
     "dataset": "Dataset",
+    # IGSN registers samples as DataCite DOIs of this type. IGSN is being reworked, so check
+    # how samples are registered then before relying on it.
     "sample": "PhysicalObject",
     "measurement": "Dataset",
 }
@@ -76,6 +78,12 @@ def datacite_people(obj):
 
 def landing_url(obj, request):
     return request.build_absolute_uri(obj.get_absolute_url())
+
+
+def permalink(obj, request):
+    from fairdm.views.permalink import get_permalink
+
+    return get_permalink(obj, request)
 
 
 def publication_year(obj):
@@ -143,8 +151,9 @@ def datacite(obj, request):
 
     data = OrderedDict()
     primary, alternate = DATACITE_PARTS._identifiers(obj)
+    # Without a DOI, the record's permalink stands in: the short address that never changes.
     data["identifiers"] = primary or [
-        {"identifier": landing_url(obj, request), "identifierType": "URL"}
+        {"identifier": permalink(obj, request), "identifierType": "URL"}
     ]
     creators, contributors = datacite_people(obj)
     # A sample or measurement with no creators of its own is credited to its dataset's.

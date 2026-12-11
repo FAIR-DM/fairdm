@@ -54,8 +54,7 @@
 {% block overview.actions %}
   {% permalink organization as permalink %}
   <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
-  {% translate "organization" as kind_word %}
-  <c-overview.formats :formats="record_formats" kind="{{ kind_word }}" name="{{ organization.name }}" />
+  <c-overview.formats :formats="record_formats" name="{{ organization.name }}" />
   {% if can_manage %}
     <c-mvp.dropdown halign="end" text="{% translate 'Manage' %}" icon="edit" size="sm" content_class="w-56">
       <c-menu class="w-full">

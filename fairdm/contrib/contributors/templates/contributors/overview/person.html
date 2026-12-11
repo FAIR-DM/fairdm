@@ -71,8 +71,7 @@
 {% block overview.actions %}
   {% permalink person as permalink %}
   <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
-  {% translate "person" as kind_word %}
-  <c-overview.formats :formats="record_formats" kind="{{ kind_word }}" name="{{ person.name }}" />
+  <c-overview.formats :formats="record_formats" name="{{ person.name }}" />
   {% if can_edit %}
     <c-button href="{{ update_url }}" text="{% translate 'Edit profile' %}" icon="edit" size="sm" />
   {% endif %}

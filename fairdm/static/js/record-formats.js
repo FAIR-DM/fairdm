@@ -1,5 +1,5 @@
-// The record's Metadata viewer: opened from the header's Metadata menu, the fact sheet's
-// "For machines" links and the address's #metadata-<format> fragment. It fetches the format
+// The record's Metadata viewer: opened from the header's Metadata button and the address's
+// #metadata-<format> fragment (#cite opens it on the citation). It fetches the format
 // from the address that serves it, so what it shows is what a program gets. Prototype.
 (function () {
   "use strict";
@@ -87,11 +87,14 @@
       tabs.forEach(function (tab) {
         var on = tab.dataset.rfTab === format.key;
         tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.classList.toggle("tab-active", on);
         tab.tabIndex = on ? 0 : -1;
         if (on && opts && opts.focus) tab.focus();
         if (on) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
       });
       dialog.querySelector("[data-rf-summary]").textContent = format.summary;
+      var note = dialog.querySelector("[data-rf-note]");
+      if (note) note.hidden = format.group !== "citation";
       var spec = dialog.querySelector("[data-rf-spec]");
       spec.hidden = !format.spec_url;
       if (format.spec_url) spec.href = format.spec_url;
@@ -110,6 +113,7 @@
       load(format).then(function (text) {
         if (current !== format) return;
         code.className = "rf-lang-" + format.language;
+        dialog.querySelector(".rf-code").dataset.rfLang = format.language;
         code.innerHTML = highlight(text, format.language);
         dialog.querySelector(".rf-code").scrollTop = 0;
         setState("ready");
@@ -125,7 +129,12 @@
       });
     }
 
+    function lastUsed() {
+      try { return localStorage.getItem("fairdm.recordFormat"); } catch (e) { return null; }
+    }
+
     function open(key) {
+      if (!byKey[key]) key = byKey[lastUsed()] ? lastUsed() : formats[0].key;
       if (!dialog.open) dialog.showModal();
       show(key);
     }
@@ -142,42 +151,14 @@
       });
     });
 
-    // Every opener is a link to the format's address: a plain click opens the viewer, a click
-    // with a modifier (new tab, save) goes to the address as a link does.
+    // The opener is a link to a format's address: a plain click opens the viewer, a click with
+    // a modifier (new tab, save) goes to the address as a link does.
     document.addEventListener("click", function (event) {
       var opener = event.target.closest("[data-rf-open]");
       if (!opener) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      var dropdown = opener.closest(".dropdown");
-      if (dropdown) {
-        var panel = dropdown.querySelector("[popover]");
-        if (panel && panel.hidePopover) { try { panel.hidePopover(); } catch (e) { /* closed */ } }
-        if (document.activeElement) document.activeElement.blur();
-        var details = opener.closest("details");
-        if (details) details.open = false;
-      }
       open(opener.dataset.rfOpen);
-    });
-
-    // On a phone the Metadata button opens the viewer straight away: its switch already lists
-    // every format with what each is for, and a menu that tall would sit under the bottom bar.
-    var narrow = window.matchMedia("(max-width: 639px)");
-    document.querySelectorAll(".rf-dropdown > button").forEach(function (trigger) {
-      function intercept(event) {
-        if (!narrow.matches) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (event.type !== "click") return;
-        trigger.blur();
-        var key = null;
-        try { key = localStorage.getItem("fairdm.recordFormat"); } catch (e) { key = null; }
-        open(byKey[key] ? key : formats[0].key);
-      }
-      trigger.addEventListener("mousedown", intercept, true);
-      trigger.addEventListener("pointerdown", intercept, true);
-      trigger.addEventListener("click", intercept, true);
-      trigger.setAttribute("aria-haspopup", "menu");
     });
 
     dialog.querySelector("[data-rf-retry]").addEventListener("click", function () {
@@ -188,24 +169,28 @@
       var button = this;
       var text = cache[current && current.key] || "";
       navigator.clipboard.writeText(text).then(function () {
-        var status = button.parentElement.querySelector(".ov-copied");
+        var status = dialog.querySelector(".ov-copied");
         if (status) { status.hidden = false; setTimeout(function () { status.hidden = true; }, 1600); }
       });
     });
 
     dialog.addEventListener("close", function () {
-      if (location.hash.indexOf("#metadata-") === 0) {
+      if (location.hash.indexOf("#metadata") === 0 || location.hash === "#cite") {
         history.replaceState(null, "", location.pathname + location.search);
       }
     });
 
     function fromHash() {
+      if (location.hash === "#cite" && byKey.text) {
+        if (!dialog.open) dialog.showModal();
+        show("text");
+        return;
+      }
       var match = /^#metadata(?:-([\w-]+))?$/.exec(location.hash);
       if (!match) return;
-      var key = match[1];
-      if (!key) { try { key = localStorage.getItem("fairdm.recordFormat"); } catch (e) { key = null; } }
       if (!dialog.open) dialog.showModal();
-      show(byKey[key] ? key : formats[0].key, { keepHash: !!match[1] });
+      var key = byKey[match[1]] ? match[1] : (byKey[lastUsed()] ? lastUsed() : formats[0].key);
+      show(key, { keepHash: !!match[1] });
     }
     window.addEventListener("hashchange", fromHash);
     fromHash();
