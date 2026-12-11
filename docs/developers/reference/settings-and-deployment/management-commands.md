@@ -131,8 +131,6 @@ Takes `--database`, the alias of the database to convert, `default` unless given
 - It matches every value before it writes anything. If any value has no match, it lists every one with its field and how many rows hold it, and changes nothing.
 - Otherwise it stores every term by its address in one transaction, moves the keywords and roles into tables that point at the loaded concepts, drops the tables of django-research-vocabs and removes its migration records.
 
-[How to upgrade a portal to vocabulary addresses](../../how-to/upgrading-fairdm/upgrade-a-portal-to-vocabulary-addresses.md) walks through the whole upgrade.
-
 ## Demo project commands
 
 The commands below belong to the demo project in the FairDM repository, in `demo/management/commands/`. A portal built on FairDM does not have them. They load development data for the demo's screens.

@@ -124,12 +124,6 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Add a factory for a portal model](how-to/development-and-testing/add-a-factory-for-a-portal-model.md)
 - [Test a portal with FairDM factories](how-to/development-and-testing/test-a-portal-with-fairdm-factories.md)
 
-**Upgrading FairDM**
-
-- [Upgrade a portal to django-literature 0.3](how-to/upgrading-fairdm/upgrade-a-portal-to-django-literature-0-3.md)
-- [Upgrade a portal to vocabulary addresses](how-to/upgrading-fairdm/upgrade-a-portal-to-vocabulary-addresses.md)
-- [Upgrade a portal to django-partial-dates](how-to/upgrading-fairdm/upgrade-a-portal-to-django-partial-dates.md)
-
 ## Reference
 
 **Sample and measurement types**
@@ -255,7 +249,6 @@ how-to/import-and-export/index
 how-to/rest-api/index
 how-to/settings-and-deployment/index
 how-to/development-and-testing/index
-how-to/upgrading-fairdm/index
 ```
 
 ```{toctree}

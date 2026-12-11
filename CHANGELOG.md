@@ -557,7 +557,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   date changes: `partial_date.PartialDate` is now `partial_dates.PartialDate`, `.date` is `.start`,
   and `.precision` is a `Precision` member, not a number. A filter or form entry such as `2020-6`
   is now refused: write `2020-06`. Follow
-  [How to upgrade a portal to django-partial-dates](docs/developers/how-to/upgrading-fairdm/upgrade-a-portal-to-django-partial-dates.md).
+  [How to upgrade a portal to django-partial-dates](https://github.com/FAIR-DM/fairdm/blob/v0.4.0/docs/developers/how-to/upgrade-a-portal-to-django-partial-dates.md).
 
 - **The documentation is published at <https://docs.fairdm.org/>.** It was on Read the Docs, where
   the last build that succeeded was in April 2026. The **User Guide** and **Admin Guide** links in
@@ -653,7 +653,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   add, edit, import and delete pages require the `literature.add_item`, `literature.change_item`
   and `literature.delete_item` permissions. django-select2 is no longer installed.
   `LiteratureItemFactory` builds an `Item` and takes `doi`, `year` and `authors`. See
-  [How to upgrade a portal to django-literature 0.3](docs/developers/how-to/upgrading-fairdm/upgrade-a-portal-to-django-literature-0-3.md).
+  [How to upgrade a portal to django-literature 0.3](https://github.com/FAIR-DM/fairdm/blob/v0.3.0/docs/developers/how-to/upgrade-a-portal-to-django-literature-0-3.md).
 - **Breaking for upgrades: every controlled term is stored as the address of a concept in a
   published vocabulary.** FairDM's description, date and identifier types, contributor roles and
   sample statuses are the concepts of the vocabularies in
@@ -671,7 +671,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default. The API gives a description, date or identifier type as its address, and a keyword's
   vocabulary as the vocabulary's address. The DataCite metadata still names each type and role
   as DataCite does. See
-  [How to upgrade a portal to vocabulary addresses](docs/developers/how-to/upgrading-fairdm/upgrade-a-portal-to-vocabulary-addresses.md).
+  [How to upgrade a portal to vocabulary addresses](https://github.com/FAIR-DM/fairdm/blob/v0.3.0/docs/developers/how-to/upgrade-a-portal-to-vocabulary-addresses.md).
 
 ### Removed
 
