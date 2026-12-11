@@ -4,7 +4,6 @@ from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
-from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
 from django.template.loader import render_to_string
 from django.utils import timezone
@@ -19,6 +18,10 @@ from mvp_forms.widgets import (
 )
 
 from fairdm.contrib.contributors.choices import OrganizationType
+from fairdm.contrib.contributors.forms.profile import (
+    MAX_LINKS,
+    link_validator,
+)
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
 from fairdm.contrib.contributors.services.identifying import Identifying
@@ -27,8 +30,6 @@ from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
 from .models import Invitation
 
 MAX_OTHER_NAMES = 10
-MAX_LINKS = 3
-"""The most links a profile offers rows for. More already stored are kept."""
 
 
 def join_names(given, family):
@@ -312,15 +313,7 @@ class LinkForm(forms.Form):
                 "placeholder": _("mypersonalwebsite.com"),
             }
         ),
-        validators=[
-            URLValidator(
-                schemes=["https"],
-                code="insecure",
-                message=_(
-                    "Use the https:// address. Links on profiles must be secure."
-                ),
-            )
-        ],
+        validators=[link_validator()],
     )
 
     def __init__(self, *args, **kwargs):

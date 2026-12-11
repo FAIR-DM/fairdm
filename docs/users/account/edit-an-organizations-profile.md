@@ -17,7 +17,7 @@ An ordinary member and a person with no affiliation cannot open the editing scre
 2. Open the **Manage** menu in the header and choose **Edit details**. A Community Manager who does not keep the organization selects the **Edit details** button instead.
 3. Change the fields you want to change. The [Edit organization](edit-organization.md) screen lists them all.
 4. To put the organization under another, search for it in **Part of**. To make it part of nothing, clear the box.
-5. To add web addresses, type the organization's own in **Website** and any others one on each line of **Other links**. Each begins `http://` or `https://`.
+5. To add web addresses, type the organization's own in **Website** and any others one on each line of **Other links**. Each begins `https://`, and the website and the other links are three at most, unless more were already stored.
 6. Select **Save**.
 
 ## The result

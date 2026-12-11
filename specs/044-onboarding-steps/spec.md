@@ -105,6 +105,9 @@ Also outside this feature:
   not an `https://` address is refused on saving until the person changes or removes it. A
   profile already holding more than three links keeps them all, but no link can be added past the
   third.
+  The profile edit forms, for a person and for an organization, take the same rule: `https://`
+  only and at most three links, with more already stored kept. The organization's website counts
+  among its links, and the same refusal message is shown wherever a link is typed.
 
 ## User Scenarios & Testing *(mandatory)*
 
