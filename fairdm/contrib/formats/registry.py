@@ -50,6 +50,8 @@ class RecordFormat:
     language: str = "json"
     profile: str | None = None
     spec_url: str | None = None
+    #: The viewer draws a line between neighbouring tabs of different families.
+    family: str = "json"
     extra: dict = field(default_factory=dict)
 
 
@@ -152,6 +154,7 @@ def menu_entries(request, obj) -> list[dict]:
                 "label": fmt.label,
                 "summary": fmt.summary,
                 "group": fmt.group,
+                "family": fmt.family,
                 "media_type": fmt.media_type,
                 "language": fmt.language,
                 "url": url,
@@ -219,44 +222,6 @@ def register_defaults():
 
     register(
         RecordFormat(
-            key="text",
-            label=_("Citation"),
-            media_type="text/x-bibliography",
-            extension="txt",
-            summary=_("The citation as a reader writes it, to paste into a reference list."),
-            group="citation",
-            kinds=CORE,
-            language="prose",
-        )
-    )
-    register(
-        RecordFormat(
-            key="bibtex",
-            label="BibTeX",
-            media_type="application/x-bibtex",
-            extension="bib",
-            summary=_("The citation, for LaTeX and most reference managers."),
-            group="citation",
-            kinds=CORE,
-            language="text",
-        )
-    )
-    register(
-        RecordFormat(
-            key="ris",
-            label="RIS",
-            media_type="application/x-research-info-systems",
-            extension="ris",
-            summary=_("The citation, for EndNote, Zotero and Mendeley."),
-            group="citation",
-            kinds=CORE,
-            language="text",
-        )
-    )
-
-
-    register(
-        RecordFormat(
             key="json",
             label="JSON",
             media_type="application/json",
@@ -302,9 +267,48 @@ def register_defaults():
             kinds=CORE,
             export=exporters.datacite,
             language="xml",
+            family="xml",
             spec_url="https://schema.datacite.org/meta/kernel-4/",
         )
     )
-
+    register(
+        RecordFormat(
+            key="text",
+            label=_("Citation"),
+            media_type="text/x-bibliography",
+            extension="txt",
+            summary=_("The citation as a reader writes it, to paste into a reference list."),
+            group="citation",
+            family="citation",
+            kinds=CORE,
+            language="prose",
+        )
+    )
+    register(
+        RecordFormat(
+            key="bibtex",
+            label="BibTeX",
+            media_type="application/x-bibtex",
+            extension="bib",
+            summary=_("The citation, for LaTeX and most reference managers."),
+            group="citation",
+            family="citation",
+            kinds=CORE,
+            language="text",
+        )
+    )
+    register(
+        RecordFormat(
+            key="ris",
+            label="RIS",
+            media_type="application/x-research-info-systems",
+            extension="ris",
+            summary=_("The citation, for EndNote, Zotero and Mendeley."),
+            group="citation",
+            family="citation",
+            kinds=CORE,
+            language="text",
+        )
+    )
 
 register_defaults()

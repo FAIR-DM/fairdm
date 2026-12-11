@@ -122,9 +122,10 @@ None. The registry is code. Formats are built from the records on each request.
   `Accept` with a 303 to it, as a DOI does. The menu links to the API address.
 - **A viewer, not a bare link.** The Metadata button is still a link to the first format, so
   opening it in a new tab goes to the raw address.
-- **The viewer opens on the last format used, and on the citation the first time.** The
-  citation tabs come first, because people open the viewer to cite far more often than to read
-  JSON. `#cite`, which other pages link to, opens it on the citation.
+- **The viewer opens on the last format used, and on JSON the first time.** `#cite`, which other
+  pages link to, opens it on the citation.
+- **The dividers between tab families are hidden on a phone**, where the tabs wrap onto two lines
+  and a divider would hang at a line's end.
 - **The citation's note** (why it points at this page, or at the dataset) shows under the
   description of the three citation formats.
 - **The viewer is built from the project's components** (see "The look"). Its own styles are only
@@ -146,6 +147,10 @@ None. The registry is code. Formats are built from the records on each request.
 - 2026-12-11. Sam accepted: a sample is DataCite `PhysicalObject`. IGSN is being reworked, so check
   how samples are registered then. Noted in `fairdm/contrib/formats/exporters.py`.
 - 2026-12-11. Sam: without a DOI, the identifier is the record's permalink.
+- 2026-12-11. Sam: tab order JSON, JSON-LD, DataCite JSON | DataCite XML | Citation, BibTeX, RIS,
+  with a divider between each family.
+- 2026-12-11. Sam: the viewer has one fixed height, so switching formats never resizes or moves it.
+  The content scrolls inside.
 - 2026-12-11. Sam: the rebuild checks the DataCite output against DataCite's published schemas.
 
 ## Faked or skipped

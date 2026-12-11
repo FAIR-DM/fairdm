@@ -11,7 +11,7 @@
   </c-modal.header>
   <c-modal.body class="rf-dialog__body">
     <c-tabs box size="sm" class="rf-tabs" aria-label="{% translate 'Format' %}">
-      {% for f in formats %}<c-tabs.tab text="{{ f.label }}" data-rf-tab="{{ f.key }}" tabindex="-1" />{% endfor %}
+      {% for f in formats %}{% ifchanged f.family %}{% if not forloop.first %}<c-divider horizontal class="rf-tabs__sep" />{% endif %}{% endifchanged %}<c-tabs.tab text="{{ f.label }}" data-rf-tab="{{ f.key }}" tabindex="-1" />{% endfor %}
     </c-tabs>
 
     <div id="rf-panel" role="tabpanel" class="rf-panel">
