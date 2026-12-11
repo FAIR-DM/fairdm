@@ -1,7 +1,7 @@
 # Writing style
 
-These rules cover the About pages and the developer guide. The rules under **Every page** apply
-to both. The sections after it add rules that apply to one of them only. Where these rules
+These rules cover the About pages and the developer documentation, in `portal-developers/` and
+`framework/`. The rules under **Every page** apply to both. The sections after it add rules that apply to one of them only. Where these rules
 differ from the general rules in [Documentation standards](documentation.md), they take
 precedence.
 
@@ -95,10 +95,10 @@ plainly.
 - When naming initiatives, services or repositories, say that they are examples. The pages make
   a point. They don't try to list everything.
 
-## Developer guide
+## Developer documentation
 
-The developer guide, under `docs/developers/`, is for the people building a portal. It reads like
-a manual, and a reader arrives at one page from search or a link, so each page stands on its own.
+The developer documentation, under `docs/portal-developers/` and `docs/framework/`, is for the
+people who build portals and the people who work on FairDM. It reads like a manual, and a reader arrives at one page from search or a link, so each page stands on its own.
 
 - **A how-to guide's title is the task alone**, starting with its verb: "Narrow a record field by
   another field", never "How to narrow a record field by another field". The sidebar groups the

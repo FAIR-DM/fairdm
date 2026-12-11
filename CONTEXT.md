@@ -225,9 +225,40 @@ and conflating them is the most common source of confusion in this domain.
 - **Portal user** — a person with an account on a running portal. May never have contributed data.
 - **Contributor** — a person linked to a specific object through a `Contribution`. May never log in.
 
-A fourth term, **framework contributor**, means someone who contributes to FairDM's own source
-code. It is unrelated to any portal's research community, and should never appear in discussion of
-portal data.
+None of these is a **framework contributor** or a **portal developer**, the two kinds of people
+who write code with FairDM. Those terms describe who builds with the framework, never anyone in a
+portal's research community, and never appear in discussion of portal data.
+
+## Who builds with FairDM
+
+Two kinds of people write code with FairDM, and the documentation serves them separately. Telling
+them apart decides where a page belongs and how much it may assume.
+
+### Portal developer
+
+A person who builds and runs one research community's portal on FairDM, in a repository of their
+own. Usually a researcher who writes some Python and may never have used Django. A portal developer
+declares sample and measurement types as models, registers them, adjusts their forms, filters and
+tables, sets the portal's settings, shapes its home page and deploys it. They use what FairDM
+provides and never change it.
+
+What a portal developer writes is limited to models, registration classes, forms, filters and admin
+classes for their own types, settings, templates for the portal's own pages and a deployment. A
+task that needs FairDM's services, views, plugin interface or permission system is beyond it.
+
+Their documentation is `docs/portal-developers/`.
+
+### Framework contributor
+
+An experienced Django developer who works on FairDM itself, or extends it in ways a portal developer
+does not: plugins, addons, new services and changes to the framework's views, permissions or API.
+They are expected to know their way around a large Django codebase.
+
+Avoid "developer" alone, which says neither which of the two is meant nor matches the Developer
+portal role.
+
+Their documentation is `docs/framework/`, which also holds the reference and explanation for all of
+FairDM.
 
 ## Roles
 
