@@ -61,8 +61,6 @@ IDENTIFIERS_KEY = "identifiers"
 """The key of the personal identifiers step."""
 PROFILES_KEY = "profiles"
 """The key of the is this you step."""
-CLAIM_DOCS_URL = "https://docs.fairdm.org/latest/users/explanation/profile-claims.html"
-"""The page that explains how a profile is claimed."""
 ABOUT_KEY = "about"
 """The key of the about you step."""
 CONFIRM_KEY = "confirm"
@@ -715,7 +713,6 @@ class ProfilesStepView(StepView):
                 "pending": claims.filter(status=ProfileClaim.Status.PENDING),
                 "orcid_linked": Identifying(person).orcid_account() is not None,
                 "other_names": bool(person.alternative_names),
-                "claim_docs_url": CLAIM_DOCS_URL,
             }
         )
         return context
