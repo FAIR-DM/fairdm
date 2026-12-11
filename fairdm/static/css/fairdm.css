@@ -1936,3 +1936,9 @@ a.ov-row__title:hover { text-decoration: underline; }
 .fdm-type-tabs .tabs-lift > .tab-active {
   --tab-bg: var(--color-base-100);
 }
+
+/* The phone dock sits on the page's own ground, as the header does, not on a white strip. */
+.mvp-dock {
+  background-color: var(--root-bg);
+  color: var(--color-base-content);
+}
