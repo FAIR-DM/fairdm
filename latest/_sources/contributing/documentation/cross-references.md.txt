@@ -9,7 +9,7 @@ link to the maintainers' material, such as a decision record.
 Use a relative path to the file, with its `.md` extension:
 
 ```markdown
-[Settings](../developers/reference/settings.md)
+[Settings](../framework/reference/settings-and-deployment/settings.md)
 ```
 
 A link to a file that does not exist fails the build, so a misspelt path is caught when you build.

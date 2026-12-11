@@ -62,4 +62,4 @@ You can hold up to ten tokens at a time unless your portal sets another limit, s
 
 - [How to read a dataset's samples with a script](read-a-datasets-samples-with-a-script.md)
 - [How to revoke an API token](revoke-an-api-token.md)
-- The [REST API reference](../../developers/reference/rest-api.md) for what the API accepts and returns
+- The [REST API reference](../../framework/reference/rest-api.md) for what the API accepts and returns

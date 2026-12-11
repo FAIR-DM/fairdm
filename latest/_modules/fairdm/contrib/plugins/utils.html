@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -542,7 +542,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="slugify">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.slugify">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.slugify">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">slugify</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert a class name or phrase to a URL-safe slug.</span>
 
@@ -563,7 +563,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="class_to_slug">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.class_to_slug">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.class_to_slug">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">class_to_slug</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">object</span> <span class="o">|</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert a class, an instance or a string to a slug. Prefer ``slugify`` in new code.</span>
 
@@ -583,7 +583,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_has_edit_permission">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.check_has_edit_permission">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.check_has_edit_permission">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_has_edit_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Check whether the user may edit the object.</span>
 
@@ -610,7 +610,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="sample_check_has_edit_permission">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.sample_check_has_edit_permission">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.sample_check_has_edit_permission">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">sample_check_has_edit_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Allow editing a sample.</span>
 
@@ -627,7 +627,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="reverse">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.reverse">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.utils.html#fairdm.contrib.plugins.utils.reverse">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">view_name</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Resolve a plugin address for a record.</span>
 

@@ -91,14 +91,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../changelog.html">Changelog</a></li>
-            <li><a href="../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -149,12 +149,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../about/index.html">About</a></li>
-                <li><a href="../../developers/index.html">Developers</a></li>
                 <li><a href="../../users/index.html">Users</a></li>
                 <li><a href="../index.html" class="menu-active" aria-current="true">Administrators</a></li>
+                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../framework/index.html">Framework</a></li>
                 <li><a href="../../changelog.html">Changelog</a></li>
                 <li><a href="../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -418,7 +418,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="reaching-the-administration-interface">
 <h2>Reaching the administration interface<a class="headerlink" aria-label="Link to this heading: Reaching the administration interface" href="#reaching-the-administration-interface" title="Link to this heading">¶</a></h2>
-<p>The administration interface is at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> on the portal, unless the portal sets another address with <code class="docutils literal notranslate"><span class="pre">ADMIN_URL</span></code>. The setting is described on the <a class="reference internal" href="../../developers/reference/settings.html"><span class="std std-doc">settings reference</span></a>. Its pages are headed with the portal’s name, in the visitor’s language, or <strong>Portal Administration</strong> until a name has been saved in the portal identity.</p>
+<p>The administration interface is at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> on the portal, unless the portal sets another address with <code class="docutils literal notranslate"><span class="pre">ADMIN_URL</span></code>. The setting is described on the <a class="reference internal" href="../../framework/reference/settings-and-deployment/settings.html"><span class="std std-doc">settings reference</span></a>. Its pages are headed with the portal’s name, in the visitor’s language, or <strong>Portal Administration</strong> until a name has been saved in the portal identity.</p>
 <p>A person is admitted when their account is active and either is marked as staff or holds at least one role that carries permissions. The Portal Administrator, Data Curator and Community Manager roles carry permissions. The Developer role does not, so holding only that role does not admit a person.</p>
 <p>Admission does not decide what a person sees inside. Each section appears only for a person who holds the permission to view it.</p>
 </section>

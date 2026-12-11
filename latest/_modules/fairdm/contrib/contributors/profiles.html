@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -545,7 +545,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="link_host">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.link_host">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.link_host">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">link_host</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Name a link by the site it points at.</span>
 
@@ -561,7 +561,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="language_names">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.language_names">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.language_names">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">language_names</span><span class="p">(</span><span class="n">codes</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Name each ISO 639-1 code in the active language.</span>
 
@@ -580,7 +580,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ranked_shares">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.ranked_shares">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.ranked_shares">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ranked_shares</span><span class="p">(</span><span class="n">counts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Rank counts, largest first, each with its share of the largest.</span>
 
@@ -602,7 +602,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="fill_slots">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.fill_slots">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.fill_slots">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fill_slots</span><span class="p">(</span>
     <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">reserve</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -625,7 +625,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="active_then_recent">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.active_then_recent">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.active_then_recent">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">active_then_recent</span><span class="p">(</span>
     <span class="n">items</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span>
     <span class="n">modified</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span>
@@ -649,7 +649,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="checklist">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.checklist">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.checklist">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">checklist</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Sum up a checklist.</span>
 

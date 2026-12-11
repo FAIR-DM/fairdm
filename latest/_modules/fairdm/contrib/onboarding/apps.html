@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -538,7 +538,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMOnboardingConfig">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.onboarding.apps.html#fairdm.contrib.onboarding.apps.FairDMOnboardingConfig">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.onboarding.apps.html#fairdm.contrib.onboarding.apps.FairDMOnboardingConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMOnboardingConfig</span><span class="p">(</span><span class="n">AppConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Configuration for the onboarding app."""</span>
 
@@ -547,7 +547,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Onboarding"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="FairDMOnboardingConfig.ready">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.onboarding.apps.html#fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.ready">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.onboarding.apps.html#fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.ready">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Connect the receivers of allauth's sign-up signals and add the menu."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">menus</span><span class="p">,</span> <span class="n">signals</span>  <span class="c1"># noqa: F401</span></div>

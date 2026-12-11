@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -569,7 +569,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitationFormat">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitationFormat">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitationFormat">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">CitationFormat</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""One way to take a citation: how it is named, typed and offered."""</span>
@@ -594,7 +594,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="publication_types">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.publication_types">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.publication_types">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">publication_types</span><span class="p">(</span><span class="n">csl_type</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Give the BibTeX and RIS types for a CSL type.</span>
 
@@ -610,7 +610,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="collapse_whitespace">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.collapse_whitespace">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.collapse_whitespace">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">collapse_whitespace</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Write every run of whitespace, line breaks included, as one space.</span>
 
@@ -625,7 +625,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="escape_tex">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.escape_tex">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.escape_tex">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">escape_tex</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Write a value so BibTeX reads it back as typed.</span>
 
@@ -664,7 +664,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitationWriter">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitationWriter">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitationWriter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CitationWriter</span><span class="p">(</span><span class="n">BibtexWriter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The BibTeX writer, writing ``doi`` and ``url`` as they are given."""</span>
 
@@ -678,12 +678,12 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="RisCitationWriter">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.RisCitationWriter">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.RisCitationWriter">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RisCitationWriter</span><span class="p">(</span><span class="n">rispy</span><span class="o">.</span><span class="n">RisWriter</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The RIS writer with no counter line before the entry, so ``TY`` comes first."""</span>
 
 <div class="viewcode-block" id="RisCitationWriter.set_header">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.RisCitationWriter.set_header">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.RisCitationWriter.set_header">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_header</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Write no counter line before the entry."""</span>
         <span class="k">return</span> <span class="s2">""</span></div>
@@ -692,7 +692,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitedName">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">CitedName</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""One name in a citation: a person's, or an organisation's as a single literal."""</span>
@@ -703,7 +703,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">literal</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
 
 <div class="viewcode-block" id="CitedName.from_contributor">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.from_contributor">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.from_contributor">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_contributor</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">contributor</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Read a FairDM contributor as the text citation names it.</span>
@@ -723,7 +723,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitedName.from_item_name">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.from_item_name">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.from_item_name">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_item_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Read a ``literature.Name`` from a data publication.</span>
@@ -745,7 +745,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitedName.to_bibtex_person">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.to_bibtex_person">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.to_bibtex_person">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_bibtex_person</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Write the name as a pybtex person.</span>
 
@@ -763,7 +763,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="CitedName.to_ris">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.to_ris">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.CitedName.to_ris">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_ris</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Write the name as an RIS author.</span>
 
@@ -779,7 +779,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Citation">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Citation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A record's citation, ready to be written as BibTeX or RIS."""</span>
@@ -795,7 +795,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">ris_type</span><span class="p">:</span> <span class="nb">str</span>
 
 <div class="viewcode-block" id="Citation.to_bibtex">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.to_bibtex">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.to_bibtex">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_bibtex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Write the citation as one BibTeX entry.</span>
 
@@ -819,7 +819,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Citation.to_ris">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.to_ris">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.to_ris">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_ris</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Write the citation as one RIS entry.</span>
 
@@ -842,7 +842,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Citation.filename">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.filename">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.Citation.filename">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">filename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">extension</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Name the file after the title, else the key: ``seismic-survey.bib``.</span>
 

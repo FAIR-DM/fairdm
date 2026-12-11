@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -547,7 +547,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="render_concept_many_to_many">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.render_concept_many_to_many">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.render_concept_many_to_many">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">render_concept_many_to_many</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Render a concept many-to-many value as comma-separated links.</span>
 
@@ -588,7 +588,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="BaseTable">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseTable</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">Table</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base table for all listings, adding type-based column classes and header tooltips.</span>
 
@@ -605,7 +605,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">dataset</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">orderable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BaseTable.render_dataset">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_dataset">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_dataset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Link the dataset icon unless the dataset is private.</span>
 
@@ -620,21 +620,21 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="BaseTable.render_latitude">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_latitude">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_latitude">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render_latitude</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Show the latitude to five decimal places, about a metre, as a record's page does."""</span>
         <span class="k">return</span> <span class="n">floatformat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseTable.render_longitude">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_longitude">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.render_longitude">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render_longitude</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Show the longitude to five decimal places, about a metre, as a record's page does."""</span>
         <span class="k">return</span> <span class="n">floatformat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseTable.value_dataset">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.value_dataset">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.value_dataset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">value_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Export the dataset's UUID."""</span>
         <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">uuid</span></div>
@@ -649,7 +649,7 @@ window.runMermaid = runMermaid;</script>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_concept_field_render_methods</span><span class="p">()</span>
 
 <div class="viewcode-block" id="BaseTable.configure_column_attrs">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.configure_column_attrs">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.configure_column_attrs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure_column_attrs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Set each column's type and name CSS classes and its header tooltip from the model field."""</span>
         <span class="n">model</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -688,7 +688,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="BaseTable.update_concept_field_render_methods">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.update_concept_field_render_methods">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.update_concept_field_render_methods">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_concept_field_render_methods</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Render concept many-to-many columns as links."""</span>
         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">model</span>
@@ -706,7 +706,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="SampleTable">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SampleTable</span><span class="p">(</span><span class="n">BaseTable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Listing table for samples."""</span>
 
@@ -720,7 +720,7 @@ window.runMermaid = runMermaid;</script>
     <span class="p">)</span>
 
 <div class="viewcode-block" id="SampleTable.Meta">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.SampleTable.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"</span>
@@ -735,7 +735,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="MeasurementTable">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MeasurementTable</span><span class="p">(</span><span class="n">BaseTable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Listing table for measurements."""</span>
 
@@ -751,7 +751,7 @@ window.runMermaid = runMermaid;</script>
     <span class="p">)</span>
 
 <div class="viewcode-block" id="MeasurementTable.Meta">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"table table-striped table-hover table-pin-cols overflow-auto align-middle mb-0"</span>
@@ -764,7 +764,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="MeasurementTable.order_sample">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.order_sample">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.order_sample">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">order_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queryset</span><span class="p">,</span> <span class="n">is_descending</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Order by the sample's name, with the samples the viewer may not open last.</span>
 
@@ -795,7 +795,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="MeasurementTable.render_sample">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.render_sample">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.MeasurementTable.render_sample">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Link the sample only when its dataset is published and no private project hides it.</span>
 

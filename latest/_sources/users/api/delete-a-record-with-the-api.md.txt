@@ -56,4 +56,4 @@ Deleting works the same for the other kinds of record. The portal's own pages fo
 
 ## Next
 
-The [REST API reference](../../developers/reference/rest-api.md) lists every answer a request can get.
+The [REST API reference](../../framework/reference/rest-api.md) lists every answer a request can get.

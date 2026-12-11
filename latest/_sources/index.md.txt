@@ -52,20 +52,28 @@ Learn how to add, edit and publish research data in a FairDM-powered portal. Sha
 with collaborators when you are ready and get credit for every contribution.
 :::
 
-:::{grid-item-card} {octicon}`code;1.5em` Developer guide
-:link: developers/index
-:link-type: doc
-
-Build a portal for your community from scratch with standard Python and Django. Describe the
-samples and measurements of your field as models and FairDM gives you the pages to go with them.
-:::
-
 :::{grid-item-card} {octicon}`shield-check;1.5em` Administrator guide
 :link: administrators/index
 :link-type: doc
 
 Learn how to run your FairDM-powered portal day to day. Manage people and their roles, review
 new content and keep your portal's configuration healthy.
+:::
+
+:::{grid-item-card} {octicon}`code;1.5em` Portal developers
+:link: portal-developers/index
+:link-type: doc
+
+Build a portal for your community with some Python and no web development. Describe the
+samples and measurements of your field as models and FairDM gives you the pages to go with them.
+:::
+
+:::{grid-item-card} {octicon}`stack;1.5em` Framework
+:link: framework/index
+:link-type: doc
+
+See how FairDM works inside: every model, setting and view, the reasons behind its design and how
+to extend it or work on it.
 :::
 ::::
 
@@ -186,7 +194,7 @@ class DensityMeasurementConfig(BaseMeasurementConfiguration):
 `````
 
 From those two files your portal gets pages to list and view each type, forms, tables, search
-filters, an API and data import and export. The [tutorial](developers/tutorial.md) walks you
+filters, an API and data import and export. The [tutorial](portal-developers/tutorial/index.md) walks you
 through it from an empty project.
 
 ## Built on tools you can trust
@@ -251,10 +259,10 @@ German Research Foundation (DFG) funds that project under project number 4917952
 :hidden:
 
 about/index
-developers/index
 users/index
 administrators/index
+portal-developers/index
+framework/index
 changelog
 reference/glossary
-contributing/index
 ```

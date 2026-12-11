@@ -91,14 +91,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Users</a></li>
-      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../changelog.html">Changelog</a></li>
-            <li><a href="../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -149,12 +149,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../about/index.html">About</a></li>
-                <li><a href="../../developers/index.html">Developers</a></li>
                 <li><a href="../index.html" class="menu-active" aria-current="true">Users</a></li>
                 <li><a href="../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../framework/index.html">Framework</a></li>
                 <li><a href="../../changelog.html">Changelog</a></li>
                 <li><a href="../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -273,12 +273,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="api-tokens">
 <h1>API tokens<a class="headerlink" aria-label="Link to this heading: API tokens" href="#api-tokens" title="Link to this heading">¶</a></h1>
-<p>The API tokens screen lists the tokens you have made. A token lets a script or another tool use the portal’s API as you, without your password. See <a class="reference internal" href="../../developers/reference/rest-api.html"><span class="std std-doc">REST API</span></a> for what a token can reach.</p>
+<p>The API tokens screen lists the tokens you have made. A token lets a script or another tool use the portal’s API as you, without your password. See <a class="reference internal" href="../../framework/reference/rest-api.html"><span class="std std-doc">REST API</span></a> for what a token can reach.</p>
 <p>You reach it by selecting <strong>Manage API tokens</strong> on the <a class="reference internal" href="account-centre.html"><span class="std std-doc">Account Center</span></a>, or by choosing <strong>API tokens</strong> in the <strong>Account</strong> group of the sidebar. The address is <code class="docutils literal notranslate"><span class="pre">account/tokens/</span></code>. You must be signed in, and the portal must let you hold tokens. When it does not, the screen answers with a refusal, and the <strong>API tokens</strong> card and sidebar entry do not appear. Opening the address while signed out sends you to the <a class="reference internal" href="sign-in.html"><span class="std std-doc">Sign in</span></a> screen.</p>
 <p>The screen is headed <strong>API tokens</strong>, with the line <strong>A token lets a script or another tool use the API as you, without your password.</strong> under it. The breadcrumb leads back to the Account Center.</p>
 <section id="the-create-token-button">
 <h2>The Create token button<a class="headerlink" aria-label="Link to this heading: The Create token button" href="#the-create-token-button" title="Link to this heading">¶</a></h2>
-<p>Beside the heading is a <strong>Create token</strong> button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal’s limit in place of <code class="docutils literal notranslate"><span class="pre">10</span></code>, <strong>You hold 10 tokens, the most this site allows. Revoke one before you create another.</strong> The limit is a portal setting. See <a class="reference internal" href="../../developers/reference/settings.html"><span class="std std-doc">Settings</span></a>.</p>
+<p>Beside the heading is a <strong>Create token</strong> button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal’s limit in place of <code class="docutils literal notranslate"><span class="pre">10</span></code>, <strong>You hold 10 tokens, the most this site allows. Revoke one before you create another.</strong> The limit is a portal setting. See <a class="reference internal" href="../../framework/reference/settings-and-deployment/settings.html"><span class="std std-doc">Settings</span></a>.</p>
 </section>
 <section id="the-new-token">
 <h2>The new token<a class="headerlink" aria-label="Link to this heading: The new token" href="#the-new-token" title="Link to this heading">¶</a></h2>

@@ -18,7 +18,7 @@ The welcome section fills the first screen. It shows:
 - the **Browse datasets** and **Explore projects** buttons
 - a line under the buttons with the **Create account** link and the **Sign in** link. The **Create account** link appears only when the portal's registration setting is on. The link can still lead to a notice that sign up is closed, because an administrator can close sign up in other ways. See [Sign up](account/sign-up.md).
 
-How a portal changes the wording and the picture is set out in [Home page](../developers/reference/home-page.md). The registration setting is described in [Settings](../developers/reference/settings.md).
+How a portal changes the wording and the picture is set out in [Home page](../framework/reference/site-pages-and-appearance/home-page.md). The registration setting is described in [Settings](../framework/reference/settings-and-deployment/settings.md).
 
 ### Figures
 

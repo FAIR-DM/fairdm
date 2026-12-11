@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -572,7 +572,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMRegistry">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMRegistry</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Registry of Sample and Measurement models and their configurations.</span>
 
@@ -633,7 +633,7 @@ window.runMermaid = runMermaid;</script>
             <span class="p">)</span>
 
 <div class="viewcode-block" id="FairDMRegistry.get_for_model">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_for_model">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_for_model">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_reference</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModelConfiguration</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the registered configuration for a model.</span>
 
@@ -682,7 +682,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMRegistry.is_registered">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.is_registered">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.is_registered">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_registered</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_reference</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Report whether a model is registered.</span>
 
@@ -725,7 +725,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
 <div class="viewcode-block" id="FairDMRegistry.get_all_configs">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_all_configs">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_all_configs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_all_configs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ModelConfiguration</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return every registered configuration.</span>
 
@@ -740,7 +740,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMRegistry.register">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.register">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">model_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="n">config</span><span class="p">:</span> <span class="n">ModelConfiguration</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -777,7 +777,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMRegistry.register_admin">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.register_admin">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.register_admin">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register_admin</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">model_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="n">config_instance</span><span class="p">:</span> <span class="n">ModelConfiguration</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -801,7 +801,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMRegistry.get_config">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_config">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry.get_config">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_config</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">model_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span>
@@ -835,7 +835,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="register">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.register">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.register">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">config_cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Register a Sample or Measurement model with its configuration.</span>
 

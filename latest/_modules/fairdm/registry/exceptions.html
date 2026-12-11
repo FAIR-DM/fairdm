@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -540,7 +540,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="RegistryError">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.RegistryError">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.RegistryError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RegistryError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base exception for all registry errors.</span>
 
@@ -559,7 +559,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ConfigurationError">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.ConfigurationError">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.ConfigurationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConfigurationError</span><span class="p">(</span><span class="n">RegistryError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Invalid ModelConfiguration setup.</span>
 
@@ -604,7 +604,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldValidationError">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.FieldValidationError">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.FieldValidationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FieldValidationError</span><span class="p">(</span><span class="n">RegistryError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A field name in a configuration does not resolve on the model.</span>
 
@@ -653,7 +653,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="NotRegisteredError">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.NotRegisteredError">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.NotRegisteredError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NotRegisteredError</span><span class="p">(</span><span class="n">RegistryError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The configuration of a model that was never registered was requested.</span>
 
@@ -682,7 +682,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="DuplicateRegistrationError">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.DuplicateRegistrationError">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.exceptions.html#fairdm.registry.exceptions.DuplicateRegistrationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DuplicateRegistrationError</span><span class="p">(</span><span class="n">RegistryError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Model registered multiple times.</span>
 

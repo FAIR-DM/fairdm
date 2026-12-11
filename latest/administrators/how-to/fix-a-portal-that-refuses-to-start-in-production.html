@@ -91,14 +91,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../changelog.html">Changelog</a></li>
-            <li><a href="../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -149,12 +149,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../about/index.html">About</a></li>
-                <li><a href="../../developers/index.html">Developers</a></li>
                 <li><a href="../../users/index.html">Users</a></li>
                 <li><a href="../index.html" class="menu-active" aria-current="true">Administrators</a></li>
+                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../framework/index.html">Framework</a></li>
                 <li><a href="../../changelog.html">Changelog</a></li>
                 <li><a href="../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -244,7 +244,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="how-to-fix-a-portal-that-refuses-to-start-in-production">
 <h1>How to fix a portal that refuses to start in production<a class="headerlink" aria-label="Link to this heading: How to fix a portal that refuses to start in production" href="#how-to-fix-a-portal-that-refuses-to-start-in-production" title="Link to this heading">¶</a></h1>
 <p>A portal on the production configuration stops at start-up when a production-critical check fails, and it lists every failing check in one message. Each section below is headed by what you see, gives the cause in one sentence and then the fix.</p>
-<p>Wherever a fix sets an environment variable, set it in the portal’s process environment, or in a <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or <code class="docutils literal notranslate"><span class="pre">stack.production.env</span></code> file in the portal’s base directory, and restart the portal. The order in which FairDM reads these files is in <a class="reference internal" href="../../developers/reference/configuration.html"><span class="std std-doc">Configuration</span></a>.</p>
+<p>Wherever a fix sets an environment variable, set it in the portal’s process environment, or in a <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or <code class="docutils literal notranslate"><span class="pre">stack.production.env</span></code> file in the portal’s base directory, and restart the portal. The order in which FairDM reads these files is in <a class="reference internal" href="../../framework/reference/settings-and-deployment/configuration.html"><span class="std std-doc">Configuration</span></a>.</p>
 <section id="the-portal-stops-with-fairdm-production-configuration-is-invalid">
 <h2>The portal stops with “FairDM production configuration is invalid”<a class="headerlink" aria-label="Link to this heading: The portal stops with “FairDM production configuration is invalid”" href="#the-portal-stops-with-fairdm-production-configuration-is-invalid" title="Link to this heading">¶</a></h2>
 <p>A production-critical check failed, so the guard stopped the portal before it served a request. The message lists each failing check by id.</p>
@@ -312,7 +312,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="nv">S3_SECRET_ACCESS_KEY</span><span class="o">=</span>&lt;secret<span class="w"> </span>key&gt;
 </pre></div>
 </div>
-<p>A portal that kept its files on the server’s disk until now copies them into the bucket first, as <a class="reference internal" href="../../developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">How to move a portal’s files and backups to S3</span></a> describes.</p>
+<p>A portal that kept its files on the server’s disk until now copies them into the bucket first, as <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">How to move a portal’s files and backups to S3</span></a> describes.</p>
 </section>
 <section id="the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">
 <h2>The message says “FairDM configuration is invalid” and names fairdm.E400<a class="headerlink" aria-label="Link to this heading: The message says “FairDM configuration is invalid” and names fairdm.E400" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400" title="Link to this heading">¶</a></h2>
@@ -326,7 +326,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="what-to-do-next">
 <h2>What to do next<a class="headerlink" aria-label="Link to this heading: What to do next" href="#what-to-do-next" title="Link to this heading">¶</a></h2>
-<p>Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See <a class="reference internal" href="run-the-configuration-checks.html"><span class="std std-doc">How to run the configuration checks</span></a>. The reason for the guard is in <a class="reference internal" href="../../developers/explanation/portal-settings.html"><span class="std std-doc">Portal settings</span></a>.</p>
+<p>Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See <a class="reference internal" href="run-the-configuration-checks.html"><span class="std std-doc">How to run the configuration checks</span></a>. The reason for the guard is in <a class="reference internal" href="../../framework/explanation/portal-settings.html"><span class="std std-doc">Portal settings</span></a>.</p>
 </section>
 </section>
 

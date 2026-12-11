@@ -1,57 +1,48 @@
-# Contributing
+# Contributing to FairDM
 
-**For FairDM framework contributors** who want to contribute to the core framework itself.
+FairDM is built in the open, and changes from anyone are welcome. A change starts from an issue and reaches the framework through a reviewed pull request whose checks pass.
 
-```{important}
-**Framework contributors vs portal users**: This guide is for people who want to contribute to the FairDM framework codebase, documentation, or examples. If you're looking to:
-- **Build a portal** for your research community → see the [Developer Guide](../developers/index.md)
-- **Add data** to an existing portal → see the [User Guide](../users/index.md) for portal users
-```
+These pages are for experienced Django developers working on FairDM's own code. To build a portal with FairDM, start with the [portal developers'](../portal-developers/index.md) section. Changes are held to the [constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) and to the standards below.
 
-## Your Role
+## Getting started
 
-As a framework contributor, you will:
+- [Set up a development checkout](set-up-a-development-checkout.md)
+- [Make a change and open a pull request](make-a-change.md)
+- [Run FairDM outside Docker](run-fairdm-outside-docker.md)
 
-- **Extend the core framework**: Add new features, fix bugs, and improve existing functionality
-- **Maintain code quality**: Follow testing, typing, and documentation standards
-- **Align with the constitution**: Ensure changes respect FairDM's core principles and architecture
-- **Collaborate with the community**: Work with other contributors through issues, discussions, and pull requests
+## Working on FairDM
 
-## What You'll Find Here
+- [Running the tests](testing/index.md)
+- [Working on the documentation](documentation/index.md)
+- [Changing the base views](change-the-base-views.md)
 
-This guide covers:
+## Standards
 
-- Setting up a FairDM development environment
-- Understanding the framework architecture and design philosophy
-- Running tests, type checking, linting, and building documentation
-- Following the contribution workflow and aligning with the [FairDM constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md)
+- [Testing](standards/testing.md)
+- [Code documentation](standards/code-documentation.md)
+- [Django](standards/django.md)
+- [Documentation](standards/documentation.md)
+- [Writing style](standards/writing-style.md)
 
-Before getting started, please review the [FairDM Constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) and respect community standards.
+## The project
 
-## Table of Contents
+- [Decision records](../adr/index.md)
+- [Roadmap](../ROADMAP.md)
 
 ```{toctree}
-:maxdepth: 1
+:hidden:
 
-before_you_start
-registry-system
-base-views
-getting_started
-django_dev
+set-up-a-development-checkout
+make-a-change
+run-fairdm-outside-docker
+testing/index
+documentation/index
+change-the-base-views
 standards/testing
 standards/code-documentation
 standards/django
 standards/documentation
 standards/writing-style
-documentation/index
-feature-documentation
-testing/index
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: Project
-
 /adr/index
 /ROADMAP
 ```

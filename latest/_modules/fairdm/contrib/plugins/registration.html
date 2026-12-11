@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -549,7 +549,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PluginRegistry</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Track which plugins are registered for each model and how records are addressed.</span>
 
@@ -578,7 +578,7 @@ window.runMermaid = runMermaid;</script>
         <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="PluginRegistry.register">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.register">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">models</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Return a decorator that registers a plugin with one or more models.</span>
 
@@ -613,7 +613,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.declare_addressing">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">declare_addressing</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span>
@@ -641,7 +641,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_addressing">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_addressing">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_addressing">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_addressing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return the route fragment and lookup map for a record type.</span>
 
@@ -657,7 +657,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.route_for">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.route_for">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.route_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">route_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the route fragment a URL configuration mounts this record's plugins beneath.</span>
 
@@ -671,7 +671,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.lookup_for">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.lookup_for">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.lookup_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">lookup_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the URL kwarg to model field map for resolving and reversing a record.</span>
 
@@ -685,7 +685,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_plugins_for_model">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_plugins_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return the plugins registered for a model.</span>
 
@@ -699,7 +699,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_plugin_menu_for_model">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_plugin_menu_for_model">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_plugin_menu_for_model">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_plugin_menu_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Menu</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the navigation menu for a record type, creating it on first use.</span>
 
@@ -718,7 +718,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_urls_for_model">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_urls_for_model">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_urls_for_model">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_urls_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">URLPattern</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Collect the URL patterns of every plugin registered for a model and build its menu.</span>
 
@@ -744,7 +744,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.configure_tab">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.configure_tab">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.configure_tab">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure_tab</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">plugin_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">],</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MenuItem</span><span class="p">:</span>
@@ -777,7 +777,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PluginRegistry.sort_menu">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.sort_menu">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.sort_menu">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sort_menu</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">menu</span><span class="p">:</span> <span class="n">Menu</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Order a record's entries by declared position rather than registration order.</span>
 

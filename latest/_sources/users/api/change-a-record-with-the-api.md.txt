@@ -68,4 +68,4 @@ Change those on the record's pages in the portal.
 ## Next
 
 - [How to delete a record with the API](delete-a-record-with-the-api.md)
-- The [REST API reference](../../developers/reference/rest-api.md) for the fields of each record and the answers a request can get
+- The [REST API reference](../../framework/reference/rest-api.md) for the fields of each record and the answers a request can get

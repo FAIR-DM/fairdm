@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -551,7 +551,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="DeployTags">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.DeployTags">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.DeployTags">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DeployTags</span><span class="p">(</span><span class="n">Tags</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Custom tags for deployment-related checks."""</span>
 
@@ -567,7 +567,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_database_configured">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_configured">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_configured">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_database_configured</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E100 when DATABASES['default'] is not configured."""</span>
@@ -589,7 +589,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_database_production_ready">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_production_ready">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_production_ready">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_database_production_ready</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E101 when the database is not PostgreSQL with PostGIS."""</span>
@@ -612,7 +612,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_database_usable">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_usable">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_database_usable">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_database_usable</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E102 when DATABASES['default'] has no NAME, as a malformed DATABASE_URL leaves it."""</span>
@@ -650,7 +650,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_cache_backend">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_cache_backend">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_cache_backend">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">caches</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_cache_backend</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E200 when the cache is not a shared backend, or is the baseline's placeholder."""</span>
@@ -682,7 +682,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_secret_key_exists">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_secret_key_exists">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_secret_key_exists">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_secret_key_exists</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E001 when SECRET_KEY is empty, insecure or too short."""</span>
@@ -726,7 +726,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_allowed_hosts_configured">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_allowed_hosts_configured">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_allowed_hosts_configured">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_allowed_hosts_configured</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E003 when ALLOWED_HOSTS is empty."""</span>
@@ -747,7 +747,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_allowed_hosts_secure">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_allowed_hosts_secure">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_allowed_hosts_secure">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_allowed_hosts_secure</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E004 when ALLOWED_HOSTS contains the wildcard '*'."""</span>
@@ -768,7 +768,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_debug_false">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_debug_false">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_debug_false">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_debug_false</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E005 when DEBUG is True."""</span>
@@ -789,7 +789,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_backup_key_present">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_key_present">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_key_present">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_backup_key_present</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E700 when BACKUP_PUBLIC_KEY is not set."""</span>
@@ -806,7 +806,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_backup_key_usable">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_key_usable">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_key_usable">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_backup_key_usable</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E701 when BACKUP_PUBLIC_KEY cannot be encrypted to, or gpg is missing."""</span>
@@ -842,7 +842,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_s3_bucket_named">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_s3_bucket_named">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_s3_bucket_named">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">files</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_s3_bucket_named</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E702 when a file storage is on S3 and names no bucket."""</span>
@@ -879,7 +879,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_backup_storage_is_remote">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_storage_is_remote">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_storage_is_remote">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_backup_storage_is_remote</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.W700 when production keeps backups on the local disk."""</span>
@@ -921,7 +921,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_secure_cookie_prefixes_match_secure_flag">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_secure_cookie_prefixes_match_secure_flag</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E006 when a `__Secure-` or `__Host-` cookie name is paired with an insecure flag."""</span>
@@ -958,7 +958,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_api_proxy_count">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_api_proxy_count">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_api_proxy_count">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_api_proxy_count</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.W601 when REST_FRAMEWORK has no NUM_PROXIES.</span>
@@ -975,7 +975,7 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"the caller controls."</span><span class="p">,</span>
             <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
                 <span class="s2">"Set REST_FRAMEWORK['NUM_PROXIES'] to the number of proxies in front of the "</span>
-                <span class="s2">"portal. See docs/developers/how-to/count-api-callers-behind-a-proxy.md."</span>
+                <span class="s2">"portal. See docs/portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md."</span>
             <span class="p">),</span>
             <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.W601"</span><span class="p">,</span>
         <span class="p">)</span>
@@ -984,7 +984,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_celery_broker">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_celery_broker">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_celery_broker">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_celery_broker</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E300 when CELERY_BROKER_URL is not configured."""</span>
@@ -1005,7 +1005,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_celery_async">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_celery_async">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_celery_async">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_celery_async</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E301 when CELERY_TASK_ALWAYS_EAGER is True."""</span>
@@ -1049,7 +1049,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_portal_roles_present">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_portal_roles_present">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_portal_roles_present">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_portal_roles_present</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E500 when a shipped portal role is missing from the database."""</span>
@@ -1086,7 +1086,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_dev_accounts_absent">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_dev_accounts_absent">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_dev_accounts_absent">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_dev_accounts_absent</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E501 when development accounts exist outside development."""</span>
@@ -1177,7 +1177,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="parler_languages_errors">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.parler_languages_errors">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.parler_languages_errors">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parler_languages_errors</span><span class="p">(</span>
     <span class="n">languages</span><span class="p">,</span> <span class="n">parler_languages</span><span class="p">,</span> <span class="n">parler_default_language_code</span><span class="o">=</span><span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Error</span><span class="p">]:</span>
@@ -1213,7 +1213,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="raise_on_parler_languages_mismatch">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.raise_on_parler_languages_mismatch">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.raise_on_parler_languages_mismatch">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">raise_on_parler_languages_mismatch</span><span class="p">(</span>
     <span class="n">languages</span><span class="p">,</span> <span class="n">parler_languages</span><span class="p">,</span> <span class="n">parler_default_language_code</span><span class="o">=</span><span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1246,7 +1246,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="check_parler_languages_subset_of_languages">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_parler_languages_subset_of_languages">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_parler_languages_subset_of_languages">[docs]</a>
 <span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">translation</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_parler_languages_subset_of_languages</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E400 when PARLER_LANGUAGES names a code LANGUAGES lacks."""</span>
@@ -1259,7 +1259,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="validate_addon_module">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.validate_addon_module">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.validate_addon_module">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">validate_addon_module</span><span class="p">(</span><span class="n">addon_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">env_profile</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Validate that an addon's setup module can be found.</span>
 

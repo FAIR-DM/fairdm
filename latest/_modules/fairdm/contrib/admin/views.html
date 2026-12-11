@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../about/index.html">About</a></li>
-                <li><a href="../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -546,7 +546,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="superuser_required">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.superuser_required">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.superuser_required">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">superuser_required</span><span class="p">(</span><span class="n">view_func</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Restrict a view to active superusers.</span>
 
@@ -561,7 +561,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FixtureUploadForm">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadForm">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadForm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FixtureUploadForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Form with a single field for the fixture file to load."""</span>
 
@@ -570,7 +570,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="get_full_extension">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.get_full_extension">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.get_full_extension">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_full_extension</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Return a filename's extension, keeping a compression suffix with the one before it.</span>
 
@@ -589,7 +589,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FixtureUploadView">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView">[docs]</a>
 <span class="nd">@method_decorator</span><span class="p">(</span><span class="n">superuser_required</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"dispatch"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FixtureUploadView</span><span class="p">(</span><span class="n">View</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Upload a fixture file and load it with ``loaddata``."""</span>
@@ -597,7 +597,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"admin/fixture_upload_form.html"</span>
 
 <div class="viewcode-block" id="FixtureUploadView.get">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.get">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.get">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Render the empty upload form."""</span>
         <span class="n">form</span> <span class="o">=</span> <span class="n">FixtureUploadForm</span><span class="p">()</span>
@@ -607,7 +607,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FixtureUploadView.post">
-<a class="viewcode-back" href="../../../../developers/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.post">[docs]</a>
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.post">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Load the uploaded fixture and report success or the load error."""</span>
         <span class="n">form</span> <span class="o">=</span> <span class="n">FixtureUploadForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="p">)</span>

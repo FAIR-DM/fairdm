@@ -27,6 +27,6 @@ The profile shows the corrected values and the portal returns to the person's pa
 
 Saving does not claim the profile, activate the account or mark the edit as yours. If the person claims the profile, or the account is reactivated, while the page is open, the save is refused and nothing is stored.
 
-A background sync with ORCID fills a blank name and nothing else, so it does not undo your correction. A manual sync that rewrites the whole profile does. See [How to sync a profile from ORCID or ROR without Celery](../../developers/how-to/sync-a-profile-from-orcid-or-ror-without-celery.md).
+A background sync with ORCID fills a blank name and nothing else, so it does not undo your correction. A manual sync that rewrites the whole profile does. See [How to sync a profile from ORCID or ROR without Celery](../../framework/how-to/people-and-accounts/sync-a-profile-from-orcid-or-ror-without-celery.md).
 
 The email address and the account fields are not on this page. A superuser, or a person who can change people, edits them in the administration interface. See [People](../reference/people.md).

@@ -6,7 +6,7 @@ Adding a person creates a profile that can be credited on records, and gives it 
 
 Your account needs the permission to add people, `contributors.add_person`. The four shipped portal roles do not hold it, so by default only a superuser sees the **Add user** button.
 
-To add a person who has no email address, see [How to create a ghost person](../../developers/how-to/create-a-ghost-person.md). To add a person from ORCID in bulk, see [How to import people from a list of ORCID iDs](../../developers/how-to/import-people-from-orcid.md).
+To add a person who has no email address, see [How to create a ghost person](../../framework/how-to/people-and-accounts/create-a-ghost-person.md). To add a person from ORCID in bulk, see [How to import people from a list of ORCID iDs](../../framework/how-to/people-and-accounts/import-people-from-orcid.md).
 
 ## Steps
 

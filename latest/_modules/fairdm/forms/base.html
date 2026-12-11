@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -549,7 +549,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="BaseMetaClass">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.BaseMetaClass">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.BaseMetaClass">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseMetaClass</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Metaclass mixin that collects FairDM options from a form's ``Meta``.</span>
 
@@ -614,7 +614,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMModelFormMetaclass">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMModelFormMetaclass">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMModelFormMetaclass">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMModelFormMetaclass</span><span class="p">(</span><span class="n">BaseMetaClass</span><span class="p">,</span> <span class="n">ModelFormMetaclass</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Metaclass for :class:`ModelForm` that reads FairDM ``Meta`` options."""</span>
 
@@ -623,7 +623,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMFormMetaclass">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMetaclass">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMetaclass">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMFormMetaclass</span><span class="p">(</span><span class="n">BaseMetaClass</span><span class="p">,</span> <span class="n">DeclarativeFieldsMetaclass</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Metaclass for :class:`Form` that reads FairDM ``Meta`` options."""</span>
 
@@ -632,7 +632,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMFormMixin">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMFormMixin</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Mixin that applies the FairDM ``Meta`` options to a form.</span>
 
@@ -699,7 +699,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">helper</span>
 
 <div class="viewcode-block" id="FairDMFormMixin.get_layout">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_layout">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_layout">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_layout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Build the crispy layout for this form.</span>
 
@@ -722,7 +722,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMFormMixin.get_help_text">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_help_text">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_help_text">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_help_text</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Build the help text block shown above the form fields.</span>
 
@@ -738,7 +738,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FairDMFormMixin.get_form_id">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_form_id">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.FairDMFormMixin.get_form_id">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_form_id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Return the form's HTML id, the lowercased class name by default.</span>
 
@@ -753,7 +753,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Form">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.Form">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.Form">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Form</span><span class="p">(</span><span class="n">FairDMFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">,</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">FairDMFormMetaclass</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base form for FairDM, configured through options on its ``Meta``."""</span>
 
@@ -761,7 +761,7 @@ window.runMermaid = runMermaid;</script>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Form.Meta">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.Form.Meta">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.Form.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">formfield_overrides</span> <span class="o">=</span> <span class="p">{</span>
             <span class="n">PartialDateModelField</span><span class="p">:</span> <span class="n">PartialDateField</span><span class="p">,</span>
@@ -775,12 +775,12 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelForm">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.ModelForm">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.ModelForm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelForm</span><span class="p">(</span><span class="n">FairDMFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">,</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">FairDMModelFormMetaclass</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base model form for FairDM, configured through options on its ``Meta``."""</span>
 
 <div class="viewcode-block" id="ModelForm.Meta">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.ModelForm.Meta">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.ModelForm.Meta">[docs]</a>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">formfield_overrides</span> <span class="o">=</span> <span class="p">{</span>
             <span class="n">PartialDateModelField</span><span class="p">:</span> <span class="n">PartialDateField</span><span class="p">,</span>

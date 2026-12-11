@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -570,7 +570,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Authority">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Authority">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Authority">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Authority</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The authority that created or maintains a data model.</span>
@@ -590,7 +590,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Citation">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Citation">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Citation">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Citation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A citation for a data model.</span>
@@ -606,7 +606,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelMetadata">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelMetadata">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelMetadata">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelMetadata</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Structured metadata describing a registered model.</span>
@@ -626,7 +626,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="Component">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Component">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Component">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One row of the component table.</span>
 
@@ -672,7 +672,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="flatten_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.flatten_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.flatten_fields">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">flatten_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Flatten a field list that groups names in tuples for layout.</span>
 
@@ -723,7 +723,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelConfiguration</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""How one model appears across every framework surface.</span>
 
@@ -1025,7 +1025,7 @@ window.runMermaid = runMermaid;</script>
             <span class="p">)</span>
 
 <div class="viewcode-block" id="ModelConfiguration.get_default_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_default_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_default_fields">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_default_fields</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="s2">"type[models.Model]"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the framework's own choice of fields for a model.</span>
@@ -1045,7 +1045,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.resolve_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.resolve_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.resolve_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the field list one component is built from.</span>
 
@@ -1076,7 +1076,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_search_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_search_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_search_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_search_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the fields the listing's `q` filter searches.</span>
 
@@ -1123,7 +1123,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="nb">type</span><span class="p">,</span> <span class="n">generated</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ModelConfiguration.get_form_class">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_form_class">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_form_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_form_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">ModelForm</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the ModelForm for this model. Override to build your own."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_component_class</span><span class="p">(</span>
@@ -1132,14 +1132,14 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_table_class">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_class">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_table_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">Table</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the django-tables2 Table for this model. Override to replace it."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_component_class</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_filterset_class">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_filterset_class">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_filterset_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_filterset_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">FilterSet</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the django-filter FilterSet for this model, searching `get_search_fields()`.</span>
 
@@ -1151,14 +1151,14 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_serializer_class">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_serializer_class">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_serializer_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_serializer_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"type[ModelSerializer]"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the REST serializer for this model. Override to build your own."""</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"type[ModelSerializer]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_component_class</span><span class="p">(</span><span class="s2">"serializer"</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_table_schema">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_schema">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_schema">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_table_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"TableSchema"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the columns of this type's file. Override to build your own."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.import_export.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_table_schema</span>
@@ -1167,7 +1167,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_admin_class">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_admin_class">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_admin_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_admin_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"type[ModelAdmin]"</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the Django admin class for this model. Override to build your own."""</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"type[ModelAdmin]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_component_class</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">))</span></div>
@@ -1187,14 +1187,14 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="nb">type</span><span class="p">,</span> <span class="n">class_or_path</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ModelConfiguration.get_display_name">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_display_name">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_display_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_display_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the human-readable name for this model."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">display_name</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">verbose_name</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_description">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_description">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_description">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_description</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the description for this model."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">description</span><span class="p">:</span>
@@ -1203,21 +1203,21 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_slug">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_slug">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_slug">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_slug</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the URL-safe name for this model, used in routes and view names."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">model_name</span> <span class="ow">or</span> <span class="s2">""</span></div>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_verbose_name">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_verbose_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the model's singular verbose name."""</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">verbose_name</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ModelConfiguration.get_verbose_name_plural">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name_plural">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name_plural">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_verbose_name_plural</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the model's plural verbose name."""</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">verbose_name_plural</span><span class="p">)</span></div>
@@ -1231,14 +1231,14 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="SampleConfig">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.SampleConfig">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.SampleConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SampleConfig</span><span class="p">(</span><span class="n">ModelConfiguration</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Configuration for a Sample subclass. Named for clarity at the call site."""</span></div>
 
 
 
 <div class="viewcode-block" id="MeasurementConfig">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.MeasurementConfig">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.MeasurementConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MeasurementConfig</span><span class="p">(</span><span class="n">ModelConfiguration</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Configuration for a Measurement subclass. Named for clarity at the call site."""</span></div>
 

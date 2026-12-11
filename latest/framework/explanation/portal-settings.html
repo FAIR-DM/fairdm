@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Portal settings" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="framework/explanation/portal-settings.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A portal gets its settings from one call that starts from production and relaxes only where you ask. A portal in production that is configured unsafely refuses to start. A Django portal usually beg..." />
+<meta name="description" content="A portal gets its settings from one call that starts from production and relaxes only where you ask. A portal in production that is configured unsafely refuses to start. A Django portal usually beg..." />
+
+    <title>Portal settings &#8212; fairdm 0.9.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=20df9878"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/icon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="How the container images are versioned" href="how-the-container-images-are-versioned.html" />
+    <link rel="prev" title="Location records" href="location-records.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/explanation/portal-settings">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar mx-auto min-h-16 max-w-[96rem] gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+          
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+          <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+          <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+            <ul class="menu menu-sm w-full p-0">
+                <li><a href="../../about/index.html">About</a></li>
+                <li><a href="../../users/index.html">Users</a></li>
+                <li><a href="../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../index.html" class="menu-active" aria-current="true">Framework</a></li>
+                <li><a href="../../changelog.html">Changelog</a></li>
+                <li><a href="../../reference/glossary.html">Glossary</a></li>
+            </ul>
+          </nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/index.html">Extending pages</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Extending pages"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/create-a-plugin.html">Create a plugin</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/add-pages-to-a-plugin.html">Add pages to a plugin</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/restrict-a-plugin-to-some-users.html">Restrict a plugin to some users</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/create-an-addon.html">Create an addon</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/extend-an-overview-page.html">Extend an overview page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/add-an-action-to-an-overview-page.html">Add an action to an overview page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/add-a-panel-to-the-dashboard.html">Add a panel to the dashboard</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/customise-a-generated-component.html">Customise a generated component</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/render-markdown-in-a-template.html">Render markdown in a template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/change-how-the-team-page-looks.html">Change how the team page looks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/change-what-the-edit-details-page-offers.html">Change what the edit details page offers</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/index.html">Forms and lists in code</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Forms and lists in code"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.html">Add a record field to a form</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/narrow-a-record-field-by-another-field.html">Narrow a record field by another field</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/restrict-a-record-field-to-one-sample-type.html">Restrict a record field to one sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.html">Add search and sort to a list view</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/filter-a-list-by-a-record.html">Filter a list by a record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.html">Filter projects by vocabulary keywords</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/use-a-sample-form-in-a-view.html">Use a sample form in a view</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.html">Add queryset methods to a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/forms-and-lists-in-code/loop-over-the-registered-types.html">Loop over the registered types</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/index.html">Data in code</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Data in code"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/record-sample-relationships.html">Record sample relationships</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/find-records-by-where-they-are.html">Find records by where they are</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/import-and-export-locations.html">Import and export locations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/place-an-organization-on-a-map.html">Place an organization on a map</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/register-an-import-definition.html">Register an import definition</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/data-in-code/add-a-transform-for-another-format.html">Add a transform for another format</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/index.html">People and accounts</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in People and accounts"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/credit-a-person-on-a-record.html">Credit a person on a record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/create-a-ghost-person.html">Create a ghost person</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/import-people-from-orcid.html">Import people from a list of ORCID iDs</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/sync-a-profile-from-orcid-or-ror-without-celery.html">Sync a profile from ORCID or ROR without Celery</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/customise-the-profile-form.html">Customise the profile form</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/extend-the-profile-claiming-flow.html">Extend the profile-claiming flow</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/people-and-accounts/configure-the-agreement-check.html">Configure the agreement check</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/roles-and-permissions/index.html">Roles and permissions</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Roles and permissions"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/roles-and-permissions/define-a-portal-role-of-your-own.html">Define a portal role of your own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/roles-and-permissions/change-who-can-open-the-control-room.html">Change who can open the control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/roles-and-permissions/grant-object-permissions-on-polymorphic-models.html">Grant object permissions on a polymorphic model</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/roles-and-permissions/show-part-of-a-page-to-a-records-team.html">Show part of a page to a record’s team</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/index.html">REST API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in REST API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/add-a-viewset-to-the-api-router.html">Add a viewset to the API router</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/customise-the-api-documentation.html">Customise the API documentation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/change-the-api-rate-limits.html">Change the API rate limits</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/allow-only-some-sites-to-call-the-api.html">Allow only some sites to call the API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/restrict-api-tokens-to-some-people.html">Restrict API tokens to some people</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/data-model/index.html">Data model</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Data model"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/project.html">Project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/dataset.html">Dataset</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/sample.html">Sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/measurement.html">Measurement</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/location.html">Location</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/model-fields.html">Model fields</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/registering-types/index.html">Registering types</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Registering types"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registering-types/model-configuration.html">Model configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registering-types/registry.html">The registry</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/settings-and-deployment/index.html">Settings and deployment</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Settings and deployment"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings-and-deployment/configuration.html">Configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings-and-deployment/settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings-and-deployment/management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings-and-deployment/container-images.html">Container images</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/development-and-testing/index.html">Development and testing</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Development and testing"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/development-and-testing/factories.html">Test factories</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/development-and-testing/development-accounts.html">Development accounts</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/index.html">Site pages and appearance</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Site pages and appearance"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/entrance-pages.html">Entrance pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-pages-and-appearance/site-search.html">Site search</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/record-pages/index.html">Record pages</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Record pages"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-pages/base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-pages/overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-pages/record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-pages/recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-pages/permalinks.html">Permalinks</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/forms-and-filters/index.html">Forms and filters</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Forms and filters"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/forms-and-filters/form-and-filter-mixins.html">Form and filter mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/forms-and-filters/record-fields.html">Record fields</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/plugins-and-addons/index.html">Plugins and addons</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Plugins and addons"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins-and-addons/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins-and-addons/overview-plugins.html">Overview plugins</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/index.html">People and accounts</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in People and accounts"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/contributor.html">Contributor</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/person.html">Person</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/withheld-profile.html">WithheldProfile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/profile-helpers.html">Profile helpers</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/profile-forms.html">Profile forms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/managing.html">Managing</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/onboarding-steps.html">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people-and-accounts/review-requests.html">Review requests</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/roles-and-permissions/index.html">Roles and permissions</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Roles and permissions"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/roles-and-permissions/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/roles-and-permissions/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/import-and-export/index.html">Import and export</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Import and export"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-and-export/records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-and-export/records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-and-export/table-schema.html">Table schema</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/rest-api.html">REST API</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="configuration-over-code.html">Configuration over code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="what-registering-a-type-produces.html">What registering a type produces</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="sample-and-measurement-storage.html">Sample and measurement storage</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-a-measurement-reports-its-value.html">How a measurement reports its value</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location-records.html">Location records</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Portal settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-the-container-images-are-versioned.html">How the container images are versioned</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-fairdm-views-are-layered.html">How FairDM views are layered</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-markdown-is-sanitised.html">How markdown is sanitised</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-record-fields-decide-what-to-offer.html">How record fields decide what to offer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="how-api-callers-are-limited.html">How API callers are limited</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="file-import-and-export.html">File import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="why-factories-create-metadata-only-when-asked.html">Why factories create metadata only when asked</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../contributing/index.html">Contributing to FairDM</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Contributing to FairDM"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/set-up-a-development-checkout.html">Set up a development checkout</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/make-a-change.html">Make a change and open a pull request</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/run-fairdm-outside-docker.html">Run FairDM outside Docker</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/testing/index.html">Running the tests</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/index.html">Working on the documentation</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Working on the documentation"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/document-a-change.html">Documenting features</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/cross-references.html">Cross-references</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/validation-rules.html">Validation rules</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/testing.html">Testing standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/django.html">Django standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/documentation.html">Documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/writing-style.html">Writing style</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../adr/index.html">Architecture Decision Records</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Architecture Decision Records"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0001-environment-overrides-are-found-by-existence.html">ADR 0001 — Environment overrides are found by existence, beside a known anchor</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0002-configuration-checks-run-in-production-only.html">ADR 0002 — Configuration checks run automatically in production, and nowhere else</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0003-no-working-default-for-a-security-critical-value.html">ADR 0003 — The baseline ships no working default for a security-critical value</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0004-portal-apps-precede-framework-apps.html">ADR 0004 — A portal’s apps are registered ahead of FairDM’s</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0005-a-measurement-type-nominates-its-value.html">ADR 0005 — A measurement type nominates its value; the base reports and formats it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0006-generated-components-carry-the-framework-mixins.html">ADR 0006 — What the registry generates carries the framework’s mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0007-every-record-has-a-page-of-its-own.html">ADR 0007 — Every record has a page of its own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0008-one-editing-page-per-record-with-its-rows-inline.html">ADR 0008 — One editing page per record, with its related rows inline</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0009-a-form-default-and-a-model-default-may-differ.html">ADR 0009 — A form’s default and a model’s default may legitimately differ</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0010-record-addresses-name-the-record-type-in-the-plural.html">ADR 0010 — Record addresses name the record type in the plural</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0011-one-navigation-entry-per-collection.html">ADR 0011 — One navigation entry per collection of pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0012-every-page-states-its-own-access-rules.html">ADR 0012 — Every page states its own access rules</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0013-a-listing-shows-published-records-only-for-everyone.html">ADR 0013 — A listing shows published records only, for everyone</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0014-publication-is-a-separate-flag-from-visibility.html">ADR 0014 — Publication is a separate flag from visibility</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.html">ADR 0015 — A record’s own dataset decides, and a row never links past it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html">ADR 0016 — The framework indexes the fields it searches by default</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0017-listings-are-addressed-and-named-apart-from-records.html">ADR 0017 — Listings are addressed and named apart from records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.html">ADR 0018 — Publication is a queryset method, not a default manager</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html">ADR 0019 — A portal role is the unit of portal-wide rights</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0020-a-missing-role-is-answered-four-ways.html">ADR 0020 — A missing role is answered four ways, and never by blocking repair</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0021-claims-and-merges-belong-to-a-named-role.html">ADR 0021 — Profile claims and merges belong to a named role, not to superusers</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0022-development-accounts-are-a-command-that-refuses.html">ADR 0022 — Development accounts are a command that refuses, not a fixture that loads</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.html">ADR 0023 — An overview page is extended through blocks, plugin methods and type templates</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0024-the-right-to-edit-a-profile-is-asked-of-the-record.html">ADR 0024 — The right to edit a profile is asked of the record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.html">ADR 0025 — A level on the contribution decides rights over a core record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0026-a-records-editing-pages-are-six-shared-pages.html">ADR 0026: A record’s editing pages are six shared pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0027-records-refer-to-each-other-by-short-identifier.html">ADR 0027 — Records refer to each other by short identifier, never by database number</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0028-api-tokens-are-created-on-the-account-pages.html">ADR 0028 — API tokens are created on the account pages, never exchanged for a password</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0029-people-and-organizations-have-their-own-api-endpoints.html">ADR 0029 — People and organizations have their own API endpoints</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.html">ADR 0030 — A credit on a record carries what DataCite asks of a creator</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0031-portals-run-on-postgis.html">ADR 0031 — Portals run on PostgreSQL with PostGIS</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html">ADR 0032 — A location is a value on each record, not a shared row</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.html">ADR 0033 — A measurement borrows its sample’s location only for a viewer who may open the sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0034-portals-build-on-the-published-base-images.html">ADR 0034 — Portals build on the base images FairDM publishes</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0035-fairdm-does-not-compress-static-files.html">ADR 0035 — FairDM does not compress static files</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.html">ADR 0036 — FairDM declares the image and database a portal runs on</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0037-autocomplete-fields-are-built-on-django-tomselect.html">ADR 0037 — Autocomplete fields are built on django-tomselect</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0038-each-autocomplete-scope-is-its-own-view.html">ADR 0038 — Each autocomplete scope is its own view</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0039-autocomplete-addresses-are-limited-per-caller.html">ADR 0039 — Autocomplete addresses are limited per caller</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0040-backup-schedules-are-periodic-tasks.html">ADR 0040 — Backup schedules are periodic tasks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0041-backups-are-encrypted-to-a-public-key.html">ADR 0041 — Backups are encrypted to a public key</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0042-a-records-permalink-is-its-portal-id-at-the-root.html">ADR 0042 — A record’s permalink is its portal ID at the portal’s root</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0043-the-operations-dashboard-is-for-superusers-only.html">ADR 0043 — The operations dashboard is for superusers only</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0044-each-part-of-a-record-is-edited-from-the-panel-that-shows-it.html">ADR 0044: Each part of a record is edited from the panel that shows it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0045-recent-activity-is-recorded-hidden-and-read-through-the-records-rules.html">ADR 0045: Recent activity is recorded hidden and read through the records’ rules</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0046-an-import-keeps-one-row-per-file-row-with-its-outcome.html">ADR 0046: An import keeps one row per file row, with its outcome</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0047-undo-compares-a-digest-of-each-touched-record.html">ADR 0047: Undo compares a digest of each touched record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0048-the-site-search-matches-with-each-lists-own-search.html">ADR 0048 — The site search matches with each list’s own search</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0049-a-person-with-no-name-is-held-at-the-name-step.html">ADR 0049 — A person with no name is held at the name step</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0050-the-steps-of-setting-up-are-a-tuple.html">ADR 0050 — The steps of setting up are a tuple that each feature adds to</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0051-the-setting-up-place-holds-one-element.html">ADR 0051 — The setting-up place holds one element and sits in the dashboard’s body</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-[46rem] pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Framework</a></li>
+    <li aria-current="page"><span class="truncate">Portal settings</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/explanation/portal-settings.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#production-is-the-starting-point">Production is the starting point</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-five-layers">The five layers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#layers-apply-by-existence">Layers apply by existence</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-the-portal-override-lives">Where the portal override lives</a></li>
+<li><a class="daisy-toc-link reference internal" href="#environment-files-are-read-first">Environment files are read first</a></li>
+<li><a class="daisy-toc-link reference internal" href="#addons-are-applied-safely">Addons are applied safely</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#a-portals-apps-come-first">A portal’s apps come first</a></li>
+<li><a class="daisy-toc-link reference internal" href="#no-default-for-unsafe-values">No default for unsafe values</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-production-refuses-to-start">Why production refuses to start</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-gate-is-the-baseline">The gate is the baseline</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-ready-runs-it">Why <code class="docutils literal notranslate"><span class="pre">ready()</span></code> runs it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-celery-is-left-out">Why Celery is left out</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-roles-check-and-migrate">The roles check and <code class="docutils literal notranslate"><span class="pre">migrate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#one-check-that-always-runs">One check that always runs</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-limits-of-the-guard">The limits of the guard</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="portal-settings">
+<h1>Portal settings<a class="headerlink" aria-label="Link to this heading: Portal settings" href="#portal-settings" title="Link to this heading">¶</a></h1>
+<p>A portal gets its settings from one call that starts from production and relaxes only where you ask. A portal in production that is configured unsafely refuses to start.</p>
+<p>A Django portal usually begins with a long settings file copied from a template, which then has to be kept current. FairDM replaces that file with a single call in the portal’s settings module:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
+
+<span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>That call fills the module with a complete Django configuration. Everything else a portal sets comes after it, as ordinary assignments. A portal author has one place to look and one rule to learn.</p>
+<section id="production-is-the-starting-point">
+<h2>Production is the starting point<a class="headerlink" aria-label="Link to this heading: Production is the starting point" href="#production-is-the-starting-point" title="Link to this heading">¶</a></h2>
+<p>The configuration FairDM builds first is a production configuration. <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> names the environment, and when it is unset the environment is <code class="docutils literal notranslate"><span class="pre">production</span></code>. The baseline is not a development setup that also happens to work in production. It is the strict one, and development is the exception that relaxes it.</p>
+<p>The reason is the direction of failure. If a variable is forgotten, an unrecognised name falls to the strictest configuration rather than the loosest. A developer sees the effect within seconds, because the portal behaves as if it were deployed. The opposite default, where an unknown name resolves to development, would loosen security on a typo.</p>
+</section>
+<section id="the-five-layers">
+<h2>The five layers<a class="headerlink" aria-label="Link to this heading: The five layers" href="#the-five-layers" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> composes the settings in five layers. A later layer wins over an earlier one for the same setting.</p>
+<ol class="arabic simple">
+<li><p><strong>The baseline.</strong> FairDM’s production defaults, one module for each concern, such as the database, the cache, security and authentication.</p></li>
+<li><p><strong>FairDM’s own override</strong> for the resolved environment, if FairDM ships one. It ships exactly one, for <code class="docutils literal notranslate"><span class="pre">development</span></code>.</p></li>
+<li><p><strong>Addon settings.</strong> Settings contributed by the addons the portal names.</p></li>
+<li><p><strong>The portal’s own override module</strong> for the resolved environment, found beside the portal’s settings module.</p></li>
+<li><p><strong>Assignments the portal makes after <code class="docutils literal notranslate"><span class="pre">setup()</span></code> returns.</strong> This is the only supported way to <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.html"><span class="std std-doc">override a setting FairDM owns</span></a>.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">setup()</span></code> accepts no settings as arguments. Passing one raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. A settings change is an assignment after the call, so there is never a question of which of two routes wins.</p>
+<section id="layers-apply-by-existence">
+<h3>Layers apply by existence<a class="headerlink" aria-label="Link to this heading: Layers apply by existence" href="#layers-apply-by-existence" title="Link to this heading">¶</a></h3>
+<p>Layers 2 and 4 are chosen by looking for a module named after the environment. If the module is there, it applies. If it is not, the layer is skipped without error. There is no list of permitted environment names, and no name is special except that FairDM happens to ship a file for <code class="docutils literal notranslate"><span class="pre">development</span></code>.</p>
+<p>The alternative is a list of valid names and a separate map from name to file. Two structures then have to agree, and a name present in one and missing from the other fails in a way neither describes. Asking the filesystem is a single question with one answer.</p>
+<p>The consequence is that any value of <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is valid. A typo, a name only your portal knows or an empty string finds no override module and gets the production baseline. A portal that wants a staging profile <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/add-an-environment-override-module.html"><span class="std std-doc">adds a <code class="docutils literal notranslate"><span class="pre">staging</span></code> override module</span></a> the same way it would add any other. The rule is also set down as <a class="reference internal" href="../../adr/0001-environment-overrides-are-found-by-existence.html"><span class="std std-doc">a decision record</span></a>.</p>
+</section>
+<section id="where-the-portal-override-lives">
+<h3>Where the portal override lives<a class="headerlink" aria-label="Link to this heading: Where the portal override lives" href="#where-the-portal-override-lives" title="Link to this heading">¶</a></h3>
+<p>The portal’s own override is looked up in the directory that holds its settings module, not in a directory that must be called <code class="docutils literal notranslate"><span class="pre">config</span></code>. A portal laid out the way <code class="docutils literal notranslate"><span class="pre">django-admin</span> <span class="pre">startproject</span></code> makes it, with its settings inside a package named after the project, still has its override found. Because “no module found” is a legitimate outcome, a hard-coded path would fail silently there. The documentation shows the recommended layout in every example, since that is what a new portal should use.</p>
+<p>If the settings module has no file on disk, such as one generated at run time, the portal layer is skipped with a warning.</p>
+</section>
+<section id="environment-files-are-read-first">
+<h3>Environment files are read first<a class="headerlink" aria-label="Link to this heading: Environment files are read first" href="#environment-files-are-read-first" title="Link to this heading">¶</a></h3>
+<p>Before any layer is composed, <code class="docutils literal notranslate"><span class="pre">setup()</span></code> reads environment files. Reading <code class="docutils literal notranslate"><span class="pre">stack.env</span></code>, then <code class="docutils literal notranslate"><span class="pre">stack.&lt;environment&gt;.env</span></code>, respects variables already set in the process. An explicit <code class="docutils literal notranslate"><span class="pre">env_file</span></code> is read last and does overwrite them. A real environment variable therefore beats a file on disk, unless you ask a specific file to win.</p>
+</section>
+<section id="addons-are-applied-safely">
+<h3>Addons are applied safely<a class="headerlink" aria-label="Link to this heading: Addons are applied safely" href="#addons-are-applied-safely" title="Link to this heading">¶</a></h3>
+<p>An addon’s settings are applied to a private copy, and merged only if its module runs to the end. An addon that fails partway leaves no half-written settings. In every environment but <code class="docutils literal notranslate"><span class="pre">development</span></code>, a failing addon stops the portal and names the addon. In <code class="docutils literal notranslate"><span class="pre">development</span></code> it logs a warning and is skipped. A portal <a class="reference internal" href="../how-to/extending-pages/create-an-addon.html"><span class="std std-doc">names its addons in the same call</span></a>.</p>
+</section>
+</section>
+<section id="a-portals-apps-come-first">
+<h2>A portal’s apps come first<a class="headerlink" aria-label="Link to this heading: A portal’s apps come first" href="#a-portals-apps-come-first" title="Link to this heading">¶</a></h2>
+<p>Apps a portal declares through <code class="docutils literal notranslate"><span class="pre">setup()</span></code> are registered ahead of FairDM’s own apps. Django’s template and static file loaders return the first match in the order of <code class="docutils literal notranslate"><span class="pre">INSTALLED_APPS</span></code>. A portal that ships a template at the same path as a FairDM one has its own file served. Overriding a framework template is the ordinary way a portal makes itself its own, and a framework that could not be overridden at that point would push portals towards forks. <a class="reference internal" href="../../adr/0004-portal-apps-precede-framework-apps.html"><span class="std std-doc">The decision record</span></a> gives the full reasoning.</p>
+</section>
+<section id="no-default-for-unsafe-values">
+<h2>No default for unsafe values<a class="headerlink" aria-label="Link to this heading: No default for unsafe values" href="#no-default-for-unsafe-values" title="Link to this heading">¶</a></h2>
+<p>FairDM ships no working default for a value whose absence would weaken a deployment: the secret key, the site domain, the allowed-hosts list that is composed from it, and any administrative password. The secret key, the site domain and the password resolve to an empty string until the deployment sets them, and the allowed-hosts list to an empty list.</p>
+<p>The settings do not raise when one is missing. The baseline is layer 1, and a later layer could supply the value, so a failure at the baseline would stop development and the test suite before the development layer ran. Instead the production checks described below refuse to start the portal. A default that is safe only because a check elsewhere might catch it is safe only while that check runs. <a class="reference internal" href="../../adr/0003-no-working-default-for-a-security-critical-value.html"><span class="std std-doc">Removing the default</span></a> makes the failure structural.</p>
+</section>
+<section id="why-production-refuses-to-start">
+<h2>Why production refuses to start<a class="headerlink" aria-label="Link to this heading: Why production refuses to start" href="#why-production-refuses-to-start" title="Link to this heading">¶</a></h2>
+<p>Whenever the settings in force are the production baseline, FairDM runs its <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">production-critical checks</span></a> and stops the process if any fails. Every failure is reported in one message, not only the first. An administrator can then <a class="reference internal" href="../../administrators/how-to/fix-a-portal-that-refuses-to-start-in-production.html"><span class="std std-doc">fix the portal by setting what is missing</span></a>. The checks cover:</p>
+<ul class="simple">
+<li><p>A PostgreSQL database with PostGIS.</p></li>
+<li><p>A shared cache backend.</p></li>
+<li><p>A secret key that is present, is not an insecure or published value and is at least 50 characters long.</p></li>
+<li><p>A non-empty allowed-hosts list with no wildcard.</p></li>
+<li><p>Debug switched off.</p></li>
+<li><p>The four portal roles present in the database.</p></li>
+<li><p>No development accounts present.</p></li>
+<li><p>A public key to encrypt backups to, and a named S3 bucket wherever files or backups are kept on S3.</p></li>
+</ul>
+<section id="the-gate-is-the-baseline">
+<h3>The gate is the baseline<a class="headerlink" aria-label="Link to this heading: The gate is the baseline" href="#the-gate-is-the-baseline" title="Link to this heading">¶</a></h3>
+<p>The checks run when the settings are the production baseline. The only exemption is an environment for which FairDM ships a non-production override, which today is <code class="docutils literal notranslate"><span class="pre">development</span></code> alone. A typo, <code class="docutils literal notranslate"><span class="pre">Production</span></code> with a capital letter, an empty string and a <code class="docutils literal notranslate"><span class="pre">staging</span></code> module of your own all run on the production baseline, so all of them are checked as production. Setting <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> to exactly <code class="docutils literal notranslate"><span class="pre">development</span></code> is the only way to opt out. A guard keyed on the literal word “production” would have skipped the checks for <code class="docutils literal notranslate"><span class="pre">Production</span></code> while the layers gave it the strict baseline, and the portal would have started with no secret key and no database.</p>
+</section>
+<section id="why-ready-runs-it">
+<h3>Why <code class="docutils literal notranslate"><span class="pre">ready()</span></code> runs it<a class="headerlink" aria-label="Link to this heading: Why ready() runs it" href="#why-ready-runs-it" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">setup()</span></code> runs inside the settings module, before Django has loaded its apps, so the check framework does not exist at that point. <code class="docutils literal notranslate"><span class="pre">ready()</span></code> is the first moment in startup when it does. Raising there stops both a server and every management command.</p>
+<p>A consequence to accept is that a production machine with broken configuration cannot run any management command until it is fixed, <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> included. That is what failing fast means, and the remedy is always to set the missing variable.</p>
+</section>
+<section id="why-celery-is-left-out">
+<h3>Why Celery is left out<a class="headerlink" aria-label="Link to this heading: Why Celery is left out" href="#why-celery-is-left-out" title="Link to this heading">¶</a></h3>
+<p>A portal can legitimately run without a background worker. A guard that stops a start for a reason operators consider wrong is a guard they learn to route around. Celery checks therefore run on demand and are not part of the boot guard.</p>
+</section>
+<section id="the-roles-check-and-migrate">
+<h3>The roles check and <code class="docutils literal notranslate"><span class="pre">migrate</span></code><a class="headerlink" aria-label="Link to this heading: The roles check and migrate" href="#the-roles-check-and-migrate" title="Link to this heading">¶</a></h3>
+<p>The portal roles are installed after migration. The roles check fires before that, so blocking <code class="docutils literal notranslate"><span class="pre">migrate</span></code> on a missing role would leave the portal with no way back. The check stands down for the <code class="docutils literal notranslate"><span class="pre">migrate</span></code> command, and for the three commands an upgrade guide runs before it (<code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> and <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code>). An absent or unmigrated group table reports nothing, because a database that has never been migrated is a different condition from a portal that is missing its roles. <a class="reference internal" href="../../adr/0020-a-missing-role-is-answered-four-ways.html"><span class="std std-doc">A missing role is answered in four ways</span></a>, and this is one of them.</p>
+</section>
+<section id="one-check-that-always-runs">
+<h3>One check that always runs<a class="headerlink" aria-label="Link to this heading: One check that always runs" href="#one-check-that-always-runs" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code> catches a cookie named with a <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> prefix while the matching secure setting is off. Browsers silently discard such a cookie, so every login form looks correct and every post is rejected. The fault shows up where a portal is served over plain HTTP, which is away from production, so the check is not tagged as a deployment check and runs on the plain <code class="docutils literal notranslate"><span class="pre">check</span></code> command and at <code class="docutils literal notranslate"><span class="pre">runserver</span></code>. A check that only ran under <code class="docutils literal notranslate"><span class="pre">--deploy</span></code> would never fire where the fault occurs.</p>
+</section>
+<section id="the-limits-of-the-guard">
+<h3>The limits of the guard<a class="headerlink" aria-label="Link to this heading: The limits of the guard" href="#the-limits-of-the-guard" title="Link to this heading">¶</a></h3>
+<p>The full check set, including the recommendations outside the production-critical subset, is available on demand through <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code>, which <a class="reference internal" href="../../administrators/how-to/run-the-configuration-checks.html"><span class="std std-doc">an administrator can run</span></a> in any environment. The one exception is the check for development accounts, which stands down in <code class="docutils literal notranslate"><span class="pre">development</span></code>. <a class="reference internal" href="../../administrators/how-to/silence-a-configuration-check.html"><span class="std std-doc">Silencing a production-critical check</span></a> in a report hides it from the report. It does not stop the check running at start-up. The reasons for <a class="reference internal" href="../../adr/0002-configuration-checks-run-in-production-only.html"><span class="std std-doc">running the guard in production only</span></a> are on record.</p>
+</section>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="location-records.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Location records</span></span>
+              </a>
+              <a href="how-the-container-images-are-versioned.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">How the container images are versioned</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#production-is-the-starting-point">Production is the starting point</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-five-layers">The five layers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#layers-apply-by-existence">Layers apply by existence</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-the-portal-override-lives">Where the portal override lives</a></li>
+<li><a class="daisy-toc-link reference internal" href="#environment-files-are-read-first">Environment files are read first</a></li>
+<li><a class="daisy-toc-link reference internal" href="#addons-are-applied-safely">Addons are applied safely</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#a-portals-apps-come-first">A portal’s apps come first</a></li>
+<li><a class="daisy-toc-link reference internal" href="#no-default-for-unsafe-values">No default for unsafe values</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-production-refuses-to-start">Why production refuses to start</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-gate-is-the-baseline">The gate is the baseline</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-ready-runs-it">Why <code class="docutils literal notranslate"><span class="pre">ready()</span></code> runs it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-celery-is-left-out">Why Celery is left out</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-roles-check-and-migrate">The roles check and <code class="docutils literal notranslate"><span class="pre">migrate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#one-check-that-always-runs">One check that always runs</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-limits-of-the-guard">The limits of the guard</a></li>
+</ul>
+</li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

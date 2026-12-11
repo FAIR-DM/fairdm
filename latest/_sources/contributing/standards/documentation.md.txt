@@ -231,19 +231,51 @@ describes how something works is fine. A list of things to do is a how-to guide.
 
 | Reader | Lives in | Does | Organised by |
 |---|---|---|---|
-| Portal developer | `developers/` | Builds a research data portal on FairDM and deploys it | type |
-| Portal administrator | `administrators/` | Runs a portal: people, roles, content review and configuration checks | type |
 | Portal user | `users/` | Adds, edits and publishes research data in a portal | the site's sections |
+| Portal administrator | `administrators/` | Runs a portal: people, roles, content review and configuration checks | type |
+| Portal developer | `portal-developers/` | Builds a portal for one research community and deploys it | type |
+| Framework contributor | `framework/` | Works on FairDM itself or extends it with plugins and addons | type |
 
 The portal user's guide follows the sections a portal shows in its navigation: projects,
-datasets, samples, measurements and the account pages. Explanation for one reader lives in that
-reader's `explanation/` folder.
+datasets, samples, measurements and the account pages. `CONTEXT.md` defines the portal developer
+and the framework contributor, and the line between them.
+
+**The portal developers' section holds a tutorial and how-to guides only.** Its reference and
+explanation live in `framework/`, so all of FairDM's reference and explanation is in one place,
+and its how-to guides link there. A how-to guide belongs to the portal developers when it can be
+followed by writing only what `CONTEXT.md` lists for a portal developer. A task that needs
+FairDM's services, views, plugin interface or permission system belongs to `framework/`.
+
+**`framework/` includes the contributor guides** in `contributing/`, listed in its contents under
+a caption of their own. They stay in `contributing/` so that `contributing/standards/` keeps the
+same path in every repository.
+
+Explanation for one reader lives in that reader's `explanation/` folder.
 
 ### The About section
 
 `about/` explains what FairDM is and why to adopt it, to readers who haven't decided yet. It is
 written to its own [writing style](writing-style.md), which takes precedence over the rules above
 for those pages.
+
+### Grouping by topic
+
+`portal-developers/` and `framework/` have more pages of each type than a reader can scan, so
+their how-to guides and reference pages are grouped by topic:
+
+- **A section's contents page has one toctree for each type it holds**, captioned Tutorial, How
+  to, Reference and Explanation, in that order. `framework/` adds a last toctree captioned
+  Contributing. The sidebar shows each caption over its pages.
+- **A topic is a folder** in `how-to/` or `reference/`, with an `index.md` that holds the topic's
+  title, a lead and a toctree of its pages. A topic with one page has no folder, and the page sits
+  in the type's toctree in the topic's place.
+- **Reference topics run from what a portal developer uses to FairDM's internals**: the data
+  model, registering types, settings and deployment first, then views, plugins, people and
+  permissions.
+- **Explanation is not grouped.** Its pages are listed in the order of the reference topics.
+- Their pages are written to the [writing style](writing-style.md), which takes precedence over
+  the rules above for those pages. A page opens with a lead that makes its point, not with what
+  it covers, and a how-to guide's title leaves off "How to".
 
 ### Shared reference
 

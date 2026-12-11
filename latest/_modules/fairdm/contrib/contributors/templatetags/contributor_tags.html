@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../../../about/index.html">About</a></li>
-                <li><a href="../../../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../../../users/index.html">Users</a></li>
                 <li><a href="../../../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -539,7 +539,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="by_role">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.by_role">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.by_role">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">by_role</span><span class="p">(</span><span class="n">contributions</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Filter contributions to those holding any of the roles.</span>
@@ -560,7 +560,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="has_role">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.has_role">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.has_role">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_role</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Check whether the contribution holds any of the roles.</span>
@@ -581,7 +581,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="as_contributor">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.as_contributor">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.as_contributor">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">as_contributor</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Return the contributor behind a contribution, or the value itself if it is one.</span>
@@ -609,7 +609,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="as_contributors">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.as_contributors">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.as_contributors">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">as_contributors</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Turn a list of contributions or contributors into a list of contributors.</span>
@@ -623,7 +623,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="contributor_name">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.contributor_name">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.contributor_name">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">simple_tag</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">contributor_name</span><span class="p">(</span><span class="n">contributor</span><span class="p">,</span> <span class="n">name_format</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The contributor's name in the requested format.</span>
@@ -639,7 +639,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="split_contributors">
-<a class="viewcode-back" href="../../../../../developers/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.split_contributors">[docs]</a>
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.templatetags.contributor_tags.html#fairdm.contrib.contributors.templatetags.contributor_tags.split_contributors">[docs]</a>
 <span class="nd">@register</span><span class="o">.</span><span class="n">simple_tag</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">split_contributors</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Split a list of contributors into those shown and a count of the rest.</span>

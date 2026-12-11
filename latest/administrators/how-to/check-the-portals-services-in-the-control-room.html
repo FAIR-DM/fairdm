@@ -91,14 +91,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../changelog.html">Changelog</a></li>
-            <li><a href="../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -149,12 +149,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../about/index.html">About</a></li>
-                <li><a href="../../developers/index.html">Developers</a></li>
                 <li><a href="../../users/index.html">Users</a></li>
                 <li><a href="../index.html" class="menu-active" aria-current="true">Administrators</a></li>
+                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../framework/index.html">Framework</a></li>
                 <li><a href="../../changelog.html">Changelog</a></li>
                 <li><a href="../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -256,7 +256,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
 <p>Each panel shows the current state of its service. If a service is down, its panel still opens and shows that it cannot connect, so you can tell which part is at fault.</p>
-<p>The Redis panel is read-only. You can look at keys but not change, delete or expire them. Developers can turn editing on, as described in <a class="reference internal" href="../../developers/how-to/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a>.</p>
+<p>The Redis panel is read-only. You can look at keys but not change, delete or expire them. Developers can turn editing on, as described in <a class="reference internal" href="../../framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a>.</p>
 <div class="admonition warning">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Warning</p>
 <p>Flushing the cache from the cache panel clears the whole Redis database. When the cache and the background-task queue share one <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, as they do by default, tasks that are waiting in the queue are lost with it.</p>

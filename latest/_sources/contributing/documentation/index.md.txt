@@ -46,6 +46,7 @@ passed. Link to pages under `latest/`, so a link keeps working as releases come 
 
 ## In this section
 
+- [Documenting features](document-a-change.md) covers what a change to FairDM has to document.
 - [Cross-references](cross-references.md) covers the syntax for linking between pages, to decision
   records and to the maintainers' material.
 - [Validation rules](validation-rules.md) covers what the build and the link check report and how
@@ -54,6 +55,7 @@ passed. Link to pages under `latest/`, so a link keeps working as releases come 
 ```{toctree}
 :hidden:
 
+document-a-change
 cross-references
 validation-rules
 ```

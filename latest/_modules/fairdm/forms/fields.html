@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -539,7 +539,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="PartialDateField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.PartialDateField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.PartialDateField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PartialDateField</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">CharField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Text field for a partial date typed as ``yyyy-mm-dd``, with a masked input."""</span>
 
@@ -551,7 +551,7 @@ window.runMermaid = runMermaid;</script>
     <span class="p">)</span>
 
 <div class="viewcode-block" id="PartialDateField.clean">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.PartialDateField.clean">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.PartialDateField.clean">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Strip leading and trailing hyphens, returning ``None`` for an empty value."""</span>
         <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
@@ -562,7 +562,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="QuantityFormFieldMixin">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormFieldMixin">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormFieldMixin">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuantityFormFieldMixin</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Hand the number input and unit select a stored quantity in the field's base units.</span>
 
@@ -573,7 +573,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="QuantityFormFieldMixin.prepare_value">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormFieldMixin.prepare_value">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormFieldMixin.prepare_value">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">prepare_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Split a quantity into its magnitude in base units and the base unit choice."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">pint</span><span class="o">.</span><span class="n">Quantity</span><span class="p">):</span>
@@ -584,28 +584,28 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="QuantityFormField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuantityFormField</span><span class="p">(</span><span class="n">QuantityFormFieldMixin</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">QuantityFormField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""django-pint's float quantity form field, showing stored values in base units."""</span></div>
 
 
 
 <div class="viewcode-block" id="IntegerQuantityFormField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.IntegerQuantityFormField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.IntegerQuantityFormField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IntegerQuantityFormField</span><span class="p">(</span><span class="n">QuantityFormFieldMixin</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">IntegerQuantityFormField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""django-pint's integer quantity form field, showing stored values in base units."""</span></div>
 
 
 
 <div class="viewcode-block" id="DecimalQuantityFormField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalQuantityFormField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalQuantityFormField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DecimalQuantityFormField</span><span class="p">(</span><span class="n">QuantityFormFieldMixin</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">DecimalQuantityFormField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""django-pint's decimal quantity form field, showing stored values in base units."""</span></div>
 
 
 
 <div class="viewcode-block" id="DecimalField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DecimalField</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">DecimalField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Decimal field whose input is masked to the allowed integer and decimal places.</span>
 
@@ -643,7 +643,7 @@ window.runMermaid = runMermaid;</script>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 <div class="viewcode-block" id="DecimalField.widget_attrs">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalField.widget_attrs">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.DecimalField.widget_attrs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">widget_attrs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Add the input mask, allowing a minus sign unless ``min_value`` is &gt;= 0."""</span>
         <span class="n">attrs</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">widget_attrs</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span>
@@ -661,7 +661,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="LatitudeField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.LatitudeField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.LatitudeField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LatitudeField</span><span class="p">(</span><span class="n">DecimalField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Decimal field for a latitude, masked to seven digits with five decimal places.</span>
 
@@ -680,7 +680,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="LongitudeField">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.LongitudeField">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.LongitudeField">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LongitudeField</span><span class="p">(</span><span class="n">DecimalField</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Decimal field for a longitude, masked to eight digits with five decimal places.</span>
 

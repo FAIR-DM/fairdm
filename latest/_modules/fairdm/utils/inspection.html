@@ -441,14 +441,14 @@ window.runMermaid = runMermaid;</script>
 <nav aria-label="Sections" class="min-w-0">
   <ul class="flex items-center gap-1">
       <li><a href="../../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
-      <li><a href="../../../developers/index.html" class="btn btn-ghost btn-sm font-medium">Developers</a></li>
       <li><a href="../../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
-      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li><li class="daisy-dropdown dropdown dropdown-end">
+      <li><a href="../../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
     <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
     <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
             <li><a href="../../../changelog.html">Changelog</a></li>
-            <li><a href="../../../reference/glossary.html">Glossary</a></li>
-            <li><a href="../../../contributing/index.html">Contributing</a></li></ul>
+            <li><a href="../../../reference/glossary.html">Glossary</a></li></ul>
   </li>
   </ul>
 </nav></div>
@@ -499,12 +499,12 @@ window.runMermaid = runMermaid;</script>
           <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
             <ul class="menu menu-sm w-full p-0">
                 <li><a href="../../../about/index.html">About</a></li>
-                <li><a href="../../../developers/index.html">Developers</a></li>
                 <li><a href="../../../users/index.html">Users</a></li>
                 <li><a href="../../../administrators/index.html">Administrators</a></li>
+                <li><a href="../../../portal-developers/index.html">Portal developers</a></li>
+                <li><a href="../../../framework/index.html">Framework</a></li>
                 <li><a href="../../../changelog.html">Changelog</a></li>
                 <li><a href="../../../reference/glossary.html">Glossary</a></li>
-                <li><a href="../../../contributing/index.html">Contributing</a></li>
             </ul>
           </nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
@@ -546,7 +546,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FieldInspector</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Introspects Django models to provide smart field detection and configuration.</span>
 
@@ -618,7 +618,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_field_map_cache</span>
 
 <div class="viewcode-block" id="FieldInspector.get_field">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_field">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_field">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Field</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get a specific field by name.</span>
 
@@ -632,7 +632,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.has_field">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.has_field">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.has_field">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Check if the model has a field with the given name.</span>
 
@@ -646,7 +646,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.should_exclude_field">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.should_exclude_field">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.should_exclude_field">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">should_exclude_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return whether a field stays out of the framework's own choice of fields.</span>
 
@@ -689,7 +689,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_default_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_default_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exclude</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the framework's own choice of fields for this model.</span>
 
@@ -716,14 +716,14 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_safe_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_safe_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_safe_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_safe_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exclude</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Deprecated name for :meth:`get_default_fields`."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_default_fields</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="n">exclude</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FieldInspector.resolve_path">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.resolve_path">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.resolve_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Walk a field path, one segment at a time.</span>
 
@@ -757,7 +757,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.close_matches">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.close_matches">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.close_matches">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">close_matches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return field names close enough to ``name`` to be worth suggesting.</span>
 
@@ -774,7 +774,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_all_field_names">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_all_field_names">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_all_field_names">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_all_field_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get all field names on the model.</span>
 
@@ -785,7 +785,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_date_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_date_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_date_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_date_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get fields that represent dates or datetimes.</span>
 
@@ -802,7 +802,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_choice_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_choice_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_choice_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_choice_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get fields that have choices defined.</span>
 
@@ -817,7 +817,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_relation_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_relation_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_relation_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_relation_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get foreign key and many-to-many relationship fields.</span>
 
@@ -832,7 +832,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_text_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_text_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_text_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_text_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get text fields (CharField, TextField).</span>
 
@@ -847,7 +847,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_boolean_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_boolean_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_boolean_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_boolean_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get boolean fields.</span>
 
@@ -862,7 +862,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_numeric_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_numeric_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_numeric_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_numeric_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get numeric fields (Integer, Float, Decimal).</span>
 
@@ -888,7 +888,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_file_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_file_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_file_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_file_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get file and image fields.</span>
 
@@ -903,7 +903,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.suggest_widget">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_widget">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_widget">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">suggest_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Suggest an appropriate widget for a field.</span>
 
@@ -955,7 +955,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.suggest_filter_type">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_filter_type">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_filter_type">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">suggest_filter_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Suggest an appropriate filter type for a field.</span>
 
@@ -1001,7 +1001,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_default_list_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_list_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_list_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_default_list_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get default fields suitable for list and table display.</span>
 
@@ -1039,7 +1039,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_default_filter_fields">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_filter_fields">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_filter_fields">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_default_filter_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get default fields suitable for filtering.</span>
 
@@ -1066,7 +1066,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.group_fields_for_admin">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.group_fields_for_admin">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.group_fields_for_admin">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">group_fields_for_admin</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Group fields into logical sections for admin fieldsets.</span>
 
@@ -1103,7 +1103,7 @@ window.runMermaid = runMermaid;</script>
 
 
 <div class="viewcode-block" id="FieldInspector.get_field_info">
-<a class="viewcode-back" href="../../../developers/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_field_info">[docs]</a>
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_field_info">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_field_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get comprehensive information about a field.</span>
 
