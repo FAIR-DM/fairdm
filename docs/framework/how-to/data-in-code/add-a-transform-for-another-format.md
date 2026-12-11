@@ -96,4 +96,4 @@ A transform converts a `Contributor` to and from an external format. FairDM ship
 
 ## The result
 
-`DirectoryTransform().export(contributor)` returns your format for a person or an organization, and `import_data` makes or updates a contributor from it. The built-in transforms and their helper functions are listed in [Contributor models](../../reference/people-and-accounts/contributor-models.md#transforms).
+`DirectoryTransform().export(contributor)` returns your format for a person or an organization, and `import_data` makes or updates a contributor from it. The built-in transforms and their helper functions are listed in [Transforms](../../reference/people-and-accounts/transforms.md).

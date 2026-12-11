@@ -1,6 +1,8 @@
 # Model fields
 
-This page lists the model fields that FairDM and its vocabulary package add to Django's own, with the signature, default, behaviour and accepted values of each. It does not show how to use a field in a type, which is in [How to add a sample type](../../../portal-developers/how-to/your-data-model/add-a-sample-type.md), [How to add a measurement type](../../../portal-developers/how-to/your-data-model/add-a-measurement-type.md) and [How to use a controlled vocabulary in a model](../../../portal-developers/how-to/your-data-model/use-a-controlled-vocabulary-in-a-model.md). Location fields are on [Location fields](location.md) and record fields on [Record fields](../forms-and-filters/record-fields.md).
+FairDM and the vocabulary package it installs add fields to Django's own for quantities with units, dates known only in part and terms from a controlled vocabulary. A sample or measurement type declares them like any other model field.
+
+## Import
 
 Import the quantity and partial-date fields from `fairdm.db.models`, which also exports every field and class that `django.db.models` does:
 

@@ -1,6 +1,6 @@
 # Identifying
 
-This page lists `Identifying`, the one place a person's ORCID iD is read and kept in step with their linked ORCID account, the identifier types a person is offered, the connect guard in `SocialAccountAdapter` and the two receivers that call it. It does not cover the `ContributorIdentifier` model, which is in [Contributor models](contributor-models.md), or the pages that draw the iD, which are in [Onboarding steps](onboarding-steps.md).
+This page lists `Identifying`, the one place a person's ORCID iD is read and kept in step with their linked ORCID account, the identifier types a person is offered, the connect guard in `SocialAccountAdapter` and the two receivers that call it. It does not cover the `ContributorIdentifier` model, which is in [ContributorIdentifier](contributor-identifier.md), or the pages that draw the iD, which are in [Onboarding steps](onboarding-steps.md).
 
 ## The Identifying class
 

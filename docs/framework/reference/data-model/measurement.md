@@ -1,16 +1,18 @@
-# Measurement model
+# Measurement
 
-This page lists the fields, vocabularies, methods, querysets and rules of the `Measurement` base model that every measurement type extends. It does not list the fields all four core records share, which are on [Core models](index.md), or show how to write a type, which is in [How to add a measurement type](../../../portal-developers/how-to/your-data-model/add-a-measurement-type.md). Methods are listed by name only. Their signatures are on the [Python API](../python-api.md) page.
+`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../../explanation/sample-and-measurement-storage.md).
+
+## Base model
 
 ```python
 from fairdm.core.measurement.models import Measurement
 ```
 
-`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a table of its own. See [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md). Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one.
+Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one.
 
 ## Fields
 
-A measurement has the fields of [every core record](index.md#fields-every-record-has) and these.
+A measurement has the fields of [every record](index.md#fields-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|

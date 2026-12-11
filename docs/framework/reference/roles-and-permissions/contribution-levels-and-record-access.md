@@ -76,7 +76,7 @@ The `AUTHENTICATION_BACKENDS` that `fairdm.setup()` provides, in order:
 | `django.contrib.auth.backends.ModelBackend` | Model-level permissions that were granted to the user or their groups |
 | `allauth.account.auth_backends.AuthenticationBackend` | Sign-in by email address |
 | `fairdm.core.permissions.PolymorphicObjectPermissionBackend` | Stored django-guardian rows for models other than the four core ones. It normalises a polymorphic instance to its base before the check. For a core record it answers `False`, so a stored row grants nothing there |
-| `fairdm.contrib.contributors.permissions.OrganizationPermissionBackend` | `manage_organization` on an organization. See [Contributor models](../people-and-accounts/contributor-models.md#management-of-an-organization) |
+| `fairdm.contrib.contributors.permissions.OrganizationPermissionBackend` | `manage_organization` on an organization. See [Organization](../people-and-accounts/organization.md#management-of-an-organization) |
 | `fairdm.contrib.contributors.permissions.RecordLevelBackend` | Every `has_perm(perm, record)` question about a core record of any registered type |
 | `fairdm.permissions.PortalRolePermissionBackend` | Object-level questions for a permission held through a shipped portal role. See [Portal roles in code](portal-roles.md) |
 

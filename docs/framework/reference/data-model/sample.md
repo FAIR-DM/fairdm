@@ -1,16 +1,18 @@
-# Sample model
+# Sample
 
-This page lists the fields, vocabularies, relations, querysets and rules of the `Sample` base model that every sample type extends. It does not list the fields all four core records share, which are on [Core models](index.md), or show how to write a type, which is in [How to add a sample type](../../../portal-developers/how-to/your-data-model/add-a-sample-type.md). Methods are listed by name only. Their signatures are on the [Python API](../python-api.md) page.
+`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../../explanation/sample-and-measurement-storage.md).
+
+## Base model
 
 ```python
 from fairdm.core.sample.models import Sample
 ```
 
-`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a table of its own. See [Sample and measurement storage](../../explanation/sample-and-measurement-storage.md). The base model cannot be saved. Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error.
+The base model cannot be saved. Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error.
 
 ## Fields
 
-A sample has the fields of [every core record](index.md#fields-every-record-has) and these.
+A sample has the fields of [every record](index.md#fields-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|

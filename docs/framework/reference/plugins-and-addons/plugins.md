@@ -294,7 +294,7 @@ sample's Measurements tab, described [below](#a-samples-measurements-tab).
 `visible_records()` narrows it with `visible_to(viewer)`, where `viewer()` is the request's user. `holder` names the kind of page,
 `"dataset"`, `"project"` or `"contributor"`, from the model the mount was registered for, and
 `scope()` follows it. A contributor's scope is `Contributor.get_associated_records(base_model)`,
-described in [Contributor models](../people-and-accounts/contributor-models.md). A page that gains the tabs registers the plugins for its model and extends `scope()`. A
+described in [Contributor](../people-and-accounts/contributor.md). A page that gains the tabs registers the plugins for its model and extends `scope()`. A
 measurement belongs to its own dataset, which can differ from its sample's dataset: a project's
 Measurements tab lists a measurement made on a sample of another project, and that sample is not on
 the project's Samples tab.

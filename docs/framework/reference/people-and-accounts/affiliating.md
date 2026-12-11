@@ -1,6 +1,6 @@
 # Affiliating
 
-This page lists `Affiliating`, the one place a person's affiliations to organizations are added, ended and removed, and the parts it reads: `AffiliationQuerySet.managers()`, `Organization.domains()`, the department on `Affiliation` and the ORCID and ROR lookups it relies on. It does not cover the `Affiliation` model's fields, which are in [Contributor models](contributor-models.md), or the screens that call it, which are in [Onboarding steps](onboarding-steps.md).
+This page lists `Affiliating`, the one place a person's affiliations to organizations are added, ended and removed, and the parts it reads: `AffiliationQuerySet.managers()`, `Organization.domains()`, the department on `Affiliation` and the ORCID and ROR lookups it relies on. It does not cover the `Affiliation` model's fields, which are in [Affiliation](affiliation.md), or the screens that call it, which are in [Onboarding steps](onboarding-steps.md).
 
 ## The Affiliating class
 

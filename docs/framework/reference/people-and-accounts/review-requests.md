@@ -54,7 +54,7 @@ The context's `requests` is the queryset `OrganizationRequest.objects.waiting_fo
 
 ## Withholding a name
 
-`Withholding(person)` in `fairdm.contrib.contributors.services.withholding` moves a profile's name and personal details into a `WithheldProfile` and leaves the profile with the placeholder name `WITHHELD_NAME`, "Name withheld". `Reviewing.withhold` calls `Withholding(profile).withhold(by)` and the rest of the flow does not touch it. The models are described in [Contributor models](contributor-models.md#withheldprofile).
+`Withholding(person)` in `fairdm.contrib.contributors.services.withholding` moves a profile's name and personal details into a `WithheldProfile` and leaves the profile with the placeholder name `WITHHELD_NAME`, "Name withheld". `Reviewing.withhold` calls `Withholding(profile).withhold(by)` and the rest of the flow does not touch it. The models are described in [WithheldProfile](withheld-profile.md).
 
 The profile keeps its row, its credits, its email and its affiliations, so records still list a contributor. Every reader of the name, whether a page, a list, a search, a citation, the API or a metadata export, gives the placeholder, because the name is gone from the row they read. `join_profile` and `merge_persons` refuse a withheld profile, so the kept details are never merged away, and duplicate detection leaves it out. `Withholding(person).restore()` gives the details back, and is refused when an identifier's value is now held by another profile. The review page offers no restore.
 

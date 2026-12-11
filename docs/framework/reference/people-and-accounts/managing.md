@@ -1,6 +1,6 @@
 # Managing
 
-This page lists `Managing`, the one place that decides who manages an organization, and the results it returns. It does not cover the `Affiliation` and `OrganizationRequest` models, which are in [Contributor models](contributor-models.md), or how a person's email address at an organization is found, which is in [Affiliating](affiliating.md).
+This page lists `Managing`, the one place that decides who manages an organization, and the results it returns. It does not cover the `Affiliation` and `OrganizationRequest` models, which are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), or how a person's email address at an organization is found, which is in [Affiliating](affiliating.md).
 
 ## The Managing class
 

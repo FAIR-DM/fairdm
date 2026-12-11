@@ -77,4 +77,4 @@ A script that only needs to record a credit and its roles can call `person.add_t
 
 ## The result
 
-The person appears on the record's **Contributors** tab with the roles and level you set. Crediting the same person again adds roles and does not make a second credit. To list the credits of one contributor, see `get_credit_counts()` and `get_visible_contributions()` in [Contributor models](../../reference/people-and-accounts/contributor-models.md). The levels are in [Contribution levels and record access](../../reference/roles-and-permissions/contribution-levels-and-record-access.md).
+The person appears on the record's **Contributors** tab with the roles and level you set. Crediting the same person again adds roles and does not make a second credit. To list the credits of one contributor, see `get_credit_counts()` and `get_visible_contributions()` in [Contributor](../../reference/people-and-accounts/contributor.md). The levels are in [Contribution levels and record access](../../reference/roles-and-permissions/contribution-levels-and-record-access.md).

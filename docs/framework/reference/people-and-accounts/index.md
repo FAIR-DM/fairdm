@@ -5,7 +5,17 @@ People and organizations are records of their own, and each change to them is ma
 ```{toctree}
 :maxdepth: 1
 
-contributor-models
+contributor
+person
+organization
+affiliation
+organization-request
+withheld-profile
+contribution
+contributor-identifier
+profile-helpers
+profile-forms
+transforms
 affiliating
 crediting
 orcid-and-ror-lookups

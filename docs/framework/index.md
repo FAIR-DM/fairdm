@@ -70,10 +70,12 @@ This section is for experienced Django developers who want to understand FairDM,
 
 **Data model**
 
-- [Core models](reference/data-model/index.md)
-- [Sample model](reference/data-model/sample.md)
-- [Measurement model](reference/data-model/measurement.md)
-- [Location fields](reference/data-model/location.md)
+- [Data model](reference/data-model/index.md)
+- [Project](reference/data-model/project.md)
+- [Dataset](reference/data-model/dataset.md)
+- [Sample](reference/data-model/sample.md)
+- [Measurement](reference/data-model/measurement.md)
+- [Location](reference/data-model/location.md)
 - [Model fields](reference/data-model/model-fields.md)
 
 **Registering types**
@@ -122,7 +124,17 @@ This section is for experienced Django developers who want to understand FairDM,
 
 **People and accounts**
 
-- [Contributor models](reference/people-and-accounts/contributor-models.md)
+- [Contributor](reference/people-and-accounts/contributor.md)
+- [Person](reference/people-and-accounts/person.md)
+- [Organization](reference/people-and-accounts/organization.md)
+- [Affiliation](reference/people-and-accounts/affiliation.md)
+- [OrganizationRequest](reference/people-and-accounts/organization-request.md)
+- [WithheldProfile](reference/people-and-accounts/withheld-profile.md)
+- [Contribution](reference/people-and-accounts/contribution.md)
+- [ContributorIdentifier](reference/people-and-accounts/contributor-identifier.md)
+- [Profile helpers](reference/people-and-accounts/profile-helpers.md)
+- [Profile forms](reference/people-and-accounts/profile-forms.md)
+- [Transforms](reference/people-and-accounts/transforms.md)
 - [Affiliating](reference/people-and-accounts/affiliating.md)
 - [Crediting](reference/people-and-accounts/crediting.md)
 - [ORCID and ROR lookups](reference/people-and-accounts/orcid-and-ror-lookups.md)

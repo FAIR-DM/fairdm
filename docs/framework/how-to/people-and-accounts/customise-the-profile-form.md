@@ -56,4 +56,4 @@ A person edits their own profile, an organization's owner and administrators edi
 
 The editing page shows your form for the kind of contributor you named. It saves what is entered and returns to the profile. The form needs no `<form>` tag or buttons, which the page supplies. A field you added from the model is saved with the profile.
 
-For the fields of the shipped forms and the rules of `sections` and `LinesField`, see [Contributor models](../../reference/people-and-accounts/contributor-models.md#profile-forms). For the setting, see [Settings](../../reference/settings-and-deployment/settings.md).
+For the fields of the shipped forms and the rules of `sections` and `LinesField`, see [Profile forms](../../reference/people-and-accounts/profile-forms.md). For the setting, see [Settings](../../reference/settings-and-deployment/settings.md).
