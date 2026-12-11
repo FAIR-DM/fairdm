@@ -1,6 +1,6 @@
 # How API callers are limited
 
-This page explains how the API limits each caller, why there are two limits for each kind of caller, how callers are told apart, and where the counts live. It does not list the settings or their values, which are in [Settings](../reference/settings.md), and it does not say how to change them, which is in [How to change the API rate limits](../how-to/change-the-api-rate-limits.md).
+This page explains how the API limits each caller, why there are two limits for each kind of caller, how callers are told apart, and where the counts live. It does not list the settings or their values, which are in [Settings](../reference/settings-and-deployment/settings.md), and it does not say how to change them, which is in [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md).
 
 ## Why the API is limited
 
@@ -27,7 +27,7 @@ Counting by address works only if the portal reads the right address. Most porta
 
 If the portal trusts the whole header, a script that sends a different value in it on every request is counted as a new caller each time, and no limit ever stops it. If the portal ignores the header, every visitor is counted as the proxy, and one busy visitor uses up everyone's allowance.
 
-The setting that resolves this is the number of proxies. With it, the portal takes the entry that the nearest proxy wrote, from the right-hand end of the header, which the caller cannot reach. FairDM sets no value, because the right number depends on the deployment and a wrong guess in either direction defeats the limits. A deployment check, `fairdm.W601`, warns until the number is set. Setting `0` is a valid answer for a portal with no proxy. The steps are in [How to count API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md).
+The setting that resolves this is the number of proxies. With it, the portal takes the entry that the nearest proxy wrote, from the right-hand end of the header, which the caller cannot reach. FairDM sets no value, because the right number depends on the deployment and a wrong guess in either direction defeats the limits. A deployment check, `fairdm.W601`, warns until the number is set. Setting `0` is a valid answer for a portal with no proxy. The steps are in [How to count API callers behind a proxy](../how-to/rest-api/count-api-callers-behind-a-proxy.md).
 
 ## Search boxes have limits of their own
 

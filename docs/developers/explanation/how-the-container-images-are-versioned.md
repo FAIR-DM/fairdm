@@ -1,6 +1,6 @@
 # How the container images are versioned
 
-This page explains why the container images FairDM publishes have a version of their own, what that version tells you, how a portal knows which one to use, and why a published tag never changes. It also explains why the images hold no configuration or secrets. It does not give the tags, the contents or the variables of the images, which are in [Container images](../reference/container-images.md), or the steps to build and run a portal on them, which are in [How to deploy a portal in a container](../how-to/deploy-a-portal-in-a-container.md).
+This page explains why the container images FairDM publishes have a version of their own, what that version tells you, how a portal knows which one to use, and why a published tag never changes. It also explains why the images hold no configuration or secrets. It does not give the tags, the contents or the variables of the images, which are in [Container images](../reference/settings-and-deployment/container-images.md), or the steps to build and run a portal on them, which are in [How to deploy a portal in a container](../how-to/settings-and-deployment/deploy-a-portal-in-a-container.md).
 
 ## The images change less often than FairDM
 
@@ -24,7 +24,7 @@ The releases and what changed in each are listed on the repository's releases pa
 
 A portal does not choose an image version on its own. The FairDM it installs declares the version of the images it is tested on, and the PostGIS tag it is tested against, in its `pyproject.toml`. The portal reads that table at the release or commit it pins and uses the same versions for its tests, its production image and its database. When the portal moves to a newer FairDM, its image and its database move in the same change.
 
-A portal that chose its own image and database could drift from what FairDM was tested on and find out only when something broke in production. With the versions in FairDM, choosing a FairDM version chooses the rest. The table is in `pyproject.toml` because that file exists at every release and every commit a portal can pin, and any workflow can read it with Python's standard library. See [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md). The keys of the table are in [Container images](../reference/container-images.md#toolfairdmplatform).
+A portal that chose its own image and database could drift from what FairDM was tested on and find out only when something broke in production. With the versions in FairDM, choosing a FairDM version chooses the rest. The table is in `pyproject.toml` because that file exists at every release and every commit a portal can pin, and any workflow can read it with Python's standard library. See [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md). The keys of the table are in [Container images](../reference/settings-and-deployment/container-images.md#toolfairdmplatform).
 
 ## A published tag never moves
 
@@ -44,4 +44,4 @@ It then publishes the two tags, creates the `image-v<version>` tag and the GitHu
 
 The images carry no settings and no secrets. A portal's configuration arrives through the container's environment when it starts. Static files are collected at start for the same reason: settings that come from the environment then apply to them.
 
-The portal Dockerfile copies the portal's whole repository into the image, and anyone who can pull the image can read every file in it. A secret kept in a file in the repository would be in the image. Production secrets come from the container's environment at start, and a `.dockerignore` keeps environment files out of the build. [How to deploy a portal in a container](../how-to/deploy-a-portal-in-a-container.md) shows the file.
+The portal Dockerfile copies the portal's whole repository into the image, and anyone who can pull the image can read every file in it. A secret kept in a file in the repository would be in the image. Production secrets come from the container's environment at start, and a `.dockerignore` keeps environment files out of the build. [How to deploy a portal in a container](../how-to/settings-and-deployment/deploy-a-portal-in-a-container.md) shows the file.

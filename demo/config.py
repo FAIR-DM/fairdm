@@ -17,10 +17,10 @@ The examples in this module illustrate:
 - **Getting Started Guide**: `docs/developers/tutorial.md`
   - Basic registration walkthrough and first model creation
 
-- **Model Configuration Guide**: `docs/developers/reference/model-configuration.md`
+- **Model Configuration Guide**: `docs/developers/reference/sample-and-measurement-types/model-configuration.md`
   - Complete API reference for ModelConfiguration options
 
-- **Registry Usage**: `docs/developers/reference/registry.md`
+- **Registry Usage**: `docs/developers/reference/sample-and-measurement-types/registry.md`
   - Advanced patterns and introspection capabilities
 """
 
@@ -52,7 +52,7 @@ class CustomParentSampleConfig(BaseSampleConfiguration):
     - Grouped field layouts using tuples for visual organization
     - Custom resource class for specialized import/export handling
 
-    See: docs/developers/reference/model-configuration.md
+    See: docs/developers/reference/sample-and-measurement-types/model-configuration.md
     """
 
     model = CustomParentSample
@@ -98,7 +98,7 @@ class CustomSampleConfig(ModelConfiguration):
     Pattern: Use this approach when you need fine-grained control over
     different UI components while maintaining auto-generation benefits.
 
-    See: docs/developers/reference/model-configuration.md
+    See: docs/developers/reference/sample-and-measurement-types/model-configuration.md
     """
 
     model = CustomSample

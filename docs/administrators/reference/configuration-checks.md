@@ -186,14 +186,14 @@ REDIS_URL=redis://localhost:6379/1
 - **Severity**: Error.
 - **Tags**: `models`. This is not a deployment check.
 - **Reports**: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.
-- **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../developers/reference/model-configuration.md).
+- **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../developers/reference/sample-and-measurement-types/model-configuration.md).
 
 ## fairdm.W601: the number of proxies in front of the API is not set
 
 - **Severity**: Warning.
 - **Tags**: `security`, `deploy`. This check never stops the portal from starting.
 - **Reports**: `REST_FRAMEWORK` has no `NUM_PROXIES` key. The API then takes a caller's address from the `X-Forwarded-For` header, which the caller writes. Any value you set silences the warning, `0` and `None` included.
-- **Fix**: Set the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../developers/how-to/count-api-callers-behind-a-proxy.md).
+- **Fix**: Set the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../developers/how-to/rest-api/count-api-callers-behind-a-proxy.md).
 
 ```python
 REST_FRAMEWORK["NUM_PROXIES"] = 1
@@ -204,7 +204,7 @@ REST_FRAMEWORK["NUM_PROXIES"] = 1
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
 - **Reports**: `BACKUP_PUBLIC_KEY` is empty. A production portal does not write unencrypted backups, so it does not start.
-- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key. See [How to back up a portal](../../developers/how-to/back-up-a-portal.md#encrypt-the-backups).
+- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key. See [How to back up a portal](../../developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
 
 ## fairdm.E701: the backup public key cannot be used
 
@@ -218,7 +218,7 @@ REST_FRAMEWORK["NUM_PROXIES"] = 1
 - **Severity**: Error.
 - **Tags**: `files`, `deploy`, `production_critical`.
 - **Reports**: The media storage (`STORAGES["default"]`) or the backup storage (`STORAGES["dbbackup"]`) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.
-- **Fix**: Set [`S3_BUCKET_NAME`](../../developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../developers/how-to/move-a-portals-files-and-backups-to-s3.md).
+- **Fix**: Set [`S3_BUCKET_NAME`](../../developers/reference/settings-and-deployment/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../developers/reference/settings-and-deployment/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../developers/reference/settings-and-deployment/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../developers/reference/settings-and-deployment/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../developers/reference/settings-and-deployment/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
 
 ## fairdm.W700: backups are kept on the local disk
 

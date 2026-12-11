@@ -143,7 +143,7 @@ fairdm.setup(apps=["myportal"], addons=["fairdm_discussions"])
 
 FairDM's settings are production-grade in every environment. Each environment is an override layered on top, named by `DJANGO_ENV` and applied only if it exists — so `config/development.py` beside your settings module tunes development, and an environment nobody ships a module for simply gets the production baseline. In production, configuration that would leave the portal unsafe stops it starting.
 
-See [Configuration](https://github.com/FAIR-DM/fairdm/blob/main/docs/developers/reference/configuration.md) for the layer order, the environment variables and `manage.py show_config`.
+See [Configuration](https://github.com/FAIR-DM/fairdm/blob/main/docs/developers/reference/settings-and-deployment/configuration.md) for the layer order, the environment variables and `manage.py show_config`.
 
 ### Model Registration
 

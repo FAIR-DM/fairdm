@@ -1,6 +1,6 @@
 # Sample and measurement storage
 
-This page explains how the database holds the sample and measurement types you define, and why FairDM stores them this way. It covers inheritance, what that means for queries and what it rules out. It does not show how to write a type, which is in [How to add a sample type](../how-to/add-a-sample-type.md) and [How to add a measurement type](../how-to/add-a-measurement-type.md).
+This page explains how the database holds the sample and measurement types you define, and why FairDM stores them this way. It covers inheritance, what that means for queries and what it rules out. It does not show how to write a type, which is in [How to add a sample type](../how-to/sample-and-measurement-types/add-a-sample-type.md) and [How to add a measurement type](../how-to/sample-and-measurement-types/add-a-measurement-type.md).
 
 ## One base table and one table for each type
 
@@ -60,5 +60,5 @@ Projects and datasets are not polymorphic. They have one shape in every portal, 
 
 ## Related pages
 
-- [Sample model](../reference/sample-model.md) and [Measurement model](../reference/measurement-model.md) list the base fields.
-- [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md) covers registration.
+- [Sample model](../reference/sample-and-measurement-types/sample-model.md) and [Measurement model](../reference/sample-and-measurement-types/measurement-model.md) list the base fields.
+- [How to register a sample or measurement type](../how-to/sample-and-measurement-types/register-a-sample-or-measurement-type.md) covers registration.

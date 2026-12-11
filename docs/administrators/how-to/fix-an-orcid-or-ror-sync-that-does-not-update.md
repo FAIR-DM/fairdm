@@ -43,4 +43,4 @@ A completed sync does less than you may expect:
 
 Once an organization has synced data, its name, city and country become read-only in the administration interface. Its location stays editable.
 
-To rewrite a whole profile from the registry's record, or to run a sync on a machine with no worker, see [How to sync a profile from ORCID or ROR without Celery](../../developers/how-to/sync-a-profile-from-orcid-or-ror-without-celery.md). How the portal searches the two registries when a manager adds a contributor is in [How the ORCID and ROR lookup works](../explanation/how-the-orcid-and-ror-lookup-works.md).
+To rewrite a whole profile from the registry's record, or to run a sync on a machine with no worker, see [How to sync a profile from ORCID or ROR without Celery](../../developers/how-to/people-and-accounts/sync-a-profile-from-orcid-or-ror-without-celery.md). How the portal searches the two registries when a manager adds a contributor is in [How the ORCID and ROR lookup works](../explanation/how-the-orcid-and-ror-lookup-works.md).

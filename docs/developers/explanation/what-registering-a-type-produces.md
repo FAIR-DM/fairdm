@@ -1,6 +1,6 @@
 # What registering a type produces
 
-This page explains what the registry builds from the configuration of a sample or measurement type, where each part appears in the portal and what a type's listing shows. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md), or list the options, which are on [Model configuration](../reference/model-configuration.md). The reasons for declaring a portal instead of coding it are in [Configuration over code](configuration-over-code.md).
+This page explains what the registry builds from the configuration of a sample or measurement type, where each part appears in the portal and what a type's listing shows. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/sample-and-measurement-types/register-a-sample-or-measurement-type.md), or list the options, which are on [Model configuration](../reference/sample-and-measurement-types/model-configuration.md). The reasons for declaring a portal instead of coding it are in [Configuration over code](configuration-over-code.md).
 
 ## One configuration, six components
 
@@ -42,9 +42,9 @@ Registration also changes the portal around the components. For each type the po
 - An administration page, and a place in the polymorphic list of all samples or all measurements.
 - A line on the page of each dataset that holds records of the type, with the labels of the fields in the type's table list.
 
-The page of each record is the same for every type. A type can give it a template of its own. See [How to give a sample or measurement type its own overview page](../how-to/give-a-sample-or-measurement-type-its-own-overview-page.md).
+The page of each record is the same for every type. A type can give it a template of its own. See [How to give a sample or measurement type its own overview page](../how-to/record-pages/give-a-sample-or-measurement-type-its-own-overview-page.md).
 
-Renaming `verbose_name_plural` changes the type's API address, and so breaks anyone who reads it. See [How to change a type's API address](../how-to/change-a-types-api-address.md).
+Renaming `verbose_name_plural` changes the type's API address, and so breaks anyone who reads it. See [How to change a type's API address](../how-to/rest-api/change-a-types-api-address.md).
 
 ## What a listing shows
 
@@ -60,4 +60,4 @@ A portal that has registered a type and published no dataset has empty listings.
 
 ## Mistakes appear at start-up
 
-The registry checks a configuration as it is built and refuses what could not work. It refuses a field name that does not exist, a component with both a field list and a class, a class on the wrong base, a model registered twice and a search path that a text match cannot read. The refusal stops the portal when it starts, so a visitor does not find the mistake. The list is under [Refused configurations](../reference/model-configuration.md#refused-configurations).
+The registry checks a configuration as it is built and refuses what could not work. It refuses a field name that does not exist, a component with both a field list and a class, a class on the wrong base, a model registered twice and a search path that a text match cannot read. The refusal stops the portal when it starts, so a visitor does not find the mistake. The list is under [Refused configurations](../reference/sample-and-measurement-types/model-configuration.md#refused-configurations).

@@ -1,6 +1,6 @@
 # Registry System Architecture
 
-This page is for people changing the registry itself. How a portal uses it is in the developers' section: [What registering a type produces](../developers/explanation/what-registering-a-type-produces.md), [Model configuration](../developers/reference/model-configuration.md) and [The registry](../developers/reference/registry.md).
+This page is for people changing the registry itself. How a portal uses it is in the developers' section: [What registering a type produces](../developers/explanation/what-registering-a-type-produces.md), [Model configuration](../developers/reference/sample-and-measurement-types/model-configuration.md) and [The registry](../developers/reference/sample-and-measurement-types/registry.md).
 
 The FairDM registry system is a core component that enables automatic generation of Django components (forms, tables, filters, etc.) from model definitions. This document explains the fundamental architecture, design decisions, and implementation details.
 

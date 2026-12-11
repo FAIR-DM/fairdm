@@ -61,7 +61,7 @@ You need:
      venv:
    ```
 
-   The `django` service runs FairDM's development image. The image version and the PostGIS version are the ones the FairDM release in step 2 is tested on. See [Container images](reference/container-images.md).
+   The `django` service runs FairDM's development image. The image version and the PostGIS version are the ones the FairDM release in step 2 is tested on. See [Container images](reference/settings-and-deployment/container-images.md).
 
 3. Start the database.
 
@@ -205,7 +205,7 @@ class DensityMeasurementConfig(BaseMeasurementConfiguration):
     ]
 ```
 
-`fields` names the fields that every generated component uses. See [Model configuration](reference/model-configuration.md).
+`fields` names the fields that every generated component uses. See [Model configuration](reference/sample-and-measurement-types/model-configuration.md).
 
 Ask the registry what it holds.
 
@@ -279,8 +279,8 @@ You have a portal with a sample type and a measurement type. Registering each on
 
 To go on from here:
 
-- [How to add a sample type](how-to/add-a-sample-type.md) and [How to add a measurement type](how-to/add-a-measurement-type.md) cover the fields a type can have.
-- [How to customise a generated component](how-to/customise-a-generated-component.md) replaces the table, the form or another part of a registered type.
-- [How to search a registered type by more than its name](how-to/search-a-registered-type-by-more-than-its-name.md) widens the listing's search box.
-- [How to test a portal with FairDM factories](how-to/test-a-portal-with-fairdm-factories.md) tests the new types.
-- [How to deploy a portal in a container](how-to/deploy-a-portal-in-a-container.md) puts the portal on a server.
+- [How to add a sample type](how-to/sample-and-measurement-types/add-a-sample-type.md) and [How to add a measurement type](how-to/sample-and-measurement-types/add-a-measurement-type.md) cover the fields a type can have.
+- [How to customise a generated component](how-to/site-pages-and-appearance/customise-a-generated-component.md) replaces the table, the form or another part of a registered type.
+- [How to search a registered type by more than its name](how-to/sample-and-measurement-types/search-a-registered-type-by-more-than-its-name.md) widens the listing's search box.
+- [How to test a portal with FairDM factories](how-to/development-and-testing/test-a-portal-with-fairdm-factories.md) tests the new types.
+- [How to deploy a portal in a container](how-to/settings-and-deployment/deploy-a-portal-in-a-container.md) puts the portal on a server.

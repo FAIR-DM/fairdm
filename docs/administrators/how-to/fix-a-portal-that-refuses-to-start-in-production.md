@@ -2,7 +2,7 @@
 
 A portal on the production configuration stops at start-up when a production-critical check fails, and it lists every failing check in one message. Each section below is headed by what you see, gives the cause in one sentence and then the fix.
 
-Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../developers/reference/configuration.md).
+Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../developers/reference/settings-and-deployment/configuration.md).
 
 ## The portal stops with "FairDM production configuration is invalid"
 
@@ -88,7 +88,7 @@ S3_ACCESS_KEY_ID=<access key>
 S3_SECRET_ACCESS_KEY=<secret key>
 ```
 
-A portal that kept its files on the server's disk until now copies them into the bucket first, as [How to move a portal's files and backups to S3](../../developers/how-to/move-a-portals-files-and-backups-to-s3.md) describes.
+A portal that kept its files on the server's disk until now copies them into the bucket first, as [How to move a portal's files and backups to S3](../../developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md) describes.
 
 ## The message says "FairDM configuration is invalid" and names fairdm.E400
 

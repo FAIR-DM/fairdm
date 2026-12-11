@@ -1,6 +1,6 @@
 # Location records
 
-This page explains how a FairDM portal holds the place a sample, measurement or organization is, why each record keeps its own copy, and how the portal keeps the position of an unpublished sample from leaking through something that is public. It covers the reasoning. It does not list the fields, lookups and file columns, which are in [Location fields](../reference/location-fields.md), and it does not describe how to use them, which is in [How to give a sample or measurement a location](../how-to/give-a-registered-type-a-location.md) and [How to find records by where they are](../how-to/find-records-by-where-they-are.md).
+This page explains how a FairDM portal holds the place a sample, measurement or organization is, why each record keeps its own copy, and how the portal keeps the position of an unpublished sample from leaking through something that is public. It covers the reasoning. It does not list the fields, lookups and file columns, which are in [Location fields](../reference/location-fields.md), and it does not describe how to use them, which is in [How to give a sample or measurement a location](../how-to/locations/give-a-registered-type-a-location.md) and [How to find records by where they are](../how-to/locations/find-records-by-where-they-are.md).
 
 ## Each record holds its own location
 

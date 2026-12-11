@@ -1,6 +1,6 @@
 # Changing the base views
 
-This page is for maintainers who change the view classes in `fairdm/views/base.py`. How a portal developer uses those classes is in [Base views](../developers/reference/base-views.md), and why they are layered is in [How FairDM views are layered](../developers/explanation/how-fairdm-views-are-layered.md).
+This page is for maintainers who change the view classes in `fairdm/views/base.py`. How a portal developer uses those classes is in [Base views](../developers/reference/record-pages/base-views.md), and why they are layered is in [How FairDM views are layered](../developers/explanation/how-fairdm-views-are-layered.md).
 
 ## Keep the layer thin
 

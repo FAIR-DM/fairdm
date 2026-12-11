@@ -71,9 +71,9 @@ A deactivated profile refuses every route for a reason of the same kind. Deactiv
 
 ## Related pages
 
-- [Profile claiming](../../developers/reference/profile-claiming.md) lists the functions and exceptions.
+- [Profile claiming](../../developers/reference/people-and-accounts/profile-claiming.md) lists the functions and exceptions.
 - [Claiming audit logs](../../administrators/reference/claiming-audit-log.md) describes the log an administrator reads.
 - [How to merge two person records](../../administrators/how-to/merge-two-person-records.md) walks through a merge.
 - [How to set up your profile](../set-up-your-profile.md) describes the "Is this you?" step.
 - [How to claim your profile with ORCID](../account/claim-your-profile-with-orcid.md) is the user guide for the first route.
-- [Settings](../../developers/reference/settings.md) lists the settings that affect claiming.
+- [Settings](../../developers/reference/settings-and-deployment/settings.md) lists the settings that affect claiming.

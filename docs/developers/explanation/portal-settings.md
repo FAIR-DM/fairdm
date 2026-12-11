@@ -1,6 +1,6 @@
 # Portal settings
 
-This page explains how a FairDM portal gets its Django settings, why the settings are layered the way they are, and why a portal in production refuses to start when its configuration is unsafe. It covers the design. It does not list the arguments of `fairdm.setup()` or the settings FairDM defines, which are in [Configuration](../reference/configuration.md) and [Settings](../reference/settings.md), and it does not list each configuration check, which is in [Configuration checks](../../administrators/reference/configuration-checks.md).
+This page explains how a FairDM portal gets its Django settings, why the settings are layered the way they are, and why a portal in production refuses to start when its configuration is unsafe. It covers the design. It does not list the arguments of `fairdm.setup()` or the settings FairDM defines, which are in [Configuration](../reference/settings-and-deployment/configuration.md) and [Settings](../reference/settings-and-deployment/settings.md), and it does not list each configuration check, which is in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## One entry point
 
@@ -104,7 +104,7 @@ The full check set, including the recommendations outside the production-critica
 
 ## Where to go next
 
-- [How to override a FairDM setting](../how-to/override-a-fairdm-setting.md)
-- [How to add an environment override module](../how-to/add-an-environment-override-module.md)
-- [How to create an addon](../how-to/create-an-addon.md)
+- [How to override a FairDM setting](../how-to/settings-and-deployment/override-a-fairdm-setting.md)
+- [How to add an environment override module](../how-to/settings-and-deployment/add-an-environment-override-module.md)
+- [How to create an addon](../how-to/plugins-and-addons/create-an-addon.md)
 - [How to fix a portal that refuses to start in production](../../administrators/how-to/fix-a-portal-that-refuses-to-start-in-production.md)

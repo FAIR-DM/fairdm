@@ -1,6 +1,6 @@
 # Location fields
 
-A sample and a measurement can say where they are, and an organization can say where it is based. This page describes the model fields that hold a location, the form field and widget that read one, the queryset lookups that find records by place, the spatial coverage of a dataset, and the columns, API fields and table columns that carry a location. For the reasoning, see [Location records](../explanation/location-records.md). For the tasks, see [How to give a sample or measurement a location](../how-to/give-a-registered-type-a-location.md), [How to find records by where they are](../how-to/find-records-by-where-they-are.md), [How to place an organization on a map](../how-to/place-an-organization-on-a-map.md) and [How to import and export locations](../how-to/import-and-export-locations.md).
+A sample and a measurement can say where they are, and an organization can say where it is based. This page describes the model fields that hold a location, the form field and widget that read one, the queryset lookups that find records by place, the spatial coverage of a dataset, and the columns, API fields and table columns that carry a location. For the reasoning, see [Location records](../explanation/location-records.md). For the tasks, see [How to give a sample or measurement a location](../how-to/locations/give-a-registered-type-a-location.md), [How to find records by where they are](../how-to/locations/find-records-by-where-they-are.md), [How to place an organization on a map](../how-to/locations/place-an-organization-on-a-map.md) and [How to import and export locations](../how-to/locations/import-and-export-locations.md).
 
 ## Model fields
 
@@ -86,7 +86,7 @@ A mixin for a `ModelForm` of a model that has the three fields.
 | On clean, puts the point on `location` and the elevation and uncertainty on the instance | `location` is among the form's fields |
 | Clears all three when the coordinates are cleared | The coordinates are submitted empty |
 
-`SampleFormMixin` and `MeasurementFormMixin` include it. See [Form and filter mixins](form-and-filter-mixins.md).
+`SampleFormMixin` and `MeasurementFormMixin` include it. See [Form and filter mixins](forms-and-filters/form-and-filter-mixins.md).
 
 ## Queryset lookups
 

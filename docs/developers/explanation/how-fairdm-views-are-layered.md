@@ -1,6 +1,6 @@
 # How FairDM views are layered
 
-This page explains why every FairDM view sits on top of a django-mvp view, which sits on top of a Django view, and which layer your portal's views should extend. It covers the reasoning and the choice between a list view and a table view. It does not list the classes and their attributes, which are in [Base views](../reference/base-views.md).
+This page explains why every FairDM view sits on top of a django-mvp view, which sits on top of a Django view, and which layer your portal's views should extend. It covers the reasoning and the choice between a list view and a table view. It does not list the classes and their attributes, which are in [Base views](../reference/record-pages/base-views.md).
 
 ## Three layers
 
@@ -38,7 +38,7 @@ Because the FairDM layer is thin, a view that extends it behaves as the django-m
 
 Extend the FairDM class. Do not extend `MVPListView` or Django's `ListView` directly. A view that skips the FairDM layer has no `meta` object and misses any change FairDM makes there.
 
-A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view, so the page gets its address, its tab and its record from the plugin machinery and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own. See [Plugins](../reference/plugins.md).
+A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view, so the page gets its address, its tab and its record from the plugin machinery and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own. See [Plugins](../reference/plugins-and-addons/plugins.md).
 
 ## A list view or a table view
 

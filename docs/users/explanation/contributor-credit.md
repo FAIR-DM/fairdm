@@ -58,5 +58,5 @@ The credit never exposes the level of access it grants, and it carries nothing e
 
 - [Accounts and credits](../../administrators/explanation/accounts-and-credits.md) covers account states and how an organization is owned.
 - [Profile claims](profile-claims.md) covers how a credited person takes over their profile.
-- [Contributor models](../../developers/reference/contributor-models.md) lists the fields.
+- [Contributor models](../../developers/reference/people-and-accounts/contributor-models.md) lists the fields.
 - [Contributors](../contributors/contributors-tab.md) describes the tab where people are credited.

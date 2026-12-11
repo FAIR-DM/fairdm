@@ -1,6 +1,6 @@
 # Configuration over code
 
-This page explains why FairDM asks you to declare a portal, with models, registration classes and settings, rather than write its views and templates. It covers the reasoning, what it buys you and what it costs. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/register-a-sample-or-measurement-type.md), or describe each registration option, which is in [Model configuration](../reference/model-configuration.md).
+This page explains why FairDM asks you to declare a portal, with models, registration classes and settings, rather than write its views and templates. It covers the reasoning, what it buys you and what it costs. It does not show how to register a type, which is in [How to register a sample or measurement type](../how-to/sample-and-measurement-types/register-a-sample-or-measurement-type.md), or describe each registration option, which is in [Model configuration](../reference/sample-and-measurement-types/model-configuration.md).
 
 ## The idea
 
@@ -79,5 +79,5 @@ The principle is part of the project's constitution, which states that portal de
 
 ## Related pages
 
-- [The registry](../reference/registry.md) lists how to find registered types in code.
-- [Model configuration](../reference/model-configuration.md) describes each option.
+- [The registry](../reference/sample-and-measurement-types/registry.md) lists how to find registered types in code.
+- [Model configuration](../reference/sample-and-measurement-types/model-configuration.md) describes each option.

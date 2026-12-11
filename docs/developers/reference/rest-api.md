@@ -1,6 +1,6 @@
 # REST API
 
-This page describes what the portal's HTTP API serves: its addresses, the shape of each record, the query parameters of a list, who may do what, and the status codes it answers with. It does not list the Python classes behind the API, which are in the [Python API](python-api.md). It does not describe the settings that shape the API, which are in [Settings](settings.md), and it does not teach a script to call it, which the [users' API guides](../../users/api/get-an-api-token.md) do.
+This page describes what the portal's HTTP API serves: its addresses, the shape of each record, the query parameters of a list, who may do what, and the status codes it answers with. It does not list the Python classes behind the API, which are in the [Python API](python-api.md). It does not describe the settings that shape the API, which are in [Settings](settings-and-deployment/settings.md), and it does not teach a script to call it, which the [users' API guides](../../users/api/get-an-api-token.md) do.
 
 The examples use a sample type whose plural name is "plant samples" and which declares the fields `species` and `collected_on`. Your portal's types have their own names and fields.
 
@@ -27,7 +27,7 @@ Every address is under `/api/v1/`. A route name is in the `api` namespace, so it
 | `/api/v1/docs/` | GET | `api:api-docs` | Swagger UI, drawn from the schema |
 
 - `{uuid}` is the record's short identifier.
-- `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `plant-samples`. [How to change a type's API address](../how-to/change-a-types-api-address.md) explains where the name comes from.
+- `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `plant-samples`. [How to change a type's API address](../how-to/rest-api/change-a-types-api-address.md) explains where the name comes from.
 - Registering a sample or measurement type adds its two addresses. Nothing else is needed.
 - HEAD and OPTIONS are answered like GET.
 - A request body is JSON, form-encoded or multipart.
@@ -98,7 +98,7 @@ A sample of the example type:
 }
 ```
 
-Which of a type's own fields the API returns is chosen in the type's registration. See [How to choose the fields the API returns](../how-to/choose-the-fields-the-api-returns.md).
+Which of a type's own fields the API returns is chosen in the type's registration. See [How to choose the fields the API returns](../how-to/rest-api/choose-the-fields-the-api-returns.md).
 
 ### Location
 
@@ -295,7 +295,7 @@ Every list is paged. The response carries:
 | `next`, `previous` | The addresses of the pages either side, or `null` |
 | `results` | The records of this page |
 
-A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks. Both are read when a request is answered. Their values are in [Settings](settings.md).
+A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks. Both are read when a request is answered. Their values are in [Settings](settings-and-deployment/settings.md).
 
 ### Ordering
 
@@ -393,12 +393,12 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 
 - A person creates a token on their account pages at `/account/tokens/`, which are described in [API tokens](../../users/account/api-tokens.md). The token is shown once, and only a digest of it is stored.
 - A token lasts 7 days, 30 days, 90 days, 1 year or until it is revoked, as its creator chose. A revoked, expired or unknown token is answered `401`.
-- The number of tokens a person holds and whether using a token extends it are settings. See [Settings](settings.md).
+- The number of tokens a person holds and whether using a token extends it are settings. See [Settings](settings-and-deployment/settings.md).
 - A request with a token is treated as coming from the person who holds it, with the levels they hold when the request is made. Removing a level takes effect on their next request, and the token keeps working.
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.
 - No address of the API exchanges a password for a token, signs a caller out, resets or changes a password, or edits an account. [ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why.
 
-[How to restrict API tokens to some people](../how-to/restrict-api-tokens-to-some-people.md) limits who may create one.
+[How to restrict API tokens to some people](../how-to/rest-api/restrict-api-tokens-to-some-people.md) limits who may create one.
 
 ## Permissions
 
@@ -514,8 +514,8 @@ No request is answered with a server error because of what it contains.
 
 ## Limits and other origins
 
-- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](settings.md). [How API callers are limited](../explanation/how-api-callers-are-limited.md) explains the design, and [How to change the API rate limits](../how-to/change-the-api-rate-limits.md) changes them.
-- Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
+- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](settings-and-deployment/settings.md). [How API callers are limited](../explanation/how-api-callers-are-limited.md) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
+- Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/rest-api/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
 
 ## Interactive documentation
 
@@ -529,4 +529,4 @@ No request is answered with a server error because of what it contains.
 - The description at the top of the page ends with sections on authentication, limits and paging, written from the portal's settings when the schema is generated.
 - Schema component names drop the `Serializer` suffix of the class. A type's record is `PlantSample`, and its `PATCH` body is `PatchedPlantSample`.
 
-[How to customise the API documentation](../how-to/customise-the-api-documentation.md) changes the text.
+[How to customise the API documentation](../how-to/rest-api/customise-the-api-documentation.md) changes the text.

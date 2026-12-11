@@ -8,7 +8,7 @@ The screen is headed **API tokens**, with the line **A token lets a script or an
 
 ## The Create token button
 
-Beside the heading is a **Create token** button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal's limit in place of `10`, **You hold 10 tokens, the most this site allows. Revoke one before you create another.** The limit is a portal setting. See [Settings](../../developers/reference/settings.md).
+Beside the heading is a **Create token** button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal's limit in place of `10`, **You hold 10 tokens, the most this site allows. Revoke one before you create another.** The limit is a portal setting. See [Settings](../../developers/reference/settings-and-deployment/settings.md).
 
 ## The new token
 

@@ -1,6 +1,6 @@
 # Why factories create metadata only when asked
 
-This page explains two choices in FairDM's test factories: a portal reuses them instead of writing its own for the core records, and they create descriptions, dates and images only when a test asks for them. It does not list the factories or their arguments, which are in the [factories reference](../reference/factories.md), and it does not show how to write a test, which [How to test a portal with FairDM factories](../how-to/test-a-portal-with-fairdm-factories.md) does.
+This page explains two choices in FairDM's test factories: a portal reuses them instead of writing its own for the core records, and they create descriptions, dates and images only when a test asks for them. It does not list the factories or their arguments, which are in the [factories reference](../reference/development-and-testing/factories.md), and it does not show how to write a test, which [How to test a portal with FairDM factories](../how-to/development-and-testing/test-a-portal-with-fairdm-factories.md) does.
 
 ## Why a portal reuses FairDM's factories
 
@@ -32,7 +32,7 @@ An identifier's value must be unique across every record that carries identifier
 
 ## Why the sample and measurement factories are abstract
 
-`Sample` and `Measurement` are bases that cannot be created on their own. Only the types a portal registers can be. FairDM does not know the fields of those types, so it cannot ship a concrete factory for them. `SampleFactory` and `MeasurementFactory` carry what every sample and measurement shares, and a portal subclasses them for its own types, as [How to add a factory for a portal model](../how-to/add-a-factory-for-a-portal-model.md) shows.
+`Sample` and `Measurement` are bases that cannot be created on their own. Only the types a portal registers can be. FairDM does not know the fields of those types, so it cannot ship a concrete factory for them. `SampleFactory` and `MeasurementFactory` carry what every sample and measurement shares, and a portal subclasses them for its own types, as [How to add a factory for a portal model](../how-to/development-and-testing/add-a-factory-for-a-portal-model.md) shows.
 
 The same reasoning explains why a `MeasurementFactory` has no default sample. A default would have to be a sample of some concrete type, and the factory has none to choose. A test passes one, or the portal's factory declares one.
 

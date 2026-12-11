@@ -8,7 +8,7 @@ running it again replaces only the records it created.
 
     DJANGO_ENV=development python manage.py seed_overviews
 
-See documentation: [Overview pages](docs/developers/reference/overview-plugins.md).
+See documentation: [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
 """
 
 from django.apps import apps

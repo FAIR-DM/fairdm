@@ -1,6 +1,6 @@
 # How a measurement reports its value
 
-This page explains how a measurement turns its result into the text a portal shows, and why a measurement type names its result rather than formatting it. It covers the `value` and `uncertainty` convention and the formatter behind it. It does not show how to declare the fields, which is in [How to add a measurement type](../how-to/add-a-measurement-type.md), or list the methods, which are on [Measurement model](../reference/measurement-model.md).
+This page explains how a measurement turns its result into the text a portal shows, and why a measurement type names its result rather than formatting it. It covers the `value` and `uncertainty` convention and the formatter behind it. It does not show how to declare the fields, which is in [How to add a measurement type](../how-to/sample-and-measurement-types/add-a-measurement-type.md), or list the methods, which are on [Measurement model](../reference/sample-and-measurement-types/measurement-model.md).
 
 ## A type names its result
 
@@ -40,6 +40,6 @@ The difference matters. A formatter installed by importing a template tag module
 
 ## Where the convention stops
 
-The convention is single-valued. A type with more than one result per measurement, such as a spectrum with several peak heights, has no second special field to name. It records the extra results as ordinary fields and fills the result block of the measurement's page itself, as described on [Overview page blocks](../reference/overview-page-blocks.md). `value` stays the one headline figure.
+The convention is single-valued. A type with more than one result per measurement, such as a spectrum with several peak heights, has no second special field to name. It records the extra results as ordinary fields and fills the result block of the measurement's page itself, as described on [Overview page blocks](../reference/record-pages/overview-page-blocks.md). `value` stays the one headline figure.
 
-A type also decides whether `value` is a quantity. A quantity field gives the formatted "value ± uncertainty unit" text, so declare both fields as quantity fields in the same units to get it. See [Model fields](../reference/model-fields.md#quantity-fields).
+A type also decides whether `value` is a quantity. A quantity field gives the formatted "value ± uncertainty unit" text, so declare both fields as quantity fields in the same units to get it. See [Model fields](../reference/sample-and-measurement-types/model-fields.md#quantity-fields).

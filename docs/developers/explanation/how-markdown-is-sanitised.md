@@ -1,6 +1,6 @@
 # How markdown is sanitised
 
-This page explains why FairDM cleans the HTML that markdown produces, where the cleaning happens, and what it does and does not promise. It does not show how to render markdown, which is a task in [How to render markdown in a template](../how-to/render-markdown-in-a-template.md).
+This page explains why FairDM cleans the HTML that markdown produces, where the cleaning happens, and what it does and does not promise. It does not show how to render markdown, which is a task in [How to render markdown in a template](../how-to/site-pages-and-appearance/render-markdown-in-a-template.md).
 
 ## Why the output is cleaned
 
@@ -33,4 +33,4 @@ A plain-text summary needs no such trust. `get_abstract_summary()` renders the a
 - **Removal is silent.** The cleaner drops what it forbids and says nothing, so an author who wrote a script tag sees it vanish without a message.
 - **Cleaning is not a content check.** It makes the HTML safe to show. It does not judge whether the text is accurate or appropriate.
 
-The extensions are listed in [Settings](../reference/settings.md).
+The extensions are listed in [Settings](../reference/settings-and-deployment/settings.md).

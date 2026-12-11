@@ -1,6 +1,6 @@
 # Record access
 
-This page explains how a FairDM portal decides who may see and change a project, dataset, sample or measurement, and what the three refusals (a 404, a request to sign in, a 403) tell you. It covers the reasoning and the order in which the questions are asked. It does not tell you how to give someone access, which is a task covered in [How to let a colleague into a private record](../contributors/let-a-colleague-into-a-private-record.md), and it does not list the code that answers each question, which is in [Contribution levels and record access](../../developers/reference/contribution-levels-and-record-access.md).
+This page explains how a FairDM portal decides who may see and change a project, dataset, sample or measurement, and what the three refusals (a 404, a request to sign in, a 403) tell you. It covers the reasoning and the order in which the questions are asked. It does not tell you how to give someone access, which is a task covered in [How to let a colleague into a private record](../contributors/let-a-colleague-into-a-private-record.md), and it does not list the code that answers each question, which is in [Contribution levels and record access](../../developers/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Four separate questions
 
