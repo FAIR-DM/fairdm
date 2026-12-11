@@ -167,6 +167,7 @@ explanation covers why parts of FairDM work as they do. Explanation every reader
 - [Contributor models](reference/people-and-accounts/contributor-models.md)
 - [Affiliating](reference/people-and-accounts/affiliating.md)
 - [Crediting](reference/people-and-accounts/crediting.md)
+- [ORCID and ROR lookups](reference/people-and-accounts/orcid-and-ror-lookups.md)
 - [Identifying](reference/people-and-accounts/identifying.md)
 - [Managing](reference/people-and-accounts/managing.md)
 - [Profile claiming](reference/people-and-accounts/profile-claiming.md)

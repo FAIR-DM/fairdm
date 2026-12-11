@@ -106,6 +106,14 @@ a manual, and a reader arrives at one page from search or a link, so each page s
   a guide uses the same words.
 - **A topic page's title is the topic**, such as "Forms and filters", and its lead says what the
   pages in it have in common.
+- **A reference page skips the opening paragraph.** Its sections are parallel parts, so it goes
+  from its lead straight to the first heading.
+- **A reference page never restates a docstring.** A class or function is listed with one line
+  on what it is for, and its name links to its entry in the generated API reference with a
+  `{py:class}`, `{py:meth}` or `{py:func}` role. The page writes out only what no single docstring
+  holds, such as error codes gathered from several methods, a rule that spans a class, URL names
+  or the views behind a page.
+- **A reference page describes one module or one screen.** A second module gets a page of its own.
 - **A run of short paragraphs can each open with a bold phrase** that names its point, such as
   the reasons for a design. They read as a list with room for context, so each can be one or
   two sentences.

@@ -8,6 +8,7 @@ People and organizations are records of their own, and each change to them is ma
 contributor-models
 affiliating
 crediting
+orcid-and-ror-lookups
 identifying
 managing
 profile-claiming
