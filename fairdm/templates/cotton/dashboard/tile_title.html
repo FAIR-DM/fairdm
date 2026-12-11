@@ -1,0 +1,6 @@
+{# @description The heading of a quick-start tile: an icon, then the tile's name, which is a link when the tile leads somewhere. #}
+{# @prop icon:text | description:"The name of the icon drawn before the heading." #}
+{# @prop href:text | description:"Where the heading leads. Leave empty for a heading that is not a link." #}
+{# @slot:default New project — The tile's name. #}
+<c-vars icon href="" />
+<h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon :name="icon" class="shrink-0" />{% if href %}<a class="link link-hover" href="{{ href }}">{{ slot }}</a>{% else %}<span class="min-w-0">{{ slot }}</span>{% endif %}</h2>
