@@ -1944,6 +1944,12 @@ a.ov-row__title:hover { text-decoration: underline; }
   color: var(--color-base-content);
 }
 
+/* Where the dock shows, the page ends 64 pixels above the bottom edge so its footer is never hidden behind the dock. */
+@media not all and (min-width: 40rem) {
+  .mvpl-grid { padding-bottom: 3.25rem; }
+  .mvpl-footer { padding-bottom: .75rem; }
+}
+
 /* Its icons are a 20 pixel square above the label. */
 .mvp-dock .bi {
   display: flex;
