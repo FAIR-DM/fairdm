@@ -31,10 +31,13 @@ Answer each by name.
    samples have no API link today). Should become: one method on the record (`get_api_url` in
    `core/abstract.py:96` already exists and is wrong for typed samples and measurements).
 2. **Credited contributors as their real class.** Where today: `formats/exporters.py`
-   `_real`/`_credits` on the prototype. Should become: the contribution's own accessor.
-   `core/project/transforms.py` calls `to_datacite()` on the base `Contributor` and raises
-   `AttributeError` for every project with a credit. https://github.com/FAIR-DM/fairdm/issues/853
-   fixes that crash first, in a separate pull request.
+   `_real`/`_credits` on the prototype. Should become: the contribution's own accessor. On `main`,
+   `Contribution.contributor` already gives the real `Person` or `Organization`, and a project
+   credited to both converts to DataCite JSON, so the build uses that accessor as it is and the
+   prototype's helpers are not needed. https://github.com/FAIR-DM/fairdm/issues/853 was closed as
+   not reproducible. A passing test for a project credited to a person and an organization sits
+   uncommitted on the `fix/datacite-credited-project` branch's working tree, and the plan may
+   reuse it.
 3. **schema.org JSON-LD for the page head.** Where today: `core/dataset/plugins.py`
    `get_schema_org`, `core/project/transforms.py`, `formats/exporters.py` `schema_org` on the
    prototype. Should become: the exporter only. The page head reads the registry's JSON-LD.

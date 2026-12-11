@@ -239,7 +239,8 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
 - The schema.org description in a page's head carries nothing the viewer could not read on the
   page (specification 018, FR-056). The JSON-LD format, which becomes that description, keeps to
   it: on a public, unpublished dataset it names the variables measured but gives no values.
-- A credited project's DataCite conversion fails today (#853). This feature builds on the fix.
+- A project credited to a person and an organization converts to DataCite JSON today, and each
+  credit gives the real person or organization. The formats build on that conversion.
 - A sample or measurement whose dataset is private is private: every format address answers a
   stranger "not found".
 - The API counts each tab a reader opens against the reader's request limit. The page itself does
@@ -383,7 +384,6 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   and the Cite panel, the citation's own list of formats, the fact sheet's "For machines" section
   with its placeholder, the "REST API" button on person and organization pages, and one shared copy
   script. This feature adds the Metadata button beside them.
-- **The credited project's failing DataCite conversion** is fixed first, in #853.
 - **The publishing template's schema errors** are fixed by #852. This feature builds on whichever
   version of it is on `main` when it is built.
 - **Reading other formats in** stays with #176, and #245 stays open.
