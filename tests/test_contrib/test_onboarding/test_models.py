@@ -4,9 +4,11 @@ from datetime import timedelta
 
 import pytest
 from allauth.account.signals import user_signed_up
+from allauth.socialaccount.models import SocialAccount
 from django.utils import timezone
 
 from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.onboarding import models
 from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.steps import STEPS, Step
@@ -130,11 +132,32 @@ class TestOnboardingManagerStatusFor:
     def test_none_for_a_person_who_never_started(self):
         assert Onboarding.objects.status_for(PersonFactory()) is None
 
-    def test_none_for_a_person_who_confirmed(self, onboarding):
+    def test_none_for_a_person_who_confirmed_and_has_nothing_left(self, onboarding):
+        Identifying(onboarding.person).link_orcid(
+            SocialAccount.objects.create(
+                user=onboarding.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
         onboarding.completed = timezone.now()
+        onboarding.independent = True
         onboarding.save()
 
         assert Onboarding.objects.status_for(onboarding.person) is None
+
+    def test_a_person_who_confirmed_is_still_offered_what_they_have_not_added(
+        self, onboarding
+    ):
+        onboarding.mark("name")
+        onboarding.completed = timezone.now()
+        onboarding.save()
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert [part["url_name"] for part in status["parts"]] == [
+            "onboarding:identifiers",
+            "onboarding:affiliations",
+        ]
+        assert (status["done"], status["total"]) == (2, 4)
 
     def test_a_person_with_no_name_has_the_name_and_confirming_left(self, onboarding):
         status = Onboarding.objects.status_for(onboarding.person)
@@ -199,7 +222,13 @@ class TestOnboardingManagerStatusForWaitingClaims:
     def test_a_person_who_confirmed_still_has_the_waiting_claim_to_show(
         self, onboarding
     ):
+        Identifying(onboarding.person).link_orcid(
+            SocialAccount.objects.create(
+                user=onboarding.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
         onboarding.completed = timezone.now()
+        onboarding.independent = True
         onboarding.save()
         ProfileClaimFactory(claimant=onboarding.person)
 

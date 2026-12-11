@@ -6,6 +6,7 @@ create links. Wording, layout and the order of sections are never asserted.
 """
 
 import pytest
+from allauth.socialaccount.models import SocialAccount
 from bs4 import BeautifulSoup
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
@@ -14,6 +15,7 @@ from django.utils import timezone
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
@@ -361,7 +363,14 @@ class TestDashboardSettingUp:
     def test_a_person_who_confirmed_with_a_claim_waiting_sees_only_the_note(
         self, client
     ):
-        record = OnboardingFactory(done=["name"], completed=timezone.now())
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
         ProfileClaimFactory(claimant=record.person)
 
         page = page_of(client, record.person)
@@ -371,7 +380,14 @@ class TestDashboardSettingUp:
         assert panel.select_one("#in-review") is not None
 
     def test_the_panel_is_absent_when_nothing_is_left(self, client):
-        record = OnboardingFactory(done=["name"], completed=timezone.now())
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
 
         page = page_of(client, record.person)
 

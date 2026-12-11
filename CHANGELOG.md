@@ -45,6 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The home page's setting-up card, the setting-up steps' tab titles and navigation name, the
   Your identity page's wording and its sign-in links, and the organization search results on the
   manage-an-organization pages read as in the approved onboarding design.
+- After confirming a profile, the home page's setting-up card stays while there is no linked ORCID iD,
+  no organization and no answer that the person works independently, and no longer asks to confirm
+  again.
 - A record tab or listing gives a registered table its rows as a `TableQuerysetData`, not a
   queryset, so a table cannot call `select_related()` or `prefetch_related()` on `data` in its
   `__init__`: add the related records to the model's queryset instead, as

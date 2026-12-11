@@ -7,10 +7,12 @@ behind.
 """
 
 import pytest
+from allauth.socialaccount.models import SocialAccount
 from bs4 import BeautifulSoup
 from django.urls import reverse
 from django.utils import timezone
 
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.factories import OnboardingFactory, UserFactory
 from fairdm.views.generic import FairDMHomeView
 
@@ -189,7 +191,14 @@ class TestDashboardSettingUpPlace:
         assert body_children(client, UserFactory()) == ["ov-main", "ov-side"]
 
     def test_a_person_with_nothing_left_has_no_place_drawn(self, client):
-        record = OnboardingFactory(done=["name"], completed=timezone.now())
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
 
         assert flat(columns_of(client, record.person)["side"]) == [
             "organizations",

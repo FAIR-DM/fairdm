@@ -52,7 +52,7 @@ they have a name. Without a name only the name step opens.
 
 `OnboardingManager` (the model's `objects`): `start(person)` gets or creates the record,
 `is_held(user)` is the rule for who is held (D2), and `status_for(person)` returns `None` when the
-person never started or has confirmed, and otherwise the parts left (each with a label and the
+person never started or has confirmed with nothing left, and otherwise the parts left (each with a label and the
 URL name of its step), how many are done and how many there are. With this feature alone the parts
 are the name and confirming. The onboarding app is part of FairDM's own `INSTALLED_APPS`, so the
 core home view reads `status_for` without a guard.

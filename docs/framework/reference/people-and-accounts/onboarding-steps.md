@@ -61,7 +61,7 @@ The agreed order of all six steps is:
 |---|---|
 | `start(person)` | The person's record, created the first time |
 | `is_held(user)` | True for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step |
-| `status_for(person)` | None when the person never started or has confirmed. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label` and a `url_name`), `done` and `total`. The `identifiers` step is listed as "Link your ORCID iD" for as long as the person has no linked ORCID iD (`Identifying(person).orcid()` is None), whether the step was done or skipped, and is not listed once an iD is linked |
+| `status_for(person)` | None when the person never started, or has confirmed with nothing left and no claim waiting. Otherwise a dict of `parts` (each citable step not yet done or skipped, then confirming, each with a `label`, a `why` and a `url_name`), `done`, `total` and `waiting`. A person who has confirmed is not asked to confirm again: their parts are the ORCID iD while none is linked, where they work while they have no organization and have not said they work independently, and any step they skipped. The `identifiers` step is listed as "Link your ORCID iD" for as long as the person has no linked ORCID iD (`Identifying(person).orcid()` is None), whether the step was done or skipped, and is not listed once an iD is linked |
 
 ## Views and forms
 

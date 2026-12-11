@@ -128,3 +128,5 @@ form.ob-org-form .ob-quiet > .label { display: none; }
 
 /* A card's count or state badge sits 12 pixels after its title. */
 .ob-card-header div:has(> .card-title) { gap: .75rem; }
+/* The header ends in an empty item, which takes one more gap from a title that wraps, as the design's does. */
+.ob-card-header div:has(> .card-title)::after { content: ""; margin-left: auto; }

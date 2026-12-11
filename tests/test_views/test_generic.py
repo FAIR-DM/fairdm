@@ -1,6 +1,7 @@
 """Tests for the portal home page in ``fairdm/views/generic.py``."""
 
 import pytest
+from allauth.socialaccount.models import SocialAccount
 from django.contrib.auth.models import AnonymousUser
 from django.db import connection
 from django.test import RequestFactory
@@ -12,6 +13,7 @@ from demo.factories import RockSampleFactory, SoilSampleFactory, WaterSampleFact
 from demo.models import RockSample, SoilSample, WaterSample
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.identity.models import Identity
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.core.sample.models import Sample
@@ -661,8 +663,15 @@ class TestDashboard:
     def test_a_person_who_never_started_has_nothing_to_set_up(self):
         assert home_for(UserFactory()).get_setting_up() is None
 
-    def test_a_person_who_confirmed_has_nothing_to_set_up(self):
-        record = OnboardingFactory(done=["name"], completed=timezone.now())
+    def test_a_person_who_confirmed_with_nothing_left_has_nothing_to_set_up(self):
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
 
         assert home_for(record.person).get_setting_up() is None
 
