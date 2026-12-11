@@ -18,7 +18,7 @@
               <c-onboarding.claim-side label="{% trans 'Asked by' %}" name="{{ entry.claim.claimant.name }}" :side="entry.sides.claimant" emails />
               <c-onboarding.claim-side label="{% trans 'The profile' %}" name="{{ entry.claim.profile_name }}" :side="entry.sides.profile" :credited_under="entry.claim.profile.email">
                 {% if entry.sides.credits.rows or entry.sides.credits.hidden %}
-                  <c-onboarding.credit-list :credits="entry.sides.credits" plain />
+                  <c-onboarding.credit-list :credits="entry.sides.credits" plain small />
                 {% else %}
                   <p class="ob-small ob-muted">—</p>
                 {% endif %}
@@ -52,7 +52,7 @@
       </c-card.header>
       <c-card.body>
         {% if requests %}
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--ruled">
             {% for asked in requests %}
               <c-onboarding.person-row :person="asked.person" :avatar="False" name="{% blocktrans with person=asked.person.name organization=asked.organization.name %}{{ person }} → {{ organization }}{% endblocktrans %}">
                 <c-slot name="meta">
@@ -82,7 +82,7 @@
       </c-card.header>
       <c-card.body>
         {% if answers %}
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--ruled">
             {% for answer in answers %}
               <c-onboarding.person-row :person="answer.profile" :avatar="False" name="{% blocktrans with person=answer.profile.name answer=answer.get_answer_display|lower %}{{ person }}: {{ answer }}{% endblocktrans %}">
                 <c-slot name="meta">

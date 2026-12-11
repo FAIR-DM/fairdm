@@ -78,13 +78,15 @@
 .ob-rows > .list-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .75rem; padding: 0; border-radius: 0; }
 .ob-rows > .list-row::after { display: none; }
 .ob-rows > .list-row > .list-col-grow { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+/* The rows of the review page: a rule above each, half a rem of room above and below, and half a rem between them. */
+.ob-rows--ruled { gap: .5rem; }
+.ob-rows--ruled > .list-row { padding: .5rem 0; border-top: 1px solid var(--color-base-300); }
 .ob-row__name { font-weight: 600; overflow-wrap: anywhere; }
 .ob-row__meta { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 /* "Is this you?": each card is the contributor row, with how it matched beneath. The widget's empty name line is dropped, because the row names the profile. */
 .ob-candidate { display: flex; flex-direction: column; gap: .5rem; }
 .ob-candidate__badges { display: flex; flex-wrap: wrap; gap: .25rem; }
 fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
-.ob-claim-side { display: flex; flex-direction: column; }
 .ob-stack-sm { display: flex; flex-direction: column; gap: .5rem; }
 .ob-label { font-weight: 600; font-size: .95rem; }
 .ob-candidates [data-choice-row] > label { align-items: flex-start; padding: 1rem; }
