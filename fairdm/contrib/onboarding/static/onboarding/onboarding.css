@@ -13,7 +13,7 @@
 .ob-steps-narrow { display: flex; flex-direction: column; gap: .4rem; font-size: .9rem; }
 /* On a phone the cards give their width to the content, and the bar keeps only the logo and its button. */
 @media (max-width: 40rem) {
-  .card-body, .mvp-card-header { padding-inline: 1rem; }
+  .card-body, .mvpl-header { padding-inline: 1rem; }
 }
 @media (min-width: 48rem) {
   .ob-steps-wide { display: block; }
@@ -119,9 +119,6 @@ form.ob-org-form .ob-quiet > .label { display: none; }
 .ob-result__meta { font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); display: block; }
 /* An organization's mark: the first two letters of its name on a tile. */
 .ob-org-mark { width: 2.5rem; height: 2.5rem; border-radius: .5rem; background: var(--color-base-300); display: grid; place-items: center; flex: none; font-weight: 700; font-size: .9rem; }
-/* The pages of the Account Center and the organization pages keep a narrow column, centred; the widths are the column's width less the container's 50px of gutter. On a phone every page is 8px wider on each side. */
-.ob-page--identity, .ob-page--manage, .ob-page--people { width: 100%; margin-inline: auto; }
-.ob-page--identity { max-width: calc(42rem - 50px); }
-.ob-page--manage { max-width: calc(46rem - 50px); }
-.ob-page--people { max-width: calc(52rem - 50px); }
-@media (max-width: 40rem) { .ob-page { margin-inline: -.5rem; } .ob-page--identity, .ob-page--manage, .ob-page--people { width: auto; } }
+/* The organization pages keep to the width their content needs, from the left edge of the page. */
+.ob-page--manage { max-width: 46rem; }
+.ob-page--people { max-width: 52rem; }

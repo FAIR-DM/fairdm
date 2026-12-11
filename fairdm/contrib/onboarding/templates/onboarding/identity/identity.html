@@ -7,10 +7,18 @@
   work. Signing in and emails are changed on allauth's own pages.
 {% endcomment %}
 {% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
-{% block account.content %}
+{% comment %}
+  The page holds one column of cards, so it takes the narrow container, a step narrower
+  than the one the Account Center's other pages use.
+{% endcomment %}
+{% block app.main %}
+  <c-app.main>
+    <c-mvp.container width="narrow" class="py-4" only>
+      {% block content %}
+        {% block account.content %}
   <c-mvp.page>
     <c-mvp.page.title :title="page.title_args.title" :lead="page.title_args.lead" />
-    <div class="ob-page ob-page--identity flex flex-col gap-4">
+    <div class="ob-page flex flex-col gap-4">
       <c-onboarding.orcid-panel card />
 
       <c-card border id="sign-in">
@@ -87,4 +95,9 @@
       </c-card>
     </div>
   </c-mvp.page>
-{% endblock account.content %}
+        {% endblock account.content %}
+      {% endblock content %}
+    </c-mvp.container>
+    <c-mvp.messages :messages="messages" dismissible />
+  </c-app.main>
+{% endblock app.main %}
