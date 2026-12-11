@@ -12,8 +12,8 @@ from .steps import STEPS
 
 NAME_KEY = "name"
 IDENTIFIERS_KEY = "identifiers"
-IDENTIFIERS_LABEL = _("Link your ORCID iD")
 CONFIRM_LABEL = _("Confirm your profile")
+CONFIRM_WHY = _("Your profile goes live when you confirm it.")
 CONFIRM_URL_NAME = "onboarding:confirm"
 
 
@@ -60,30 +60,55 @@ class OnboardingManager(models.Manager):
             person: The person to describe.
 
         Returns:
-            None when the person never started or has confirmed. Otherwise a
-            dict with `parts` (the citable steps not yet done or skipped, then
-            confirming, each a dict of `label` and `url_name`), `done` and
-            `total`. The identifiers step is listed as linking an ORCID iD,
-            whether it was done or skipped, until the person has linked one.
+            None when the person never started, or has confirmed and has no claim
+            waiting. Otherwise a dict with `parts` (the citable steps not yet done or
+            skipped, then confirming, each a dict of `label`, `why` and `url_name`),
+            `done`, `total` and `waiting`, the profiles the person said are theirs that
+            a community manager has yet to check. The identifiers step is listed as
+            linking an ORCID iD, whether it was done or skipped, until the person has
+            linked one. A person who has confirmed has no parts.
         """
         record = self.filter(person=person).first()
-        if record is None or record.completed is not None:
+        if record is None:
             return None
+        waiting = ProfileClaim.objects.filter(
+            claimant=person, status=ProfileClaim.Status.PENDING
+        ).count()
+        total = sum(step.citable for step in STEPS) + 1
+        if record.completed is not None:
+            if not waiting:
+                return None
+            return {"parts": [], "done": total, "total": total, "waiting": waiting}
         linked = Identifying(person).orcid() is not None
         parts = []
         for step in STEPS:
             if not step.citable:
                 continue
-            if step.key == IDENTIFIERS_KEY:
-                if not linked:
-                    parts.append(
-                        {"label": IDENTIFIERS_LABEL, "url_name": step.url_name}
-                    )
-            elif step.key not in record.done or step.key in record.skipped:
-                parts.append({"label": step.label, "url_name": step.url_name})
-        total = sum(step.citable for step in STEPS) + 1
-        parts.append({"label": CONFIRM_LABEL, "url_name": CONFIRM_URL_NAME})
-        return {"parts": parts, "done": total - len(parts), "total": total}
+            if step.key == IDENTIFIERS_KEY and linked:
+                continue
+            if step.key == IDENTIFIERS_KEY or (
+                step.key not in record.done or step.key in record.skipped
+            ):
+                parts.append(
+                    {
+                        "label": step.task or step.label,
+                        "why": step.why,
+                        "url_name": step.url_name,
+                    }
+                )
+        parts.append(
+            {
+                "label": CONFIRM_LABEL,
+                "why": CONFIRM_WHY,
+                "url_name": CONFIRM_URL_NAME,
+            }
+        )
+        return {
+            "parts": parts,
+            "done": total - len(parts),
+            "total": total,
+            "waiting": waiting,
+        }
 
 
 class Onboarding(models.Model):

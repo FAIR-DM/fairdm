@@ -180,6 +180,40 @@ class TestOnboardingManagerStatusFor:
         assert (status["done"], status["total"]) == (1, 5)
 
 
+class TestOnboardingManagerStatusForWaitingClaims:
+    """A profile the person said is theirs, waiting for a community manager."""
+
+    def test_the_count_of_waiting_claims_comes_with_what_is_left(self, onboarding):
+        onboarding.mark("name")
+        ProfileClaimFactory(claimant=onboarding.person)
+        ProfileClaimFactory(
+            claimant=onboarding.person, status=ProfileClaim.Status.DECLINED
+        )
+        ProfileClaimFactory()
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert status["waiting"] == 1
+        assert (status["done"], status["total"]) == (1, 4)
+
+    def test_a_person_who_confirmed_still_has_the_waiting_claim_to_show(
+        self, onboarding
+    ):
+        onboarding.completed = timezone.now()
+        onboarding.save()
+        ProfileClaimFactory(claimant=onboarding.person)
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert status["parts"] == []
+        assert status["waiting"] == 1
+
+    def test_every_part_left_comes_with_the_reason_to_do_it(self, onboarding):
+        parts = Onboarding.objects.status_for(onboarding.person)["parts"]
+
+        assert all(part["why"] for part in parts)
+
+
 class TestOnboardingFactory:
     """The factory builds a started record for a named person."""
 

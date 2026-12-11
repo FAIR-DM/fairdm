@@ -21,6 +21,7 @@ from fairdm.factories import (
     OnboardingFactory,
     OrganizationFactory,
     PersonFactory,
+    ProfileClaimFactory,
     ProjectFactory,
     UserFactory,
 )
@@ -353,6 +354,28 @@ class TestDashboardSettingUp:
         assert "2 of 4 done" in [
             p.get_text(strip=True) for p in panels[0].find_all("p")
         ]
+
+    def test_a_waiting_claim_is_noted_apart_from_what_is_left(self, client):
+        record = OnboardingFactory(done=["name"])
+        ProfileClaimFactory(claimant=record.person)
+
+        page = page_of(client, record.person)
+
+        (panel,) = page.select('[data-card="setting_up"]')
+        assert panel.select_one("#setting-up") is not None
+        assert panel.select_one("#in-review") is not None
+
+    def test_a_person_who_confirmed_with_a_claim_waiting_sees_only_the_note(
+        self, client
+    ):
+        record = OnboardingFactory(done=["name"], completed=timezone.now())
+        ProfileClaimFactory(claimant=record.person)
+
+        page = page_of(client, record.person)
+
+        (panel,) = page.select('[data-card="setting_up"]')
+        assert panel.select_one("#setting-up") is None
+        assert panel.select_one("#in-review") is not None
 
     def test_the_panel_is_absent_when_nothing_is_left(self, client):
         record = OnboardingFactory(done=["name"], completed=timezone.now())

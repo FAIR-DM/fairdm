@@ -858,7 +858,7 @@ class ConfirmStepView(IdentityContext, StepView):
         if self.record.completed is None:
             self.record.completed = timezone.now()
             self.record.save(update_fields=["completed"])
-        messages.success(request, _("Thank you. Your profile is set up."))
+        messages.success(request, _("Your profile is live."))
         return redirect("home")
 
 
@@ -963,7 +963,7 @@ class FinishLaterView(LoginRequiredMixin, View):
                 request, _("Tell us your name first. Everything after it can wait.")
             )
             return redirect(STEPS[0].url_name)
-        messages.success(
+        messages.info(
             request,
             _(
                 "Your profile is saved as it is. "

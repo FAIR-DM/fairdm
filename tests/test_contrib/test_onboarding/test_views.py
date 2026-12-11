@@ -265,7 +265,7 @@ class TestFinishLater:
 
         assert response.status_code == 302
         assert response.url == reverse("home")
-        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["success"]
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["info"]
 
     def test_a_person_with_no_name_goes_back_to_the_name_step(self, client, nameless):
         response = client.post(reverse("onboarding:later"))
