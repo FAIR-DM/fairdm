@@ -258,7 +258,9 @@ pages are grouped by topic:
   topic under the same name in both. A topic that has one page of a type has no folder of that
   type, and the page sits in the type's toctree in the topic's place.
 - **Explanation is not grouped.** Its pages are listed in the order of the topics.
-- How-to guide titles leave off "How to", as the [writing style](writing-style.md) sets out.
+- Its pages are written to the [writing style](writing-style.md), which takes precedence over
+  the rules above for those pages. A page opens with a lead that makes its point, not with what
+  it covers, and a how-to guide's title leaves off "How to".
 
 ### Shared reference
 
