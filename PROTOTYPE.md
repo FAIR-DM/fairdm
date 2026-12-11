@@ -124,8 +124,6 @@ None. The registry is code. Formats are built from the records on each request.
   opening it in a new tab goes to the raw address.
 - **The viewer opens on the last format used, and on JSON the first time.** `#cite`, which other
   pages link to, opens it on the citation.
-- **The dividers between tab families are hidden on a phone**, where the tabs wrap onto two lines
-  and a divider would hang at a line's end.
 - **The citation's note** (why it points at this page, or at the dataset) shows under the
   description of the three citation formats.
 - **The viewer is built from the project's components** (see "The look"). Its own styles are only
@@ -149,6 +147,8 @@ None. The registry is code. Formats are built from the records on each request.
 - 2026-12-11. Sam: without a DOI, the identifier is the record's permalink.
 - 2026-12-11. Sam: tab order JSON, JSON-LD, DataCite JSON | DataCite XML | Citation, BibTeX, RIS,
   with a divider between each family.
+- 2026-12-11. Sam: the tabs never wrap. They stay on one row that scrolls sideways, with no scroll
+  bar, and the chosen tab is scrolled into view.
 - 2026-12-11. Sam: the viewer has one fixed height, so switching formats never resizes or moves it.
   The content scrolls inside.
 - 2026-12-11. Sam: the rebuild checks the DataCite output against DataCite's published schemas.
