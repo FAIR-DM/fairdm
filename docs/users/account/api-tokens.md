@@ -1,6 +1,6 @@
 # API tokens
 
-The API tokens screen lists the tokens you have made. A token lets a script or another tool use the portal's API as you, without your password. See [REST API](../../developers/reference/rest-api.md) for what a token can reach.
+The API tokens screen lists the tokens you have made. A token lets a script or another tool use the portal's API as you, without your password. See [REST API](../../framework/reference/rest-api.md) for what a token can reach.
 
 You reach it by selecting **Manage API tokens** on the [Account Center](account-centre.md), or by choosing **API tokens** in the **Account** group of the sidebar. The address is `account/tokens/`. You must be signed in, and the portal must let you hold tokens. When it does not, the screen answers with a refusal, and the **API tokens** card and sidebar entry do not appear. Opening the address while signed out sends you to the [Sign in](sign-in.md) screen.
 
@@ -8,7 +8,7 @@ The screen is headed **API tokens**, with the line **A token lets a script or an
 
 ## The Create token button
 
-Beside the heading is a **Create token** button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal's limit in place of `10`, **You hold 10 tokens, the most this site allows. Revoke one before you create another.** The limit is a portal setting. See [Settings](../../developers/reference/settings-and-deployment/settings.md).
+Beside the heading is a **Create token** button. It opens the create screen, described below. The button is left out when you already hold as many tokens as the portal allows. A notice then reads, with the portal's limit in place of `10`, **You hold 10 tokens, the most this site allows. Revoke one before you create another.** The limit is a portal setting. See [Settings](../../framework/reference/settings-and-deployment/settings.md).
 
 ## The new token
 

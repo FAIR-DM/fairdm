@@ -39,7 +39,7 @@ Blank lines are dropped, and an entry typed twice is kept once. A line that is n
 
 The form changes nothing else about you. Your email address, password and connected sign-ins are in the [Account Center](account-centre.md). Your ORCID iD is added by signing in with ORCID. Your affiliations and portal roles are set by the people who run the portal.
 
-A portal can add fields to the form or take some away. See [How to customise the profile form](../../developers/how-to/people-and-accounts/customise-the-profile-form.md).
+A portal can add fields to the form or take some away. See [How to customise the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md).
 
 ## The buttons
 

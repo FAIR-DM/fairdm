@@ -2,7 +2,7 @@
 
 DJANGO_ENV=development python manage.py seed_review_requests
 
-See documentation: [Review requests](docs/developers/reference/people-and-accounts/review-requests.md).
+See documentation: [Review requests](docs/framework/reference/people-and-accounts/review-requests.md).
 """
 
 from django.apps import apps

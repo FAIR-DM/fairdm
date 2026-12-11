@@ -1,6 +1,6 @@
 # Legal agreements
 
-This page explains which people a FairDM portal asks to agree to a legal document, which people it lets through, and why the check works the way it does. It covers the rules that decide who is held up. It does not cover how to write and publish a document or link to one, which are tasks in [How to write and publish a legal document](../how-to/write-and-publish-a-legal-document.md) and [How to link to a legal document](../../developers/how-to/people-and-accounts/link-to-a-legal-document.md), and it does not list the settings, which are in [Settings](../../developers/reference/settings-and-deployment/settings.md).
+This page explains which people a FairDM portal asks to agree to a legal document, which people it lets through, and why the check works the way it does. It covers the rules that decide who is held up. It does not cover how to write and publish a document or link to one, which are tasks in [How to write and publish a legal document](../how-to/write-and-publish-a-legal-document.md) and [How to link to a legal document](../../portal-developers/how-to/look-and-content/link-to-a-legal-document.md), and it does not list the settings, which are in [Settings](../../framework/reference/settings-and-deployment/settings.md).
 
 A portal's privacy policy, terms of use and impressum are kept in the database as documents, not written into templates. FairDM installs the django-mvp-compliance package for this. FairDM ships no documents, so until your portal publishes one nobody is asked anything. What a document says is your portal's own business, and installing the package does not make a portal compliant with anything.
 
@@ -60,5 +60,5 @@ The portal keeps a record of who agreed to which version, and when. A signed-in 
 
 ## Where to go next
 
-- [Legal documents](../../developers/reference/people-and-accounts/legal-documents.md) lists the pages and permissions.
-- [How to configure the agreement check](../../developers/how-to/people-and-accounts/configure-the-agreement-check.md) describes the settings you change to adjust it.
+- [Legal documents](../../framework/reference/people-and-accounts/legal-documents.md) lists the pages and permissions.
+- [How to configure the agreement check](../../framework/how-to/people-and-accounts/configure-the-agreement-check.md) describes the settings you change to adjust it.

@@ -19,7 +19,7 @@ You need the right to add people. None of the four [portal roles](../reference/p
 
 The person appears in the **Users** list with the account state **Invited**.
 
-With the portal's default settings a person has to confirm their email address before they can sign in, and confirming it changes the state to **Claimed**. To skip that for someone you have already verified, tick **Verified** on a row of the **Email addresses** section of their page, with the address and **Primary** set, and save. The setting behind the default is `ACCOUNT_EMAIL_VERIFICATION`, described on the [settings reference](../../developers/reference/settings-and-deployment/settings.md).
+With the portal's default settings a person has to confirm their email address before they can sign in, and confirming it changes the state to **Claimed**. To skip that for someone you have already verified, tick **Verified** on a row of the **Email addresses** section of their page, with the address and **Primary** set, and save. The setting behind the default is `ACCOUNT_EMAIL_VERIFICATION`, described on the [settings reference](../../framework/reference/settings-and-deployment/settings.md).
 
 The new account holds no portal role and is not credited on any record. It sees what any signed-in person sees. To give it a role, follow [How to assign a portal role](assign-a-portal-role.md). To let it into a private record, follow [How to let a colleague into a private record](../../users/contributors/let-a-colleague-into-a-private-record.md).
 

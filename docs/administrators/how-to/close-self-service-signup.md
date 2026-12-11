@@ -16,7 +16,7 @@ You need to be able to edit the portal's settings module, or to ask whoever depl
 
 2. Restart the portal so it reads the setting.
 
-The default is `False`. The setting is described on the [settings reference](../../developers/reference/settings-and-deployment/settings.md).
+The default is `False`. The setting is described on the [settings reference](../../framework/reference/settings-and-deployment/settings.md).
 
 With the setting on, the signup page does not create an account. A signup that reaches the portal with an email address already verified in the same session is still accepted.
 

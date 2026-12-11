@@ -1,6 +1,6 @@
 # Record access
 
-This page explains how a FairDM portal decides who may see and change a project, dataset, sample or measurement, and what the three refusals (a 404, a request to sign in, a 403) tell you. It covers the reasoning and the order in which the questions are asked. It does not tell you how to give someone access, which is a task covered in [How to let a colleague into a private record](../contributors/let-a-colleague-into-a-private-record.md), and it does not list the code that answers each question, which is in [Contribution levels and record access](../../developers/reference/roles-and-permissions/contribution-levels-and-record-access.md).
+This page explains how a FairDM portal decides who may see and change a project, dataset, sample or measurement, and what the three refusals (a 404, a request to sign in, a 403) tell you. It covers the reasoning and the order in which the questions are asked. It does not tell you how to give someone access, which is a task covered in [How to let a colleague into a private record](../contributors/let-a-colleague-into-a-private-record.md), and it does not list the code that answers each question, which is in [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Four separate questions
 
@@ -106,7 +106,7 @@ The editing pages ask the questions in a fixed order on every request, so a save
 
 On a public record, the same order produces a sign-in request or a 403 for a page you cannot use, because the record's existence is no secret.
 
-The REST API follows the same reasoning. A request for a private record you cannot see is answered 404, and a request to change a public record you may see but not change is answered 403. Reading is open to anyone for public data, and every write needs a signed-in caller. Where one record refers to another you may not see, the reference is `null` rather than naming it. The status codes are listed in the [REST API reference](../../developers/reference/rest-api.md).
+The REST API follows the same reasoning. A request for a private record you cannot see is answered 404, and a request to change a public record you may see but not change is answered 403. Reading is open to anyone for public data, and every write needs a signed-in caller. Where one record refers to another you may not see, the reference is `null` rather than naming it. The status codes are listed in the [REST API reference](../../framework/reference/rest-api.md).
 
 ## Listings never depend on who is looking
 

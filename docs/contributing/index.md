@@ -4,7 +4,7 @@
 
 ```{important}
 **Framework contributors vs portal users**: This guide is for people who want to contribute to the FairDM framework codebase, documentation, or examples. If you're looking to:
-- **Build a portal** for your research community → see the [Developer Guide](../developers/index.md)
+- **Build a portal** for your research community → see the [Developer Guide](../portal-developers/index.md)
 - **Add data** to an existing portal → see the [User Guide](../users/index.md) for portal users
 ```
 

@@ -1,6 +1,6 @@
 # API documentation
 
-The API documentation screen lists every address the portal's API serves, with its fields and filters, and lets you send a request and read the answer. Use it to find out what your portal offers before you write a script. The facts behind each address are on the [REST API reference](../../developers/reference/rest-api.md).
+The API documentation screen lists every address the portal's API serves, with its fields and filters, and lets you send a request and read the answer. Use it to find out what your portal offers before you write a script. The facts behind each address are on the [REST API reference](../../framework/reference/rest-api.md).
 
 ## How to reach it
 

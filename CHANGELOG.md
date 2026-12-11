@@ -16,11 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `fairdm.E702`. Backups go to the media bucket under `backups/`, or to `BACKUP_S3_BUCKET_NAME`
   when it is set. A portal that kept its files on a volume copies them into the bucket and sets the
   `S3_*` variables; the database does not change. See
-  [How to move a portal's files and backups to S3](docs/developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
+  [How to move a portal's files and backups to S3](docs/portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
   A portal that needs other storage assigns `STORAGES` in its own settings. `fairdm.W700` now only
   reports a portal whose own settings keep production backups on the local disk. Development keeps
   media and backups on the local disk. See
-  [How to deploy a portal in a container](docs/developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
+  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
   and [ADR 0053](docs/adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.md).
 - **FairDM requires django-mvp 0.48, django-mvp-tables 0.2, django-mvp-accounts 0.6, django-mvp-charts 0.3.7, django-mvp-community 0.1.10, django-mvp-compliance 0.6.5 and django-literature 0.4.4.** Update them together. django-mvp-accounts 0.6 keeps the `api` extra.
 - **The Samples and Measurements tables fill the page under the app header.** The record tabs of a dataset, project, person and organization, and the portal's sample and measurement listings, draw the table edge to edge on a white ground, with no card around it. A template of your own that extends `collections/listing.html` or `record_lists/records.html` overrides the blocks of `table_view_fill.html`.
@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A generated filter set has no `name` filter.** The search already covers the name, so a registration that listed `name` among its filter fields gets one search box and not a second text box.
 - **The tables pin the dataset column and show coordinates to five decimal places.** The dataset icon and the name stay in view while a wide table scrolls sideways. Latitude and longitude read like `41.90000`. The files the export menu writes keep the stored values.
 - **A table view's filter fields have ids that start `id_filter_`.** A stylesheet or script that selects a filter field by its `id_<name>` id selects `id_filter_<name>` now.
-- **A template that extends `table_view.html` overrides different blocks.** `page.summary`, `page.side`, `page.panel`, `page.actions`, `page.footer`, `page.controls`, `page.filters`, `page.refinements`, `page.header`, `page.eyebrow`, `page.heading`, `page.lead`, `page.info` and `page.content-wrapper` are gone, and `page.title` is empty. Override `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` or `page.table_container`. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>`, and buttons before Filters go in the `actions` slot of `<c-mvp-tables.table.toolbar>`. `<c-mvp-tables.toolbar>` is removed. See [Base views](docs/developers/reference/record-pages/base-views.md).
+- **A template that extends `table_view.html` overrides different blocks.** `page.summary`, `page.side`, `page.panel`, `page.actions`, `page.footer`, `page.controls`, `page.filters`, `page.refinements`, `page.header`, `page.eyebrow`, `page.heading`, `page.lead`, `page.info` and `page.content-wrapper` are gone, and `page.title` is empty. Override `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` or `page.table_container`. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>`, and buttons before Filters go in the `actions` slot of `<c-mvp-tables.table.toolbar>`. `<c-mvp-tables.toolbar>` is removed. See [Base views](docs/framework/reference/record-pages/base-views.md).
 - **A table view takes `table_fit` and `table_filters_as`, and `template_name = "table_view_fill.html"` draws the table straight on the page.** `FairDMTableView` no longer needs a template of its own, since the default page draws the table.
 - **A card header takes its badges in its default slot and its end-aligned content in `end`.** In a portal's own templates, `<c-slot name="badges">` on `<c-card.header>` and `<c-modal.header>` is removed (put its content directly inside the header) and `<c-slot name="actions">` becomes `<c-slot name="end">`. A link card takes `href` and `label` on `<c-card>` and no longer takes `href` on its header. The `mvp-card-*`, `mvp-modal-*` and `mvp-box-layout` classes are removed.
 - **django-mvp no longer draws a dock, so FairDM draws its own.** `MobileFooterMenu`, `DockMenu`, the `"dock"` renderer, `layout.dock` and `<c-mvp.dock.item>` are removed from django-mvp. FairDM's `base.html` fills `{% block app.dock %}` with `<c-app.dock />`, and the dock's items are `<c-app.dock-item>`, which takes the same `section`, `active`, `current-icon` and `toggle` attributes `<c-mvp.dock.item>` took. A portal that overrides `cotton/app/dock.html` should use it, or daisy-cotton's `<c-dock.item>`. `layout.navbar.mobile.sidebar_toggle` is `False`, because the dock carries the sidebar's button.
@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`S3_ENDPOINT_URL` points file storage at an S3-compatible provider other than AWS.** It sets
   `AWS_S3_ENDPOINT_URL`, so a hosted provider or a store such as SeaweedFS run beside the portal
-  holds the media and the backups. See [Settings](docs/developers/reference/settings-and-deployment/settings.md#s3_endpoint_url).
+  holds the media and the backups. See [Settings](docs/framework/reference/settings-and-deployment/settings.md#s3_endpoint_url).
 
 ### Fixed
 
@@ -79,37 +79,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **The review page keeps a readable width, and its answers part reads as designed.** The three parts stop at 56rem on a wide screen through the new `ob-stack--page` class. An answer's buttons read **Withhold their name**, **Keep as it is** and **Dealt with**, its answer in lower case, the day as `2 Dec` and the reason as **Didn't take part**, **Took part, wants no name shown** or **Something else**. See [Review requests](docs/users/community/review-requests.md).
-- **`seed_review_requests` seeds every state of the review page, and a users' guide page explains it.** In development it gives `community-manager.user@example.com` a claim by name where the claimant has a verified address at the domain of an organization the profile is credited at, one where the claimant has none, a request to manage an organization nobody manages, and two answers to an invitation, one asking not to be listed and one saying it isn't them. Running it twice leaves the same data. [Reviewing requests as a community manager](docs/users/community/review-requests.md) describes the page and each button. The setup steps reference now says a claim is decided on the review page and not in the administration. See [Review requests](docs/developers/reference/people-and-accounts/review-requests.md) and [Management commands](docs/developers/reference/settings-and-deployment/management-commands.md).
-- **A person's name and personal details can be withheld and restored.** `Withholding(person).withhold(by)` moves the name, first and last names, other names, biography, links, image reference, synced registry data and personal identifiers into a new `WithheldProfile` and leaves the profile with the placeholder "Name withheld" (`WITHHELD_NAME`), so every page, list, search, citation, citation download, API response and metadata export names the person that way while the credits stay. `restore()` puts the details back, and refuses, changing nothing, when an identifier's value is now held by another profile. Withholding is refused for a profile somebody can sign in to and for one already withheld. `join_profile` and `merge_persons` refuse a withheld profile with a `ClaimingError`, `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, and the ORCID and ROR sync reads the contributor again under a lock and saves nothing when its identifier is gone. It adds a migration, `contributors.0032_withheldprofile`, and a read-only admin that never shows the details. See [Contributor models](docs/developers/reference/people-and-accounts/contributor-models.md) and [Profile claiming](docs/developers/reference/people-and-accounts/profile-claiming.md).
-- **A community manager withholds a name, keeps a profile or deals with an answer on the review page.** Each invitation answer nobody has reviewed shows the profile, what the person answered, who credited them, when, why they objected and what they wrote. An objection offers **Withhold their name**, which withholds the profile's name and details, and **Keep as it is**, which changes nothing. An answer "this isn't me" offers **Dealt with**, which changes nothing. Each records who reviewed the answer and takes it off the list, and an answer reviewed in the meantime shows that it is decided and changes nothing. A profile somebody can sign in to cannot have its name withheld. `Reviewing.withhold`, `keep` and `deal_with` are the new methods. See [Review requests](docs/developers/reference/people-and-accounts/review-requests.md).
-- **`Reviewing.decide_request` decides a request to manage an organization that goes to the community.** `Reviewing(by).decide_request(request, approve)` makes the person the owner of an organization with no owner and an administrator of one with an owner, or declines the request with no reason, and records who decided and when. A request that goes to the organization's managers, or one already decided, raises `ReviewRefused` and changes nothing. `Managing.approve_request` and `decline_request` take a `decider` that defaults to the managers, and `Managing.awaits_managers` is now `Managing.awaits(request, decider)`. See [Review requests](docs/developers/reference/people-and-accounts/review-requests.md) and [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **A community manager approves or declines a request to manage an organization on the review page.** Each request that goes to the community shows the person, the organization, their position, their note and that they have no email at the organization's domains. **Approve** makes the person the organization's owner when it has none and an administrator when it has one, and **Decline** grants nothing and takes no reason. A request decided in the meantime shows that it is decided and changes nothing. See [Review requests](docs/developers/reference/people-and-accounts/review-requests.md).
-- **A community manager joins or declines a profile claim on the review page.** Each waiting claim shows the claimant and the profile side by side with their ORCID iDs, organizations and emails, the profile's public credits, the claimant's comment and a success alert for every verified email the claimant has at an organization the profile is credited at. **Join the profiles** joins the profile to the claimant, and **Decline** reveals a reason that is emailed to the claimant. A claim decided in the meantime shows that it is already decided and changes nothing. `DeclineForm` is the new form, and `c-onboarding.claim-side` and `c-onboarding.evidence-alert` the new components. See [Review requests](docs/developers/reference/people-and-accounts/review-requests.md).
+- **`seed_review_requests` seeds every state of the review page, and a users' guide page explains it.** In development it gives `community-manager.user@example.com` a claim by name where the claimant has a verified address at the domain of an organization the profile is credited at, one where the claimant has none, a request to manage an organization nobody manages, and two answers to an invitation, one asking not to be listed and one saying it isn't them. Running it twice leaves the same data. [Reviewing requests as a community manager](docs/users/community/review-requests.md) describes the page and each button. The setup steps reference now says a claim is decided on the review page and not in the administration. See [Review requests](docs/framework/reference/people-and-accounts/review-requests.md) and [Management commands](docs/framework/reference/settings-and-deployment/management-commands.md).
+- **A person's name and personal details can be withheld and restored.** `Withholding(person).withhold(by)` moves the name, first and last names, other names, biography, links, image reference, synced registry data and personal identifiers into a new `WithheldProfile` and leaves the profile with the placeholder "Name withheld" (`WITHHELD_NAME`), so every page, list, search, citation, citation download, API response and metadata export names the person that way while the credits stay. `restore()` puts the details back, and refuses, changing nothing, when an identifier's value is now held by another profile. Withholding is refused for a profile somebody can sign in to and for one already withheld. `join_profile` and `merge_persons` refuse a withheld profile with a `ClaimingError`, `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, and the ORCID and ROR sync reads the contributor again under a lock and saves nothing when its identifier is gone. It adds a migration, `contributors.0032_withheldprofile`, and a read-only admin that never shows the details. See [Contributor models](docs/framework/reference/people-and-accounts/contributor-models.md) and [Profile claiming](docs/framework/reference/people-and-accounts/profile-claiming.md).
+- **A community manager withholds a name, keeps a profile or deals with an answer on the review page.** Each invitation answer nobody has reviewed shows the profile, what the person answered, who credited them, when, why they objected and what they wrote. An objection offers **Withhold their name**, which withholds the profile's name and details, and **Keep as it is**, which changes nothing. An answer "this isn't me" offers **Dealt with**, which changes nothing. Each records who reviewed the answer and takes it off the list, and an answer reviewed in the meantime shows that it is decided and changes nothing. A profile somebody can sign in to cannot have its name withheld. `Reviewing.withhold`, `keep` and `deal_with` are the new methods. See [Review requests](docs/framework/reference/people-and-accounts/review-requests.md).
+- **`Reviewing.decide_request` decides a request to manage an organization that goes to the community.** `Reviewing(by).decide_request(request, approve)` makes the person the owner of an organization with no owner and an administrator of one with an owner, or declines the request with no reason, and records who decided and when. A request that goes to the organization's managers, or one already decided, raises `ReviewRefused` and changes nothing. `Managing.approve_request` and `decline_request` take a `decider` that defaults to the managers, and `Managing.awaits_managers` is now `Managing.awaits(request, decider)`. See [Review requests](docs/framework/reference/people-and-accounts/review-requests.md) and [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **A community manager approves or declines a request to manage an organization on the review page.** Each request that goes to the community shows the person, the organization, their position, their note and that they have no email at the organization's domains. **Approve** makes the person the organization's owner when it has none and an administrator when it has one, and **Decline** grants nothing and takes no reason. A request decided in the meantime shows that it is decided and changes nothing. See [Review requests](docs/framework/reference/people-and-accounts/review-requests.md).
+- **A community manager joins or declines a profile claim on the review page.** Each waiting claim shows the claimant and the profile side by side with their ORCID iDs, organizations and emails, the profile's public credits, the claimant's comment and a success alert for every verified email the claimant has at an organization the profile is credited at. **Join the profiles** joins the profile to the claimant, and **Decline** reveals a reason that is emailed to the claimant. A claim decided in the meantime shows that it is already decided and changes nothing. `DeclineForm` is the new form, and `c-onboarding.claim-side` and `c-onboarding.evidence-alert` the new components. See [Review requests](docs/framework/reference/people-and-accounts/review-requests.md).
 - **`Reviewing` decides a profile claim.** `Reviewing(by).claim_sides(claim)` gives what a community manager weighs: each side's ORCID iD, organizations and verified emails, the profile's credits as `credits_of` lists them, and the evidence, a verified email of the claimant at the domain of every organization the profile is affiliated with or credited at. `approve_claim(claim)` joins the profile to the claimant through `join_profile` and approves the claim with who decided and when, and `decline_claim(claim, reason)` declines it and leaves the profile as it is. Both email the claimant when the decision commits, naming the reason of a decline when one was given, and a mail failure is logged and leaves the decision standing. A claim already decided, or a profile that is gone, claimed or has signed in since, raises `ReviewRefused` with a sentence to show, and the claim stays as it was. `join_profile` now refuses an unclaimed profile that has signed in, with the same message as a claimed one.
-- **A community manager opens one page of what waits for them.** **Requests to review** in the Community menu (`onboarding:review-requests`, at `review/requests/`) is shown to active Community Managers only and lists, each with a count, the profile claims that match by name only, the requests to manage an organization that go to the community, and the invitation answers "this isn't me" and "don't list me" nobody has reviewed. A visitor is sent to sign in, and anyone else gets a 403, a superuser in no group included. `ProfileClaim.objects.waiting()`, `Invitation.objects.waiting()` and `OrganizationRequest.objects.waiting_for(decider)` return what waits, oldest first, and `ProfileClaimFactory` and `InvitationFactory` build test rows. See [Profile claiming](docs/developers/reference/people-and-accounts/profile-claiming.md) and [Factories](docs/developers/reference/development-and-testing/factories.md).
-- **`seed_organization_management` seeds every state of managing an organization.** In development it gives `regular.user` an organization they own, with a person waiting to be listed, a person waiting to manage it, an administrator, a member and a group, an organization they can take control of by their verified email at its domain, one that sends a request to its managers, one that sends it to a community manager, and a waiting and a declined request of their own. Its people have a name and a claimed account, so the people page shows their names and offers **Make a manager**. Running it twice leaves the same data. The glossary defines **manager**. See [Management commands](docs/developers/reference/settings-and-deployment/management-commands.md).
-- **The search for an organization to manage is empty until a name is typed.** The results list the portal's organizations under **Already in the portal**, each with its place, kind, what it is part of, its other names and whether it has managers, then the registry's. `c-onboarding.affiliation-search` takes `label`, `placeholder` and `organizations`, and the new `c-onboarding.organization-results` draws the results. See [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **A person adds an organization that neither the portal nor the registry holds.** **Add an organisation** (`onboarding:organization-new`, at `manage/organizations/new/`) opens from the picker's **Add “name” to the portal** link with the searched name filled in. It takes a name, a kind, a city, a website, a description and a parent chosen with the picker from the portal or the registry. The person becomes the owner and lands on the new organization's people page, and a registry parent is added in the same transaction. `NewOrganizationForm` and `NewOrganizationView` are the new parts. See [Organizations](docs/users/community/organizations.md) and [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **A person takes control of an organization's page from the Community menu.** **Manage an organisation** (`onboarding:organization-manage`) lists the organizations a person owns or administers with how many people and requests wait for them, and their own requests with where each stands. Its picker, `OrganizationPicker`, finds an organization in the portal or the Research Organization Registry, and `OrganizationPickView` adds a registry organization once and leads on to `TakeControlView`, which follows `Managing.route_for`: an email at the organization's domain makes the person its owner, otherwise the request goes to its managers or to a community manager, and a person has one request waiting at a time. An organization's people page lists the groups within it. See [Organizations](docs/users/community/organizations.md) and [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **An organization's managers decide who is listed and who manages it on its people page.** `OrganizationPeopleView` at `manage/organizations/<uuid>/people/` (`onboarding:organization-people`) lists the people waiting, the managers and the members, and every button goes through `Managing`. The page is open to the organization's owner and administrators and to community managers, and the owner alone is offered the hand-over. The organization page's Manage menu links to it as **Manage members**. See [Managing](docs/developers/reference/people-and-accounts/managing.md) and [Organizations](docs/users/community/organizations.md).
-- **Who manages an organization is decided in one place, `Managing`.** `Managing(organization, by).route_for(person)` says whether a person already manages it, whether its managers decide, whether their verified address at its domain makes them the owner, or whether the community decides. `take_control` makes the person the owner on the domain route, raising an existing affiliation of any type or state, and otherwise records a waiting request that changes no affiliation. A person who manages the organization, or who has a request waiting for it, gets a `ManagingRefused`. `people_waiting()` lists the pending affiliations and the waiting requests that go to the managers, oldest first. See [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **`Managing` looks after an organization's people.** `list_as_member` and `decline` decide a waiting person, `approve_request` and `decline_request` decide a request to manage it (the person becomes the owner when there is none and an administrator otherwise, an existing affiliation being raised), `make_manager` makes a member who can sign in an administrator, `make_member` makes an administrator a member, `remove` deletes a member's affiliation and `hand_over` makes an administrator the owner while the owner stays an administrator. Each refuses a row of another organization, the acting person's own row and the owner's row, and says why in a `ManagingRefused`. See [Managing](docs/developers/reference/people-and-accounts/managing.md).
-- **A person's request to manage an organization is kept as an `OrganizationRequest`.** It records the person, the organization, the evidence they give (an email address at the organization or their word), who decides it (the organization's managers, the community or the owner of the email domain), the person's position and note, and later who decided it, when and why. A person has at most one waiting request for an organization. It adds a migration, `contributors.0031_organizationrequest`. `Affiliating.confirmed_email_at` returns the verified address a person holds at an organization, and `Affiliating.create_organization` takes a parent, a website and a description. See [Contributor models](docs/developers/reference/people-and-accounts/contributor-models.md), [Affiliating](docs/developers/reference/people-and-accounts/affiliating.md) and [Factories](docs/developers/reference/development-and-testing/factories.md).
-- **The steps a person goes through to set up their profile are declared in `STEPS`.** A new app, `fairdm.contrib.onboarding`, holds one `Onboarding` record per person who has started setting up, with the steps done and skipped and when they confirmed, and `STEPS`, a tuple of `Step` in the agreed order of six: your name, where you work, personal identifiers, "Is this you?", about you and confirm. A feature that delivers one of the steps adds its `Step` to the tuple at its place. `"fairdm.contrib.onboarding"` is now in `INSTALLED_APPS`, so a project that sets its own `INSTALLED_APPS` must add it. See [Onboarding steps](docs/developers/reference/people-and-accounts/onboarding-steps.md).
+- **A community manager opens one page of what waits for them.** **Requests to review** in the Community menu (`onboarding:review-requests`, at `review/requests/`) is shown to active Community Managers only and lists, each with a count, the profile claims that match by name only, the requests to manage an organization that go to the community, and the invitation answers "this isn't me" and "don't list me" nobody has reviewed. A visitor is sent to sign in, and anyone else gets a 403, a superuser in no group included. `ProfileClaim.objects.waiting()`, `Invitation.objects.waiting()` and `OrganizationRequest.objects.waiting_for(decider)` return what waits, oldest first, and `ProfileClaimFactory` and `InvitationFactory` build test rows. See [Profile claiming](docs/framework/reference/people-and-accounts/profile-claiming.md) and [Factories](docs/framework/reference/development-and-testing/factories.md).
+- **`seed_organization_management` seeds every state of managing an organization.** In development it gives `regular.user` an organization they own, with a person waiting to be listed, a person waiting to manage it, an administrator, a member and a group, an organization they can take control of by their verified email at its domain, one that sends a request to its managers, one that sends it to a community manager, and a waiting and a declined request of their own. Its people have a name and a claimed account, so the people page shows their names and offers **Make a manager**. Running it twice leaves the same data. The glossary defines **manager**. See [Management commands](docs/framework/reference/settings-and-deployment/management-commands.md).
+- **The search for an organization to manage is empty until a name is typed.** The results list the portal's organizations under **Already in the portal**, each with its place, kind, what it is part of, its other names and whether it has managers, then the registry's. `c-onboarding.affiliation-search` takes `label`, `placeholder` and `organizations`, and the new `c-onboarding.organization-results` draws the results. See [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **A person adds an organization that neither the portal nor the registry holds.** **Add an organisation** (`onboarding:organization-new`, at `manage/organizations/new/`) opens from the picker's **Add “name” to the portal** link with the searched name filled in. It takes a name, a kind, a city, a website, a description and a parent chosen with the picker from the portal or the registry. The person becomes the owner and lands on the new organization's people page, and a registry parent is added in the same transaction. `NewOrganizationForm` and `NewOrganizationView` are the new parts. See [Organizations](docs/users/community/organizations.md) and [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **A person takes control of an organization's page from the Community menu.** **Manage an organisation** (`onboarding:organization-manage`) lists the organizations a person owns or administers with how many people and requests wait for them, and their own requests with where each stands. Its picker, `OrganizationPicker`, finds an organization in the portal or the Research Organization Registry, and `OrganizationPickView` adds a registry organization once and leads on to `TakeControlView`, which follows `Managing.route_for`: an email at the organization's domain makes the person its owner, otherwise the request goes to its managers or to a community manager, and a person has one request waiting at a time. An organization's people page lists the groups within it. See [Organizations](docs/users/community/organizations.md) and [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **An organization's managers decide who is listed and who manages it on its people page.** `OrganizationPeopleView` at `manage/organizations/<uuid>/people/` (`onboarding:organization-people`) lists the people waiting, the managers and the members, and every button goes through `Managing`. The page is open to the organization's owner and administrators and to community managers, and the owner alone is offered the hand-over. The organization page's Manage menu links to it as **Manage members**. See [Managing](docs/framework/reference/people-and-accounts/managing.md) and [Organizations](docs/users/community/organizations.md).
+- **Who manages an organization is decided in one place, `Managing`.** `Managing(organization, by).route_for(person)` says whether a person already manages it, whether its managers decide, whether their verified address at its domain makes them the owner, or whether the community decides. `take_control` makes the person the owner on the domain route, raising an existing affiliation of any type or state, and otherwise records a waiting request that changes no affiliation. A person who manages the organization, or who has a request waiting for it, gets a `ManagingRefused`. `people_waiting()` lists the pending affiliations and the waiting requests that go to the managers, oldest first. See [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **`Managing` looks after an organization's people.** `list_as_member` and `decline` decide a waiting person, `approve_request` and `decline_request` decide a request to manage it (the person becomes the owner when there is none and an administrator otherwise, an existing affiliation being raised), `make_manager` makes a member who can sign in an administrator, `make_member` makes an administrator a member, `remove` deletes a member's affiliation and `hand_over` makes an administrator the owner while the owner stays an administrator. Each refuses a row of another organization, the acting person's own row and the owner's row, and says why in a `ManagingRefused`. See [Managing](docs/framework/reference/people-and-accounts/managing.md).
+- **A person's request to manage an organization is kept as an `OrganizationRequest`.** It records the person, the organization, the evidence they give (an email address at the organization or their word), who decides it (the organization's managers, the community or the owner of the email domain), the person's position and note, and later who decided it, when and why. A person has at most one waiting request for an organization. It adds a migration, `contributors.0031_organizationrequest`. `Affiliating.confirmed_email_at` returns the verified address a person holds at an organization, and `Affiliating.create_organization` takes a parent, a website and a description. See [Contributor models](docs/framework/reference/people-and-accounts/contributor-models.md), [Affiliating](docs/framework/reference/people-and-accounts/affiliating.md) and [Factories](docs/framework/reference/development-and-testing/factories.md).
+- **The steps a person goes through to set up their profile are declared in `STEPS`.** A new app, `fairdm.contrib.onboarding`, holds one `Onboarding` record per person who has started setting up, with the steps done and skipped and when they confirmed, and `STEPS`, a tuple of `Step` in the agreed order of six: your name, where you work, personal identifiers, "Is this you?", about you and confirm. A feature that delivers one of the steps adds its `Step` to the tuple at its place. `"fairdm.contrib.onboarding"` is now in `INSTALLED_APPS`, so a project that sets its own `INSTALLED_APPS` must add it. See [Onboarding steps](docs/framework/reference/people-and-accounts/onboarding-steps.md).
 - **A person sets up their name in the first of the profile steps.** `/welcome/name/` takes given names, a family name (or a single name), the name other people see, and the other names the person has published under. `/welcome/` sends a person to the first step they have not done, `Finish later` returns to the home page once there is a name, and every step is shown in a full-screen frame with the run of steps. See [How to set up your profile](docs/users/set-up-your-profile.md).
-- **A person says where they work in the second of the profile steps.** `/welcome/where-you-work/` lists the organizations from the person's ORCID record, the portal and ROR as they type, or adds one by name, with a department, Since and Until, and a primary organization. A person can mark an affiliation ended, make it primary or remove it, and say they work at no organization. An affiliation waits for the organization's owners and administrators unless the person has a verified email address at the organization's domain or nobody else looks after it. The confirm step lists the organizations, and a person's editing page links to the step with `?next=profile`, which returns there. `AffiliationsStepView`, `AffiliationDetailsForm` and `Affiliating` are the new parts. See [How to set up your profile](docs/users/set-up-your-profile.md), [Onboarding steps](docs/developers/reference/people-and-accounts/onboarding-steps.md) and [Affiliating](docs/developers/reference/people-and-accounts/affiliating.md).
-- **A person describes themselves in the second of the profile steps.** `/welcome/about-you/` takes a profile image, a few lines about the person and up to three links, each a secure `https://` address, and can be skipped. A profile that already holds more than three links keeps them all. `AboutForm`, `LinkForm` and `link_formset_class` are in `fairdm.contrib.onboarding.forms`. See [How to set up your profile](docs/users/set-up-your-profile.md) and [Onboarding steps](docs/developers/reference/people-and-accounts/onboarding-steps.md).
-- **A person confirms their profile in the last of the profile steps.** `/welcome/confirm/` shows the name, the other names, the biography and the links, with a dash for each empty value, and a link to change each part. Changing a part opens its step with `?next=confirm`, and saving or skipping it returns to the confirm step. Confirming records when it happened, adds a message and goes to the home page, and changes nothing on the profile. `ConfirmStepView` is in `fairdm.contrib.onboarding.views`. See [How to set up your profile](docs/users/set-up-your-profile.md) and [Onboarding steps](docs/developers/reference/people-and-accounts/onboarding-steps.md).
+- **A person says where they work in the second of the profile steps.** `/welcome/where-you-work/` lists the organizations from the person's ORCID record, the portal and ROR as they type, or adds one by name, with a department, Since and Until, and a primary organization. A person can mark an affiliation ended, make it primary or remove it, and say they work at no organization. An affiliation waits for the organization's owners and administrators unless the person has a verified email address at the organization's domain or nobody else looks after it. The confirm step lists the organizations, and a person's editing page links to the step with `?next=profile`, which returns there. `AffiliationsStepView`, `AffiliationDetailsForm` and `Affiliating` are the new parts. See [How to set up your profile](docs/users/set-up-your-profile.md), [Onboarding steps](docs/framework/reference/people-and-accounts/onboarding-steps.md) and [Affiliating](docs/framework/reference/people-and-accounts/affiliating.md).
+- **A person describes themselves in the second of the profile steps.** `/welcome/about-you/` takes a profile image, a few lines about the person and up to three links, each a secure `https://` address, and can be skipped. A profile that already holds more than three links keeps them all. `AboutForm`, `LinkForm` and `link_formset_class` are in `fairdm.contrib.onboarding.forms`. See [How to set up your profile](docs/users/set-up-your-profile.md) and [Onboarding steps](docs/framework/reference/people-and-accounts/onboarding-steps.md).
+- **A person confirms their profile in the last of the profile steps.** `/welcome/confirm/` shows the name, the other names, the biography and the links, with a dash for each empty value, and a link to change each part. Changing a part opens its step with `?next=confirm`, and saving or skipping it returns to the confirm step. Confirming records when it happened, adds a message and goes to the home page, and changes nothing on the profile. `ConfirmStepView` is in `fairdm.contrib.onboarding.views`. See [How to set up your profile](docs/users/set-up-your-profile.md) and [Onboarding steps](docs/framework/reference/people-and-accounts/onboarding-steps.md).
 - **A signed-in account with no name is kept at the name step.** `OnboardingMiddleware` redirects a page load (a GET that accepts HTML and is not an htmx request) by an account for which `Onboarding.objects.is_held` is true to `/welcome/name/`, and starts the account's record. Superusers, posts, htmx requests and requests for JSON or an event stream are not redirected, and neither are the steps, signing out and confirming an email address, the legal pages, the administration site, the language switch, the javascript catalogue, the API, and static and media files. It is in `MIDDLEWARE` after allauth's account middleware. See [How to set up your profile](docs/users/set-up-your-profile.md).
-- **A signed-in person's home page is a dashboard of their own work.** It greets them, links to their public profile, lists the five datasets and the five projects that changed most recently, whoever changed them with their count, state (published, public or private) and what they may do with each, offers three ways to start new work (a new project, a new dataset and importing a file, which opens a window listing every dataset they may import into and narrows as they type), lists the organizations they currently belong to and links to their API tokens, the API documentation, their account settings and, for a superuser, the control room. A dataset or project held at any level appears, public or private. Every place on the page is a template block named `dashboard.<place>`, and each panel is a component, `<c-dashboard.start>`, `<c-dashboard.work>`, `<c-dashboard.organizations>` and `<c-dashboard.tools>`. See [Home](docs/users/home.md), [Dashboard page](docs/developers/reference/site-pages-and-appearance/dashboard-page.md) for the places and the view, and [How to add a panel to the dashboard](docs/developers/how-to/site-pages-and-appearance/add-a-panel-to-the-dashboard.md) to fill, extend, replace or empty one.
-- **A person who has not confirmed their profile sees what is left on the home page.** A panel, `<c-dashboard.setting-up>`, shows a progress bar, how many parts are done and a link to each part that is left. It sits in a new place, `dashboard.setting_up`, which is the first direct child of the dashboard's body, at the top of the side column from `lg` up and first on a narrow screen, and holds one element. `FairDMHomeView.get_setting_up()` feeds it, and `dash["setting_up"]` is present only while something is left. See [Dashboard page](docs/developers/reference/site-pages-and-appearance/dashboard-page.md), [How to add a panel to the dashboard](docs/developers/how-to/site-pages-and-appearance/add-a-panel-to-the-dashboard.md) and [How to set up your profile](docs/users/set-up-your-profile.md).
-- **A person finds the profiles credited to them while setting up.** The step headed "Is this you?", `/welcome/is-this-you/`, comes after the personal identifiers and lists the unclaimed profiles that hold the person's ORCID iD, hold an email they confirmed, or have a matching name. Names match when they are the same after folding accents and case, or when the family names are one letter apart and the given names agree, or one is only an initial. Profiles found by ORCID iD or a confirmed email come first, then those credited at one of the person's organizations, each as a contributor row with badges for how it matched. Choosing a profile matched by ORCID iD or a confirmed email joins it to the account at once, and one matched only by name becomes a claim for a community manager. `ProfilesStepView`, `ProfilesForm`, `ProfileClaim`, `candidates_for` and `join_profile` are the new parts, with the migration `onboarding.0004_profile_claims_and_invitations`. See [How to set up your profile](docs/users/set-up-your-profile.md), [Profile claiming](docs/developers/reference/people-and-accounts/profile-claiming.md) and [Profile claims](docs/users/explanation/profile-claims.md).
-- **A person credited by someone else can answer an invitation.** A new action on the people list, "Send an invitation to the selected people", emails each unclaimed profile's address what the person is credited on and a link. The page the link opens, `/invitation/<token>/`, needs no sign-in and lets the person set up an account on the profile, say it is not them, or ask not to be listed with a reason. Setting up an account opens allauth's own sign-up with the address filled in and confirmed, and the sign-up claims the profile without a second code (`claim_verified_sign_up`). The other two answers are recorded as an `Invitation` for a community manager, listed in the administration under Onboarding, and a name claim from the step is decided there with the actions "Join the profiles to the claimants" and "Decline the claims". An invitation closes once answered, once the profile is taken or after `CLAIM_TOKEN_MAX_AGE`, and shows the address with most of it hidden. See [Sign up](docs/users/account/sign-up.md) and [Profile claiming](docs/developers/reference/people-and-accounts/profile-claiming.md).
+- **A signed-in person's home page is a dashboard of their own work.** It greets them, links to their public profile, lists the five datasets and the five projects that changed most recently, whoever changed them with their count, state (published, public or private) and what they may do with each, offers three ways to start new work (a new project, a new dataset and importing a file, which opens a window listing every dataset they may import into and narrows as they type), lists the organizations they currently belong to and links to their API tokens, the API documentation, their account settings and, for a superuser, the control room. A dataset or project held at any level appears, public or private. Every place on the page is a template block named `dashboard.<place>`, and each panel is a component, `<c-dashboard.start>`, `<c-dashboard.work>`, `<c-dashboard.organizations>` and `<c-dashboard.tools>`. See [Home](docs/users/home.md), [Dashboard page](docs/framework/reference/site-pages-and-appearance/dashboard-page.md) for the places and the view, and [How to add a panel to the dashboard](docs/framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md) to fill, extend, replace or empty one.
+- **A person who has not confirmed their profile sees what is left on the home page.** A panel, `<c-dashboard.setting-up>`, shows a progress bar, how many parts are done and a link to each part that is left. It sits in a new place, `dashboard.setting_up`, which is the first direct child of the dashboard's body, at the top of the side column from `lg` up and first on a narrow screen, and holds one element. `FairDMHomeView.get_setting_up()` feeds it, and `dash["setting_up"]` is present only while something is left. See [Dashboard page](docs/framework/reference/site-pages-and-appearance/dashboard-page.md), [How to add a panel to the dashboard](docs/framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md) and [How to set up your profile](docs/users/set-up-your-profile.md).
+- **A person finds the profiles credited to them while setting up.** The step headed "Is this you?", `/welcome/is-this-you/`, comes after the personal identifiers and lists the unclaimed profiles that hold the person's ORCID iD, hold an email they confirmed, or have a matching name. Names match when they are the same after folding accents and case, or when the family names are one letter apart and the given names agree, or one is only an initial. Profiles found by ORCID iD or a confirmed email come first, then those credited at one of the person's organizations, each as a contributor row with badges for how it matched. Choosing a profile matched by ORCID iD or a confirmed email joins it to the account at once, and one matched only by name becomes a claim for a community manager. `ProfilesStepView`, `ProfilesForm`, `ProfileClaim`, `candidates_for` and `join_profile` are the new parts, with the migration `onboarding.0004_profile_claims_and_invitations`. See [How to set up your profile](docs/users/set-up-your-profile.md), [Profile claiming](docs/framework/reference/people-and-accounts/profile-claiming.md) and [Profile claims](docs/users/explanation/profile-claims.md).
+- **A person credited by someone else can answer an invitation.** A new action on the people list, "Send an invitation to the selected people", emails each unclaimed profile's address what the person is credited on and a link. The page the link opens, `/invitation/<token>/`, needs no sign-in and lets the person set up an account on the profile, say it is not them, or ask not to be listed with a reason. Setting up an account opens allauth's own sign-up with the address filled in and confirmed, and the sign-up claims the profile without a second code (`claim_verified_sign_up`). The other two answers are recorded as an `Invitation` for a community manager, listed in the administration under Onboarding, and a name claim from the step is decided there with the actions "Join the profiles to the claimants" and "Decline the claims". An invitation closes once answered, once the profile is taken or after `CLAIM_TOKEN_MAX_AGE`, and shows the address with most of it hidden. See [Sign up](docs/users/account/sign-up.md) and [Profile claiming](docs/framework/reference/people-and-accounts/profile-claiming.md).
 - **`<c-overview.row>` draws one item of a record list.** It takes the record's kind, icon, link and title, and slots for the mark, the line of facts and the figure at the end. The project overview's datasets and the sample overview's measurements and related samples now use it.
 
-- **A signed-in person's ORCID iD is put on their profile when they link their ORCID account, and taken off when they unlink it.** `Identifying` in `fairdm.contrib.contributors.services.identifying` says whether a person's ORCID iD is linked (`orcid()`, true only when the profile holds the linked account's iD), puts it on the profile (`link_orcid`) and removes it (`unlink_orcid`). Connecting ORCID while signed in never claims another profile: an unclaimed profile that holds the iD keeps it and is left unclaimed, and a claimed profile of someone else that holds it, or an ORCID account of a different iD already linked to the person, refuses the connect with a message. `Identifying.normalise` and `Identifying.holder_of` check a ResearcherID or an ISNI, and `RESEARCHER_ID` and `PERSON_IDENTIFIER_TYPES` in `fairdm.core.vocabularies` name the types a person is offered. See [Identifying](docs/developers/reference/people-and-accounts/identifying.md).
+- **A signed-in person's ORCID iD is put on their profile when they link their ORCID account, and taken off when they unlink it.** `Identifying` in `fairdm.contrib.contributors.services.identifying` says whether a person's ORCID iD is linked (`orcid()`, true only when the profile holds the linked account's iD), puts it on the profile (`link_orcid`) and removes it (`unlink_orcid`). Connecting ORCID while signed in never claims another profile: an unclaimed profile that holds the iD keeps it and is left unclaimed, and a claimed profile of someone else that holds it, or an ORCID account of a different iD already linked to the person, refuses the connect with a message. `Identifying.normalise` and `Identifying.holder_of` check a ResearcherID or an ISNI, and `RESEARCHER_ID` and `PERSON_IDENTIFIER_TYPES` in `fairdm.core.vocabularies` name the types a person is offered. See [Identifying](docs/framework/reference/people-and-accounts/identifying.md).
 
-- **`Onboarding.route` records how a person joined.** It is `email` or `orcid`, set when they sign up, and empty for an account made another way. It adds a migration, `onboarding.0002_onboarding_route`. See [Onboarding steps](docs/developers/reference/people-and-accounts/onboarding-steps.md).
+- **`Onboarding.route` records how a person joined.** It is `email` or `orcid`, set when they sign up, and empty for an account made another way. It adds a migration, `onboarding.0002_onboarding_route`. See [Onboarding steps](docs/framework/reference/people-and-accounts/onboarding-steps.md).
 
 ### Changed
 
@@ -161,13 +161,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **A portal can be installed as an app.** A visitor can add the portal to a phone's home screen or a computer's desktop, where it opens in its own window. **Install the app**, under a new **Resources** heading in the sidebar menu, opens a page with the steps for the visitor's device and browser. The app is named after `SITE_NAME`, takes FairDM's mark as its icon and the light header colour as its own. The same `SITE_NAME` now ends every page title, which read `example.com` on a portal that had not renamed its `Site`. Set `MVP_CONFIG["pwa"] = False` to turn it off. See [How to change the portal theme](docs/developers/how-to/site-pages-and-appearance/change-the-portal-theme.md) to give the app a portal's own icons.
+- **A portal can be installed as an app.** A visitor can add the portal to a phone's home screen or a computer's desktop, where it opens in its own window. **Install the app**, under a new **Resources** heading in the sidebar menu, opens a page with the steps for the visitor's device and browser. The app is named after `SITE_NAME`, takes FairDM's mark as its icon and the light header colour as its own. The same `SITE_NAME` now ends every page title, which read `example.com` on a portal that had not renamed its `Site`. Set `MVP_CONFIG["pwa"] = False` to turn it off. See [How to change the portal theme](docs/portal-developers/how-to/look-and-content/change-the-portal-theme.md) to give the app a portal's own icons.
 - **A page lists what each contributor role means.** [Contributor roles](docs/users/reference/contributor-roles.md) gives the meaning of every role a project, dataset, sample and measurement offers, and the roles field of the Contributors tab links to it.
-- **A person can find a record from any page.** The header has a search field, and a search button on a narrow screen, that open a dialog listing what matches by type: projects, datasets, samples, measurements, people, organizations and literature. `/search/` shows every match with paging and narrows to one type. A type is searched with the same search as its list page, so the header and the list agree, and a person sees only the records they may open, which are also the only ones counted. Samples and measurements of every registered type are found and link to their own page. The landing page has its own header and carries no search. Register more types with `mvp.search.register`. See [Site search](developers/reference/site-pages-and-appearance/site-search.md).
-- **A registered sample or measurement type can say what its import and export file holds.** Call `get_table_schema()` on the type's configuration to get its columns in order, each with its heading, kind, whether a new record needs it, its allowed values, unit, limits and an example. A portal can also ask for the file as a Frictionless Table Schema, add import definitions of its own with `fairdm.contrib.import_export.definitions.register` and show the columns with `<c-import.guide>`. Every definition is published, open to everyone, at `table-schemas/<name>/`, which downloads `<name>-table-schema.json`. Dates and times are written as ISO 8601 and booleans as `yes` or `no`, and a number with a decimal comma is refused with a message that says so. See [Table schema](developers/reference/import-and-export/table-schema.md) and [How to register an import definition](developers/how-to/import-and-export/register-an-import-definition.md).
-- **Every table of samples or measurements can be downloaded.** The title row of a dataset's, project's or contributor's Samples and Measurements tabs and of the portal-wide listings has an Export menu: CSV, Excel, OpenDocument, TSV or JSON. With a search or filter active it offers the rows the search shows, from every page, or every row. A file has exactly the columns an import of that type reads, with the portal ID first, and holds only records the viewer may see. The Excel file also carries the guide to the columns and the allowed values. A table built on `DataTableView` gets the menu without configuration. See [Records export](developers/reference/import-and-export/records-export.md). `openpyxl` is now a declared dependency.
+- **A person can find a record from any page.** The header has a search field, and a search button on a narrow screen, that open a dialog listing what matches by type: projects, datasets, samples, measurements, people, organizations and literature. `/search/` shows every match with paging and narrows to one type. A type is searched with the same search as its list page, so the header and the list agree, and a person sees only the records they may open, which are also the only ones counted. Samples and measurements of every registered type are found and link to their own page. The landing page has its own header and carries no search. Register more types with `mvp.search.register`. See [Site search](framework/reference/site-pages-and-appearance/site-search.md).
+- **A registered sample or measurement type can say what its import and export file holds.** Call `get_table_schema()` on the type's configuration to get its columns in order, each with its heading, kind, whether a new record needs it, its allowed values, unit, limits and an example. A portal can also ask for the file as a Frictionless Table Schema, add import definitions of its own with `fairdm.contrib.import_export.definitions.register` and show the columns with `<c-import.guide>`. Every definition is published, open to everyone, at `table-schemas/<name>/`, which downloads `<name>-table-schema.json`. Dates and times are written as ISO 8601 and booleans as `yes` or `no`, and a number with a decimal comma is refused with a message that says so. See [Table schema](framework/reference/import-and-export/table-schema.md) and [How to register an import definition](framework/how-to/data-in-code/register-an-import-definition.md).
+- **Every table of samples or measurements can be downloaded.** The title row of a dataset's, project's or contributor's Samples and Measurements tabs and of the portal-wide listings has an Export menu: CSV, Excel, OpenDocument, TSV or JSON. With a search or filter active it offers the rows the search shows, from every page, or every row. A file has exactly the columns an import of that type reads, with the portal ID first, and holds only records the viewer may see. The Excel file also carries the guide to the columns and the allowed values. A table built on `DataTableView` gets the menu without configuration. See [Records export](framework/reference/import-and-export/records-export.md). `openpyxl` is now a declared dependency.
 
-- **A person with import permission can import samples or measurements from a file.** On a dataset, the Import button of the Samples and Measurements tabs takes a CSV, TSV, Excel or OpenDocument file of one registered type, up to 20 MB and 50,000 rows. The person chooses whether the file may add records, update them or both, and whether an empty cell keeps or clears the stored value. Rows find their record by portal ID, then by Local ID in the dataset. The file is checked first, with every row marked new, update, unchanged, left out or a problem, and a file with problems can be downloaded with the problems beside each row. Nothing is written until the person imports it, and an import can be undone as long as none of the records it touched has changed. Imports left unfinished are discarded after 30 days, and a portal needs a Celery worker, because the check and the import run on it. The Import data button on the overview of an empty dataset opens the same dialog of sample and measurement types for a person who may import. The page of an import that can no longer be undone shows a note naming the records in the way in place of the Undo button, and the rows of a checked file are named by their record or, for a row that needs changes, by the file's name cell, and list the values the file gives them while the file is stored. See [Records import](developers/reference/import-and-export/records-import.md).
+- **A person with import permission can import samples or measurements from a file.** On a dataset, the Import button of the Samples and Measurements tabs takes a CSV, TSV, Excel or OpenDocument file of one registered type, up to 20 MB and 50,000 rows. The person chooses whether the file may add records, update them or both, and whether an empty cell keeps or clears the stored value. Rows find their record by portal ID, then by Local ID in the dataset. The file is checked first, with every row marked new, update, unchanged, left out or a problem, and a file with problems can be downloaded with the problems beside each row. Nothing is written until the person imports it, and an import can be undone as long as none of the records it touched has changed. Imports left unfinished are discarded after 30 days, and a portal needs a Celery worker, because the check and the import run on it. The Import data button on the overview of an empty dataset opens the same dialog of sample and measurement types for a person who may import. The page of an import that can no longer be undone shows a note naming the records in the way in place of the Undo button, and the rows of a checked file are named by their record or, for a row that needs changes, by the file's name cell, and list the values the file gives them while the file is stored. See [Records import](framework/reference/import-and-export/records-import.md).
 
 - **A person can be credited on a record and left out of its citation.** Each person in the Reorder sheet of the Contributors tab has an eye beside their name. Closed, the person stays credited and listed but is left out of the record's citation, its BibTeX and RIS downloads, the schema.org creators of a dataset and the creators of its DataCite metadata and of a project's. A record whose people are all left out is cited with its organizations. The eyes are saved with the order. `Contribution.in_citation` holds the choice and is on for every existing credit. See [How to put contributors in order](docs/users/contributors/put-contributors-in-order.md).
 
@@ -189,12 +189,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The Contributors tab is rebuilt as rows and sheets.** People and organizations are lists of rows, and every change opens in a sheet over the tab: adding a person (search, who they are, their affiliation, their roles), adding an organization, editing, and putting people in order by dragging or with the arrow keys. A removal happens at once and the notice offers **Undo** for a few seconds. Everyone added to a project or a dataset, person or organization, holds Project Member, ticked and locked, and someone who holds it keeps it on edit. A manager sees the people who hold access from a record above in a short list below the people, and a person's access is chosen in their Edit sheet as before.
 - **Adding a person searches ORCID on the name fields and reads the person's whole ORCID record.** A name is searched as a phrase over the given and family names first, then word by word, and a name and an affiliation can narrow the matches. The affiliation step lists every organization on the person's public ORCID record, current ones first. An organization that ORCID names by its Funder Registry, Ringgold or GRID ID is resolved to a ROR ID through ROR and matched in the portal by it, so one organization is not made twice. ROR holds Funder Registry and GRID IDs and has no Ringgold field, so a Ringgold ID resolves only when the ROR record carries it.
-- **ORCID and ROR searches are cached for five minutes and limited to 60 a minute for each person.** A registry that cannot be reached, or a person who has searched too often, is told so in the step and nothing is added. See [Crediting](developers/reference/people-and-accounts/crediting.md).
+- **ORCID and ROR searches are cached for five minutes and limited to 60 a minute for each person.** A registry that cannot be reached, or a person who has searched too often, is told so in the step and nothing is added. See [Crediting](framework/reference/people-and-accounts/crediting.md).
 - **FairDM now needs django-mvp 0.40, django-mvp-accounts 0.5, django-mvp-compliance 0.5.2 and django-content-license 0.3.2.** Run `migrate`, which adds django-mvp-compliance's two new migrations. Creating an API token now asks a person who has not signed in recently to confirm their password first.
 - **FairDM now needs django-mvp 0.39.2.**
 - **On a phone or a tablet in portrait the dock holds Home, Projects, Datasets, Profile and Menu.** The current item draws a filled icon, and stays current on every page of its section: a project's or a dataset's own pages, its tabs included, count as Projects or Datasets. Profile is the signed-in person's own profile, and a visitor sees **Log in** there, which returns them to the page they were on. Menu opens the sidebar and is current on every other page. The header no longer draws a sidebar toggle on a phone, and shows the site's name beside its icon.
 - **FairDM now needs django-mvp 0.38**, which carries the dock item that is current on a whole section, the header's site name option and the deprecation of the menu-driven dock. The template tags `on_own_profile` and `on_menu_page` mark the dock's Profile and Menu items.
-- **FairDM now needs django-mvp 0.37, and its breadcrumb trail folds the way django-mvp's does.** On a narrow screen the first step shrinks to its icon and the middle steps fold away before the last one is cut short. A record's trail starts at the list of its own type, such as XRF Measurements, rather than the list of every measurement, leads with the type's icon, as a project, dataset, sample or measurement list does, and ends on the current page without a link to itself. A plugin's header and its `breadcrumbs` context now both come from the new `get_finished_breadcrumbs()`. See [Plugins](developers/reference/plugins-and-addons/plugins.md).
+- **FairDM now needs django-mvp 0.37, and its breadcrumb trail folds the way django-mvp's does.** On a narrow screen the first step shrinks to its icon and the middle steps fold away before the last one is cut short. A record's trail starts at the list of its own type, such as XRF Measurements, rather than the list of every measurement, leads with the type's icon, as a project, dataset, sample or measurement list does, and ends on the current page without a link to itself. A plugin's header and its `breadcrumbs` context now both come from the new `get_finished_breadcrumbs()`. See [Plugins](framework/reference/plugins-and-addons/plugins.md).
 - **The sidebar's user menu has a link to the signed-in person's profile**, after the Account Center.
 - **The Identifiers card lists each label above its value.** A long link is cut short with an ellipsis and keeps its whole address in its tooltip, so it no longer pushes the page sideways.
 - **The See all and View all links in card and panel headings are plain links with an arrow after the text**, in place of buttons. They are drawn by a new `<c-more-link>` component.
@@ -205,7 +205,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Project and dataset pages show their recent activity.** A "Recent activity" panel lists the newest 8 things that happened, grouped by day: the record or a dataset created, a dataset published, details edited, someone joining, and how many samples and measurements were added to each dataset that day. A project's panel covers its datasets too, and shows nothing about a dataset the viewer may not open. **See all** leads to the record's full list at its address followed by `activity/`. Publishing, edits and people joining are recorded from this version on with django-activity-stream, as actions no feed shows. Additions are worked out from when each record was added, so an upgraded portal shows its past additions straight away. The panel is `<c-overview.activity>` in the new `overview.activity` block. FairDM now depends on `django-mvp-community[activity]` and `django-activity-stream`, and installs `fairdm.contrib.activity`, `mvp_community` and `actstream`. Run `migrate` to create django-activity-stream's tables. Do not include `actstream.urls` in a portal's URLs: some of its views show the hidden actions to anyone. See [Components](developers/reference/site-pages-and-appearance/components.md#c-overviewactivity).
+- **Project and dataset pages show their recent activity.** A "Recent activity" panel lists the newest 8 things that happened, grouped by day: the record or a dataset created, a dataset published, details edited, someone joining, and how many samples and measurements were added to each dataset that day. A project's panel covers its datasets too, and shows nothing about a dataset the viewer may not open. **See all** leads to the record's full list at its address followed by `activity/`. Publishing, edits and people joining are recorded from this version on with django-activity-stream, as actions no feed shows. Additions are worked out from when each record was added, so an upgraded portal shows its past additions straight away. The panel is `<c-overview.activity>` in the new `overview.activity` block. FairDM now depends on `django-mvp-community[activity]` and `django-activity-stream`, and installs `fairdm.contrib.activity`, `mvp_community` and `actstream`. Run `migrate` to create django-activity-stream's tables. Do not include `actstream.urls` in a portal's URLs: some of its views show the hidden actions to anyone. See [Components](framework/reference/site-pages-and-appearance/components.md#c-overviewactivity).
 - **Project and dataset pages map where their samples come from.** A "Where the samples come
   from" panel shows every sample the viewer may open that has a location, clustered where they
   crowd, opening on the record's spatial coverage. Selecting a cluster zooms in and selecting a
@@ -216,18 +216,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   address followed by `sample-points/`, which answers as the record's page does. The panel is
   drawn by `<c-overview.coverage>` in the new `overview.map` block, and a portal changes the
   points by overriding `get_sample_points()` or `get_map_samples()` on the overview plugin. See
-  [Overview plugins](developers/reference/plugins-and-addons/overview-plugins.md) and
-  [Components](developers/reference/site-pages-and-appearance/components.md#c-overviewcoverage).
+  [Overview plugins](framework/reference/plugins-and-addons/overview-plugins.md) and
+  [Components](framework/reference/site-pages-and-appearance/components.md#c-overviewcoverage).
 - **The Cite panel offers the citation as Text, BibTeX or RIS.** A switch in the panel's heading on the project, dataset, sample and measurement overviews chooses the format. Copy copies the format on show, and BibTeX and RIS have a Download link to the format's file. The panel remembers the reader's choice in the browser and falls back to Text. The `c-overview.cite` component takes `formats`, the list `get_citation_formats()` returns, in place of `text`.
-- **A record's citation can be taken as BibTeX or RIS.** The project, dataset, sample and measurement overviews write the citation as a BibTeX entry and as an RIS record as well as text, and each format has an address beside the record's page, `<record address>cite/<format>/` with `text`, `bibtex` or `ris`, named `<namespace>:overview-citation`. The address answers as the page does: a private record gives a visitor who may not open it the page's own 404. A dataset cited as its data publication now gives the publication's authors, full title, year, publisher and DOI in the text, not the publication's string form. `RecordOverviewPlugin` gains `get_publisher()`, `get_citation_formats()` and `build_citation()`, and `get_citation()` takes an optional `publisher`. A portal plugin that sets its own `extra_views` must include `fairdm.core.plugins.CitationFile` to keep the addresses. See [Overview plugins](developers/reference/plugins-and-addons/overview-plugins.md#citations).
-- **A control room in the administration interface.** Superusers can open a Django Control Room dashboard with panels for Redis, the cache and the Celery workers, at `dj-control-room/` under the administration address. Staff who are not superusers and holders of a portal role are refused. The Redis panel is read-only, the panels send no requests from the portal and the agent interface is off. A portal changes any of this through `DJ_CONTROL_ROOM_SETTINGS` and the panel settings dictionaries described in [Settings](developers/reference/settings-and-deployment/settings.md#operations-dashboard), and removes the dashboard by removing its apps from `INSTALLED_APPS`. Under `DJANGO_ENV=development`, a portal that has installed `dj-urls-panel` and `dj-signals-panel` as development dependencies also gets a URL panel and a signal panel, open to superusers only; the URL panel sends no requests. See [How to change who can open the control room](developers/how-to/roles-and-permissions/change-who-can-open-the-control-room.md).
+- **A record's citation can be taken as BibTeX or RIS.** The project, dataset, sample and measurement overviews write the citation as a BibTeX entry and as an RIS record as well as text, and each format has an address beside the record's page, `<record address>cite/<format>/` with `text`, `bibtex` or `ris`, named `<namespace>:overview-citation`. The address answers as the page does: a private record gives a visitor who may not open it the page's own 404. A dataset cited as its data publication now gives the publication's authors, full title, year, publisher and DOI in the text, not the publication's string form. `RecordOverviewPlugin` gains `get_publisher()`, `get_citation_formats()` and `build_citation()`, and `get_citation()` takes an optional `publisher`. A portal plugin that sets its own `extra_views` must include `fairdm.core.plugins.CitationFile` to keep the addresses. See [Overview plugins](framework/reference/plugins-and-addons/overview-plugins.md#citations).
+- **A control room in the administration interface.** Superusers can open a Django Control Room dashboard with panels for Redis, the cache and the Celery workers, at `dj-control-room/` under the administration address. Staff who are not superusers and holders of a portal role are refused. The Redis panel is read-only, the panels send no requests from the portal and the agent interface is off. A portal changes any of this through `DJ_CONTROL_ROOM_SETTINGS` and the panel settings dictionaries described in [Settings](framework/reference/settings-and-deployment/settings.md#operations-dashboard), and removes the dashboard by removing its apps from `INSTALLED_APPS`. Under `DJANGO_ENV=development`, a portal that has installed `dj-urls-panel` and `dj-signals-panel` as development dependencies also gets a URL panel and a signal panel, open to superusers only; the URL panel sends no requests. See [How to change who can open the control room](framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md).
 - **A record's portal ID opens the record.** A project, dataset, sample, measurement, person or
   organization opens at the portal's root followed by its portal ID, for example `/p3xK…Wq/`. The
   link redirects temporarily to the record's page and the page decides who may open it, so a private
   record answers a visitor who may not open it as it answers an ID that belongs to no record. A page
   that a portal or an addon declares at the root always wins over the link. `get_permalink(record,
   request=None)` in `fairdm.views.permalink` returns the link, and the `permalink` URL name reverses
-  it. See [Permalinks](developers/reference/sample-and-measurement-types/permalinks.md).
+  it. See [Permalinks](framework/reference/record-pages/permalinks.md).
 - **The permalink is handed out on every record page.** The Identifiers card shows a Permalink row
   beneath the Portal ID, with a button that copies the whole link, and every choice in the Share
   menu, Copy link included, shares it. The citation of a dataset with no DOI, a sample with no IGSN
@@ -257,8 +257,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Production static files have hashed names.** This changes production behaviour for every portal. `collectstatic` now writes each file under a name carrying a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, and `{% static %}` gives that name, so a deploy gives every changed stylesheet and script a new address and browsers no longer keep a stale one. WhiteNoise lets browsers cache these files for good. The static storage is `whitenoise.storage.CompressedManifestStaticFilesStorage`, with `WHITENOISE_MANIFEST_STRICT` still off, and S3 media does not change it. Development keeps plain storage. A portal must now reference only static files that exist: a `{% static %}` or `static()` path to a missing file stops the page with an error where it used to give a broken link, a `static()` call made as a module is imported stops `collectstatic`, and so does a stylesheet whose `url()` names a missing file. In a container, a failed `collectstatic` stops the start. See [`STORAGES`](developers/reference/settings-and-deployment/settings.md#storages).
-- **Every badge is a pill and every keyword a solid pill.** Keywords on project and dataset cards, on the landing page and in a record type's "About" dialog are pills in a light shade of the primary colour, where they were outlined or grey boxes. An outline badge takes a light fill of its own colour, and the record-type label on a record card and on a page is a pill edged in the record's colour. The shape is set in `css/fairdm-theme.css` and holds on any theme. Put `badge-keyword` on a badge to show a keyword in a portal's own templates. See [How to change the portal theme](developers/how-to/site-pages-and-appearance/change-the-portal-theme.md#the-result).
+- **Production static files have hashed names.** This changes production behaviour for every portal. `collectstatic` now writes each file under a name carrying a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, and `{% static %}` gives that name, so a deploy gives every changed stylesheet and script a new address and browsers no longer keep a stale one. WhiteNoise lets browsers cache these files for good. The static storage is `whitenoise.storage.CompressedManifestStaticFilesStorage`, with `WHITENOISE_MANIFEST_STRICT` still off, and S3 media does not change it. Development keeps plain storage. A portal must now reference only static files that exist: a `{% static %}` or `static()` path to a missing file stops the page with an error where it used to give a broken link, a `static()` call made as a module is imported stops `collectstatic`, and so does a stylesheet whose `url()` names a missing file. In a container, a failed `collectstatic` stops the start. See [`STORAGES`](framework/reference/settings-and-deployment/settings.md#storages).
+- **Every badge is a pill and every keyword a solid pill.** Keywords on project and dataset cards, on the landing page and in a record type's "About" dialog are pills in a light shade of the primary colour, where they were outlined or grey boxes. An outline badge takes a light fill of its own colour, and the record-type label on a record card and on a page is a pill edged in the record's colour. The shape is set in `css/fairdm-theme.css` and holds on any theme. Put `badge-keyword` on a badge to show a keyword in a portal's own templates. See [How to change the portal theme](portal-developers/how-to/look-and-content/change-the-portal-theme.md#the-result).
 - **The dataset overview page is redesigned on the shared page.** Its project, licence and DOI
   are key facts in the header, where the licence was a badge. Its key dates run as a timeline
   across the page under the descriptions, where they were a card in the side column, and the
@@ -275,7 +275,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   shown as a dash), then People named with their roles before their faces. Readiness shows a ring.
   Descriptions fold after a few lines. A project's records by type are bars in each type's colour.
   The shared panels are `c-overview.*` components, described in
-  [Components](developers/reference/site-pages-and-appearance/components.md#overview-page-components), and the page's
+  [Components](framework/reference/site-pages-and-appearance/components.md#overview-page-components), and the page's
   behaviour is in `js/overview.js`. `RecordOverviewPlugin` gains `get_primary_identifier()` and
   `get_type_mix()`, and `get_people()` returns `named`, `faces`, `more` and `total` under
   `people_named` and `people_faces`, which replace `people_shown`. A new thumbnail alias,
@@ -349,7 +349,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `menu_label` and `menu_icon` attributes of the editing pages are removed. A portal that filled
   `overview.manage` to add an entry puts its own button in that block beside the header's Edit, or
   an Edit control on the panel its action changes. See
-  [How to add an action to an overview page](developers/how-to/record-pages/add-an-action-to-an-overview-page.md).
+  [How to add an action to an overview page](framework/how-to/extending-pages/add-an-action-to-an-overview-page.md).
 - **The "not yet available" panels for the project's map, recent activity and exporting a
   citation**, and the dataset's map. Each comes back as a working panel with its own feature.
 - **`<c-card.timeline>`**, replaced by `<c-overview.history>` on the sample and measurement pages and by the dataset page's own timeline.
@@ -535,7 +535,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A portal now starts on FairDM's own themes, `fairdm` and `fairdm-dark`, with the FairDM fonts,
   logo and favicon.** They sit in `css/fairdm-theme.css` and `MVP_CONFIG["theme"]`. Set that key
   to keep another theme, as
-  [How to change the portal theme](docs/developers/how-to/site-pages-and-appearance/change-the-portal-theme.md) shows. A
+  [How to change the portal theme](docs/portal-developers/how-to/look-and-content/change-the-portal-theme.md) shows. A
   portal that overrides `mvp_accounts/entrance/base.html` should add the new stylesheet to its
   `styles` block. A visitor who already picked a theme with the switcher keeps it until they use
   the switcher again.
@@ -607,13 +607,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   settings `BACKUP_DIR`, `BACKUP_KEEP` and `BACKUP_SERVER_NAME` choose the directory, the number of
   backups kept of each kind and the server name in the file names. The runtime image carries
   `postgresql-client-17` and the directory `/var/lib/fairdm/backups`. See
-  [How to back up a portal](docs/developers/how-to/settings-and-deployment/back-up-a-portal.md).
+  [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md).
 
 - **Backups are encrypted to a public key.** With `BACKUP_PUBLIC_KEY` set to an armoured OpenPGP
   public key, each database and media backup is written as a `.gpg` file only the private key
   opens. The deployment checks `fairdm.E700` (no key) and `fairdm.E701` (not a public key that can
   encrypt, a private key, or no `gpg`) report the setting. The runtime image carries `gnupg`. See
-  [How to back up a portal](docs/developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
+  [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
 
 - **Backups follow the media to S3, and the scheduler runs in the images.** With the `S3_*`
   variables set, backups go to the media bucket under `backups/`, or to the bucket in the new
@@ -621,14 +621,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Retention only touches the backup location. The new warning `fairdm.W700` reports a production
   portal that keeps backups on its local disk. The images start Celery beat with the new `beat`
   command, and the development compose file gains a `celerybeat` service and a `backups` volume.
-  See [How to back up a portal](docs/developers/how-to/settings-and-deployment/back-up-a-portal.md) and
-  [How to deploy a portal in a container](docs/developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md#run-the-worker-and-the-scheduler).
+  See [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md) and
+  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md#run-the-worker-and-the-scheduler).
 
 - **A portal restores from an encrypted backup with commands it already has.** `listbackups`,
   `dbrestore --decrypt` and `mediarestore --decrypt --uncompress --replace` of django-dbbackup read
   the backups in a one-off container whose gpg keyring holds the private key, and a key that does
   not match stops the restore before anything changes. See
-  [How to restore a portal from a backup](docs/developers/how-to/settings-and-deployment/restore-a-portal-from-a-backup.md).
+  [How to restore a portal from a backup](docs/portal-developers/how-to/settings-and-deployment/restore-a-portal-from-a-backup.md).
 
 ### Changed
 
@@ -743,7 +743,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`postgis`) this FairDM is tested on. A portal uses the versions declared by the FairDM it pins,
   and moves its image and database when it moves FairDM. FairDM's own test and image workflows read
   the PostGIS tag from the same table. See
-  [How to deploy a portal in a container](docs/developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
+  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
   and [ADR 0036](docs/adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md).
 - **Base images for building a portal's production container.** `docker/Dockerfile` builds a
   runtime image (Python 3.13, uv, the PostgreSQL client library, GDAL, GEOS and PROJ, and a
@@ -758,7 +758,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The images have a version of their own: the Image Release workflow, run from the Actions tab,
   publishes `ghcr.io/fair-dm/fairdm:<version>` and `ghcr.io/fair-dm/fairdm:<version>-dev` and
   never moves a tag it has published. See
-  [How to deploy a portal in a container](docs/developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md).
+  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md).
 - **The `docker-compose.yml` development stack works again.** It builds the development image,
   mounts the checkout, and starts PostGIS, Redis, the development server and a Celery worker with
   `docker compose up`. `compose/django/Dockerfile` is gone. The deployment guide shows a portal's
@@ -776,8 +776,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   four new request limits, `autocomplete_anon_burst`, `autocomplete_anon_day`,
   `autocomplete_user_burst` and `autocomplete_user_day`. `python manage.py seed_record_search`
   seeds a walkthrough in development, and `--large` adds 100,000 samples. See
-  [How to add a record field to a form](docs/developers/how-to/forms-and-filters/add-a-record-field-to-a-form.md),
-  [Record fields](docs/developers/reference/forms-and-filters/record-fields.md) and
+  [How to add a record field to a form](docs/framework/how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.md),
+  [Record fields](docs/framework/reference/forms-and-filters/record-fields.md) and
   [Limits on the API](docs/portal-administration/api-limits.md#limits-on-the-search-fields).
 
 ### Changed
@@ -810,7 +810,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `seed_overviews` already makes, so the commands share it. Accounts an earlier run left at
   `fairdm.org` stay in a development database, and `fairdm.E501` no longer looks for them: delete
   them, or start from a fresh database. See
-  [Development accounts](docs/developers/reference/development-and-testing/development-accounts.md).
+  [Development accounts](docs/framework/reference/development-and-testing/development-accounts.md).
 
 - **Breaking: a list view takes its search and sort from its filterset.** FairDM requires
   django-mvp 0.29 and django-mvp-forms 0.6. A view that subclasses `FairDMListView` or
@@ -828,7 +828,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   generated filterset carries a `q` filter over them. A configuration that overrides
   `get_filterset_class()` and builds the set with `FilterFactory` passes
   `search_fields=self.get_search_fields()`. See
-  [How to move a list view's search and sort into its filterset](docs/developers/how-to/forms-and-filters/add-search-and-sort-to-a-list-view.md).
+  [How to move a list view's search and sort into its filterset](docs/framework/how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.md).
 - **Range filters on registered types use a pair of range inputs.** Number and date range
   filters in a generated filterset draw django-mvp-forms' `RangeInput`, `DateRangeInput` and
   `DateTimeRangeInput`. Their query parameters are `<field>_0` and `<field>_1`, where they were
@@ -913,7 +913,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   number with a unit list, using django-pint's form fields, and an edit form shows the stored value
   in the field's base units with that unit selected. A value entered in another unit from
   `unit_choices` is stored converted to the base units. See
-  [Special fields](docs/developers/reference/sample-and-measurement-types/model-fields.md).
+  [Special fields](docs/framework/reference/data-model/model-fields.md).
 
 ## [v0.1.0] - 2026-10-16
 
@@ -932,7 +932,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   has `LocationField`, `LocationWidget` and `LocationFormMixin`. A sample's page shows its elevation and uncertainty
   with its latitude and longitude to five decimal places, and `c-card.location` takes `elevation`
   and `uncertainty`. An organization has a `location` point of its own. Run `migrate` when upgrading. See
-  [Locations](docs/developers/reference/location-fields.md).
+  [Locations](docs/framework/reference/data-model/location.md).
 
   Upgrading. Existing locations are not carried across, so follow these steps in order:
 
@@ -967,7 +967,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and says it is the measurement's. A measurement with none of its own is where its sample is, but
   only for a viewer who may open the sample. `Measurement.effective_location_for(user)` and
   `MeasurementQuerySet.with_effective_location(user)` give that location, and the page's context
-  carries it as `effective_location`. See [Locations](docs/developers/reference/location-fields.md).
+  carries it as `effective_location`. See [Locations](docs/framework/reference/data-model/location.md).
 
 - **Find samples, measurements and organizations by where they are.** `inside(area)` takes a
   polygon or a `(west, south, east, north)` tuple and counts a point on the edge as inside.
@@ -975,21 +975,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `nearest(point)` orders nearest first and carries `distance`. Each reads a spatial index and
   combines with `visible_to()`. A measurement's lookups take the viewer and find it by its own
   location, else its sample's for a viewer who may open the sample. See
-  [Locations](docs/developers/reference/location-fields.md).
+  [Locations](docs/framework/reference/data-model/location.md).
 
 - **The spatial coverage of a dataset and of a project.** `Dataset.spatial_coverage(user=None)` and
   `Project.spatial_coverage(user=None)` return the smallest box holding the locations the viewer
   may open, measurements included, or `None` when nothing is located. Locations on both sides of
   the 180th meridian give a narrow box with its western bound east of its eastern one. The
   collection tables' Latitude and Longitude for a measurement are its effective location for the
-  viewer. See [Locations](docs/developers/reference/location-fields.md).
+  viewer. See [Locations](docs/framework/reference/data-model/location.md).
 
 - **The API returns a record's location as a GeoJSON point.** A sample and a measurement return
   `location`, a `Point` in WGS 84 with longitude first and the elevation as a third coordinate
   where one is recorded, and `location_uncertainty` in metres beside it. An organization returns
   `location` without an elevation, and a person returns none. A record with no location returns
   `null`, and a measurement returns only its own location, never its sample's. The three location
-  fields are read-only. See [A record's location](docs/developers/reference/rest-api.md).
+  fields are read-only. See [A record's location](docs/framework/reference/rest-api.md).
 
 - **A location is four columns in tabular import and export.** Where a sample or measurement
   type's `fields` or `resource_fields` list `location`, its resource has `latitude`, `longitude`,
@@ -997,21 +997,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   values in WGS 84 decimal degrees, and a measurement never writes its sample's location. Import
   reads the coordinates as decimal degrees, with the location input's ranges, and reports a row it
   refuses instead of saving it. See
-  [Locations](docs/developers/reference/location-fields.md).
+  [Locations](docs/framework/reference/data-model/location.md).
 
 - **An organization's point is typed on its forms.** The organization's profile page, the form
   that adds an organization and the older profile form take a latitude and a longitude as decimal
   degrees in WGS 84, in place of the map input. An organization
   added from ROR still takes the coordinates ROR publishes, and a person placed on a map is placed
   at their primary affiliation's organization's point. See
-  [Locations](docs/developers/reference/location-fields.md).
+  [Locations](docs/framework/reference/data-model/location.md).
 
 - **A template tag that asks whether the viewer holds a level on a record.**
   `{% holds_level "edit" object as can_edit %}`, from `plugin_tags`, answers for the view, edit or
   manage level on a project, dataset, sample or measurement, decided as the record's own pages
   decide it. A template that fills a block of a record's page can guard what it adds without a
   view of its own. `plugins.holds_level(request, level, record)` asks the same from Python. See
-  [Create a plugin](docs/developers/how-to/plugins-and-addons/create-a-plugin.md).
+  [Create a plugin](docs/framework/how-to/extending-pages/create-a-plugin.md).
 - **A landing page for visitors who have not signed in.** The address `/` now opens on a
   full-height hero and follows it with public figures, the portal's description, the latest
   datasets, the registered sample and measurement types, the community, new projects, the API, an
@@ -1021,13 +1021,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `c-landing.*` component, and `FairDMHomeView` reads each section's data from a `get_*` method
   a subclass can override. The
   listings' record cards are now the components `c-dataset.card` and `c-project.card`. See
-  [Home page](docs/developers/reference/site-pages-and-appearance/home-page.md).
+  [Home page](docs/framework/reference/site-pages-and-appearance/home-page.md).
 - **A keywords page on projects, datasets, samples and measurements.** Each record type has the URL
   name `keywords`, at `<record address>/keywords/`, reached from the Manage menu after the
   descriptions entry. The Manage menu now offers all six pages in one order on every record type: edit
   details, descriptions, keywords, key dates, identifiers and delete. The readiness items for
   keywords on a project's and a dataset's page lead to it. See
-  [Record editing pages](docs/developers/reference/record-pages/record-editing-pages.md).
+  [Record editing pages](docs/framework/reference/record-pages/record-editing-pages.md).
 - **A delete page on projects, datasets, samples and measurements.** Each record type has the URL
   name `delete`, at `<record address>/delete/`, reached from the last entry of the Manage menu. A
   sample and a measurement can be deleted through the portal for the first time. The page asks for
@@ -1036,7 +1036,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   public dataset or a sample with measurements, says what is in the way and offers no way to
   confirm. Measurements the viewer may not see are counted and not named. Afterwards a sample or a
   measurement leads to its dataset. `manage_menu` entries now carry a `destructive` flag. See
-  [Record editing pages](docs/developers/reference/record-pages/record-editing-pages.md).
+  [Record editing pages](docs/framework/reference/record-pages/record-editing-pages.md).
 - **Key dates and identifiers pages on projects, datasets, samples and measurements.** Each record
   type has the URL names `key-dates` and `identifiers`, at `<record address>/key-dates/` and
   `<record address>/identifiers/`, reached from the Manage menu after the descriptions entry. A
@@ -1044,7 +1044,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   precisely as it was entered, and a project and a dataset still refuse an end that falls before
   the start. New row sets `SampleDateInline`, `SampleIdentifierInline`, `MeasurementDateInline`
   and `MeasurementIdentifierInline` are in `fairdm.core.related_records`. See
-  [Record editing pages](docs/developers/reference/record-pages/record-editing-pages.md).
+  [Record editing pages](docs/framework/reference/record-pages/record-editing-pages.md).
 - **Legal documents, and a record of who agreed to them.** FairDM now installs
   [django-mvp-compliance](https://github.com/django-mvp/django-mvp-compliance) 0.2. A portal's
   privacy policy, terms and impressum are written in the admin under **Compliance**, published as
@@ -1053,7 +1053,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/legal/agree/` before they go on. FairDM ships no documents, so nothing changes for anybody
   until a portal publishes one. Run `migrate` when upgrading, which creates the package's tables.
   A portal that already serves pages of its own under `/legal/` has to move them or leave the
-  package's addresses out. See [Legal documents](docs/developers/reference/people-and-accounts/legal-documents.md)
+  package's addresses out. See [Legal documents](docs/framework/reference/people-and-accounts/legal-documents.md)
   (#463).
 
 ### Removed
@@ -1118,7 +1118,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   old addresses are not redirected. A portal that linked to one reverses `edit` or `descriptions`
   in the record's namespace instead, and a portal that subclassed `UpdatePlugin` for its own page
   builds on `FairDMUpdateView` and `Plugin`. See
-  [Record editing pages](docs/developers/reference/record-pages/record-editing-pages.md).
+  [Record editing pages](docs/framework/reference/record-pages/record-editing-pages.md).
 
   Upgrading. Nothing in the database changes. Check your portal's own code for these:
 
@@ -1185,7 +1185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and the signup gate django-invitations provided is now FairDM's own setting. Portals that
   customised either need a small change — the settings and template changes involved, and
   the one piece of markdown syntax that renders differently afterwards, are covered in
-  [Rich text and markdown](docs/developers/how-to/site-pages-and-appearance/render-markdown-in-a-template.md).
+  [Rich text and markdown](docs/framework/how-to/extending-pages/render-markdown-in-a-template.md).
 - **The `groups` fixture and its three empty, ungoverned groups are gone**, replaced by the four
   portal roles described below. A portal already using the three previous groups keeps every
   member: they are renamed in place, not deleted, the next time the database is brought up to
@@ -1196,7 +1196,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page is now the overview plugin's, drawn by `measurement/measurement_overview.html` and its
   `overview.*` blocks. A portal that subclassed the view or extended the template overrides the
   matching block or plugin method instead, as described in
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - **The `gis` extra and the GeoDjango code in `fairdm.contrib.location` are gone.**
   `pip install fairdm[gis]` no longer names an extra, and `djangorestframework-gis` is no longer a
   dependency of any kind. GeoDjango itself is now always installed, as described under Changed. Removed with it: the modules `fairdm.contrib.location.api`,
@@ -1213,7 +1213,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   renders, a contributor's roles reach `contributorType`, and the `geoLocationBox` holds the
   dataset's spatial coverage for a visitor. A dataset with no public location carries no
   `geoLocations`. The template no longer reads `dataset.centroid`, which no dataset has. See
-  [Locations](docs/developers/reference/location-fields.md).
+  [Locations](docs/framework/reference/data-model/location.md).
 - **Organizations made or synced from ROR get their name, city, country and location.** ROR
   now answers in version 2 of its schema, and `RORTransform` and the background sync still read
   version 1. Creating an organization from a ROR ID raised `decimal.InvalidOperation` for every
@@ -1258,11 +1258,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in the repository. It now lists the samples taken at the location as the new `c-sample.card`
   component, one card for every sample type, and shows only the samples the viewer may see. An
   address that names no location answers "not found". See
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - **Selecting two keywords narrows the project list to the projects that carry both.** The
   keyword filters of `ProjectFilter` kept a project that carried either keyword, so each
   further keyword widened the list. See
-  [Filtering by vocabulary](docs/developers/how-to/forms-and-filters/filter-projects-by-vocabulary-keywords.md).
+  [Filtering by vocabulary](docs/framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md).
 - **The plugin guide and two docstrings no longer say an additional view takes its plugin's access
   rule.** A view listed in `extra_views` is decided by its own `check` and `permission` only, so a
   restricted plugin leaves its additional views open until each states the rule itself. The guide,
@@ -1272,7 +1272,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   public datasets and the private ones the requesting user may view, and a private dataset's key
   is refused as an invalid choice for anyone else. A filter set built without a request offers
   the public datasets only, so pass `request=request` when you build one yourself. See
-  [Sample mixins](docs/developers/reference/forms-and-filters/form-and-filter-mixins.md).
+  [Sample mixins](docs/framework/reference/forms-and-filters/form-and-filter-mixins.md).
 - **The add-person page accepts only people.** A POST naming an organization, or the placeholder
   account that stands for visitors, could list it on a record as a person. The page for adding a
   person now answers 404 for anything but a person, the page for adding an organization for
@@ -1406,7 +1406,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a background in the theme's colours. Below 1024 pixels the form has the page. These pages drew
   one centred card before. A portal replaces the pane with a `cotton/entrance/aside.html` of its
   own, and the whole layout with `mvp_accounts/entrance/base.html`. See
-  [Entrance pages](docs/developers/reference/site-pages-and-appearance/entrance-pages.md).
+  [Entrance pages](docs/framework/reference/site-pages-and-appearance/entrance-pages.md).
 - **The django-mvp packages move to their latest releases.** django-mvp 0.28.2, django-mvp-forms
   0.4.0, django-mvp-accounts 0.3.0, django-mvp-charts 0.3.0 and daisy-cotton-ext 0.5.0. Nothing in
   FairDM's own code or templates needed changing. What a portal will notice:
@@ -1430,7 +1430,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where they scanned the whole table before. Contributors already had the index. Each of
   the four apps gains one migration that creates it, so run `migrate` when upgrading (#466).
 - **The REST API is complete, and a portal with API clients or serializers of its own has changes
-  to make.** See [The REST API](docs/developers/reference/rest-api.md) and
+  to make.** See [The REST API](docs/framework/reference/rest-api.md) and
   [Limits on the API](docs/portal-administration/api-limits.md). What to change:
   - **Records refer to each other by short identifier, and no response carries a database number.**
     The `id` field is gone from every record. `project`, `dataset` and `sample` are
@@ -1602,7 +1602,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   changed.** `c-contributor.names` no longer takes `role` or `separator`, `c-contributor.name` and
   the person and organization cards take the contributor as an attribute rather than reading it
   from the context, and `c-contributor.avatar` takes a size token rather than pixels. The
-  components are described in [Contributors](docs/developers/reference/site-pages-and-appearance/components.md).
+  components are described in [Contributors](docs/framework/reference/site-pages-and-appearance/components.md).
 
 - **The project is built and developed with uv instead of Poetry.** Contributors run
   `uv sync` to install and `uv run` in place of `poetry run`. The lockfile is now `uv.lock`,
@@ -1754,7 +1754,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The migration adds an empty column; existing contributions hold no level until a person is given
   one. `Person.can_sign_in()` is the rule that decides whether an account is in use, which
   `Person.is_editable_by()` now asks. See
-  [The Contributors tab](docs/developers/reference/people-and-accounts/contributor-models.md) and
+  [The Contributors tab](docs/framework/reference/people-and-accounts/contributor-models.md) and
   [Crediting a record](docs/user-guide/crediting-a-record.md).
 - **A Data Curator can step in on any record.** Holding the Data Curator role, a person opens any
   project, dataset, sample or measurement and manages its contributors without being listed on it,
@@ -1767,7 +1767,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   only manager cannot sign in. `--keep-records` adds what a newer version needs to an earlier run's
   records without changing their addresses. `manage.py seed_profiles` credits each person it
   affiliates from their primary affiliation. See
-  [Development accounts](docs/developers/reference/development-and-testing/development-accounts.md).
+  [Development accounts](docs/framework/reference/development-and-testing/development-accounts.md).
 - A person can edit their own profile. The edit action in the header of their page, the prompt to
   write a biography and the photo, biography and links items on their checklist now lead to a page
   for changing the photo, given and family name, display name, alternative names, biography, links and languages. While the
@@ -1775,7 +1775,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   naming its own form in the new `FAIRDM_PROFILE_FORMS` setting. A portal that overrides
   `contributors/overview/person.html` keeps the disabled edit button, the disabled prompt and the
   unlinked checklist items until it adopts the new `can_edit` and `update_url` values. See
-  [Editing a profile](docs/developers/reference/people-and-accounts/contributor-models.md).
+  [Editing a profile](docs/framework/reference/people-and-accounts/contributor-models.md).
 - An organization's owner and administrators can edit its profile. **Edit details** in the
   **Manage** menu, the description prompt and the logo, type, city and country, description and
   website items on its checklist now lead to a page for changing the logo, name, alternative names,
@@ -1785,7 +1785,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `FAIRDM_PROFILE_FORMS`. A portal that overrides `contributors/overview/organization.html` keeps
   the disabled **Edit details** entry, the disabled description prompt and the unlinked checklist
   items until it adopts the new `can_edit` and `update_url` values. See
-  [Editing a profile](docs/developers/reference/people-and-accounts/contributor-models.md).
+  [Editing a profile](docs/framework/reference/people-and-accounts/contributor-models.md).
 - `Organization.get_descendant_ids()` returns every organization beneath one, at any depth. An
   organization can no longer be made part of itself or of one of its own sub-organizations, in the
   editing page or in the administration interface.
@@ -1809,7 +1809,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   affiliations. An unclaimed profile and an inactive account each say so, and capabilities FairDM
   cannot offer yet, such as claiming a profile or contacting the person, are shown as not
   available. The blocks are described in
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md), including the new
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md), including the new
   `overview.name`.
 - An organization's page now shows what it is, where it sits among the organizations around it,
   its current members with the people who run it marked, and the public projects it owns or is
@@ -1817,25 +1817,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not counted as the organization's. The people who keep the record see a checklist, and a
   signed-in person who is not a member is shown asking to join as not available yet. The blocks
   are described in
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - The Projects and Datasets tabs of an organization list the same records as its overview, so a
   figure on the page equals the number of entries behind its link.
 - A person sees a checklist of what a complete profile has on their own page, with editing the
   profile offered as not available yet, and the owner and administrators of an organization see
   the checklist of its record and a menu of management actions. Nobody else sees either, whatever
   their portal role. Who sees what is described in
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - The card `c-card.hierarchy`, and `Organization.get_current_memberships()`, `has_member()`,
   `is_managed_by()`, `get_hierarchy()`, `get_public_projects()` and `get_public_datasets()`, are
-  documented in [Cards](docs/developers/reference/site-pages-and-appearance/components.md) and
-  [Contributors](docs/developers/reference/people-and-accounts/contributor-models.md).
+  documented in [Cards](docs/framework/reference/site-pages-and-appearance/components.md) and
+  [Contributors](docs/framework/reference/people-and-accounts/contributor-models.md).
 - The cards `c-card.records`, `c-card.roles`, `c-card.links` and `c-card.affiliations`, and the
   `c-missing` notice, are documented in
-  [Cards](docs/developers/reference/site-pages-and-appearance/components.md).
+  [Cards](docs/framework/reference/site-pages-and-appearance/components.md).
 - `Contributor.get_public_projects()`, `get_public_datasets()`, `get_visible_contributions()`,
   `get_role_counts()`, `get_collaborators()` and `to_public_schema_org()`, and the helpers in
   `fairdm.contrib.contributors.profiles`, are documented in
-  [Contributors](docs/developers/reference/people-and-accounts/contributor-models.md).
+  [Contributors](docs/framework/reference/people-and-accounts/contributor-models.md).
 - `manage.py seed_profiles` loads a person and an organization in every state the pages answer for.
   It refuses to run outside development.
 - Pillow is a declared dependency of FairDM.
@@ -1843,7 +1843,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   row with an `actions` slot), `c-contributor.byline`, `c-contributor.stack`,
   `c-contributor.summary` and `c-contributor.affiliation` join the existing name, names, avatar and
   card components. Each takes a person, an organization or a contribution. They are described in
-  [Contributors](docs/developers/reference/site-pages-and-appearance/components.md).
+  [Contributors](docs/framework/reference/site-pages-and-appearance/components.md).
 - **The person card shows the portal roles a person holds**, as a badge per role.
 - **`Person.objects.for_cards()`** prefetches everything a person's card reads, so a page listing
   people costs the same number of queries however many it shows. The people listing and the team
@@ -1857,11 +1857,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Projects, datasets, samples and measurements open on one consistent overview page.** The
   four pages share one layout (header, notices, a strip of figures, then content beside a side
   column of shared cards) and one list of `overview.` template blocks, documented in
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md). The project page lists its five
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md). The project page lists its five
   most recently updated datasets, charts records by type and growth by month, shows the team a
   readiness checklist, and counts for a visitor only the datasets they may see. The cards are
   the `c-card.*` components, described in
-  [Cards](docs/developers/reference/site-pages-and-appearance/components.md), and a portal changes a page by
+  [Cards](docs/framework/reference/site-pages-and-appearance/components.md), and a portal changes a page by
   overriding one block, or one method of `RecordOverviewPlugin`, which every overview plugin now
   subclasses. Dates on these pages follow the active language, and every string on them is
   translatable.
@@ -1870,7 +1870,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a timeline card of its key dates, its citation and its related publications worded from the
   publication's side. A public dataset that is not published shows a visitor its description,
   counts and charts, and never a record. The team sees a "Ready to publish?" checklist of seven
-  required and three recommended items until the dataset is published. See [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  required and three recommended items until the dataset is published. See [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - **The sample page follows the specimen, and a sample type adds its own fields by providing one
   template.** It shows the type and status, a timeline joining each step's date, people and
   notes, the measurements made on the sample (including those another team recorded in its own
@@ -1879,7 +1879,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   linked. A portal gives a sample type its page with `<app_label>/<model_name>_overview.html`, a
   subtype inherits its parent type's page, and the demo's rock sample is the worked example. `SampleQuerySet` and `MeasurementQuerySet` now get `published()`
   and `visible_to()` from `fairdm.core.managers.RecordVisibilityMixin`. See
-  [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - **The measurement page shows the result and how it was obtained, and a measurement type adds its
   own fields by providing one template.** It shows the result with its uncertainty, a timeline of
   how the measurement was set up, made and taken down, the sample it was made on as a small version
@@ -1889,13 +1889,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   state of its sample's dataset, and a sample in an unpublished dataset is described as one and
   never named, linked or mapped. A portal gives a measurement type its page with
   `<app_label>/<model_name>_overview.html`, and the demo's XRF measurement is the worked example.
-  See [Overview pages](docs/developers/reference/plugins-and-addons/overview-plugins.md).
+  See [Overview pages](docs/framework/reference/plugins-and-addons/overview-plugins.md).
 - **`manage.py seed_overviews` loads development data for the overview pages**, and creates
   `regular.user@example.com`, `staff.user@example.com` and `super.user@example.com` when they are
   missing. It refuses to run outside development, leaves an existing account as it is, and
   replaces only the projects it created. `fairdm.E501` now reports these three addresses on a
   portal that is not in development. See
-  [Development accounts](docs/developers/reference/development-and-testing/development-accounts.md).
+  [Development accounts](docs/framework/reference/development-and-testing/development-accounts.md).
 - **Description text now has a 20,000-character ceiling.** Project, dataset, sample and
   measurement descriptions previously had no length limit anywhere between the editing page
   and the database. The limit is well beyond any real abstract or methods note, so ordinary

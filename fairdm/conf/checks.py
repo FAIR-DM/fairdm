@@ -397,7 +397,7 @@ def check_api_proxy_count(app_configs, **kwargs):
             "the caller controls.",
             hint=(
                 "Set REST_FRAMEWORK['NUM_PROXIES'] to the number of proxies in front of the "
-                "portal. See docs/developers/how-to/rest-api/count-api-callers-behind-a-proxy.md."
+                "portal. See docs/portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md."
             ),
             id="fairdm.W601",
         )

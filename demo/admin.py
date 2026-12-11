@@ -46,7 +46,7 @@ def get_actions(self, request):
 
 ## Related Documentation
 
-- **Admin Interface Guide**: `docs/developers/how-to/sample-and-measurement-types/customise-the-admin-for-a-measurement-type.md`
+- **Admin Interface Guide**: `docs/portal-developers/how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md`
   - Complete guide to customizing admin interfaces
 
 - **Dataset Admin Reference**: `fairdm/core/dataset/admin.py`
@@ -72,7 +72,7 @@ class MySampleConfig(ModelConfiguration):
     fields = ["name", "location", "date"]
 ```
 
-See `docs/developers/reference/sample-and-measurement-types/registry.md` for details.
+See `docs/framework/reference/registering-types/registry.md` for details.
 
 ## Best Practices
 
@@ -280,7 +280,7 @@ class RockSampleAdmin(SampleChildAdmin):
 
     See Also:
         - fairdm.core.sample.admin.SampleAdmin: Base admin class
-        - docs/developers/how-to/sample-and-measurement-types/add-a-sample-type.md: Admin customization guide
+        - docs/portal-developers/how-to/your-data-model/add-a-sample-type.md: Admin customization guide
     """
 
     base_model = RockSample
@@ -326,7 +326,7 @@ class WaterSampleAdmin(SampleChildAdmin):
 
     See Also:
         - fairdm.core.sample.admin.SampleAdmin: Base admin class
-        - docs/developers/how-to/sample-and-measurement-types/add-a-sample-type.md: Admin customization guide
+        - docs/portal-developers/how-to/your-data-model/add-a-sample-type.md: Admin customization guide
     """
 
     base_model = WaterSample
@@ -376,7 +376,7 @@ class ExampleMeasurementAdmin(MeasurementChildAdmin):
 
     See Also:
         - fairdm.core.measurement.admin.MeasurementChildAdmin: Base admin class
-        - docs/developers/how-to/sample-and-measurement-types/customise-the-admin-for-a-measurement-type.md: Admin customization guide
+        - docs/portal-developers/how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md: Admin customization guide
     """
 
     base_model = ExampleMeasurement
@@ -426,7 +426,7 @@ class XRFMeasurementAdmin(MeasurementChildAdmin):
 
     See Also:
         - fairdm.core.measurement.admin.MeasurementChildAdmin: Base admin class
-        - docs/developers/how-to/sample-and-measurement-types/customise-the-admin-for-a-measurement-type.md: Admin customization guide
+        - docs/portal-developers/how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md: Admin customization guide
     """
 
     base_model = XRFMeasurement
@@ -477,7 +477,7 @@ class ICP_MS_MeasurementAdmin(MeasurementChildAdmin):
 
     See Also:
         - fairdm.core.measurement.admin.MeasurementChildAdmin: Base admin class
-        - docs/developers/how-to/sample-and-measurement-types/customise-the-admin-for-a-measurement-type.md: Admin customization guide
+        - docs/portal-developers/how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md: Admin customization guide
     """
 
     base_model = ICP_MS_Measurement

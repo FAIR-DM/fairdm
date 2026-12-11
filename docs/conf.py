@@ -24,7 +24,7 @@ html_theme_options.update(
             "image_light": "_static/fairdm_light.svg",
             "image_dark": "_static/fairdm_dark.svg",
         },
-        "header_links_before_dropdown": 4,
+        "header_links_before_dropdown": 5,
         # fairdm-docs adds a Changelog link to GitHub by default. The changelog is a
         # page of this site and sits in the More dropdown with the glossary and
         # contributing pages.
@@ -69,7 +69,7 @@ bibtex_default_style = "plain"
 # such as the live-reload server, leaves it out. Every other build includes it.
 SKIP_API = os.environ.get("DOCS_SKIP_API") == "1"
 if SKIP_API:
-    exclude_patterns = [*exclude_patterns, "developers/reference/api/**"]
+    exclude_patterns = [*exclude_patterns, "framework/reference/api/**"]
 else:
     extensions = [*extensions, "autodoc2"]
 
@@ -81,7 +81,7 @@ autodoc2_packages = [
         "exclude_dirs": ["__pycache__", "migrations", "tests", "templates", "static"],
     }
 ]
-autodoc2_output_dir = "developers/reference/api"
+autodoc2_output_dir = "framework/reference/api"
 autodoc2_render_plugin = "myst"
 autodoc2_hidden_objects = ["private", "dunder", "inherited"]
 
