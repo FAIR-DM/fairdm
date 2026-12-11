@@ -1,0 +1,5 @@
+{# A web address box with https:// joined to its front. #}
+<div class="join w-full">
+  <span class="join-item btn btn-disabled no-animation pointer-events-none" aria-hidden="true">https://</span>
+  <input type="{{ widget.type }}" name="{{ widget.name }}"{% if widget.value != None %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %} class="input join-item w-full {{ widget.extra_class }}">
+</div>
