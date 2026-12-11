@@ -6,7 +6,7 @@ This section is for you if you are setting up a portal for one research communit
 
 ## Tutorial
 
-- [Build your first sample and measurement types](tutorial.md)
+- [Build your first portal](tutorial/index.md)
 
 ## How to
 
@@ -74,7 +74,7 @@ These pages are in the Framework section with the rest of FairDM's reference.
 :hidden:
 :caption: Tutorial
 
-tutorial
+tutorial/index
 ```
 
 ```{toctree}

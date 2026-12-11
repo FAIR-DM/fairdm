@@ -194,7 +194,7 @@ class DensityMeasurementConfig(BaseMeasurementConfiguration):
 `````
 
 From those two files your portal gets pages to list and view each type, forms, tables, search
-filters, an API and data import and export. The [tutorial](portal-developers/tutorial.md) walks you
+filters, an API and data import and export. The [tutorial](portal-developers/tutorial/index.md) walks you
 through it from an empty project.
 
 ## Built on tools you can trust
