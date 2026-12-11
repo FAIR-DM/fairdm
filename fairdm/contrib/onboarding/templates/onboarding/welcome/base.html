@@ -6,7 +6,7 @@
   page's background and everything of the step sits in one card. Below 48rem the run of steps gives
   way to "Step n of total" and a bar.
 {% endcomment %}
-{% block title %}{% block step_title %}{% trans "Set up your profile" %}{% endblock step_title %}{% endblock title %}
+{% block title %}{% firstof identity.dataset.name config.site_name as portal %}{% block step_title %}{% trans "Set up your profile" %}{% endblock step_title %} – {{ portal }}{% endblock title %}
 {% block styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
@@ -33,7 +33,7 @@
     </header>
     <main class="ob-main" id="main">
       {% if number %}
-        <nav class="ob-steps-wide" aria-label="{% trans 'Steps of setting up your profile' %}">
+        <nav class="ob-steps-wide" aria-label="{% trans 'Onboarding steps' %}">
           <c-steps>
             {% for step in run %}
               <c-steps.step variant="{% if step.state != 'to_come' %}primary{% endif %}" current="{% if step.state == 'current' %}true{% endif %}" content="{% if step.state == 'done' %}✓{% elif step.state == 'skipped' %}–{% else %}{{ step.number }}{% endif %}">

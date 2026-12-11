@@ -873,8 +873,8 @@ class IdentityView(LoginRequiredMixin, IdentityContext, FairDMTemplateView):
     template_name = "onboarding/identity/identity.html"
     page_title = _("Your identity")
     page_lead = _(
-        "How you sign in, your email addresses and the identifiers that go "
-        "into published metadata with your name."
+        "How you sign in, the identifiers that go into published metadata with "
+        "your name, and your email addresses."
     )
 
     def email_rows(self):

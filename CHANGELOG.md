@@ -38,6 +38,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A card header takes its badges in its default slot and its end-aligned content in `end`.** In a portal's own templates, `<c-slot name="badges">` on `<c-card.header>` and `<c-modal.header>` is removed (put its content directly inside the header) and `<c-slot name="actions">` becomes `<c-slot name="end">`. A link card takes `href` and `label` on `<c-card>` and no longer takes `href` on its header. The `mvp-card-*`, `mvp-modal-*` and `mvp-box-layout` classes are removed.
 - **django-mvp no longer draws a dock, so FairDM draws its own.** `MobileFooterMenu`, `DockMenu`, the `"dock"` renderer, `layout.dock` and `<c-mvp.dock.item>` are removed from django-mvp. FairDM's `base.html` fills `{% block app.dock %}` with `<c-app.dock />`, and the dock's items are `<c-app.dock-item>`, which takes the same `section`, `active`, `current-icon` and `toggle` attributes `<c-mvp.dock.item>` took. A portal that overrides `cotton/app/dock.html` should use it, or daisy-cotton's `<c-dock.item>`. `layout.navbar.mobile.sidebar_toggle` is `False`, because the dock carries the sidebar's button.
 - Update django-flex-menus to 0.4.7 and fairdm-docs to 7ede0db.
+- The profile edit forms take the same rule for links as the setting-up step: `https://` only and
+  at most three links, with more already stored kept. The website field takes `https://` only too.
+- The home page's setting-up card, the setting-up steps' tab titles and navigation name, the
+  Your identity page's wording and its sign-in links, and the organization search results on the
+  manage-an-organization pages read as in the approved onboarding design.
+- A record tab or listing gives a registered table its rows as a `TableQuerysetData`, not a
+  queryset, so a table cannot call `select_related()` or `prefetch_related()` on `data` in its
+  `__init__`: add the related records to the model's queryset instead, as
+  [Load related records for a table](docs/framework/how-to/extending-pages/customise-a-generated-component.md)
+  describes. The tab keeps the table's own `Meta.exclude` beside the columns it hides itself, and
+  a table that leaves out `name` is led by the dataset only.
 
 ### Added
 
@@ -50,6 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Development writes backups to the directory in `BACKUP_DIR`.** The development settings
   replaced `STORAGES` without a `dbbackup` storage, so backups were written into the media
   directory. They now go to `BACKUP_DIR`, or to `backups/` beside the project when that is empty.
+- A record's tabs no longer fail when its registered table leaves out the `name` column.
+- A dataset's DataCite XML validates against the 4.4 schema on `language`, `publisher` and
+  `identifier`: the language is left out when none is known, the DOI is written as the identifier
+  and the publisher is the portal's own name.
 
 ### Removed
 

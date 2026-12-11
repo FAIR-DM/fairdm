@@ -36,18 +36,18 @@
                   <span class="ob-row__name">{{ account.get_provider.name }}</span>
                   <span class="ob-row__meta">{{ account }}</span>
                 </div>
-                <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Manage" %}</a>
+                <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Unlink" %}</a>
               </c-list.row>
             {% endfor %}
           </c-list>
-          <p class="ob-small ob-muted">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on and you connect them." %}</p>
+          <p class="ob-small ob-muted">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on." %}</p>
         </c-card.body>
       </c-card>
 
       <c-card border id="emails">
         <c-card.header title="{% trans 'Email addresses' %}" />
         <c-card.body>
-          <p class="ob-why">{% trans "An email at your organization confirms that you work there. Only you and the portal's staff see your emails." %}</p>
+          <p class="ob-why">{% trans "An email at your organization confirms that you work there, and finds records you were credited on under that address. Only you and the portal's staff see your emails." %}</p>
           <c-list class="ob-rows ob-rows--tight">
             {% for row in email_rows %}
               <c-list.row>
