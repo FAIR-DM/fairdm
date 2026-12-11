@@ -167,6 +167,18 @@ class AffiliationPicker:
         ]
         return [(org, self.address(org=org.uuid)) for org in found[:PORTAL_RESULTS]]
 
+    @staticmethod
+    def ror_detail(record):
+        """Return the line under a registry row's name.
+
+        Args:
+            record: The organization as ``Ror.search`` returns it.
+
+        Returns:
+            Where it is.
+        """
+        return record["place"]
+
     def ror_rows(self, orcid):
         """Return what ROR finds under the typed name that the portal does not hold.
 
@@ -195,7 +207,7 @@ class AffiliationPicker:
             {
                 "name": record["name"],
                 "initials": initials_of(record, True)[:3],
-                "detail": record["place"],
+                "detail": self.ror_detail(record),
                 "url": self.address(ror=ror),
             }
             for ror, record in ids.items()
@@ -327,6 +339,24 @@ class OrganizationPicker(AffiliationPicker):
         if not self.query:
             return []
         return super().portal_rows(orcid)
+
+    @staticmethod
+    def ror_detail(record):
+        """Return the line under a registry row's name, in the order a portal row has.
+
+        Args:
+            record: The organization as ``Ror.search`` returns it.
+
+        Returns:
+            Its place, its kind, what it is part of and its other names, joined with a
+            dot, each only when the registry lists it.
+        """
+        facts = [record["place"], record["kind"]]
+        if record["parent"]:
+            facts.append(_("part of %(parent)s") % {"parent": record["parent"]})
+        if record["others"]:
+            facts.append(_("also %(names)s") % {"names": ", ".join(record["others"])})
+        return " · ".join(filter(None, facts))
 
     def facts_of(self, organization):
         """Return the line of facts under a portal organization's name.

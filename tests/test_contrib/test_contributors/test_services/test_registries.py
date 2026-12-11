@@ -392,6 +392,21 @@ class TestSearchRor:
         assert results[1]["name"] == "State University of New York at Potsdam"
         assert "Berlin" in results[2]["detail"]
 
+    def test_a_result_carries_its_place_kind_parent_and_other_names(
+        self, registry_network, recorded
+    ):
+        registry_network.answer(ROR_SEARCH, recorded("ror-search"))
+
+        gfz = Ror().search("Potsdam")["results"][0]
+
+        assert gfz["detail"] == f"{gfz['place']} · {gfz['kind']}"
+        assert gfz["parent"] == "Helmholtz Association of German Research Centres"
+        assert gfz["others"] == [
+            "Helmholtz Centre Potsdam - GFZ German Research Centre for Geosciences",
+            "Helmholtz-Zentrum Potsdam - Deutsches GeoForschungsZentrum GFZ",
+            "GFZ",
+        ]
+
     def test_the_term_goes_in_the_parameters(self, registry_network, recorded):
         registry_network.answer(ROR_SEARCH, recorded("ror-search"))
 

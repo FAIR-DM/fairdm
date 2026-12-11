@@ -34,8 +34,11 @@ def ror_record(ror_id, name):
         "id": f"https://ror.org/{ror_id}",
         "shown_id": f"ror.org/{ror_id}",
         "name": name,
-        "detail": "Education · Bremen, Germany",
+        "detail": "Bremen, Germany · Education",
         "place": "Bremen, Germany",
+        "kind": "Education",
+        "parent": "",
+        "others": [],
         "domains": [],
     }
 
@@ -435,6 +438,35 @@ class TestOrganizationPicker:
         assert query_of(portal) == {"stage": "parent", "parent": f"org:{held.uuid}"}
         assert query_of(registry) == {"stage": "parent", "parent": "ror:04z8jg394"}
         assert "new_row" not in context
+
+
+class TestOrganizationPickerRegistryRows:
+    def test_a_row_lists_what_the_registry_knows_in_the_order_of_a_portal_row(
+        self, person, ror_says
+    ):
+        ror_says(
+            {
+                **ror_record("04z8jg394", "GFZ Potsdam"),
+                "parent": "Helmholtz Association",
+                "others": ["GFZ", "Helmholtz Centre Potsdam"],
+            }
+        )
+
+        row = organization_results(person, "gfz")["ror"][0]
+
+        assert row["detail"] == (
+            "Bremen, Germany · Education · part of Helmholtz Association"
+            " · also GFZ, Helmholtz Centre Potsdam"
+        )
+
+    def test_a_row_with_no_parent_and_no_other_names_has_only_its_place_and_kind(
+        self, person, ror_says
+    ):
+        ror_says(ror_record("04z8jg394", "GFZ Potsdam"))
+
+        row = organization_results(person, "gfz")["ror"][0]
+
+        assert row["detail"] == "Bremen, Germany · Education"
 
 
 class TestOrganizationPickerBeforeTyping:
