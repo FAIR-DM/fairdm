@@ -88,6 +88,12 @@ The table has the columns you listed, with the dataset icon, **Latitude** and **
 
 The table shows the species in capitals. A class option also accepts a dotted path such as `"fieldwork.tables.PlantSampleTable"`. Each component builds on its own base, which the reference lists under [Component classes](../../reference/registering-types/model-configuration.md#component-classes).
 
+### Load related records for a table
+
+A record tab or a listing gives a table its rows as a `TableQuerysetData`, not as a queryset, so a table that calls `data.select_related(...)` or `data.prefetch_related(...)` in its `__init__` fails with `AttributeError`. Add the related records to the model's queryset instead. The tab and the listing call the queryset's `with_related()` when the type's manager defines it, and `Sample` and `Measurement` managers already do.
+
+A table may leave out the `name` column, in `Meta.exclude` or by not listing it. The tab then leads with the dataset only. Whatever a table lists in `Meta.exclude` stays out, beside the columns the tab hides itself.
+
 ## Build a component in code
 
 Use this when a declaration cannot say what you need, because the answer has to be worked out.
