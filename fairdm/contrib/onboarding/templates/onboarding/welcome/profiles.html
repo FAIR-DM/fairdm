@@ -9,6 +9,7 @@
       {% if form.needs_review %}{% trans "We found some unclaimed profiles in the portal that might be you. Select any profiles that belong to you and we'll have a community manager verify and associate these profiles with your account." %}
       {% elif candidates %}{% if orcid_linked %}{% trans "We found some unclaimed profiles in the portal credited to your ORCID iD or email. Select any that belong to you and they join your account straight away." %}{% else %}{% trans "We found some unclaimed profiles in the portal credited to your email. Select any that belong to you and they join your account straight away." %}{% endif %}
       {% else %}{% trans "People are often credited on a record before they join. Joining that profile to yours makes the credits yours, so there is one of you in the portal." %}{% endif %}
+      <a class="link" href="{{ claim_docs_url }}" target="_blank" rel="noopener">{% trans "Learn more" %}</a>
     </p>
   </div>
 
