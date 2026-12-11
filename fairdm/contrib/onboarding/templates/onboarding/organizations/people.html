@@ -7,7 +7,7 @@
       <c-card border id="waiting">
         <c-card.header title="{% trans 'Waiting for you' %}" />
         <c-card.body>
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--tight">
             {% for row in joining %}
               <c-onboarding.person-row :person="row.affiliation.person" name="{{ row.affiliation.person.name }}">
                 <c-slot name="meta">
@@ -48,7 +48,7 @@
     <c-card border id="managers">
       <c-card.header title="{% trans 'Managers' %}" />
       <c-card.body>
-        <c-list class="ob-rows">
+        <c-list class="ob-rows ob-rows--tight">
           {% for affiliation in managers %}
             <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}{% if affiliation.person == request.user %} ({% trans 'you' %}){% endif %}">
               <c-slot name="meta"><span>{% if affiliation.type == 3 %}{% trans "Owner" %}{% else %}{% trans "Manager" %}{% endif %}</span></c-slot>
@@ -74,7 +74,7 @@
       </c-card.header>
       <c-card.body>
         {% if members %}
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--tight">
             {% for affiliation in members %}
               <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}">
                 <c-slot name="meta">
@@ -101,7 +101,7 @@
       <c-card border id="groups">
         <c-card.header title="{% trans 'Groups within it' %}" />
         <c-card.body>
-          <div class="ob-rows">
+          <div class="ob-rows ob-rows--tight">
             {% for group in groups %}
               <div><a class="link" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}">{{ group.name }}</a></div>
             {% endfor %}
