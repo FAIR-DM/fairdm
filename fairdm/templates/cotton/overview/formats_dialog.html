@@ -9,7 +9,7 @@
     <span class="rf-dialog__name">{{ name }}</span>
   </c-modal.header>
   <c-modal.body class="rf-dialog__body">
-    <div class="rf-switch" role="tablist" aria-label="{% translate 'Format' %}">
+    <div class="ov-seg rf-switch" role="tablist" aria-label="{% translate 'Format' %}">
       {% for f in formats %}
         <button type="button" role="tab" id="rf-tab-{{ f.key }}" data-rf-tab="{{ f.key }}" aria-selected="false" aria-controls="rf-panel" tabindex="-1">{{ f.label }}</button>
       {% endfor %}
