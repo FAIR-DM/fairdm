@@ -160,6 +160,26 @@
       open(opener.dataset.rfOpen);
     });
 
+    // On a phone the Metadata button opens the viewer straight away: its switch already lists
+    // every format with what each is for, and a menu that tall would sit under the bottom bar.
+    var narrow = window.matchMedia("(max-width: 639px)");
+    document.querySelectorAll(".rf-dropdown > button").forEach(function (trigger) {
+      function intercept(event) {
+        if (!narrow.matches) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.type !== "click") return;
+        trigger.blur();
+        var key = null;
+        try { key = localStorage.getItem("fairdm.recordFormat"); } catch (e) { key = null; }
+        open(byKey[key] ? key : formats[0].key);
+      }
+      trigger.addEventListener("mousedown", intercept, true);
+      trigger.addEventListener("pointerdown", intercept, true);
+      trigger.addEventListener("click", intercept, true);
+      trigger.setAttribute("aria-haspopup", "menu");
+    });
+
     dialog.querySelector("[data-rf-retry]").addEventListener("click", function () {
       if (current) { delete cache[current.key]; show(current.key); }
     });

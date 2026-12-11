@@ -1,6 +1,6 @@
 # Prototype: a record's metadata in other formats
 
-Branch `prototype-record-formats`. It is never merged. This document is what the specifications
+Branch `prototype-record-formats`, issue https://github.com/FAIR-DM/fairdm/issues/847. It is never merged. This document is what the specifications
 and plans read.
 
 ## The idea
@@ -57,7 +57,7 @@ so this covers the record's metadata.
 
 `&download=1` on an API format address adds `Content-Disposition: attachment`.
 
-## The feature, for the split
+## The feature
 
 This is one new way to work with a record: reading it in another format. Its stories:
 
@@ -72,7 +72,7 @@ This is one new way to work with a record: reading it in another format. Its sto
 Build order: the registry and the API formats (3, 5), then the page's redirect and `Link` header
 (4), then the menu and viewer (1, 2).
 
-Resolve work, not a feature: replacing the "Metadata downloads" placeholder in the fact sheet's
+Changes to what exists, not part of the feature: replacing the "Metadata downloads" placeholder in the fact sheet's
 "For machines" row, and replacing the "REST API" button on the person and organization pages with
 the Metadata menu.
 
@@ -95,9 +95,9 @@ the Metadata menu.
 | `fairdm/templates/cotton/overview/formats_dialog.html` | the viewer | same |
 | `fairdm/static/js/record-formats.js` | viewer behaviour, highlighting, `#metadata-` links | same |
 | `fairdm/static/css/fairdm.css`, the "record formats (prototype)" block at the end | menu and viewer styles | same |
-| `fairdm/templates/cotton/overview/sheet.html`, "For machines" | format buttons and Browse the API | the resolve task |
+| `fairdm/templates/cotton/overview/sheet.html`, "For machines" | format buttons and Browse the API | the changes to existing pages |
 | `fairdm/templates/overview/page.html` | the menu in the header actions, `<link rel="describedby">` in the head, the script | the menu-and-viewer story |
-| `contributors/overview/person.html`, `organization.html` | the menu in place of the REST API button | the resolve task |
+| `contributors/overview/person.html`, `organization.html` | the menu in place of the REST API button | the changes to existing pages |
 
 Screens, with the seeded demo data (no prototype seed is needed: the feature stores nothing):
 
@@ -122,6 +122,8 @@ None. The registry is code. Formats are built from the records on each request.
   `Accept` with a 303 to it, as a DOI does. The menu links to the API address.
 - **A viewer, not a bare link.** Clicking a format opens it in a viewer on the page. The entry is
   still a link, so opening it in a new tab or saving it goes to the raw address.
+- **On a phone, Metadata opens the viewer straight away**, on the last format used. The viewer's
+  switch lists every format with what it is for, and a menu that tall sat under the bottom bar.
 - **The menu is called "Metadata"** and sits beside Cite and Share. It reuses the records tables'
   Export menu styles, so the two read as one family.
 - **BibTeX and RIS are listed under "Citation"**, pointing at the citation files that exist now.
