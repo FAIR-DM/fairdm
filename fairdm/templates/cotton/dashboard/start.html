@@ -8,7 +8,7 @@
       {% if start.create_project %}
         <c-card class="dash-start__card record-project">
           <c-card.header>
-            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="project" aria-hidden="true" class="shrink-0" /><a class="link link-hover" href="{{ start.create_project }}">{% translate 'New project' %}</a></h2>
+            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="project" class="shrink-0" /><a class="link link-hover" href="{{ start.create_project }}">{% translate 'New project' %}</a></h2>
           </c-card.header>
           <c-card.body>
             <p>{% translate "For a grant, campaign or collaboration that will gather several datasets under one name." %}</p>
@@ -18,7 +18,7 @@
       {% if start.create_dataset %}
         <c-card class="dash-start__card record-dataset">
           <c-card.header>
-            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="dataset" aria-hidden="true" class="shrink-0" /><a class="link link-hover" href="{{ start.create_dataset }}">{% translate 'New dataset' %}</a></h2>
+            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="dataset" class="shrink-0" /><a class="link link-hover" href="{{ start.create_dataset }}">{% translate 'New dataset' %}</a></h2>
           </c-card.header>
           <c-card.body>
             <p>{% translate "For one body of samples and measurements you will share, cite and publish." %}</p>
@@ -27,7 +27,9 @@
       {% endif %}
       {% if start.importable %}
         <c-card class="dash-start__card record-sample">
-          <c-card.header title="{% translate 'Import a file' %}" icon="import" />
+          <c-card.header>
+            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="import" class="shrink-0" /><span class="min-w-0">{% translate 'Import a file' %}</span></h2>
+          </c-card.header>
           <c-card.body>
             <p>{% translate "For a spreadsheet of samples or measurements, added to a dataset you can edit." %}</p>
             <button type="button" class="dash-stretch" onclick="document.getElementById('dash-import').showModal()" aria-haspopup="dialog">
@@ -38,7 +40,7 @@
       {% elif start.create_dataset %}
         <c-card class="dash-start__card record-sample">
           <c-card.header>
-            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="import" aria-hidden="true" class="shrink-0" /><a class="link link-hover" href="{{ start.create_dataset }}">{% translate 'Import a file' %}</a></h2>
+            <h2 class="card-title flex min-w-0 items-center gap-2 font-semibold text-[length:var(--cardtitle-fs,1.125rem)]"><c-icon name="import" class="shrink-0" /><a class="link link-hover" href="{{ start.create_dataset }}">{% translate 'Import a file' %}</a></h2>
           </c-card.header>
           <c-card.body>
             <p>{% translate "Files are imported into a dataset. Create one first, then bring in your spreadsheet." %}</p>

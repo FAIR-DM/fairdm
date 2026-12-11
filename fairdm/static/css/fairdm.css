@@ -1901,6 +1901,7 @@ a.ov-row__title:hover { text-decoration: underline; }
   box-shadow: inset 0 3px 0 var(--record);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+@media (max-width: 40rem) { .dash-start__card .mvpl-header, .dash-start__card .card-body { padding-inline: 1rem; } }
 .dash-start__card:hover, .dash-start__card:focus-within { border-color: var(--record); background: color-mix(in oklch, var(--record-tint) 45%, var(--color-base-100)); }
 .dash-start__card .card-title > :first-child { color: var(--record); }
 .dash-start__card p { margin: 0; font-size: 0.8125rem; color: var(--ov-muted); }
@@ -1941,4 +1942,11 @@ a.ov-row__title:hover { text-decoration: underline; }
 .mvp-dock {
   background-color: var(--root-bg);
   color: var(--color-base-content);
+}
+
+/* Its icons are a 20 pixel square above the label. */
+.mvp-dock .bi {
+  display: flex;
+  font-size: 1.25rem;
+  line-height: 1;
 }
