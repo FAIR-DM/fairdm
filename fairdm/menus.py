@@ -46,6 +46,20 @@ def reviews_requests(request, **kwargs):
     return bool(user and PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER))
 
 
+def _is_signed_in(request, **kwargs):
+    """Return whether the request's user is signed in.
+
+    Args:
+        request: The current request.
+        **kwargs: Unused menu check keyword arguments.
+
+    Returns:
+        ``True`` when the user is signed in.
+    """
+    user = getattr(request, "user", None)
+    return bool(user and user.is_authenticated)
+
+
 def _can_reach_administration(request, **kwargs):
     """Return whether the request's user may open the administration interface.
 
@@ -122,14 +136,20 @@ AppMenu.extend(
                     extra_context={"icon": "organization"},
                 ),
                 MenuItem(
-                    name=_("Requests to review"),
-                    view_name="onboarding:review-requests",
-                    check=reviews_requests,
+                    name=_("Team"),
+                    view_name="team",
                     extra_context={"icon": "member"},
                 ),
                 MenuItem(
-                    name=_("Team"),
-                    view_name="team",
+                    name=_("Manage an organisation"),
+                    view_name="onboarding:organization-manage",
+                    check=_is_signed_in,
+                    extra_context={"icon": "organization"},
+                ),
+                MenuItem(
+                    name=_("Requests to review"),
+                    view_name="onboarding:review-requests",
+                    check=reviews_requests,
                     extra_context={"icon": "member"},
                 ),
             ],

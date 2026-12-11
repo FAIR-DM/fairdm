@@ -21,7 +21,7 @@
   {% endif %}
   {% if setting_up.waiting %}
     <c-overview.panel title="{% translate 'Your profile is in review' %}" id="in-review">
-      <p class="dash-setup__why">{% blocktranslate count count=setting_up.waiting %}A community manager is checking the profile you said is yours. We'll email you when they have.{% plural %}A community manager is checking the {{ count }} profiles you said are yours. We'll email you when they have.{% endblocktranslate %}</p>
+      <p class="dash-setup__why">{% blocktranslate count count=setting_up.waiting %}A community manager is checking {{ count }} profile you said is yours. We'll email you when they have.{% plural %}A community manager is checking the {{ count }} profiles you said are yours. We'll email you when they have.{% endblocktranslate %}</p>
     </c-overview.panel>
   {% endif %}
 </div>

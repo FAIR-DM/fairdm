@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The Community menu lists "Manage an organisation" after Team, for anyone signed in, and "Requests to review" after it.** The home page's Finish onboarding card asks for the ORCID iD before where the person works.
 - **Breaking for upgrades: a production portal keeps its uploaded files and its backups on S3, and
   refuses to start without a bucket.** The production settings no longer fall back to the local
   disk: `STORAGES["default"]` and `STORAGES["dbbackup"]` are S3 storages whatever the `S3_*`

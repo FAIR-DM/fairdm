@@ -141,8 +141,8 @@ class TestOnboardingManagerStatusFor:
 
         assert [part["url_name"] for part in status["parts"]] == [
             "onboarding:name",
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:confirm",
         ]
         assert (status["done"], status["total"]) == (0, 4)
@@ -153,8 +153,8 @@ class TestOnboardingManagerStatusFor:
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:confirm",
         ]
         assert (status["done"], status["total"]) == (1, 4)
@@ -172,8 +172,8 @@ class TestOnboardingManagerStatusFor:
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:about",
             "onboarding:confirm",
         ]

@@ -109,13 +109,18 @@ class TestMenuLinks:
 
 
 class TestTheSidebarMenu:
-    def test_managing_an_organization_is_not_in_the_sidebar(self):
+    def test_the_community_group_ends_with_team_managing_and_reviewing(self):
         from mvp.menus import AppMenu
 
-        view_names = [
-            getattr(child, "view_name", None)
+        community = next(
+            group
             for group in AppMenu.children
-            for child in getattr(group, "children", [])
-        ]
+            if str(getattr(group, "name", "")) == "Community"
+        )
+        view_names = [child.view_name for child in community.children]
 
-        assert "onboarding:organization-manage" not in view_names
+        assert view_names[-3:] == [
+            "team",
+            "onboarding:organization-manage",
+            "onboarding:review-requests",
+        ]

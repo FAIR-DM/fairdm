@@ -66,7 +66,7 @@ class OnboardingManager(models.Manager):
             `done`, `total` and `waiting`, the profiles the person said are theirs that
             a community manager has yet to check. The identifiers step is listed as
             linking an ORCID iD, whether it was done or skipped, until the person has
-            linked one. A person who has confirmed has no parts.
+            linked one, and comes right after the name. A person who has confirmed has no parts.
         """
         record = self.filter(person=person).first()
         if record is None:
@@ -81,7 +81,11 @@ class OnboardingManager(models.Manager):
             return {"parts": [], "done": total, "total": total, "waiting": waiting}
         linked = Identifying(person).orcid() is not None
         parts = []
-        for step in STEPS:
+        # The ORCID iD is asked for right after the name, ahead of where the person works.
+        ordered = sorted(
+            STEPS, key=lambda step: step.key not in (STEPS[0].key, IDENTIFIERS_KEY)
+        )
+        for step in ordered:
             if not step.citable:
                 continue
             if step.key == IDENTIFIERS_KEY and linked:

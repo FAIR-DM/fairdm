@@ -647,7 +647,7 @@ class TestStepsGoOnToConfirm:
         status = Onboarding.objects.status_for(named.person)
 
         urls = [part["url_name"] for part in status["parts"]]
-        assert urls == [AFFILIATIONS_URL, IDENTIFIERS_URL, CONFIRM_URL]
+        assert urls == [IDENTIFIERS_URL, AFFILIATIONS_URL, CONFIRM_URL]
         assert (status["done"], status["total"]) == (1, 4)
 
 
