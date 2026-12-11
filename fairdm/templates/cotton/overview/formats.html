@@ -1,0 +1,23 @@
+{# @description The header's Metadata menu: every format the record can be read in, each opening a viewer that shows it with Copy, Download and Open. The entries are links to the format's address, so they work without the script. #}
+{# @prop formats:list | description:"The record's formats, as fairdm.contrib.formats.registry.menu_entries gives them." #}
+{# @prop kind:text | description:"The word for the record's kind, used in the menu's heading." #}
+{# @prop name:text | description:"The record's name, shown under the viewer's title." #}
+{% load i18n %}
+<c-vars formats kind name />
+{% if formats %}
+  <c-mvp.dropdown halign="end" text="{% translate 'Metadata' %}" icon="api" size="sm" content_class="ie-menu__panel rf-menu" class="rf-dropdown">
+    <p class="ie-menu__title">{% blocktranslate %}This {{ kind }} as{% endblocktranslate %}</p>
+    <ul class="ie-menu__formats">
+      {% for f in formats %}{% if f.group == "metadata" %}
+        <li><a href="{{ f.url }}" data-rf-open="{{ f.key }}" type="{{ f.media_type }}"><span class="ie-menu__fmt">{{ f.label }}</span><span class="ie-menu__hint">{{ f.summary }}</span></a></li>
+      {% endif %}{% endfor %}
+    </ul>
+    {% for f in formats %}{% if f.group == "citation" %}
+      {% ifchanged f.group %}<p class="ie-menu__title">{% translate "Citation" %}</p><ul class="ie-menu__formats">{% endifchanged %}
+      <li><a href="{{ f.url }}" data-rf-open="{{ f.key }}" type="{{ f.media_type }}"><span class="ie-menu__fmt">{{ f.label }}</span><span class="ie-menu__hint">{{ f.summary }}</span></a></li>
+      {% if forloop.last %}</ul>{% endif %}
+    {% endif %}{% endfor %}
+    <p class="ie-menu__foot">{% translate "A program can ask this page's address for any of these, by format or by media type." %}</p>
+  </c-mvp.dropdown>
+  <c-overview.formats-dialog :formats="formats" name="{{ name }}" />
+{% endif %}

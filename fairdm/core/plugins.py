@@ -73,6 +73,43 @@ class OverviewPlugin(Plugin, FairDMTemplateView):
         """Use the object's string representation as the page title."""
         return str(self.base_object)
 
+    # Prototype: the record's other formats.
+    def get(self, request, *args, **kwargs):
+        """Redirect a request for a format to the address that serves it, else draw the page.
+
+        ``?format=datacite`` on the page, or an ``Accept`` header naming a format's media type,
+        is answered with a 303 to that format's address, as a DOI resolver answers. The page
+        itself carries a Signposting ``Link`` header listing every format.
+        """
+        from django.http import HttpResponseRedirect
+
+        from fairdm.contrib.formats import registry as formats
+
+        record = self.base_object
+        fmt = formats.negotiate(request, record)
+        if fmt is not None:
+            target = formats.address(record, fmt)
+            if target:
+                response = HttpResponseRedirect(target)
+                response.status_code = 303
+                response["Vary"] = "Accept"
+                return response
+        response = super().get(request, *args, **kwargs)
+        if links := formats.link_header(request, record):
+            response["Link"] = links
+        response["Vary"] = "Accept"
+        return response
+
+    def get_context_data(self, **kwargs):
+        """Add the record's formats, for the Metadata menu and dialog."""
+        from fairdm.contrib.formats import registry as formats
+
+        context = super().get_context_data(**kwargs)
+        record = self.base_object
+        context["record_formats"] = formats.menu_entries(self.request, record)
+        context["record_formats_api"] = formats.api_detail_url(record)
+        return context
+
 
 class CitationFile(Plugin, View):
     """One format of a record's citation as a file, at ``<record>/cite/<format>/``.

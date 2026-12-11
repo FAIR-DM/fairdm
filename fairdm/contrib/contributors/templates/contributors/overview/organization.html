@@ -54,9 +54,8 @@
 {% block overview.actions %}
   {% permalink organization as permalink %}
   <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
-  {% if api_url %}
-    <c-button href="{{ api_url }}" text="{% translate 'REST API' %}" icon="api" size="sm" />
-  {% endif %}
+  {% translate "organization" as kind_word %}
+  <c-overview.formats :formats="record_formats" kind="{{ kind_word }}" name="{{ organization.name }}" />
   {% if can_manage %}
     <c-mvp.dropdown halign="end" text="{% translate 'Manage' %}" icon="edit" size="sm" content_class="w-56">
       <c-menu class="w-full">

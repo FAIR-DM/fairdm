@@ -9,9 +9,10 @@
 {# @prop funding:list | description:"The awards. None leaves the section out." #}
 {# @prop can_manage:boolean | description:"The viewer is on the team. With no funding, it then says why it matters." #}
 {# @prop api_url:text | description:"The record's REST API address." #}
+{# @prop formats:list | description:"The record's formats, each opening the Metadata viewer." #}
 {# @slot <div><dt>Instrument</dt><dd>Bruker S8 Tiger</dd></div> — Rows added to the details section. #}
 {% load i18n %}
-<c-vars rows identifiers portal_id permalink local_id funding can_manage api_url edit kind />
+<c-vars rows identifiers portal_id permalink local_id funding can_manage api_url edit kind formats />
 <section class="ov-panel ov-panel--side" aria-labelledby="sheet-heading" data-card="details">
   <div class="ov-panel__head">
     <h2 class="ov-panel__title" id="sheet-heading">{% translate "Details" %}</h2>
@@ -97,10 +98,8 @@
     <div class="ov-sheet__section">
       <h3 class="ov-sheet__heading">{% translate "For machines" %}</h3>
       <div class="ov-machine">
-        {% if api_url %}<a href="{{ api_url }}" class="btn btn-xs btn-outline"><c-icon name="api" aria-hidden="true" only />{% translate "REST API" %}</a>{% endif %}
-        {% translate "Metadata downloads" as downloads %}
-        {% translate "The DataCite JSON and schema.org JSON-LD records, served from this address." as reason %}
-        <c-actions.pending label="{{ downloads }}" icon="download" reason="{{ reason }}" size="xs" only />
+        {% for f in formats %}{% if f.group == "metadata" %}<a href="{{ f.url }}" class="btn btn-xs btn-outline" data-rf-open="{{ f.key }}" type="{{ f.media_type }}">{{ f.label }}</a>{% endif %}{% endfor %}
+        {% if api_url %}<a href="{{ api_url }}?format=api" class="btn btn-xs btn-ghost"><c-icon name="api" aria-hidden="true" only />{% translate "Browse the API" %}</a>{% endif %}
       </div>
     </div>
 

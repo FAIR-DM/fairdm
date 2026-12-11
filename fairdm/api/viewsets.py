@@ -52,6 +52,7 @@ from fairdm.api.serializers import (
     _validate_sample_serializer,
 )
 from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contrib.formats.api import RecordFormatsMixin
 from fairdm.core.models import Dataset, Measurement, Project, Sample
 from fairdm.core.project.models import PublicDatasetsProtect
 
@@ -82,7 +83,7 @@ class DeleteRefused(APIException):
     default_code = "delete_refused"
 
 
-class BaseViewSet(ModelViewSet):
+class BaseViewSet(RecordFormatsMixin, ModelViewSet):
     """Internal base class — see generated subclasses for API documentation.
 
     Portal developers: use :func:`generate_viewset` or subclass the per-model
@@ -180,7 +181,7 @@ class DatasetViewSet(BaseViewSet):
 
 
 @under_heading(CORE_HEADINGS["people"], ("list", "retrieve"))
-class PersonViewSet(ReadOnlyModelViewSet):
+class PersonViewSet(RecordFormatsMixin, ReadOnlyModelViewSet):
     """People credited on the portal's projects, datasets, samples and measurements.
 
     A person's profile is publicly accessible (read-only). Use this endpoint to look up the
@@ -212,7 +213,7 @@ class PersonViewSet(ReadOnlyModelViewSet):
 
 
 @under_heading(CORE_HEADINGS["organizations"], ("list", "retrieve"))
-class OrganizationViewSet(ReadOnlyModelViewSet):
+class OrganizationViewSet(RecordFormatsMixin, ReadOnlyModelViewSet):
     """Organizations credited on the portal's records, or that people are affiliated with.
 
     An organization's profile is publicly accessible (read-only). Use this endpoint to look up

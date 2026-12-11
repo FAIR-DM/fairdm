@@ -36,3 +36,9 @@ CONTROLLED_VOCABULARIES = {
         "sample-status",
     )
 }
+
+# Prototype only: the browser checks open every record's formats many times a minute.
+if DEBUG:  # noqa: F821
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update(  # noqa: F821
+        {"anon_burst": "2000/minute", "user_burst": "2000/minute"}
+    )

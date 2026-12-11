@@ -47,6 +47,8 @@
 
 {% block head %}
   {{ block.super }}
+  {% for f in record_formats %}<link rel="describedby" type="{{ f.media_type }}" href="{{ f.absolute_url }}" />
+  {% endfor %}
   {% if json_ld %}
     {% comment %}
       schema.org JSON-LD for search engines and harvesters. It carries nothing the viewer can't
@@ -134,6 +136,7 @@
           <div class="ov-hero__actions">
             {% block overview.actions %}
               <a href="#cite" class="btn btn-sm" data-jump-cite><c-icon name="cite" aria-hidden="true" only />{% translate "Cite" %}</a>
+              <c-overview.formats :formats="record_formats" kind="{{ record_kind }}" name="{{ record_title|default:record.name }}" />
               {% permalink record as permalink %}
               <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
               {% block overview.manage %}
@@ -178,7 +181,8 @@
                               local_id="{{ record.local_id|default:'' }}"
                               :funding="funding"
                               :can_manage="can_manage"
-                              api_url="{{ api_url|default:'' }}">{% block overview.details_extra %}{% endblock overview.details_extra %}</c-overview.sheet>
+                              api_url="{{ record_formats_api|default:api_url|default:'' }}"
+                              :formats="record_formats">{% block overview.details_extra %}{% endblock overview.details_extra %}</c-overview.sheet>
           {% endblock overview.details %}
 
           {% block overview.timeline %}{% endblock overview.timeline %}
@@ -218,4 +222,5 @@
     {% endblock overview.map_library %}
   {% endif %}
   <script src="{% static 'js/overview.js' %}"></script>
+  <script src="{% static 'js/record-formats.js' %}"></script>
 {% endblock extra_js %}

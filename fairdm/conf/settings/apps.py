@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "fairdm.contrib.location",
     "fairdm.contrib.identity",
     "fairdm.contrib.onboarding",
+    "fairdm.contrib.formats",
     # Ahead of allauth and mvp: it replaces templates both of them ship, and Django takes
     # the first one it finds.
     "mvp_accounts",
