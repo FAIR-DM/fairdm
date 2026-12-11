@@ -19,8 +19,6 @@
               <c-onboarding.claim-side label="{% trans 'The profile' %}" name="{{ entry.claim.profile_name }}" :side="entry.sides.profile" :credited_under="entry.claim.profile.email">
                 {% if entry.sides.credits.rows or entry.sides.credits.hidden %}
                   <c-onboarding.credit-list :credits="entry.sides.credits" plain small />
-                {% else %}
-                  <p class="ob-small ob-muted">—</p>
                 {% endif %}
               </c-onboarding.claim-side>
             </div>

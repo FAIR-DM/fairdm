@@ -258,7 +258,7 @@ class TestClaimsPart:
 
         assert claims_part(response).select('[role="status"]') == []
 
-    def test_an_empty_value_is_left_out_and_never_none(
+    def test_a_profile_with_no_credits_has_no_line_under_its_name(
         self, client, holder, waiting_claim
     ):
         client.force_login(holder)
@@ -267,7 +267,7 @@ class TestClaimsPart:
 
         profile_side = part.select(".ob-grid-2 > div")[1]
         assert profile_side.select("ul.ob-credit-list") == []
-        assert profile_side.select("p.ob-muted")[-1].get_text(strip=True) == "\u2014"
+        assert "\u2014" not in profile_side.get_text()
         assert "None" not in part.get_text(" ")
 
 
