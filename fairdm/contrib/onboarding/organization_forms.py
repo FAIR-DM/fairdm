@@ -111,7 +111,7 @@ class NewOrganizationForm(forms.Form):
         label=_("Website"),
         required=False,
         assume_scheme="https",
-        widget=forms.TextInput(attrs={"placeholder": "https://"}),
+        widget=forms.URLInput(attrs={"placeholder": "https://"}),
     )
     profile = forms.CharField(
         label=_("About it"),

@@ -315,9 +315,6 @@ class LinkForm(forms.Form):
     A bare address is stored with `https://` in front. A stored address shows
     without the `https://` the input draws before it, in a row of a formset as
     well as on its own.
-
-    Attributes:
-        helper: The crispy helper, which draws no `form` tag.
     """
 
     url = forms.URLField(
@@ -340,10 +337,6 @@ class LinkForm(forms.Form):
         super().__init__(*args, **kwargs)
         stored = self.initial.get("url") or ""
         self.initial["url"] = stored.removeprefix("https://")
-        self.helper = FormHelper()
-        self.helper.form_tag = False
-        self.helper.layout = Layout(Field("url"))
-        self.helper.label_class = "sm:sr-only"
 
 
 class BaseLinkFormSet(BaseFormSet):

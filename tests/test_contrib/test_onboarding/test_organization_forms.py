@@ -100,6 +100,11 @@ class TestNewOrganizationForm:
         assert form.is_valid(), form.errors
         assert form.cleaned_data["website"] == "https://example.org/lab"
 
+    def test_the_website_box_asks_the_browser_for_a_web_address(self, person):
+        form = self.form(person)
+
+        assert form["website"].field.widget.input_type == "url"
+
     def test_a_name_the_portal_holds_is_refused(self, person):
         OrganizationFactory(name="Open Water Lab")
 
