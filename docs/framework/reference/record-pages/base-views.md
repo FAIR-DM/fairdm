@@ -268,12 +268,12 @@ A confirmation page that deletes an object.
 | `related_objects_max_per_group` | `int` | `25` | How many related objects are listed in each group |
 | `related_objects_attrs` | dict | `{"variant": "info"}` | Attributes of the alert that holds the related-objects summary |
 
-Hooks: `get_confirmation_value()`, `get_back_url()`, `get_back_url_fallback()`, `get_success_url()`.
+Hooks: `get_confirmation_value()`, `get_back_url()`, `get_success_url()`.
 
 `MVPDeleteView` handles two cases that matter on this page:
 
 - A record that something else relies on cannot be deleted, and the page says so instead of offering the confirmation. It lists what is in the way and draws no submit control. This covers relations declared `on_delete=PROTECT` and `on_delete=RESTRICT`.
-- `get_back_url()` uses the `?back` address only when it stays on the site. Otherwise it returns `get_back_url_fallback()`, which is the model's list page, or the record's own page when there is none.
+- `get_back_url()` uses the `?back` address only when it stays on the site. Otherwise it returns the model's list page, or the record's own page when there is none.
 
 ```python
 from fairdm.views import FairDMDeleteView

@@ -23,7 +23,6 @@ from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins import registry as plugin_registry
 from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.contrib.plugins.access import can_open, has_perm
-from fairdm.contrib.plugins.mixins import RecordOwnPageBackFallbackMixin
 from fairdm.core.dataset.forms import DatasetForm
 from fairdm.core.dataset.models import Dataset, DatasetDescription
 from fairdm.core.descriptions import VocabularyDescriptionsForm
@@ -382,7 +381,7 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
 
 
 @plugin_registry.register(Project, Dataset, Sample, Measurement, menu=False)
-class DeleteRecord(RecordEditingPage, RecordOwnPageBackFallbackMixin, FairDMDeleteView):
+class DeleteRecord(RecordEditingPage, FairDMDeleteView):
     """Delete the record, confirmed by typing its name, or its portal ID when it has no name.
 
     A project and a dataset say what goes with them as counts by record type, because listing

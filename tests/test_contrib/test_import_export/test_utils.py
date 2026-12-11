@@ -135,6 +135,21 @@ class TestBuildMetadataRequiredElements:
 
         assert metadata(dataset).find("d:publisher", NS).text == "Potsdam Data Portal"
 
+    def test_a_name_saved_on_the_identity_page_is_the_publisher(
+        self, dataset, settings
+    ):
+        from fairdm.contrib.identity.models import Identity
+
+        settings.SITE_NAME = "Potsdam Data Portal"
+        identity = Identity.get_solo()
+        identity.set_current_language("en")
+        identity.name = "Potsdam Geoscience Portal"
+        identity.save()
+
+        publisher = metadata(dataset).find("d:publisher", NS).text
+
+        assert publisher == "Potsdam Geoscience Portal"
+
     def test_a_portal_with_no_name_leaves_the_publisher_empty(self, dataset, settings):
         settings.SITE_NAME = ""
 

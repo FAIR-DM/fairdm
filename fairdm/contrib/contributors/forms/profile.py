@@ -32,7 +32,9 @@ def link_validator():
 def link_entry_error_messages():
     """Return the ``LinesField`` messages for a link that is refused or one too many."""
     return {
-        "invalid_entry": format_lazy("“%(entry)s” is not valid. {}", LINK_REFUSAL),
+        "invalid_entry": format_lazy(
+            "{} {}", _("“%(entry)s” is not valid."), LINK_REFUSAL
+        ),
         "too_many": _("Enter no more than %(max)d links."),
     }
 

@@ -3,10 +3,7 @@
 import pytest
 from django.http import Http404, HttpResponse
 
-from fairdm.contrib.plugins.mixins import (
-    PrivateRecordNotFoundMixin,
-    RecordOwnPageBackFallbackMixin,
-)
+from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.factories import DatasetFactory
 from fairdm.utils.choices import Visibility
 
@@ -21,23 +18,11 @@ class _StubPermissionRequiredMixin:
         return HttpResponse(status=403)
 
 
-class _StubFairDMDeleteView:
-    """Stand in for ``FairDMDeleteView``."""
-
-    def get_back_url_fallback(self) -> str:
-        return "/list/"
-
-
 class _PageWithNoPermissionMixin(
     PrivateRecordNotFoundMixin, _StubPermissionRequiredMixin
 ):
     registered_model = None
 
-    def __init__(self, base_object):
-        self.base_object = base_object
-
-
-class _PageWithBackFallbackMixin(RecordOwnPageBackFallbackMixin, _StubFairDMDeleteView):
     def __init__(self, base_object):
         self.base_object = base_object
 
@@ -89,14 +74,3 @@ class TestPrivateRecordNotFoundMixin:
 
         with pytest.raises(Http404, match="No dataset matches the given query."):
             page.handle_no_permission()
-
-
-class TestRecordOwnPageBackFallbackMixin:
-    def test_wins_over_fairdm_delete_views_own_fallback_in_the_mro(self):
-        class _Record:
-            def get_absolute_url(self):
-                return "/records/1/"
-
-        page = _PageWithBackFallbackMixin(_Record())
-
-        assert page.get_back_url_fallback() == "/records/1/"

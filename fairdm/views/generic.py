@@ -83,7 +83,7 @@ class FairDMHomeView(MVPHomeView):
         Returns:
             The name saved in the portal identity, or ``SITE_NAME`` when none has been saved.
         """
-        return Identity.get_solo().safe_translation_getter("name") or settings.SITE_NAME
+        return Identity.portal_name()
 
     def get_hero(self):
         """Return the hero's words and picture from ``HOME_PAGE_CONFIG``, over the defaults.

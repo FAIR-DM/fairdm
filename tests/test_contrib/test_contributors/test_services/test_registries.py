@@ -399,7 +399,7 @@ class TestSearchRor:
 
         gfz = Ror().search("Potsdam")["results"][0]
 
-        assert gfz["detail"] == f"{gfz['place']} · {gfz['kind']}"
+        assert gfz["detail"] == f"{gfz['kind']} · {gfz['place']}"
         assert gfz["parent"] == "Helmholtz Association of German Research Centres"
         assert gfz["others"] == [
             "Helmholtz Centre Potsdam - GFZ German Research Centre for Geosciences",

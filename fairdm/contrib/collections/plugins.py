@@ -642,19 +642,20 @@ class SampleMeasurements(Plugin, MultiTableMixin, FairDMTemplateView):
         self.sections = []
         for entry in type_counts(records):
             table_class = entry.config.get_table_class()
+            # Every row is on this sample, so the sample is no column.
+            hidden = hidden_columns(
+                table_class, *BOOKKEEPING_COLUMNS, "dataset", "sample"
+            )
             # A table that leaves the name out is not led by it.
             lead = (
                 ("name", "dataset_name")
-                if "name" in table_class.base_columns
+                if "name" in table_class.base_columns and "name" not in hidden
                 else ("dataset_name",)
             )
             table = table_class(
                 StableOrderData(type_rows(entry, records, user)),
                 prefix=f"{entry.slug}-",
-                # Every row is on this sample, so the sample is no column.
-                exclude=hidden_columns(
-                    table_class, *BOOKKEEPING_COLUMNS, "dataset", "sample"
-                ),
+                exclude=hidden,
                 extra_columns=[("dataset_name", DatasetColumn())],
                 sequence=(*lead, "..."),
             )

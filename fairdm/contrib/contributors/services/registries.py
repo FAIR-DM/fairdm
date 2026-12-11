@@ -605,8 +605,8 @@ class Ror:
     """Search ROR for organizations, fetch one record, and make a profile from it.
 
     A record is a dictionary with ``id`` (the ROR address), ``shown_id`` (the address
-    without its scheme), ``name`` (ROR's display name), ``detail`` (where it is and its
-    kind), ``place``, ``kind``, ``parent`` (the name of the organization it is part of,
+    without its scheme), ``name`` (ROR's display name), ``detail`` (its kind and
+    where it is), ``place``, ``kind``, ``parent`` (the name of the organization it is part of,
     empty when ROR lists none), ``others`` (its aliases and acronyms) and ``domains``
     (the internet domains ROR lists, in lower case).
     """
@@ -684,10 +684,8 @@ class Ror:
         kind = str(kinds.get(first, first.capitalize()))
         place = (item.get("locations") or [{}])[0].get("geonames_details") or {}
         where = ", ".join(filter(None, [place.get("name"), place.get("country_name")]))
-        parent = next(
-            (r["label"] for r in item.get("relationships") or [] if r["type"] == "parent"),
-            "",
-        )
+        relationships = item.get("relationships") or []
+        parent = next((r["label"] for r in relationships if r["type"] == "parent"), "")
         others = [
             n["value"]
             for kind_of_name in ("alias", "acronym")
@@ -698,7 +696,7 @@ class Ror:
             "id": ror_id,
             "shown_id": ror_id.removeprefix("https://"),
             "name": name,
-            "detail": " · ".join(filter(None, [where, kind])),
+            "detail": " · ".join(filter(None, [kind, where])),
             "place": where,
             "kind": kind,
             "parent": parent,

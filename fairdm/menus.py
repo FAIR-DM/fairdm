@@ -46,7 +46,7 @@ def reviews_requests(request, **kwargs):
     return bool(user and PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER))
 
 
-def _is_signed_in(request, **kwargs):
+def is_signed_in(request, **kwargs):
     """Return whether the request's user is signed in.
 
     Args:
@@ -143,7 +143,7 @@ AppMenu.extend(
                 MenuItem(
                     name=_("Manage an organisation"),
                     view_name="onboarding:organization-manage",
-                    check=_is_signed_in,
+                    check=is_signed_in,
                     extra_context={"icon": "organization"},
                 ),
                 MenuItem(

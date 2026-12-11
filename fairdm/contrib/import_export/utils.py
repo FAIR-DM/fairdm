@@ -10,6 +10,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.template.loader import render_to_string
 from import_export.formats.base_formats import DEFAULT_FORMATS
 
+from fairdm.contrib.identity.models import Identity
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import DATE_TYPES, DOI
@@ -91,7 +92,7 @@ def datacite_dates(dataset):
 
 
 def recorded_doi(dataset):
-    """Return the DOI recorded on a dataset's identifiers page, without a resolver address.
+    """Return the DOI on a dataset's identifiers page, without a resolver address.
 
     Args:
         dataset: The dataset to describe.
@@ -126,7 +127,7 @@ def build_metadata(dataset, request):
         "dataset": dataset,
         "uri": uri,
         "doi": recorded_doi(dataset),
-        "publisher": settings.SITE_NAME or "",
+        "publisher": Identity.portal_name() or "",
         "dates": datacite_dates(dataset),
         "spdx_identifier": SPDX_IDENTIFIERS.get(license_url),
     }

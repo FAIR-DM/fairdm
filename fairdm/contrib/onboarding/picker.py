@@ -56,7 +56,10 @@ def registry_id_of(organization):
         The bare ROR ID, the identifier as stored when it is not in the form of one,
         or None when the organization holds none.
     """
-    held = organization.identifiers.filter(type_id=ROR).first()
+    held = next(
+        (entry for entry in organization.identifiers.all() if entry.type_id == ROR),
+        None,
+    )
     if held is None:
         return None
     return Ror().identifier_in(held.value) or held.value
@@ -167,7 +170,7 @@ class AffiliationPicker:
         Returns:
             A list of ``(organization, address)``, at most ``PORTAL_RESULTS``.
         """
-        found = self.portal
+        found = self.portal.prefetch_related("identifiers")
         held = [entry["ror"] for entry in orcid if entry["ror"]]
         held += [ROR_ADDRESS.format(ror) for ror in held]
         if held:

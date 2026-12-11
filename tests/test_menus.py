@@ -108,19 +108,34 @@ class TestMenuLinks:
         assert response.status_code == 200
 
 
-class TestTheSidebarMenu:
-    def test_the_community_group_ends_with_team_managing_and_reviewing(self):
+class TestManagingAnOrganizationEntry:
+    @pytest.fixture()
+    def entry(self):
         from mvp.menus import AppMenu
 
-        community = next(
-            group
-            for group in AppMenu.children
-            if str(getattr(group, "name", "")) == "Community"
-        )
-        view_names = [child.view_name for child in community.children]
+        def entries(items):
+            for item in items:
+                yield item
+                yield from entries(getattr(item, "children", []))
 
-        assert view_names[-3:] == [
-            "team",
-            "onboarding:organization-manage",
-            "onboarding:review-requests",
-        ]
+        return next(
+            item
+            for item in entries(AppMenu.children)
+            if getattr(item, "view_name", None) == "onboarding:organization-manage"
+        )
+
+    def test_a_signed_in_person_is_offered_it(self, rf, entry):
+        from fairdm.factories import PersonFactory
+
+        request = rf.get("/")
+        request.user = PersonFactory.build()
+
+        assert entry.check(request) is True
+
+    def test_a_visitor_is_not_offered_it(self, rf, entry):
+        from django.contrib.auth.models import AnonymousUser
+
+        request = rf.get("/")
+        request.user = AnonymousUser()
+
+        assert entry.check(request) is False
