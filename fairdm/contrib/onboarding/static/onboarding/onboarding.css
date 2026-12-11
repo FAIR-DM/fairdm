@@ -124,3 +124,6 @@ form.ob-org-form .ob-quiet > .label { display: none; }
 /* The organization pages keep to the width their content needs, from the left edge of the page. */
 .ob-page--manage { max-width: 46rem; }
 .ob-page--people { max-width: 52rem; }
+
+/* A card's count or state badge sits 12 pixels after its title. */
+.ob-card-header div:has(> .card-title) { gap: .75rem; }

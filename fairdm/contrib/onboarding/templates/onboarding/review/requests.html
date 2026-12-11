@@ -7,7 +7,7 @@
 {% block page.content %}
   <div class="ob-stack ob-stack--page ob-page">
     <c-card border id="claims">
-      <c-card.header title="{% trans 'Profiles people say are theirs' %}">
+      <c-card.header title="{% trans 'Profiles people say are theirs' %}" class="ob-card-header">
         <c-badge size="sm" soft text="{{ claims|length }}" />
       </c-card.header>
       <c-card.body>
@@ -47,7 +47,7 @@
     </c-card>
 
     <c-card border id="requests">
-      <c-card.header title="{% trans 'Organisations nobody manages yet' %}">
+      <c-card.header title="{% trans 'Organisations nobody manages yet' %}" class="ob-card-header">
         <c-badge size="sm" soft text="{{ requests|length }}" />
       </c-card.header>
       <c-card.body>
@@ -77,7 +77,7 @@
     </c-card>
 
     <c-card border id="answers">
-      <c-card.header title="{% trans 'People who answered an invitation' %}">
+      <c-card.header title="{% trans 'People who answered an invitation' %}" class="ob-card-header">
         <c-badge size="sm" soft text="{{ answers|length }}" />
       </c-card.header>
       <c-card.body>
