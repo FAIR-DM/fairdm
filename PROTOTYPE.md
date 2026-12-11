@@ -177,3 +177,18 @@ None. The registry is code. Formats are built from the records on each request.
   the sample and measurement templates that extend it still name it.
 - The person and organization pages' "REST API" header button.
 - Possibly the page-head JSON-LD builders listed under the shared pieces.
+
+## The split, as approved (2026-12-11)
+
+Built in this order:
+
+1. https://github.com/FAIR-DM/fairdm/issues/853: a credited project fails to convert to DataCite. Fixed first, because the feature's DataCite output builds on that conversion.
+2. https://github.com/FAIR-DM/fairdm/issues/854: the feature, specification 049, all five stories in one pull request. It also:
+   - makes the format list the one DataCite XML builder, with dataset publishing (`build_metadata`) produced from it, which closes https://github.com/FAIR-DM/fairdm/issues/633
+   - builds on `fairdm/contrib/contributors/utils/transforms.py` and `fairdm/core/project/transforms.py`, rather than beside them
+   - checks DataCite output against the kernel-4 XML and JSON schemas stored with the tests, adding `xmlschema` as a dev dependency
+   - gives every record one API address, which fixes it for sample and measurement types
+   - takes the page head's JSON-LD from the format list
+3. https://github.com/FAIR-DM/fairdm/issues/855, after the feature merges: remove the Cite button and card, `get_citation_formats`, the "For machines" section and the person and organization "REST API" button, with one shared copy script, and update every doc, test and specification that names them.
+
+The raised API rate limit in `config/settings.py` is not carried over. https://github.com/FAIR-DM/fairdm/issues/176 stays open for reading other formats in, and https://github.com/FAIR-DM/fairdm/issues/245 stays open.
