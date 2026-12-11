@@ -29,14 +29,14 @@ so this covers the record's metadata.
   Both show the format before it is downloaded. Here, each format is named with who reads it.
 - **What the viewer shows is what a program gets.** The viewer fetches the same address a program
   would, so the page never shows a version the API doesn't serve.
-- **One list of formats.** Each format is a single registry entry. The API, the menu, the viewer,
+- **One list of formats.** Each format is a single registry entry. The API, the viewer,
   the redirects and the `Link` header all read that list, so a new format appears everywhere at once.
 
 ## What it does
 
 | Who | Can now | Try it |
 |---|---|---|
-| Reader of any record page | Press **Metadata** in the header to open the viewer on the last format used (the citation, the first time) | `/datasets/dBDKpM7fHs4tfRyQze2wgud/` |
+| Reader of any record page | Press **Metadata** in the header to open the viewer on the last format used (JSON, the first time) | `/datasets/dBDKpM7fHs4tfRyQze2wgud/` |
 | Reader | Switch formats, copy the text, copy the address, download the file, open the raw address | `/datasets/dBDKpM7fHs4tfRyQze2wgud/#metadata-datacite` |
 | Reader | Cite the record: the citation as text, BibTeX or RIS are the viewer's first three tabs. The Cite button and the Cite card are gone | `/projects/pmS7H7edhBpw57dFTCvcPdn/#cite` |
 | Reader | Share a link that opens the viewer on a format | `#metadata-<key>` on any record page; `#cite` opens it on the citation |
@@ -67,11 +67,11 @@ This is one new way to work with a record: reading it in another format. Its sto
 3. A program asks a record's API address for a format.
 4. A program or harvester asks the record's page for a format, or reads the page's `Link`
    header, and is sent to it.
-5. A portal developer registers a new format once and it appears on the API, the menu and the
+5. A portal developer registers a new format once and it appears on the API, the viewer and the
    page's links.
 
 Build order: the registry and the API formats (3, 5), then the page's redirect and `Link` header
-(4), then the menu and viewer (1, 2).
+(4), then the Metadata button and viewer (1, 2).
 
 Changes to what exists, not part of the feature: removing the Cite button, the Cite card and the
 fact sheet's "For machines" section, and replacing the "REST API" button on the person and
@@ -119,7 +119,7 @@ None. The registry is code. Formats are built from the records on each request.
 
 - **The API serves the formats, and the page redirects to them.** Sam asked for one or the other.
   It is both: the API is the one place a format is built, and the page answers `?format=` and
-  `Accept` with a 303 to it, as a DOI does. The menu links to the API address.
+  `Accept` with a 303 to it, as a DOI does. The viewer reads the API address.
 - **A viewer, not a bare link.** The Metadata button is still a link to the first format, so
   opening it in a new tab goes to the raw address.
 - **The viewer opens on the last format used, and on JSON the first time.** `#cite`, which other
