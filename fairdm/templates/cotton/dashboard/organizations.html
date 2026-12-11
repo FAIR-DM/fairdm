@@ -2,8 +2,7 @@
 {# @prop organizations:list | description:"The person's memberships, as the home view's get_memberships() returns them: organization, type and primary." #}
 {% load i18n %}
 <c-vars organizations />
-{% url 'onboarding:organization-manage' as manage_url %}
-<c-overview.panel title="{% translate 'Your organizations' %}" more_url="{{ manage_url }}" more_text="{% translate 'Manage' %}" side id="organizations" data-card="organizations">
+<c-overview.panel title="{% translate 'Your organizations' %}" side id="organizations" data-card="organizations">
   {% if organizations %}
     <ul class="ov-rows">
       {% for membership in organizations %}

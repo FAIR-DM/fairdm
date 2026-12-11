@@ -1872,23 +1872,20 @@ a.ov-row__title:hover { text-decoration: underline; }
 
 /* What is left of setting up a profile. */
 
-.dash-setup-group { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.dash-setup-group { display: flex; flex-direction: column; gap: inherit; min-width: 0; }
 .dash-setup { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .dash-setup li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--color-base-300); }
 .dash-setup li:last-child { border-bottom: 0; }
 .dash-setup__count, .dash-setup__why { margin: 0; font-size: 0.85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
 .dash-setup__count { margin: 0.25rem 0 0.5rem; }
 
-/* The dashboard's body holds the two columns and, when a place draws one, a panel before them.
- * From `lg` up that panel takes the side column's first row and the work column spans both rows;
- * below `lg` the single column keeps the panel first. A page with nothing else in the body is
- * left to the rules above. */
+/* The panel group is drawn twice: in the side column from `lg` up and first on the page below
+ * `lg`. Only the copy that fits the screen is shown. It takes the gap of the column it sits in. */
 
+.dash-setup-group--wide { display: none; }
 @media (min-width: 1024px) {
-  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) { grid-template-rows: auto 1fr; }
-  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) > .ov-main { grid-column: 1; grid-row: 1 / span 2; }
-  .dash > .ov-body:has(> :not(.ov-main):not(.ov-side)) > .ov-side { grid-column: 2; grid-row: 2; }
-  .dash > .ov-body > :not(.ov-main):not(.ov-side) { grid-column: 2; grid-row: 1; min-width: 0; }
+  .dash-setup-group--wide { display: flex; }
+  .dash-setup-group--narrow { display: none; }
 }
 
 

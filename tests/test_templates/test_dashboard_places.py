@@ -163,32 +163,57 @@ class TestDashboardSettingUpPlace:
             FairDMHomeView, "dashboard_template_name", child_template(source)
         )
 
-    def test_the_panel_is_the_first_child_of_the_body(self, client):
-        children = body_children(client, setting_up_person())
+    def test_the_panel_is_the_first_child_of_the_side_column(self, client):
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
 
-        assert children == ["setting_up", "ov-main", "ov-side"]
+        side = page.select_one(".dash > .ov-body > .ov-side")
 
-    def test_the_body_holds_only_the_two_columns_without_the_panel(self, client):
+        assert side["aria-label"] == "The community"
+        assert side.find(True, recursive=False)["data-card"] == "setting_up"
+
+    def test_a_narrow_copy_is_the_first_child_of_the_wide_column(self, client):
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
+
+        main = page.select_one(".dash > .ov-body > .ov-main")
+
+        assert main.find(True, recursive=False)["data-card"] == "setting_up_narrow"
+
+    def test_the_body_holds_only_the_two_columns(self, client):
+        assert body_children(client, setting_up_person()) == ["ov-main", "ov-side"]
         assert body_children(client, UserFactory()) == ["ov-main", "ov-side"]
 
     def test_a_person_with_nothing_left_has_no_place_drawn(self, client):
         record = OnboardingFactory(done=["name"], completed=timezone.now())
 
-        assert body_children(client, record.person) == ["ov-main", "ov-side"]
+        assert flat(columns_of(client, record.person)["side"]) == [
+            "organizations",
+            "tools",
+        ]
 
     def test_a_block_without_super_replaces_the_panel(
         self, client, monkeypatch, child_template
     ):
         self.use(monkeypatch, child_template, SETTING_UP_REPLACED)
+        client.force_login(setting_up_person())
+        page = BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
 
-        children = body_children(client, setting_up_person())
+        side = page.select_one(".dash > .ov-body > .ov-side")
 
-        assert children == ["own-setup", "ov-main", "ov-side"]
+        assert side.find(True, recursive=False)["data-card"] == "own-setup"
+        assert page.select("[data-card='setting_up']") == []
 
     def test_an_emptied_block_draws_nothing(self, client, monkeypatch, child_template):
         self.use(monkeypatch, child_template, SETTING_UP_EMPTIED)
 
-        assert body_children(client, setting_up_person()) == ["ov-main", "ov-side"]
+        assert "setting_up" not in flat(columns_of(client, setting_up_person())["side"])
 
     def test_block_super_inside_one_element_shows_both(
         self, client, monkeypatch, child_template
@@ -199,7 +224,7 @@ class TestDashboardSettingUpPlace:
             client.get(reverse("home")).content.decode(), "html.parser"
         )
 
-        wrapper = page.select_one(".dash > .ov-body > [data-card='own-wrapper']")
+        wrapper = page.select_one(".dash .ov-side > [data-card='own-wrapper']")
 
         assert wrapper.select_one("[data-card='own-note']") is not None
         assert wrapper.select_one("[data-card='setting_up']") is not None
@@ -213,13 +238,14 @@ class TestDashboardSettingUpPlace:
         assert page.select_one(".ov-main > [data-card='portal-main']") is not None
         assert len(page.select("[data-card='setting_up']")) == 1
 
-    def test_a_person_still_setting_up_sees_one_panel_and_the_start_cards(self, client):
+    def test_a_person_still_setting_up_sees_the_panel_in_both_places(self, client):
         client.force_login(setting_up_person())
         page = BeautifulSoup(
             client.get(reverse("home")).content.decode(), "html.parser"
         )
 
         assert len(page.select("[data-card='setting_up']")) == 1
+        assert len(page.select("[data-card='setting_up_narrow']")) == 1
         assert page.select_one(".ov-main > [data-card='start']") is not None
         assert page.select(".ov-main [data-card='setting_up']") == []
-        assert page.select(".ov-side [data-card='setting_up']") == []
+        assert page.select_one(".ov-side > [data-card='setting_up']") is not None
