@@ -1,6 +1,6 @@
 # Customise a generated component
 
-A registered type gets six generated components: a form, a table, a filter set, a serializer, an import and export resource and an administration page. You change one of them when its fields, its class or its behaviour is not what the type needs, and the other five stay as they are.
+A registered type gets five generated components: a form, a table, a filter set, a serializer and an administration page. You change one of them when its fields, its class or its behaviour is not what the type needs, and the other four stay as they are.
 
 ## Before you start
 

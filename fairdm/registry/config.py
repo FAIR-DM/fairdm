@@ -1,8 +1,11 @@
 """Model configuration: how a portal declares the way its model appears.
 
 A portal writes a ``ModelConfiguration`` subclass, names the model and the fields
-that matter, and the framework supplies six component classes from it. There are
-three tiers of customisation, in increasing order of effort:
+that matter, and the framework supplies five component classes from it: a form, a
+table, a filter set, a serializer and an admin class. The columns of a type's import
+and export file come from ``get_table_schema()``, which builds a table schema rather
+than a component class. There are three tiers of customisation, in increasing order
+of effort:
 
 1. declare a field list, shared or per component;
 2. declare a custom class for one component;
