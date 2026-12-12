@@ -178,17 +178,6 @@
       open(opener.dataset.rfOpen);
     });
 
-    dialog.querySelector("[data-rf-copy]").addEventListener("click", function () {
-      var text = current && cache[current.key];
-      if (text === undefined) return;
-      navigator.clipboard.writeText(text).then(function () {
-        var status = dialog.querySelector(".ov-copied");
-        if (status) { status.hidden = false; setTimeout(function () { status.hidden = true; }, 1600); }
-      }, function () {
-        showFailure();
-      });
-    });
-
     dialog.addEventListener("close", function () {
       if (location.hash.indexOf("#metadata") === 0 || location.hash === "#cite") {
         history.replaceState(null, "", location.pathname + location.search);

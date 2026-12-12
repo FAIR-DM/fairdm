@@ -35,12 +35,12 @@
             <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
           </c-alert>
         </template>
-        <pre class="ov-cite__text rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code data-rf-code></code></pre>
+        <pre class="ov-cite__text rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code id="rf-code" data-rf-code></code></pre>
       </div>
     </div>
   </c-modal.body>
   <c-modal.footer>
-    <c-button size="sm" icon="copy" text="{% translate 'Copy' %}" data-rf-copy />
+    <c-button size="sm" icon="copy" text="{% translate 'Copy' %}" data-copy-from="rf-code" />
     <span class="ov-copied" role="status" hidden>{% translate "Copied" %}</span>
     <c-slot name="end">
       <c-button href="#" size="sm" ghost icon="link" text="{% translate 'Open' %}" data-rf-raw target="_blank" rel="noopener" />
