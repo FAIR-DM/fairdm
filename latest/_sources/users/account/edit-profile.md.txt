@@ -33,9 +33,9 @@ A second group is headed **About you**:
 | **Photo** | A JPEG, PNG or WebP image. The help text names the size limit. Ticking the clear box removes the photo, and your initials show instead. |
 | **Biography** | A few lines about your research. Markdown is supported. |
 | **Languages** | The languages you work in. Choose as many as you need. |
-| **Links** | Web addresses of your other profiles, one per line. Each must begin with `http://` or `https://`. |
+| **Links** | Web addresses of your other profiles, one per line. Each must begin with `https://`. At most three, unless more were already stored. |
 
-Blank lines are dropped, and an entry typed twice is kept once. A line that is not a web address is refused with the line quoted: `“…” is not a web address. Start it with http:// or https://.`
+Blank lines are dropped, and an entry typed twice is kept once. A line that is not a web address is refused with the line quoted: `“…” is not valid. Use the https:// address. Links on profiles must be secure.`
 
 The form changes nothing else about you. Your email address, password and connected sign-ins are in the [Account Center](account-centre.md). Your ORCID iD is added by signing in with ORCID. Your affiliations and portal roles are set by the people who run the portal.
 

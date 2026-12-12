@@ -202,6 +202,15 @@ Bases: {py:obj}`fairdm.contrib.identity.models.BrandAssets`, {py:obj}`solo.model
 ```{autodoc2-docstring} fairdm.contrib.identity.models.Identity.__init__
 ```
 
+````{py:method} portal_name()
+:canonical: fairdm.contrib.identity.models.Identity.portal_name
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.identity.models.Identity.portal_name
+```
+
+````
+
 ````{py:attribute} keywords
 :canonical: fairdm.contrib.identity.models.Identity.keywords
 :value: >

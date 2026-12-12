@@ -534,8 +534,11 @@ window.runMermaid = runMermaid;</script>
 <span></span><span class="sd">"""Model configuration: how a portal declares the way its model appears.</span>
 
 <span class="sd">A portal writes a ``ModelConfiguration`` subclass, names the model and the fields</span>
-<span class="sd">that matter, and the framework supplies six component classes from it. There are</span>
-<span class="sd">three tiers of customisation, in increasing order of effort:</span>
+<span class="sd">that matter, and the framework supplies five component classes from it: a form, a</span>
+<span class="sd">table, a filter set, a serializer and an admin class. The columns of a type's import</span>
+<span class="sd">and export file come from ``get_table_schema()``, which builds a table schema rather</span>
+<span class="sd">than a component class. There are three tiers of customisation, in increasing order</span>
+<span class="sd">of effort:</span>
 
 <span class="sd">1. declare a field list, shared or per component;</span>
 <span class="sd">2. declare a custom class for one component;</span>

@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.menus.reviews_requests
     :summary:
     ```
+* - {py:obj}`is_signed_in <fairdm.menus.is_signed_in>`
+  - ```{autodoc2-docstring} fairdm.menus.is_signed_in
+    :summary:
+    ```
 ````
 
 ### API
@@ -27,5 +31,12 @@
 :canonical: fairdm.menus.reviews_requests
 
 ```{autodoc2-docstring} fairdm.menus.reviews_requests
+```
+````
+
+````{py:function} is_signed_in(request, **kwargs)
+:canonical: fairdm.menus.is_signed_in
+
+```{autodoc2-docstring} fairdm.menus.is_signed_in
 ```
 ````

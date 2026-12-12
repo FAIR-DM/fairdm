@@ -165,7 +165,7 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPUpdateView`
 
 ````
 
-`````{py:class} FairDMDeleteView(**kwargs)
+````{py:class} FairDMDeleteView(**kwargs)
 :canonical: fairdm.views.base.FairDMDeleteView
 
 Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPDeleteView`
@@ -179,23 +179,7 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPDeleteView`
 ```{autodoc2-docstring} fairdm.views.base.FairDMDeleteView.__init__
 ```
 
-````{py:method} get_back_url() -> str
-:canonical: fairdm.views.base.FairDMDeleteView.get_back_url
-
-```{autodoc2-docstring} fairdm.views.base.FairDMDeleteView.get_back_url
-```
-
 ````
-
-````{py:method} get_back_url_fallback() -> str
-:canonical: fairdm.views.base.FairDMDeleteView.get_back_url_fallback
-
-```{autodoc2-docstring} fairdm.views.base.FairDMDeleteView.get_back_url_fallback
-```
-
-````
-
-`````
 
 `````{py:class} FairDMTableView(**kwargs)
 :canonical: fairdm.views.base.FairDMTableView

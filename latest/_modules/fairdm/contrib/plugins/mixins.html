@@ -562,24 +562,6 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">handle_no_permission</span><span class="p">()</span></div>
 </div>
 
-
-
-<div class="viewcode-block" id="RecordOwnPageBackFallbackMixin">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.mixins.html#fairdm.contrib.plugins.mixins.RecordOwnPageBackFallbackMixin">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">RecordOwnPageBackFallbackMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Send a deletion page's Back control to the record's own page rather than its list.</span>
-
-<span class="sd">    List this mixin before ``FairDMDeleteView``, for the same MRO reason as</span>
-<span class="sd">    :class:`PrivateRecordNotFoundMixin`.</span>
-<span class="sd">    """</span>
-
-<div class="viewcode-block" id="RecordOwnPageBackFallbackMixin.get_back_url_fallback">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.mixins.html#fairdm.contrib.plugins.mixins.RecordOwnPageBackFallbackMixin.get_back_url_fallback">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_back_url_fallback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the record's own page."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_object</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">()</span></div>
-</div>
-
 </pre></div>
         </article>
         

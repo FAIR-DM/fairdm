@@ -31,6 +31,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`registry_id_of <fairdm.contrib.onboarding.picker.registry_id_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.registry_id_of
+    :summary:
+    ```
 * - {py:obj}`affiliation_results <fairdm.contrib.onboarding.picker.affiliation_results>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.affiliation_results
     :summary:
@@ -111,6 +115,13 @@
 
 ````
 
+````{py:function} registry_id_of(organization)
+:canonical: fairdm.contrib.onboarding.picker.registry_id_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.registry_id_of
+```
+````
+
 `````{py:class} AffiliationPicker(person, query, here)
 :canonical: fairdm.contrib.onboarding.picker.AffiliationPicker
 
@@ -160,6 +171,15 @@
 :canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.portal_rows
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.portal_rows
+```
+
+````
+
+````{py:method} ror_detail(record)
+:canonical: fairdm.contrib.onboarding.picker.AffiliationPicker.ror_detail
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.AffiliationPicker.ror_detail
 ```
 
 ````
@@ -230,6 +250,15 @@ Bases: {py:obj}`fairdm.contrib.onboarding.picker.AffiliationPicker`
 :canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.portal_rows
+```
+
+````
+
+````{py:method} ror_detail(record)
+:canonical: fairdm.contrib.onboarding.picker.OrganizationPicker.ror_detail
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.picker.OrganizationPicker.ror_detail
 ```
 
 ````

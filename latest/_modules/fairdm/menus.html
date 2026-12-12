@@ -582,6 +582,23 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<div class="viewcode-block" id="is_signed_in">
+<a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.menus.html#fairdm.menus.is_signed_in">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_signed_in</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return whether the request's user is signed in.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        request: The current request.</span>
+<span class="sd">        **kwargs: Unused menu check keyword arguments.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``True`` when the user is signed in.</span>
+<span class="sd">    """</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">user</span> <span class="ow">and</span> <span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">)</span></div>
+
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_can_reach_administration</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Return whether the request's user may open the administration interface.</span>
 
@@ -658,14 +675,20 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">extra_context</span><span class="o">=</span><span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"organization"</span><span class="p">},</span>
                 <span class="p">),</span>
                 <span class="n">MenuItem</span><span class="p">(</span>
-                    <span class="n">name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Requests to review"</span><span class="p">),</span>
-                    <span class="n">view_name</span><span class="o">=</span><span class="s2">"onboarding:review-requests"</span><span class="p">,</span>
-                    <span class="n">check</span><span class="o">=</span><span class="n">reviews_requests</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Team"</span><span class="p">),</span>
+                    <span class="n">view_name</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span>
                     <span class="n">extra_context</span><span class="o">=</span><span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"member"</span><span class="p">},</span>
                 <span class="p">),</span>
                 <span class="n">MenuItem</span><span class="p">(</span>
-                    <span class="n">name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Team"</span><span class="p">),</span>
-                    <span class="n">view_name</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Manage an organisation"</span><span class="p">),</span>
+                    <span class="n">view_name</span><span class="o">=</span><span class="s2">"onboarding:organization-manage"</span><span class="p">,</span>
+                    <span class="n">check</span><span class="o">=</span><span class="n">is_signed_in</span><span class="p">,</span>
+                    <span class="n">extra_context</span><span class="o">=</span><span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"organization"</span><span class="p">},</span>
+                <span class="p">),</span>
+                <span class="n">MenuItem</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Requests to review"</span><span class="p">),</span>
+                    <span class="n">view_name</span><span class="o">=</span><span class="s2">"onboarding:review-requests"</span><span class="p">,</span>
+                    <span class="n">check</span><span class="o">=</span><span class="n">reviews_requests</span><span class="p">,</span>
                     <span class="n">extra_context</span><span class="o">=</span><span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"member"</span><span class="p">},</span>
                 <span class="p">),</span>
             <span class="p">],</span>

@@ -31,6 +31,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.AboutForm
     :summary:
     ```
+* - {py:obj}`HttpsInput <fairdm.contrib.onboarding.forms.HttpsInput>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.HttpsInput
+    :summary:
+    ```
 * - {py:obj}`LinkForm <fairdm.contrib.onboarding.forms.LinkForm>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.LinkForm
     :summary:
@@ -91,10 +95,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES
     :summary:
     ```
-* - {py:obj}`MAX_LINKS <fairdm.contrib.onboarding.forms.MAX_LINKS>`
-  - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_LINKS
-    :summary:
-    ```
 * - {py:obj}`OtherNameFormSet <fairdm.contrib.onboarding.forms.OtherNameFormSet>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.OtherNameFormSet
     :summary:
@@ -113,16 +113,6 @@
    10
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES
-```
-
-````
-
-````{py:data} MAX_LINKS
-:canonical: fairdm.contrib.onboarding.forms.MAX_LINKS
-:value: >
-   3
-
-```{autodoc2-docstring} fairdm.contrib.onboarding.forms.MAX_LINKS
 ```
 
 ````
@@ -385,6 +375,40 @@ Bases: {py:obj}`django.forms.ModelForm`
 `````
 
 ``````
+
+`````{py:class} HttpsInput(attrs=None)
+:canonical: fairdm.contrib.onboarding.forms.HttpsInput
+
+Bases: {py:obj}`django.forms.TextInput`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.HttpsInput
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.HttpsInput.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.forms.HttpsInput.template_name
+:value: >
+   'onboarding/widgets/https_input.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.HttpsInput.template_name
+```
+
+````
+
+````{py:method} get_context(name, value, attrs)
+:canonical: fairdm.contrib.onboarding.forms.HttpsInput.get_context
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.forms.HttpsInput.get_context
+```
+
+````
+
+`````
 
 `````{py:class} LinkForm(*args, **kwargs)
 :canonical: fairdm.contrib.onboarding.forms.LinkForm

@@ -552,6 +552,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        skippable: Whether the person may skip the step.</span>
 <span class="sd">        citable: Whether the step is one of the parts that make the person</span>
 <span class="sd">            citable, and so is listed on the home page while it is left.</span>
+<span class="sd">        task: What the home page asks of the person, when it differs from the label.</span>
+<span class="sd">        why: The line under the task on the home page, saying why it matters.</span>
 <span class="sd">    """</span>
 
     <span class="n">key</span><span class="p">:</span> <span class="nb">str</span>
@@ -559,7 +561,9 @@ window.runMermaid = runMermaid;</script>
     <span class="n">url_name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">required</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">skippable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">citable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
+    <span class="n">citable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">why</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span></div>
 
 
 
@@ -571,6 +575,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">skippable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">citable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">task</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Tell us your name"</span><span class="p">),</span>
+        <span class="n">why</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Every record you're credited on cites it."</span><span class="p">),</span>
     <span class="p">),</span>
     <span class="n">Step</span><span class="p">(</span>
         <span class="n">key</span><span class="o">=</span><span class="s2">"affiliations"</span><span class="p">,</span>
@@ -578,12 +584,16 @@ window.runMermaid = runMermaid;</script>
         <span class="n">url_name</span><span class="o">=</span><span class="s2">"onboarding:affiliations"</span><span class="p">,</span>
         <span class="n">skippable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">citable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">task</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Add where you work"</span><span class="p">),</span>
+        <span class="n">why</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"It goes into your credits with its ROR ID."</span><span class="p">),</span>
     <span class="p">),</span>
     <span class="n">Step</span><span class="p">(</span>
         <span class="n">key</span><span class="o">=</span><span class="s2">"identifiers"</span><span class="p">,</span>
         <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Personal identifiers"</span><span class="p">),</span>
         <span class="n">url_name</span><span class="o">=</span><span class="s2">"onboarding:identifiers"</span><span class="p">,</span>
         <span class="n">citable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">task</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Link your ORCID iD"</span><span class="p">),</span>
+        <span class="n">why</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"It identifies you on every DOI the portal publishes."</span><span class="p">),</span>
     <span class="p">),</span>
     <span class="n">Step</span><span class="p">(</span>
         <span class="n">key</span><span class="o">=</span><span class="s2">"profiles"</span><span class="p">,</span>

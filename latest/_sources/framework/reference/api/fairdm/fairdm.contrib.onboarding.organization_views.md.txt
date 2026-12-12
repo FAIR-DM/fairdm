@@ -37,18 +37,6 @@
     ```
 ````
 
-### Functions
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`registry_id_of <fairdm.contrib.onboarding.organization_views.registry_id_of>`
-  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.registry_id_of
-    :summary:
-    ```
-````
-
 ### Data
 
 ````{list-table}
@@ -71,13 +59,6 @@
 ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.Type
 ```
 
-````
-
-````{py:function} registry_id_of(organization)
-:canonical: fairdm.contrib.onboarding.organization_views.registry_id_of
-
-```{autodoc2-docstring} fairdm.contrib.onboarding.organization_views.registry_id_of
-```
 ````
 
 `````{py:class} ManageOrganizationsView(**kwargs)

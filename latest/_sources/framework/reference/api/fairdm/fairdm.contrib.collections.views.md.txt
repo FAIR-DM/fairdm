@@ -21,6 +21,18 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`hidden_columns <fairdm.contrib.collections.views.hidden_columns>`
+  - ```{autodoc2-docstring} fairdm.contrib.collections.views.hidden_columns
+    :summary:
+    ```
+````
+
 ### Data
 
 ````{list-table}
@@ -43,6 +55,13 @@
 ```{autodoc2-docstring} fairdm.contrib.collections.views.BOOKKEEPING_COLUMNS
 ```
 
+````
+
+````{py:function} hidden_columns(table_class, *names)
+:canonical: fairdm.contrib.collections.views.hidden_columns
+
+```{autodoc2-docstring} fairdm.contrib.collections.views.hidden_columns
+```
 ````
 
 `````{py:class} DataTableView(**kwargs)

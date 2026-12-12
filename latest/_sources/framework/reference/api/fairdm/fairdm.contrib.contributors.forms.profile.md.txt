@@ -39,13 +39,71 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`link_validator <fairdm.contrib.contributors.forms.profile.link_validator>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.link_validator
+    :summary:
+    ```
+* - {py:obj}`link_entry_error_messages <fairdm.contrib.contributors.forms.profile.link_entry_error_messages>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.link_entry_error_messages
+    :summary:
+    ```
 * - {py:obj}`language_choices <fairdm.contrib.contributors.forms.profile.language_choices>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.language_choices
     :summary:
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`MAX_LINKS <fairdm.contrib.contributors.forms.profile.MAX_LINKS>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.MAX_LINKS
+    :summary:
+    ```
+* - {py:obj}`LINK_REFUSAL <fairdm.contrib.contributors.forms.profile.LINK_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.LINK_REFUSAL
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} MAX_LINKS
+:canonical: fairdm.contrib.contributors.forms.profile.MAX_LINKS
+:value: >
+   3
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.MAX_LINKS
+```
+
+````
+
+````{py:data} LINK_REFUSAL
+:canonical: fairdm.contrib.contributors.forms.profile.LINK_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.LINK_REFUSAL
+```
+
+````
+
+````{py:function} link_validator()
+:canonical: fairdm.contrib.contributors.forms.profile.link_validator
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.link_validator
+```
+````
+
+````{py:function} link_entry_error_messages()
+:canonical: fairdm.contrib.contributors.forms.profile.link_entry_error_messages
+
+```{autodoc2-docstring} fairdm.contrib.contributors.forms.profile.link_entry_error_messages
+```
+````
 
 `````{py:class} LinesField(*, entry_validator=None, max_entries=50, **kwargs)
 :canonical: fairdm.contrib.contributors.forms.profile.LinesField

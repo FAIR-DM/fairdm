@@ -107,6 +107,26 @@
 
 ````
 
+````{py:attribute} task
+:canonical: fairdm.contrib.onboarding.steps.Step.task
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.task
+```
+
+````
+
+````{py:attribute} why
+:canonical: fairdm.contrib.onboarding.steps.Step.why
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.steps.Step.why
+```
+
+````
+
 `````
 
 ````{py:data} STEPS

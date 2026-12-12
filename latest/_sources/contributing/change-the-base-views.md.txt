@@ -12,7 +12,7 @@ Three classes add nothing beyond the composition:
 - `FairDMCreateView`
 - `FairDMUpdateView`
 
-`FairDMTemplateView` sets a default `template_name`. `FairDMListView` and `FairDMTableView` set `paginate_by`. `FairDMDeleteView` overrides `_collect_deletion_data`, `get_back_url` and `get_back_url_fallback` to correct how django-mvp's deletion page treats restricted relations and the `?back` address. Comments on those overrides say which upstream fix lets you remove them. Remove an override when the django-mvp version the package requires contains the fix.
+`FairDMTemplateView` sets a default `template_name`. `FairDMListView` and `FairDMTableView` set `paginate_by`. `FairDMDeleteView` adds only the metadata mixin to django-mvp's deletion page: django-mvp handles restricted relations and the `?back` address itself.
 
 ## Docstrings
 

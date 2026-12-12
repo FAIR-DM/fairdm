@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/how-to/extending-pages/customise-a-generated-component.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A registered type gets six generated components: a form, a table, a filter set, a serializer, an import and export resource and an administration page. You change one of them when its fields, its c..." />
-<meta name="description" content="A registered type gets six generated components: a form, a table, a filter set, a serializer, an import and export resource and an administration page. You change one of them when its fields, its c..." />
+<meta property="og:description" content="A registered type gets five generated components: a form, a table, a filter set, a serializer and an administration page. You change one of them when its fields, its class or its behaviour is not w..." />
+<meta name="description" content="A registered type gets five generated components: a form, a table, a filter set, a serializer and an administration page. You change one of them when its fields, its class or its behaviour is not w..." />
 
     <title>Customise a generated component &#8212; fairdm 0.9.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
@@ -310,27 +310,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/rest-api.html">REST API</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../reference/api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -453,7 +453,10 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#give-one-component-its-own-fields">Give one component its own fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#replace-a-component-with-a-class-of-your-own">Replace a component with a class of your own</a></li>
+<li><a class="daisy-toc-link reference internal" href="#replace-a-component-with-a-class-of-your-own">Replace a component with a class of your own</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#load-related-records-for-a-table">Load related records for a table</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#build-a-component-in-code">Build a component in code</a></li>
 </ul>
 </nav>
@@ -461,7 +464,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="customise-a-generated-component">
 <h1>Customise a generated component<a class="headerlink" aria-label="Link to this heading: Customise a generated component" href="#customise-a-generated-component" title="Link to this heading">¶</a></h1>
-<p>A registered type gets six generated components: a form, a table, a filter set, a serializer, an import and export resource and an administration page. You change one of them when its fields, its class or its behaviour is not what the type needs, and the other five stay as they are.</p>
+<p>A registered type gets five generated components: a form, a table, a filter set, a serializer and an administration page. You change one of them when its fields, its class or its behaviour is not what the type needs, and the other four stay as they are.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You need a registered type. See <a class="reference internal" href="../../../portal-developers/how-to/your-data-model/register-a-sample-or-measurement-type.html"><span class="std std-doc">How to register a sample or measurement type</span></a>. This guide uses <code class="docutils literal notranslate"><span class="pre">PlantSample</span></code>, a sample type in an app named <code class="docutils literal notranslate"><span class="pre">fieldwork</span></code>, with the fields <code class="docutils literal notranslate"><span class="pre">species</span></code>, <code class="docutils literal notranslate"><span class="pre">collected_on</span></code> and <code class="docutils literal notranslate"><span class="pre">notes</span></code>. Use the first of the three sections below that does what you need.</p>
@@ -545,6 +548,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Restart the portal and open the type’s listing.</p></li>
 </ol>
 <p>The table shows the species in capitals. A class option also accepts a dotted path such as <code class="docutils literal notranslate"><span class="pre">&quot;fieldwork.tables.PlantSampleTable&quot;</span></code>. Each component builds on its own base, which the reference lists under <a class="reference internal" href="../../reference/registering-types/model-configuration.html#component-classes"><span class="std std-ref">Component classes</span></a>.</p>
+<section id="load-related-records-for-a-table">
+<h3>Load related records for a table<a class="headerlink" aria-label="Link to this heading: Load related records for a table" href="#load-related-records-for-a-table" title="Link to this heading">¶</a></h3>
+<p>A record tab or a listing gives a table its rows as a <code class="docutils literal notranslate"><span class="pre">TableQuerysetData</span></code>, not as a queryset, so a table that calls <code class="docutils literal notranslate"><span class="pre">data.select_related(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">data.prefetch_related(...)</span></code> in its <code class="docutils literal notranslate"><span class="pre">__init__</span></code> fails with <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. Add the related records to the model’s queryset instead. The tab and the listing call the queryset’s <code class="docutils literal notranslate"><span class="pre">with_related()</span></code> when the type’s manager defines it, and <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> managers already do.</p>
+<p>A table may leave out the <code class="docutils literal notranslate"><span class="pre">name</span></code> column, in <code class="docutils literal notranslate"><span class="pre">Meta.exclude</span></code> or by not listing it. The tab then leads with the dataset only. Whatever a table lists in <code class="docutils literal notranslate"><span class="pre">Meta.exclude</span></code> stays out, beside the columns the tab hides itself.</p>
+</section>
 </section>
 <section id="build-a-component-in-code">
 <h2>Build a component in code<a class="headerlink" aria-label="Link to this heading: Build a component in code" href="#build-a-component-in-code" title="Link to this heading">¶</a></h2>
@@ -614,7 +622,10 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#give-one-component-its-own-fields">Give one component its own fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#replace-a-component-with-a-class-of-your-own">Replace a component with a class of your own</a></li>
+<li><a class="daisy-toc-link reference internal" href="#replace-a-component-with-a-class-of-your-own">Replace a component with a class of your own</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#load-related-records-for-a-table">Load related records for a table</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#build-a-component-in-code">Build a component in code</a></li>
 </ul>
 

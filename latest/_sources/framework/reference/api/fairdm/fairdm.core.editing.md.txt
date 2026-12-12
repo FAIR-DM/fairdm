@@ -704,7 +704,7 @@ Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`, {py:obj}`fairdm.views.Fa
 `````{py:class} DeleteRecord(**kwargs)
 :canonical: fairdm.core.editing.DeleteRecord
 
-Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`, {py:obj}`fairdm.contrib.plugins.mixins.RecordOwnPageBackFallbackMixin`, {py:obj}`fairdm.views.FairDMDeleteView`
+Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`, {py:obj}`fairdm.views.FairDMDeleteView`
 
 ```{autodoc2-docstring} fairdm.core.editing.DeleteRecord
 ```

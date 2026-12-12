@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="changelog.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: Breaking f..." />
-<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: Breaking f..." />
+<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: A communit..." />
+<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: A communit..." />
 
     <title>Changelog &#8212; fairdm 0.9.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=ecf1b168" />
@@ -339,6 +339,8 @@ and this project adheres to <a class="reference external" href="https://semver.o
 <section id="changed">
 <h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>A community manager’s Requests to review page lists the newest profile claim and invitation answer first.</strong> An organization a person can manage is found by a link, and its row shows its registry ID in place of its other names.</p></li>
+<li><p><strong>The Community menu lists “Manage an organisation” after Team, for anyone signed in, and “Requests to review” after it.</strong> The home page’s Finish onboarding card asks for the ORCID iD before where the person works.</p></li>
 <li><p><strong>Breaking for upgrades: a production portal keeps its uploaded files and its backups on S3, and
 refuses to start without a bucket.</strong> The production settings no longer fall back to the local
 disk: <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;default&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> are S3 storages whatever the <code class="docutils literal notranslate"><span class="pre">S3_*</span></code>
@@ -368,6 +370,20 @@ and <a class="reference internal" href="adr/0053-a-production-portal-keeps-its-f
 <li><p><strong>A card header takes its badges in its default slot and its end-aligned content in <code class="docutils literal notranslate"><span class="pre">end</span></code>.</strong> In a portal’s own templates, <code class="docutils literal notranslate"><span class="pre">&lt;c-slot</span> <span class="pre">name=&quot;badges&quot;&gt;</span></code> on <code class="docutils literal notranslate"><span class="pre">&lt;c-card.header&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;c-modal.header&gt;</span></code> is removed (put its content directly inside the header) and <code class="docutils literal notranslate"><span class="pre">&lt;c-slot</span> <span class="pre">name=&quot;actions&quot;&gt;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&lt;c-slot</span> <span class="pre">name=&quot;end&quot;&gt;</span></code>. A link card takes <code class="docutils literal notranslate"><span class="pre">href</span></code> and <code class="docutils literal notranslate"><span class="pre">label</span></code> on <code class="docutils literal notranslate"><span class="pre">&lt;c-card&gt;</span></code> and no longer takes <code class="docutils literal notranslate"><span class="pre">href</span></code> on its header. The <code class="docutils literal notranslate"><span class="pre">mvp-card-*</span></code>, <code class="docutils literal notranslate"><span class="pre">mvp-modal-*</span></code> and <code class="docutils literal notranslate"><span class="pre">mvp-box-layout</span></code> classes are removed.</p></li>
 <li><p><strong>django-mvp no longer draws a dock, so FairDM draws its own.</strong> <code class="docutils literal notranslate"><span class="pre">MobileFooterMenu</span></code>, <code class="docutils literal notranslate"><span class="pre">DockMenu</span></code>, the <code class="docutils literal notranslate"><span class="pre">&quot;dock&quot;</span></code> renderer, <code class="docutils literal notranslate"><span class="pre">layout.dock</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp.dock.item&gt;</span></code> are removed from django-mvp. FairDM’s <code class="docutils literal notranslate"><span class="pre">base.html</span></code> fills <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">app.dock</span> <span class="pre">%}</span></code> with <code class="docutils literal notranslate"><span class="pre">&lt;c-app.dock</span> <span class="pre">/&gt;</span></code>, and the dock’s items are <code class="docutils literal notranslate"><span class="pre">&lt;c-app.dock-item&gt;</span></code>, which takes the same <code class="docutils literal notranslate"><span class="pre">section</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code>, <code class="docutils literal notranslate"><span class="pre">current-icon</span></code> and <code class="docutils literal notranslate"><span class="pre">toggle</span></code> attributes <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp.dock.item&gt;</span></code> took. A portal that overrides <code class="docutils literal notranslate"><span class="pre">cotton/app/dock.html</span></code> should use it, or daisy-cotton’s <code class="docutils literal notranslate"><span class="pre">&lt;c-dock.item&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">layout.navbar.mobile.sidebar_toggle</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, because the dock carries the sidebar’s button.</p></li>
 <li><p>Update django-flex-menus to 0.4.7 and fairdm-docs to 7ede0db.</p></li>
+<li><p>The profile edit forms take the same rule for links as the setting-up step: <code class="docutils literal notranslate"><span class="pre">https://</span></code> only and
+at most three links, with more already stored kept. The website field takes <code class="docutils literal notranslate"><span class="pre">https://</span></code> only too.</p></li>
+<li><p>The home page’s setting-up card, the setting-up steps’ tab titles and navigation name, the
+Your identity page’s wording and its sign-in links, and the organization search results on the
+manage-an-organization pages read as in the approved onboarding design.</p></li>
+<li><p>After confirming a profile, the home page’s setting-up card stays while there is no linked ORCID iD,
+no organization and no answer that the person works independently, and no longer asks to confirm
+again.</p></li>
+<li><p>A record tab or listing gives a registered table its rows as a <code class="docutils literal notranslate"><span class="pre">TableQuerysetData</span></code>, not a
+queryset, so a table cannot call <code class="docutils literal notranslate"><span class="pre">select_related()</span></code> or <code class="docutils literal notranslate"><span class="pre">prefetch_related()</span></code> on <code class="docutils literal notranslate"><span class="pre">data</span></code> in its
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code>: add the related records to the model’s queryset instead, as
+<a class="reference internal" href="framework/how-to/extending-pages/customise-a-generated-component.html"><span class="std std-doc">Load related records for a table</span></a>
+describes. The tab keeps the table’s own <code class="docutils literal notranslate"><span class="pre">Meta.exclude</span></code> beside the columns it hides itself, and
+a table that leaves out <code class="docutils literal notranslate"><span class="pre">name</span></code> is led by the dataset only.</p></li>
 </ul>
 </section>
 <section id="added">
@@ -384,6 +400,10 @@ holds the media and the backups. See <a class="reference internal" href="framewo
 <li><p><strong>Development writes backups to the directory in <code class="docutils literal notranslate"><span class="pre">BACKUP_DIR</span></code>.</strong> The development settings
 replaced <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> without a <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage, so backups were written into the media
 directory. They now go to <code class="docutils literal notranslate"><span class="pre">BACKUP_DIR</span></code>, or to <code class="docutils literal notranslate"><span class="pre">backups/</span></code> beside the project when that is empty.</p></li>
+<li><p>A record’s tabs no longer fail when its registered table leaves out the <code class="docutils literal notranslate"><span class="pre">name</span></code> column.</p></li>
+<li><p>A dataset’s DataCite XML validates against the 4.4 schema on <code class="docutils literal notranslate"><span class="pre">language</span></code>, <code class="docutils literal notranslate"><span class="pre">publisher</span></code> and
+<code class="docutils literal notranslate"><span class="pre">identifier</span></code>: the language is left out when none is known, the DOI is written as the identifier
+and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="removed">

@@ -51,16 +51,20 @@
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.NAME_KEY
     :summary:
     ```
+* - {py:obj}`AFFILIATIONS_KEY <fairdm.contrib.onboarding.models.AFFILIATIONS_KEY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.AFFILIATIONS_KEY
+    :summary:
+    ```
 * - {py:obj}`IDENTIFIERS_KEY <fairdm.contrib.onboarding.models.IDENTIFIERS_KEY>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_KEY
     :summary:
     ```
-* - {py:obj}`IDENTIFIERS_LABEL <fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL>`
-  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
-    :summary:
-    ```
 * - {py:obj}`CONFIRM_LABEL <fairdm.contrib.onboarding.models.CONFIRM_LABEL>`
   - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_LABEL
+    :summary:
+    ```
+* - {py:obj}`CONFIRM_WHY <fairdm.contrib.onboarding.models.CONFIRM_WHY>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_WHY
     :summary:
     ```
 * - {py:obj}`CONFIRM_URL_NAME <fairdm.contrib.onboarding.models.CONFIRM_URL_NAME>`
@@ -81,6 +85,16 @@
 
 ````
 
+````{py:data} AFFILIATIONS_KEY
+:canonical: fairdm.contrib.onboarding.models.AFFILIATIONS_KEY
+:value: >
+   'affiliations'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.AFFILIATIONS_KEY
+```
+
+````
+
 ````{py:data} IDENTIFIERS_KEY
 :canonical: fairdm.contrib.onboarding.models.IDENTIFIERS_KEY
 :value: >
@@ -91,22 +105,22 @@
 
 ````
 
-````{py:data} IDENTIFIERS_LABEL
-:canonical: fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.contrib.onboarding.models.IDENTIFIERS_LABEL
-```
-
-````
-
 ````{py:data} CONFIRM_LABEL
 :canonical: fairdm.contrib.onboarding.models.CONFIRM_LABEL
 :value: >
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_LABEL
+```
+
+````
+
+````{py:data} CONFIRM_WHY
+:canonical: fairdm.contrib.onboarding.models.CONFIRM_WHY
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.models.CONFIRM_WHY
 ```
 
 ````

@@ -43,6 +43,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.import_export.utils.datacite_dates
     :summary:
     ```
+* - {py:obj}`recorded_doi <fairdm.contrib.import_export.utils.recorded_doi>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.utils.recorded_doi
+    :summary:
+    ```
 * - {py:obj}`build_metadata <fairdm.contrib.import_export.utils.build_metadata>`
   - ```{autodoc2-docstring} fairdm.contrib.import_export.utils.build_metadata
     :summary:
@@ -144,6 +148,13 @@
 :canonical: fairdm.contrib.import_export.utils.datacite_dates
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.utils.datacite_dates
+```
+````
+
+````{py:function} recorded_doi(dataset)
+:canonical: fairdm.contrib.import_export.utils.recorded_doi
+
+```{autodoc2-docstring} fairdm.contrib.import_export.utils.recorded_doi
 ```
 ````
 
