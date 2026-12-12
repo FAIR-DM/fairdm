@@ -205,6 +205,15 @@ class TestDownload:
             f'attachment; filename="{record.uuid}.json"'
         )
 
+    def test_a_refused_format_is_not_an_attachment(self, client, every_kind):
+        response = client.get(
+            address_of(every_kind["person"]),
+            {"format": "datacite-xml", "download": "1"},
+        )
+
+        assert response.status_code == 406
+        assert "Content-Disposition" not in response
+
     def test_without_download_the_answer_is_not_an_attachment(self, client, every_kind):
         response = client.get(address_of(every_kind["project"]), {"format": "datacite"})
 
