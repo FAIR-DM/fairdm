@@ -67,8 +67,8 @@ def file_stem(title, key):
         key: The record's portal ID, used when the title has no letters or digits.
 
     Returns:
-        An ASCII slug of the title cut at 60 characters, a slug in the title's own script
-        when it has no Latin letters, or the key.
+        An ASCII slug of the title cut at 60 characters, a slug in the title's own
+        script when it has no Latin letters, or the key.
     """
     return (
         slugify(title)[:60].strip("-")

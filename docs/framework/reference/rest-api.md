@@ -264,6 +264,16 @@ A list entry holds:
 
 An entry of `members` holds `person`, as `{"uuid", "url", "name"}`, and `type`, which is `member`, `admin` or `owner`. Only members whose affiliation is verified and has not ended are listed. The people who run the organization come first, owners and then administrators, and each group is in order of name. A pending member, a former member, a superuser and the anonymous account are not listed.
 
+## Metadata formats
+
+A record's own address (`/api/v1/<kind>/<uuid>/`) answers in each metadata format its kind has, chosen by `?format=<key>` or by the media type in `Accept`. The formats are the entries of the portal's format list that have a writer; the keys, media types and kinds are in [How to read a record in another metadata format](../../users/api/read-a-record-in-another-format.md).
+
+- `FormatsViewSetMixin` (`fairdm.contrib.formats.rendering`) is on `BaseViewSet`, `PersonViewSet` and `OrganizationViewSet`, so the generated sample and measurement viewsets have it. Add it before the DRF viewset class in the bases of a viewset of your own.
+- It adds one `FormatRenderer` per format to the retrieve action only. A list answers JSON alone, and a format key on a list is `404`. The `json` format adds none, because the API's own JSON renderer answers it.
+- A renderer matches the format's media type without its profile, so `application/ld+json; profile="https://schema.org/"` and `application/ld+json` find the same format.
+- A format the record's kind lacks raises `FormatNotAvailable`, answered `406` in JSON with a message naming the format and the kind. A key no format has is `404`.
+- With `download=1` the answer is an attachment, named after the record by `fairdm.core.citation.file_stem` (the record's name as a lower-case slug cut at 60 characters, or its short identifier) and the format's extension.
+
 ## Query parameters
 
 | Parameter | On | Takes |
@@ -274,6 +284,8 @@ An entry of `members` holds `person`, as `{"uuid", "url", "name"}`, and `type`, 
 | `modified_after`, `modified_before` | Every list | An ISO 8601 date or date-time |
 | `dataset` | Sample and measurement lists | A dataset's short identifier |
 | `sample` | Measurement lists | A sample's short identifier |
+| `format` | A record's address | The key of a metadata format |
+| `download` | A record's address | `1` to receive the format as a file |
 | `contributor` | Project and dataset lists | A person's or organization's short identifier |
 | `organization` | People | An organization's short identifier |
 | `identifier` | People, organizations | An identifier's value or the address it resolves to |
@@ -507,6 +519,7 @@ The reason names no other record, because the caller may not be allowed to see t
 | `401` | No token and no session, or a token that is revoked, expired or unknown |
 | `403` | The caller can see the record and holds too low a level to do this |
 | `404` | The caller cannot see the record, or it does not exist |
+| `406` | The record's kind has no such metadata format, or no format has the media type in `Accept` |
 | `409` | A delete the portal refuses |
 | `429` | The caller is past a limit. A `Retry-After` header gives the seconds to wait |
 

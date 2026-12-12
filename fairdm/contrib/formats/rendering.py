@@ -29,9 +29,9 @@ class FormatNotAvailable(NotAcceptable):
 class FormatRenderer(BaseRenderer):
     """Gives a record in one metadata format, written by the format's writer.
 
-    The viewset writes the text and this renderer labels it with the format's media type, so
-    the key in ``?format=`` and the media type in ``Accept`` find it. The media type is the
-    bare one: a request that names the format's profile matches it too.
+    The renderer labels the text with the format's media type, so the key in
+    ``?format=`` and the media type in ``Accept`` find it. The media type is the bare
+    one: a request that names the format's profile matches it too.
 
     Attributes:
         metadata_format: The format this renderer gives.
@@ -51,7 +51,8 @@ class FormatRenderer(BaseRenderer):
         """Write the record the view found in this renderer's format.
 
         Args:
-            data: The record as the API serializes it; the writer reads the record instead.
+            data: The record as the API serializes it; unused, the writer reads the
+                record the view found.
             accepted_media_type: Unused.
             renderer_context: The view and request the answer is for.
 
@@ -65,16 +66,17 @@ class FormatRenderer(BaseRenderer):
 class FormatsViewSetMixin:
     """Lets a record's API address answer in every metadata format its kind has.
 
-    The formats are the renderers of the retrieve action only, so a list answers JSON alone.
-    The ``json`` format is the API's own JSON renderer and adds none. Add it to a viewset
-    before ``ModelViewSet`` in its bases.
+    The formats are the renderers of the retrieve action only, so a list answers JSON
+    alone. The ``json`` format is the API's own JSON renderer and adds none. Add the
+    mixin to a viewset before ``ModelViewSet`` in its bases.
     """
 
     def get_renderers(self):
         """Add a renderer for each format that has a writer, for one record.
 
         Returns:
-            The viewset's renderers, and for the retrieve action one per format after them.
+            The viewset's renderers, and for the retrieve action one per format after
+            them.
         """
         renderers = super().get_renderers()
         if self.action != "retrieve":

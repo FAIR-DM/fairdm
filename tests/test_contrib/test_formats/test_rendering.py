@@ -272,7 +272,7 @@ class TestGeneratedTypeRoutes:
 
 @pytest.fixture
 def counting_cache(monkeypatch):
-    """Give the throttles a cache that stores counts: the test settings use one that stores none."""
+    """Give the throttles a cache that stores counts; the test settings store none."""
     cache = LocMemCache("formats-throttle", {})
     cache.clear()
     monkeypatch.setattr(SimpleRateThrottle, "cache", cache)
