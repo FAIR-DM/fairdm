@@ -777,7 +777,7 @@ def portal_name(db):
 
 @pytest.mark.django_db
 class TestOverviewCitationFormats:
-    """The sample's citation as BibTeX and RIS, as the Cite panel offers it."""
+    """The sample's citation as BibTeX and RIS, as the Metadata viewer offers it."""
 
     def collect(self, sample):
         for first, last in (("Anna", "Keller"), ("Tomas", "Oliveira")):

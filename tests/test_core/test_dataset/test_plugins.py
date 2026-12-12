@@ -1392,7 +1392,7 @@ def portal_name(db):
 
 
 class TestOverviewCitationFormats:
-    """The dataset's citation as BibTeX and RIS, as the Cite panel offers it."""
+    """The dataset's citation as BibTeX and RIS, as the Metadata viewer offers it."""
 
     def make_dataset(self, **kwargs):
         dataset = DatasetFactory(

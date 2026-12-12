@@ -1291,7 +1291,7 @@ def portal_name(db):
 
 @pytest.mark.django_db
 class TestOverviewCitationFormats:
-    """The project's citation as BibTeX and RIS, as the Cite panel offers it."""
+    """The project's citation as BibTeX and RIS, as the Metadata viewer offers it."""
 
     def make_project(self):
         project = ProjectFactory(visibility=Visibility.PUBLIC, name="Seismic survey")
