@@ -10,6 +10,7 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
+from fairdm.contrib.formats.negotiation import FormatRedirectMixin
 from fairdm.contrib.formats.writers import jsonld
 from fairdm.core.overview import json_ld, safe_reverse
 from fairdm.core.plugins import OverviewPlugin
@@ -20,7 +21,7 @@ from .update import Update
 
 
 @plugins.register(Contributor, label=_("Overview"), icon="overview", order=0)
-class Overview(OverviewPlugin):
+class Overview(FormatRedirectMixin, OverviewPlugin):
     """Lays out the person and organization overview pages.
 
     What a contributor has done, who it works with and what its record is missing are worked out
