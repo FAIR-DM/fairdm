@@ -180,6 +180,8 @@ and check each is a 303 to the DataCite JSON address. Request the page's headers
    `describedby`, and the record's permalink as `cite-as`.
 9. **Given** a project, dataset, sample or measurement, **When** a program reads its DataCite XML or
    DataCite JSON, **Then** the output is valid against DataCite's published kernel-4 schema.
+   **Given** a sample or measurement with a location of its own, **When** a program reads either
+   format, **Then** the location is there as a point and the dataset is named with `IsPartOf`.
 10. **Given** a sample or measurement of any type the portal registers, **When** a program asks its
     API address for a format, **Then** the address answers for that type, with no work by the
     portal developer.
@@ -274,7 +276,14 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   gives, and the record's DOI as its identifier, or its permalink with the identifier type `URL`
   where it has no DOI. Every other identifier the record carries MUST be carried too. A sample or
   measurement whose citation names nobody MUST be credited to its dataset's creators. Contributors
-  the record credits beyond its creators MUST be given with their roles. (US2)
+  the record credits beyond its creators MUST be given with their roles: a role that has a DataCite
+  contributor type gives that type, and any other role gives `Other`. (US2)
+- **FR-005a**: A sample or measurement with a location of its own MUST give it as one
+  `geoLocationPoint` in `geoLocations`. A measurement with no location of its own gives none, and
+  never its sample's, since the reader may not be allowed to open the sample (ADR 0033). A sample
+  or measurement MUST name its dataset with a related identifier whose relation type is `IsPartOf`,
+  the dataset's DOI with the type `DOI` where it has one, else its permalink with the type `URL`.
+  (US2)
 - **FR-006**: A project MUST be DataCite's `Project`, a dataset `Dataset`, a sample
   `PhysicalObject` with its sample type as its resource type, and a measurement `Dataset` with its
   measurement type as its resource type. (US2)

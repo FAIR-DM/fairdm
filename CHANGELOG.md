@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A sample's and a measurement's DataCite JSON and XML give their location and their dataset.** A sample or measurement with a location of its own has it as a `geoLocationPoint` in `geoLocations`, and a measurement with none gives none rather than its sample's. Both name their dataset with a related identifier whose relation type is `IsPartOf`, by its DOI where it has one and else by its permalink.
 - **Development writes backups to the directory in `BACKUP_DIR`.** The development settings
   replaced `STORAGES` without a `dbbackup` storage, so backups were written into the media
   directory. They now go to `BACKUP_DIR`, or to `backups/` beside the project when that is empty.

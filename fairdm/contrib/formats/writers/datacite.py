@@ -127,13 +127,7 @@ class DataCite:
             "contributors": self.contributors(parts),
             "dates": self.dates(parts),
             "alternateIdentifiers": alternates,
-            "relatedIdentifiers": [
-                {
-                    "relatedIdentifier": self.permalink,
-                    "relatedIdentifierType": "URL",
-                    "relationType": "IsVariantFormOf",
-                }
-            ],
+            "relatedIdentifiers": self.related_identifiers(),
             "version": self.version(),
             "rightsList": self.rights(),
             "descriptions": parts.get("descriptions"),
@@ -214,6 +208,44 @@ class DataCite:
             value = value.removeprefix(prefix)
         return value
 
+    @cached_property
+    def identifier(self) -> dict:
+        """The record's DOI, or else its permalink, as DataCite's identifier.
+
+        Returns:
+            The identifier with its type, ``DOI`` or ``URL``.
+        """
+        doi = self.bare_doi(self.work.doi)
+        if doi:
+            return {"identifier": doi, "identifierType": "DOI"}
+        return {"identifier": self.permalink, "identifierType": "URL"}
+
+    def related_identifiers(self) -> list[dict]:
+        """Give the record's own permalink and, for a sample or measurement, its dataset.
+
+        Returns:
+            The related identifiers: the permalink as a variant form of the record, and
+            the dataset, by its DOI where it has one and else its permalink, as the
+            whole the record is part of.
+        """
+        related = [
+            {
+                "relatedIdentifier": self.permalink,
+                "relatedIdentifierType": "URL",
+                "relationType": "IsVariantFormOf",
+            }
+        ]
+        if self.kind in ("sample", "measurement"):
+            whole = DataCite(self.record.dataset, self.request).identifier
+            related.append(
+                {
+                    "relatedIdentifier": whole["identifier"],
+                    "relatedIdentifierType": whole["identifierType"],
+                    "relationType": "IsPartOf",
+                }
+            )
+        return related
+
     def identifiers(self, parts) -> tuple[list, list]:
         """Give the record's identifier and the other identifiers it carries.
 
@@ -225,10 +257,7 @@ class DataCite:
             ``URL``, and the alternate identifiers.
         """
         doi = self.bare_doi(self.work.doi)
-        if doi:
-            primary = [{"identifier": doi, "identifierType": "DOI"}]
-        else:
-            primary = [{"identifier": self.permalink, "identifierType": "URL"}]
+        primary = [self.identifier]
         alternates = list(parts.get("alternateIdentifiers", []))
         alternates += [
             {
@@ -375,11 +404,27 @@ class DataCite:
         return [rights]
 
     def geo_locations(self) -> list[dict]:
-        """Give the box that holds the locations of a project's or dataset's records.
+        """Give where the record is: its own point, or the box holding its records.
+
+        A sample or measurement gives only its own point. A measurement with none is
+        never placed where its sample is, since the reader may not be allowed to open
+        the sample.
 
         Returns:
-            One geo location, or none when nothing is located or the record has no box.
+            One geo location, or none when nothing is located.
         """
+        if self.kind in ("sample", "measurement"):
+            point = self.record.location
+            if point is None:
+                return []
+            return [
+                {
+                    "geoLocationPoint": {
+                        "pointLongitude": point.x,
+                        "pointLatitude": point.y,
+                    }
+                }
+            ]
         coverage = getattr(self.record, "spatial_coverage", lambda: None)()
         if coverage is None:
             return []
@@ -570,7 +615,7 @@ class DataCite:
             self.write_funding(xml, data["fundingReferences"])
 
     def write_geo_locations(self, xml, locations):
-        """Write the geo locations, each a box.
+        """Write the geo locations, each a point or a box.
 
         Args:
             xml: The XML generator to write to.
@@ -579,10 +624,12 @@ class DataCite:
         xml.startElement("geoLocations", {})
         for location in locations:
             xml.startElement("geoLocation", {})
-            xml.startElement("geoLocationBox", {})
-            for side, value in location["geoLocationBox"].items():
-                leaf(xml, side, value)
-            xml.endElement("geoLocationBox")
+            for shape in ("geoLocationPoint", "geoLocationBox"):
+                if shape in location:
+                    xml.startElement(shape, {})
+                    for side, value in location[shape].items():
+                        leaf(xml, side, value)
+                    xml.endElement(shape)
             xml.endElement("geoLocation")
         xml.endElement("geoLocations")
 
