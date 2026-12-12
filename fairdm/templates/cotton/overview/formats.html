@@ -1,0 +1,12 @@
+{# @description The header's Metadata button: opens the viewer of every format the record can be read in. Without the script it links to the record's first format. #}
+{# @prop formats:list | description:"The record's formats, as fairdm.contrib.formats.viewer.viewer_tabs gives them." #}
+{# @prop name:text | description:"The record's name, shown under the viewer's title." #}
+{# @prop note:text | description:"The citation's note, such as why it points at this page, shown with the citation formats." #}
+{# @prop note_url:text | description:"A link the note ends with." #}
+{# @prop note_link:text | description:"The link's text." #}
+{% load i18n %}
+<c-vars formats name note note_url note_link />
+{% if formats %}
+  <c-button href="{{ formats.0.url }}" text="{% translate 'Metadata' %}" icon="api" size="sm" data-rf-open="" aria-haspopup="dialog" />
+  <c-overview.formats-dialog :formats="formats" name="{{ name }}" note="{{ note }}" note_url="{{ note_url }}" note_link="{{ note_link }}" />
+{% endif %}

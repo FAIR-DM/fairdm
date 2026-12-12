@@ -5,6 +5,7 @@ from django.utils.cache import patch_vary_headers
 
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats
+from fairdm.contrib.formats.viewer import viewer_tabs
 from fairdm.views.permalink import get_permalink
 
 PAGE_TYPES = ("text/html", "application/xhtml+xml")
@@ -96,26 +97,22 @@ class FormatRedirectMixin:
             A dict per format with its ``key``, ``name``, ``href``, ``type`` and
             ``profile``; formats the record has no address for are left out.
         """
-        record = self.base_object
-        links = []
-        for metadata_format in formats.for_record(record):
-            href = format_address(record, metadata_format)
-            if href:
-                links.append(
-                    {
-                        "key": metadata_format.key,
-                        "name": metadata_format.name,
-                        "href": href,
-                        "type": metadata_format.media_type,
-                        "profile": metadata_format.profile,
-                    }
-                )
-        return links
+        return [
+            {
+                "key": tab["key"],
+                "name": tab["name"],
+                "href": tab["url"],
+                "type": tab["media_type"],
+                "profile": tab["profile"],
+            }
+            for tab in viewer_tabs(self.base_object, self.request)
+        ]
 
     def get_context_data(self, **kwargs):
-        """Add the formats' addresses for the page's head."""
+        """Add the formats' addresses for the page's head and the Metadata viewer."""
         context = super().get_context_data(**kwargs)
         context["format_links"] = self.get_format_links()
+        context["record_formats"] = viewer_tabs(self.base_object, self.request)
         return context
 
     def get(self, request, *args, **kwargs):
