@@ -106,3 +106,24 @@ Discovery of a module by name was weighed and not added: it is a convention a po
 learn for one call.
 
 **ADR:** none — follows the registration pattern the repository already has for sample and measurement types
+
+## D4 Every closed list of the 4.3 JSON schema is widened
+
+The 4.3 schema closes more lists than the resource types: relation types, related identifier types,
+contributor types and date types as well. The tests widen each to the values of the 4.7 XML schema,
+an independent source, and check everything else as published. This replaces D1's one list.
+
+**ADR:** none — a choice of how the tests validate
+
+## D5 A format's profile is carried beside its media type
+
+JSON-LD's media type is `application/ld+json` with a schema.org profile. Matching an `Accept` header
+compares the bare media type; the `Link` header and `<link>` elements give the profile.
+
+**ADR:** none — local to the format list
+
+## D6 A list answers JSON only
+
+The format renderers apply to a record's retrieve action alone, as the specification's boundary says.
+
+**ADR:** none — restates the specification

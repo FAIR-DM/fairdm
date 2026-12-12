@@ -21,7 +21,7 @@ adds a public name writes its documentation in the same group.
   `tests/test_contrib/test_contributors/`: `get_api_url` answers the record's own address for a
   project, dataset, person, organization, and for a sample and a measurement of each registered
   type (the typed route), and the overview page's sheet shows it for a sample and a measurement.
-  They fail because typed records raise `NoReverseMatch` and contributors have no method.
+  A record whose class has no route gives no address and the page omits it. They fail because typed records raise `NoReverseMatch` and contributors have no method.
 - [ ] T002 `get_api_url` on the record base class and on the contributor base class, and the
   overview plugins' `api_url` context keys reading it instead of their own reverse.
 - [ ] T003 Tests in `tests/test_contrib/test_formats/test_registry.py`: a format registered is

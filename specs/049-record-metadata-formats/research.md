@@ -37,7 +37,7 @@ current version is **4.7** (2026-03-03). `Project` and `Award` came in 4.6, and 
 (`datacite/schema`, `source/json/kernel-4.3/datacite_4.3_schema.json`) holds JSON schemas for 4.2
 and 4.3 and none after. Its `resourceTypeGeneral` list is closed over the 4.3 values, so a project's
 `Project` fails it. The tests therefore check the JSON against the 4.3 schema with the one list
-widened to the values the 4.7 XSD gives (`decisions.md`, D1). Everything else in the schema is
+widened, and every other closed list in its definitions (relation, related identifier, contributor and date types) with it, to the values the 4.7 XSD gives (`decisions.md`, D1). Everything else in the schema is
 checked as published. The 4.3 schema requires `identifiers`, `creators`, `titles`, `publisher`,
 `publicationYear`, `types` and `schemaVersion`, and `types` requires `resourceType` and
 `resourceTypeGeneral`: the JSON format fills every one of them. A person or organization's DataCite
@@ -69,7 +69,7 @@ One line per piece of new code, with the first place on the search order where t
 |---|---|
 | A record's API address for all six kinds | This repo: `AbstractRecord.get_api_url` (`fairdm/core/abstract.py`) exists and is fixed; contributors get the same method on their base class |
 | DataCite JSON of a person or organization | This repo: `DataCiteTransform` and `contributor_to_datacite` in `fairdm/contrib/contributors/utils/transforms.py` |
-| schema.org of a person or organization | This repo: `SchemaOrgTransform` in the same file |
+| schema.org of a person or organization | This repo: `Contributor.to_public_schema_org`, which leaves the email out (`SchemaOrgTransform` does not) |
 | DataCite JSON and schema.org of a project | This repo: `ProjectDataCiteTransform`, `ProjectSchemaOrgTransform`, `to_datacite`, `to_json_ld` in `fairdm/core/project/transforms.py` |
 | DataCite JSON, schema.org of a dataset | This repo: `build_metadata`'s inputs in `fairdm/contrib/import_export/utils.py` (`datacite_dates`, `recorded_doi`) and `get_schema_org` in `fairdm/core/dataset/plugins.py` |
 | DataCite and schema.org of a sample and measurement | New code, built on the dataset's builders. No sample or measurement conversion exists |
@@ -135,6 +135,7 @@ Searched on 2026-12-12 for every name the plan changes:
 - `tests/test_api/test_viewsets.py`, `test_urls.py`, `test_router.py`, `test_schema.py`: the
   generated viewsets, their routes and the OpenAPI schema (a renderer list change reaches it).
 - `tests/test_api/test_throttling.py`: the throttle a viewer's tabs count against.
+- `tests/test_core/test_dataset/test_plugins.py`, `tests/test_core/test_project/test_plugins.py`, `tests/test_core/test_project/test_transforms.py`: `json_ld`, `get_schema_org` and `to_json_ld`.
 - `tests/test_templates/`: any guard that lists the static files or the overview components.
 
 Each group's brief names the ones its tasks reach.
