@@ -133,3 +133,23 @@ adds a public name writes its documentation in the same group.
 - [ ] T022 [US1] The how-to for readers under `docs/users/`, specifications 018 and 019 amended
   where the header offers Metadata, specification 036 amended where the citation formats are the
   viewer's tabs, the README, and the `CHANGELOG.md` entries.
+
+## Phase 5: Fixes found checking the viewer against the accepted prototype
+
+### Group 9
+
+- [ ] T023 [US1] Test and fix: the DataCite JSON and XML of a project, a dataset with a DOI and a
+  sample in the development data answer 200. Today they fail with `'Contributor' object has no
+  attribute 'DEFAULT_IDENTIFIER'` where a credit's contributor is the base class and not its
+  person or organization. The credit's contributor is read as its real person or organization
+  wherever a transform needs its identifiers, and a test builds a credit whose contributor is the
+  base class. The slow test over the development data must cover the same records the demo
+  holds.
+- [ ] T024 [US1] The failed-load alert's "Try again" button sits at the alert's right edge as in the
+  prototype, and the alert is the prototype's height at 390 wide.
+- [ ] T025 [US1] The viewer is the prototype's height at 390 wide (its code block and footer
+  buttons), and each format's description under the tabs reads as in the prototype.
+- [ ] T026 [US1] "About the format" shows for the formats the prototype shows it for, with the
+  prototype's addresses, hidden otherwise with no `href="#"`.
+- [ ] T027 [US2] The `Link` header and the `<link rel="describedby">` elements give absolute
+  addresses, and `cite-as` comes first in the header, as in the prototype.
