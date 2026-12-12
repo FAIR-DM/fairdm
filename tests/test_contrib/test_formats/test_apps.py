@@ -95,10 +95,11 @@ class TestRegisteringAFormat:
 
         assert redirect.status_code == 303
         assert redirect["Location"] == address
-        assert f'<{address}>; rel="describedby"; type="{MEDIA_TYPE}"' in answer["Link"]
+        absolute = f"http://testserver{address}"
+        assert f'<{absolute}>; rel="describedby"; type="{MEDIA_TYPE}"' in answer["Link"]
         assert re.search(
-            rf'<link[^>]*rel="describedby"[^>]*href="{re.escape(address)}"'
-            rf'|<link[^>]*href="{re.escape(address)}"[^>]*rel="describedby"',
+            rf'<link[^>]*rel="describedby"[^>]*href="{re.escape(absolute)}"'
+            rf'|<link[^>]*href="{re.escape(absolute)}"[^>]*rel="describedby"',
             answer.content.decode(),
         )
 

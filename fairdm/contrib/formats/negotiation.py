@@ -26,15 +26,14 @@ def link_header(entries, permalink) -> str:
         permalink: The record's permanent address.
 
     Returns:
-        One ``describedby`` entry per format and a ``cite-as`` entry for the permalink.
+        A ``cite-as`` entry for the permalink, then one ``describedby`` entry per format.
     """
-    values = []
+    values = [f'<{permalink}>; rel="cite-as"']
     for entry in entries:
         value = f'<{entry["href"]}>; rel="describedby"; type="{entry["type"]}"'
         if entry["profile"]:
             value += f'; profile="{entry["profile"]}"'
         values.append(value)
-    values.append(f'<{permalink}>; rel="cite-as"')
     return ", ".join(values)
 
 
@@ -94,14 +93,14 @@ class FormatRedirectMixin:
         """List the formats the record has, with their addresses.
 
         Returns:
-            A dict per format with its ``key``, ``name``, ``href``, ``type`` and
-            ``profile``; formats the record has no address for are left out.
+            A dict per format with its ``key``, ``name``, ``href`` (absolute), ``type``
+            and ``profile``; formats the record has no address for are left out.
         """
         return [
             {
                 "key": tab["key"],
                 "name": tab["name"],
-                "href": tab["url"],
+                "href": self.request.build_absolute_uri(tab["url"]),
                 "type": tab["media_type"],
                 "profile": tab["profile"],
             }

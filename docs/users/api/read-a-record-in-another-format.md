@@ -106,12 +106,12 @@ A private record answers a stranger `404 Not Found` for every way of asking, wit
 
 ### Find the formats from the page
 
-The page lists every format of the record in its `Link` header, one `describedby` entry for each, and the record's permanent address as `cite-as`:
+The page lists the record's permanent address as `cite-as` first in its `Link` header, then every format of the record, one `describedby` entry for each, at its absolute address:
 
 ```text
-Link: </api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=datacite>; rel="describedby"; type="application/vnd.datacite.datacite+json",
-  </api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=jsonld>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/",
-  <https://portal.example.org/dh5RUmhtBDyHQzzJLaafbxn/>; rel="cite-as"
+Link: <https://portal.example.org/dh5RUmhtBDyHQzzJLaafbxn/>; rel="cite-as",
+  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=datacite>; rel="describedby"; type="application/vnd.datacite.datacite+json",
+  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=jsonld>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/"
 ```
 
-The `type` is the format's media type, which is the `Content-Type` of its address without the `charset`. The `profile` is there when the format has one. The same entries are `<link rel="describedby">` elements in the page's head, for a program that reads the HTML. A record without an API address has no entries for the formats the API gives, and keeps the citation formats.
+The `type` is the format's media type, which is the `Content-Type` of its address without the `charset`. The `profile` is there when the format has one. The same addresses are `<link rel="describedby">` elements in the page's head, without the `profile`, for a program that reads the HTML. A record without an API address has no entries for the formats the API gives, and keeps the citation formats.

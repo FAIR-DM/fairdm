@@ -1,6 +1,7 @@
 """A record's page sends programs to its formats and lists every format it has."""
 
 import re
+from urllib.parse import urlparse
 
 import pytest
 from django.test import Client
@@ -191,6 +192,7 @@ class TestTheLinkHeader:
                 address = format_address(record, fmt)
                 if address is None:
                     continue
+                address = response.wsgi_request.build_absolute_uri(address)
                 got = described.get(address)
                 if got is None:
                     failures.append(f"{kind} {fmt.key}: no entry")
@@ -200,7 +202,7 @@ class TestTheLinkHeader:
                     failures.append(f"{kind} {fmt.key}: profile {got.get('profile')}")
             cite_as = [a for a, p in entries if p.get("rel") == "cite-as"]
             permalink = get_permalink(record, response.wsgi_request)
-            if cite_as != [permalink]:
+            if cite_as != [permalink] or entries[0][1].get("rel") != "cite-as":
                 failures.append(f"{kind}: cite-as {cite_as}")
         assert not failures, failures
 
@@ -249,7 +251,7 @@ class TestTheLinkHeader:
 
         addresses = [a for a, p in links_of(response) if p.get("rel") == "describedby"]
         assert addresses
-        assert not any(a.startswith("/api/") for a in addresses)
+        assert not any(urlparse(a).path.startswith("/api/") for a in addresses)
 
 
 @pytest.mark.django_db
