@@ -29,6 +29,9 @@ from demo.factories import (
 )
 from demo.models import RockSample
 from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contrib.formats.addresses import format_address
+from fairdm.contrib.formats.registry import formats as format_list
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins.access import can_open
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import (
@@ -159,9 +162,6 @@ class TestOverviewAddress:
 
         assert response.status_code == 404
 
-    def test_the_sheet_shows_the_samples_api_address(self, client, rock):
-        assertContains(_get(client, rock), f'href="{rock.get_api_url()}"')
-
 
 @pytest.mark.django_db
 class TestOverviewTemplateChoice:
@@ -175,7 +175,7 @@ class TestOverviewTemplateChoice:
         names = [t.name for t in response.templates if t.name]
         assert "demo/rocksample_overview.html" in names
         assert "sample/sample_overview.html" in names
-        assert response.page.find(id="citation-text") is not None
+        assert response.page.select_one('[data-card="details"]') is not None
 
     def test_a_type_with_no_template_anywhere_uses_the_shared_page(
         self, client, released
@@ -695,7 +695,6 @@ class TestOverviewCardsAlwaysShown:
             "details",
             "people",
             "identifiers",
-            "citation",
             "location",
             "related",
         ]:
@@ -807,7 +806,7 @@ class TestOverviewCitationFormats:
 
     def formats_of(self, sample):
         citation = _context(sample)["citation"]
-        return {entry["key"]: entry["value"] for entry in citation["formats"]}
+        return {key: written(citation, key) for key in ("text", "bibtex", "ris")}
 
     def entry_of(self, formats):
         data = parse_string(formats["bibtex"], "bibtex")
@@ -897,7 +896,7 @@ class TestOverviewCitationFormats:
         sample = ConcreteSampleFactory(dataset=released, name="Portal core")
 
         citation = _context(sample)["citation"]
-        formats = {entry["key"]: entry["value"] for entry in citation["formats"]}
+        formats = {key: written(citation, key) for key in ("text", "bibtex", "ris")}
         entry, ris = self.entry_of(formats)[1:]
 
         assert list(formats) == ["text", "bibtex", "ris"]
@@ -906,7 +905,10 @@ class TestOverviewCitationFormats:
             "Portal core [concrete sample]"
         )
         assert ris["title"] == "Portal core [concrete sample]"
-        assert [e["url"] for e in citation["formats"]] == [
+        assert [
+            format_address(sample, format_list.get(key))
+            for key in ("text", "bibtex", "ris")
+        ] == [
             reverse(
                 "sample:overview-citation",
                 kwargs={"uuid": sample.uuid, "format": key},

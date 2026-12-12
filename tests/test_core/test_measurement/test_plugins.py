@@ -25,6 +25,9 @@ from demo.factories import (
 )
 from demo.models import ICP_MS_Measurement, XRFMeasurement
 from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contrib.formats.addresses import format_address
+from fairdm.contrib.formats.registry import formats as format_list
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.core.measurement.models import (
     Measurement,
     MeasurementDate,
@@ -106,9 +109,6 @@ class TestOverviewAddress:
     def test_the_page_opens_at_the_measurements_permanent_address(self, client, xrf):
         assert xrf.get_absolute_url() == f"/measurements/{xrf.uuid}/"
         assert _page(client, xrf).context["record"] == xrf
-
-    def test_the_sheet_shows_the_measurements_api_address(self, client, xrf):
-        assertContains(_page(client, xrf), f'href="{xrf.get_api_url()}"')
 
 
 @pytest.mark.django_db
@@ -500,7 +500,7 @@ class TestOverviewCardsAlwaysShown:
     def test_a_bare_measurement_shows_every_side_card(self, client, xrf):
         response = _page(client, xrf)
 
-        for card in ["details", "people", "identifiers", "citation", "location"]:
+        for card in ["details", "people", "identifiers", "location"]:
             assert response.page.select_one(f'[data-card="{card}"]') is not None, card
 
     def test_the_sample_location_card_shows_when_the_sample_is_hidden_and_draws_no_map(
@@ -653,7 +653,7 @@ class TestOverviewCitationFormats:
 
     def formats_of(self, context):
         return {
-            entry["key"]: entry["value"] for entry in context["citation"]["formats"]
+            key: written(context["citation"], key) for key in ("text", "bibtex", "ris")
         }
 
     def entry_of(self, formats):
@@ -762,7 +762,10 @@ class TestOverviewCitationFormats:
         assert title in formats["text"]
         assert codecs.decode(entry.fields["title"], "ulatex") == title
         assert ris["title"] == title
-        assert [e["url"] for e in context["citation"]["formats"]] == [
+        assert [
+            format_address(measurement, format_list.get(key))
+            for key in ("text", "bibtex", "ris")
+        ] == [
             reverse(
                 "measurement:overview-citation",
                 kwargs={"uuid": measurement.uuid, "format": key},

@@ -17,8 +17,9 @@ from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Organization, Person
 from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contrib.formats.registry import formats
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins import Plugin
-from fairdm.core.citation import FORMATS
 from fairdm.core.plugins import RecordOverviewPlugin
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
 from fairdm.factories import (
@@ -717,6 +718,7 @@ def measurement_for_citation(dataset):
 
 
 #: kind: (namespace, makes a record from a dataset, the name the file is given)
+CITATION_FORMATS = [f for f in formats.by_key.values() if f.family == "citation"]
 KINDS = {
     "project": (
         "project",
@@ -806,7 +808,7 @@ class TestCitationFile:
     def test_each_kind_gives_the_file_the_name_of_its_record(
         self, client, kind, public_record
     ):
-        extension = next(f.extension for f in FORMATS if f.key == "bibtex")
+        extension = formats.get("bibtex").extension
 
         response = client.get(address_for_citation(kind, public_record, "bibtex"))
 
@@ -816,21 +818,21 @@ class TestCitationFile:
             f'attachment; filename="{stem}.{extension}"'
         )
 
-    @pytest.mark.parametrize("fmt", FORMATS, ids=lambda f: f.key)
+    @pytest.mark.parametrize("fmt", CITATION_FORMATS, ids=lambda f: f.key)
     def test_each_format_answers_with_its_content_type_extension_and_the_pages_value(
         self, client, dataset_record, fmt
     ):
         page = client.get(page_address_for_citation("dataset", dataset_record))
-        values = {f["key"]: f["value"] for f in page.context["citation"]["formats"]}
+        value = written(page.context["citation"], fmt.key)
 
         response = client.get(address_for_citation("dataset", dataset_record, fmt.key))
 
         assert response.status_code == 200
-        assert response["Content-Type"] == fmt.content_type
+        assert response["Content-Type"] == f"{fmt.media_type}; charset=utf-8"
         assert response["Content-Disposition"] == (
             f'attachment; filename="borehole-logs.{fmt.extension}"'
         )
-        assert response.content.decode() == values[fmt.key]
+        assert response.content.decode() == value
 
     def test_a_stranger_gets_the_not_found_the_page_gives_for_a_private_record(
         self, client, kind, private_record

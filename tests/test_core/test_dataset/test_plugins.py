@@ -24,6 +24,7 @@ from demo.factories import RockSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins.access import can_open
 from fairdm.contrib.plugins.base import Plugin
 from fairdm.core.dataset.models import (
@@ -680,8 +681,7 @@ class TestOverviewCitation:
     """US-2 scenario 4."""
 
     def _citation(self, dataset):
-        formats = _context(dataset)["citation"]["formats"]
-        return next(entry["value"] for entry in formats if entry["key"] == "text")
+        return written(_context(dataset)["citation"], "text")
 
     def test_without_a_doi_the_schema_org_identifier_is_the_permalink(self, client):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC)
@@ -717,8 +717,8 @@ class TestOverviewCitation:
         left_out.in_citation = False
         left_out.save()
 
-        shown = _context(dataset)["citation"]["formats"]
-        formats = {f["key"]: f["value"] for f in shown}
+        citation = _context(dataset)["citation"]
+        formats = {key: written(citation, key) for key in ("text", "bibtex", "ris")}
         assert self._citation(dataset).startswith("Keller, A. (")
         assert "Oliveira" not in formats["bibtex"]
         assert "Oliveira" not in formats["ris"]
@@ -1284,7 +1284,6 @@ class TestOverviewCardsAlwaysShown:
             "timeline",
             "people",
             "identifiers",
-            "citation",
             "publications",
         ]:
             assert response.page.select_one(f'[data-card="{card}"]') is not None, card
@@ -1413,7 +1412,7 @@ class TestOverviewCitationFormats:
 
     def formats_of(self, dataset):
         citation = _context(dataset)["citation"]
-        return {entry["key"]: entry["value"] for entry in citation["formats"]}
+        return {key: written(citation, key) for key in ("text", "bibtex", "ris")}
 
     def entry_of(self, formats):
         data = parse_string(formats["bibtex"], "bibtex")
@@ -1536,16 +1535,3 @@ class TestOverviewCitationFormats:
             "Journal of Rhine Studies",
         )
         assert ris["doi"] == "10.1234/pub_x"
-
-    def test_each_format_has_an_address_beside_the_page(self, client):
-        dataset = self.make_dataset()
-
-        citation = _context(dataset)["citation"]
-
-        assert [e["url"] for e in citation["formats"]] == [
-            reverse(
-                "dataset:overview-citation",
-                kwargs={"uuid": dataset.uuid, "format": key},
-            )
-            for key in ("text", "bibtex", "ris")
-        ]

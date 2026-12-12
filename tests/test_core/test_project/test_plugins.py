@@ -25,6 +25,7 @@ from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins.access import can_open
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
@@ -666,18 +667,15 @@ class TestOverviewCitation:
 
         assert self._citation(client, project).endswith("https://doi.org/10.5555/cited")
 
-    def test_a_project_without_a_doi_is_cited_by_its_permalink_and_the_card_says_so(
+    def test_a_project_without_a_doi_is_cited_by_its_permalink_and_the_note_says_so(
         self, client
     ):
         project = self._project_with_creators(("Anna", "Keller"))
 
         response = _page(client, project)
 
-        assert (
-            response.page.find(id="citation-text")
-            .get_text()
-            .endswith(f"http://testserver/{project.uuid}/")
-        )
+        citation = written(response.context["citation"], "text")
+        assert citation.endswith(f"http://testserver/{project.uuid}/")
         assert response.context["citation"]["note"]
 
 
@@ -840,7 +838,7 @@ class TestOverviewFunding:
 class TestOverviewCardsAlwaysShown:
     """FR-003 and the Edge Cases: a card the page has is shown even with nothing to put in it."""
 
-    SIDE_CARDS = ["details", "people", "identifiers", "funding", "citation"]
+    SIDE_CARDS = ["details", "people", "identifiers", "funding"]
 
     def test_a_bare_project_shows_every_side_card_to_a_visitor(self, client):
         project = ProjectFactory(visibility=Visibility.PUBLIC, funding=[])
@@ -1073,19 +1071,6 @@ class TestOverviewManageMenu:
 
         assert visitor.page.find("a", href=add_url) is None
         assert team.page.find("a", href=add_url) is not None
-
-
-@pytest.mark.django_db
-class TestOverviewNotAvailableYet:
-    """SC-005: what is not available yet is announced and does nothing."""
-
-    def test_every_disabled_button_says_why(self, client, overview_showcase):
-        response = _page(client, overview_showcase.project)
-
-        disabled = response.page.find_all("button", disabled=True)
-        assert disabled
-        for button in disabled:
-            assert button["title"]
 
 
 @pytest.mark.django_db
@@ -1324,7 +1309,7 @@ class TestOverviewCitationFormats:
 
     def formats_of(self, client, project):
         citation = _context(project)["citation"]
-        return {entry["key"]: entry["value"] for entry in citation["formats"]}
+        return {key: written(citation, key) for key in ("text", "bibtex", "ris")}
 
     def entry_of(self, formats):
         data = parse_string(formats["bibtex"], "bibtex")

@@ -46,7 +46,7 @@
   // Tabs: a role="tablist" of buttons, each controlling a panel. Arrow keys, Home and End move
   // between them.
   function initTabs(root) {
-    root.querySelectorAll(".ov [role=tablist]:not(.ov-seg)").forEach(function (list) {
+    root.querySelectorAll(".ov [role=tablist]").forEach(function (list) {
       var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
       function select(tab, focus) {
         tabs.forEach(function (other) {

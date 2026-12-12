@@ -70,10 +70,12 @@ class TestTheMetadataButton:
         assert soup.select_one("[data-rf-open]") is None
         assert soup.select_one("[data-rf-dialog]") is None
 
-    def test_the_cite_and_rest_api_buttons_stay(self, every_kind):
-        assert page_of(every_kind["dataset"]).select_one("[data-jump-cite]")
-        hrefs = [a["href"] for a in page_of(every_kind["person"]).select("a")]
-        assert every_kind["person"].get_api_url() in hrefs
+    def test_the_header_has_no_cite_button_and_no_rest_api_link(self, every_kind):
+        assert page_of(every_kind["dataset"]).select_one("[data-jump-cite]") is None
+        for kind in ("person", "organization"):
+            record = every_kind[kind]
+            actions = page_of(record).select_one(".ov-hero__actions")
+            assert record.get_api_url() not in [a["href"] for a in actions.select("a")]
 
 
 @pytest.mark.django_db
