@@ -389,6 +389,14 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
+````{py:method} get_api_url()
+:canonical: fairdm.contrib.contributors.models.Contributor.get_api_url
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Contributor.get_api_url
+```
+
+````
+
 ````{py:method} get_update_url()
 :canonical: fairdm.contrib.contributors.models.Contributor.get_update_url
 

@@ -583,7 +583,9 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="n">FORMATS</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">CitationFormat</span><span class="p">(</span><span class="s2">"text"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text"</span><span class="p">),</span> <span class="s2">"text/plain; charset=utf-8"</span><span class="p">,</span> <span class="s2">"txt"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="n">CitationFormat</span><span class="p">(</span>
+        <span class="s2">"text"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text"</span><span class="p">),</span> <span class="s2">"text/x-bibliography; charset=utf-8"</span><span class="p">,</span> <span class="s2">"txt"</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="p">),</span>
     <span class="n">CitationFormat</span><span class="p">(</span>
         <span class="s2">"bibtex"</span><span class="p">,</span> <span class="s2">"BibTeX"</span><span class="p">,</span> <span class="s2">"application/x-bibtex; charset=utf-8"</span><span class="p">,</span> <span class="s2">"bib"</span><span class="p">,</span> <span class="kc">True</span>
     <span class="p">),</span>
@@ -591,6 +593,27 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"ris"</span><span class="p">,</span> <span class="s2">"RIS"</span><span class="p">,</span> <span class="s2">"application/x-research-info-systems; charset=utf-8"</span><span class="p">,</span> <span class="s2">"ris"</span><span class="p">,</span> <span class="kc">True</span>
     <span class="p">),</span>
 <span class="p">)</span>
+
+
+<div class="viewcode-block" id="file_stem">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.file_stem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_stem</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Name a file after a title, else the record's portal ID.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        title: The record's title or name.</span>
+<span class="sd">        key: The record's portal ID, used when the title has no letters or digits.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        An ASCII slug of the title cut at 60 characters, a slug in the title's own</span>
+<span class="sd">        script when it has no Latin letters, or the key.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">slugify</span><span class="p">(</span><span class="n">title</span><span class="p">)[:</span><span class="mi">60</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">slugify</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">allow_unicode</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">60</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">key</span>
+    <span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="publication_types">
@@ -853,12 +876,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            An ASCII slug of the title, a slug in the title's own script when it has no</span>
 <span class="sd">            Latin letters, or the key, followed by the extension.</span>
 <span class="sd">        """</span>
-        <span class="n">stem</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">slugify</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">)[:</span><span class="mi">60</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="n">slugify</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">,</span> <span class="n">allow_unicode</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">60</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
-            <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">extension</span><span class="si">}</span><span class="s2">"</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_stem</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">extension</span><span class="si">}</span><span class="s2">"</span></div>
 </div>
 
 </pre></div>

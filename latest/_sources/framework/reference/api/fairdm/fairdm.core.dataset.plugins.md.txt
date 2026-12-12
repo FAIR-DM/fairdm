@@ -260,14 +260,6 @@ Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:o
 
 ````
 
-````{py:method} get_schema_org(page)
-:canonical: fairdm.core.dataset.plugins.Overview.get_schema_org
-
-```{autodoc2-docstring} fairdm.core.dataset.plugins.Overview.get_schema_org
-```
-
-````
-
 ````{py:method} get_readiness(page)
 :canonical: fairdm.core.dataset.plugins.Overview.get_readiness
 

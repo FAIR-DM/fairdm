@@ -59,6 +59,10 @@
   - ```{autodoc2-docstring} fairdm.api.viewsets.generate_viewset
     :summary:
     ```
+* - {py:obj}`model_to_slug <fairdm.api.viewsets.model_to_slug>`
+  - ```{autodoc2-docstring} fairdm.api.viewsets.model_to_slug
+    :summary:
+    ```
 ````
 
 ### Data
@@ -141,7 +145,7 @@ Bases: {py:obj}`rest_framework.exceptions.APIException`
 `````{py:class} BaseViewSet(**kwargs)
 :canonical: fairdm.api.viewsets.BaseViewSet
 
-Bases: {py:obj}`rest_framework.viewsets.ModelViewSet`
+Bases: {py:obj}`fairdm.contrib.formats.rendering.FormatsViewSetMixin`, {py:obj}`rest_framework.viewsets.ModelViewSet`
 
 ```{autodoc2-docstring} fairdm.api.viewsets.BaseViewSet
 ```
@@ -315,7 +319,7 @@ Bases: {py:obj}`fairdm.api.viewsets.BaseViewSet`
 `````{py:class} PersonViewSet(**kwargs)
 :canonical: fairdm.api.viewsets.PersonViewSet
 
-Bases: {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
+Bases: {py:obj}`fairdm.contrib.formats.rendering.FormatsViewSetMixin`, {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
 
 ```{autodoc2-docstring} fairdm.api.viewsets.PersonViewSet
 ```
@@ -397,7 +401,7 @@ Bases: {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
 `````{py:class} OrganizationViewSet(**kwargs)
 :canonical: fairdm.api.viewsets.OrganizationViewSet
 
-Bases: {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
+Bases: {py:obj}`fairdm.contrib.formats.rendering.FormatsViewSetMixin`, {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
 
 ```{autodoc2-docstring} fairdm.api.viewsets.OrganizationViewSet
 ```
@@ -494,5 +498,12 @@ Bases: {py:obj}`rest_framework.viewsets.ReadOnlyModelViewSet`
 :canonical: fairdm.api.viewsets.generate_viewset
 
 ```{autodoc2-docstring} fairdm.api.viewsets.generate_viewset
+```
+````
+
+````{py:function} model_to_slug(model) -> str
+:canonical: fairdm.api.viewsets.model_to_slug
+
+```{autodoc2-docstring} fairdm.api.viewsets.model_to_slug
 ```
 ````

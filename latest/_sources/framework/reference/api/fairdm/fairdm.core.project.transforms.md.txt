@@ -19,10 +19,6 @@
   - ```{autodoc2-docstring} fairdm.core.project.transforms.ProjectDataCiteTransform
     :summary:
     ```
-* - {py:obj}`ProjectSchemaOrgTransform <fairdm.core.project.transforms.ProjectSchemaOrgTransform>`
-  - ```{autodoc2-docstring} fairdm.core.project.transforms.ProjectSchemaOrgTransform
-    :summary:
-    ```
 ````
 
 ### Functions
@@ -33,10 +29,6 @@
 
 * - {py:obj}`to_datacite <fairdm.core.project.transforms.to_datacite>`
   - ```{autodoc2-docstring} fairdm.core.project.transforms.to_datacite
-    :summary:
-    ```
-* - {py:obj}`to_json_ld <fairdm.core.project.transforms.to_json_ld>`
-  - ```{autodoc2-docstring} fairdm.core.project.transforms.to_json_ld
     :summary:
     ```
 ````
@@ -61,34 +53,9 @@ Bases: {py:obj}`fairdm.contrib.contributors.utils.transforms.BaseTransform`
 
 `````
 
-`````{py:class} ProjectSchemaOrgTransform
-:canonical: fairdm.core.project.transforms.ProjectSchemaOrgTransform
-
-Bases: {py:obj}`fairdm.contrib.contributors.utils.transforms.BaseTransform`
-
-```{autodoc2-docstring} fairdm.core.project.transforms.ProjectSchemaOrgTransform
-```
-
-````{py:method} export(project) -> dict
-:canonical: fairdm.core.project.transforms.ProjectSchemaOrgTransform.export
-
-```{autodoc2-docstring} fairdm.core.project.transforms.ProjectSchemaOrgTransform.export
-```
-
-````
-
-`````
-
 ````{py:function} to_datacite(project) -> dict
 :canonical: fairdm.core.project.transforms.to_datacite
 
 ```{autodoc2-docstring} fairdm.core.project.transforms.to_datacite
-```
-````
-
-````{py:function} to_json_ld(project) -> dict
-:canonical: fairdm.core.project.transforms.to_json_ld
-
-```{autodoc2-docstring} fairdm.core.project.transforms.to_json_ld
 ```
 ````

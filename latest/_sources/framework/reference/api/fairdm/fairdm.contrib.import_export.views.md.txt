@@ -192,16 +192,6 @@ Bases: {py:obj}`django_downloadview.VirtualDownloadView`
 ```{autodoc2-docstring} fairdm.contrib.import_export.views.MetadataDownloadView.__init__
 ```
 
-````{py:attribute} template_name
-:canonical: fairdm.contrib.import_export.views.MetadataDownloadView.template_name
-:value: >
-   'publishing/datacite44.xml'
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.MetadataDownloadView.template_name
-```
-
-````
-
 ````{py:method} get_file()
 :canonical: fairdm.contrib.import_export.views.MetadataDownloadView.get_file
 

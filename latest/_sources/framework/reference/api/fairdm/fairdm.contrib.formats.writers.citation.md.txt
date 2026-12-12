@@ -1,0 +1,38 @@
+# {py:mod}`fairdm.contrib.formats.writers.citation`
+
+```{py:module} fairdm.contrib.formats.writers.citation
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.citation
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`CitationWriter <fairdm.contrib.formats.writers.citation.CitationWriter>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.citation.CitationWriter
+    :summary:
+    ```
+````
+
+### API
+
+````{py:class} CitationWriter(key: str)
+:canonical: fairdm.contrib.formats.writers.citation.CitationWriter
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.citation.CitationWriter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.citation.CitationWriter.__init__
+```
+
+````

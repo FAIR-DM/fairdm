@@ -177,6 +177,14 @@ Bases: {py:obj}`fairdm.db.models.Model`
 
 ````
 
+````{py:method} get_api_route_name()
+:canonical: fairdm.core.abstract.BaseModel.get_api_route_name
+
+```{autodoc2-docstring} fairdm.core.abstract.BaseModel.get_api_route_name
+```
+
+````
+
 ````{py:method} get_api_url()
 :canonical: fairdm.core.abstract.BaseModel.get_api_url
 
@@ -294,6 +302,14 @@ Bases: {py:obj}`fairdm.db.models.PolymorphicModel`, {py:obj}`fairdm.core.abstrac
 :classmethod:
 
 ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.get_inheritance_chain
+```
+
+````
+
+````{py:method} get_api_route_name()
+:canonical: fairdm.core.abstract.BasePolymorphicModel.get_api_route_name
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.get_api_route_name
 ```
 
 ````

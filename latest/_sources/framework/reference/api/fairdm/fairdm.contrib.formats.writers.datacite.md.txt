@@ -1,0 +1,358 @@
+# {py:mod}`fairdm.contrib.formats.writers.datacite`
+
+```{py:module} fairdm.contrib.formats.writers.datacite
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DataCite <fairdm.contrib.formats.writers.datacite.DataCite>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`leaf <fairdm.contrib.formats.writers.datacite.leaf>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.leaf
+    :summary:
+    ```
+* - {py:obj}`write_json <fairdm.contrib.formats.writers.datacite.write_json>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.write_json
+    :summary:
+    ```
+* - {py:obj}`write_xml <fairdm.contrib.formats.writers.datacite.write_xml>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.write_xml
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SCHEMA_VERSION <fairdm.contrib.formats.writers.datacite.SCHEMA_VERSION>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.SCHEMA_VERSION
+    :summary:
+    ```
+* - {py:obj}`XML_SCHEMA_LOCATION <fairdm.contrib.formats.writers.datacite.XML_SCHEMA_LOCATION>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.XML_SCHEMA_LOCATION
+    :summary:
+    ```
+* - {py:obj}`DOI_PREFIXES <fairdm.contrib.formats.writers.datacite.DOI_PREFIXES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DOI_PREFIXES
+    :summary:
+    ```
+* - {py:obj}`RESOURCE_TYPES <fairdm.contrib.formats.writers.datacite.RESOURCE_TYPES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.RESOURCE_TYPES
+    :summary:
+    ```
+* - {py:obj}`CONTRIBUTOR_TYPES <fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES
+    :summary:
+    ```
+* - {py:obj}`UNAVAILABLE <fairdm.contrib.formats.writers.datacite.UNAVAILABLE>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.UNAVAILABLE
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} SCHEMA_VERSION
+:canonical: fairdm.contrib.formats.writers.datacite.SCHEMA_VERSION
+:value: >
+   'http://datacite.org/schema/kernel-4'
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.SCHEMA_VERSION
+```
+
+````
+
+````{py:data} XML_SCHEMA_LOCATION
+:canonical: fairdm.contrib.formats.writers.datacite.XML_SCHEMA_LOCATION
+:value: >
+   'https://schema.datacite.org/meta/kernel-4.7/metadata.xsd'
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.XML_SCHEMA_LOCATION
+```
+
+````
+
+````{py:data} DOI_PREFIXES
+:canonical: fairdm.contrib.formats.writers.datacite.DOI_PREFIXES
+:value: >
+   ('https://doi.org/', 'http://doi.org/', 'doi:')
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DOI_PREFIXES
+```
+
+````
+
+````{py:data} RESOURCE_TYPES
+:canonical: fairdm.contrib.formats.writers.datacite.RESOURCE_TYPES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.RESOURCE_TYPES
+```
+
+````
+
+````{py:data} CONTRIBUTOR_TYPES
+:canonical: fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES
+```
+
+````
+
+````{py:data} UNAVAILABLE
+:canonical: fairdm.contrib.formats.writers.datacite.UNAVAILABLE
+:value: >
+   '(:unav)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.UNAVAILABLE
+```
+
+````
+
+````{py:function} leaf(xml, name, text=None, attrs=None)
+:canonical: fairdm.contrib.formats.writers.datacite.leaf
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.leaf
+```
+````
+
+`````{py:class} DataCite(record, request)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.__init__
+```
+
+````{py:method} overview()
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.overview
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.overview
+```
+
+````
+
+````{py:method} work()
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.work
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.work
+```
+
+````
+
+````{py:method} data() -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.data
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.data
+```
+
+````
+
+````{py:method} to_json() -> str
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.to_json
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.to_json
+```
+
+````
+
+````{py:method} to_xml() -> str
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.to_xml
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.to_xml
+```
+
+````
+
+````{py:method} permalink() -> str
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.permalink
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.permalink
+```
+
+````
+
+````{py:method} bare_doi(value) -> str
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.bare_doi
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.bare_doi
+```
+
+````
+
+````{py:method} identifiers(parts) -> tuple[list, list]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.identifiers
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.identifiers
+```
+
+````
+
+````{py:method} creators() -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.creators
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.creators
+```
+
+````
+
+````{py:method} contributors(parts) -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.contributors
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.contributors
+```
+
+````
+
+````{py:method} named(name) -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.named
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.named
+```
+
+````
+
+````{py:method} types() -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.types
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.types
+```
+
+````
+
+````{py:method} dates(parts) -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.dates
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.dates
+```
+
+````
+
+````{py:method} subjects() -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.subjects
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.subjects
+```
+
+````
+
+````{py:method} version() -> str | None
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.version
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.version
+```
+
+````
+
+````{py:method} rights() -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.rights
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.rights
+```
+
+````
+
+````{py:method} geo_locations() -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.geo_locations
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.geo_locations
+```
+
+````
+
+````{py:method} write_identifiers(xml, data)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_identifiers
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_identifiers
+```
+
+````
+
+````{py:method} write_list(xml, outer, inner, entries, key, attributes=())
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_list
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_list
+```
+
+````
+
+````{py:method} write_people(xml, outer, inner, people)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_people
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_people
+```
+
+````
+
+````{py:method} write_optional(xml, data)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_optional
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_optional
+```
+
+````
+
+````{py:method} write_geo_locations(xml, locations)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_geo_locations
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_geo_locations
+```
+
+````
+
+````{py:method} write_funding(xml, references)
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.write_funding
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.write_funding
+```
+
+````
+
+`````
+
+````{py:function} write_json(record, request) -> str
+:canonical: fairdm.contrib.formats.writers.datacite.write_json
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.write_json
+```
+````
+
+````{py:function} write_xml(record, request) -> str
+:canonical: fairdm.contrib.formats.writers.datacite.write_xml
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.write_xml
+```
+````

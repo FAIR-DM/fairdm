@@ -26,7 +26,7 @@
 `````{py:class} Overview(**kwargs)
 :canonical: fairdm.contrib.contributors.plugins.overview.Overview
 
-Bases: {py:obj}`fairdm.core.plugins.OverviewPlugin`
+Bases: {py:obj}`fairdm.contrib.formats.negotiation.FormatRedirectMixin`, {py:obj}`fairdm.core.plugins.OverviewPlugin`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.overview.Overview
 ```

@@ -43,6 +43,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`file_stem <fairdm.core.citation.file_stem>`
+  - ```{autodoc2-docstring} fairdm.core.citation.file_stem
+    :summary:
+    ```
 * - {py:obj}`publication_types <fairdm.core.citation.publication_types>`
   - ```{autodoc2-docstring} fairdm.core.citation.publication_types
     :summary:
@@ -184,6 +188,13 @@
 ```{autodoc2-docstring} fairdm.core.citation.FORMATS
 ```
 
+````
+
+````{py:function} file_stem(title, key)
+:canonical: fairdm.core.citation.file_stem
+
+```{autodoc2-docstring} fairdm.core.citation.file_stem
+```
 ````
 
 ````{py:function} publication_types(csl_type)

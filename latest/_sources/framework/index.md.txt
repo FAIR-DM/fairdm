@@ -155,6 +155,7 @@ This section is for experienced Django developers who want to understand FairDM,
 - [Records import](reference/import-and-export/records-import.md)
 - [Records export](reference/import-and-export/records-export.md)
 - [Table schema](reference/import-and-export/table-schema.md)
+- [DataCite writer](reference/import-and-export/datacite.md)
 
 **REST API**
 

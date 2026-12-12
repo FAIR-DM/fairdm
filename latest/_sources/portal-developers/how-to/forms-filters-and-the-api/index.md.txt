@@ -11,4 +11,5 @@ write-a-custom-form-or-filter-for-a-measurement-type
 customise-the-admin-for-a-measurement-type
 choose-the-fields-the-api-returns
 change-a-types-api-address
+add-a-metadata-format
 ```

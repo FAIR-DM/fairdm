@@ -1,0 +1,152 @@
+# {py:mod}`fairdm.contrib.formats.writers.jsonld`
+
+```{py:module} fairdm.contrib.formats.writers.jsonld
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`JsonLd <fairdm.contrib.formats.writers.jsonld.JsonLd>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`contributor_data <fairdm.contrib.formats.writers.jsonld.contributor_data>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.contributor_data
+    :summary:
+    ```
+* - {py:obj}`project_data <fairdm.contrib.formats.writers.jsonld.project_data>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.project_data
+    :summary:
+    ```
+* - {py:obj}`creators_of <fairdm.contrib.formats.writers.jsonld.creators_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.creators_of
+    :summary:
+    ```
+* - {py:obj}`write <fairdm.contrib.formats.writers.jsonld.write>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.write
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`CONTEXT <fairdm.contrib.formats.writers.jsonld.CONTEXT>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.CONTEXT
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} CONTEXT
+:canonical: fairdm.contrib.formats.writers.jsonld.CONTEXT
+:value: >
+   'https://schema.org/'
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.CONTEXT
+```
+
+````
+
+````{py:function} contributor_data(contributor) -> dict
+:canonical: fairdm.contrib.formats.writers.jsonld.contributor_data
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.contributor_data
+```
+````
+
+````{py:function} project_data(project) -> dict
+:canonical: fairdm.contrib.formats.writers.jsonld.project_data
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.project_data
+```
+````
+
+````{py:function} creators_of(contributors) -> list[dict]
+:canonical: fairdm.contrib.formats.writers.jsonld.creators_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.creators_of
+```
+````
+
+`````{py:class} JsonLd(overview, page)
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.__init__
+```
+
+````{py:method} describe() -> dict
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.describe
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.describe
+```
+
+````
+
+````{py:method} cited_by() -> list
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.cited_by
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.cited_by
+```
+
+````
+
+````{py:method} variables_of() -> list[str]
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.variables_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.variables_of
+```
+
+````
+
+````{py:method} dataset_data() -> dict
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.dataset_data
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.dataset_data
+```
+
+````
+
+````{py:method} thing_data(type_name) -> dict
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data
+```
+
+````
+
+`````
+
+````{py:function} write(record, request) -> str
+:canonical: fairdm.contrib.formats.writers.jsonld.write
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.write
+```
+````

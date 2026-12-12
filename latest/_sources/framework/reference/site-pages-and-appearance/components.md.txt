@@ -131,6 +131,18 @@ How to cite the record as Text, BibTeX or RIS. A switch in the panel's head pick
 |---|---|
 | default | A note under the citation, such as why it points at this page rather than a DOI. |
 
+### `c-overview.formats`
+
+The Metadata button in a page header and the viewer it opens. The button is a link to the record's first format, so it works without the script; a plain click opens the viewer, which has one tab per format with a divider between the JSON, XML and citation families, the address the format is served from with a Copy button, the record in that format, and Copy, Open and Download. The address's `#metadata-<key>` fragment opens the viewer on that format. The viewer's element id is `rf-dialog`. The component draws nothing when `formats` is empty.
+
+| Attribute | Type | Default | Accepts |
+|---|---|---|---|
+| `formats` | list | | The record's formats, as `viewer_tabs(record, request)` returns them. |
+| `name` | text | | The record's name, shown beside the viewer's title. |
+| `note` | text | | Shown with the citation formats, such as why the citation points at this page. |
+| `note_url` | text | | A link the note ends with. |
+| `note_link` | text | | The link's text. |
+
 ### `c-overview.sheet`
 
 The record's facts in one panel: the details, the identifiers, the funding and how a machine reaches the record, each a section of label-and-value rows. A row with no value shows a dash. The team's Edit controls sit on the panel and on its Identifiers section, and Delete is its last line. `data-card` is `details`, and the Identifiers and Funding sections carry `identifiers` and `funding`.

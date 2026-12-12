@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Look and content" href="../look-and-content/index.html" />
+    <link rel="next" title="Add a metadata format" href="add-a-metadata-format.html" />
     <link rel="prev" title="Choose the fields the API returns" href="choose-the-fields-the-api-returns.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -185,6 +185,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="customise-the-admin-for-a-measurement-type.html">Customise the admin for a measurement type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="choose-the-fields-the-api-returns.html">Choose the fields the API returns</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Change a type’s API address</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-a-metadata-format.html">Add a metadata format</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../look-and-content/index.html">Look and content</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Look and content"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
@@ -284,7 +285,7 @@ uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </sp
 </section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
-<p>The root lists the type at its new address, and the two addresses <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/leaf-samples/</span></code> and <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/leaf-samples/{uuid}/</span></code> answer. The route names change with them: <code class="docutils literal notranslate"><span class="pre">reverse(&quot;api:samples-leaf-samples-list&quot;)</span></code> gives the list address. The old address answers <code class="docutils literal notranslate"><span class="pre">404</span></code>.</p>
+<p>The root lists the type at its new address, and the two addresses <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/leaf-samples/</span></code> and <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/leaf-samples/{uuid}/</span></code> answer. The route names change with them: <code class="docutils literal notranslate"><span class="pre">reverse(&quot;api:samples-leaf-samples-list&quot;)</span></code> gives the list address. The old address answers <code class="docutils literal notranslate"><span class="pre">404</span></code>. <code class="docutils literal notranslate"><span class="pre">fairdm.api.viewsets.model_to_slug(model)</span></code> gives the slug a model’s routes use, and <code class="docutils literal notranslate"><span class="pre">get_api_route_name()</span></code> on a record gives the name of its detail route.</p>
 <p>The plural name also titles each operation of the type in the API documentation, written as the model gives it, such as <code class="docutils literal notranslate"><span class="pre">leaf</span> <span class="pre">samples:</span> <span class="pre">list</span></code>.</p>
 <p>A sample type and a measurement type with the same plural name do not collide, because samples are served under <code class="docutils literal notranslate"><span class="pre">samples/</span></code> and measurements under <code class="docutils literal notranslate"><span class="pre">measurements/</span></code>.</p>
 <p>Tell the people who use the API before you rename a type that has been published. The list of addresses is in the <a class="reference internal" href="../../../framework/reference/rest-api.html"><span class="std std-doc">REST API reference</span></a>.</p>
@@ -298,8 +299,8 @@ uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </sp
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Choose the fields the API returns</span></span>
               </a>
-              <a href="../look-and-content/index.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Look and content</span></span>
+              <a href="add-a-metadata-format.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Add a metadata format</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
