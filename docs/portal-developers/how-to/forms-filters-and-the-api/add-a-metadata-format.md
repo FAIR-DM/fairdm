@@ -10,39 +10,22 @@ A metadata format is one way to write a record for a reader or a program, such a
 
 ## Steps
 
-1. Open the app's `apps.py` and import the list and the class that describes a format.
+The example below is a whole `apps.py`. It adds a format that gives a dataset as a short JSON summary.
 
-   ```python
-   from django.apps import AppConfig
+1. Write the writer. It takes the record and the request and returns the text of the format.
+2. Register the format in the app's `ready()`, with the writer and the kinds the format is for.
 
-   from fairdm.contrib.formats.registry import MetadataFormat, formats
-   ```
-
-2. Register the format in the app's `ready()`.
-
-   ```python
-   class MyPortalConfig(AppConfig):
-       name = "myportal"
-
-       def ready(self):
-           formats.register(
-               MetadataFormat(
-                   key="darwin-core",
-                   name="Darwin Core",
-                   media_type="application/x-darwin-core+json",
-                   extension="json",
-                   summary="The record as Darwin Core terms, for biodiversity portals.",
-                   family="json",
-                   kinds=("sample",),
-               )
-           )
-   ```
+```{literalinclude} examples/dataset_summary_format.py
+:language: python
+```
 
 3. Start the portal. A key or media type that another format already has stops the portal at start-up with a message that names both formats.
 
 ## The result
 
-`formats.get("darwin-core")` and `formats.by_media_type("application/x-darwin-core+json")` find the format, and `formats.for_record(sample)` lists it among the formats of a sample, after the formats of the families before it. A project, a dataset and every other kind of record do not list it.
+`formats.get("dataset-summary")` and `formats.by_media_type("application/x-dataset-summary+json")` find the format, and `formats.for_record(dataset)` lists it among the formats of a dataset. A project, a sample and every other kind of record do not list it.
+
+A dataset's API address gives the format when asked for it by key, as `?format=dataset-summary`, or by media type, in an `Accept` header. A project's API address answers 406. A dataset's page sends a program that asks for the format to its address, and lists the format in its `Link` header and in the `<link>` elements of its head.
 
 ## The format list
 
