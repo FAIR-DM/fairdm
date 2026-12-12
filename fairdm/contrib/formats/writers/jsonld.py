@@ -1,4 +1,4 @@
-"""Write a record as schema.org JSON-LD, the one builder behind the page head and the format."""
+"""Write a record as schema.org JSON-LD, for the page head and for the format."""
 
 import json
 from collections import OrderedDict
@@ -72,7 +72,7 @@ def creators_of(contributors) -> list[dict]:
         contributors: The people and organizations the record's citation names.
 
     Returns:
-        A schema.org ``Person`` or ``Organization`` for each, named as the page names it.
+        A schema.org ``Person`` or ``Organization`` for each, named as the page does.
     """
     creators = []
     for person in contributors:

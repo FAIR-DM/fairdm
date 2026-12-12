@@ -1,4 +1,4 @@
-"""schema.org JSON-LD: one writer for six kinds, and the page head carries its output."""
+"""schema.org JSON-LD: one writer for six kinds, and the page head carries it."""
 
 import json
 from uuid import uuid4

@@ -186,7 +186,8 @@ class ProjectAdmin(admin.ModelAdmin):
     @admin.action(description=_("Export selected projects as JSON"))
     def export_json(self, request, queryset):
         """Export the selected projects as schema.org JSON-LD."""
-        # `project_data` does no prefetching of its own, and an action can cover the whole changelist.
+        # `project_data` does no prefetching of its own, and an action can cover the
+        # whole changelist.
         queryset = queryset.prefetch_related(
             "descriptions",
             "dates",

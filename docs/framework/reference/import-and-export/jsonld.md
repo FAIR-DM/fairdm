@@ -18,6 +18,9 @@ No kind carries an email address. A person whose name is withheld is described u
 
 ## Functions
 
+`fairdm.contrib.formats.writers.overview_of(record, request)` gives a project's, dataset's, sample's or measurement's overview plugin set up for the request. The DataCite and JSON-LD writers both read the record's page through it.
+
+
 | Function | Returns |
 |---|---|
 | `write(record, request)` | The indented JSON text, the writer of the `jsonld` format |
@@ -26,6 +29,9 @@ No kind carries an email address. A person whose name is withheld is described u
 | `dataset_data(overview, page)` | The `Dataset` dictionary |
 | `thing_data(overview, page, type_name)` | The `Thing` dictionary of a sample or measurement |
 | `contributor_data(contributor)` | The `Person` or `Organization` dictionary, with its context |
+| `creators_of(contributors)` | A `Person` or `Organization` for each contributor, named as the page names them |
+| `cited_by(overview, page)` | The contributors a sample's or measurement's citation names, in the citation's order |
+| `variables_of(overview)` | The labels of the fields of the records of the dataset the viewer may see |
 
 ```python
 from fairdm.contrib.formats.writers import jsonld
