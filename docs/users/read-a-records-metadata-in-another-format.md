@@ -11,7 +11,7 @@ A record's page can show the record as DataCite, JSON-LD, a BibTeX entry or one 
 
 1. Choose **Metadata** in the page's header, beside **Cite** and **Share**. A window opens on the format you used last, or on JSON the first time.
 2. Choose a format in the row of tabs. The row scrolls sideways when the formats do not fit, and the tab you chose stays in view. A line separates the JSON formats, the XML format and the citation formats.
-3. Read what the format is for under the tabs. The address under it is where a program gets the same text. Choose **About the format** to open the format's published specification.
+3. Read what the format is for under the tabs. The address under it is where a program gets the same text. Where the format has a published specification, choose **About the format** to open it.
 4. To use the text, choose one of:
    - **Copy** to put the whole text on your clipboard. **Copied** appears when it is there.
    - **Download** to save it as a file named after the record's identifier.

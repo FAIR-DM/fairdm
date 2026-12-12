@@ -181,11 +181,13 @@ class TestTheViewersSpecificationLink:
             t["key"]: formats.get(t["key"]).spec_url for t in tabs
         }
 
-    def test_every_shipped_format_but_the_citation_has_one(self):
-        missing = [
-            f.key for f in formats.by_key.values() if f.key != "text" and not f.spec_url
+    def test_a_shipped_formats_specification_address_is_secure_or_absent(self):
+        insecure = [
+            f.key
+            for f in formats.by_key.values()
+            if f.spec_url and not f.spec_url.startswith("https://")
         ]
-        assert missing == []
+        assert insecure == []
 
     def test_the_link_is_hidden_until_a_format_has_an_address(self, every_kind):
         link = page_of(every_kind["dataset"]).select_one("a[data-rf-spec]")

@@ -13,14 +13,11 @@ DATACITE = MetadataFormat(
     name="DataCite JSON",
     media_type="application/vnd.datacite.datacite+json",
     extension="json",
-    summary=_(
-        "The record as DataCite describes a resource, the form repositories and "
-        "harvesters register DOIs from."
-    ),
+    summary=_("The metadata a DOI is registered with, as JSON."),
     family="json",
     kinds=KINDS,
     writer=datacite.write_json,
-    spec_url="https://datacite-metadata-schema.readthedocs.io/en/4.7/",
+    spec_url="https://schema.datacite.org/meta/kernel-4/",
 )
 
 DATACITE_XML = MetadataFormat(
@@ -28,11 +25,11 @@ DATACITE_XML = MetadataFormat(
     name="DataCite XML",
     media_type="application/vnd.datacite.datacite+xml",
     extension="xml",
-    summary=_("The record as DataCite XML, the form a DOI is registered with."),
+    summary=_("The same metadata as XML, the form repositories harvest."),
     family="xml",
     kinds=WORKS,
     writer=datacite.write_xml,
-    spec_url="https://datacite-metadata-schema.readthedocs.io/en/4.7/",
+    spec_url="https://schema.datacite.org/meta/kernel-4/",
 )
 
 JSON = MetadataFormat(
@@ -40,10 +37,9 @@ JSON = MetadataFormat(
     name="JSON",
     media_type="application/json",
     extension="json",
-    summary=_("The record as the portal's API gives it."),
+    summary=_("Everything the portal holds on the record, as its API serves it."),
     family="json",
     kinds=KINDS,
-    spec_url="https://www.rfc-editor.org/rfc/rfc8259",
 )
 
 JSONLD = MetadataFormat(
@@ -51,15 +47,12 @@ JSONLD = MetadataFormat(
     name="JSON-LD",
     media_type="application/ld+json",
     extension="jsonld",
-    summary=_(
-        "The record as schema.org describes it, the form search engines and "
-        "harvesters read from the page."
-    ),
+    summary=_("schema.org, the form search engines and Google Dataset Search read."),
     family="json",
     kinds=KINDS,
     profile="https://schema.org/",
     writer=jsonld.write,
-    spec_url="https://www.w3.org/TR/json-ld11/",
+    spec_url="https://schema.org/",
 )
 
 TEXT = MetadataFormat(
@@ -67,7 +60,7 @@ TEXT = MetadataFormat(
     name=_("Citation"),
     media_type="text/x-bibliography",
     extension="txt",
-    summary=_("The record as a reference to put in a reading list or a paper."),
+    summary=_("The citation as a reader writes it, to paste into a reference list."),
     family="citation",
     kinds=WORKS,
     writer=CitationWriter("text"),
@@ -78,11 +71,10 @@ BIBTEX = MetadataFormat(
     name="BibTeX",
     media_type="application/x-bibtex",
     extension="bib",
-    summary=_("The record as a BibTeX entry, for LaTeX and reference managers."),
+    summary=_("The citation, for LaTeX and most reference managers."),
     family="citation",
     kinds=WORKS,
     writer=CitationWriter("bibtex"),
-    spec_url="https://www.bibtex.org/Format/",
 )
 
 RIS = MetadataFormat(
@@ -90,11 +82,10 @@ RIS = MetadataFormat(
     name="RIS",
     media_type="application/x-research-info-systems",
     extension="ris",
-    summary=_("The record as an RIS reference, for reference managers."),
+    summary=_("The citation, for EndNote, Zotero and Mendeley."),
     family="citation",
     kinds=WORKS,
     writer=CitationWriter("ris"),
-    spec_url="https://en.wikipedia.org/wiki/RIS_(file_format)",
 )
 
 SHIPPED = (JSON, JSONLD, DATACITE, DATACITE_XML, TEXT, BIBTEX, RIS)
