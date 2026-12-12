@@ -44,7 +44,7 @@ adds a public name writes its documentation in the same group.
   citation's, a DOI is the identifier or the permalink with type `URL`, a sample or measurement
   whose citation names nobody is credited to its dataset's creators, a project credited to a person
   and an organization converts (the test on the #853 branch), a withheld name is the placeholder, and
-  no person's output carries an email address. They fail because the writer does not exist.
+  no person's output carries an email address, a dataset's other identifiers and a contributor beyond the creators (with its contributor type) are carried, a sample's types are `PhysicalObject` with its sample type and a measurement's `Dataset` with its measurement type. The credited-project case is written out here: a project credited to one person and one organization converts and gives both. Schemas are checked over the development data, loaded per module. They fail because the writer does not exist.
 - [ ] T006 [US2] `fairdm/contrib/formats/writers/datacite.py`: the DataCite dictionary of the six
   kinds built on the existing transforms and the dataset's helpers, the XML rendered from the same
   dictionary, the resource types of FR-006, the IGSN comment, the `datacite` and `datacite-xml`
@@ -74,8 +74,8 @@ adds a public name writes its documentation in the same group.
   by `?format=<key>` and by `Accept`, labelled with the media type; JSON and no format answer as
   they do; the browser still gets the browsable page; a format the kind lacks is 406 naming the
   format and the kind; an unknown key is 404; `download=1` sets `Content-Disposition` with the
-  record's name and the format's extension; a private record is 404 to a stranger on every format;
-  a registered sample type and measurement type answer; a request counts against the throttle.
+  record's name and the format's extension; the citation formats (`bibtex`, `ris`, `text`) answer by key and by media type with the Content-Type the citation address gives; a list answers JSON alone and `?format=datacite` on it is 404; JSON-LD matches `application/ld+json` without its profile; a private record is 404 to a stranger on every format;
+  a registered sample type and measurement type answer; one request past the limit is 429. Each behaviour is one sweep over the kinds and formats plus one case per branch.
 - [ ] T011 [US2] `rendering.py` with `FormatRenderer` and `FormatsViewSetMixin`, the mixin on
   the six viewsets and the generated ones, `fairdm/api/settings.py` unchanged unless the renderer
   list needs it, the OpenAPI schema test updated if the renderer list reaches it, and specification
@@ -89,8 +89,7 @@ adds a public name writes its documentation in the same group.
   `?format=<key>` and for an `Accept` naming the media type and not HTML; a browser, an unknown
   key and a format the kind lacks get the page; every response varies on `Accept`; the `Link`
   header and the `<link rel="describedby">` elements list every format of the record with its
-  media type and profile, and the permalink as `cite-as`; a private record's page and formats are
-  404 to a stranger.
+  media type and profile, and the permalink as `cite-as`; a stranger asking a private record's page with a format in the key or the `Accept` gets 404 and no `Location`; each citation format's `Link` type equals its address's Content-Type.
 - [ ] T014 [US2] `negotiation.py` with `FormatRedirectMixin` on the overview views of the six
   kinds, `addresses.py`, the three citation entries registered, the `<link rel="describedby">`
   elements and `cite-as` in `overview/page.html`'s head, and the page of a person and an
@@ -103,7 +102,7 @@ adds a public name writes its documentation in the same group.
 
 - [ ] T016 [US3] Test `test_registering.py`: a format registered for datasets only through
   the public `register` call appears at a dataset's API address by key and media type, in its
-  page's `Link` header and head and redirect, in the viewer's data, and on no project, and the
+  page's `Link` header and head and redirect, and on no project, and the
   docs example runs as written.
 - [ ] T017 [US3] The how-to for portal developers under
   `docs/portal-developers/how-to/forms-filters-and-the-api/` with a working example the test
@@ -116,8 +115,7 @@ adds a public name writes its documentation in the same group.
 - [ ] T018 [US1] Tests on the rendered pages: each of the six kinds has the Metadata button as a
   link to the record's JSON in its header, the dialog lists each format of the kind in family
   order with its address, a person and an organization have no DataCite XML or citation tab, a
-  citation tab carries the note where the citation has one, and a private record's formats load
-  for a person who may open it. They fail because the button and the viewer do not exist.
+  citation tab carries the note where the citation has one, a registered format appears in the viewer's tab list, and a private record's formats load for a person who may open it. They fail because the button and the viewer do not exist.
 - [ ] T019 [US1] The Cotton components `formats.html` and `formats_dialog.html`, the viewer's block
   at the end of `fairdm.css`, the button and script and the dialog in `overview/page.html`, the
   buttons on `person.html` and `organization.html`, and the context that gives the viewer its
