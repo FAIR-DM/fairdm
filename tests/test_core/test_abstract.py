@@ -395,7 +395,10 @@ class TestGetApiUrl:
 
         sample = RockSampleFactory.create()
 
-        assert Sample.objects.get(pk=sample.pk).get_api_url() == sample.get_api_url()
+        bare = Sample.objects.non_polymorphic().get(pk=sample.pk)
+
+        assert type(bare) is Sample
+        assert bare.get_api_url() == sample.get_api_url()
 
     def test_a_type_the_api_does_not_serve_gives_no_address(self):
         dataset = DatasetFactory.create()
