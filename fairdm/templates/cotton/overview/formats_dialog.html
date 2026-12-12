@@ -28,10 +28,11 @@
 
       <div class="rf-view" data-rf-state="loading">
         <c-loading spinner size="sm" class="rf-view__loading" />
-        <c-alert variant="warning" icon="warning" role="status" soft class="rf-view__error">
+        <div class="rf-view__error ov-note" role="status">
+          <c-icon name="warning" aria-hidden="true" only />
           <span data-rf-error>{% translate "This format could not be loaded." %}</span>
           <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
-        </c-alert>
+        </div>
         <pre class="ov-cite__text rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code data-rf-code></code></pre>
       </div>
     </div>
