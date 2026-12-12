@@ -7,10 +7,18 @@
   work. Signing in and emails are changed on allauth's own pages.
 {% endcomment %}
 {% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
-{% block account.content %}
+{% comment %}
+  The page holds one column of cards, so it takes the narrow container, a step narrower
+  than the one the Account Center's other pages use.
+{% endcomment %}
+{% block app.main %}
+  <c-app.main>
+    <c-mvp.container width="narrow" class="py-4" only>
+      {% block content %}
+        {% block account.content %}
   <c-mvp.page>
     <c-mvp.page.title :title="page.title_args.title" :lead="page.title_args.lead" />
-    <div class="flex flex-col gap-4">
+    <div class="ob-page flex flex-col gap-4">
       <c-onboarding.orcid-panel card />
 
       <c-card border id="sign-in">
@@ -36,18 +44,18 @@
                   <span class="ob-row__name">{{ account.get_provider.name }}</span>
                   <span class="ob-row__meta">{{ account }}</span>
                 </div>
-                <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Manage" %}</a>
+                <a class="btn btn-sm btn-ghost" href="{% url 'socialaccount_connections' %}">{% trans "Unlink" %}</a>
               </c-list.row>
             {% endfor %}
           </c-list>
-          <p class="ob-small ob-muted">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on and you connect them." %}</p>
+          <p class="ob-small ob-muted">{% trans "Other ways to sign in, such as your institution's sign-in or GitHub, appear here when the portal turns them on." %}</p>
         </c-card.body>
       </c-card>
 
       <c-card border id="emails">
         <c-card.header title="{% trans 'Email addresses' %}" />
         <c-card.body>
-          <p class="ob-why">{% trans "An email at your organization confirms that you work there. Only you and the portal's staff see your emails." %}</p>
+          <p class="ob-why">{% trans "An email at your organisation confirms that you work there, and finds records you were credited on under that address. Only you and the portal's staff see your emails." %}</p>
           <c-list class="ob-rows ob-rows--tight">
             {% for row in email_rows %}
               <c-list.row>
@@ -68,7 +76,7 @@
 
       <c-card border id="identifier-rows">
         <c-card.body>
-          <form method="post" id="identifiers" class="ob-stack ob-org-form" novalidate>
+          <form method="post" id="identifiers" class="ob-stack" novalidate>
             {% csrf_token %}
             {% if refused %}
               <div data-refused>
@@ -87,4 +95,9 @@
       </c-card>
     </div>
   </c-mvp.page>
-{% endblock account.content %}
+        {% endblock account.content %}
+      {% endblock content %}
+    </c-mvp.container>
+    <c-mvp.messages :messages="messages" dismissible />
+  </c-app.main>
+{% endblock app.main %}

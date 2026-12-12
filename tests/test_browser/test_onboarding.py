@@ -90,7 +90,7 @@ class TestSettingUpAProfile:
 
         expect(page).to_have_url(live_server.url + "/")
         wait_until_still(page)
-        expect(page.locator('[data-card="setting_up"]')).to_have_count(0)
+        expect(page.locator('[data-card="setting_up"]')).to_have_count(1)
         nameless_person.refresh_from_db()
         assert nameless_person.name == "Lena Hoffmann"
         assert Onboarding.objects.get(person=nameless_person).completed is not None

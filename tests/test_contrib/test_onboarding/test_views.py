@@ -265,7 +265,7 @@ class TestFinishLater:
 
         assert response.status_code == 302
         assert response.url == reverse("home")
-        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["success"]
+        assert [m.level_tag for m in get_messages(response.wsgi_request)] == ["info"]
 
     def test_a_person_with_no_name_goes_back_to_the_name_step(self, client, nameless):
         response = client.post(reverse("onboarding:later"))
@@ -647,7 +647,7 @@ class TestStepsGoOnToConfirm:
         status = Onboarding.objects.status_for(named.person)
 
         urls = [part["url_name"] for part in status["parts"]]
-        assert urls == [AFFILIATIONS_URL, IDENTIFIERS_URL, CONFIRM_URL]
+        assert urls == [IDENTIFIERS_URL, AFFILIATIONS_URL, CONFIRM_URL]
         assert (status["done"], status["total"]) == (1, 4)
 
 

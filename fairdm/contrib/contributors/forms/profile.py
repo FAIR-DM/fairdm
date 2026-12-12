@@ -17,6 +17,27 @@ from ..models import Organization, Person
 from ..profiles import language_names
 from ..validators import ISO_639_1_CODES
 
+MAX_LINKS = 3
+"""The most links a profile offers rows for. More already stored are kept."""
+
+LINK_REFUSAL = _("Use the https:// address. Links on profiles must be secure.")
+"""What a person is told when a link is not an ``https://`` address."""
+
+
+def link_validator():
+    """Return the validator every link on a profile passes: ``https://`` only."""
+    return URLValidator(schemes=["https"], code="insecure", message=LINK_REFUSAL)
+
+
+def link_entry_error_messages():
+    """Return the ``LinesField`` messages for a link that is refused or one too many."""
+    return {
+        "invalid_entry": format_lazy(
+            "{} {}", _("“%(entry)s” is not valid."), LINK_REFUSAL
+        ),
+        "too_many": _("Enter no more than %(max)d links."),
+    }
+
 
 class LinesField(forms.CharField):
     """A list of short entries typed one per line into a text area.
@@ -236,12 +257,9 @@ class PersonProfileForm(ProfileForm):
         required=False,
         label=_("Links"),
         help_text=_("Web addresses of your other profiles, one per line."),
-        entry_validator=URLValidator(schemes=["http", "https"]),
-        error_messages={
-            "invalid_entry": _(
-                "“%(entry)s” is not a web address. Start it with http:// or https://."
-            ),
-        },
+        entry_validator=link_validator(),
+        max_entries=MAX_LINKS,
+        error_messages=link_entry_error_messages(),
     )
     lang = forms.MultipleChoiceField(
         required=False,
@@ -285,6 +303,9 @@ class PersonProfileForm(ProfileForm):
         super().__init__(*args, **kwargs)
         if "lang" in self.fields:
             self.fields["lang"].choices = language_choices()
+        if "links" in self.fields:
+            stored = len(self.instance.links or [])
+            self.fields["links"].max_entries = max(MAX_LINKS, stored)
 
     def clean_lang(self):
         """Keep each language once, in the order chosen."""
@@ -348,12 +369,7 @@ class OrganizationProfileForm(ProfileForm):
         required=False,
         label=_("Website"),
         help_text=_("The organization's own web address."),
-        validators=[
-            URLValidator(
-                schemes=["http", "https"],
-                message=_("Enter a web address starting with http:// or https://."),
-            )
-        ],
+        validators=[link_validator()],
     )
     links = LinesField(
         required=False,
@@ -361,12 +377,9 @@ class OrganizationProfileForm(ProfileForm):
         help_text=_(
             "Web addresses of other pages about the organization, one per line."
         ),
-        entry_validator=URLValidator(schemes=["http", "https"]),
-        error_messages={
-            "invalid_entry": _(
-                "“%(entry)s” is not a web address. Start it with http:// or https://."
-            ),
-        },
+        entry_validator=link_validator(),
+        max_entries=MAX_LINKS,
+        error_messages=link_entry_error_messages(),
     )
 
     class Meta:
@@ -411,6 +424,8 @@ class OrganizationProfileForm(ProfileForm):
         if "parent" in self.fields:
             self.fields["parent"].queryset = Organization.objects.all()
         stored = self.instance.links or []
+        self.link_limit = max(MAX_LINKS, len(stored))
+        self.fields["links"].max_entries = self.link_limit
         if "website" in self.fields:
             self.initial["website"] = stored[0] if stored else ""
             stored = stored[1:]
@@ -422,9 +437,21 @@ class OrganizationProfileForm(ProfileForm):
         return location.point if location is not None else None
 
     def clean(self):
-        """Store the website first among the links, and no link twice."""
+        """Store the website first among the links, and no link twice.
+
+        The website counts among the links when they are limited.
+        """
         cleaned = super().clean()
         if "website" in cleaned and "links" in cleaned:
             website = [cleaned["website"]] if cleaned["website"] else []
             cleaned["links"] = list(dict.fromkeys([*website, *cleaned["links"]]))
+            if len(cleaned["links"]) > self.link_limit:
+                self.add_error(
+                    "links",
+                    ValidationError(
+                        self.fields["links"].error_messages["too_many"],
+                        code="too_many",
+                        params={"max": self.link_limit},
+                    ),
+                )
         return cleaned

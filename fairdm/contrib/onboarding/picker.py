@@ -46,6 +46,25 @@ PARENT_PICKER = {
 """What the search of the parent of a new organization reads."""
 
 
+def registry_id_of(organization):
+    """Return the registry ID an organization holds.
+
+    Args:
+        organization: The organization.
+
+    Returns:
+        The bare ROR ID, the identifier as stored when it is not in the form of one,
+        or None when the organization holds none.
+    """
+    held = next(
+        (entry for entry in organization.identifiers.all() if entry.type_id == ROR),
+        None,
+    )
+    if held is None:
+        return None
+    return Ror().identifier_in(held.value) or held.value
+
+
 class AffiliationPicker:
     """Build the results of the organization picker for one person and one search.
 
@@ -151,7 +170,7 @@ class AffiliationPicker:
         Returns:
             A list of ``(organization, address)``, at most ``PORTAL_RESULTS``.
         """
-        found = self.portal
+        found = self.portal.prefetch_related("identifiers")
         held = [entry["ror"] for entry in orcid if entry["ror"]]
         held += [ROR_ADDRESS.format(ror) for ror in held]
         if held:
@@ -166,6 +185,18 @@ class AffiliationPicker:
             org for org in found[: PORTAL_RESULTS * 4] if org.name.lower() not in named
         ]
         return [(org, self.address(org=org.uuid)) for org in found[:PORTAL_RESULTS]]
+
+    @staticmethod
+    def ror_detail(record):
+        """Return the line under a registry row's name.
+
+        Args:
+            record: The organization as ``Ror.search`` returns it.
+
+        Returns:
+            Where it is.
+        """
+        return record["place"]
 
     def ror_rows(self, orcid):
         """Return what ROR finds under the typed name that the portal does not hold.
@@ -195,7 +226,7 @@ class AffiliationPicker:
             {
                 "name": record["name"],
                 "initials": initials_of(record, True)[:3],
-                "detail": record["place"],
+                "detail": self.ror_detail(record),
                 "url": self.address(ror=ror),
             }
             for ror, record in ids.items()
@@ -328,6 +359,24 @@ class OrganizationPicker(AffiliationPicker):
             return []
         return super().portal_rows(orcid)
 
+    @staticmethod
+    def ror_detail(record):
+        """Return the line under a registry row's name, in the order a portal row has.
+
+        Args:
+            record: The organization as ``Ror.search`` returns it.
+
+        Returns:
+            Its place, its kind, what it is part of and its other names, joined with a
+            dot, each only when the registry lists it.
+        """
+        facts = [record["place"], record["kind"]]
+        if record["parent"]:
+            facts.append(_("part of %(parent)s") % {"parent": record["parent"]})
+        if record["others"]:
+            facts.append(_("also %(names)s") % {"names": ", ".join(record["others"])})
+        return " · ".join(filter(None, facts))
+
     def facts_of(self, organization):
         """Return the line of facts under a portal organization's name.
 
@@ -335,7 +384,7 @@ class OrganizationPicker(AffiliationPicker):
             organization: The portal organization.
 
         Returns:
-            Its place, its kind, what it is part of, its other names and, unless the
+            Its place, its kind, what it is part of, its registry ID and, unless the
             rows choose a parent, whether it has managers, joined with a dot.
         """
         place = ", ".join(
@@ -344,9 +393,9 @@ class OrganizationPicker(AffiliationPicker):
         facts = [place, organization.get_type_display()]
         if organization.parent_id:
             facts.append(_("part of %(parent)s") % {"parent": organization.parent.name})
-        if organization.alternative_names:
-            others = ", ".join(organization.alternative_names)
-            facts.append(_("also %(names)s") % {"names": others})
+        registry_id = registry_id_of(organization)
+        if registry_id:
+            facts.append(_("ROR %(id)s") % {"id": registry_id})
         if not self.parent:
             facts.append(
                 _("has managers")

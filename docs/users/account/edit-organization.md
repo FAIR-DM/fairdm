@@ -45,7 +45,7 @@ A group headed **Online** has two:
 | **Website** | The organization's own web address. |
 | **Other links** | Web addresses of other pages about the organization, one per line. |
 
-Every web address must begin with `http://` or `https://`. Blank lines are dropped, and an entry typed twice is kept once. The website and the other links are stored as one list with the website first. When you clear the website and save, the first of the other links becomes the website the next time you open the screen.
+Every web address must begin with `https://`, and the website and the other links together are at most three, unless more were already stored. Blank lines are dropped, and an entry typed twice is kept once. The website and the other links are stored as one list with the website first. When you clear the website and save, the first of the other links becomes the website the next time you open the screen.
 
 An organization cannot be part of itself or of any organization beneath it, at any depth. If you choose one, nothing is saved and **Part of** says why.
 

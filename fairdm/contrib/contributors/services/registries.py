@@ -606,7 +606,9 @@ class Ror:
 
     A record is a dictionary with ``id`` (the ROR address), ``shown_id`` (the address
     without its scheme), ``name`` (ROR's display name), ``detail`` (its kind and
-    where it is) and ``domains`` (the internet domains ROR lists, in lower case).
+    where it is), ``place``, ``kind``, ``parent`` (the name of the organization it is part of,
+    empty when ROR lists none), ``others`` (its aliases and acronyms) and ``domains``
+    (the internet domains ROR lists, in lower case).
     """
 
     SEARCH = "https://api.ror.org/v2/organizations"
@@ -682,12 +684,23 @@ class Ror:
         kind = str(kinds.get(first, first.capitalize()))
         place = (item.get("locations") or [{}])[0].get("geonames_details") or {}
         where = ", ".join(filter(None, [place.get("name"), place.get("country_name")]))
+        relationships = item.get("relationships") or []
+        parent = next((r["label"] for r in relationships if r["type"] == "parent"), "")
+        others = [
+            n["value"]
+            for kind_of_name in ("alias", "acronym")
+            for n in item["names"]
+            if kind_of_name in n["types"]
+        ]
         return {
             "id": ror_id,
             "shown_id": ror_id.removeprefix("https://"),
             "name": name,
             "detail": " · ".join(filter(None, [kind, where])),
             "place": where,
+            "kind": kind,
+            "parent": parent,
+            "others": others,
             "domains": [d.lower() for d in item.get("domains") or []],
         }
 

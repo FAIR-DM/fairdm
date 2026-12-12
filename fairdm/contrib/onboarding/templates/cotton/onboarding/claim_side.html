@@ -1,17 +1,16 @@
-{# @description One side of a claim on the review page: who it is and what the portal knows of them. An empty value is drawn as a dash. #}
+{# @description One side of a claim on the review page: who it is and what the portal knows of them, on a line or two under the name. #}
 {# @prop label:text | description:"The small heading over the side, such as who asked." #}
 {# @prop name:text | description:"The person's name." #}
 {# @prop side:dict | description:"The `orcid`, `organizations` and `emails` that `Reviewing.side` returns." #}
+{# @prop credited_under:text | description:"The email address the profile is credited under, shown after its organisations. Leave empty for none." #}
+{# @prop emails:boolean | description:"Draw the side's confirmed email addresses on a line of their own." #}
 {# @slot:default <ul class="ob-credit-list">…</ul> — What goes under the facts, such as the profile's credits. #}
-<c-vars label name side />
+<c-vars label name side credited_under="" emails="" />
 {% load i18n %}
-<div class="ob-stack-sm">
+<div class="ob-claim-side">
   <p class="ob-eyebrow">{{ label }}</p>
   <p class="ob-row__name">{{ name }}</p>
-  <dl class="ob-small ob-muted">
-    <div><dt class="inline">{% trans "ORCID iD" %}:</dt> <dd class="inline">{{ side.orcid|default:"—" }}</dd></div>
-    <div><dt class="inline">{% trans "Organisations" %}:</dt> <dd class="inline">{{ side.organizations|join:", "|default:"—" }}</dd></div>
-    <div><dt class="inline">{% trans "Emails" %}:</dt> <dd class="inline">{{ side.emails|join:", "|default:"—" }}</dd></div>
-  </dl>
+  <p class="ob-small ob-muted">{% if side.orcid %}{% blocktranslate with orcid=side.orcid %}ORCID {{ orcid }}{% endblocktranslate %} · {% endif %}{% if side.organizations %}{{ side.organizations|join:", " }}{% else %}{% translate "No affiliation" %}{% endif %}{% if credited_under %} · {% blocktranslate with email=credited_under %}credited under {{ email }}{% endblocktranslate %}{% endif %}</p>
+  {% if emails and side.emails %}<p class="ob-small ob-muted">{{ side.emails|join:", " }}</p>{% endif %}
   {{ slot }}
 </div>

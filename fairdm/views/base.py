@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from django.db.models import RestrictedError
-from django.utils.http import url_has_allowed_host_and_scheme
 from meta.views import MetadataMixin
 from mvp.views import (
     MVPCreateView,
@@ -256,34 +254,6 @@ class FairDMDeleteView(MetadataMixin, MVPDeleteView):
             model = Dataset
             success_url = "list"  # CRUD shorthand resolved by MVPDeleteView
     """
-
-    def _collect_deletion_data(self):
-        """Treat a restricted relation as a refusal, like a protected one."""
-        # MVPDeleteView catches ProtectedError only. RestrictedError is a sibling, so a
-        # RESTRICT relation such as Measurement.sample raises out of the page.
-        # Remove once django-mvp#308 is released.
-        try:
-            return super()._collect_deletion_data()
-        except RestrictedError as exc:
-            return {}, list(exc.restricted_objects)
-
-    def get_back_url(self) -> str:
-        """Return a safe ``?back`` URL, else :meth:`get_back_url_fallback`."""
-        # Upstream fuses the ?back guard and the fallback, so overriding the fallback
-        # means restating the open-redirect check. Remove once django-mvp#309
-        # is released.
-        candidate: str | None = self.request.GET.get("back")
-        if candidate and url_has_allowed_host_and_scheme(
-            url=candidate,
-            allowed_hosts={self.request.get_host()},
-            require_https=self.request.is_secure(),
-        ):
-            return candidate
-        return self.get_back_url_fallback()
-
-    def get_back_url_fallback(self) -> str:
-        """Point "Back" at the registered list page when ``?back`` is unusable."""
-        return self.resolve_crud_url("list") or ""
 
 
 class FairDMTableView(MetadataMixin, MVPTableView):

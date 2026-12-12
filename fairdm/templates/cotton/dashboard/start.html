@@ -6,16 +6,20 @@
   <section class="dash-start" aria-label="{% translate 'Start something new' %}">
     <div class="dash-start__grid">
       {% if start.create_project %}
-        <c-card class="dash-start__card record-project" href="{{ start.create_project }}" label="{% translate 'New project' %}">
-          <c-card.header title="{% translate 'New project' %}" icon="project" />
+        <c-card class="dash-start__card record-project">
+          <c-card.header>
+            <c-dashboard.tile-title icon="project" href="{{ start.create_project }}">{% translate 'New project' %}</c-dashboard.tile-title>
+          </c-card.header>
           <c-card.body>
             <p>{% translate "For a grant, campaign or collaboration that will gather several datasets under one name." %}</p>
           </c-card.body>
         </c-card>
       {% endif %}
       {% if start.create_dataset %}
-        <c-card class="dash-start__card record-dataset" href="{{ start.create_dataset }}" label="{% translate 'New dataset' %}">
-          <c-card.header title="{% translate 'New dataset' %}" icon="dataset" />
+        <c-card class="dash-start__card record-dataset">
+          <c-card.header>
+            <c-dashboard.tile-title icon="dataset" href="{{ start.create_dataset }}">{% translate 'New dataset' %}</c-dashboard.tile-title>
+          </c-card.header>
           <c-card.body>
             <p>{% translate "For one body of samples and measurements you will share, cite and publish." %}</p>
           </c-card.body>
@@ -23,7 +27,9 @@
       {% endif %}
       {% if start.importable %}
         <c-card class="dash-start__card record-sample">
-          <c-card.header title="{% translate 'Import a file' %}" icon="import" />
+          <c-card.header>
+            <c-dashboard.tile-title icon="import">{% translate 'Import a file' %}</c-dashboard.tile-title>
+          </c-card.header>
           <c-card.body>
             <p>{% translate "For a spreadsheet of samples or measurements, added to a dataset you can edit." %}</p>
             <button type="button" class="dash-stretch" onclick="document.getElementById('dash-import').showModal()" aria-haspopup="dialog">
@@ -32,8 +38,10 @@
           </c-card.body>
         </c-card>
       {% elif start.create_dataset %}
-        <c-card class="dash-start__card record-sample" href="{{ start.create_dataset }}" label="{% translate 'Import a file' %}">
-          <c-card.header title="{% translate 'Import a file' %}" icon="import" />
+        <c-card class="dash-start__card record-sample">
+          <c-card.header>
+            <c-dashboard.tile-title icon="import" href="{{ start.create_dataset }}">{% translate 'Import a file' %}</c-dashboard.tile-title>
+          </c-card.header>
           <c-card.body>
             <p>{% translate "Files are imported into a dataset. Create one first, then bring in your spreadsheet." %}</p>
           </c-card.body>

@@ -125,7 +125,7 @@ class TestPersonUpdate:
         assert keeper.name == "Dr. Ada Lovelace"
         assert keeper.alternative_names == ["A. Lovelace", "Augusta Ada King"]
         assert keeper.profile == "Mathematician and writer."
-        assert keeper.links == ["https://example.org/ada", "http://example.org/notes"]
+        assert keeper.links == ["https://example.org/ada", "https://example.org/notes"]
         assert keeper.lang == ["en", "fr"]
 
     def test_a_new_photo_is_stored(self, signed_in, keeper, profile_data, image_upload):
@@ -158,7 +158,8 @@ class TestPersonUpdate:
         assert form.has_error("name", code="required")
         assert form["profile"].value() == "Mathematician and writer."
         assert (
-            form["links"].value() == "https://example.org/ada\nhttp://example.org/notes"
+            form["links"].value()
+            == "https://example.org/ada\nhttps://example.org/notes"
         )
         assert _stored(keeper) == before
 
@@ -942,7 +943,7 @@ class TestCommunityManagerUpdate:
         assert (person.name, person.profile, person.links, person.lang) == (
             "Dr. Ada Lovelace",
             "Mathematician and writer.",
-            ["https://example.org/ada", "http://example.org/notes"],
+            ["https://example.org/ada", "https://example.org/notes"],
             ["en", "fr"],
         )
         assert response.context["person"] == person

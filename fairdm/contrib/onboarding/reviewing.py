@@ -62,7 +62,7 @@ class Reviewing:
             A dict with ``orcid``, the iD proved by signing in or None,
             ``organizations``, the names of the organizations the person is affiliated
             with in alphabetical order, and ``emails``, their verified email addresses
-            in alphabetical order.
+            in alphabetical order of the characters, whatever the database's collation.
         """
         affiliations = person.affiliations.select_related("organization")
         emails = EmailAddress.objects.filter(user=person, verified=True)
@@ -73,7 +73,7 @@ class Reviewing:
                     "organization__name", flat=True
                 )
             ),
-            "emails": list(emails.order_by("email").values_list("email", flat=True)),
+            "emails": sorted(emails.values_list("email", flat=True)),
         }
 
     def evidence(self, claimant, profile):

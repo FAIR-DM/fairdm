@@ -34,8 +34,11 @@ def ror_record(ror_id, name):
         "id": f"https://ror.org/{ror_id}",
         "shown_id": f"ror.org/{ror_id}",
         "name": name,
-        "detail": "Education · Bremen, Germany",
+        "detail": "Bremen, Germany · Education",
         "place": "Bremen, Germany",
+        "kind": "Education",
+        "parent": "",
+        "others": [],
         "domains": [],
     }
 
@@ -437,6 +440,35 @@ class TestOrganizationPicker:
         assert "new_row" not in context
 
 
+class TestOrganizationPickerRegistryRows:
+    def test_a_row_lists_what_the_registry_knows_in_the_order_of_a_portal_row(
+        self, person, ror_says
+    ):
+        ror_says(
+            {
+                **ror_record("04z8jg394", "GFZ Potsdam"),
+                "parent": "Helmholtz Association",
+                "others": ["GFZ", "Helmholtz Centre Potsdam"],
+            }
+        )
+
+        row = organization_results(person, "gfz")["ror"][0]
+
+        assert row["detail"] == (
+            "Bremen, Germany · Education · part of Helmholtz Association"
+            " · also GFZ, Helmholtz Centre Potsdam"
+        )
+
+    def test_a_row_with_no_parent_and_no_other_names_has_only_its_place_and_kind(
+        self, person, ror_says
+    ):
+        ror_says(ror_record("04z8jg394", "GFZ Potsdam"))
+
+        row = organization_results(person, "gfz")["ror"][0]
+
+        assert row["detail"] == "Bremen, Germany · Education"
+
+
 class TestOrganizationPickerBeforeTyping:
     def test_nothing_is_listed_until_something_is_typed(self, person, ror_says):
         OrganizationFactory(name="Alfred Wegener Institute")
@@ -473,15 +505,14 @@ class TestOrganizationPickerPortalRows:
         assert row["organization"] == held
         assert query_of(row["url"]) == {"org": str(held.uuid)}
 
-    def test_a_row_names_what_makes_the_query_match(self, person, ror_says):
+    def test_a_row_names_its_parent_and_its_registry_id(self, person, ror_says):
         parent = OrganizationFactory(name="Helmholtz Association")
-        OrganizationFactory(
-            name="Alfred Wegener Institute",
-            parent=parent,
-            alternative_names=["AWI Bremerhaven"],
+        held = OrganizationFactory(name="Alfred Wegener Institute", parent=parent)
+        ContributorIdentifierFactory(
+            related=held, type=ROR, value="https://ror.org/032e6b942"
         )
 
-        facts = organization_results(person, "awi")["portal"][0]["facts"]
+        facts = organization_results(person, "wegener")["portal"][0]["facts"]
 
-        assert "AWI Bremerhaven" in facts
         assert "Helmholtz Association" in facts
+        assert "ROR 032e6b942" in facts

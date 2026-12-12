@@ -62,7 +62,7 @@ class FairDMRegistry:
     def _validate_model_is_registrable(self, model_class: type[Model]) -> None:
         """Require a concrete subclass of Sample or Measurement.
 
-        Registering a polymorphic base would generate six components for a class no
+        Registering a polymorphic base would generate five components for a class no
         portal stores rows in, and register a second admin against it.
 
         Args:

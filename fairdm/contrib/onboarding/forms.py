@@ -1,10 +1,8 @@
 """The forms of the steps a person goes through to set up their profile."""
 
-from crispy_forms.bootstrap import PrependedText
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Div, Field, Layout
 from django import forms
-from django.core.validators import URLValidator
 from django.forms import BaseFormSet, formset_factory
 from django.template.loader import render_to_string
 from django.utils import timezone
@@ -19,6 +17,10 @@ from mvp_forms.widgets import (
 )
 
 from fairdm.contrib.contributors.choices import OrganizationType
+from fairdm.contrib.contributors.forms.profile import (
+    MAX_LINKS,
+    link_validator,
+)
 from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.contributors.plugins.tab_people import split_name
 from fairdm.contrib.contributors.services.identifying import Identifying
@@ -27,8 +29,6 @@ from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
 from .models import Invitation
 
 MAX_OTHER_NAMES = 10
-MAX_LINKS = 3
-"""The most links a profile offers rows for. More already stored are kept."""
 
 
 def join_names(given, family):
@@ -287,16 +287,34 @@ class AboutForm(forms.ModelForm):
         self.helper.layout = Layout(Field("image"), Field("profile"))
 
 
+class HttpsInput(forms.TextInput):
+    """A web address box with `https://` joined to the front of its border."""
+
+    template_name = "onboarding/widgets/https_input.html"
+
+    def get_context(self, name, value, attrs):
+        """Return the context, with the input's classes set apart from its attributes.
+
+        Args:
+            name: The field's name.
+            value: The value to show.
+            attrs: Attributes to add to the input.
+
+        Returns:
+            The widget context, with `extra_class` holding what the form pack
+            put in `class`, so the template can put it on the input.
+        """
+        context = super().get_context(name, value, attrs)
+        context["widget"]["extra_class"] = context["widget"]["attrs"].pop("class", "")
+        return context
+
+
 class LinkForm(forms.Form):
     """One link on the person's profile, always a secure web address.
 
     A bare address is stored with `https://` in front. A stored address shows
-    without the `https://` the helper's layout draws before it, in a row of a
-    formset as well as on its own.
-
-    Attributes:
-        helper: The crispy helper, which draws no `form` tag and draws the field
-            with `https://` before it, as `PrependedText`.
+    without the `https://` the input draws before it, in a row of a formset as
+    well as on its own.
     """
 
     url = forms.URLField(
@@ -304,7 +322,7 @@ class LinkForm(forms.Form):
         required=False,
         max_length=500,
         assume_scheme="https",
-        widget=forms.TextInput(
+        widget=HttpsInput(
             attrs={
                 "inputmode": "url",
                 "autocomplete": "url",
@@ -312,25 +330,13 @@ class LinkForm(forms.Form):
                 "placeholder": _("mypersonalwebsite.com"),
             }
         ),
-        validators=[
-            URLValidator(
-                schemes=["https"],
-                code="insecure",
-                message=_(
-                    "Use the https:// address. Links on profiles must be secure."
-                ),
-            )
-        ],
+        validators=[link_validator()],
     )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         stored = self.initial.get("url") or ""
         self.initial["url"] = stored.removeprefix("https://")
-        self.helper = FormHelper()
-        self.helper.form_tag = False
-        self.helper.layout = Layout(PrependedText("url", "https://"))
-        self.helper.label_class = "sm:sr-only"
 
 
 class BaseLinkFormSet(BaseFormSet):

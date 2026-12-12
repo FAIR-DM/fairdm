@@ -1,11 +1,14 @@
 {# @description The records a profile is credited on, one line each with its kind, name and roles, and a count of the ones that are not public. #}
 {# @prop credits:dict | description:"The `rows` and `hidden` count that `credits_of` returns." #}
+{# @prop plain:boolean | description:"Draw each name as text, not as a link to the record." #}
+{# @prop small:boolean | description:"Draw the list in the small text size." #}
+<c-vars credits plain="" small="" />
 {% load i18n %}
-<ul class="ob-credit-list">
+<ul class="ob-credit-list{% if small %} ob-small{% endif %}">
   {% for row in credits.rows %}
     <li>
       <span class="ob-kind">{{ row.kind }}</span>
-      {% if row.url %}<a class="link" href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+      {% if row.url and not plain %}<a class="link" href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
       {% if row.roles %}<span class="ob-small ob-muted">· {{ row.roles|join:", " }}</span>{% endif %}
     </li>
   {% endfor %}

@@ -42,7 +42,7 @@ An instance is built from this signature, which the decorator calls without argu
 ModelConfiguration(model=None, **overrides)
 ```
 
-`model` is the model, and each keyword in `overrides` sets an option on that instance. The options that can be set this way are `metadata`, `fields`, `exclude`, `search_fields`, the six component field lists, the six component classes, `display_name` and `description`. Any other keyword raises `TypeError`. An instance gets its own copy of `fields` and `exclude`, so changing one instance's list never changes another's.
+`model` is the model, and each keyword in `overrides` sets an option on that instance. The options that can be set this way are `metadata`, `fields`, `exclude`, `search_fields`, the field lists of the five components and of the import and export columns (`resource_fields`), the five component classes, `display_name` and `description`. Any other keyword raises `TypeError`. An instance gets its own copy of `fields` and `exclude`, so changing one instance's list never changes another's.
 
 ## Options
 

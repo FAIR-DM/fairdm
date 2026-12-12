@@ -378,7 +378,7 @@ def profile_data():
         "name": "Dr. Ada Lovelace",
         "alternative_names": "A. Lovelace\nAugusta Ada King",
         "profile": "Mathematician and writer.",
-        "links": "https://example.org/ada\nhttp://example.org/notes",
+        "links": "https://example.org/ada\nhttps://example.org/notes",
         "lang": ["en", "fr"],
     }
 

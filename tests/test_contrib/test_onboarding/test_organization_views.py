@@ -567,7 +567,7 @@ class TestManagePage:
         )
 
         soup = soup_of(response)
-        assert soup.select("[data-contrib-portal-organizations] button")
+        assert soup.select("[data-contrib-portal-organizations] a.ob-result")
         assert not soup.select("html")
 
 
@@ -1076,7 +1076,7 @@ class TestPickersBeforeTyping:
         )
 
         page = soup_of(response)
-        assert len(page.select("[data-contrib-portal-organizations] button")) == 1
+        assert len(page.select("[data-contrib-portal-organizations] a.ob-result")) == 1
         assert page.select_one("[data-contrib-new-row]")
 
 

@@ -6,6 +6,7 @@ create links. Wording, layout and the order of sections are never asserted.
 """
 
 import pytest
+from allauth.socialaccount.models import SocialAccount
 from bs4 import BeautifulSoup
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
@@ -14,6 +15,7 @@ from django.utils import timezone
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
@@ -21,6 +23,7 @@ from fairdm.factories import (
     OnboardingFactory,
     OrganizationFactory,
     PersonFactory,
+    ProfileClaimFactory,
     ProjectFactory,
     UserFactory,
 )
@@ -194,13 +197,6 @@ class TestDashboardOrganizations:
         assert not panel.select("li.record-portal")
         assert reverse("organization-list") in hrefs(panel)
 
-    def test_the_panel_links_to_managing_an_organization(self, client):
-        panel = page_of(client, PersonFactory()).select_one(
-            '[data-card="organizations"]'
-        )
-
-        assert reverse("onboarding:organization-manage") in hrefs(panel)
-
 
 class TestDashboardTools:
     def test_the_tools_are_linked(self, client):
@@ -354,8 +350,44 @@ class TestDashboardSettingUp:
             p.get_text(strip=True) for p in panels[0].find_all("p")
         ]
 
+    def test_a_waiting_claim_is_noted_apart_from_what_is_left(self, client):
+        record = OnboardingFactory(done=["name"])
+        ProfileClaimFactory(claimant=record.person)
+
+        page = page_of(client, record.person)
+
+        (panel,) = page.select('[data-card="setting_up"]')
+        assert panel.select_one("#setting-up") is not None
+        assert panel.select_one("#in-review") is not None
+
+    def test_a_person_who_confirmed_with_a_claim_waiting_sees_only_the_note(
+        self, client
+    ):
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
+        ProfileClaimFactory(claimant=record.person)
+
+        page = page_of(client, record.person)
+
+        (panel,) = page.select('[data-card="setting_up"]')
+        assert panel.select_one("#setting-up") is None
+        assert panel.select_one("#in-review") is not None
+
     def test_the_panel_is_absent_when_nothing_is_left(self, client):
-        record = OnboardingFactory(done=["name"], completed=timezone.now())
+        record = OnboardingFactory(
+            done=["name"], completed=timezone.now(), independent=True
+        )
+        Identifying(record.person).link_orcid(
+            SocialAccount.objects.create(
+                user=record.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
 
         page = page_of(client, record.person)
 

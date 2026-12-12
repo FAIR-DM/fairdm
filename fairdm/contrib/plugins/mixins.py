@@ -23,15 +23,3 @@ class PrivateRecordNotFoundMixin:
             kind = model._meta.verbose_name if model is not None else "record"
             raise Http404(f"No {kind} matches the given query.")
         return super().handle_no_permission()
-
-
-class RecordOwnPageBackFallbackMixin:
-    """Send a deletion page's Back control to the record's own page rather than its list.
-
-    List this mixin before ``FairDMDeleteView``, for the same MRO reason as
-    :class:`PrivateRecordNotFoundMixin`.
-    """
-
-    def get_back_url_fallback(self) -> str:
-        """Return the record's own page."""
-        return self.base_object.get_absolute_url()

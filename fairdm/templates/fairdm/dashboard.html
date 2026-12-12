@@ -13,11 +13,13 @@
   and a block filled without it replaces the panel. A place with nothing in it draws nothing,
   not even an empty wrapper.
 
-  Before the columns, as a direct child of the page's body, is `dashboard.setting_up`: what a
-  person has left of setting up their profile, drawn for them only while something is left.
-  It holds one element, so a template that keeps the panel with `{{ block.super }}` wraps both in
-  one element of its own. From `lg` up it sits in the side column's first row, and below `lg` it
-  comes first on the page.
+  What a person has left of setting up their profile is drawn for them only while something is
+  left or a profile they claimed is waiting for a community manager. It is one panel group in
+  two places, so that it sits in the side column from `lg` up and comes first on the page below
+  `lg`: `dashboard.setting_up` is the first place of the side column, and
+  `dashboard.setting_up_narrow` is the first place of the wide column. Each holds one element,
+  and the page hides the one that does not fit the screen. A template that fills one of them
+  fills the other the same way.
 
   The wide column, in order: `dashboard.getting_started`, `dashboard.start`,
   `dashboard.pick_up`, `dashboard.attention`, `dashboard.roles`, `dashboard.work`,
@@ -26,7 +28,7 @@
   The side column, in order: `dashboard.news`, `dashboard.this_month`,
   `dashboard.organizations`, `dashboard.people`, `dashboard.tools`, `dashboard.side_end`.
 
-  FairDM fills `dashboard.setting_up`, `dashboard.start`, `dashboard.work`, `dashboard.organizations` and
+  FairDM fills `dashboard.setting_up`, `dashboard.setting_up_narrow`, `dashboard.start`, `dashboard.work`, `dashboard.organizations` and
   `dashboard.tools`. The other places are empty, for a portal to fill. Each panel is also a
   component, `<c-dashboard.*>`, that takes its data as attributes.
 {% endcomment %}
@@ -40,10 +42,10 @@
 {% block page.content %}
   <div class="ov record-portal dash">
     <div class="ov-body">
-      {% block dashboard.setting_up %}
-        {% if dash.setting_up %}<c-dashboard.setting-up :setting_up="dash.setting_up" />{% endif %}
-      {% endblock dashboard.setting_up %}
       <div class="ov-main">
+        {% block dashboard.setting_up_narrow %}
+          {% if dash.setting_up %}<c-dashboard.setting-up :setting_up="dash.setting_up" narrow />{% endif %}
+        {% endblock dashboard.setting_up_narrow %}
         {% block dashboard.getting_started %}{% endblock dashboard.getting_started %}
         {% block dashboard.start %}
           <c-dashboard.start :start="dash.start" />
@@ -58,6 +60,9 @@
         {% block dashboard.main_end %}{% endblock dashboard.main_end %}
       </div>
       <aside class="ov-side" aria-label="{% translate 'The community' %}">
+        {% block dashboard.setting_up %}
+          {% if dash.setting_up %}<c-dashboard.setting-up :setting_up="dash.setting_up" />{% endif %}
+        {% endblock dashboard.setting_up %}
         {% block dashboard.news %}{% endblock dashboard.news %}
         {% block dashboard.this_month %}{% endblock dashboard.this_month %}
         {% block dashboard.organizations %}

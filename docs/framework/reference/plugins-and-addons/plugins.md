@@ -254,7 +254,6 @@ Both are in `fairdm.contrib.plugins.mixins`. List them before `Plugin`.
 | Mixin | What it does |
 |---|---|
 | `PrivateRecordNotFoundMixin` | Answers a refused request for a non-public record with a 404, so the address does not confirm the record exists. A refusal on a public record is the usual one. It reads `visibility` from the record, so it suits projects and datasets |
-| `RecordOwnPageBackFallbackMixin` | On a deletion page, points **Back** at the record's own page rather than its list. List it before the delete view |
 
 ## `PluginRegistrationError`
 

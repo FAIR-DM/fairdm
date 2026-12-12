@@ -4,9 +4,11 @@ from datetime import timedelta
 
 import pytest
 from allauth.account.signals import user_signed_up
+from allauth.socialaccount.models import SocialAccount
 from django.utils import timezone
 
 from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.onboarding import models
 from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.steps import STEPS, Step
@@ -130,19 +132,40 @@ class TestOnboardingManagerStatusFor:
     def test_none_for_a_person_who_never_started(self):
         assert Onboarding.objects.status_for(PersonFactory()) is None
 
-    def test_none_for_a_person_who_confirmed(self, onboarding):
+    def test_none_for_a_person_who_confirmed_and_has_nothing_left(self, onboarding):
+        Identifying(onboarding.person).link_orcid(
+            SocialAccount.objects.create(
+                user=onboarding.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
         onboarding.completed = timezone.now()
+        onboarding.independent = True
         onboarding.save()
 
         assert Onboarding.objects.status_for(onboarding.person) is None
+
+    def test_a_person_who_confirmed_is_still_offered_what_they_have_not_added(
+        self, onboarding
+    ):
+        onboarding.mark("name")
+        onboarding.completed = timezone.now()
+        onboarding.save()
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert [part["url_name"] for part in status["parts"]] == [
+            "onboarding:identifiers",
+            "onboarding:affiliations",
+        ]
+        assert (status["done"], status["total"]) == (2, 4)
 
     def test_a_person_with_no_name_has_the_name_and_confirming_left(self, onboarding):
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
             "onboarding:name",
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:confirm",
         ]
         assert (status["done"], status["total"]) == (0, 4)
@@ -153,8 +176,8 @@ class TestOnboardingManagerStatusFor:
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:confirm",
         ]
         assert (status["done"], status["total"]) == (1, 4)
@@ -172,12 +195,52 @@ class TestOnboardingManagerStatusFor:
         status = Onboarding.objects.status_for(onboarding.person)
 
         assert [part["url_name"] for part in status["parts"]] == [
-            "onboarding:affiliations",
             "onboarding:identifiers",
+            "onboarding:affiliations",
             "onboarding:about",
             "onboarding:confirm",
         ]
         assert (status["done"], status["total"]) == (1, 5)
+
+
+class TestOnboardingManagerStatusForWaitingClaims:
+    """A profile the person said is theirs, waiting for a community manager."""
+
+    def test_the_count_of_waiting_claims_comes_with_what_is_left(self, onboarding):
+        onboarding.mark("name")
+        ProfileClaimFactory(claimant=onboarding.person)
+        ProfileClaimFactory(
+            claimant=onboarding.person, status=ProfileClaim.Status.DECLINED
+        )
+        ProfileClaimFactory()
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert status["waiting"] == 1
+        assert (status["done"], status["total"]) == (1, 4)
+
+    def test_a_person_who_confirmed_still_has_the_waiting_claim_to_show(
+        self, onboarding
+    ):
+        Identifying(onboarding.person).link_orcid(
+            SocialAccount.objects.create(
+                user=onboarding.person, provider="orcid", uid="0000-0002-1825-0097"
+            )
+        )
+        onboarding.completed = timezone.now()
+        onboarding.independent = True
+        onboarding.save()
+        ProfileClaimFactory(claimant=onboarding.person)
+
+        status = Onboarding.objects.status_for(onboarding.person)
+
+        assert status["parts"] == []
+        assert status["waiting"] == 1
+
+    def test_every_part_left_comes_with_the_reason_to_do_it(self, onboarding):
+        parts = Onboarding.objects.status_for(onboarding.person)["parts"]
+
+        assert all(part["why"] for part in parts)
 
 
 class TestOnboardingFactory:
@@ -240,14 +303,14 @@ class TestProfileClaimWaiting:
 
         assert not ProfileClaim.objects.waiting().exists()
 
-    def test_the_oldest_comes_first(self):
+    def test_the_newest_comes_first(self):
         newer = ProfileClaimFactory()
         older = ProfileClaimFactory()
         ProfileClaim.objects.filter(pk=older.pk).update(
             created=timezone.now() - timedelta(days=2)
         )
 
-        assert list(ProfileClaim.objects.waiting()) == [older, newer]
+        assert list(ProfileClaim.objects.waiting()) == [newer, older]
 
     def test_the_people_are_fetched_with_the_claims(
         self, profile_claim, django_assert_num_queries
@@ -281,14 +344,14 @@ class TestInvitationWaiting:
 
         assert not Invitation.objects.waiting().exists()
 
-    def test_the_oldest_comes_first(self):
+    def test_the_newest_comes_first(self):
         newer = InvitationFactory(answer=Invitation.Answer.NOT_ME)
         older = InvitationFactory(answer=Invitation.Answer.NOT_ME)
         Invitation.objects.filter(pk=older.pk).update(
             created=timezone.now() - timedelta(days=2)
         )
 
-        assert list(Invitation.objects.waiting()) == [older, newer]
+        assert list(Invitation.objects.waiting()) == [newer, older]
 
     def test_the_people_are_fetched_with_the_answers(self, django_assert_num_queries):
         InvitationFactory(answer=Invitation.Answer.NOT_ME)

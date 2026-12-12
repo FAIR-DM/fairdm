@@ -108,14 +108,34 @@ class TestMenuLinks:
         assert response.status_code == 200
 
 
-class TestTheSidebarMenu:
-    def test_managing_an_organization_is_not_in_the_sidebar(self):
+class TestManagingAnOrganizationEntry:
+    @pytest.fixture()
+    def entry(self):
         from mvp.menus import AppMenu
 
-        view_names = [
-            getattr(child, "view_name", None)
-            for group in AppMenu.children
-            for child in getattr(group, "children", [])
-        ]
+        def entries(items):
+            for item in items:
+                yield item
+                yield from entries(getattr(item, "children", []))
 
-        assert "onboarding:organization-manage" not in view_names
+        return next(
+            item
+            for item in entries(AppMenu.children)
+            if getattr(item, "view_name", None) == "onboarding:organization-manage"
+        )
+
+    def test_a_signed_in_person_is_offered_it(self, rf, entry):
+        from fairdm.factories import PersonFactory
+
+        request = rf.get("/")
+        request.user = PersonFactory.build()
+
+        assert entry.check(request) is True
+
+    def test_a_visitor_is_not_offered_it(self, rf, entry):
+        from django.contrib.auth.models import AnonymousUser
+
+        request = rf.get("/")
+        request.user = AnonymousUser()
+
+        assert entry.check(request) is False

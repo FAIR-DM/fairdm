@@ -17,6 +17,8 @@ class Step:
         skippable: Whether the person may skip the step.
         citable: Whether the step is one of the parts that make the person
             citable, and so is listed on the home page while it is left.
+        task: What the home page asks of the person, when it differs from the label.
+        why: The line under the task on the home page, saying why it matters.
     """
 
     key: str
@@ -25,6 +27,8 @@ class Step:
     required: bool = False
     skippable: bool = True
     citable: bool = False
+    task: str = ""
+    why: str = ""
 
 
 STEPS = (
@@ -35,6 +39,8 @@ STEPS = (
         required=True,
         skippable=False,
         citable=True,
+        task=_("Tell us your name"),
+        why=_("Every record you're credited on cites it."),
     ),
     Step(
         key="affiliations",
@@ -42,12 +48,16 @@ STEPS = (
         url_name="onboarding:affiliations",
         skippable=False,
         citable=True,
+        task=_("Add where you work"),
+        why=_("It goes into your credits with its ROR ID."),
     ),
     Step(
         key="identifiers",
         label=_("Personal identifiers"),
         url_name="onboarding:identifiers",
         citable=True,
+        task=_("Link your ORCID iD"),
+        why=_("It identifies you on every DOI the portal publishes."),
     ),
     Step(
         key="profiles",

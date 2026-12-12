@@ -2,12 +2,12 @@
 {% load i18n static %}
 {% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />{% endblock styles %}
 {% block page.content %}
-  <div class="ob-stack">
+  <div class="ob-stack ob-page ob-page--people">
     {% if joining or asking %}
       <c-card border id="waiting">
         <c-card.header title="{% trans 'Waiting for you' %}" />
         <c-card.body>
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--tight">
             {% for row in joining %}
               <c-onboarding.person-row :person="row.affiliation.person" name="{{ row.affiliation.person.name }}">
                 <c-slot name="meta">
@@ -48,7 +48,7 @@
     <c-card border id="managers">
       <c-card.header title="{% trans 'Managers' %}" />
       <c-card.body>
-        <c-list class="ob-rows">
+        <c-list class="ob-rows ob-rows--tight">
           {% for affiliation in managers %}
             <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}{% if affiliation.person == request.user %} ({% trans 'you' %}){% endif %}">
               <c-slot name="meta"><span>{% if affiliation.type == 3 %}{% trans "Owner" %}{% else %}{% trans "Manager" %}{% endif %}</span></c-slot>
@@ -69,14 +69,18 @@
     </c-card>
 
     <c-card border id="members">
-      <c-card.header title="{% trans 'Members' %}">
+      <c-card.header title="{% trans 'Members' %}" class="ob-card-header">
         <c-badge size="sm" soft text="{{ members|length }}" />
       </c-card.header>
       <c-card.body>
         {% if members %}
-          <c-list class="ob-rows">
+          <c-list class="ob-rows ob-rows--tight">
             {% for affiliation in members %}
               <c-onboarding.person-row :person="affiliation.person" name="{{ affiliation.person.name }}">
+                <c-slot name="meta">
+                  {% if affiliation.start_date %}<span>{% blocktrans with year=affiliation.start_date.start|date:"Y" %}{{ year }}–now{% endblocktrans %}</span>{% endif %}
+                  {% if not affiliation.person.can_sign_in %}<span>{% trans "Hasn't joined the portal" %}</span>{% endif %}
+                </c-slot>
                 <c-slot name="actions">
                   <form method="post" class="flex flex-wrap gap-1">{% csrf_token %}
                     <input type="hidden" name="aff" value="{{ affiliation.pk }}">
@@ -97,7 +101,7 @@
       <c-card border id="groups">
         <c-card.header title="{% trans 'Groups within it' %}" />
         <c-card.body>
-          <div class="ob-rows">
+          <div class="ob-rows ob-rows--tight">
             {% for group in groups %}
               <div><a class="link" href="{% url 'onboarding:organization-take-control' uuid=group.uuid %}">{{ group.name }}</a></div>
             {% endfor %}

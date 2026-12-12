@@ -13,7 +13,7 @@
 .ob-steps-narrow { display: flex; flex-direction: column; gap: .4rem; font-size: .9rem; }
 /* On a phone the cards give their width to the content, and the bar keeps only the logo and its button. */
 @media (max-width: 40rem) {
-  .card-body, .mvp-card-header { padding-inline: 1rem; }
+  .card-body, .mvpl-header { padding-inline: 1rem; }
 }
 @media (min-width: 48rem) {
   .ob-steps-wide { display: block; }
@@ -65,7 +65,7 @@
 [x-cloak] { display: none !important; }
 /* The name step: the label, the hint and the single name box keep the prototype's size, weight and spacing over the form pack's defaults. The rows of the other names keep the pack's. */
 #name-form > .fieldset, #name-form > .ob-grid-2 .fieldset { display: flex; flex-direction: column; gap: .3rem; padding: 0; }
-#name-form > .fieldset > .fieldset-legend, #name-form > .ob-grid-2 .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
+#name-form > .fieldset > .fieldset-legend, #name-form > .ob-grid-2 .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1.5; }
 #name-form > .fieldset > .label, #name-form > .ob-grid-2 .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 #name-form > #div_id_single_name > .label { display: inline-flex; gap: .5rem; align-items: center; margin: 0; font-size: .85rem; color: inherit; }
 .ob-main:has(#ob-affiliation-add) .ob-page-actions { display: none; }
@@ -78,6 +78,9 @@
 .ob-rows > .list-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .75rem; padding: 0; border-radius: 0; }
 .ob-rows > .list-row::after { display: none; }
 .ob-rows > .list-row > .list-col-grow { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+/* The rows of the review page: a rule above each, half a rem of room above and below, and half a rem between them. */
+.ob-rows--ruled { gap: .5rem; }
+.ob-rows--ruled > .list-row { padding: .5rem 0; border-top: 1px solid var(--color-base-300); }
 .ob-row__name { font-weight: 600; overflow-wrap: anywhere; }
 .ob-row__meta { font-size: .85rem; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 /* "Is this you?": each card is the contributor row, with how it matched beneath. The widget's empty name line is dropped, because the row names the profile. */
@@ -102,7 +105,7 @@ fieldset.ob-stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ob-tick { width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 2px solid var(--color-base-300); display: grid; place-items: center; flex: none; font-size: .8rem; }
 /* The forms of the organization pages keep the prototype's label size, weight and gaps over the form pack's defaults; a quiet field leaves out its help line. */
 form.ob-org-form > .fieldset, form.ob-org-form .ob-grid-2 > .fieldset { display: flex; flex-direction: column; gap: .3rem; padding: 0; }
-form.ob-org-form .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-size: .95rem; font-weight: 600; line-height: 1.5; }
+form.ob-org-form .fieldset-legend { display: block; margin: 0; padding: 0; gap: normal; font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1.5; }
 form.ob-org-form .fieldset > .label { display: block; margin: .15rem 0 0; padding: 0; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--color-base-content) 72%, transparent); white-space: normal; }
 form.ob-org-form .ob-quiet > .label { display: none; }
 .ob-field { display: flex; flex-direction: column; gap: .3rem; }
@@ -110,9 +113,20 @@ form.ob-org-form .ob-quiet > .label { display: none; }
 /* The organization search: nothing shows until a name is typed, then a bordered card for each result. */
 #contrib-affiliation-results:not(:has(*)) { display: none; }
 .ob-results { display: flex; flex-direction: column; gap: .25rem; margin: 0; padding: 0; list-style: none; }
-.ob-results__heading { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin: .5rem 0 .1rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
+.ob-results__heading { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin: .5rem 0 .35rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
+.ob-results + .ob-results__heading { margin-top: .75rem; }
 .ob-result { display: flex; gap: .75rem; align-items: center; width: 100%; text-align: start; padding: .6rem .7rem; border-radius: .5rem; border: 1px solid var(--color-base-300); background: var(--color-base-100); cursor: pointer; color: inherit; text-decoration: none; min-height: 2.75rem; }
 .ob-result:hover, .ob-result:focus-visible { border-color: var(--color-primary); }
 .ob-result__main { flex: 1; min-width: 0; }
 .ob-result__name { font-weight: 600; display: block; }
 .ob-result__meta { font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 70%, transparent); display: block; }
+/* An organization's mark: the first two letters of its name on a tile. */
+.ob-org-mark { width: 2.5rem; height: 2.5rem; border-radius: .5rem; background: var(--color-base-300); display: grid; place-items: center; flex: none; font-weight: 700; font-size: .9rem; }
+/* The organization pages keep to the width their content needs, from the left edge of the page. */
+.ob-page--manage { max-width: 46rem; }
+.ob-page--people { max-width: 52rem; }
+
+/* A card's count or state badge sits 12 pixels after its title. */
+.ob-card-header div:has(> .card-title) { gap: .75rem; }
+/* The header ends in an empty item, which takes one more gap from a title that wraps, as the design's does. */
+.ob-card-header div:has(> .card-title)::after { content: ""; margin-left: auto; }

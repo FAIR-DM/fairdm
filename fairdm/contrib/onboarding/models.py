@@ -11,9 +11,10 @@ from fairdm.contrib.contributors.services.identifying import Identifying
 from .steps import STEPS
 
 NAME_KEY = "name"
+AFFILIATIONS_KEY = "affiliations"
 IDENTIFIERS_KEY = "identifiers"
-IDENTIFIERS_LABEL = _("Link your ORCID iD")
 CONFIRM_LABEL = _("Confirm your profile")
+CONFIRM_WHY = _("Your profile goes live when you confirm it.")
 CONFIRM_URL_NAME = "onboarding:confirm"
 
 
@@ -60,30 +61,74 @@ class OnboardingManager(models.Manager):
             person: The person to describe.
 
         Returns:
-            None when the person never started or has confirmed. Otherwise a
-            dict with `parts` (the citable steps not yet done or skipped, then
-            confirming, each a dict of `label` and `url_name`), `done` and
-            `total`. The identifiers step is listed as linking an ORCID iD,
-            whether it was done or skipped, until the person has linked one.
+            None when the person never started, or has confirmed and has nothing left
+            and no claim waiting. Otherwise a dict with `parts` (the citable steps not
+            yet done or skipped, then confirming, each a dict of `label`, `why` and
+            `url_name`), `done`, `total` and `waiting`, the profiles the person said
+            are theirs that a community manager has yet to check. The identifiers step
+            is listed as linking an ORCID iD, whether it was done or skipped, until the
+            person has linked one, and comes right after the name. A person who has
+            confirmed is not asked to confirm again: their parts are the ORCID iD while
+            none is linked, where they work while they have no organization and have
+            not said they work independently, and any step they skipped.
         """
         record = self.filter(person=person).first()
-        if record is None or record.completed is not None:
+        if record is None:
             return None
-        linked = Identifying(person).orcid() is not None
-        parts = []
-        for step in STEPS:
-            if not step.citable:
-                continue
-            if step.key == IDENTIFIERS_KEY:
-                if not linked:
-                    parts.append(
-                        {"label": IDENTIFIERS_LABEL, "url_name": step.url_name}
-                    )
-            elif step.key not in record.done or step.key in record.skipped:
-                parts.append({"label": step.label, "url_name": step.url_name})
+        waiting = ProfileClaim.objects.filter(
+            claimant=person, status=ProfileClaim.Status.PENDING
+        ).count()
         total = sum(step.citable for step in STEPS) + 1
-        parts.append({"label": CONFIRM_LABEL, "url_name": CONFIRM_URL_NAME})
-        return {"parts": parts, "done": total - len(parts), "total": total}
+        confirmed = record.completed is not None
+        linked = Identifying(person).orcid() is not None
+
+        def part_of(step):
+            return {
+                "label": step.task or step.label,
+                "why": step.why,
+                "url_name": step.url_name,
+            }
+
+        def left(step):
+            if not confirmed:
+                return step.key not in record.done or step.key in record.skipped
+            if step.key == AFFILIATIONS_KEY:
+                return not (person.affiliations.exists() or record.independent)
+            return step.key in record.skipped
+
+        parts = [
+            part_of(step)
+            for step in STEPS
+            if step.citable and step.key != IDENTIFIERS_KEY and left(step)
+        ]
+        if not linked:
+            # The ORCID iD is asked for right after the name.
+            identifiers = next(step for step in STEPS if step.key == IDENTIFIERS_KEY)
+            first = STEPS[0]
+            after_name = bool(parts) and parts[0]["url_name"] == first.url_name
+            parts.insert(int(after_name), part_of(identifiers))
+        if confirmed:
+            if not parts and not waiting:
+                return None
+            return {
+                "parts": parts,
+                "done": total - len(parts),
+                "total": total,
+                "waiting": waiting,
+            }
+        parts.append(
+            {
+                "label": CONFIRM_LABEL,
+                "why": CONFIRM_WHY,
+                "url_name": CONFIRM_URL_NAME,
+            }
+        )
+        return {
+            "parts": parts,
+            "done": total - len(parts),
+            "total": total,
+            "waiting": waiting,
+        }
 
 
 class Onboarding(models.Model):
@@ -212,7 +257,7 @@ class ProfileClaimManager(models.Manager):
     """Queries about claims on profiles."""
 
     def waiting(self):
-        """Return the claims that wait for a community manager, the oldest first.
+        """Return the claims that wait for a community manager, the newest first.
 
         Returns:
             A queryset of pending claims with the claimant and the profile fetched.
@@ -220,7 +265,7 @@ class ProfileClaimManager(models.Manager):
         return (
             self.filter(status=ProfileClaim.Status.PENDING)
             .select_related("claimant", "profile")
-            .order_by("created")
+            .order_by("-created")
         )
 
 
@@ -337,7 +382,7 @@ class InvitationManager(models.Manager):
         """Return the answers a community manager has not yet dealt with.
 
         These are the answers "this isn't me" and "don't list me" that no community
-        manager has reviewed, the oldest first.
+        manager has reviewed, the newest first.
 
         Returns:
             A queryset of invitations with the profile and the sender fetched.
@@ -348,7 +393,7 @@ class InvitationManager(models.Manager):
                 reviewed=False,
             )
             .select_related("profile", "invited_by")
-            .order_by("created")
+            .order_by("-created")
         )
 
 

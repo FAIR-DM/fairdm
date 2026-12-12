@@ -97,7 +97,7 @@ class TestPersonProfileForm:
         assert person.name == "Dr. Ada Lovelace"
         assert person.alternative_names == ["A. Lovelace", "Augusta Ada King"]
         assert person.profile == "Mathematician and writer."
-        assert person.links == ["https://example.org/ada", "http://example.org/notes"]
+        assert person.links == ["https://example.org/ada", "https://example.org/notes"]
         assert person.lang == ["en", "fr"]
         assert person.image
 
@@ -129,12 +129,13 @@ class TestPersonProfileForm:
         "link",
         [
             "example.org/ada",
+            "http://example.org/ada",
             "ftp://example.org/ada",
             "javascript:alert(1)",
             "not a link",
         ],
     )
-    def test_a_link_that_is_not_an_http_or_https_address_is_refused_on_the_links_field(
+    def test_a_link_that_is_not_an_https_address_is_refused_on_the_links_field(
         self, person, profile_data, link
     ):
         profile_data["links"] = f"https://example.org/ok\n{link}"
@@ -143,6 +144,25 @@ class TestPersonProfileForm:
         assert form.has_error("links", code="invalid_entry")
         assert form.errors["links"].as_data()[0].params == {"entry": link}
         assert not form.has_error("name")
+
+    def test_a_fourth_link_is_refused_unless_more_were_already_stored(
+        self, person, profile_data
+    ):
+        profile_data["links"] = "\n".join(f"https://example.org/{n}" for n in range(4))
+        assert PersonProfileForm(profile_data, instance=person).has_error(
+            "links", code="too_many"
+        )
+
+        person.links = [f"https://example.net/{n}" for n in range(5)]
+        person.save()
+        profile_data["links"] = "\n".join(person.links)
+
+        assert PersonProfileForm(profile_data, instance=person).is_valid()
+
+        profile_data["links"] += "\nhttps://example.net/new"
+        assert PersonProfileForm(profile_data, instance=person).has_error(
+            "links", code="too_many"
+        )
 
     def test_a_language_outside_iso_639_1_is_refused_on_the_languages_field(
         self, person, profile_data
@@ -188,7 +208,8 @@ class TestPersonProfileForm:
 
         assert form["profile"].value() == "Mathematician and writer."
         assert (
-            form["links"].value() == "https://example.org/ada\nhttp://example.org/notes"
+            form["links"].value()
+            == "https://example.org/ada\nhttps://example.org/notes"
         )
 
     def test_a_cleared_photo_is_removed(self, profile_data):
@@ -306,14 +327,27 @@ class TestOrganizationProfileForm:
         assert organization.links == []
 
     @pytest.mark.parametrize("field", ["website", "links"])
-    def test_an_address_that_is_not_http_or_https_is_refused_on_its_field(
-        self, organization, organization_profile_data, field
+    @pytest.mark.parametrize(
+        "address", ["ftp://example.org/files", "http://example.org"]
+    )
+    def test_an_address_that_is_not_https_is_refused_on_its_field(
+        self, organization, organization_profile_data, field, address
     ):
-        organization_profile_data[field] = "ftp://example.org/files"
+        organization_profile_data[field] = address
         form = OrganizationProfileForm(organization_profile_data, instance=organization)
 
         assert form.has_error(field)
         assert not form.has_error("name")
+
+    def test_a_fourth_link_counting_the_website_is_refused_on_the_links_field(
+        self, organization, organization_profile_data
+    ):
+        organization_profile_data["links"] += (
+            "\nhttps://example.org/a\nhttps://example.org/b"
+        )
+        form = OrganizationProfileForm(organization_profile_data, instance=organization)
+
+        assert form.has_error("links", code="too_many")
 
     def test_a_type_outside_the_list_is_refused_on_the_type_field(
         self, organization, organization_profile_data

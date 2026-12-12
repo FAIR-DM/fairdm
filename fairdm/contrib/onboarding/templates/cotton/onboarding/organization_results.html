@@ -2,29 +2,33 @@
 {% load i18n %}
 {% if query %}
   {% if portal %}
-    <p class="ob-results__heading">{% translate "Already in the portal" %}</p>
-    <ul class="ob-results" aria-label="{% translate "Organisations in the portal" %}" data-contrib-portal-organizations>
+    <h3 class="ob-results__heading">{% translate "Already in the portal" %}</h3>
+    <ul class="ob-results" data-contrib-portal-organizations>
       {% for row in portal %}
         <li>
-          <button type="button" class="ob-result" hx-get="{{ row.url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
-            <c-contributor.avatar :contributor="row.organization" size="sm" />
+          {% if row.managed is None %}
+            <button type="button" class="ob-result" hx-get="{{ row.url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
+          {% else %}
+            <a class="ob-result" href="{% url 'onboarding:organization-take-control' uuid=row.organization.uuid %}">
+          {% endif %}
+            <span class="ob-org-mark" aria-hidden="true">{{ row.organization.name|slice:":2"|upper }}</span>
             <span class="ob-result__main">
               <span class="ob-result__name">{{ row.organization.name }}</span>
               {% if row.facts %}<span class="ob-result__meta">{{ row.facts }}</span>{% endif %}
             </span>
             <span class="btn btn-sm btn-ghost" aria-hidden="true">{{ pick_label }}</span>
-          </button>
+          {% if row.managed is None %}</button>{% else %}</a>{% endif %}
         </li>
       {% endfor %}
     </ul>
   {% endif %}
   {% if ror %}
-    <p class="ob-results__heading">{% translate "From the Research Organization Registry" %}</p>
-    <ul class="ob-results" aria-label="{% translate "Organisations found in ROR" %}" data-contrib-ror-organizations>
+    <h3 class="ob-results__heading">{% translate "From the Research Organization Registry" %}</h3>
+    <ul class="ob-results" data-contrib-ror-organizations>
       {% for record in ror %}
         <li>
           <button type="button" class="ob-result" hx-get="{{ record.url }}" hx-target="#contrib-sheet-step" hx-swap="outerHTML">
-            <c-mvp.avatar alt="" size="sm" placeholder="{{ record.initials }}" shape="rounded-box" variant="base-300" only />
+            <span class="ob-org-mark" aria-hidden="true">{{ record.name|slice:":2"|upper }}</span>
             <span class="ob-result__main">
               <span class="ob-result__name">{{ record.name }}</span>
               {% if record.detail %}<span class="ob-result__meta">{{ record.detail }}</span>{% endif %}

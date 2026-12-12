@@ -1,6 +1,7 @@
 """Singleton models holding the portal's branding and governing authority."""
 
 from controlled_vocabularies.fields import MultiConceptField
+from django.conf import settings
 from django.db import models
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
@@ -108,6 +109,16 @@ class Authority(BrandAssets, SingletonModel, TranslatableModel):
 
 class Identity(BrandAssets, SingletonModel, TranslatableModel):
     """Portal identity configuration including branding and metadata."""
+
+    @classmethod
+    def portal_name(cls):
+        """Return the portal's name.
+
+        Returns:
+            The name saved in the portal identity, or ``SITE_NAME`` when none has
+            been saved.
+        """
+        return cls.get_solo().safe_translation_getter("name") or settings.SITE_NAME
 
     keywords = MultiConceptField(
         verbose_name=_("Keywords"),

@@ -23,7 +23,7 @@ from demo.models import (
     XRFMeasurement,
 )
 from fairdm.contrib.collections.plugins import Measurements, SampleMeasurements
-from fairdm.contrib.collections.tables import SampleTable
+from fairdm.contrib.collections.tables import MeasurementTable, SampleTable
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Organization
 from fairdm.core.sample.models import Sample
@@ -450,6 +450,38 @@ class TestRecordTable:
 
         ordering = table_of(response).data.data.query.order_by
         assert str(ordering[-1]).lstrip("-") in ("pk", "id")
+
+    def test_a_table_that_leaves_out_the_name_column_is_still_listed(
+        self, client, sample_dataset, monkeypatch
+    ):
+        class Nameless(MeasurementTable):
+            class Meta(MeasurementTable.Meta):
+                model = XRFMeasurement
+                exclude = ["name"]
+
+        monkeypatch.setattr(Measurements, "get_table_class", lambda self: Nameless)
+
+        response = client.get(address(sample_dataset, "measurements"))
+
+        assert response.status_code == 200
+        assert "name" not in table_of(response).columns.names()
+
+    def test_the_tab_keeps_the_exclusions_a_table_declares(
+        self, client, sample_dataset, monkeypatch
+    ):
+        class Narrow(MeasurementTable):
+            class Meta(MeasurementTable.Meta):
+                model = XRFMeasurement
+                exclude = ["sample"]
+
+        monkeypatch.setattr(Measurements, "get_table_class", lambda self: Narrow)
+
+        columns = table_of(
+            client.get(address(sample_dataset, "measurements"))
+        ).columns.names()
+
+        assert "sample" not in columns
+        assert "polymorphic_ctype" not in columns
 
     def test_the_sample_is_opened_by_the_viewers_own_credit_on_that_sample_alone(
         self, client, sample_dataset
@@ -1439,11 +1471,24 @@ class TestSampleMeasurements:
             if "page=" in a["href"] and a.find_parent("section") is not section
         ]
 
+    def test_a_table_that_leaves_out_the_name_column_is_still_listed(
+        self, client, rock, monkeypatch
+    ):
+        class Nameless(MeasurementTable):
+            class Meta(MeasurementTable.Meta):
+                model = XRFMeasurement
+                exclude = ["name"]
+
+        held = registry.get_for_model(XRFMeasurement)
+        monkeypatch.setattr(type(held), "get_table_class", lambda self: Nameless)
+
+        response = client.get(sample_address(rock))
+
+        assert response.status_code == 200
+
     def test_measurements_of_an_unregistered_type_are_listed_in_the_base_table(
         self, client, rock, monkeypatch
     ):
-        from fairdm.contrib.collections.tables import MeasurementTable
-
         held = {m: c for m, c in registry._registry.items() if m is not XRFMeasurement}
         monkeypatch.setattr(registry, "_registry", held)
 
