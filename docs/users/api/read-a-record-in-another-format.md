@@ -77,3 +77,41 @@ A browser or a request with no format still gets the portal's JSON or its browsa
 The JSON-LD format is written for schema.org, and a request may name that in a `profile` parameter, as in `application/ld+json; profile="https://schema.org/"`. The portal matches the media type without the profile, so both forms are answered.
 
 The three citation formats give the same text as the citation file beside a record's page, with the same `Content-Type`.
+
+## Ask the record's page for a format
+
+A record's page, such as `/datasets/<uuid>/`, sends a program to the format's address, so a program that only knows the page's address can still find the record in another format. Ask with `format` in the address or with the `Accept` header:
+
+```python
+response = requests.get(
+    f"{PORTAL}/datasets/dh5RUmhtBDyHQzzJLaafbxn/",
+    params={"format": "datacite"},
+    allow_redirects=False,
+    timeout=30,
+)
+print(response.status_code)  # 303
+print(response.headers["Location"])  # the record's API address, with ?format=datacite
+```
+
+The page answers `303 See Other` and the `Location` header holds the address that gives the format. The three citation formats are sent to the citation address beside the page, such as `/datasets/<uuid>/cite/bibtex/`, and the others to the record's API address. A client that follows redirects ends at the text of the format.
+
+The page answers with the page itself, and no redirect, when:
+
+- the `format` is not one the portal has, or the record's kind does not have it;
+- the `Accept` header names HTML, as a browser's does, or names no format, such as `*/*`.
+
+When `format` and `Accept` are both given, `format` wins. Every answer from the page carries `Vary: Accept`, so a cache keeps the page and the redirect apart.
+
+A private record answers a stranger `404 Not Found` for every way of asking, with no `Location` header, as its page does.
+
+### Find the formats from the page
+
+The page lists every format of the record in its `Link` header, one `describedby` entry for each, and the record's permanent address as `cite-as`:
+
+```text
+Link: </api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=datacite>; rel="describedby"; type="application/vnd.datacite.datacite+json",
+  </api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=jsonld>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/",
+  <https://portal.example.org/dh5RUmhtBDyHQzzJLaafbxn/>; rel="cite-as"
+```
+
+The `type` is the format's media type, which is the `Content-Type` of its address without the `charset`. The `profile` is there when the format has one. The same entries are `<link rel="describedby">` elements in the page's head, for a program that reads the HTML. A record without an API address has no entries for the formats the API gives, and keeps the citation formats.
