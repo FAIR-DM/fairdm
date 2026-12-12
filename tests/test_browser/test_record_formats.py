@@ -1,4 +1,4 @@
-"""Tests for ``fairdm/static/js/record-formats.js``, the Metadata viewer of a record page.
+"""Tests for ``fairdm/static/js/record-formats.js``, the Metadata viewer of a record.
 
 Only a browser runs the script: it fetches each format from the address that serves it,
 remembers the last format in the browser's storage, reads the page address's fragment,
