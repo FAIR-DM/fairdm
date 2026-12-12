@@ -9,8 +9,9 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.contrib.plugins.access import has_perm
-from fairdm.core.overview import safe_reverse, sentence_case
+from fairdm.core.overview import json_ld, safe_reverse, sentence_case
 from fairdm.core.plugins import TypedOverviewPlugin
 from fairdm.core.vocabularies import (
     CONTRIBUTOR_ROLES,
@@ -145,13 +146,12 @@ class Overview(TypedOverviewPlugin):
                 ),
                 "identifiers": identifiers,
                 "primary_identifier": self.get_primary_identifier(identifiers),
-                "api_url": safe_reverse(
-                    "api:measurement-detail", uuid=measurement.uuid
-                ),
+                "api_url": measurement.get_api_url(),
                 "people": self.get_people(entries),
                 "details": self.get_details(project),
             }
         )
+        context["json_ld"] = json_ld(jsonld.JsonLd(self, context).describe())
         return context
 
     def get_result(self):

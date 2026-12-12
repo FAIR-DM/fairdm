@@ -107,6 +107,9 @@ class TestOverviewAddress:
         assert xrf.get_absolute_url() == f"/measurements/{xrf.uuid}/"
         assert _page(client, xrf).context["record"] == xrf
 
+    def test_the_sheet_shows_the_measurements_api_address(self, client, xrf):
+        assertContains(_page(client, xrf), f'href="{xrf.get_api_url()}"')
+
 
 @pytest.mark.django_db
 class TestOverviewTemplateChoice:

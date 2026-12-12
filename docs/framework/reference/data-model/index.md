@@ -48,7 +48,7 @@ Methods are listed by name only, and their signatures are in the [Python API](..
 | `title` | The record's `name`. A property. |
 | `icon` | The icon name for the model. A property. |
 | `get_absolute_url()` | The address of the record's overview page. |
-| `get_api_url()` | The address of the record's API detail endpoint. |
+| `get_api_url()` | The address of the record's API detail endpoint, or `None` when the record's class has no API route. |
 | `add_contributor(contributor, with_roles=None)` | The contributor's credit on the record, created or extended with the roles. |
 | `is_contributor(user)` | Whether the user has a credit on the record. |
 | `get_direct_contributors()` | The people and organizations credited on the record. |

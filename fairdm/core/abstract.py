@@ -7,7 +7,7 @@ from controlled_vocabularies.fields import MultiConceptField
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
 from django.db.models import Manager, Model, QuerySet
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.decorators import classonlymethod
 from django.utils.functional import Promise, cached_property
 from django.utils.html import strip_tags
@@ -93,11 +93,24 @@ class BaseModel(models.Model):
         """Return the URL of the record's detail page."""
         return reverse(f"{self._meta.model_name}-detail", kwargs={"uuid": self.uuid})
 
+    def get_api_route_name(self):
+        """Return the name of the route that serves this record in the API.
+
+        Returns:
+            The route name in the ``api`` namespace.
+        """
+        return f"api:{self._meta.model_name}-detail"
+
     def get_api_url(self):
-        """Return the URL of the record's API detail endpoint."""
-        return reverse(
-            f"api:{self._meta.model_name}-detail", kwargs={"uuid": self.uuid}
-        )
+        """Return the address of the record in the API.
+
+        Returns:
+            The address, or ``None`` when the record's class has no API route.
+        """
+        try:
+            return reverse(self.get_api_route_name(), kwargs={"uuid": self.uuid})
+        except NoReverseMatch:
+            return None
 
     def add_contributor(self, contributor, with_roles=None):
         """Credit a contributor on this object under the given roles.
@@ -262,6 +275,19 @@ class BasePolymorphicModel(PolymorphicModel, BaseModel):  # type: ignore[misc]
             The classes in the inheritance chain.
         """
         return get_inheritance_chain(cls, cls.type_of)
+
+    def get_api_route_name(self):
+        """Return the route of the record's own type: ``samples-<plural name>``.
+
+        A measurement type is served under ``measurements-<plural name>``.
+
+        Returns:
+            The route name in the ``api`` namespace.
+        """
+        from fairdm.api.viewsets import model_to_slug
+
+        model = self.get_real_instance_class() or type(self)
+        return f"api:{self.type_of._meta.model_name}s-{model_to_slug(model)}-detail"
 
     def get_absolute_url(self):
         """Return the URL of the record's overview page."""

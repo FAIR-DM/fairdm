@@ -52,6 +52,7 @@ from fairdm.api.serializers import (
     _validate_sample_serializer,
 )
 from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contrib.formats.rendering import FormatsViewSetMixin
 from fairdm.core.models import Dataset, Measurement, Project, Sample
 from fairdm.core.project.models import PublicDatasetsProtect
 
@@ -82,7 +83,7 @@ class DeleteRefused(APIException):
     default_code = "delete_refused"
 
 
-class BaseViewSet(ModelViewSet):
+class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
     """Internal base class — see generated subclasses for API documentation.
 
     Portal developers: use :func:`generate_viewset` or subclass the per-model
@@ -180,7 +181,7 @@ class DatasetViewSet(BaseViewSet):
 
 
 @under_heading(CORE_HEADINGS["people"], ("list", "retrieve"))
-class PersonViewSet(ReadOnlyModelViewSet):
+class PersonViewSet(FormatsViewSetMixin, ReadOnlyModelViewSet):
     """People credited on the portal's projects, datasets, samples and measurements.
 
     A person's profile is publicly accessible (read-only). Use this endpoint to look up the
@@ -212,7 +213,7 @@ class PersonViewSet(ReadOnlyModelViewSet):
 
 
 @under_heading(CORE_HEADINGS["organizations"], ("list", "retrieve"))
-class OrganizationViewSet(ReadOnlyModelViewSet):
+class OrganizationViewSet(FormatsViewSetMixin, ReadOnlyModelViewSet):
     """Organizations credited on the portal's records, or that people are affiliated with.
 
     An organization's profile is publicly accessible (read-only). Use this endpoint to look up
@@ -391,7 +392,7 @@ def generate_viewset(config: Any, base_class: type = BaseViewSet) -> type:
     return _GeneratedViewSet
 
 
-def _model_to_slug(model) -> str:
+def model_to_slug(model) -> str:
     """Derive a URL-safe kebab-case slug from ``verbose_name_plural``.
 
     Portal developers control the slug through the model's ``verbose_name_plural``.

@@ -25,6 +25,7 @@ from fairdm.factories.core import (
     ProjectFactory,
     ProjectIdentifierFactory,
 )
+from tests.factories import ConcreteMeasurementFactory, ConcreteSampleFactory
 
 
 @pytest.mark.django_db
@@ -364,3 +365,45 @@ class TestEndDateNotBeforeStart:
         )
 
         other.clean()
+
+
+@pytest.mark.django_db
+class TestGetApiUrl:
+    def test_a_project_and_a_dataset_give_their_own_address(self):
+        project = ProjectFactory.create()
+        dataset = DatasetFactory.create()
+
+        assert project.get_api_url() == f"/api/v1/projects/{project.uuid}/"
+        assert dataset.get_api_url() == f"/api/v1/datasets/{dataset.uuid}/"
+
+    def test_a_sample_and_a_measurement_give_the_route_of_their_type(self):
+        from demo.factories import RockSampleFactory, XRFMeasurementFactory
+
+        sample = RockSampleFactory.create()
+        measurement = XRFMeasurementFactory.create(
+            sample=sample, dataset=sample.dataset
+        )
+
+        assert sample.get_api_url() == f"/api/v1/samples/rock-samples/{sample.uuid}/"
+        assert (
+            measurement.get_api_url()
+            == f"/api/v1/measurements/xrf-measurements/{measurement.uuid}/"
+        )
+
+    def test_a_sample_read_through_its_base_class_gives_its_types_route(self):
+        from demo.factories import RockSampleFactory
+
+        sample = RockSampleFactory.create()
+
+        bare = Sample.objects.non_polymorphic().get(pk=sample.pk)
+
+        assert type(bare) is Sample
+        assert bare.get_api_url() == sample.get_api_url()
+
+    def test_a_type_the_api_does_not_serve_gives_no_address(self):
+        dataset = DatasetFactory.create()
+        sample = ConcreteSampleFactory.create(dataset=dataset)
+        measurement = ConcreteMeasurementFactory.create(sample=sample, dataset=dataset)
+
+        assert sample.get_api_url() is None
+        assert measurement.get_api_url() is None

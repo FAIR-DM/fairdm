@@ -83,7 +83,7 @@ reverse(
 
 | Format | `key` | Content type | Extension | Download offered |
 |---|---|---|---|---|
-| Text | `text` | `text/plain; charset=utf-8` | `txt` | No |
+| Text | `text` | `text/x-bibliography; charset=utf-8` | `txt` | No |
 | BibTeX | `bibtex` | `application/x-bibtex; charset=utf-8` | `bib` | Yes |
 | RIS | `ris` | `application/x-research-info-systems; charset=utf-8` | `ris` | Yes |
 
@@ -169,7 +169,6 @@ Context entries: `project`, `can_manage`, `descriptions`, `timeline` (from `get_
 | `get_counts(samples, measurements, data_types)` | The counts of samples and measurements, each with a `_desc` line. |
 | `get_project_info()` | The project and how many other datasets in it the viewer may see, or `None` when the viewer may not see the project. |
 | `get_citation_details(page)` | `text`, `link`, `has_doi`, `from_reference` and `creators`, with `work` and `formats` from the [citations](#citations). |
-| `get_schema_org(page)` | The schema.org `Dataset` description for the page head. |
 | `get_readiness(page)` | The checklist: `items`, `done`, `total`, `percent`, `ready` and `missing_required`. It has seven required and three recommended items. |
 | `get_details(project_info)` | The rows of the fact sheet. |
 | `get_shared_context(page)` | The entries every overview provides. |

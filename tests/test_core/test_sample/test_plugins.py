@@ -159,6 +159,9 @@ class TestOverviewAddress:
 
         assert response.status_code == 404
 
+    def test_the_sheet_shows_the_samples_api_address(self, client, rock):
+        assertContains(_get(client, rock), f'href="{rock.get_api_url()}"')
+
 
 @pytest.mark.django_db
 class TestOverviewTemplateChoice:

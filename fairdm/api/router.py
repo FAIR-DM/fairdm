@@ -22,8 +22,8 @@ from fairdm.api.viewsets import (
     OrganizationViewSet,
     PersonViewSet,
     ProjectViewSet,
-    _model_to_slug,
     generate_viewset,
+    model_to_slug,
 )
 
 
@@ -47,7 +47,7 @@ class FairDMAPIRouter(DefaultRouter):
             ("measurements", registry.measurements),
         ):
             for model in models:
-                slug = _model_to_slug(model)
+                slug = model_to_slug(model)
                 viewset = generate_viewset(registry.get_for_model(model))
                 self.register(rf"{prefix}/{slug}", viewset, basename=f"{prefix}-{slug}")
 

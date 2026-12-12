@@ -26,7 +26,7 @@
     overview.byline         header: the people behind the record, by name
     overview.facts          header: a line of key facts, label then value, as <li> items
     overview.keywords       header: keywords, with their own Edit
-    overview.actions        header: Cite and Share, then the header's own Edit
+    overview.actions        header: Cite, Metadata and Share, then the header's own Edit
       overview.manage         the header's Edit, which opens the details; fill it to add buttons
     overview.figures        header foot: the headline figures, or a measurement's result
     overview.main           the wide column; each record fills it with its own blocks
@@ -47,6 +47,9 @@
 
 {% block head %}
   {{ block.super }}
+  {% for format in format_links %}
+    <link rel="describedby" href="{{ format.href }}" type="{{ format.type }}" title="{{ format.name }}"{% if format.profile %} profile="{{ format.profile }}"{% endif %}>
+  {% endfor %}
   {% if json_ld %}
     {% comment %}
       schema.org JSON-LD for search engines and harvesters. It carries nothing the viewer can't
@@ -134,6 +137,7 @@
           <div class="ov-hero__actions">
             {% block overview.actions %}
               <a href="#cite" class="btn btn-sm" data-jump-cite><c-icon name="cite" aria-hidden="true" only />{% translate "Cite" %}</a>
+              <c-overview.formats :formats="record_formats" name="{{ record_title|default:record.name }}" note="{{ citation.note|default:'' }}" note_url="{{ citation.note_url|default:'' }}" note_link="{{ citation.note_link|default:'' }}" />
               {% permalink record as permalink %}
               <c-mvp.addons.share-dropdown size="sm" url="{{ permalink }}" />
               {% block overview.manage %}
@@ -218,4 +222,5 @@
     {% endblock overview.map_library %}
   {% endif %}
   <script src="{% static 'js/overview.js' %}"></script>
+  <script src="{% static 'js/record-formats.js' %}"></script>
 {% endblock extra_js %}

@@ -30,6 +30,18 @@ class TestInstalledApps:
         assert apps.index("a_portal_app") < apps.index("allauth")
 
 
+class TestMetadataFormatsAppOrder:
+    def test_the_shipped_formats_come_ahead_of_a_portals_apps(
+        self, isolated_env, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+
+        module = settings_module(setup_call="fairdm.setup(apps=['a_portal_app'])")
+
+        apps = module.INSTALLED_APPS
+        assert apps.index("fairdm.contrib.formats") < apps.index("a_portal_app")
+
+
 class TestContributorsAppRegistration:
     def test_contributors_app_loads_behind_django_contrib_auth(
         self, isolated_env, settings_module

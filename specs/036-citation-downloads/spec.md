@@ -50,6 +50,8 @@ After this feature:
   script or a browser can open.
 - BibTeX and RIS cite the same work as the text: the same people, year, title, publisher and
   identifier, taken from the record.
+- The three formats are also the citation tabs of the record's Metadata viewer (specification
+  049), which reads them from the same addresses and shows the same text.
 
 **Specification 018 is amended** where this feature changes it. FR-014 says the citation is offered
 as text, BibTeX and RIS, to copy and, for BibTeX and RIS, to download. FR-016 no longer lists
@@ -65,10 +67,9 @@ as the pages now are.
   as specification 018 sets them, and BibTeX and RIS follow them.
 - **Other citation styles** (APA, Chicago and the like, or a style switch for the text) are not part
   of this feature. The text stays in DataCite's form.
-- **A contributor's metadata in other formats**, and the contributor transforms, belong to #245.
-  This feature cites records, not people.
-- **Metadata downloads** (a record's full metadata as a file, specification 018 FR-016) are a
-  different capability and stay listed there as not yet available.
+- **A record's or a contributor's metadata in other formats** (JSON, JSON-LD and DataCite) are
+  specification 049's, whose viewer also offers this feature's citation formats. This feature
+  cites records, not people.
 - **The API** (specification 011) is unchanged. The formats are served at addresses of the
   record's own, beside its page.
 - **The overview pages of people and organizations** (specification 019) are not part of this
@@ -217,6 +218,7 @@ address of a private record as someone who may not see it, and of a record that 
   work by the portal's developer. (US1)
 - **FR-009**: Each format of each record's citation MUST have an address of its own. Its answer MUST
   say what kind of file it is and MUST ask a browser to save it as a file named after the record.
+  The same addresses serve the citation tabs of the record's Metadata viewer (specification 049).
   (US2)
 - **FR-010**: A format's address MUST answer whoever may not open the record's page as the page
   does, and MUST answer an unknown record with not found. (US2)

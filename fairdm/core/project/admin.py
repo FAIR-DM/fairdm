@@ -8,12 +8,13 @@ from django.http import HttpResponse
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.core.vocabularies import ABSTRACT
 
 from ..choices import ProjectStatus
 from ..formsets import date_ordering_formset
 from .models import Project, ProjectDate, ProjectDescription, ProjectIdentifier
-from .transforms import to_datacite, to_json_ld
+from .transforms import to_datacite
 
 
 def status_action_description(status):
@@ -185,7 +186,8 @@ class ProjectAdmin(admin.ModelAdmin):
     @admin.action(description=_("Export selected projects as JSON"))
     def export_json(self, request, queryset):
         """Export the selected projects as schema.org JSON-LD."""
-        # `to_json_ld` does no prefetching of its own, and an action can cover the whole changelist.
+        # `project_data` does no prefetching of its own, and an action can cover the
+        # whole changelist.
         queryset = queryset.prefetch_related(
             "descriptions",
             "dates",
@@ -193,7 +195,7 @@ class ProjectAdmin(admin.ModelAdmin):
             "contributors__contributor",
             "contributors__roles",
         )
-        projects_data = [to_json_ld(project) for project in queryset]
+        projects_data = [jsonld.project_data(project) for project in queryset]
 
         response = HttpResponse(
             json.dumps(projects_data, indent=2), content_type="application/json"

@@ -15,7 +15,7 @@ from django.contrib.gis.db.models import PointField
 from django.db.models import BigIntegerField, Count, Q
 from django.db.models.functions import Cast, Lower
 from django.templatetags.static import static
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.encoding import force_str
 from django.utils.functional import classproperty
@@ -268,6 +268,21 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     def get_absolute_url(self):
         """Return the URL of the contributor's overview page."""
         return reverse("contributor:overview", kwargs={"uuid": self.uuid})
+
+    def get_api_url(self):
+        """Return the address of the contributor in the API.
+
+        Returns:
+            The address of the person or organization, or ``None`` for a contributor
+            of a class that has no API route.
+        """
+        model = self.get_real_instance_class() or type(self)
+        try:
+            return reverse(
+                f"api:{model._meta.model_name}-detail", kwargs={"uuid": self.uuid}
+            )
+        except NoReverseMatch:
+            return None
 
     def get_update_url(self):
         """Return the URL of the page where the contributor's profile is edited."""

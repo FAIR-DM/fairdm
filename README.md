@@ -27,6 +27,7 @@ FairDM is an opinionated **Django framework** (not a library) designed specifica
 - Ensure data follows **FAIR principles** (Findable, Accessible, Interoperable, Reusable)
 - Manage research **projects**, **datasets**, and **contributors** out of the box
 - Import/export data in multiple formats with zero configuration
+- Give every record's metadata in other formats, as DataCite, JSON-LD, BibTeX and RIS, in a viewer on its page and at an address for programs
 - Control access with fine-grained **object-level permissions**
 
 ---

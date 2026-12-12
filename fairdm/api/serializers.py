@@ -200,7 +200,7 @@ class RecordReferenceField(serializers.SlugRelatedField):
         Returns:
             The route name in the ``api`` namespace.
         """
-        from fairdm.api.viewsets import _model_to_slug
+        from fairdm.api.viewsets import model_to_slug
 
         real_class = getattr(record, "get_real_instance_class", None)
         model = (real_class() if real_class else None) or type(record)
@@ -209,9 +209,9 @@ class RecordReferenceField(serializers.SlugRelatedField):
         if issubclass(model, Contributor):
             return "api:person-detail"
         if issubclass(model, Sample):
-            return f"api:samples-{_model_to_slug(model)}-detail"
+            return f"api:samples-{model_to_slug(model)}-detail"
         if issubclass(model, Measurement):
-            return f"api:measurements-{_model_to_slug(model)}-detail"
+            return f"api:measurements-{model_to_slug(model)}-detail"
         return f"api:{model._meta.model_name}-detail"
 
     @staticmethod

@@ -20,6 +20,7 @@ from pyecharts import options as opts
 from pyecharts.charts import Line
 
 from fairdm.contrib.contributors.models import Contribution, Contributor
+from fairdm.contrib.formats.negotiation import FormatRedirectMixin
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.core.citation import FORMATS, Citation, CitedName
@@ -135,7 +136,7 @@ class CitationFile(Plugin, View):
         return response
 
 
-class RecordOverviewPlugin(OverviewPlugin):
+class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
     """The overview of a project, dataset, sample or measurement.
 
     Holds what every one of those pages works out the same way: who is credited, the People

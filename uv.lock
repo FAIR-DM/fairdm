@@ -1533,15 +1533,15 @@ wheels = [
 
 [[package]]
 name = "django-mvp-forms"
-version = "0.11.3"
+version = "0.11.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-crispy-forms" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/17/f8c2830d3d32c399e0152d788b1dcfd2b3b8257ee8fae8a68774bbbc7928/django_mvp_forms-0.11.3.tar.gz", hash = "sha256:020dbbb30a5e758d5b7b7f81d97d9a4f082f143b2d30e6a114a95d6bb6d86433", size = 254704, upload-time = "2026-12-04T11:06:19.894Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b7/c4/6c70d3400ee9b84ee528e689e2389f4a8b4d71738bd314f34a31c7259814/django_mvp_forms-0.11.5.tar.gz", hash = "sha256:41d16903f4ed90ca52921c9a4c8fafac04610e7e495b88069a7e2d76f46bd964", size = 267322, upload-time = "2026-12-11T11:19:51.712Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/23/60/2e2671661bcba6b0497de67639bcc016d30c477b65bc5c92ebd030b432aa/django_mvp_forms-0.11.3-py3-none-any.whl", hash = "sha256:29a3e37ad275167b900ef9934cdc7b6a83a1759261e542b5fa0395741b4292db", size = 208180, upload-time = "2026-12-04T11:06:18.278Z" },
+    { url = "https://files.pythonhosted.org/packages/28/8e/59af61c485bb805e9b6f6e8f4931154505a1084962818b76f2e96b366aae/django_mvp_forms-0.11.5-py3-none-any.whl", hash = "sha256:d82d0e12c402e2454059106bbb76f91eb6a8f623ef326438b9d04b34417b2921", size = 219202, upload-time = "2026-12-11T11:19:49.733Z" },
 ]
 
 [package.optional-dependencies]
@@ -2004,6 +2004,15 @@ wheels = [
 ]
 
 [[package]]
+name = "elementpath"
+version = "5.1.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/9d/766386c47959bb8b014242af8770c869350884a3c3f7054375576e11f30a/elementpath-5.1.4.tar.gz", hash = "sha256:3c912a9c41311ac5244c038867670d7c0b0fec0e444813608e5b846dbb3428ac", size = 381114, upload-time = "2026-08-08T20:29:22.963Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/42/b0/b709cc33ccb0288f41f2d92dfd754d2ccf925cb9277a66effbc132cd004c/elementpath-5.1.4-py3-none-any.whl", hash = "sha256:5ec8d7bb44b16c98414a6a95e20cb150f3cbfc3cac65edc14773288c7a937376", size = 261881, upload-time = "2026-08-08T20:29:20.649Z" },
+]
+
+[[package]]
 name = "et-xmlfile"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2132,8 +2141,10 @@ dev = [
     { name = "django" },
     { name = "fairdm-discussions" },
     { name = "frictionless" },
+    { name = "jsonschema" },
     { name = "mvp-shared", extra = ["dev", "test"] },
     { name = "pytest-mock" },
+    { name = "xmlschema" },
 ]
 docs = [
     { name = "fairdm-docs" },
@@ -2227,8 +2238,10 @@ dev = [
     { name = "django", specifier = ">=6.0,<7.0" },
     { name = "fairdm-discussions", git = "https://github.com/FAIR-DM/fairdm-discussions" },
     { name = "frictionless", specifier = ">=5,<6" },
+    { name = "jsonschema", specifier = ">=4,<5" },
     { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.7.0" },
     { name = "pytest-mock", specifier = ">=3.15.1,<4.0" },
+    { name = "xmlschema", specifier = ">=4,<5" },
 ]
 docs = [
     { name = "fairdm-docs", git = "https://github.com/FAIR-DM/fairdm-docs" },
@@ -5144,4 +5157,16 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/06/97/56a6f56ce44578a69343449aa5a0d98eefe04085d69da539f3034e2cd5c1/xlwt-1.3.0.tar.gz", hash = "sha256:c59912717a9b28f1a3c2a98fd60741014b06b043936dcecbc113eaaada156c88", size = 153929, upload-time = "2017-08-22T06:47:16.498Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/44/48/def306413b25c3d01753603b1a222a011b8621aed27cd7f89cbc27e6b0f4/xlwt-1.3.0-py2.py3-none-any.whl", hash = "sha256:a082260524678ba48a297d922cc385f58278b8aa68741596a87de01a9c628b2e", size = 99981, upload-time = "2017-08-22T06:47:15.281Z" },
+]
+
+[[package]]
+name = "xmlschema"
+version = "4.3.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "elementpath" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/f0/2431c2c8f77326757f2e2b1d79226c17b2abfe44a78a41c7d7b944e90732/xmlschema-4.3.2.tar.gz", hash = "sha256:f3b33a21a2b2cdc404ddc3fb599d8bc1dee90b155d547370672e6e684746b8d6", size = 682724, upload-time = "2026-06-30T06:11:50.744Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5c/fb/8be39dc47b0ed9bbc80f384906eed87fa974c9b377a7a430118c3b405550/xmlschema-4.3.2-py3-none-any.whl", hash = "sha256:cf5c970a30f6ebcb3da35260e694704cc0b6794d8ace46125bb2a95e38ed9307", size = 504613, upload-time = "2026-06-30T06:11:47.462Z" },
 ]

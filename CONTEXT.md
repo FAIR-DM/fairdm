@@ -298,6 +298,17 @@ public API is what `fairdm/contrib/plugins/__init__.py` exports: `Plugin`, `regi
 
 Plugin groups and tabs were removed from this system. Do not reintroduce either term.
 
+### Metadata format
+
+One way to write a record for a reader or a program, such as JSON, JSON-LD, DataCite XML or
+BibTeX. A format has a key used in addresses, a name, a media type, a file extension, a summary of
+what it is for, a family (JSON, XML or citation), the kinds of record that have it and a writer.
+The format list in `fairdm.contrib.formats` is the one place every format is defined; a portal
+adds its own with `formats.register(...)` in its app's `ready()`. A key or media type that another
+format already has stops the portal at start-up.
+
+Not to be confused with an Export, which is a table's rows as a file.
+
 ### Polymorphic models
 
 `Sample` and `Measurement` use django-polymorphic. Subtypes share one table and are distinguished

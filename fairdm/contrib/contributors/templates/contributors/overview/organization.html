@@ -57,6 +57,7 @@
   {% if api_url %}
     <c-button href="{{ api_url }}" text="{% translate 'REST API' %}" icon="api" size="sm" />
   {% endif %}
+  <c-overview.formats :formats="record_formats" name="{{ organization.name }}" />
   {% if can_manage %}
     <c-mvp.dropdown halign="end" text="{% translate 'Manage' %}" icon="edit" size="sm" content_class="w-56">
       <c-menu class="w-full">

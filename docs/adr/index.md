@@ -60,4 +60,5 @@ do not restate earlier ones, only build past them.
 0051-the-setting-up-place-holds-one-element
 0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder
 0053-a-production-portal-keeps-its-files-and-backups-on-s3
+0054-every-metadata-format-is-defined-once-in-the-format-list
 ```

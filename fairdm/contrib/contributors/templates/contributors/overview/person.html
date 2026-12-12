@@ -74,6 +74,7 @@
   {% if api_url %}
     <c-button href="{{ api_url }}" text="{% translate 'REST API' %}" icon="api" size="sm" />
   {% endif %}
+  <c-overview.formats :formats="record_formats" name="{{ person.name }}" />
   {% if can_edit %}
     <c-button href="{{ update_url }}" text="{% translate 'Edit profile' %}" icon="edit" size="sm" />
   {% endif %}

@@ -10,6 +10,8 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
+from fairdm.contrib.formats.negotiation import FormatRedirectMixin
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.core.overview import json_ld, safe_reverse
 from fairdm.core.plugins import OverviewPlugin
 
@@ -19,7 +21,7 @@ from .update import Update
 
 
 @plugins.register(Contributor, label=_("Overview"), icon="overview", order=0)
-class Overview(OverviewPlugin):
+class Overview(FormatRedirectMixin, OverviewPlugin):
     """Lays out the person and organization overview pages.
 
     What a contributor has done, who it works with and what its record is missing are worked out
@@ -103,11 +105,6 @@ class Overview(OverviewPlugin):
         """The keys both pages and the shared skeleton read."""
         contributor = self.base_object
         identifier = contributor.default_identifier
-        api_route = (
-            "api:organization-detail"
-            if contributor.is_organization
-            else "api:person-detail"
-        )
         return {
             "record": contributor,
             "identifiers": [
@@ -118,8 +115,8 @@ class Overview(OverviewPlugin):
             "identifier_url": identifier.resolver_url if identifier else None,
             "links": contributor.get_links_display(),
             "languages": ", ".join(contributor.get_language_names()),
-            "json_ld": json_ld(contributor.to_public_schema_org()),
-            "api_url": safe_reverse(api_route, uuid=contributor.uuid),
+            "json_ld": json_ld(jsonld.contributor_data(contributor)),
+            "api_url": contributor.get_api_url(),
             "urls": {
                 "projects": safe_reverse(
                     "contributor:contributor-projects", uuid=contributor.uuid

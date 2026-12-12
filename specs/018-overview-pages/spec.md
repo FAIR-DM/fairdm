@@ -399,8 +399,9 @@ member of its dataset's team, including the one recorded in a different dataset 
   breakpoint the two columns MUST stack with the content first.
 - **FR-002**: The header on every page MUST be a band in the record's colour carrying its badges,
   its name, the people behind it where the record names any (FR-025, FR-030), a line of key facts
-  where the record has any, its keywords and its actions, in the same arrangement. Each person named
-  there MUST link to their page. A record with an image MUST show it filling the header's trailing
+  where the record has any, its keywords and its actions, in the same arrangement. The actions of
+  every page include Metadata, which opens the viewer of the record's metadata formats
+  (specification 049). Each person named there MUST link to their page. A record with an image MUST show it filling the header's trailing
   side, and on a narrow screen as a banner above the header, and MUST open it at full size when it
   is selected. A record without an image MUST show its icon, with the sign-in pages' ruled grid on
   the header's trailing side only.
@@ -456,7 +457,8 @@ member of its dataset's team, including the one recorded in a different dataset 
 - **FR-014**: The citation panel MUST offer the record's citation as Text, BibTeX and RIS, with a way
   to copy the format on show and to download BibTeX and RIS as files, and say when the citation
   points at the page because the record has no DOI. The format the reader chose MUST be remembered
-  for their next visit. The header's Cite MUST lead to it.
+  for their next visit. The header's Cite MUST lead to it. The same three formats are also the
+  citation tabs of the Metadata viewer (specification 049).
 - **FR-015**: The descriptions panel MUST show each description the record has, the abstract first.
   With more than one, each MUST be reachable from a tab in the panel's heading. Long text MUST fold
   after a few lines with a way to read the rest. With none, it MUST show the record's first-run
@@ -503,7 +505,8 @@ member of its dataset's team, including the one recorded in a different dataset 
 
 - **FR-025**: The project page's header MUST carry its type, its status and, when private, its
   visibility as badges, name its leaders, give its organisation, when it runs and its DOI as key
-  facts, and offer Cite, Share and, for its team, Edit as actions.
+  facts, and offer Metadata (the record in its metadata formats, specification 049), Cite, Share
+  and, for its team, Edit as actions.
 - **FR-026**: Its figures MUST be datasets, samples, measurements and contributors.
 - **FR-027**: Its content column MUST carry the descriptions card, the five most recently updated
   datasets (each saying whether it is published, its licence, its record counts and its last
@@ -625,7 +628,9 @@ member of its dataset's team, including the one recorded in a different dataset 
 **Metadata in the page head, and language**
 
 - **FR-056**: The schema.org description in a page's head MUST carry nothing the viewer could not
-  read on the page itself.
+  read on the page itself. Every record page has one: a sample and a measurement are each a
+  schema.org `Thing` whose `additionalType` names its sample or measurement type and whose
+  `isPartOf` names its dataset, and neither carries a measured value.
 - **FR-057**: Every piece of text the pages show MUST be marked for translation, and dates and
   numbers MUST follow the active locale.
 
@@ -694,7 +699,7 @@ page, and uses the anatomy, cards and blocks from US-1 without redefining them.
 - Charts are drawn with django-mvp-charts and take their colours from the active theme. Maps are
   drawn with MapLibre GL on openly licensed tiles that need no key.
 - Out of scope, each to be filed as its own issue: carrying units explicitly in the registry,
-  letting a measurement type opt out of its own page, schema.org metadata for samples, hiding the
+  letting a measurement type opt out of its own page, hiding the
   tab strip when a record has only one tab, and showing the project image more prominently (#377).
 - A published dataset is always public, because publishing makes it public. The code does not
   enforce that yet. Enforcing it belongs to the checked publication process (R22), not to these
