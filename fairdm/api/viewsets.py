@@ -392,7 +392,7 @@ def generate_viewset(config: Any, base_class: type = BaseViewSet) -> type:
     return _GeneratedViewSet
 
 
-def _model_to_slug(model) -> str:
+def model_to_slug(model) -> str:
     """Derive a URL-safe kebab-case slug from ``verbose_name_plural``.
 
     Portal developers control the slug through the model's ``verbose_name_plural``.

@@ -284,10 +284,10 @@ class BasePolymorphicModel(PolymorphicModel, BaseModel):  # type: ignore[misc]
         Returns:
             The route name in the ``api`` namespace.
         """
-        from fairdm.api.viewsets import _model_to_slug
+        from fairdm.api.viewsets import model_to_slug
 
         model = self.get_real_instance_class() or type(self)
-        return f"api:{self.type_of._meta.model_name}s-{_model_to_slug(model)}-detail"
+        return f"api:{self.type_of._meta.model_name}s-{model_to_slug(model)}-detail"
 
     def get_absolute_url(self):
         """Return the URL of the record's overview page."""

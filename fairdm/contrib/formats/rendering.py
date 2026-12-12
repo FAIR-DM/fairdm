@@ -6,7 +6,12 @@ from rest_framework.exceptions import NotAcceptable
 from rest_framework.renderers import BaseRenderer
 from rest_framework.settings import api_settings
 
-from fairdm.contrib.formats.registry import MetadataFormat, formats, kind_of
+from fairdm.contrib.formats.registry import (
+    KIND_NAMES,
+    MetadataFormat,
+    formats,
+    kind_of,
+)
 from fairdm.core.citation import file_stem
 
 
@@ -22,7 +27,7 @@ class FormatNotAvailable(NotAcceptable):
         """
         super().__init__(
             _("A %(kind)s has no %(format)s format.")
-            % {"kind": kind, "format": metadata_format.key}
+            % {"kind": KIND_NAMES.get(kind, kind), "format": metadata_format.key}
         )
 
 

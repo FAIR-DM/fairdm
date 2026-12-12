@@ -2,6 +2,7 @@
 
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats
+from fairdm.core.citation import file_stem
 
 
 def viewer_tabs(record, request) -> list[dict]:
@@ -41,7 +42,7 @@ def viewer_tabs(record, request) -> list[dict]:
                 "url": url,
                 "absolute_url": request.build_absolute_uri(url),
                 "download_url": format_address(record, metadata_format, download=True),
-                "filename": f"{record.uuid}.{metadata_format.extension}",
+                "filename": f"{file_stem(record.name, str(record.uuid))}.{metadata_format.extension}",
             }
         )
     return tabs

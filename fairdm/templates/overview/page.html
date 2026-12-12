@@ -48,7 +48,7 @@
 {% block head %}
   {{ block.super }}
   {% for format in format_links %}
-    <link rel="describedby" href="{{ format.href }}" type="{{ format.type }}" title="{{ format.name }}">
+    <link rel="describedby" href="{{ format.href }}" type="{{ format.type }}" title="{{ format.name }}"{% if format.profile %} profile="{{ format.profile }}"{% endif %}>
   {% endfor %}
   {% if json_ld %}
     {% comment %}

@@ -4,9 +4,18 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.translation import gettext_lazy as _
 
 FAMILIES = ("json", "xml", "citation")
 KINDS = ("project", "dataset", "sample", "measurement", "person", "organization")
+KIND_NAMES = {
+    "project": _("project"),
+    "dataset": _("dataset"),
+    "sample": _("sample"),
+    "measurement": _("measurement"),
+    "person": _("person"),
+    "organization": _("organization"),
+}
 
 
 @dataclass(frozen=True)

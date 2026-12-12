@@ -10,6 +10,7 @@ from django.test import Client
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import FAMILIES, formats
+from fairdm.core.citation import file_stem
 from fairdm.factories import (
     DatasetFactory,
     OrganizationFactory,
@@ -136,7 +137,7 @@ class TestTheViewer:
                 got = (tab["download_url"], tab["filename"], tab["language"])
                 want = (
                     format_address(record, fmt, download=True),
-                    f"{record.uuid}.{fmt.extension}",
+                    f"{file_stem(record.name, str(record.uuid))}.{fmt.extension}",
                     highlighting[tab["key"]],
                 )
                 if got != want:

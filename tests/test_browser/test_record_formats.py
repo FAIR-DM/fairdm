@@ -241,6 +241,30 @@ class TestCopyAndDownload:
         expect(viewer.locator(".rf-dialog .ov-copied")).to_be_visible()
         assert viewer.evaluate("navigator.clipboard.readText()") == text
 
+    def test_copy_before_the_text_has_loaded_copies_nothing(self, viewer):
+        entry = entry_of(viewer, "ris")
+        viewer.route(
+            "**" + entry["url"].split("?")[0] + "*",
+            lambda route: route.fulfill(status=503, body="down"),
+        )
+        viewer.evaluate("navigator.clipboard.writeText('before')")
+
+        tab(viewer, "ris").click()
+        viewer.locator("[data-rf-copy]").click()
+
+        expect(viewer.locator(".rf-dialog .ov-copied")).not_to_be_visible()
+        assert viewer.evaluate("navigator.clipboard.readText()") == "before"
+
+    def test_a_refused_clipboard_write_shows_the_failed_note(self, viewer):
+        viewer.evaluate(
+            "navigator.clipboard.writeText = () => Promise.reject(new Error('no'))"
+        )
+
+        viewer.locator("[data-rf-copy]").click()
+
+        expect(viewer.locator("[data-rf-error]")).to_be_visible()
+        expect(viewer.locator(".rf-dialog .ov-copied")).not_to_be_visible()
+
     def test_copy_address_puts_the_formats_address_on_the_clipboard(self, viewer):
         address = viewer.locator("[data-rf-address]").text_content()
 

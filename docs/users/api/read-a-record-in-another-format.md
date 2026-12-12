@@ -110,8 +110,8 @@ The page lists the record's permanent address as `cite-as` first in its `Link` h
 
 ```text
 Link: <https://portal.example.org/dh5RUmhtBDyHQzzJLaafbxn/>; rel="cite-as",
-  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=datacite>; rel="describedby"; type="application/vnd.datacite.datacite+json",
-  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=jsonld>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/"
+  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=jsonld>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/",
+  <https://portal.example.org/api/v1/datasets/dh5RUmhtBDyHQzzJLaafbxn/?format=datacite>; rel="describedby"; type="application/vnd.datacite.datacite+json"
 ```
 
-The `type` is the format's media type, which is the `Content-Type` of its address without the `charset`. The `profile` is there when the format has one. The same addresses are `<link rel="describedby">` elements in the page's head, without the `profile`, for a program that reads the HTML. A record without an API address has no entries for the formats the API gives, and keeps the citation formats.
+The `type` is the format's media type, which is the `Content-Type` of its address without the `charset`. The `profile` is there when the format has one. The same addresses are `<link rel="describedby">` elements in the page's head, with the `profile` where the format has one, for a program that reads the HTML. A record without an API address has no entries for the formats the API gives, and keeps the citation formats.

@@ -137,5 +137,3 @@ Searched on 2026-12-12 for every name the plan changes:
 - `tests/test_api/test_throttling.py`: the throttle a viewer's tabs count against.
 - `tests/test_core/test_dataset/test_plugins.py`, `tests/test_core/test_project/test_plugins.py`, `tests/test_core/test_project/test_transforms.py`: `json_ld`, `get_schema_org` and `to_json_ld`.
 - `tests/test_templates/`: any guard that lists the static files or the overview components.
-
-Each group's brief names the ones its tasks reach.

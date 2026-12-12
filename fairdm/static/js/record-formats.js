@@ -179,10 +179,13 @@
     });
 
     dialog.querySelector("[data-rf-copy]").addEventListener("click", function () {
-      var text = cache[current && current.key] || "";
+      var text = current && cache[current.key];
+      if (text === undefined) return;
       navigator.clipboard.writeText(text).then(function () {
         var status = dialog.querySelector(".ov-copied");
         if (status) { status.hidden = false; setTimeout(function () { status.hidden = true; }, 1600); }
+      }, function () {
+        showFailure();
       });
     });
 

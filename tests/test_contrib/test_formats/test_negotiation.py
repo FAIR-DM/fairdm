@@ -236,9 +236,11 @@ class TestTheLinkHeader:
             for address, parameters in links_of(response):
                 if parameters.get("rel") != "describedby":
                     continue
+                profile = parameters.get("profile")
                 if not any(
                     f'href="{address}"' in head
                     and f'type="{parameters["type"]}"' in head
+                    and (not profile or f'profile="{profile}"' in head)
                     for head in heads
                 ):
                     failures.append(f"{kind} {address}")
