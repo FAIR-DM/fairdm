@@ -66,7 +66,6 @@ CONTRIBUTOR_TYPES = frozenset(
 )
 #: DataCite's own value for a required property the record cannot give.
 UNAVAILABLE = "(:unav)"
-BOX_SIDES = ("west", "east", "south", "north")
 
 
 def leaf(xml, name, text=None, attrs=None):
@@ -289,7 +288,7 @@ class DataCite:
 
     @staticmethod
     def contributors(parts) -> list[dict]:
-        """Give the contributors beyond the creators, each with its role as DataCite types it.
+        """Give the contributors beyond the creators, with roles as DataCite types them.
 
         Args:
             parts: What the project transform made of the record.
@@ -411,10 +410,10 @@ class DataCite:
         return [
             {
                 "geoLocationBox": {
-                    f"{side}Bound{'Longitude' if side in ('west', 'east') else 'Latitude'}": (
-                        getattr(coverage, side)
-                    )
-                    for side in BOX_SIDES
+                    "westBoundLongitude": coverage.west,
+                    "eastBoundLongitude": coverage.east,
+                    "southBoundLatitude": coverage.south,
+                    "northBoundLatitude": coverage.north,
                 }
             }
         ]
@@ -462,7 +461,7 @@ class DataCite:
         xml.endElement(outer)
 
     def write_people(self, xml, outer, inner, people):
-        """Write creators or contributors, each with its names, identifiers and affiliations.
+        """Write creators or contributors with their names and identifiers.
 
         Args:
             xml: The XML generator to write to.

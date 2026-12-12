@@ -1,4 +1,4 @@
-"""DataCite JSON and XML: valid against DataCite's schemas, equal in value, from the citation."""
+"""DataCite JSON and XML: valid, equal in value and taken from the citation."""
 
 import json
 from pathlib import Path
@@ -39,7 +39,7 @@ from fairdm.factories import (
 from fairdm.factories.core import DatasetIdentifierFactory, ProjectIdentifierFactory
 from fairdm.utils.choices import Visibility
 
-SCHEMAS = Path(__file__).parent / "schemas"
+SCHEMAS = Path(__file__).parent.parent / "schemas"
 XS = "{http://www.w3.org/2001/XMLSchema}"
 NS = {"d": "http://datacite.org/schema/kernel-4"}
 CREATOR = f"{CONTRIBUTOR_ROLES}/creator"
@@ -80,7 +80,7 @@ def json_validator():
 
 @pytest.fixture(scope="module")
 def seeded(django_db_setup, django_db_blocker, tmp_path_factory):
-    """The development data behind the four overview pages, written once for the module."""
+    """Write the development data behind the four overview pages once per module."""
     with (
         override_settings(MEDIA_ROOT=str(tmp_path_factory.mktemp("media"))),
         django_db_blocker.unblock(),

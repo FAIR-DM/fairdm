@@ -8,4 +8,5 @@ Each registered type has a table schema that sets the columns of its import and 
 records-import
 records-export
 table-schema
+datacite
 ```
