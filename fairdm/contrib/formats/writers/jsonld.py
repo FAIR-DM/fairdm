@@ -94,8 +94,8 @@ class JsonLd:
     """Describe a project, dataset, sample or measurement as schema.org JSON-LD.
 
     The page head builds one with the page it is gathering, and the format builds one
-    through the page, so the two are the same by construction. Subclass it to change how a
-    kind is described, overriding ``dataset_data``, ``thing_data`` or ``describe``.
+    through the page, so the two are the same by construction. Subclass it to change how
+    a kind is described, overriding ``dataset_data``, ``thing_data`` or ``describe``.
 
     Attributes:
         overview: The record's overview plugin, set up for the request.

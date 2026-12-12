@@ -4,6 +4,8 @@ import json
 
 import pytest
 from django.core.cache.backends.locmem import LocMemCache
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils.text import slugify
 from rest_framework.test import APIClient
@@ -333,3 +335,31 @@ class TestThrottle:
         second = client.get(address, {"format": "datacite"})
 
         assert (first.status_code, second.status_code) == (200, 429)
+
+
+QUERY_KEYS = ("datacite", "datacite-xml", "jsonld")
+
+
+def queries_for(dataset, key):
+    client = APIClient()
+    with CaptureQueriesContext(connection) as captured:
+        response = client.get(dataset.get_api_url(), {"format": key})
+    assert response.status_code == 200
+    return len(captured)
+
+
+@pytest.mark.django_db
+class TestQueriesDoNotGrowWithRows:
+    @pytest.mark.parametrize("key", QUERY_KEYS)
+    def test_more_samples_and_measurements_cost_no_more_queries(self, key):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        sample = RockSampleFactory(dataset=dataset)
+        XRFMeasurementFactory(dataset=dataset, sample=sample)
+        queries_for(dataset, key)
+        few = queries_for(dataset, key)
+
+        for _ in range(8):
+            sample = RockSampleFactory(dataset=dataset)
+            XRFMeasurementFactory(dataset=dataset, sample=sample)
+
+        assert queries_for(dataset, key) == few

@@ -19,6 +19,7 @@ def viewer_tabs(record, request) -> list[dict]:
         ``download_url`` and ``filename``. A record with no API address gives none.
     """
     tabs = []
+    stem = file_stem(record.name, str(record.uuid))
     for metadata_format in formats.for_record(record):
         url = format_address(record, metadata_format)
         if not url:
@@ -42,7 +43,7 @@ def viewer_tabs(record, request) -> list[dict]:
                 "url": url,
                 "absolute_url": request.build_absolute_uri(url),
                 "download_url": format_address(record, metadata_format, download=True),
-                "filename": f"{file_stem(record.name, str(record.uuid))}.{metadata_format.extension}",
+                "filename": f"{stem}.{metadata_format.extension}",
             }
         )
     return tabs

@@ -30,8 +30,8 @@ INSTALLED_APPS = [
     # The location fields are indexed with GistIndex, which needs this app (postgres.E005).
     "django.contrib.postgres",
     "django_cleanup.apps.CleanupConfig",
-    # Ahead of a portal's apps so the shipped metadata formats register before any format
-    # a portal adds, and stay first in their family. It ships no templates or static files.
+    # Ahead of a portal's apps so the shipped metadata formats register before any
+    # format a portal adds and stay first in their family. It ships no templates.
     "fairdm.contrib.formats",
     # Ahead of FairDM's own apps so a portal's template or static file at the same path wins.
     *globals().get("FAIRDM_APPS", []),

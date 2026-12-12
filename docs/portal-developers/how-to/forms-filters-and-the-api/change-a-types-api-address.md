@@ -33,7 +33,7 @@ Each sample and measurement type is served at an address made from its plural na
 
 ## The result
 
-The root lists the type at its new address, and the two addresses `/api/v1/samples/leaf-samples/` and `/api/v1/samples/leaf-samples/{uuid}/` answer. The route names change with them: `reverse("api:samples-leaf-samples-list")` gives the list address. The old address answers `404`.
+The root lists the type at its new address, and the two addresses `/api/v1/samples/leaf-samples/` and `/api/v1/samples/leaf-samples/{uuid}/` answer. The route names change with them: `reverse("api:samples-leaf-samples-list")` gives the list address. The old address answers `404`. `fairdm.api.viewsets.model_to_slug(model)` gives the slug a model's routes use, and `get_api_route_name()` on a record gives the name of its detail route.
 
 The plural name also titles each operation of the type in the API documentation, written as the model gives it, such as `leaf samples: list`.
 
