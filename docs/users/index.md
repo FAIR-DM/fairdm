@@ -11,6 +11,7 @@ start with the tutorial.
 - [Home](home.md)
 - [How to set up your profile](set-up-your-profile.md)
 - [Collections](collections.md)
+- [How to read a record's metadata in another format](read-a-records-metadata-in-another-format.md)
 
 ## Your account
 
@@ -113,6 +114,7 @@ tutorial
 home
 set-up-your-profile
 collections
+read-a-records-metadata-in-another-format
 ```
 
 ```{toctree}

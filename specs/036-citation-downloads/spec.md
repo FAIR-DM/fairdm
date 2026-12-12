@@ -50,6 +50,8 @@ After this feature:
   script or a browser can open.
 - BibTeX and RIS cite the same work as the text: the same people, year, title, publisher and
   identifier, taken from the record.
+- The three formats are also the citation tabs of the record's Metadata viewer (specification
+  049), which reads them from the same addresses and shows the same text.
 
 **Specification 018 is amended** where this feature changes it. FR-014 says the citation is offered
 as text, BibTeX and RIS, to copy and, for BibTeX and RIS, to download. FR-016 no longer lists

@@ -399,8 +399,9 @@ member of its dataset's team, including the one recorded in a different dataset 
   breakpoint the two columns MUST stack with the content first.
 - **FR-002**: The header on every page MUST be a band in the record's colour carrying its badges,
   its name, the people behind it where the record names any (FR-025, FR-030), a line of key facts
-  where the record has any, its keywords and its actions, in the same arrangement. Each person named
-  there MUST link to their page. A record with an image MUST show it filling the header's trailing
+  where the record has any, its keywords and its actions, in the same arrangement. The actions of
+  every page include Metadata, which opens the viewer of the record's metadata formats
+  (specification 049). Each person named there MUST link to their page. A record with an image MUST show it filling the header's trailing
   side, and on a narrow screen as a banner above the header, and MUST open it at full size when it
   is selected. A record without an image MUST show its icon, with the sign-in pages' ruled grid on
   the header's trailing side only.
@@ -456,7 +457,8 @@ member of its dataset's team, including the one recorded in a different dataset 
 - **FR-014**: The citation panel MUST offer the record's citation as Text, BibTeX and RIS, with a way
   to copy the format on show and to download BibTeX and RIS as files, and say when the citation
   points at the page because the record has no DOI. The format the reader chose MUST be remembered
-  for their next visit. The header's Cite MUST lead to it.
+  for their next visit. The header's Cite MUST lead to it. The same three formats are also the
+  citation tabs of the Metadata viewer (specification 049).
 - **FR-015**: The descriptions panel MUST show each description the record has, the abstract first.
   With more than one, each MUST be reachable from a tab in the panel's heading. Long text MUST fold
   after a few lines with a way to read the rest. With none, it MUST show the record's first-run

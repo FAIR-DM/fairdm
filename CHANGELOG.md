@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The schema.org description in a sample's and a measurement's page head is there now.** Every record page carries one, where only projects, datasets, people and organizations had it. A sample's and a measurement's names its type and its dataset and carries no measured value.
 - **A dataset's published DataCite XML is the dataset's DataCite XML format, in schema 4.7.** The publisher is the name of the current site, where it was the portal's identity page name. The publication year is the year the dataset's citation gives, where it was the day the XML was written. A dataset with no DOI has its permalink as the identifier, with the type `URL`, where it had none. The `publishing/datacite44.xml` template and its `publishing/datacite/contributor.xml` partial are removed, so a portal that extended them has no template left to extend. See [Publication and DOIs](docs/users/explanation/publication-and-dois.md).
 - **A community manager's Requests to review page lists the newest profile claim and invitation answer first.** An organization a person can manage is found by a link, and its row shows its registry ID in place of its other names.
 - **The Community menu lists "Manage an organisation" after Team, for anyone signed in, and "Requests to review" after it.** The home page's Finish onboarding card asks for the ORCID iD before where the person works.
@@ -57,6 +58,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a table that leaves out `name` is led by the dataset only.
 
 ### Added
+
+- **Every record page offers its metadata in other formats.** A Metadata button in the header of a project, dataset, sample, measurement, person and organization page opens a viewer with a tab for each format the record has: JSON, JSON-LD, DataCite JSON, DataCite XML, and the citation as text, BibTeX and RIS. Each tab shows the text its own address serves, with its media type, a link to the format's specification, and Copy, Open and Download. A page address ending `#metadata-<key>` opens the viewer on that format, and `#cite` on the citation. A person and an organization have no DataCite XML or citation. See [How to read a record's metadata in another format](docs/users/read-a-records-metadata-in-another-format.md).
+- **A record's API address gives the record in any of its formats.** Add `?format=<key>` or send the format's media type in `Accept`, and the record's address answers with that format. The same address now exists for the samples and measurements of every registered type. A record's page redirects with `303 See Other` to the format's address when asked for one by `?format=` or `Accept`, and every page answers with a `Link` header naming the formats it has. See [How to read a record in another metadata format](docs/users/api/read-a-record-in-another-format.md).
+- **A portal adds a metadata format with `fairdm.contrib.formats.registry.formats.register`.** A `MetadataFormat` names the format's key, media type, family, the kinds of record that have it, a writer and, optionally, `spec_url`, the address of its specification. The format then appears in the viewer, on the record's API address and in the page's `Link` header. See [How to add a metadata format](docs/portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md).
 
 - **`S3_ENDPOINT_URL` points file storage at an S3-compatible provider other than AWS.** It sets
   `AWS_S3_ENDPOINT_URL`, so a hosted provider or a store such as SeaweedFS run beside the portal

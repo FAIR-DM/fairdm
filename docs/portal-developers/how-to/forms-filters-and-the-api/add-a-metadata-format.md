@@ -52,3 +52,4 @@ A dataset's API address gives the format when asked for it by key, as `?format=d
 | `kinds` | The kinds of record that have the format. |
 | `profile` | The profile the media type needs to be unambiguous. Empty by default. |
 | `writer` | Writes a record in the format, as `writer(record, request)`. Empty by default. |
+| `spec_url` | Where the format is published. The viewer offers it as an **About the format** link, and hides the link when it is empty. Empty by default. |
