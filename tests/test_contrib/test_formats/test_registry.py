@@ -4,7 +4,7 @@ import pytest
 from django.core.exceptions import ImproperlyConfigured
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.formats.registry import FormatList, MetadataFormat, kind_of
+from fairdm.contrib.formats.registry import FormatList, MetadataFormat, formats, kind_of
 from fairdm.factories import (
     DatasetFactory,
     OrganizationFactory,
@@ -93,6 +93,19 @@ class TestFormatList:
             formats.register(make_format("odd", family="binary"))
         with pytest.raises(ImproperlyConfigured):
             formats.register(make_format("odd", kinds=("sample", "galaxy")))
+
+
+class TestShippedFormats:
+    def test_a_kind_has_its_formats_in_the_shipped_order(self):
+        assert [f.key for f in formats.for_kind("dataset")] == [
+            "json",
+            "jsonld",
+            "datacite",
+            "datacite-xml",
+            "text",
+            "bibtex",
+            "ris",
+        ]
 
 
 @pytest.mark.django_db
