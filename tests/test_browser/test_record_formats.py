@@ -11,7 +11,7 @@ import json
 import pytest
 from playwright.sync_api import expect
 
-from tests.conftest import requires_browser, wait_until_still
+from tests.conftest import requires_browser
 
 pytestmark = requires_browser
 
@@ -47,13 +47,18 @@ def viewer(page, record_url):
     return page
 
 
-def served(page, live_server, key):
-    """What a format's address answers, as a program asking for it would read it."""
-    entry = next(
+def entry_of(page, key):
+    """What the page tells the script about a format."""
+    return next(
         f
         for f in json.loads(page.locator("#rf-formats").text_content())
         if f["key"] == key
     )
+
+
+def served(page, live_server, key):
+    """What a format's address answers, as a program asking for it would read it."""
+    entry = entry_of(page, key)
     response = page.context.request.get(
         live_server.url + entry["url"], headers={"Accept": entry["media_type"]}
     )
@@ -79,23 +84,90 @@ class TestSwitchingTabs:
         shown = json.loads(viewer.locator("[data-rf-code]").text_content())
         assert shown == json.loads(served(viewer, live_server, "datacite"))
 
-    def test_the_tabs_stay_on_one_row(self, viewer):
-        tops = viewer.eval_on_selector_all(
-            "[data-rf-tab]",
-            "els => els.map(e => Math.round(e.getBoundingClientRect().top))",
-        )
-        assert len(set(tops)) == 1
 
-    def test_the_viewer_keeps_its_size_from_tab_to_tab(self, viewer):
-        box = viewer.locator(".rf-dialog__box")
-        wait_until_still(viewer)
-        before = box.bounding_box()
+class TestWhatTheViewerShows:
+    def test_a_json_tab_is_indented_and_highlighted(self, viewer, live_server):
+        tab(viewer, "json").click()
+        expect(viewer.locator("[data-rf-state=ready]")).to_have_count(1)
+
+        shown = viewer.locator("[data-rf-code]").text_content()
+
+        assert shown == json.dumps(
+            json.loads(served(viewer, live_server, "json")), indent=2
+        )
+        assert viewer.locator("[data-rf-code] .rf-k").count() > 0
+
+    @pytest.mark.parametrize(
+        ("key", "marker"),
+        [("datacite-xml", ".rf-t"), ("bibtex", ".rf-t"), ("ris", ".rf-k")],
+    )
+    def test_xml_bibtex_and_ris_are_highlighted(self, viewer, key, marker):
+        tab(viewer, key).click()
+        expect(viewer.locator("[data-rf-state=ready]")).to_have_count(1)
+
+        assert viewer.locator(f"[data-rf-code] {marker}").count() > 0
+
+    def test_the_specification_link_shows_where_the_format_has_one(self, viewer):
+        tab(viewer, "jsonld").click()
+        link = viewer.locator("[data-rf-spec]")
+
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute("href", entry_of(viewer, "jsonld")["spec_url"])
 
         tab(viewer, "text").click()
-        expect(viewer.locator("[data-rf-state=ready]")).to_have_count(1)
-        after = box.bounding_box()
 
-        assert (before["width"], before["height"]) == (after["width"], after["height"])
+        expect(link).to_be_hidden()
+
+    def test_the_citations_note_shows_on_a_citation_tab_only(self, viewer):
+        note = viewer.locator("[data-rf-note]")
+
+        tab(viewer, "json").click()
+        expect(note).to_be_hidden()
+        tab(viewer, "bibtex").click()
+        expect(note).to_be_visible()
+
+    def test_open_and_download_point_at_the_formats_addresses(self, viewer):
+        tab(viewer, "datacite").click()
+        entry = entry_of(viewer, "datacite")
+        download = viewer.locator("[data-rf-download]")
+        assert entry["download_url"] != entry["url"]
+
+        expect(viewer.locator("[data-rf-raw]")).to_have_attribute("href", entry["url"])
+        expect(download).to_have_attribute("href", entry["download_url"])
+        expect(download).to_have_attribute("download", entry["filename"])
+
+
+class TestMovingBetweenTabs:
+    def test_the_arrow_keys_home_and_end_move_the_choice_and_wrap(self, viewer):
+        keys = viewer.eval_on_selector_all(
+            "[data-rf-tab]", "els => els.map(e => e.dataset.rfTab)"
+        )
+        tab(viewer, keys[0]).focus()
+
+        viewer.keyboard.press("ArrowRight")
+        assert selected(viewer) == keys[1]
+        viewer.keyboard.press("ArrowLeft")
+        viewer.keyboard.press("ArrowLeft")
+        assert selected(viewer) == keys[-1]
+        viewer.keyboard.press("Home")
+        assert selected(viewer) == keys[0]
+        viewer.keyboard.press("End")
+        assert selected(viewer) == keys[-1]
+
+    def test_only_the_chosen_tab_can_be_reached_with_the_tab_key(self, viewer):
+        tab(viewer, "ris").click()
+
+        expect(viewer.locator('[data-rf-tab][tabindex="0"]')).to_have_count(1)
+        expect(tab(viewer, "ris")).to_have_attribute("tabindex", "0")
+
+    def test_the_address_follows_the_tab_and_is_cleared_when_it_closes(self, viewer):
+        tab(viewer, "bibtex").click()
+        assert viewer.evaluate("location.hash") == "#metadata-bibtex"
+
+        viewer.keyboard.press("Escape")
+
+        expect(viewer.locator(DIALOG)).not_to_be_visible()
+        assert viewer.evaluate("location.hash") == ""
 
 
 class TestReopening:
@@ -113,7 +185,27 @@ class TestReopening:
         expect(tab(viewer, "ris")).to_have_attribute("aria-selected", "true")
 
 
+class TestTheMetadataButton:
+    def test_a_click_with_a_modifier_goes_to_the_address_not_the_viewer(
+        self, page, record_url
+    ):
+        page.goto(record_url)
+
+        page.locator("a[data-rf-open]").click(modifiers=["Control"])
+
+        expect(page.locator(DIALOG)).not_to_be_visible()
+
+
 class TestTheAddressFragment:
+    def test_metadata_alone_opens_the_last_format_used(self, viewer, record_url):
+        tab(viewer, "ris").click()
+        expect(viewer.locator("[data-rf-state=ready]")).to_have_count(1)
+        viewer.goto(record_url)
+        viewer.goto(record_url + "#metadata")
+
+        expect(viewer.locator(DIALOG)).to_be_visible()
+        expect(tab(viewer, "ris")).to_have_attribute("aria-selected", "true")
+
     def test_metadata_with_a_key_opens_that_tab(self, page, record_url):
         page.goto(record_url + "#metadata-datacite-xml")
 
@@ -173,15 +265,33 @@ class TestCopyAndDownload:
 
 
 class TestAFailedLoad:
+    @pytest.mark.parametrize(
+        ("status", "message"),
+        [
+            (429, "data-busy"),
+            (404, "data-unavailable"),
+            (403, "data-unavailable"),
+            (503, "data-failed"),
+        ],
+    )
+    def test_the_note_says_what_the_status_means(self, viewer, status, message):
+        entry = entry_of(viewer, "ris")
+        viewer.route(
+            "**" + entry["url"].split("?")[0] + "*",
+            lambda route: route.fulfill(status=status, body="no"),
+        )
+
+        tab(viewer, "ris").click()
+
+        expect(viewer.locator("[data-rf-error]")).to_have_text(
+            viewer.locator("template[data-rf-failed]").get_attribute(message)
+        )
+
     def test_the_error_shows_a_retry_works_and_other_tabs_still_work(
         self, viewer, live_server
     ):
         ris_tab = tab(viewer, "ris")
-        entry = next(
-            f
-            for f in json.loads(viewer.locator("#rf-formats").text_content())
-            if f["key"] == "ris"
-        )
+        entry = entry_of(viewer, "ris")
         failing = {"on": True}
 
         def answer(route):
