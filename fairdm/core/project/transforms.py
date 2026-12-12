@@ -56,9 +56,9 @@ class ProjectDataCiteTransform(BaseTransform):
         if contributors:
             data["contributors"] = contributors
 
-        if project.funding:
+        if funding := getattr(project, "funding", None):
             # A copy, so a caller mutating the result does not mutate `project.funding`.
-            data["fundingReferences"] = list(project.funding)
+            data["fundingReferences"] = list(funding)
 
         return data
 
