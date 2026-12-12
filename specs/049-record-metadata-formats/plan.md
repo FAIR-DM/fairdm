@@ -44,11 +44,11 @@ Read `CONSTITUTION.md` in full, including the quality bar.
 
 ### `fairdm/contrib/formats/` (new app)
 
-- `registry.py`: `MetadataFormat` (a frozen dataclass), `FormatRegistry` with `register`,
+- `registry.py`: `MetadataFormat` (a frozen dataclass), `FormatList` with `register`,
   `get(key)`, `by_media_type`, `for_record(record)` in family order, and `formats`, the one
-  registry. A duplicate key or media type raises `ImproperlyConfigured` naming both formats
+  list. A duplicate key or media type raises `ImproperlyConfigured` naming both formats
   (FR-029). A portal registers in its app's `ready()`. A format's `kinds` is a tuple of the six
-  kind names, and `kind_of(record)` gives the name of a record's kind.
+  kind names, and `kind_of(record)` gives the name of a record's kind (a six-kind key; no existing helper gives one).
 - `apps.py`: `FormatsConfig.ready()` registers the shipped formats.
 - `shipped.py`: the seven shipped entries (FR-001).
 - `writers/`: one module per family: `jsonld.py` (six kinds), `datacite.py` (the DataCite
@@ -60,8 +60,13 @@ Read `CONSTITUTION.md` in full, including the quality bar.
   dataset's builder, credited to their dataset's creators when their citation names nobody. A
   sample is `PhysicalObject` with its sample type as its resource type; a comment at that line
   says the type is checked again when IGSN is reworked. A measurement is `Dataset`.
-- `rendering.py`: `FormatRenderer`, a DRF renderer made per format from the registry, and
-  `FormatsViewSetMixin` that puts those renderers on every record viewset (`ProjectViewSet`,
+- `rendering.py`: `FormatRenderer`, a DRF renderer made per format from the registry (the three
+  citation formats too: it writes the text the citation address serves, labelled with FR-001's
+  media type, so `?format=bibtex` and its `Accept` answer at the API address; the `json` entry adds
+  no second renderer beside the API's own JSON renderer; the bare media type is matched and a
+  format's profile is carried separately), and
+  `FormatsViewSetMixin` that puts those renderers on every record viewset, for the retrieve action
+  only, so a list answers JSON alone (`ProjectViewSet`,
   `DatasetViewSet`, `PersonViewSet`, `OrganizationViewSet` and the generated sample and
   measurement viewsets), turns an unavailable format into a 406 naming the format and the kind,
   and sets `Content-Disposition` for `download=1`.
@@ -69,12 +74,24 @@ Read `CONSTITUTION.md` in full, including the quality bar.
   `?format=<key>` or an `Accept` naming a format's media type and not HTML gets a 303 to the
   format's address; every response varies on `Accept` and carries the `Link` header (FR-015 to
   FR-017).
+- **Where a writer gets its inputs.** A writer takes `(record, request)`. For a project, dataset,
+  sample or measurement it reads the citation and the schema.org data from the record's overview
+  plugin set up for the request, as `CitationFile.setup` does in `fairdm/core/plugins.py`, so the
+  page, the citation address and every format read one source. A person and an organization's
+  JSON-LD is `Contributor.to_public_schema_org`, which leaves the email out.
+- **Order of checks.** The page's redirect and `Link` header are decided in `get()` after the
+  permission check, so a stranger asking a private record's page with a format gets 404 and no
+  `Location`.
+- **Download name.** The same slug rule as `Citation.filename` for every kind.
+- **Citation media type.** `CitationFile` serves FR-001's media type for `text`, a change specification
+  036's amendment records; the `Link` entry's type equals the address's Content-Type.
 - `addresses.py`: `format_address(record, fmt, download=False)`: the API address with `?format=`,
   or the citation address beside the page.
 
 ### `fairdm/core/abstract.py` and the contributor base class
 
-`get_api_url` reverses the record's own address, including the typed routes
+`get_api_url` returns `None` for a record whose class has no API route (the page then omits the
+address, the formats' `Link` entries and the Metadata button), and otherwise reverses the record's own address, including the typed routes
 `samples-<plural name>-detail` and `measurements-<plural name>-detail`, and Person and
 Organization gain it (FR-010). The overview plugins' `api_url` context keys (`core/sample`,
 `core/measurement`, `core/project`, `core/dataset` plugins) read it, and the sheet's address
@@ -87,14 +104,14 @@ inherits it through `BaseViewSet`. No other change; the OpenAPI schema reads the
 
 ### Page: `fairdm/core/plugins.py` and the contributor overview plugin
 
-The overview plugin's view takes `FormatRedirectMixin`. The page's `json_ld` context is the
+`RecordOverviewPlugin` (project, dataset, sample, measurement) and the contributor `Overview` take `FormatRedirectMixin`. The page's `json_ld` context is the
 `jsonld` format of the record on all six kinds; `get_schema_org` on the dataset plugin and
 `ProjectSchemaOrgTransform` are called by the writer, so one function builds each kind's JSON-LD.
 
 ### Dataset publishing: `fairdm/contrib/import_export/utils.py`
 
 `build_metadata(dataset, request)` returns the `datacite-xml` format's text for the dataset, and
-`datacite44.xml` is removed with the 4.4 name. The schema version is 4.7. The year, publisher and
+`datacite44.xml` and its partial `datacite/contributor.xml` are removed, and the download view's `template_name` goes with them. The publisher changes source from the portal's identity name to the citation's site name; the changelog says so. The schema version is 4.7. The year, publisher and
 identifier follow the citation (FR-030, SC-005).
 
 ### Templates, script and styles (ported from the prototype)
@@ -122,6 +139,7 @@ identifier follow the citation (FR-030, SC-005).
   gets the page, `Vary`, `Link` header, head links, the head's JSON-LD on six kinds).
 - `test_registering.py`: a format added for datasets only is on the dataset's API, redirect, `Link`
   header and viewer data and nowhere on a project.
+- Each behaviour is checked in one sweep over the kinds and formats in the development data (SC-001, SC-006) plus one case per distinct branch; a shared mixin is tested once against the base. One 429 case covers the throttle.
 - Viewer: rendered-HTML assertions on the pages (the button on six kinds, its target, the dialog's
   tabs in family order for each kind, no DataCite XML or citation tab for a person), and a
   browser test of the script's behaviour where the repository's browser tests reach it. No test
@@ -151,7 +169,7 @@ identifier follow the citation (FR-030, SC-005).
 
 | Choice | Why |
 |---|---|
-| `xmlschema` dev dependency | DataCite's XML schema includes other files; `lxml` alone does not resolve the includes the way a conformance check needs |
+| `xmlschema` dev dependency | `lxml` is not installed and DataCite's XML schema includes other files; `xmlschema` reads them directly |
 | A new app `fairdm/contrib/formats/` | The list is read by the API, the page, publishing and the viewer, and belongs to none of them |
 | JSON checked against the 4.3 schema with a widened list | DataCite published no JSON schema after 4.3; decision D1 |
 
