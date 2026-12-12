@@ -17,6 +17,7 @@ from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Organization, Person
 from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins import Plugin
@@ -905,4 +906,4 @@ class TestCitationFile:
     def test_a_portal_plugin_without_the_view_gives_the_formats_no_address(self):
         person = PersonFactory(is_active=True)
 
-        assert _plugin_for(person).get_citation_address("bibtex") is None
+        assert format_address(person, formats.get("bibtex")) is None

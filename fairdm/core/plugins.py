@@ -419,21 +419,6 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
             ris_type=ris_type,
         )
 
-    def get_citation_address(self, key) -> str | None:
-        """Give the address of one format of the record's citation.
-
-        Args:
-            key: The format's key, one of ``FORMATS``.
-
-        Returns:
-            The address, or ``None`` when the portal's plugin does not mount
-            :class:`CitationFile`.
-        """
-        try:
-            return plugin_reverse(self.base_object, "overview-citation", format=key)
-        except NoReverseMatch:
-            return None
-
     def get_cited_details(self, citation, text) -> dict[str, Any]:
         """Give the key every record's citation adds to its text.
 
