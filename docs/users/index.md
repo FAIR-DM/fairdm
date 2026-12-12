@@ -100,6 +100,7 @@ Projects, datasets, samples and measurements share these screens.
 - [How to revoke an API token](api/revoke-an-api-token.md)
 - [How to read a dataset's samples with a script](api/read-a-datasets-samples-with-a-script.md)
 - [How to read only what changed](api/read-only-what-changed.md)
+- [How to read a record in another metadata format](api/read-a-record-in-another-format.md)
 - [How to create a record with the API](api/create-a-record-with-the-api.md)
 - [How to change a record with the API](api/change-a-record-with-the-api.md)
 - [How to delete a record with the API](api/delete-a-record-with-the-api.md)
@@ -226,6 +227,7 @@ api/get-an-api-token
 api/revoke-an-api-token
 api/read-a-datasets-samples-with-a-script
 api/read-only-what-changed
+api/read-a-record-in-another-format
 api/create-a-record-with-the-api
 api/change-a-record-with-the-api
 api/delete-a-record-with-the-api
