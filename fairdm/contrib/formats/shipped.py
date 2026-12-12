@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from fairdm.contrib.formats.registry import KINDS, MetadataFormat
 from fairdm.contrib.formats.writers import datacite, jsonld
+from fairdm.contrib.formats.writers.citation import CitationWriter
 
 WORKS = ("project", "dataset", "sample", "measurement")
 
@@ -57,4 +58,37 @@ JSONLD = MetadataFormat(
     writer=jsonld.write,
 )
 
-SHIPPED = (JSON, JSONLD, DATACITE, DATACITE_XML)
+TEXT = MetadataFormat(
+    key="text",
+    name=_("Citation"),
+    media_type="text/x-bibliography",
+    extension="txt",
+    summary=_("The record as a reference to put in a reading list or a paper."),
+    family="citation",
+    kinds=WORKS,
+    writer=CitationWriter("text"),
+)
+
+BIBTEX = MetadataFormat(
+    key="bibtex",
+    name="BibTeX",
+    media_type="application/x-bibtex",
+    extension="bib",
+    summary=_("The record as a BibTeX entry, for LaTeX and reference managers."),
+    family="citation",
+    kinds=WORKS,
+    writer=CitationWriter("bibtex"),
+)
+
+RIS = MetadataFormat(
+    key="ris",
+    name="RIS",
+    media_type="application/x-research-info-systems",
+    extension="ris",
+    summary=_("The record as an RIS reference, for reference managers."),
+    family="citation",
+    kinds=WORKS,
+    writer=CitationWriter("ris"),
+)
+
+SHIPPED = (JSON, JSONLD, DATACITE, DATACITE_XML, TEXT, BIBTEX, RIS)

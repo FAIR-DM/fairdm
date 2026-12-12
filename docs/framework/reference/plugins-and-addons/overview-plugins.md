@@ -83,7 +83,7 @@ reverse(
 
 | Format | `key` | Content type | Extension | Download offered |
 |---|---|---|---|---|
-| Text | `text` | `text/plain; charset=utf-8` | `txt` | No |
+| Text | `text` | `text/x-bibliography; charset=utf-8` | `txt` | No |
 | BibTeX | `bibtex` | `application/x-bibtex; charset=utf-8` | `bib` | Yes |
 | RIS | `ris` | `application/x-research-info-systems; charset=utf-8` | `ris` | Yes |
 

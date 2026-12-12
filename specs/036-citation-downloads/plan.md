@@ -93,7 +93,7 @@ The writers are methods of the value they write (constitution Article X):
   independent check instead.
 
 `FORMATS`, a module constant, describes the three formats in order: key (`text`, `bibtex`, `ris`),
-label (`Text` translated, `BibTeX`, `RIS`), content type (`text/plain`,
+label (`Text` translated, `BibTeX`, `RIS`), content type (`text/x-bibliography`,
 `application/x-bibtex`, `application/x-research-info-systems`, each with `; charset=utf-8`),
 extension (`txt`, `bib`, `ris`), and whether Download is offered (not for `text`).
 

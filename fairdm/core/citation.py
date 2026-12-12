@@ -47,7 +47,9 @@ class CitationFormat:
 
 
 FORMATS = (
-    CitationFormat("text", _("Text"), "text/plain; charset=utf-8", "txt", False),
+    CitationFormat(
+        "text", _("Text"), "text/x-bibliography; charset=utf-8", "txt", False
+    ),
     CitationFormat(
         "bibtex", "BibTeX", "application/x-bibtex; charset=utf-8", "bib", True
     ),
@@ -55,6 +57,24 @@ FORMATS = (
         "ris", "RIS", "application/x-research-info-systems; charset=utf-8", "ris", True
     ),
 )
+
+
+def file_stem(title, key):
+    """Name a file after a title, else the record's portal ID.
+
+    Args:
+        title: The record's title or name.
+        key: The record's portal ID, used when the title has no letters or digits.
+
+    Returns:
+        An ASCII slug of the title cut at 60 characters, a slug in the title's own script
+        when it has no Latin letters, or the key.
+    """
+    return (
+        slugify(title)[:60].strip("-")
+        or slugify(title, allow_unicode=True)[:60].strip("-")
+        or key
+    )
 
 
 def publication_types(csl_type):
@@ -274,9 +294,4 @@ class Citation:
             An ASCII slug of the title, a slug in the title's own script when it has no
             Latin letters, or the key, followed by the extension.
         """
-        stem = (
-            slugify(self.title)[:60].strip("-")
-            or slugify(self.title, allow_unicode=True)[:60].strip("-")
-            or self.key
-        )
-        return f"{stem}.{extension}"
+        return f"{file_stem(self.title, self.key)}.{extension}"
