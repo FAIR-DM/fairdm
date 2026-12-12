@@ -19,9 +19,12 @@ from fairdm.contrib.contributors.services.withholding import (
 )
 from fairdm.contrib.formats.registry import KINDS, formats
 from fairdm.contrib.formats.writers import jsonld
-from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
+from fairdm.core.dataset.models import DatasetDate
+from fairdm.core.vocabularies import ABSTRACT, CONTRIBUTOR_ROLES, DESCRIPTION_TYPES
 from fairdm.factories import (
     ContributionFactory,
+    DatasetDateFactory,
+    DatasetDescriptionFactory,
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
@@ -161,6 +164,103 @@ class TestSampleAndMeasurement:
         data = written(sample)
 
         assert "Quillfeather" in json.dumps(data.get("creator"))
+
+
+@pytest.fixture
+def full_dataset(db):
+    """A public dataset with an abstract, a keyword, dates, two creators and a curator."""
+    from controlled_vocabularies.models import Record
+
+    dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+    DatasetDescriptionFactory(related=dataset, type=ABSTRACT, value="About rocks.")
+    dataset.keywords.add(
+        Record.objects.filter(
+            scheme__uri=CONTRIBUTOR_ROLES, type=Record.Type.CONCEPT
+        ).first()
+    )
+    DatasetDateFactory(related=dataset, type=DatasetDate.START_TYPE, value="2020-01-01")
+    DatasetDateFactory(related=dataset, type=DatasetDate.END_TYPE, value="2020-02-01")
+    credited(dataset, last_name="Curie", first_name="Marie")
+    Contribution.add_to(OrganizationFactory(name="Survey"), dataset, roles=[CREATOR])
+    credited(dataset, f"{CONTRIBUTOR_ROLES}/data-curator", last_name="Noether")
+    return dataset
+
+
+@pytest.mark.django_db
+class TestADatasetThatHasEverything:
+    def test_it_is_free_to_access_licensed_and_described(self, full_dataset):
+        data = written(full_dataset)
+
+        assert data["isAccessibleForFree"] is True
+        assert data["license"] == (
+            full_dataset.license.canonical_url or full_dataset.license.name
+        )
+        assert data["description"] == "About rocks."
+        assert len(data["keywords"]) == 1
+
+    def test_its_creators_are_the_cited_people_and_organizations_only(
+        self, full_dataset
+    ):
+        data = written(full_dataset)
+
+        by_type = {c["@type"]: c for c in data["creator"]}
+        assert len(data["creator"]) == 2
+        assert by_type["Organization"]["name"] == "Survey"
+        assert (by_type["Person"]["givenName"], by_type["Person"]["familyName"]) == (
+            "Marie",
+            "Curie",
+        )
+        assert "Noether" not in json.dumps(data["creator"])
+
+    def test_its_collection_dates_are_one_range_open_at_a_missing_end(
+        self, full_dataset
+    ):
+        assert written(full_dataset)["temporalCoverage"] == "2020-01-01/2020-02-01"
+
+        full_dataset.dates.filter(type_id=DatasetDate.END_TYPE).delete()
+
+        assert written(full_dataset)["temporalCoverage"] == "2020-01-01/.."
+
+    def test_it_names_its_project_and_the_catalogue_that_holds_it(self, full_dataset):
+        data = written(full_dataset)
+
+        assert data["isPartOf"]["@type"] == "ResearchProject"
+        assert data["isPartOf"]["name"] == full_dataset.project.name
+        assert data["includedInDataCatalog"] == {
+            "@type": "DataCatalog",
+            "name": Site.objects.get_current().name,
+        }
+
+
+@pytest.mark.django_db
+class TestWhatASampleAndAProjectCarry:
+    def test_a_samples_other_note_is_its_description(self, every_kind):
+        from fairdm.factories import SampleDescriptionFactory
+
+        sample = every_kind["sample"]
+        assert "description" not in written(sample)
+        SampleDescriptionFactory(
+            related=sample, type=f"{DESCRIPTION_TYPES}/other", value="Found loose."
+        )
+
+        assert written(sample)["description"] == "Found loose."
+
+    def test_a_project_names_its_abstract_and_each_credited_contributor(
+        self, every_kind
+    ):
+        from fairdm.factories import ProjectDescriptionFactory
+
+        project = every_kind["project"]
+        ProjectDescriptionFactory(related=project, type=ABSTRACT, value="A study.")
+        Contribution.add_to(
+            OrganizationFactory(name="Survey"), project, roles=[CREATOR]
+        )
+
+        data = written(project)
+
+        assert data["description"] == "A study."
+        assert "Survey" in [c["name"] for c in data["contributor"]]
+        assert len(data["contributor"]) == 2
 
 
 @pytest.mark.django_db
