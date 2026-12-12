@@ -14,7 +14,7 @@ the overview pages (#668).
 
 **Input**: #673. A reader who wants to cite a project, dataset, sample or measurement can copy its
 citation as text, but a reference manager needs a file. Every record's citation is given as BibTeX
-and RIS as well, both to copy from the Cite panel and to download as a file. Each format is served
+and RIS as well, both to copy from the Metadata viewer and to download as a file. Each format is served
 at an address of its own, so a reference manager or a script can fetch it. The formats are built
 from the record itself, not from the citation text.
 
@@ -38,13 +38,12 @@ Anyone whose credit is switched off in the Reorder sheet of the Contributors tab
 (specification 022) is left out of the citation, in every format. A citation whose people are all
 switched off names the organizations, as a citation with no people does.
 
-Specification 018 lists exporting a citation among the capabilities that are not available yet
-(FR-016). The redesign of the pages (#672) moves the citation to a Cite panel at the head of the
-side column and drops that placeholder.
+The citation is read in the record's Metadata viewer (specification 049), which has no placeholder
+for exporting it.
 
 After this feature:
 
-- The Cite panel switches between Text, BibTeX and RIS. Copy copies the format on show, and
+- The Metadata viewer has a tab each for Text, BibTeX and RIS. Copy copies the format on show, and
   Download saves BibTeX or RIS as a file.
 - Each format of each record's citation has an address of its own, which a reference manager, a
   script or a browser can open.
@@ -60,9 +59,8 @@ as the pages now are.
 
 ## Boundary
 
-- **The redesigned pages and the Cite panel itself** (its place at the head of the side column, its
-  text citation and its Copy) are carried into `main` by #672. This feature adds the formats to that
-  panel.
+- **The redesigned pages and the text citation** are carried into `main` by #672. This feature adds
+  the formats to the Metadata viewer's citation tabs.
 - **How a record's citation is worded** is unchanged. Who is named, which year and what title stay
   as specification 018 sets them, and BibTeX and RIS follow them.
 - **Other citation styles** (APA, Chicago and the like, or a style switch for the text) are not part
@@ -91,7 +89,7 @@ was answered from it and from the issue, without putting it to him again. The lo
   the same way.
 - Q: A dataset with a data publication is cited as that publication. Is its BibTeX and RIS the
   publication's or the dataset's? → A: The publication's, so that all three formats cite the same
-  work, and the panel's note to cite the publication holds for each of them.
+  work, and the viewer's note to cite the publication holds for each of them.
 - Q: Which entry type does each kind of record take? → A: A dataset and a measurement are data in
   both formats. A project and a sample have no closer type in either format and take the general
   one. A dataset cited as its data publication takes the publication's own type.
@@ -99,7 +97,7 @@ was answered from it and from the issue, without putting it to him again. The lo
   same answer as for the page, so the address tells nobody that a private record exists.
 - Q: Is Download offered for the text? → A: No. Text is for pasting, and Download is offered for
   BibTeX and RIS only, as on the prototype.
-- Q: Does the panel remember the format a reader chose? → A: Yes. The prototype keeps it in the
+- Q: Does the viewer remember the format a reader chose? → A: Yes. The prototype keeps it in the
   browser, so a reader who works in BibTeX sees BibTeX on the next record they open.
 - Q: What does a format say for a record with no DOI or IGSN? → A: It gives the record's permalink as
   its address, as the text does, and no DOI.
@@ -108,27 +106,28 @@ was answered from it and from the issue, without putting it to him again. The lo
 
 ### User Story 1 - A reader takes a record's citation in the format their reference manager reads (Priority: P1)
 
-A reader on a project's, dataset's, sample's or measurement's page wants to cite it. In the Cite
-panel they switch from Text to BibTeX or RIS, then copy it or download it as a file and import it
+A reader on a project's, dataset's, sample's or measurement's page wants to cite it. In the Metadata
+viewer they switch from Text to BibTeX or RIS, then copy it or download it as a file and import it
 into their reference manager.
 
 **Why this priority**: this is the feature. A reference manager imports a file, not a sentence, so
-until the panel offers one a reader retypes the citation by hand.
+until the viewer offers one a reader retypes the citation by hand.
 
-**Independent Test**: on a page of each of the four kinds, switch the Cite panel to each format,
+**Independent Test**: on a page of each of the four kinds, open the Metadata viewer on each citation format,
 copy it and download it, then read each file with a BibTeX or RIS parser and compare what it gives
 back with the record.
 
 **Acceptance Scenarios**:
 
-1. **Given** the page of a project, dataset, sample or measurement, **When** a reader opens it,
-   **Then** the Cite panel offers the citation as Text, BibTeX and RIS, and shows the text.
-2. **Given** the Cite panel, **When** the reader chooses BibTeX or RIS, **Then** the panel shows the
-   citation in that format, and choosing Text shows the text again.
-3. **Given** the Cite panel showing any format, **When** the reader copies it, **Then** what they
+1. **Given** the page of a project, dataset, sample or measurement, **When** a reader opens its
+   Metadata viewer, **Then** the viewer offers the citation as Text, BibTeX and RIS. **Given** an
+   address that ends in `#cite`, **Then** the viewer opens on the text.
+2. **Given** the Metadata viewer, **When** the reader chooses BibTeX or RIS, **Then** the viewer shows
+   the citation in that format, and choosing Text shows the text again.
+3. **Given** the Metadata viewer showing any citation format, **When** the reader copies it, **Then** what they
    copied is the citation in that format, complete.
-4. **Given** the Cite panel showing BibTeX or RIS, **When** the reader downloads it, **Then** they
-   get a file in that format that a reference manager imports as one entry. **Given** the panel
+4. **Given** the Metadata viewer showing BibTeX or RIS, **When** the reader downloads it, **Then** they
+   get a file in that format that a reference manager imports as one entry. **Given** the viewer
    showing Text, **Then** no download is offered.
 5. **Given** a record, **When** its BibTeX or RIS is read back by a parser for that format, **Then**
    it gives the same people in the same order, year, title, publisher and DOI or address as the
@@ -143,9 +142,9 @@ back with the record.
    characters that BibTeX treats as markup, or letters outside English, **Then** the name reads
    back as it is written on the record.
 9. **Given** a reader who chose BibTeX or RIS on one record's page, **When** they open another
-   record's page in the same browser, **Then** the Cite panel shows that format.
+   record's page in the same browser, **Then** the Metadata viewer opens on that format.
 10. **Given** a portal's own sample or measurement type, **When** a reader opens a record of it,
-    **Then** its Cite panel offers all three formats, with no work by the portal's developer.
+    **Then** its Metadata viewer offers all three formats, with no work by the portal's developer.
 
 ---
 
@@ -154,8 +153,8 @@ back with the record.
 A reader, their reference manager or a script they wrote wants a record's citation without opening
 its page. They open the address of the format they need and get the citation in that format.
 
-**Why this priority**: the panel is how most readers will cite a record. An address of its own lets
-a tool fetch the citation for many records, and gives the panel's Download something to save.
+**Why this priority**: the viewer is how most readers will cite a record. An address of its own lets
+a tool fetch the citation for many records, and gives the viewer's Download something to save.
 
 **Independent Test**: for a record of each kind, open the address of its BibTeX and of its RIS
 without a browser, check what kind of file each answer says it is and parse it. Then open the
@@ -165,7 +164,7 @@ address of a private record as someone who may not see it, and of a record that 
 
 1. **Given** a record a visitor may open, **When** they open the address of its BibTeX or its RIS,
    **Then** the answer is the citation in that format, marked as that kind of file, and the same
-   citation the Cite panel shows.
+   citation the Metadata viewer shows.
 2. **Given** that answer, **When** a browser opens it, **Then** it saves it as a file named after
    the record, with the extension of its format.
 3. **Given** a private record, **When** someone who may not open its page opens the address of one
@@ -173,7 +172,7 @@ address of a private record as someone who may not see it, and of a record that 
    the page does, **Then** they get the citation.
 4. **Given** an address of a format for a record that does not exist, **When** anyone opens it,
    **Then** they get the portal's not-found answer.
-5. **Given** the Cite panel, **When** a reader downloads BibTeX or RIS, **Then** what they get is
+5. **Given** the Metadata viewer, **When** a reader downloads BibTeX or RIS, **Then** what they get is
    what the format's address answers.
 
 ---
@@ -195,12 +194,12 @@ address of a private record as someone who may not see it, and of a record that 
 
 ### Functional Requirements
 
-- **FR-001**: The Cite panel on the overview page of every project, dataset, sample and measurement
-  MUST offer the record's citation as Text, BibTeX and RIS, and show the text until the reader
+- **FR-001**: The Metadata viewer on the overview page of every project, dataset, sample and
+  measurement MUST offer the record's citation as Text, BibTeX and RIS, and show the text until the reader
   chooses another. (US1)
 - **FR-002**: Copy MUST copy the format on show, complete. Download MUST be offered for BibTeX and
   RIS and MUST NOT be offered for the text. (US1)
-- **FR-003**: The panel MUST remember in the reader's browser the format they last chose, and show
+- **FR-003**: The viewer MUST remember in the reader's browser the format they last chose, and show
   it on the next record they open. (US1)
 - **FR-004**: BibTeX and RIS MUST be built from the record. They MUST give the same people, left
   out where a credit is switched off for the citation, in the same order, year, title, publisher and DOI or address as the record's text citation, and MUST
@@ -222,7 +221,7 @@ address of a private record as someone who may not see it, and of a record that 
   (US2)
 - **FR-010**: A format's address MUST answer whoever may not open the record's page as the page
   does, and MUST answer an unknown record with not found. (US2)
-- **FR-011**: The panel's Download MUST give what the format's address answers. (US2)
+- **FR-011**: The viewer's Download MUST give what the format's address answers. (US2)
 - **FR-012**: Specification 018 MUST be rewritten where this feature changes it: FR-014 to offer the
   three formats, and FR-016 to no longer list exporting a citation. (US1)
 
@@ -238,7 +237,7 @@ address of a private record as someone who may not see it, and of a record that 
 ### Measurable Outcomes
 
 - **SC-001**: For every kind of record, and every sample and measurement type a portal registers,
-  the Cite panel offers the citation as Text, BibTeX and RIS.
+  the Metadata viewer offers the citation as Text, BibTeX and RIS.
 - **SC-002**: Every BibTeX and RIS file the portal gives is read by a standard parser for its format
   as one entry, with the same people, year, title, publisher and identifier as the record's text
   citation.
@@ -248,9 +247,8 @@ address of a private record as someone who may not see it, and of a record that 
 
 ## Assumptions
 
-- #672's first pull request, which carries the Cite panel into `main` with its text citation and
-  Copy, is merged before this feature is built. The issue records the dependency.
+- #672's first pull request, which carries the text citation into `main`, is merged before this feature is built. The issue records the dependency.
 - The permalink (specification 034) stays the address a citation gives for a record with no DOI or
   IGSN.
 - BibTeX and RIS are the two formats reference managers import most widely. Others, such as CSL
-  JSON or EndNote XML, can be added later as more formats in the same panel.
+  JSON or EndNote XML, can be added later as more formats in the same viewer.
