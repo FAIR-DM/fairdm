@@ -21,7 +21,8 @@ from fairdm.contrib.contributors.services.withholding import (
 )
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.datacite import DataCite
-from fairdm.core.dataset.models import Dataset
+from fairdm.core.citation import CitedName
+from fairdm.core.dataset.models import Dataset, DatasetDate
 from fairdm.core.dataset.plugins import Overview as DatasetOverview
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.measurement.plugins import Overview as MeasurementOverview
@@ -29,14 +30,18 @@ from fairdm.core.project.models import Project
 from fairdm.core.project.plugins import Overview as ProjectOverview
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
-from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
+from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES
 from fairdm.factories import (
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
 )
-from fairdm.factories.core import DatasetIdentifierFactory, ProjectIdentifierFactory
+from fairdm.factories.core import (
+    DatasetDateFactory,
+    DatasetIdentifierFactory,
+    ProjectIdentifierFactory,
+)
 from fairdm.utils.choices import Visibility
 
 SCHEMAS = Path(__file__).parent.parent / "schemas"
@@ -272,6 +277,7 @@ class TestCitation:
         assert data["identifiers"] == [
             {"identifier": "10.1234/example", "identifierType": "DOI"}
         ]
+        assert "alternateIdentifiers" not in data
 
     def test_with_no_doi_the_permalink_is_the_identifier_as_a_url(self):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC)
@@ -316,6 +322,54 @@ class TestWhatTheRecordCarries:
             (curator.name, "DataCurator")
         ]
         assert data["identifiers"][0]["identifier"] == "10.1234/example"
+
+    def test_a_datasets_dates_carry_datacites_types_and_one_collected_range(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        DatasetDateFactory(
+            related=dataset, type=f"{DATE_TYPES}/available", value="2024-05-01"
+        )
+        DatasetDateFactory(
+            related=dataset, type=DatasetDate.START_TYPE, value="2020-01-01"
+        )
+        DatasetDateFactory(
+            related=dataset, type=DatasetDate.END_TYPE, value="2020-02-01"
+        )
+
+        data = DataCite(dataset, a_request()).data
+
+        assert sorted((d["dateType"], d["date"]) for d in data["dates"]) == [
+            ("Available", "2024-05-01"),
+            ("Collected", "2020-01-01/2020-02-01"),
+        ]
+
+    def test_only_a_dataset_gives_its_file_format_and_a_version(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        project = ProjectFactory(funding=None, visibility=Visibility.PUBLIC)
+
+        by_dataset = DataCite(dataset, a_request()).data
+        by_project = DataCite(project, a_request()).data
+
+        assert by_dataset["formats"] == ["csv"]
+        assert by_dataset["version"] == "1.0"
+        assert "formats" not in by_project
+        assert "version" not in by_project
+
+    def test_a_datasets_recorded_version_is_given(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        dataset.version = "2.1"
+
+        assert DataCite(dataset, a_request()).data["version"] == "2.1"
+
+    def test_a_name_with_only_a_literal_is_a_creator_by_that_literal(self):
+        assert DataCite.named(CitedName(literal="Geological Survey")) == {
+            "name": "Geological Survey"
+        }
+        assert DataCite.named(CitedName(family="Curie", given="Marie")) == {
+            "name": "Curie, Marie",
+            "nameType": "Personal",
+            "givenName": "Marie",
+            "familyName": "Curie",
+        }
 
     def test_a_sample_is_a_physical_object_of_its_sample_type(self):
         sample = RockSampleFactory(dataset=DatasetFactory(visibility=Visibility.PUBLIC))
