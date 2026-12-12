@@ -60,7 +60,7 @@ The merged prototype renders all four pages for every seeded record. Against the
 | VII Dependencies | django-mvp-charts and pyecharts justified below. `deptry` green |
 | VIII i18n | The prototype's templates already translate. Tasks check the Python strings as they move |
 | X Cohesion | D3: shared behaviour on `RecordOverviewPlugin`, page logic on each page's `Overview` plugin, visibility on the QuerySets, pure formatting as module functions |
-| XI FAIR | schema.org JSON-LD on projects and datasets, identifiers linked to their resolvers |
+| XI FAIR | schema.org JSON-LD on every record page, identifiers linked to their resolvers |
 | XVII Demo | The demo's rock sample and XRF measurement extend their pages. Water, soil and ICP-MS stay generic (FR-050) |
 
 ## Design

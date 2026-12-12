@@ -2,7 +2,8 @@
 
 import pytest
 
-from fairdm.core.project.transforms import to_datacite, to_json_ld
+from fairdm.contrib.formats.writers.jsonld import project_data
+from fairdm.core.project.transforms import to_datacite
 from fairdm.core.vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -165,7 +166,7 @@ class TestToJsonLd:
 
         project = ProjectFactory(name="A Research Project", funding=None)
 
-        data = to_json_ld(project)
+        data = project_data(project)
 
         assert "@context" in data
         assert data["@type"] == "ResearchProject"
@@ -181,7 +182,7 @@ class TestToJsonLd:
             person, with_roles=[f"{CONTRIBUTOR_ROLES}/project-member"]
         )
 
-        data = to_json_ld(project)
+        data = project_data(project)
 
         assert data["contributor"]
         for representation in data["contributor"]:

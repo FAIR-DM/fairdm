@@ -9,10 +9,11 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import RedirectView
 
 from fairdm import plugins
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins.access import has_perm
 from fairdm.core.measurement.models import Measurement
-from fairdm.core.overview import safe_reverse, sentence_case
+from fairdm.core.overview import json_ld, safe_reverse, sentence_case
 from fairdm.core.plugins import CitationFile, TypedOverviewPlugin
 from fairdm.core.vocabularies import (
     CONTRIBUTOR_ROLES,
@@ -187,6 +188,7 @@ class Overview(TypedOverviewPlugin):
                 "details": self.get_details(project, status),
             }
         )
+        context["json_ld"] = json_ld(jsonld.describe(self, context))
         return context
 
     def get_status(self):

@@ -9,4 +9,5 @@ records-import
 records-export
 table-schema
 datacite
+jsonld
 ```

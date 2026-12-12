@@ -3,7 +3,7 @@
 from django.utils.translation import gettext_lazy as _
 
 from fairdm.contrib.formats.registry import KINDS, MetadataFormat
-from fairdm.contrib.formats.writers import datacite
+from fairdm.contrib.formats.writers import datacite, jsonld
 
 WORKS = ("project", "dataset", "sample", "measurement")
 
@@ -32,4 +32,29 @@ DATACITE_XML = MetadataFormat(
     writer=datacite.write_xml,
 )
 
-SHIPPED = (DATACITE, DATACITE_XML)
+JSON = MetadataFormat(
+    key="json",
+    name="JSON",
+    media_type="application/json",
+    extension="json",
+    summary=_("The record as the portal's API gives it."),
+    family="json",
+    kinds=KINDS,
+)
+
+JSONLD = MetadataFormat(
+    key="jsonld",
+    name="JSON-LD",
+    media_type="application/ld+json",
+    extension="jsonld",
+    summary=_(
+        "The record as schema.org describes it, the form search engines and "
+        "harvesters read from the page."
+    ),
+    family="json",
+    kinds=KINDS,
+    profile="https://schema.org/",
+    writer=jsonld.write,
+)
+
+SHIPPED = (JSON, JSONLD, DATACITE, DATACITE_XML)

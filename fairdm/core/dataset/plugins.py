@@ -11,7 +11,7 @@ from partial_dates import Precision
 
 from fairdm import plugins
 from fairdm.contrib.activity.lines import recent_activity
-from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.contrib.import_export.plugins import can_import, import_chooser
 from fairdm.contrib.plugins.access import has_perm
 from fairdm.contrib.plugins.mixins import (
@@ -190,7 +190,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         self.add_sample_map(page, self.get_map_samples())
         page["counts"]["publications"] = len(page["literature"]["items"])
         page["citation"] = self.get_citation_details(page)
-        page["json_ld"] = json_ld(self.get_schema_org(page))
+        page["json_ld"] = json_ld(jsonld.describe(self, page))
         if can_manage and not dataset.data_is_public:
             page["readiness"] = self.get_readiness(page)
         page.update(self.get_shared_context(page))
@@ -667,88 +667,6 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "from_reference": False,
             **self.get_cited_details(work, text),
         }
-
-    def get_schema_org(self, page):
-        """Describe the dataset as schema.org ``Dataset``, the shape harvesters read.
-
-        It names the variables measured and never their values. The variables are those of the
-        records the viewer may see, so a viewer who may not see the records gets none.
-
-        Args:
-            page: The page context gathered so far.
-
-        Returns:
-            The description, ready to be serialised into the page head.
-        """
-        dataset = self.base_object
-        url = self.request.build_absolute_uri(dataset.get_absolute_url())
-        abstract = next(
-            (d["value"] for d in page["descriptions"] if d["type"] == ABSTRACT), ""
-        )
-        data = OrderedDict(
-            [
-                ("@context", "https://schema.org/"),
-                ("@type", "Dataset"),
-                ("name", dataset.name),
-                ("url", url),
-                ("identifier", page["citation"]["link"] or url),
-                ("isAccessibleForFree", True),
-                ("dateModified", dataset.modified.date().isoformat()),
-            ]
-        )
-        if abstract:
-            data["description"] = abstract
-        if dataset.license_id:
-            data["license"] = dataset.license.canonical_url or dataset.license.name
-        keywords = [k.display_label() for k in dataset.keywords.all()]
-        if keywords:
-            data["keywords"] = keywords
-        creators = []
-        for entry in page["team"]["creators"]:
-            if not entry["cited"]:
-                continue
-            person = entry["contributor"]
-            if isinstance(person, Person):
-                creators.append(
-                    {
-                        "@type": "Person",
-                        "name": str(person),
-                        "givenName": person.first_name,
-                        "familyName": person.last_name,
-                    }
-                )
-            else:
-                creators.append({"@type": "Organization", "name": str(person)})
-        if creators:
-            data["creator"] = creators
-        start, end = (
-            as_date(page["dates"]["collection_start"]),
-            as_date(page["dates"]["collection_end"]),
-        )
-        if start:
-            data["temporalCoverage"] = (
-                f"{start.isoformat()}/{end.isoformat() if end else '..'}"
-            )
-        user = self.request.user
-        visible_types = self.get_record_types(
-            Sample.objects.filter(dataset=dataset).visible_to(user),
-            Measurement.objects.filter(dataset=dataset).visible_to(user),
-        )
-        variables = [label for t in visible_types for label in t["fields"]]
-        if variables:
-            data["variableMeasured"] = variables
-        if page["project_info"]:
-            data["isPartOf"] = {
-                "@type": "ResearchProject",
-                "name": dataset.project.name,
-                "url": self.request.build_absolute_uri(
-                    dataset.project.get_absolute_url()
-                ),
-            }
-        site = getattr(self.request, "site", None)
-        if site is not None:
-            data["includedInDataCatalog"] = {"@type": "DataCatalog", "name": site.name}
-        return data
 
     def get_readiness(self, page):
         """List what has to be in place before the dataset is published, and whether it is yet.

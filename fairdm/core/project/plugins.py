@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
 from fairdm.contrib.activity.lines import recent_activity
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins.access import has_perm
 from fairdm.contrib.plugins.mixins import (
@@ -39,7 +40,6 @@ from fairdm.views.permalink import get_permalink
 
 from ..dataset.views import DatasetListView
 from .models import Project, ProjectDescription
-from .transforms import to_json_ld
 
 
 def project_is_visible(request, obj):
@@ -141,7 +141,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "mix": self.get_type_mix(samples, measurements),
             "growth_chart": self.get_growth_chart(samples, measurements),
             "citation": self.get_citation_details(),
-            "json_ld": json_ld(to_json_ld(project)),
+            "json_ld": json_ld(jsonld.describe(self, {})),
             "api_url": project.get_api_url(),
             "urls": {
                 "datasets": safe_reverse("project:dataset-list", uuid=project.uuid),

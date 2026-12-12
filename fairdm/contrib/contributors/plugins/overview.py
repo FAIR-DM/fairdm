@@ -10,6 +10,7 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
+from fairdm.contrib.formats.writers import jsonld
 from fairdm.core.overview import json_ld, safe_reverse
 from fairdm.core.plugins import OverviewPlugin
 
@@ -113,7 +114,7 @@ class Overview(OverviewPlugin):
             "identifier_url": identifier.resolver_url if identifier else None,
             "links": contributor.get_links_display(),
             "languages": ", ".join(contributor.get_language_names()),
-            "json_ld": json_ld(contributor.to_public_schema_org()),
+            "json_ld": json_ld(jsonld.contributor_data(contributor)),
             "api_url": contributor.get_api_url(),
             "urls": {
                 "projects": safe_reverse(

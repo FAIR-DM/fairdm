@@ -1,8 +1,8 @@
 """Metadata export for the Project model.
 
-:class:`ProjectDataCiteTransform` maps a project to DataCite's JSON form and
-:class:`ProjectSchemaOrgTransform` to schema.org JSON-LD. The module-level
-:func:`to_datacite` and :func:`to_json_ld` wrap them for the administrative actions.
+:class:`ProjectDataCiteTransform` maps a project to DataCite's JSON form, and
+:func:`to_datacite` wraps it for the administrative actions. The schema.org JSON-LD is
+written by ``fairdm.contrib.formats.writers.jsonld``.
 """
 
 from fairdm.contrib.contributors.utils.transforms import BaseTransform
@@ -143,59 +143,6 @@ class ProjectDataCiteTransform(BaseTransform):
         return creators, contributors
 
 
-class ProjectSchemaOrgTransform(BaseTransform):
-    """Map a project to schema.org JSON-LD.
-
-    ``BaseTransform.export()`` is typed on ``Contributor``, and generalising it is out of scope
-    (#176), so this override narrows the parameter type instead.
-    """
-
-    def export(self, project) -> dict:
-        """Map a project to schema.org JSON-LD, carrying an explicit context.
-
-        The ``email`` key is dropped from each contributor here. The contributor transform is
-        shared with callers who need the address, so it is removed at the export boundary.
-
-        Args:
-            project: The project to export.
-
-        Returns:
-            The JSON-LD dictionary.
-        """
-        data = {
-            "@context": {"@vocab": "https://schema.org/"},
-            "@type": "ResearchProject",
-            "name": project.name,
-        }
-
-        # `.all()` reads the prefetch cache; `.filter()` would always query.
-        abstract = next(
-            (
-                description
-                for description in project.descriptions.all()
-                if description.type_id == ABSTRACT
-            ),
-            None,
-        )
-        if abstract:
-            data["description"] = abstract.value
-
-        contributors = []
-        for contribution in project.contributors.all():
-            if contribution.contributor is None:
-                continue
-            representation = {
-                key: value
-                for key, value in contribution.contributor.to_schema_org().items()
-                if key != "email"
-            }
-            contributors.append(representation)
-        if contributors:
-            data["contributor"] = contributors
-
-        return data
-
-
 def to_datacite(project) -> dict:
     """Map a project to DataCite's JSON metadata form.
 
@@ -206,15 +153,3 @@ def to_datacite(project) -> dict:
         The DataCite metadata dictionary.
     """
     return ProjectDataCiteTransform().export(project)
-
-
-def to_json_ld(project) -> dict:
-    """Map a project to schema.org JSON-LD.
-
-    Args:
-        project: The project to export.
-
-    Returns:
-        The JSON-LD dictionary.
-    """
-    return ProjectSchemaOrgTransform().export(project)

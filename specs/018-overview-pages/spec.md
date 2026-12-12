@@ -626,7 +626,9 @@ member of its dataset's team, including the one recorded in a different dataset 
 **Metadata in the page head, and language**
 
 - **FR-056**: The schema.org description in a page's head MUST carry nothing the viewer could not
-  read on the page itself.
+  read on the page itself. Every record page has one: a sample and a measurement are each a
+  schema.org `Thing` whose `additionalType` names its sample or measurement type and whose
+  `isPartOf` names its dataset, and neither carries a measured value.
 - **FR-057**: Every piece of text the pages show MUST be marked for translation, and dates and
   numbers MUST follow the active locale.
 

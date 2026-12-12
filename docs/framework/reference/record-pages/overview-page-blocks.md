@@ -71,7 +71,7 @@ A block that wraps other blocks (`overview.main`, `overview.side`, `overview.det
 | `citation` | `overview.cite`: `formats`, and optionally `note`, `note_url` and `note_link`. |
 | `details`, `identifiers`, `funding`, `can_manage`, `api_url` | `overview.details`. `funding` set to `None` leaves the Funding section out. |
 | `people`, `people_url`, `can_manage` | `overview.people`. |
-| `json_ld` | The page head. |
+| `json_ld` | The page head. A project, dataset, sample or measurement overview gets it from the [JSON-LD writer](../import-and-export/jsonld.md). |
 | `has_charts` | `overview.chart_library` and the chart scripts. |
 | `has_map` | `overview.map_library`. |
 | `activity` | `overview.activity`, on the project and dataset pages: `days` and `more_url`. |

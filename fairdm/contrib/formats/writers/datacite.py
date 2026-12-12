@@ -9,15 +9,10 @@ from django.utils.text import capfirst
 from django.utils.xmlutils import SimplerXMLGenerator
 
 from fairdm.contrib.formats.registry import kind_of
+from fairdm.contrib.formats.writers import overview_of
 from fairdm.contrib.import_export.utils import SPDX_IDENTIFIERS, datacite_dates
-from fairdm.contrib.plugins import registry
 from fairdm.core.citation import CitedName
-from fairdm.core.dataset.models import Dataset
-from fairdm.core.measurement.models import Measurement
-from fairdm.core.plugins import RecordOverviewPlugin
-from fairdm.core.project.models import Project
 from fairdm.core.project.transforms import ProjectDataCiteTransform
-from fairdm.core.sample.models import Sample
 from fairdm.views.permalink import get_permalink
 
 SCHEMA_VERSION = "http://datacite.org/schema/kernel-4"
@@ -30,12 +25,6 @@ RESOURCE_TYPES = {
     # reworked.
     "sample": "PhysicalObject",
     "measurement": "Dataset",
-}
-BASE_MODELS = {
-    "project": Project,
-    "dataset": Dataset,
-    "sample": Sample,
-    "measurement": Measurement,
 }
 #: The contributor types DataCite's schema allows; any other role is written as Other.
 CONTRIBUTOR_TYPES = frozenset(
@@ -104,20 +93,7 @@ class DataCite:
     @cached_property
     def overview(self):
         """The record's overview plugin, set up for the request."""
-        model = BASE_MODELS[self.kind]
-        plugin_class = next(
-            cls
-            for cls, options in registry.get_plugins_for_model(model)
-            if issubclass(cls, RecordOverviewPlugin)
-        )
-        plugin = plugin_class()
-        plugin.registered_model = model
-        lookup = registry.lookup_for(model)
-        plugin.setup(
-            self.request,
-            **{kwarg: getattr(self.record, field) for kwarg, field in lookup.items()},
-        )
-        return plugin
+        return overview_of(self.record, self.request)
 
     @cached_property
     def work(self):
