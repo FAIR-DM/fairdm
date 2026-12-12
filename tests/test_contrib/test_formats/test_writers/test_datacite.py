@@ -7,6 +7,7 @@ import pytest
 import xmlschema
 from defusedxml.ElementTree import fromstring
 from django.contrib.auth.models import AnonymousUser
+from django.contrib.gis.geos import Point
 from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.db import transaction
@@ -395,6 +396,159 @@ class TestWhatTheRecordCarries:
             "resourceTypeGeneral": "Dataset",
             "resourceType": str(type(measurement)._meta.verbose_name),
         }
+
+
+@pytest.mark.django_db
+class TestLocationAndDataset:
+    """A sample or measurement gives its own location and the dataset it is part of."""
+
+    @pytest.fixture
+    def dataset(self):
+        return DatasetFactory(visibility=Visibility.PUBLIC)
+
+    @staticmethod
+    def check_valid(writer, xml_schema, json_validator):
+        data = json.loads(writer.to_json())
+        xml = writer.to_xml()
+        assert [e.message for e in json_validator.iter_errors(data)] == []
+        assert [str(e.reason) for e in xml_schema.iter_errors(xml)] == []
+        return data, fromstring(xml)
+
+    def test_a_sample_with_a_location_gives_it_as_a_point_in_both_formats(
+        self, dataset, xml_schema, json_validator
+    ):
+        sample = RockSampleFactory(
+            dataset=dataset,
+            location=Point(10.5, 52.25, srid=4326),
+            location_uncertainty=30,
+        )
+
+        data, root = self.check_valid(
+            DataCite(sample, a_request()), xml_schema, json_validator
+        )
+
+        assert data["geoLocations"] == [
+            {"geoLocationPoint": {"pointLongitude": 10.5, "pointLatitude": 52.25}}
+        ]
+        point = root.find("d:geoLocations/d:geoLocation/d:geoLocationPoint", NS)
+        assert point.find("d:pointLongitude", NS).text == "10.5"
+        assert point.find("d:pointLatitude", NS).text == "52.25"
+
+    def test_a_sample_with_no_location_gives_none(
+        self, dataset, xml_schema, json_validator
+    ):
+        sample = RockSampleFactory(dataset=dataset, location=None)
+
+        data, root = self.check_valid(
+            DataCite(sample, a_request()), xml_schema, json_validator
+        )
+
+        assert "geoLocations" not in data
+        assert root.find("d:geoLocations", NS) is None
+
+    def test_a_measurement_gives_its_own_location(
+        self, dataset, xml_schema, json_validator
+    ):
+        measurement = XRFMeasurementFactory(
+            dataset=dataset,
+            sample=RockSampleFactory(dataset=dataset),
+            location=Point(-3.0, 40.0, srid=4326),
+        )
+
+        data, root = self.check_valid(
+            DataCite(measurement, a_request()), xml_schema, json_validator
+        )
+
+        assert data["geoLocations"] == [
+            {"geoLocationPoint": {"pointLongitude": -3.0, "pointLatitude": 40.0}}
+        ]
+        assert root.find("d:geoLocations/d:geoLocation/d:geoLocationPoint", NS)
+
+    def test_a_measurement_never_borrows_its_samples_location(self, dataset):
+        sample = RockSampleFactory(
+            dataset=dataset, location=Point(10.5, 52.25, srid=4326)
+        )
+        measurement = XRFMeasurementFactory(
+            dataset=dataset, sample=sample, location=None
+        )
+
+        assert "geoLocations" not in DataCite(measurement, a_request()).data
+
+    @pytest.mark.parametrize("kind", ["sample", "measurement"])
+    def test_a_record_is_part_of_its_dataset_by_the_datasets_permalink(
+        self, kind, dataset, xml_schema, json_validator
+    ):
+        record = self.record_of(kind, dataset)
+
+        data, root = self.check_valid(
+            DataCite(record, a_request()), xml_schema, json_validator
+        )
+
+        assert {
+            "relatedIdentifier": f"http://testserver/{dataset.uuid}/",
+            "relatedIdentifierType": "URL",
+            "relationType": "IsPartOf",
+        } in data["relatedIdentifiers"]
+        parts = [
+            (e.text, e.get("relatedIdentifierType"))
+            for e in root.findall("d:relatedIdentifiers/d:relatedIdentifier", NS)
+            if e.get("relationType") == "IsPartOf"
+        ]
+        assert parts == [(f"http://testserver/{dataset.uuid}/", "URL")]
+
+    @pytest.mark.parametrize("kind", ["sample", "measurement"])
+    def test_a_record_is_part_of_its_dataset_by_the_datasets_doi_when_it_has_one(
+        self, kind, dataset, xml_schema, json_validator
+    ):
+        DatasetIdentifierFactory(related=dataset, value="10.1234/example")
+        record = self.record_of(kind, dataset)
+
+        data = self.check_valid(
+            DataCite(record, a_request()), xml_schema, json_validator
+        )[0]
+
+        assert {
+            "relatedIdentifier": "10.1234/example",
+            "relatedIdentifierType": "DOI",
+            "relationType": "IsPartOf",
+        } in data["relatedIdentifiers"]
+
+    def test_a_dataset_is_part_of_nothing(self, dataset):
+        relations = DataCite(dataset, a_request()).data["relatedIdentifiers"]
+
+        assert [r["relationType"] for r in relations] == ["IsVariantFormOf"]
+
+    def test_contributor_types_follow_the_roles_and_other_has_no_type_of_its_own(
+        self, dataset, xml_schema, json_validator
+    ):
+        sample = RockSampleFactory(dataset=dataset)
+        collector = PersonFactory()
+        preparer = PersonFactory()
+        Contribution.add_to(
+            collector, sample, roles=[f"{CONTRIBUTOR_ROLES}/data-collector"]
+        )
+        Contribution.add_to(
+            preparer, sample, roles=[f"{CONTRIBUTOR_ROLES}/preparation"]
+        )
+
+        data, root = self.check_valid(
+            DataCite(sample, a_request()), xml_schema, json_validator
+        )
+
+        assert sorted(
+            (c["name"], c["contributorType"]) for c in data["contributors"]
+        ) == sorted([(collector.name, "DataCollector"), (preparer.name, "Other")])
+        assert sorted(
+            c.get("contributorType")
+            for c in root.findall("d:contributors/d:contributor", NS)
+        ) == ["DataCollector", "Other"]
+
+    @staticmethod
+    def record_of(kind, dataset):
+        sample = RockSampleFactory(dataset=dataset)
+        if kind == "sample":
+            return sample
+        return XRFMeasurementFactory(dataset=dataset, sample=sample)
 
 
 @pytest.mark.django_db

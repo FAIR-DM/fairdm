@@ -177,7 +177,7 @@ spatial_coverage(
 )
 ```
 
-A dataset's DataCite metadata carries its coverage for a visitor as one `geoLocationBox`, and none when nothing a visitor may see is located. See [Publication and DOIs](../../../users/explanation/publication-and-dois.md).
+A dataset's DataCite metadata carries its coverage for a visitor as one `geoLocationBox`, and none when nothing a visitor may see is located. A sample's or a measurement's own location is one `geoLocationPoint`, and a measurement with no location of its own gives none rather than its sample's. See [Publication and DOIs](../../../users/explanation/publication-and-dois.md).
 
 ## Model helpers
 
