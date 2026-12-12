@@ -188,7 +188,7 @@ class Overview(TypedOverviewPlugin):
                 "details": self.get_details(project, status),
             }
         )
-        context["json_ld"] = json_ld(jsonld.describe(self, context))
+        context["json_ld"] = json_ld(jsonld.JsonLd(self, context).describe())
         return context
 
     def get_status(self):

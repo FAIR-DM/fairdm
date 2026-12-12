@@ -190,7 +190,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         self.add_sample_map(page, self.get_map_samples())
         page["counts"]["publications"] = len(page["literature"]["items"])
         page["citation"] = self.get_citation_details(page)
-        page["json_ld"] = json_ld(jsonld.describe(self, page))
+        page["json_ld"] = json_ld(jsonld.JsonLd(self, page).describe())
         if can_manage and not dataset.data_is_public:
             page["readiness"] = self.get_readiness(page)
         page.update(self.get_shared_context(page))

@@ -16,22 +16,26 @@ The `jsonld` format is served as `application/ld+json` with the profile `https:/
 
 No kind carries an email address. A person whose name is withheld is described under the placeholder name. A dataset names its variables only to a viewer who may see its records and never gives a value, and a sample or measurement carries no result.
 
-## Functions
+## Functions and the `JsonLd` class
 
 `fairdm.contrib.formats.writers.overview_of(record, request)` gives a project's, dataset's, sample's or measurement's overview plugin set up for the request. The DataCite and JSON-LD writers both read the record's page through it.
-
 
 | Function | Returns |
 |---|---|
 | `write(record, request)` | The indented JSON text, the writer of the `jsonld` format |
-| `describe(overview, page)` | The dictionary for a project, dataset, sample or measurement, from its overview plugin and the page context gathered so far |
 | `project_data(project)` | The `ResearchProject` dictionary, which needs no request and is what the project admin's JSON export writes |
-| `dataset_data(overview, page)` | The `Dataset` dictionary |
-| `thing_data(overview, page, type_name)` | The `Thing` dictionary of a sample or measurement |
 | `contributor_data(contributor)` | The `Person` or `Organization` dictionary, with its context |
 | `creators_of(contributors)` | A `Person` or `Organization` for each contributor, named as the page names them |
-| `cited_by(overview, page)` | The contributors a sample's or measurement's citation names, in the citation's order |
-| `variables_of(overview)` | The labels of the fields of the records of the dataset the viewer may see |
+
+`JsonLd(overview, page)` describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one. Subclass it and override a method to change how a kind is described.
+
+| Method | Returns |
+|---|---|
+| `describe()` | The dictionary for the record's kind |
+| `dataset_data()` | The `Dataset` dictionary |
+| `thing_data(type_name)` | The `Thing` dictionary of a sample or measurement |
+| `cited_by()` | The contributors a sample's or measurement's citation names, in the citation's order |
+| `variables_of()` | The labels of the fields of the records of the dataset the viewer may see |
 
 ```python
 from fairdm.contrib.formats.writers import jsonld

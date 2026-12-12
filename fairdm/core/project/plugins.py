@@ -141,7 +141,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "mix": self.get_type_mix(samples, measurements),
             "growth_chart": self.get_growth_chart(samples, measurements),
             "citation": self.get_citation_details(),
-            "json_ld": json_ld(jsonld.describe(self, {})),
+            "json_ld": json_ld(jsonld.JsonLd(self, {}).describe()),
             "api_url": project.get_api_url(),
             "urls": {
                 "datasets": safe_reverse("project:dataset-list", uuid=project.uuid),

@@ -326,3 +326,21 @@ class TestPageHead:
         assert json.loads(script.string) == json.loads(
             jsonld.write(record, response.wsgi_request)
         )
+
+
+@pytest.mark.django_db
+class TestChangingTheDescription:
+    def test_a_subclass_changes_how_a_dataset_is_described(
+        self, every_kind, monkeypatch
+    ):
+        class Renamed(jsonld.JsonLd):
+            def dataset_data(self):
+                data = super().dataset_data()
+                data["name"] = "A portal's own name"
+                return data
+
+        before = written(every_kind["dataset"])["name"]
+        monkeypatch.setattr(jsonld, "JsonLd", Renamed)
+
+        assert written(every_kind["dataset"])["name"] == "A portal's own name"
+        assert before != "A portal's own name"
