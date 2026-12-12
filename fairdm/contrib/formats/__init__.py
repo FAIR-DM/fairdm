@@ -1,1 +1,1 @@
-"""Metadata formats: the one list of ways a record can be written for a reader or a program."""
+"""Metadata formats: the one list of ways to write a record for a reader or program."""

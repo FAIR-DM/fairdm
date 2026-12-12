@@ -39,8 +39,8 @@ class MetadataFormat:
         """Refuse a family or a kind the list does not know.
 
         Raises:
-            ImproperlyConfigured: When the family is not one of ``FAMILIES`` or a kind is
-                not one of ``KINDS``.
+            ImproperlyConfigured: When the family is not one of ``FAMILIES`` or a kind
+                is not one of ``KINDS``.
         """
         if self.family not in FAMILIES:
             raise ImproperlyConfigured(
@@ -103,8 +103,8 @@ class FormatList:
             The format, so a caller can keep it.
 
         Raises:
-            ImproperlyConfigured: When another format already has the same key or the same
-                media type. The message names both formats.
+            ImproperlyConfigured: When another format already has the same key or the
+                same media type. The message names both formats.
         """
         for known in self.by_key.values():
             if known.key == metadata_format.key:
