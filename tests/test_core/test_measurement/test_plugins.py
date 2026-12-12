@@ -636,7 +636,7 @@ def portal_name(db):
 
 @pytest.mark.django_db
 class TestOverviewCitationFormats:
-    """The measurement's citation as BibTeX and RIS, as the Metadata viewer offers it."""
+    """The measurement's citation as BibTeX and RIS, as the viewer offers it."""
 
     def credit(self, measurement):
         for first, last in (("Anna", "Keller"), ("Tomas", "Oliveira")):

@@ -82,8 +82,8 @@ class CitationFile(Plugin, View):
 
     The record's overview answers who may open it, and this view asks that overview, so
     a private record answers a stranger as its page does and an unknown record is not
-    found. The file is written by the citation format of the portal's format list, so it is
-    the citation the Metadata viewer shows.
+    found. The file is written in one of the citation formats of the portal's format
+    list, so it is the citation the Metadata viewer shows.
 
     A portal plugin that sets its own ``extra_views`` must list this class to keep the
     addresses.

@@ -71,7 +71,6 @@ class TestTheMetadataButton:
         assert soup.select_one("[data-rf-dialog]") is None
 
 
-
 @pytest.mark.django_db
 class TestTheViewer:
     def test_it_lists_each_format_of_the_kind_in_family_order_with_its_address(
