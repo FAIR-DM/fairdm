@@ -1969,5 +1969,6 @@ a.ov-row__title:hover { text-decoration: underline; }
   .rf-dialog { padding: 0; }
   .rf-dialog .modal-box.rf-dialog__box { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
   .rf-dialog__name { display: none; }
+  .rf-dialog .mvpl-footer { padding-bottom: 1.5rem; }
   .rf-code.ov-cite__text { font-size: 0.7rem; }
 }
