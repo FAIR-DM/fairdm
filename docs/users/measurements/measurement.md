@@ -25,7 +25,7 @@ The header is a band in the measurement's colour. A measurement with an image sh
     - **Dataset**: the measurement's dataset.
     - The first identifier that resolves, such as a DOI, labelled with its type.
 - Its keywords, as badges. These are keywords chosen from a controlled vocabulary. People who may change the measurement see **Edit** beside them, or **Add keywords** when there are none.
-- Buttons: **Cite**, which jumps to the Cite panel, **Share**, and for people who may change the measurement **Edit**, which opens [Edit details](edit-details.md).
+- Buttons: **Metadata**, which opens the measurement's metadata and its citation in other formats (see [How to read a record's metadata in another format](../read-a-records-metadata-in-another-format.md)), **Share**, and for people who may change the measurement **Edit**, which opens [Edit details](edit-details.md).
 
 **Share** opens a menu headed "Share this page" with Facebook, X / Twitter, Reddit, Pinterest, **Email** and **Copy link**. Every choice shares the measurement's permalink, and **Copy link** copies it.
 
@@ -69,15 +69,15 @@ When you may open the sample and it is in a different dataset from the measureme
 
 A panel with this heading lists the other measurements made on the same sample in a table, newest first, with a count beside the heading. The columns are **Measurement** (its name as a link), **Type**, **Dataset** ("This dataset" when it is the measurement's own) and **Added**. On a phone each row becomes a short entry, the name above the rest. The table lists the first twelve, and "and" followed by a count and "more" stands for the rest. When you may open the sample, **See all** and that count open the sample's **Measurements** tab, which lists every one. You see only measurements whose own dataset you may see. The panel is left out when there are none.
 
-## Cite
+## Citation
 
-A panel headed **Cite**, at the top of the side column, gives the citation as **Text**, **BibTeX** or **RIS**, chosen with the switch in the panel's heading. **Copy** copies the format on show, and for BibTeX and RIS a **Download** link saves it as a file named after the measurement. The panel keeps the format you chose for your next visit. The measurement is cited by the people credited with the Collection role, the year of its setup date (or the year it was added), its name, its type and the sample, and the DOI link or, with no DOI, the measurement's permalink.
+The **Citation**, **BibTeX** and **RIS** tabs of the Metadata window give the citation. The measurement is cited by the people credited with the Collection role, the year of its setup date (or the year it was added), its name, its type and the sample, and the DOI link or, with no DOI, the measurement's permalink.
 
-A measurement with no DOI reads "Most measurements are cited through their dataset. This citation points at this page." with a **Cite the dataset** link to the dataset's Cite panel.
+A measurement with no DOI reads "Most measurements are cited through their dataset. This citation points at this page." with a **Cite the dataset** link that opens the dataset's citation.
 
 ## Location
 
-A panel straight after **Cite** shows where the measurement was made.
+A panel at the top of the side column shows where the measurement was made.
 
 - A measurement with a location of its own gets a panel headed **Where it was measured**, with a map and the coordinates. People who may change the measurement see **Edit** on it, which opens [Edit details](edit-details.md).
 - A measurement with none shows its sample's location under **Where the sample was taken**, when you may open the sample and the sample has one.
@@ -96,7 +96,7 @@ A panel headed **Details** holds the measurement's facts in sections. A fact wit
 
 **Identifiers** follows. It lists each identifier the measurement carries with its type. A DOI that starts with `10.` links to doi.org. Below them are the measurement's **Local ID**, when it has one, its **Portal ID** and its **Permalink**. Each identifier, the portal ID and the permalink have a button that copies it. People who may change the measurement see **Edit**, which opens [Identifiers](../editing-a-record/identifiers.md).
 
-**For machines** has a **REST API** button that opens the measurement's address in the API. People who may delete the measurement see **Delete this measurement** as the last line, which opens [Delete](../editing-a-record/delete.md).
+People who may delete the measurement see **Delete this measurement** as the last line, which opens [Delete](../editing-a-record/delete.md).
 
 ## People
 

@@ -22,8 +22,10 @@ The header is a band in the project's colour. It shows:
 - the project's leaders, each linked to their page. These are the people credited as Project Leader, then those credited as Project Manager. The first four are named, and a link counts the rest.
 - a line of key facts: the owning **Organisation**, linked to its page, when **Runs** from its start to its end (or "ongoing"), and its DOI, linked to doi.org
 - the project's keywords
-- a **Cite** button, which jumps to the Cite panel
+- a **Metadata** button, which opens the project's metadata and its citation in other formats. See [How to read a record's metadata in another format](../read-a-records-metadata-in-another-format.md).
 - a **Share** menu, which shares the project's permalink
+
+The **Citation**, **BibTeX** and **RIS** tabs of the Metadata window give the citation. It is written as Creators (Year). Title. Publisher. Identifier. The year is the start year, or the year the project was added when it has no start date. The identifier is the DOI link, or the project's permalink. When there is no DOI, a note says the citation points at the page. Reference managers read the BibTeX and RIS files.
 
 A project with an image shows it filling the header's right-hand side, and on a phone as a banner above the header. Selecting the image opens it at full size. A project without an image shows the project icon on a ruled grid.
 
@@ -77,12 +79,10 @@ The narrow column holds these panels, from the top:
     - At least one dataset is public (opens the Dataset List tab)
     - Every public dataset has a licence (opens the Dataset List tab)
     - The project is public (opens Edit details)
-- **Cite**, the citation written as Creators (Year). Title. Publisher. Identifier. The year is the start year, or the year the project was added when it has no start date. The identifier is the DOI link, or the project's permalink. When there is no DOI, a note says the citation points at the page. A switch in the panel's heading sets the format to **Text**, **BibTeX** or **RIS**. **Copy** copies the format on show, and for BibTeX and RIS a **Download** link saves it as a file named after the project. The panel keeps the format you chose for your next visit. Reference managers read the BibTeX and RIS files.
 - **Details**, one panel of facts in sections. A fact with no value shows a dash.
     - The details: **Organisation**, the owner, linked to its page, which is left out when the project has no owner, then **Status**, **Licences**, each licence held by the public datasets with a count, or "No public datasets yet", with a note that counts public datasets that have no licence, then **Added** and **Last updated**, and **Timeline**: the start and end dates as recorded, or "ongoing" when there is no end. With both dates it adds a bar and a label such as "Year 2 of 4", "Not started yet" or "Finished". People who may change the project see **Edit** beside it, or **Add dates** when there are none, which opens [Key dates](../editing-a-record/key-dates.md).
     - **Identifiers**: the project's identifiers by type, with a DOI linked to doi.org, the **Portal ID** and the **Permalink**, the project's permanent link. Each has a button that copies it. People who may change the project see **Edit**, which opens [Identifiers](../editing-a-record/identifiers.md).
     - **Funding**: the awards recorded for the project with the funder, the award title and number. With none it says "No funding has been recorded." People who may change the project see a longer note. None of the editing screens changes funding.
-    - **For machines**, with a **REST API** button that opens the project in the API. See [API documentation](../api/api-docs.md).
     - People who may delete the project see **Delete this project** as the last line, which opens [Delete](../editing-a-record/delete.md).
     People who may change the project see **Edit** on the panel, which opens Edit details.
 - **People**, everyone credited on the project. The first six are named with their roles and the organization they are credited from, then up to ten more are shown as faces, each linked to their page, and a link counts the rest. **See all** opens the Contributors tab, and for people who may manage the project **Manage** does. With nobody credited it says "No one is credited yet."

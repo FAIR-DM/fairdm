@@ -38,14 +38,14 @@ The blocks are listed in page order. An indented block sits inside the block abo
 | `overview.byline` | Header: the people behind the record, from `header_people`, each linked to their page. The first four are named and the rest counted. |
 | `overview.facts` | Header: a line of key facts, each an `<li>` with a label and a value. Empty on the shared page. |
 | `overview.keywords` | Header: the record's keywords, with their Edit, or Add keywords when there are none and the viewer may add them. |
-| `overview.actions` | Header: the buttons. Cite, Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](../site-pages-and-appearance/components.md#c-overviewformats), fed by `record_formats`; a record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself. |
+| `overview.actions` | Header: the buttons. Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](../site-pages-and-appearance/components.md#c-overviewformats), fed by `record_formats`; a record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself. |
 | `overview.manage` | Inside the actions: the header's Edit, which opens the record's details. |
 | `overview.figures` | The foot of the header: the headline figures, drawn with [`c-overview.figure`](../site-pages-and-appearance/components.md#c-overviewfigure). Empty on the shared page. |
 | `overview.main` | The wide column. Empty on the shared page. |
 | `overview.side` | The side column, which holds the blocks below. |
 | `overview.readiness` | [`c-overview.readiness`](../site-pages-and-appearance/components.md#c-overviewreadiness), drawn when `readiness` is set. |
-| `overview.cite` | [`c-overview.cite`](../site-pages-and-appearance/components.md#c-overviewcite), fed by `citation`. |
-| `overview.details` | [`c-overview.sheet`](../site-pages-and-appearance/components.md#c-overviewsheet), fed by `details`, `edit`, `record_kind`, `identifiers`, `record.uuid`, `record.local_id`, the record's [permalink](permalinks.md) from the `permalink` tag, `funding`, `can_manage` and `api_url`. A block that replaces it without `{{ block.super }}` loses the Permalink row unless it calls the tag. |
+| `overview.cite` | Empty on the shared page, since the citation is in the Metadata viewer. A template that fills it draws what it writes. |
+| `overview.details` | [`c-overview.sheet`](../site-pages-and-appearance/components.md#c-overviewsheet), fed by `details`, `edit`, `record_kind`, `identifiers`, `record.uuid`, `record.local_id`, the record's [permalink](permalinks.md) from the `permalink` tag, `funding` and `can_manage`. A block that replaces it without `{{ block.super }}` loses the Permalink row unless it calls the tag. |
 | `overview.details_extra` | Inside the fact sheet: rows a record adds to the details, each written as `<div><dt>…</dt><dd>…</dd></div>`. |
 | `overview.timeline` | Key dates, where a record shows them in the side column. Empty on the shared page. |
 | `overview.people` | [`c-overview.people`](../site-pages-and-appearance/components.md#c-overviewpeople), fed by `people` and `people_url`, with Manage for the team. |
@@ -69,8 +69,9 @@ A block that wraps other blocks (`overview.main`, `overview.side`, `overview.det
 | `record_kind` | `overview.details`, which names it in the Delete line. |
 | `readiness` | `overview.readiness`. Its `title`, `summary` and `about` are set by the plugin. |
 | `record_formats` | `overview.actions`: one entry per format the record has, from `viewer_tabs()` (`fairdm.contrib.formats.viewer`), in family order. |
-| `citation` | `overview.cite` and the Metadata viewer: `formats`, and optionally `note`, `note_url` and `note_link`. |
-| `details`, `identifiers`, `funding`, `can_manage`, `api_url` | `overview.details`. `funding` set to `None` leaves the Funding section out. |
+| `citation` | The Metadata viewer: `text` and `work`, and optionally `note`, `note_url` and `note_link`. |
+| `api_url` | No block. The record's API address, or `None` when it has none, for a template to use. |
+| `details`, `identifiers`, `funding`, `can_manage` | `overview.details`. `funding` set to `None` leaves the Funding section out. |
 | `people`, `people_url`, `can_manage` | `overview.people`. |
 | `json_ld` | The page head. A project, dataset, sample or measurement overview gets it from the [JSON-LD writer](../import-and-export/jsonld.md). |
 | `has_charts` | `overview.chart_library` and the chart scripts. |

@@ -119,18 +119,6 @@ A measurement's result along the foot of the header, in the figures' place: the 
 
 Put it in the `overview.result` block of a measurement type's template.
 
-### `c-overview.cite`
-
-How to cite the record as Text, BibTeX or RIS. A switch in the panel's head picks the format, Copy copies the format on show, and Download saves BibTeX or RIS from the format's own address. The reader's last choice is remembered in their browser. The panel's element id is `cite`, which the Cite button in every page header jumps to. `data-card` is `citation`.
-
-| Attribute | Type | Default | Accepts |
-|---|---|---|---|
-| `formats` | list | | The ways to take the citation, as the overview plugin's `get_citation_formats()` returns them: one entry per format with its `key`, `label`, `value`, `url` and `download`. The first entry is shown when the page loads. |
-
-| Slot | Holds |
-|---|---|
-| default | A note under the citation, such as why it points at this page rather than a DOI. |
-
 ### `c-overview.formats`
 
 The Metadata button in a page header and the viewer it opens. The button is a link to the record's first format, so it works without the script; a plain click opens the viewer, which has one tab per format with a divider between the JSON, XML and citation families, the address the format is served from with a Copy button, the record in that format, and Copy, Open and Download. The address's `#metadata-<key>` fragment opens the viewer on that format. The viewer's element id is `rf-dialog`. The component draws nothing when `formats` is empty.
@@ -145,7 +133,7 @@ The Metadata button in a page header and the viewer it opens. The button is a li
 
 ### `c-overview.sheet`
 
-The record's facts in one panel: the details, the identifiers, the funding and how a machine reaches the record, each a section of label-and-value rows. A row with no value shows a dash. The team's Edit controls sit on the panel and on its Identifiers section, and Delete is its last line. `data-card` is `details`, and the Identifiers and Funding sections carry `identifiers` and `funding`.
+The record's facts in one panel: the details, the identifiers, and the funding, each a section of label-and-value rows. A row with no value shows a dash. The team's Edit controls sit on the panel and on its Identifiers section, and Delete is its last line. `data-card` is `details`, and the Identifiers and Funding sections carry `identifiers` and `funding`.
 
 | Attribute | Type | Default | Accepts |
 |---|---|---|---|
@@ -158,7 +146,6 @@ The record's facts in one panel: the details, the identifiers, the funding and h
 | `local_id` | string | | The team's own ID for the record. |
 | `funding` | list | | DataCite funding references with `funderName`, `funderIdentifier`, `awardTitle`, `awardNumber` and `awardURI`. A funder identifier or award address is linked only when it starts with `http`. `None` leaves the section out, and an empty list says none is recorded. |
 | `can_manage` | boolean | `False` | Whether the viewer is on the record's team. With no funding, the team is told why funding matters. |
-| `api_url` | string | | The record's REST API address. With none, no API link is drawn. |
 
 | Slot | Holds |
 |---|---|
