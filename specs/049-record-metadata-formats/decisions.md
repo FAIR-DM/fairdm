@@ -147,3 +147,10 @@ year is no longer the day of rendering but the year the citation gives.
 
 **ADR:** none — follows from FR-030 and the citation clarification
 
+
+## D8 The format list is the one definition of every metadata format
+
+The API, the page's redirect and links, the page head's schema.org description, dataset publishing
+and the viewer read one list, so a format added once is offered everywhere.
+
+**ADR:** docs/adr/0054-every-metadata-format-is-defined-once-in-the-format-list.md
