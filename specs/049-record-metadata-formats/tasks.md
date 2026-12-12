@@ -153,3 +153,35 @@ adds a public name writes its documentation in the same group.
   prototype's addresses, hidden otherwise with no `href="#"`.
 - [ ] T027 [US2] The `Link` header and the `<link rel="describedby">` elements give absolute
   addresses, and `cite-as` comes first in the header, as in the prototype.
+
+### Group 10
+
+- [ ] T028 [US3] Test and fix: a format a portal registers lands after the shipped formats of its
+  family, so the Metadata button's link without a script and the viewer's first-time tab are JSON.
+  The app that ships the formats is listed ahead of the portal's apps in the installed apps, and
+  a test registers a JSON-family format before the shipped ones and expects JSON first.
+- [ ] T029 [US2] Test and fix: a site with an empty name gives DataCite XML valid against the
+  schema: the publisher is DataCite's "unavailable" value when the citation's publisher is empty,
+  as the creators already are, and the test that pinned the empty publisher asserts it and
+  validates the XML.
+- [ ] T030 [US1] Test: a person who may open a private dataset, sample and measurement gets
+  every format of each from the API address (200) and from the page (303), in one sweep.
+- [ ] T031 [US2] Changelog and reference: a Changed entry names the removed project JSON-LD
+  functions and what replaces them, the citation text's new Content-Type and the address method
+  returning nothing for a record with no route, the data-model reference row says the same, and
+  the empty lines splitting the Added bullets go.
+- [ ] T032 [US2] The JSON-LD writer's functions that share the overview plugin and its page are
+  one class with `describe()` as its entry point; `contributor_data` and `project_data` stay as
+  they are.
+- [ ] T033 [US3] Test: the shipped formats of a dataset are in the order JSON, JSON-LD, DataCite
+  JSON, DataCite XML, Citation, BibTeX, RIS.
+- [ ] T034 [US2] Count the queries of a dataset's `?format=datacite` with a few hundred samples;
+  where the count grows with the rows, the writers read the citation and the team from the
+  plugin's own `get_citation_details` and `get_contributions` and not the whole page context, and
+  a test pins the count.
+- [ ] T035 [US1] Small fixes: copy with nothing loaded does nothing and says nothing; a rejected
+  clipboard write says so; the head's `<link rel="describedby">` carries the profile as FR-017
+  asks; the viewer's download name uses the API's rule; the import of a leading-underscore helper
+  across modules goes (the helper is renamed public where it is shared); the 406 message uses the
+  kind's translated name; the Link header example in the API page lists jsonld first; and the
+  added specification text is worded for a reader of the repository alone.
