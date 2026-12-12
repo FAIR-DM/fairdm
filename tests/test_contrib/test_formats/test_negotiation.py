@@ -102,6 +102,27 @@ class TestTheRedirect:
 
         assert response.status_code == 200
 
+    def test_a_format_refused_with_q_zero_gets_the_page(self, client, every_kind):
+        record = every_kind["dataset"]
+        accept = f"{formats.get('jsonld').media_type};q=0"
+
+        response = client.get(record.get_absolute_url(), HTTP_ACCEPT=accept)
+
+        assert response.status_code == 200
+
+    def test_a_format_with_no_address_gets_the_page(
+        self, client, every_kind, monkeypatch
+    ):
+        record = every_kind["dataset"]
+        monkeypatch.setattr(type(record), "get_api_url", lambda self: None)
+
+        by_key = client.get(record.get_absolute_url(), {"format": "jsonld"})
+        by_accept = client.get(
+            record.get_absolute_url(), HTTP_ACCEPT=formats.get("jsonld").media_type
+        )
+
+        assert by_key.status_code == by_accept.status_code == 200
+
     def test_anything_at_all_gets_the_page(self, client, every_kind):
         response = client.get(
             every_kind["dataset"].get_absolute_url(), HTTP_ACCEPT="*/*"
@@ -148,7 +169,8 @@ class TestTheRedirect:
             client.get(page, HTTP_ACCEPT="application/ld+json"),
         ]
 
-        assert all("Accept" in r["Vary"] for r in answers)
+        varied = [{name.strip() for name in r["Vary"].split(",")} for r in answers]
+        assert all("Accept" in names for names in varied)
 
 
 @pytest.mark.django_db
