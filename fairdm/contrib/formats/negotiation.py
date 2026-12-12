@@ -76,8 +76,8 @@ class FormatRedirectMixin:
             available: The formats the record has.
 
         Returns:
-            The most preferred format named, or ``None`` when the header names HTML, names
-            no format or is absent.
+            The most preferred format named, or ``None`` when the header names HTML,
+            names no format or is absent.
         """
         names = [
             f"{t.main_type}/{t.sub_type}"
