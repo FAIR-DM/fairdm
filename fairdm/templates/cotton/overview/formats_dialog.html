@@ -28,7 +28,7 @@
 
       <div class="rf-view" data-rf-state="loading">
         <c-loading spinner size="sm" class="rf-view__loading" />
-        <c-alert variant="warning" icon="warning" soft class="rf-view__error">
+        <c-alert variant="warning" icon="warning" role="status" soft class="rf-view__error">
           <span data-rf-error>{% translate "This format could not be loaded." %}</span>
           <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
         </c-alert>
