@@ -13,7 +13,7 @@ def viewer_tabs(record, request) -> list[dict]:
 
     Returns:
         One dict per format the record has an address for: ``key``, ``name``,
-        ``summary``, ``family``, ``media_type``, ``profile``, ``language`` (how the
+        ``summary``, ``family``, ``media_type``, ``profile``, ``spec_url``, ``language`` (how the
         viewer highlights the text), ``url`` (relative), ``absolute_url``,
         ``download_url`` and ``filename``. A record with no API address gives none.
     """
@@ -36,6 +36,7 @@ def viewer_tabs(record, request) -> list[dict]:
                 "family": metadata_format.family,
                 "media_type": metadata_format.media_type,
                 "profile": metadata_format.profile,
+                "spec_url": metadata_format.spec_url,
                 "language": language,
                 "url": url,
                 "absolute_url": request.build_absolute_uri(url),

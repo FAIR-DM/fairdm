@@ -23,6 +23,8 @@ class MetadataFormat:
         kinds: The kinds of record that have the format, from ``KINDS``.
         profile: The profile the media type needs to be unambiguous, or empty.
         writer: Writes a record in this format, as ``writer(record, request)``.
+        spec_url: Where the format is published and documented, or empty. The
+            viewer offers it as a link beside the format's description.
     """
 
     key: str
@@ -34,6 +36,7 @@ class MetadataFormat:
     kinds: tuple[str, ...]
     profile: str = ""
     writer: Callable | None = None
+    spec_url: str = ""
 
     def __post_init__(self):
         """Refuse a family or a kind the list does not know.

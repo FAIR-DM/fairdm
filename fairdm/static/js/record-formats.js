@@ -58,7 +58,30 @@
     var code = dialog.querySelector("[data-rf-code]");
     var current = null;
 
-    function setState(state) { view.dataset.rfState = state; }
+    var failed = dialog.querySelector("template[data-rf-failed]");
+
+    function setState(state) {
+      view.dataset.rfState = state;
+      if (state !== "error") {
+        var stale = view.querySelector(".rf-view__error");
+        if (stale) stale.remove();
+      }
+    }
+
+    // The failed-load note is cloned from the template when a load fails, so the page holds
+    // no alert until then.
+    function showFailure(status) {
+      var note = failed.content.cloneNode(true);
+      var text = failed.dataset.failed;
+      if (status === 429) text = failed.dataset.busy;
+      else if (status === 404 || status === 403) text = failed.dataset.unavailable;
+      note.querySelector("[data-rf-error]").textContent = text;
+      note.querySelector("[data-rf-retry]").addEventListener("click", function () {
+        if (current) { delete cache[current.key]; show(current.key); }
+      });
+      view.insertBefore(note, view.querySelector(".rf-code"));
+      setState("error");
+    }
 
     function load(format) {
       if (cache[format.key] !== undefined) return Promise.resolve(cache[format.key]);
@@ -95,6 +118,9 @@
       dialog.querySelector("[data-rf-summary]").textContent = format.summary;
       var note = dialog.querySelector("[data-rf-note]");
       if (note) note.hidden = format.family !== "citation";
+      var spec = dialog.querySelector("[data-rf-spec]");
+      spec.hidden = !format.spec_url;
+      if (format.spec_url) spec.href = format.spec_url;
       dialog.querySelector("[data-rf-address]").textContent = format.absolute_url;
       dialog.querySelector("[data-rf-type]").textContent = format.media_type;
       var raw = dialog.querySelector("[data-rf-raw]");
@@ -116,13 +142,7 @@
         setState("ready");
       }, function (error) {
         if (current !== format) return;
-        var message = dialog.querySelector("[data-rf-error]");
-        message.textContent = error.status === 429
-          ? message.dataset.busy || "Too many requests just now. Try again in a minute."
-          : (error.status === 404 || error.status === 403)
-            ? "This format is not available to you."
-            : "This format could not be loaded.";
-        setState("error");
+        showFailure(error.status);
       });
     }
 
@@ -158,12 +178,7 @@
       open(opener.dataset.rfOpen);
     });
 
-    dialog.querySelector("[data-rf-retry]").addEventListener("click", function () {
-      if (current) { delete cache[current.key]; show(current.key); }
-    });
-
     dialog.querySelector("[data-rf-copy]").addEventListener("click", function () {
-      var button = this;
       var text = cache[current && current.key] || "";
       navigator.clipboard.writeText(text).then(function () {
         var status = dialog.querySelector(".ov-copied");

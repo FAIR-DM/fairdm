@@ -118,3 +118,37 @@ class TestTheViewer:
         assert "extra" not in [
             t["key"] for t in tabs_of(page_of(every_kind["project"]))
         ]
+
+
+@pytest.mark.django_db
+class TestTheViewersSpecificationLink:
+    def test_each_tab_carries_its_formats_specification_address(self, every_kind):
+        tabs = tabs_of(page_of(every_kind["dataset"]))
+        assert {t["key"]: t["spec_url"] for t in tabs} == {
+            t["key"]: formats.get(t["key"]).spec_url for t in tabs
+        }
+
+    def test_every_shipped_format_but_the_citation_has_one(self):
+        missing = [
+            f.key for f in formats.by_key.values() if f.key != "text" and not f.spec_url
+        ]
+        assert missing == []
+
+    def test_the_link_is_hidden_until_a_format_has_an_address(self, every_kind):
+        link = page_of(every_kind["dataset"]).select_one("a[data-rf-spec]")
+        assert link is not None and link.has_attr("hidden")
+
+
+@pytest.mark.django_db
+class TestTheViewersFailedLoadNote:
+    def test_no_alert_is_in_the_page_until_a_load_fails(self, every_kind):
+        dialog = page_of(every_kind["dataset"]).select_one("[data-rf-dialog]")
+        template = dialog.find("template", attrs={"data-rf-failed": True})
+        assert template is not None
+        assert template.select_one("[data-rf-retry]") is not None
+        outside = [
+            el
+            for el in dialog.select(".alert")
+            if template not in el.find_parents("template")
+        ]
+        assert outside == []

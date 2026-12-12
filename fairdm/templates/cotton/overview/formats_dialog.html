@@ -17,6 +17,7 @@
     <div id="rf-panel" role="tabpanel" class="rf-panel">
       <p class="ov-note">
         <span data-rf-summary></span>
+        <a href="#" data-rf-spec class="ov-link" target="_blank" rel="noopener" hidden>{% translate "About the format" %}</a>
         <c-badge size="sm" data-rf-type />
         {% if note %}<span data-rf-note hidden><br />{{ note }}{% if note_url %} <a href="{{ note_url }}" class="ov-link">{{ note_link }}</a>{% endif %}</span>{% endif %}
       </p>
@@ -28,11 +29,12 @@
 
       <div class="rf-view" data-rf-state="loading">
         <c-loading spinner size="sm" class="rf-view__loading" />
-        <div class="rf-view__error ov-note" role="status">
-          <c-icon name="warning" aria-hidden="true" only />
-          <span data-rf-error>{% translate "This format could not be loaded." %}</span>
-          <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
-        </div>
+        <template data-rf-failed data-busy="{% translate 'Too many requests just now. Try again in a minute.' %}" data-unavailable="{% translate 'This format is not available to you.' %}" data-failed="{% translate 'This format could not be loaded.' %}">
+          <c-alert variant="warning" icon="warning" soft class="rf-view__error">
+            <span data-rf-error></span>
+            <c-button size="xs" text="{% translate 'Try again' %}" data-rf-retry />
+          </c-alert>
+        </template>
         <pre class="ov-cite__text rf-code" tabindex="0" aria-label="{% translate 'The record in this format' %}"><code data-rf-code></code></pre>
       </div>
     </div>

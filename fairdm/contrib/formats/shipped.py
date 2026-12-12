@@ -20,6 +20,7 @@ DATACITE = MetadataFormat(
     family="json",
     kinds=KINDS,
     writer=datacite.write_json,
+    spec_url="https://datacite-metadata-schema.readthedocs.io/en/4.7/",
 )
 
 DATACITE_XML = MetadataFormat(
@@ -31,6 +32,7 @@ DATACITE_XML = MetadataFormat(
     family="xml",
     kinds=WORKS,
     writer=datacite.write_xml,
+    spec_url="https://datacite-metadata-schema.readthedocs.io/en/4.7/",
 )
 
 JSON = MetadataFormat(
@@ -41,6 +43,7 @@ JSON = MetadataFormat(
     summary=_("The record as the portal's API gives it."),
     family="json",
     kinds=KINDS,
+    spec_url="https://www.rfc-editor.org/rfc/rfc8259",
 )
 
 JSONLD = MetadataFormat(
@@ -56,6 +59,7 @@ JSONLD = MetadataFormat(
     kinds=KINDS,
     profile="https://schema.org/",
     writer=jsonld.write,
+    spec_url="https://www.w3.org/TR/json-ld11/",
 )
 
 TEXT = MetadataFormat(
@@ -78,6 +82,7 @@ BIBTEX = MetadataFormat(
     family="citation",
     kinds=WORKS,
     writer=CitationWriter("bibtex"),
+    spec_url="https://www.bibtex.org/Format/",
 )
 
 RIS = MetadataFormat(
@@ -89,6 +94,7 @@ RIS = MetadataFormat(
     family="citation",
     kinds=WORKS,
     writer=CitationWriter("ris"),
+    spec_url="https://en.wikipedia.org/wiki/RIS_(file_format)",
 )
 
 SHIPPED = (JSON, JSONLD, DATACITE, DATACITE_XML, TEXT, BIBTEX, RIS)
