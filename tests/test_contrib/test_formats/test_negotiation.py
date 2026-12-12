@@ -8,13 +8,16 @@ from django.test import Client
 from django.urls import reverse
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
+from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats, kind_of
 from fairdm.factories import (
+    ContributionFactory,
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
+    UserFactory,
 )
 from fairdm.utils.choices import Visibility
 from fairdm.views.permalink import get_permalink
@@ -280,4 +283,34 @@ class TestAPrivateRecord:
             ):
                 if response.status_code != 404 or "Location" in response:
                     failures.append(f"{kind} {how}: {response.status_code}")
+        assert not failures, failures
+
+
+@pytest.mark.django_db
+class TestAPrivateRecordsOwner:
+    def test_a_person_on_the_team_is_redirected_for_every_format(self, client):
+        user = UserFactory()
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
+        sample = RockSampleFactory(dataset=dataset)
+        records = {
+            "project": ProjectFactory(visibility=Visibility.PRIVATE),
+            "dataset": dataset,
+            "sample": sample,
+            "measurement": XRFMeasurementFactory(dataset=dataset, sample=sample),
+        }
+        for record in (records["project"], dataset):
+            ContributionFactory(
+                content_object=record, contributor=user, level=ContributionLevel.VIEW
+            )
+        client.force_login(user)
+        failures = []
+        for kind, key in pairs(records):
+            record = records[kind]
+            page = reverse(f"{kind_of(record)}:overview", kwargs={"uuid": record.uuid})
+            for how, response in (
+                ("key", client.get(page, {"format": key})),
+                ("accept", client.get(page, HTTP_ACCEPT=formats.get(key).media_type)),
+            ):
+                if response.status_code != 303:
+                    failures.append(f"{kind} {key} by {how}: {response.status_code}")
         assert not failures, failures

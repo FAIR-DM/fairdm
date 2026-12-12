@@ -10,13 +10,16 @@ from rest_framework.test import APIClient
 from rest_framework.throttling import SimpleRateThrottle
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
+from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.registry import KINDS, formats, kind_of
 from fairdm.core.citation import FORMATS as CITATION_FORMATS
 from fairdm.factories import (
+    ContributionFactory,
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
+    UserFactory,
 )
 from fairdm.utils.choices import Visibility
 
@@ -260,6 +263,34 @@ class TestPrivateRecords:
             by_accept = client.get(address, HTTP_ACCEPT=formats.get(key).media_type)
             for how, response in (("key", by_key), ("accept", by_accept)):
                 if response.status_code != 404:
+                    failures.append(f"{kind} {key} by {how}: {response.status_code}")
+        assert not failures, failures
+
+
+@pytest.mark.django_db
+class TestAPrivateRecordsOwner:
+    def test_a_person_on_the_team_gets_every_format_of_every_kind(self, client, db):
+        user = UserFactory()
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE)
+        sample = RockSampleFactory(dataset=dataset)
+        records = {
+            "project": ProjectFactory(funding=None, visibility=Visibility.PRIVATE),
+            "dataset": dataset,
+            "sample": sample,
+            "measurement": XRFMeasurementFactory(dataset=dataset, sample=sample),
+        }
+        for record in (records["project"], dataset):
+            ContributionFactory(
+                content_object=record, contributor=user, level=ContributionLevel.VIEW
+            )
+        client.force_login(user)
+        failures = []
+        for kind, key in pairs(records):
+            address = address_of(records[kind])
+            by_key = client.get(address, {"format": key})
+            by_accept = client.get(address, HTTP_ACCEPT=formats.get(key).media_type)
+            for how, response in (("key", by_key), ("accept", by_accept)):
+                if response.status_code != 200:
                     failures.append(f"{kind} {key} by {how}: {response.status_code}")
         assert not failures, failures
 
