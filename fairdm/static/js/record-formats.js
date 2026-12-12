@@ -199,9 +199,9 @@
         return;
       }
       var match = /^#metadata(?:-([\w-]+))?$/.exec(location.hash);
-      if (!match) return;
+      if (!match || (match[1] && !byKey[match[1]])) return;
       if (!dialog.open) dialog.showModal();
-      var key = byKey[match[1]] ? match[1] : (byKey[lastUsed()] ? lastUsed() : formats[0].key);
+      var key = match[1] || (byKey[lastUsed()] ? lastUsed() : formats[0].key);
       show(key, { keepHash: !!match[1] });
     }
     window.addEventListener("hashchange", fromHash);
