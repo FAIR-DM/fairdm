@@ -178,7 +178,7 @@ class Overview(TypedOverviewPlugin):
                 },
                 "citation": self.get_citation_details(entries, dates, identifiers),
                 "identifiers": identifiers,
-                "api_url": safe_reverse("api:sample-detail", uuid=sample.uuid),
+                "api_url": sample.get_api_url(),
                 "measurements_url": safe_reverse(
                     "sample:measurements", uuid=sample.uuid
                 ),

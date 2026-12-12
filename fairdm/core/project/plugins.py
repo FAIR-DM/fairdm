@@ -142,9 +142,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "growth_chart": self.get_growth_chart(samples, measurements),
             "citation": self.get_citation_details(),
             "json_ld": json_ld(to_json_ld(project)),
-            "api_url": safe_reverse(
-                f"api:{project._meta.model_name}-detail", uuid=project.uuid
-            ),
+            "api_url": project.get_api_url(),
             "urls": {
                 "datasets": safe_reverse("project:dataset-list", uuid=project.uuid),
                 "samples": safe_reverse("project:samples", uuid=project.uuid),

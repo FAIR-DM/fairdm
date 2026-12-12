@@ -145,9 +145,7 @@ class Overview(TypedOverviewPlugin):
                 ),
                 "identifiers": identifiers,
                 "primary_identifier": self.get_primary_identifier(identifiers),
-                "api_url": safe_reverse(
-                    "api:measurement-detail", uuid=measurement.uuid
-                ),
+                "api_url": measurement.get_api_url(),
                 "people": self.get_people(entries),
                 "details": self.get_details(project),
             }

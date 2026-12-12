@@ -177,7 +177,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             )
             or None,
             "project_info": self.get_project_info(),
-            "api_url": safe_reverse("api:dataset-detail", uuid=dataset.uuid),
+            "api_url": dataset.get_api_url(),
             "urls": {
                 "update": safe_reverse("dataset:edit", uuid=dataset.uuid),
                 "samples": safe_reverse("dataset:samples", uuid=dataset.uuid),
