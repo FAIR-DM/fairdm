@@ -185,6 +185,25 @@ class TestSheetFunding:
         assert self.funding(render_overview, soup, None) is None
 
 
+class TestFormatsDialog:
+    def test_a_format_that_closes_the_script_tag_cannot_break_out_of_the_json(
+        self, render_overview, soup
+    ):
+        hostile = [
+            {
+                "key": "json",
+                "name": "JSON",
+                "family": "json",
+                "summary": "</script><b id='broken'>x</b>",
+            }
+        ]
+
+        page = soup(render_overview("formats-dialog", formats=hostile))
+
+        assert page.find(id="broken") is None
+        assert json.loads(page.find(id="rf-formats").string) == hostile
+
+
 class TestDescriptions:
     DESCRIPTIONS = [
         {"label": "Abstract", "value": "ABSTRACT-TEXT"},

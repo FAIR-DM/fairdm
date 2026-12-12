@@ -13,12 +13,10 @@ def written(citation, key: str) -> str:
     Returns:
         The citation as text, as a BibTeX entry or as an RIS record.
     """
+    if key == "text":
+        return citation["text"]
     work = citation["work"]
-    return {
-        "text": citation["text"],
-        "bibtex": work.to_bibtex(),
-        "ris": work.to_ris(),
-    }[key]
+    return {"bibtex": work.to_bibtex, "ris": work.to_ris}[key]()
 
 
 class CitationWriter:
