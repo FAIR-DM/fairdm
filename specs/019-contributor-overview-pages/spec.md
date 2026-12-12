@@ -336,7 +336,8 @@ the list with the organization's affiliations.
 - **FR-014**: Beneath the name the header MUST give the person's primary organization, linked to its
   page, that organization's location, and the person's languages named in the active language. Each
   is left out when not recorded.
-- **FR-015**: The header's actions MUST be sharing the page, the person's address in the API, and
+- **FR-015**: The header's actions MUST be sharing the page, the person's metadata in other formats
+  (specification 049), the person's address in the API, and
   either contacting the person or, on their own page, editing the profile.
 - **FR-016**: An unclaimed profile MUST show a notice saying why the profile exists and that it has
   not been claimed. An inactive account MUST show a notice saying the account is no longer active
@@ -370,8 +371,8 @@ the list with the organization's affiliations.
   Where it has a ROR ID, the name MUST be followed by a link to its ROR record. Beneath the name the
   header MUST give the organization it is part of, linked to its page, its city and country, and
   its languages. Each is left out when not recorded.
-- **FR-025**: The header's actions MUST be sharing the page and the organization's address in the
-  API. A signed-in person who is not a current member MUST also be offered asking to join. The
+- **FR-025**: The header's actions MUST be sharing the page, the organization's metadata in other
+  formats (specification 049) and the organization's address in the API. A signed-in person who is not a current member MUST also be offered asking to join. The
   people who keep the record MUST instead be offered the management menu (FR-031).
 - **FR-026**: The figures MUST be the organization's projects, its datasets and its current members,
   each linking to the matching tab. Its projects are the public projects it owns and those it is credited on. Its datasets are the

@@ -375,8 +375,9 @@ confirm the portal follows them.
   move and needs only the edit level.
 - A portal's token feature is restricted to some people. A person who may not hold a token can still
   read public records anonymously.
-- The API is asked for a format other than JSON. JSON, and the browsable pages for a person in a
-  browser, are the only formats.
+- The API is asked for a format other than JSON. A single record's address answers in each
+  metadata format its kind of record has (specification 049). A list answers in JSON only, and a
+  format no renderer has is not found.
 
 ## Requirements *(mandatory)*
 
@@ -410,7 +411,9 @@ confirm the portal follows them.
 - **FR-045**: Every list MUST be able to be narrowed to the records changed after a given moment
   and to those changed before one, so that a caller who has read the list once can ask only for
   what is new.
-- **FR-009**: JSON MUST be the API's format, with browsable pages for a person using a browser.
+- **FR-009**: JSON MUST be the API's format, with browsable pages for a person using a browser. A
+  single record's address MUST also answer in each metadata format its kind of record has, as
+  specification 049 sets out.
 
 **Access**
 
@@ -547,5 +550,6 @@ confirm the portal follows them.
   limits count in.
 - Nothing has been released that carries the API, so its output can change without a new version in
   the address.
-- JSON is the only data format. File upload and download, bulk operations in one request, and
+- JSON is the only format for lists and for writing. A single record's other metadata formats
+  are specification 049's. File upload and download, bulk operations in one request, and
   detecting conflicting writes are out of scope.

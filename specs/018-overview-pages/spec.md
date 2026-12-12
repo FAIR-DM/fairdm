@@ -503,7 +503,8 @@ member of its dataset's team, including the one recorded in a different dataset 
 
 - **FR-025**: The project page's header MUST carry its type, its status and, when private, its
   visibility as badges, name its leaders, give its organisation, when it runs and its DOI as key
-  facts, and offer Cite, Share and, for its team, Edit as actions.
+  facts, and offer Metadata (the record in its metadata formats, specification 049), Cite, Share
+  and, for its team, Edit as actions.
 - **FR-026**: Its figures MUST be datasets, samples, measurements and contributors.
 - **FR-027**: Its content column MUST carry the descriptions card, the five most recently updated
   datasets (each saying whether it is published, its licence, its record counts and its last
@@ -694,7 +695,7 @@ page, and uses the anatomy, cards and blocks from US-1 without redefining them.
 - Charts are drawn with django-mvp-charts and take their colours from the active theme. Maps are
   drawn with MapLibre GL on openly licensed tiles that need no key.
 - Out of scope, each to be filed as its own issue: carrying units explicitly in the registry,
-  letting a measurement type opt out of its own page, schema.org metadata for samples, hiding the
+  letting a measurement type opt out of its own page, hiding the
   tab strip when a record has only one tab, and showing the project image more prominently (#377).
 - A published dataset is always public, because publishing makes it public. The code does not
   enforce that yet. Enforcing it belongs to the checked publication process (R22), not to these
