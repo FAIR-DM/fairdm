@@ -221,7 +221,7 @@ class DataCite:
         return {"identifier": self.permalink, "identifierType": "URL"}
 
     def related_identifiers(self) -> list[dict]:
-        """Give the record's own permalink and, for a sample or measurement, its dataset.
+        """Give the record's permalink and, for a sample or measurement, its dataset.
 
         Returns:
             The related identifiers: the permalink as a variant form of the record, and

@@ -527,7 +527,9 @@ class TestLocationAndDataset:
         Contribution.add_to(
             collector, sample, roles=[f"{CONTRIBUTOR_ROLES}/data-collector"]
         )
-        Contribution.add_to(preparer, sample, roles=[f"{CONTRIBUTOR_ROLES}/preparation"])
+        Contribution.add_to(
+            preparer, sample, roles=[f"{CONTRIBUTOR_ROLES}/preparation"]
+        )
 
         data, root = self.check_valid(
             DataCite(sample, a_request()), xml_schema, json_validator
