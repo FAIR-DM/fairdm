@@ -118,7 +118,7 @@ class DataCite:
             "identifiers": identifiers,
             "creators": self.creators(),
             "titles": parts["titles"],
-            "publisher": self.work.publisher,
+            "publisher": self.work.publisher or UNAVAILABLE,
             "publicationYear": str(self.work.year or self.record.added.year),
             "types": self.types(),
         }

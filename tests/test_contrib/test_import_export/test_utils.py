@@ -2,8 +2,10 @@
 
 import csv
 import io
+from pathlib import Path
 
 import pytest
+import xmlschema
 from controlled_vocabularies.models import Record
 from defusedxml.ElementTree import fromstring
 from django.contrib.auth.models import AnonymousUser
@@ -29,6 +31,7 @@ from fairdm.utils.choices import Visibility
 
 pytestmark = pytest.mark.django_db
 
+SCHEMAS = Path(__file__).parents[1] / "test_formats/schemas"
 NS = {"d": "http://datacite.org/schema/kernel-4"}
 
 
@@ -166,10 +169,17 @@ class TestBuildMetadataRequiredElements:
 
         assert publisher == "Potsdam Data Portal"
 
-    def test_a_site_with_no_name_leaves_the_publisher_empty(self, dataset):
+    def test_a_site_with_no_name_gives_the_publisher_as_unavailable(self, dataset):
         self.named_site("")
 
-        assert not metadata(dataset).find("d:publisher", NS).text
+        assert metadata(dataset).find("d:publisher", NS).text == "(:unav)"
+
+    def test_a_site_with_no_name_still_gives_xml_the_schema_accepts(self, dataset):
+        self.named_site("")
+
+        schema = xmlschema.XMLSchema(str(SCHEMAS / "metadata.xsd"))
+
+        assert schema.is_valid(build_metadata(dataset, a_request()))
 
 
 class TestBuildMetadataIsTheDatasetsFormat:
