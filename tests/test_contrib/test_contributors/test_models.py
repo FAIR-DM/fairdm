@@ -2278,9 +2278,10 @@ class TestContributorGetApiUrl:
     def test_a_contributor_read_through_its_base_class_gives_its_real_address(self):
         person = PersonFactory.create()
 
-        assert (
-            Contributor.objects.get(pk=person.pk).get_api_url() == person.get_api_url()
-        )
+        bare = Contributor.objects.non_polymorphic().get(pk=person.pk)
+
+        assert type(bare) is Contributor
+        assert bare.get_api_url() == person.get_api_url()
 
     def test_the_bare_base_class_gives_no_address(self):
         assert Contributor.objects.create(name="bare").get_api_url() is None
