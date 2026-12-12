@@ -1973,7 +1973,6 @@ a.ov-row__title:hover { text-decoration: underline; }
 .rf-panel .ov-id { min-width: 0; }
 .rf-view { min-width: 0; min-height: 0; flex: 1; display: flex; flex-direction: column; }
 
-.rf-view__error { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .rf-view:not([data-rf-state="loading"]) .rf-view__loading,
 .rf-view:not([data-rf-state="error"]) .rf-view__error,
 .rf-view:not([data-rf-state="ready"]) .rf-code { display: none; }
