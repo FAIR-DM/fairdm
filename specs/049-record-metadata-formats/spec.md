@@ -64,10 +64,8 @@ out.
 
 ### Session 2026-12-11
 
-- Q: Where does a link ending in `#cite` land while the Cite panel is still on the page? → A: It
-  opens the viewer on the citation, as the prototype does. The Cite button in the header still
-  scrolls to the Cite panel until that panel is removed (#855). A link ending in `#cite` is
-  therefore always the viewer's, before and after the panel goes.
+- Q: Where does a link ending in `#cite` land? → A: It opens the viewer on the citation, as the
+  prototype does. The page has no Cite button and no Cite panel.
 - Q: Which creators, year, publisher and identifier do the DataCite formats give? → A: The ones the
   record's citation gives: the same people, the same year and the portal as publisher. A record
   with a DOI gives its DOI as its identifier. A record without one gives its permalink, with the
@@ -380,10 +378,6 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
 
 ## Boundary
 
-- **Removing what the viewer repeats** belongs to #855, after this feature merges: the Cite button
-  and the Cite panel, the citation's own list of formats, the fact sheet's "For machines" section
-  with its placeholder, the "REST API" button on person and organization pages, and one shared copy
-  script. This feature adds the Metadata button beside them.
 - **The publishing template's schema errors** are fixed by #852. This feature builds on whichever
   version of it is on `main` when it is built.
 - **Reading other formats in** stays with #176, and #245 stays open.

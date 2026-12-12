@@ -14,7 +14,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.registry import KINDS, formats, kind_of
-from fairdm.core.citation import FORMATS as CITATION_FORMATS
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,
@@ -25,6 +25,7 @@ from fairdm.factories import (
 )
 from fairdm.utils.choices import Visibility
 
+CITATION_FORMATS = [f for f in formats.by_key.values() if f.family == "citation"]
 LACKING = {"person": "datacite-xml", "organization": "bibtex"}
 
 
@@ -134,16 +135,13 @@ class TestCitationFormats:
     ):
         record = every_kind["dataset"]
         by_key = client.get(address_of(record), {"format": fmt.key})
-        by_accept = client.get(address_of(record), HTTP_ACCEPT=fmt.content_type)
+        by_accept = client.get(address_of(record), HTTP_ACCEPT=fmt.media_type)
         page = client.get(record.get_absolute_url())
-        served = next(
-            f["value"]
-            for f in page.context["citation"]["formats"]
-            if f["key"] == fmt.key
-        )
+        served = written(page.context["citation"], fmt.key)
+        content_type = f"{fmt.media_type}; charset=utf-8"
 
-        assert by_key["Content-Type"] == fmt.content_type
-        assert by_accept["Content-Type"] == fmt.content_type
+        assert by_key["Content-Type"] == content_type
+        assert by_accept["Content-Type"] == content_type
         assert by_key.content.decode() == served == by_accept.content.decode()
 
 

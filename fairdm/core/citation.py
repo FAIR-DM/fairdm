@@ -7,9 +7,7 @@ The value knows nothing of the database or of a request: the overview plugins bu
 from dataclasses import dataclass
 
 import rispy
-from django.utils.functional import Promise
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
 from pybtex.database import BibliographyData, Entry, Person
 from pybtex.database.output.bibtex import Writer as BibtexWriter
 
@@ -33,30 +31,6 @@ PUBLICATION_TYPES = {
 
 #: The BibTeX and RIS types of anything not in ``PUBLICATION_TYPES``.
 FALLBACK_TYPES = ("misc", "GEN")
-
-
-@dataclass(frozen=True)
-class CitationFormat:
-    """One way to take a citation: how it is named, typed and offered."""
-
-    key: str
-    label: str | Promise
-    content_type: str
-    extension: str
-    downloadable: bool
-
-
-FORMATS = (
-    CitationFormat(
-        "text", _("Text"), "text/x-bibliography; charset=utf-8", "txt", False
-    ),
-    CitationFormat(
-        "bibtex", "BibTeX", "application/x-bibtex; charset=utf-8", "bib", True
-    ),
-    CitationFormat(
-        "ris", "RIS", "application/x-research-info-systems; charset=utf-8", "ris", True
-    ),
-)
 
 
 def file_stem(title, key):

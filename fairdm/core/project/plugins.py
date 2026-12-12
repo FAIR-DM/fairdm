@@ -189,7 +189,6 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
                 "title": gettext("Citation"),
                 "text": page["citation"]["text"],
                 "work": page["citation"]["work"],
-                "formats": page["citation"]["formats"],
             },
             "identifiers": identifiers,
             "primary_identifier": self.get_primary_identifier(identifiers),
