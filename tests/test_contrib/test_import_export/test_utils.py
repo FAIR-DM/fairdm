@@ -6,13 +6,16 @@ import io
 import pytest
 from controlled_vocabularies.models import Record
 from defusedxml.ElementTree import fromstring
+from django.contrib.auth.models import AnonymousUser
 from django.contrib.gis.geos import Point
+from django.contrib.sites.models import Site
 from django.test import RequestFactory
 from licensing.models import License
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from demo.models import RockSample
 from fairdm.contrib.contributors.models import Contribution
+from fairdm.contrib.formats.registry import formats as metadata_formats
 from fairdm.contrib.import_export.utils import (
     build_export_for_datatype,
     build_metadata,
@@ -29,10 +32,15 @@ pytestmark = pytest.mark.django_db
 NS = {"d": "http://datacite.org/schema/kernel-4"}
 
 
+def a_request():
+    request = RequestFactory().get("/")
+    request.user = AnonymousUser()
+    request.site = Site.objects.get_current()
+    return request
+
+
 def metadata(dataset):
-    return fromstring(
-        build_metadata(dataset, RequestFactory().get("/")).encode("utf-8")
-    )
+    return fromstring(build_metadata(dataset, a_request()).encode("utf-8"))
 
 
 def at(longitude, latitude):
@@ -127,20 +135,28 @@ class TestBuildMetadataRequiredElements:
 
         assert metadata(dataset).find("d:identifier", NS).text == "10.1234/x"
 
-    def test_a_dataset_with_no_doi_has_no_identifier_element(self, dataset):
-        assert metadata(dataset).find("d:identifier", NS) is None
+    def test_a_dataset_with_no_doi_has_its_permalink_as_the_identifier(self, dataset):
+        identifier = metadata(dataset).find("d:identifier", NS)
 
-    def test_the_publisher_is_the_portals_own_name(self, dataset, settings):
-        settings.SITE_NAME = "Potsdam Data Portal"
+        assert (identifier.text, identifier.get("identifierType")) == (
+            f"http://testserver/{dataset.uuid}/",
+            "URL",
+        )
+
+    def named_site(self, name):
+        site = Site.objects.get_current()
+        site.name = name
+        site.save()
+
+    def test_the_publisher_is_the_sites_name(self, dataset):
+        self.named_site("Potsdam Data Portal")
 
         assert metadata(dataset).find("d:publisher", NS).text == "Potsdam Data Portal"
 
-    def test_a_name_saved_on_the_identity_page_is_the_publisher(
-        self, dataset, settings
-    ):
+    def test_a_name_saved_on_the_identity_page_is_not_the_publisher(self, dataset):
         from fairdm.contrib.identity.models import Identity
 
-        settings.SITE_NAME = "Potsdam Data Portal"
+        self.named_site("Potsdam Data Portal")
         identity = Identity.get_solo()
         identity.set_current_language("en")
         identity.name = "Potsdam Geoscience Portal"
@@ -148,12 +164,21 @@ class TestBuildMetadataRequiredElements:
 
         publisher = metadata(dataset).find("d:publisher", NS).text
 
-        assert publisher == "Potsdam Geoscience Portal"
+        assert publisher == "Potsdam Data Portal"
 
-    def test_a_portal_with_no_name_leaves_the_publisher_empty(self, dataset, settings):
-        settings.SITE_NAME = ""
+    def test_a_site_with_no_name_leaves_the_publisher_empty(self, dataset):
+        self.named_site("")
 
         assert not metadata(dataset).find("d:publisher", NS).text
+
+
+class TestBuildMetadataIsTheDatasetsFormat:
+    def test_it_returns_the_datacite_xml_format_text(self, dataset):
+        request = a_request()
+
+        assert build_metadata(dataset, request) == (
+            metadata_formats.get("datacite-xml").writer(dataset, request)
+        )
 
 
 class TestBuildMetadataNameType:

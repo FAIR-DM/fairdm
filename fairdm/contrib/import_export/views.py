@@ -82,8 +82,6 @@ class DatasetPackageDownloadView(SingleObjectMixin, VirtualDownloadView):
 class MetadataDownloadView(VirtualDownloadView):
     """Download a dataset's DataCite metadata as XML."""
 
-    template_name = "publishing/datacite44.xml"
-
     def get_file(self):
         """Render the dataset's metadata XML."""
         return StringIO(build_metadata(self.get_object(), self.request))

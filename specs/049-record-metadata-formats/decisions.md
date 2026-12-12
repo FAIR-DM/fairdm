@@ -127,3 +127,23 @@ compares the bare media type; the `Link` header and `<link>` elements give the p
 The format renderers apply to a record's retrieve action alone, as the specification's boundary says.
 
 **ADR:** none — restates the specification
+
+## D7 Dataset publishing's tests follow the dataset's DataCite XML format
+
+Dataset publishing's XML is now the dataset's `datacite-xml` format (FR-030), so the tests that
+pinned the old template's output change to what the format gives. Four assertions changed:
+
+- A dataset with no DOI had no `identifier` element. It now has its permalink, with the identifier
+  type `URL`, because the format never leaves the identifier out.
+- The publisher was the portal's identity name and was empty when it had none. It is now the
+  citation's site name, as the specification's clarification says. The three tests that set the
+  identity page's name, the `SITE_NAME` setting and an empty name now set the site's own name; one
+  of them checks that a name saved on the identity page no longer reaches the publisher.
+- The helper that built a request now gives it a user and a site, because the format reads the
+  citation from the dataset's overview, which needs both. A request made by the portal has them.
+
+A test was added that `build_metadata` returns the `datacite-xml` format's text. The publication
+year is no longer the day of rendering but the year the citation gives.
+
+**ADR:** none — follows from FR-030 and the citation clarification
+

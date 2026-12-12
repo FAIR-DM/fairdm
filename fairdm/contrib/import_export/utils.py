@@ -4,17 +4,14 @@ import io
 import zipfile
 
 import tablib
-from defusedxml.minidom import parseString
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
-from django.template.loader import render_to_string
 from import_export.formats.base_formats import DEFAULT_FORMATS
 
-from fairdm.contrib.identity.models import Identity
+from fairdm.contrib.formats.registry import formats as metadata_formats
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import DATE_TYPES, DOI
-from fairdm.views.permalink import get_permalink
 
 DATACITE_DATE_TYPES = {
     f"{DATE_TYPES}/available": "Available",
@@ -111,7 +108,10 @@ def recorded_doi(dataset):
 
 
 def build_metadata(dataset, request):
-    """Render a dataset's DataCite metadata as indented XML.
+    """Write a dataset's DataCite metadata as indented XML.
+
+    This is the dataset's ``datacite-xml`` format, so a dataset's published metadata
+    and the format its page offers are the same text.
 
     Args:
         dataset: The dataset to describe.
@@ -120,20 +120,7 @@ def build_metadata(dataset, request):
     Returns:
         The pretty-printed XML.
     """
-    template_name = "publishing/datacite44.xml"
-    uri = get_permalink(dataset, request)
-    license_url = dataset.license.canonical_url if dataset.license else None
-    context = {
-        "dataset": dataset,
-        "uri": uri,
-        "doi": recorded_doi(dataset),
-        "publisher": Identity.portal_name() or "",
-        "dates": datacite_dates(dataset),
-        "spdx_identifier": SPDX_IDENTIFIERS.get(license_url),
-    }
-    xml = render_to_string(template_name, context, request=request)
-    dom = parseString(xml)
-    return dom.toprettyxml(indent="  ")
+    return metadata_formats.get("datacite-xml").writer(dataset, request)
 
 
 def build_export_for_datatype(dataset, queryset, fmt="csv"):
