@@ -77,3 +77,32 @@ carry it too. Specification 018 is amended to say so.
 Specification 011's FR-009, edge case and assumption on formats; 018's FR-025 and the out-of-scope
 note on samples' schema.org metadata; 019's FR-015 and FR-025; 036's FR-009 and boundary. The Cite
 panel's removal from 018 and 036 is #855's.
+
+## D1 The DataCite JSON is checked against the 4.3 schema with its resource types widened
+
+DataCite publishes its XML schema for every kernel-4 version, the current one being 4.7, but its
+JSON schema only up to 4.3, whose list of general resource types stops before `Project`. The tests
+check the DataCite JSON against the 4.3 schema with that one list widened to the values the 4.7 XML
+schema gives, and check everything else as published. A person or organization's DataCite JSON is
+checked as the creator of a minimal valid record. The spec's "valid against the published kernel-4
+schema, XML and JSON respectively" is met for the XML as written and for the JSON as far as DataCite
+publishes one.
+
+**ADR:** none — a choice of how the tests validate, nothing downstream inherits it
+
+## D2 A sample is a schema.org Thing with an additional type
+
+schema.org has no type for a physical specimen. A sample's JSON-LD is a `Thing` whose
+`additionalType` names its sample type, as the prototype has it. A domain vocabulary may serve
+better and can replace it inside the one JSON-LD writer.
+
+**ADR:** none — local to the sample's JSON-LD writer
+
+## D3 A portal registers a format in its app's `ready()`
+
+The list is code, not settings and not a model. A portal calls `formats.register(...)` from its
+app's `ready()`, the way Django registers signal handlers, so a mistake stops the portal at start-up.
+Discovery of a module by name was weighed and not added: it is a convention a portal would need to
+learn for one call.
+
+**ADR:** none — follows the registration pattern the repository already has for sample and measurement types
