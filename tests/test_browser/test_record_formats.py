@@ -257,7 +257,8 @@ class TestCopyAndDownload:
 
     def test_a_refused_clipboard_write_shows_the_failed_note(self, viewer):
         viewer.evaluate(
-            "navigator.clipboard.writeText = () => Promise.reject(new Error('no'))"
+            "() => { navigator.clipboard.writeText = "
+            "() => Promise.reject(new Error('no')); }"
         )
 
         viewer.locator("[data-rf-copy]").click()
