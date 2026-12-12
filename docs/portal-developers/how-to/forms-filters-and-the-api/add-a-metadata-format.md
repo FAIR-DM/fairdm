@@ -10,7 +10,7 @@ A metadata format is one way to write a record for a reader or a program, such a
 
 ## Steps
 
-The example below is a whole `apps.py`. It adds a format that gives a dataset as a short JSON summary.
+The example below is a whole `apps.py`. A `MetadataFormat` describes the format, and `formats.register` adds it to the portal's list. It adds a format that gives a dataset as a short JSON summary.
 
 1. Write the writer. It takes the record and the request and returns the text of the format.
 2. Register the format in the app's `ready()`, with the writer and the kinds the format is for.

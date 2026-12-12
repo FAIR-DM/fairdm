@@ -1,4 +1,4 @@
-"""A format a portal developer registers once is offered on the kinds it names."""
+"""A format an app registers from ready() is offered on the kinds it names."""
 
 import importlib.util
 import json
