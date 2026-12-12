@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`CitationFormat <fairdm.core.citation.CitationFormat>`
-  - ```{autodoc2-docstring} fairdm.core.citation.CitationFormat
-    :summary:
-    ```
 * - {py:obj}`CitationWriter <fairdm.core.citation.CitationWriter>`
   - ```{autodoc2-docstring} fairdm.core.citation.CitationWriter
     :summary:
@@ -79,10 +75,6 @@
   - ```{autodoc2-docstring} fairdm.core.citation.FALLBACK_TYPES
     :summary:
     ```
-* - {py:obj}`FORMATS <fairdm.core.citation.FORMATS>`
-  - ```{autodoc2-docstring} fairdm.core.citation.FORMATS
-    :summary:
-    ```
 ````
 
 ### API
@@ -113,79 +105,6 @@
    ('misc', 'GEN')
 
 ```{autodoc2-docstring} fairdm.core.citation.FALLBACK_TYPES
-```
-
-````
-
-`````{py:class} CitationFormat
-:canonical: fairdm.core.citation.CitationFormat
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat
-```
-
-````{py:attribute} key
-:canonical: fairdm.core.citation.CitationFormat.key
-:type: str
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat.key
-```
-
-````
-
-````{py:attribute} label
-:canonical: fairdm.core.citation.CitationFormat.label
-:type: str | django.utils.functional.Promise
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat.label
-```
-
-````
-
-````{py:attribute} content_type
-:canonical: fairdm.core.citation.CitationFormat.content_type
-:type: str
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat.content_type
-```
-
-````
-
-````{py:attribute} extension
-:canonical: fairdm.core.citation.CitationFormat.extension
-:type: str
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat.extension
-```
-
-````
-
-````{py:attribute} downloadable
-:canonical: fairdm.core.citation.CitationFormat.downloadable
-:type: bool
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.citation.CitationFormat.downloadable
-```
-
-````
-
-`````
-
-````{py:data} FORMATS
-:canonical: fairdm.core.citation.FORMATS
-:value: >
-   ()
-
-```{autodoc2-docstring} fairdm.core.citation.FORMATS
 ```
 
 ````

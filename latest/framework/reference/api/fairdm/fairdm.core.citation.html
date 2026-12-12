@@ -464,15 +464,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.VERBATIM_FIELDS"><code class="docutils literal notranslate"><span class="pre">VERBATIM_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.PUBLICATION_TYPES"><code class="docutils literal notranslate"><span class="pre">PUBLICATION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.FALLBACK_TYPES"><code class="docutils literal notranslate"><span class="pre">FALLBACK_TYPES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat"><code class="docutils literal notranslate"><span class="pre">CitationFormat</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.key"><code class="docutils literal notranslate"><span class="pre">CitationFormat.key</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.label"><code class="docutils literal notranslate"><span class="pre">CitationFormat.label</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.content_type"><code class="docutils literal notranslate"><span class="pre">CitationFormat.content_type</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.extension"><code class="docutils literal notranslate"><span class="pre">CitationFormat.extension</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.downloadable"><code class="docutils literal notranslate"><span class="pre">CitationFormat.downloadable</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.FORMATS"><code class="docutils literal notranslate"><span class="pre">FORMATS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.file_stem"><code class="docutils literal notranslate"><span class="pre">file_stem()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.publication_types"><code class="docutils literal notranslate"><span class="pre">publication_types()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.collapse_whitespace"><code class="docutils literal notranslate"><span class="pre">collapse_whitespace()</span></code></a></li>
@@ -527,19 +518,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.CitationFormat" title="fairdm.core.citation.CitationFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitationFormat</span></code></a></p></td>
-<td><p>One way to take a citation: how it is named, typed and offered.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.citation.CitationWriter" title="fairdm.core.citation.CitationWriter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitationWriter</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.CitationWriter" title="fairdm.core.citation.CitationWriter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitationWriter</span></code></a></p></td>
 <td><p>The BibTeX writer, writing <code class="docutils literal notranslate"><span class="pre">doi</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> as they are given.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.RisCitationWriter" title="fairdm.core.citation.RisCitationWriter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RisCitationWriter</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.citation.RisCitationWriter" title="fairdm.core.citation.RisCitationWriter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RisCitationWriter</span></code></a></p></td>
 <td><p>The RIS writer with no counter line before the entry, so <code class="docutils literal notranslate"><span class="pre">TY</span></code> comes first.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.citation.CitedName" title="fairdm.core.citation.CitedName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitedName</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.CitedName" title="fairdm.core.citation.CitedName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitedName</span></code></a></p></td>
 <td><p>One name in a citation: a person’s, or an organisation’s as a single literal.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.Citation" title="fairdm.core.citation.Citation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Citation</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.citation.Citation" title="fairdm.core.citation.Citation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Citation</span></code></a></p></td>
 <td><p>A record’s citation, ready to be written as BibTeX or RIS.</p></td>
 </tr>
 </tbody>
@@ -579,9 +567,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.citation.FALLBACK_TYPES" title="fairdm.core.citation.FALLBACK_TYPES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FALLBACK_TYPES</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.citation.FORMATS" title="fairdm.core.citation.FORMATS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FORMATS</span></code></a></p></td>
-<td></td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -604,48 +589,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.core.citation.FALLBACK_TYPES">
 <span class="sig-name descname"><span class="pre">FALLBACK_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: FALLBACK_TYPES" href="#fairdm.core.citation.FALLBACK_TYPES" title="Link to this definition">¶</a></dt>
 <dd><p>(‘misc’, ‘GEN’)</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CitationFormat</span></span><a class="reference internal" href="../../../../_modules/fairdm/core/citation.html#CitationFormat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: CitationFormat" href="#fairdm.core.citation.CitationFormat" title="Link to this definition">¶</a></dt>
-<dd><p>One way to take a citation: how it is named, typed and offered.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat.key">
-<span class="sig-name descname"><span class="pre">key</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" aria-label="Link to this definition: key" href="#fairdm.core.citation.CitationFormat.key" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat.label">
-<span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">django.utils.functional.Promise</span></span><a class="headerlink" aria-label="Link to this definition: label" href="#fairdm.core.citation.CitationFormat.label" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat.content_type">
-<span class="sig-name descname"><span class="pre">content_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" aria-label="Link to this definition: content_type" href="#fairdm.core.citation.CitationFormat.content_type" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat.extension">
-<span class="sig-name descname"><span class="pre">extension</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" aria-label="Link to this definition: extension" href="#fairdm.core.citation.CitationFormat.extension" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.citation.CitationFormat.downloadable">
-<span class="sig-name descname"><span class="pre">downloadable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" aria-label="Link to this definition: downloadable" href="#fairdm.core.citation.CitationFormat.downloadable" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.citation.FORMATS">
-<span class="sig-name descname"><span class="pre">FORMATS</span></span><a class="headerlink" aria-label="Link to this definition: FORMATS" href="#fairdm.core.citation.FORMATS" title="Link to this definition">¶</a></dt>
-<dd><p>()</p>
 </dd></dl>
 
 <dl class="py function">
@@ -914,15 +857,6 @@ Latin letters, or the key, followed by the extension.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.VERBATIM_FIELDS"><code class="docutils literal notranslate"><span class="pre">VERBATIM_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.PUBLICATION_TYPES"><code class="docutils literal notranslate"><span class="pre">PUBLICATION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.FALLBACK_TYPES"><code class="docutils literal notranslate"><span class="pre">FALLBACK_TYPES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat"><code class="docutils literal notranslate"><span class="pre">CitationFormat</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.key"><code class="docutils literal notranslate"><span class="pre">CitationFormat.key</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.label"><code class="docutils literal notranslate"><span class="pre">CitationFormat.label</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.content_type"><code class="docutils literal notranslate"><span class="pre">CitationFormat.content_type</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.extension"><code class="docutils literal notranslate"><span class="pre">CitationFormat.extension</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.CitationFormat.downloadable"><code class="docutils literal notranslate"><span class="pre">CitationFormat.downloadable</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.FORMATS"><code class="docutils literal notranslate"><span class="pre">FORMATS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.file_stem"><code class="docutils literal notranslate"><span class="pre">file_stem()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.publication_types"><code class="docutils literal notranslate"><span class="pre">publication_types()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.citation.collapse_whitespace"><code class="docutils literal notranslate"><span class="pre">collapse_whitespace()</span></code></a></li>

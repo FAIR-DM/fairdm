@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.formats.writers.citation.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Write a record’s citation as the text its citation address serves. Module Contents: Classes:,, CitationWriter, Writes one format of a record’s citation, the text the Cite panel shows.,,,, API:" />
-<meta name="description" content="Write a record’s citation as the text its citation address serves. Module Contents: Classes:,, CitationWriter, Writes one format of a record’s citation, the text the Cite panel shows.,,,, API:" />
+<meta property="og:description" content="Write a record’s citation as the text its citation address serves. Module Contents: Classes:,, CitationWriter, Writes one format of a record’s citation.,,,, Functions:,, written, Write a record’s c..." />
+<meta name="description" content="Write a record’s citation as the text its citation address serves. Module Contents: Classes:,, CitationWriter, Writes one format of a record’s citation.,,,, Functions:,, written, Write a record’s c..." />
 
     <title>fairdm.contrib.formats.writers.citation &#8212; fairdm 0.9.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
@@ -460,7 +460,9 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.citation.written"><code class="docutils literal notranslate"><span class="pre">written()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.citation.CitationWriter"><code class="docutils literal notranslate"><span class="pre">CitationWriter</span></code></a></li>
 </ul>
 </li>
@@ -480,7 +482,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.formats.writers.citation.CitationWriter" title="fairdm.contrib.formats.writers.citation.CitationWriter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CitationWriter</span></code></a></p></td>
-<td><p>Writes one format of a record’s citation, the text the Cite panel shows.</p></td>
+<td><p>Writes one format of a record’s citation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.formats.writers.citation.written" title="fairdm.contrib.formats.writers.citation.written"><code class="xref py py-obj docutils literal notranslate"><span class="pre">written</span></code></a></p></td>
+<td><p>Write a record’s citation in one of the citation formats.</p></td>
 </tr>
 </tbody>
 </table>
@@ -488,10 +501,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.formats.writers.citation.written">
+<span class="sig-name descname"><span class="pre">written</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">citation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/formats/writers/citation.html#written"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: written" href="#fairdm.contrib.formats.writers.citation.written" title="Link to this definition">¶</a></dt>
+<dd><p>Write a record’s citation in one of the citation formats.</p>
+<p>Args:
+citation: The <code class="docutils literal notranslate"><span class="pre">citation</span></code> entry of the record’s overview context.
+key: The citation format’s key: <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">bibtex</span></code> or <code class="docutils literal notranslate"><span class="pre">ris</span></code>.</p>
+<p>Returns:
+The citation as text, as a BibTeX entry or as an RIS record.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.citation.CitationWriter">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CitationWriter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/formats/writers/citation.html#CitationWriter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: CitationWriter" href="#fairdm.contrib.formats.writers.citation.CitationWriter" title="Link to this definition">¶</a></dt>
-<dd><p>Writes one format of a record’s citation, the text the Cite panel shows.</p>
+<dd><p>Writes one format of a record’s citation.</p>
 <p>Attributes:
 key: The citation format’s key: <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">bibtex</span></code> or <code class="docutils literal notranslate"><span class="pre">ris</span></code>.</p>
 <p class="rubric">Initialization</p>
@@ -526,7 +550,9 @@ key: The citation format’s key.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.citation.written"><code class="docutils literal notranslate"><span class="pre">written()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.citation.CitationWriter"><code class="docutils literal notranslate"><span class="pre">CitationWriter</span></code></a></li>
 </ul>
 </li>

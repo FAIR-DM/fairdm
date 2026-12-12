@@ -507,7 +507,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>, <code class="docutils literal notranslate"><span class="pre">normalise</span></code> and <code class="docutils literal notranslate"><span class="pre">holder_of</span></code> are members of the class and take no person.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>, <code class="docutils literal notranslate"><span class="pre">normalise</span></code> and <code class="docutils literal notranslate"><span class="pre">holder_of</span></code> are members of the <code class="docutils literal notranslate"><span class="pre">Identifying</span></code> class and take no person.</p>
 <p><code class="docutils literal notranslate"><span class="pre">other_identifiers()</span></code> returns the person’s identifiers of the offered types. <code class="docutils literal notranslate"><span class="pre">save_other_identifiers(rows)</span></code> takes pairs of a type and a value, in one transaction. It updates or creates the identifier of each type given, deletes the offered types not given, and leaves every other type of identifier alone. The method checks each value with <code class="docutils literal notranslate"><span class="pre">holder_of</span></code> inside the transaction, so a value another profile holds, in any identifier model and for an ISNI in either spelling, raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> and changes nothing.</p>
 </section>
 <section id="identifier-types-a-person-is-offered">

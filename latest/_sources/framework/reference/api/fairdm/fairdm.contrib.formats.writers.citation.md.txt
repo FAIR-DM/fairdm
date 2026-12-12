@@ -21,7 +21,26 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`written <fairdm.contrib.formats.writers.citation.written>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.citation.written
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:function} written(citation, key: str) -> str
+:canonical: fairdm.contrib.formats.writers.citation.written
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.citation.written
+```
+````
 
 ````{py:class} CitationWriter(key: str)
 :canonical: fairdm.contrib.formats.writers.citation.CitationWriter

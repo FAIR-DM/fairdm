@@ -268,7 +268,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#history">History</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measurements">Measurements</a></li>
 <li><a class="daisy-toc-link reference internal" href="#your-types-own-content">Your type’s own content</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cite">Cite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#citation">Citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
 <li><a class="daisy-toc-link reference internal" href="#details">Details</a></li>
 <li><a class="daisy-toc-link reference internal" href="#related-samples">Related samples</a></li>
@@ -304,7 +304,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>The sample’s name.</p></li>
 <li><p>A line of key facts: the sample’s <strong>Dataset</strong>, linked to its page, its <strong>Local ID</strong> when it has one, its IGSN or DOI when it has one that resolves, linked to doi.org, and <strong>Taken at</strong> with the coordinates to four decimal places when it has a location. The coordinates jump to the Location panel.</p></li>
 <li><p>Its keywords, as badges. These are keywords chosen from a controlled vocabulary. People who may change the sample see <strong>Edit</strong> beside them, or <strong>Add keywords</strong> when there are none.</p></li>
-<li><p>Buttons: <strong>Cite</strong>, which jumps to the Cite panel, <strong>Share</strong>, and for people who may change the sample <strong>Edit</strong>, which opens <a class="reference internal" href="edit-details.html"><span class="std std-doc">Edit details</span></a>.</p></li>
+<li><p>Buttons: <strong>Metadata</strong>, which opens the sample’s metadata and its citation in other formats (see <a class="reference internal" href="../read-a-records-metadata-in-another-format.html"><span class="std std-doc">How to read a record’s metadata in another format</span></a>), <strong>Share</strong>, and for people who may change the sample <strong>Edit</strong>, which opens <a class="reference internal" href="edit-details.html"><span class="std std-doc">Edit details</span></a>.</p></li>
 </ul>
 <p><strong>Share</strong> opens a menu headed “Share this page” with Facebook, X / Twitter, Reddit, Pinterest, <strong>Email</strong> and <strong>Copy link</strong>. Every choice shares the sample’s permalink, and <strong>Copy link</strong> copies it.</p>
 <p>There is no menu of editing screens. Each part of the sample is edited from the panel that shows it, and a control appears only for someone who may use its screen.</p>
@@ -380,14 +380,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Your type’s own content<a class="headerlink" aria-label="Link to this heading: Your type’s own content" href="#your-types-own-content" title="Link to this heading">¶</a></h2>
 <p>A sample type can add panels of its own to the wide column, above Notes. This is where a portal’s own fields appear on the page, usually as a panel of properties, each a label over its value, with a dash where nothing is recorded. People who may change the sample see <strong>Edit</strong> on it, which opens Edit details. A type that adds nothing shows nothing here.</p>
 </section>
-<section id="cite">
-<h2>Cite<a class="headerlink" aria-label="Link to this heading: Cite" href="#cite" title="Link to this heading">¶</a></h2>
-<p>A panel headed <strong>Cite</strong>, at the top of the side column, gives the citation as <strong>Text</strong>, <strong>BibTeX</strong> or <strong>RIS</strong>, chosen with the switch in the panel’s heading. <strong>Copy</strong> copies the format on show, and for BibTeX and RIS a <strong>Download</strong> link saves it as a file named after the sample. The panel keeps the format you chose for your next visit. The sample is cited by the people credited as Collector, the year of its collection date (or the year it was added), its name and type, and the IGSN link or, with no IGSN, the sample’s permalink.</p>
+<section id="citation">
+<h2>Citation<a class="headerlink" aria-label="Link to this heading: Citation" href="#citation" title="Link to this heading">¶</a></h2>
+<p>The <strong>Citation</strong>, <strong>BibTeX</strong> and <strong>RIS</strong> tabs of the Metadata window give the citation. The sample is cited by the people credited as Collector, the year of its collection date (or the year it was added), its name and type, and the IGSN link or, with no IGSN, the sample’s permalink.</p>
 <p>A sample with no IGSN reads “This sample has no IGSN, so the citation points at this page. An IGSN gives the physical specimen an identifier that outlives the portal.”</p>
 </section>
 <section id="location">
 <h2>Location<a class="headerlink" aria-label="Link to this heading: Location" href="#location" title="Link to this heading">¶</a></h2>
-<p>A panel headed <strong>Location</strong>, straight after Cite, shows a map with the point marked, then <strong>Latitude</strong> and <strong>Longitude</strong> to five decimal places. <strong>Elevation</strong> and <strong>Uncertainty</strong> follow, in metres, when they are recorded. The coordinates are decimal degrees in WGS 84. The map’s tile credits sit behind the (i) button in its corner. People who may change the sample see <strong>Edit</strong>, which opens Edit details.</p>
+<p>A panel headed <strong>Location</strong>, at the top of the side column, shows a map with the point marked, then <strong>Latitude</strong> and <strong>Longitude</strong> to five decimal places. <strong>Elevation</strong> and <strong>Uncertainty</strong> follow, in metres, when they are recorded. The coordinates are decimal degrees in WGS 84. The map’s tile credits sit behind the (i) button in its corner. People who may change the sample see <strong>Edit</strong>, which opens Edit details.</p>
 <p>With no location it reads “No location has been recorded for this sample.”</p>
 </section>
 <section id="details">
@@ -401,7 +401,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Added</strong> and <strong>Last updated</strong>.</p></li>
 </ul>
 <p><strong>Identifiers</strong> follows. It lists each identifier the sample carries with its type. A DOI or IGSN that starts with <code class="docutils literal notranslate"><span class="pre">10.</span></code> links to doi.org. Below them are the sample’s <strong>Local ID</strong>, when it has one, its <strong>Portal ID</strong> and its <strong>Permalink</strong>. Each identifier, the portal ID and the permalink have a button that copies it. People who may change the sample see <strong>Edit</strong>, which opens <a class="reference internal" href="../editing-a-record/identifiers.html"><span class="std std-doc">Identifiers</span></a>.</p>
-<p><strong>For machines</strong> has a <strong>REST API</strong> button that opens the sample’s address in the API. People who may delete the sample see <strong>Delete this sample</strong> as the last line, which opens <a class="reference internal" href="../editing-a-record/delete.html"><span class="std std-doc">Delete</span></a>.</p>
+<p>People who may delete the sample see <strong>Delete this sample</strong> as the last line, which opens <a class="reference internal" href="../editing-a-record/delete.html"><span class="std std-doc">Delete</span></a>.</p>
 </section>
 <section id="related-samples">
 <h2>Related samples<a class="headerlink" aria-label="Link to this heading: Related samples" href="#related-samples" title="Link to this heading">¶</a></h2>
@@ -464,7 +464,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#history">History</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measurements">Measurements</a></li>
 <li><a class="daisy-toc-link reference internal" href="#your-types-own-content">Your type’s own content</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cite">Cite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#citation">Citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
 <li><a class="daisy-toc-link reference internal" href="#details">Details</a></li>
 <li><a class="daisy-toc-link reference internal" href="#related-samples">Related samples</a></li>

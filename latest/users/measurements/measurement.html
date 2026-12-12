@@ -269,7 +269,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#notes">Notes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measured-on">Measured on</a></li>
 <li><a class="daisy-toc-link reference internal" href="#other-measurements-on-this-sample">Other measurements on this sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cite">Cite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#citation">Citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
 <li><a class="daisy-toc-link reference internal" href="#details">Details</a></li>
 <li><a class="daisy-toc-link reference internal" href="#people">People</a></li>
@@ -305,7 +305,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><p>Its keywords, as badges. These are keywords chosen from a controlled vocabulary. People who may change the measurement see <strong>Edit</strong> beside them, or <strong>Add keywords</strong> when there are none.</p></li>
-<li><p>Buttons: <strong>Cite</strong>, which jumps to the Cite panel, <strong>Share</strong>, and for people who may change the measurement <strong>Edit</strong>, which opens <a class="reference internal" href="edit-details.html"><span class="std std-doc">Edit details</span></a>.</p></li>
+<li><p>Buttons: <strong>Metadata</strong>, which opens the measurement’s metadata and its citation in other formats (see <a class="reference internal" href="../read-a-records-metadata-in-another-format.html"><span class="std std-doc">How to read a record’s metadata in another format</span></a>), <strong>Share</strong>, and for people who may change the measurement <strong>Edit</strong>, which opens <a class="reference internal" href="edit-details.html"><span class="std std-doc">Edit details</span></a>.</p></li>
 </ul>
 <p><strong>Share</strong> opens a menu headed “Share this page” with Facebook, X / Twitter, Reddit, Pinterest, <strong>Email</strong> and <strong>Copy link</strong>. Every choice shares the measurement’s permalink, and <strong>Copy link</strong> copies it.</p>
 <p>There is no menu of editing screens. Each part of the measurement is edited from the panel that shows it, and a control appears only for someone who may use its screen.</p>
@@ -365,14 +365,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Other measurements on this sample<a class="headerlink" aria-label="Link to this heading: Other measurements on this sample" href="#other-measurements-on-this-sample" title="Link to this heading">¶</a></h2>
 <p>A panel with this heading lists the other measurements made on the same sample in a table, newest first, with a count beside the heading. The columns are <strong>Measurement</strong> (its name as a link), <strong>Type</strong>, <strong>Dataset</strong> (“This dataset” when it is the measurement’s own) and <strong>Added</strong>. On a phone each row becomes a short entry, the name above the rest. The table lists the first twelve, and “and” followed by a count and “more” stands for the rest. When you may open the sample, <strong>See all</strong> and that count open the sample’s <strong>Measurements</strong> tab, which lists every one. You see only measurements whose own dataset you may see. The panel is left out when there are none.</p>
 </section>
-<section id="cite">
-<h2>Cite<a class="headerlink" aria-label="Link to this heading: Cite" href="#cite" title="Link to this heading">¶</a></h2>
-<p>A panel headed <strong>Cite</strong>, at the top of the side column, gives the citation as <strong>Text</strong>, <strong>BibTeX</strong> or <strong>RIS</strong>, chosen with the switch in the panel’s heading. <strong>Copy</strong> copies the format on show, and for BibTeX and RIS a <strong>Download</strong> link saves it as a file named after the measurement. The panel keeps the format you chose for your next visit. The measurement is cited by the people credited with the Collection role, the year of its setup date (or the year it was added), its name, its type and the sample, and the DOI link or, with no DOI, the measurement’s permalink.</p>
-<p>A measurement with no DOI reads “Most measurements are cited through their dataset. This citation points at this page.” with a <strong>Cite the dataset</strong> link to the dataset’s Cite panel.</p>
+<section id="citation">
+<h2>Citation<a class="headerlink" aria-label="Link to this heading: Citation" href="#citation" title="Link to this heading">¶</a></h2>
+<p>The <strong>Citation</strong>, <strong>BibTeX</strong> and <strong>RIS</strong> tabs of the Metadata window give the citation. The measurement is cited by the people credited with the Collection role, the year of its setup date (or the year it was added), its name, its type and the sample, and the DOI link or, with no DOI, the measurement’s permalink.</p>
+<p>A measurement with no DOI reads “Most measurements are cited through their dataset. This citation points at this page.” with a <strong>Cite the dataset</strong> link that opens the dataset’s citation.</p>
 </section>
 <section id="location">
 <h2>Location<a class="headerlink" aria-label="Link to this heading: Location" href="#location" title="Link to this heading">¶</a></h2>
-<p>A panel straight after <strong>Cite</strong> shows where the measurement was made.</p>
+<p>A panel at the top of the side column shows where the measurement was made.</p>
 <ul class="simple">
 <li><p>A measurement with a location of its own gets a panel headed <strong>Where it was measured</strong>, with a map and the coordinates. People who may change the measurement see <strong>Edit</strong> on it, which opens <a class="reference internal" href="edit-details.html"><span class="std std-doc">Edit details</span></a>.</p></li>
 <li><p>A measurement with none shows its sample’s location under <strong>Where the sample was taken</strong>, when you may open the sample and the sample has one.</p></li>
@@ -390,7 +390,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Added</strong> and <strong>Last updated</strong>.</p></li>
 </ul>
 <p><strong>Identifiers</strong> follows. It lists each identifier the measurement carries with its type. A DOI that starts with <code class="docutils literal notranslate"><span class="pre">10.</span></code> links to doi.org. Below them are the measurement’s <strong>Local ID</strong>, when it has one, its <strong>Portal ID</strong> and its <strong>Permalink</strong>. Each identifier, the portal ID and the permalink have a button that copies it. People who may change the measurement see <strong>Edit</strong>, which opens <a class="reference internal" href="../editing-a-record/identifiers.html"><span class="std std-doc">Identifiers</span></a>.</p>
-<p><strong>For machines</strong> has a <strong>REST API</strong> button that opens the measurement’s address in the API. People who may delete the measurement see <strong>Delete this measurement</strong> as the last line, which opens <a class="reference internal" href="../editing-a-record/delete.html"><span class="std std-doc">Delete</span></a>.</p>
+<p>People who may delete the measurement see <strong>Delete this measurement</strong> as the last line, which opens <a class="reference internal" href="../editing-a-record/delete.html"><span class="std std-doc">Delete</span></a>.</p>
 </section>
 <section id="people">
 <h2>People<a class="headerlink" aria-label="Link to this heading: People" href="#people" title="Link to this heading">¶</a></h2>
@@ -446,7 +446,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#notes">Notes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measured-on">Measured on</a></li>
 <li><a class="daisy-toc-link reference internal" href="#other-measurements-on-this-sample">Other measurements on this sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cite">Cite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#citation">Citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
 <li><a class="daisy-toc-link reference internal" href="#details">Details</a></li>
 <li><a class="daisy-toc-link reference internal" href="#people">People</a></li>

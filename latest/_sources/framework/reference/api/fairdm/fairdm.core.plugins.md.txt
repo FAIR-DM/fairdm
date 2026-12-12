@@ -325,22 +325,6 @@ Bases: {py:obj}`fairdm.contrib.formats.negotiation.FormatRedirectMixin`, {py:obj
 
 ````
 
-````{py:method} get_citation_formats(citation, text) -> list[dict[str, typing.Any]]
-:canonical: fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats
-
-```{autodoc2-docstring} fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats
-```
-
-````
-
-````{py:method} get_citation_address(key) -> str | None
-:canonical: fairdm.core.plugins.RecordOverviewPlugin.get_citation_address
-
-```{autodoc2-docstring} fairdm.core.plugins.RecordOverviewPlugin.get_citation_address
-```
-
-````
-
 ````{py:method} get_cited_details(citation, text) -> dict[str, typing.Any]
 :canonical: fairdm.core.plugins.RecordOverviewPlugin.get_cited_details
 

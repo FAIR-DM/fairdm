@@ -21,8 +21,10 @@ The header is a band in the dataset's colour. It shows:
 - the dataset's creators, each linked to their page. These are the people credited as Creator.
 - a line of key facts: its **Project**, linked to its page (left out when the dataset has none or you may not see it), its **Licence** (a dash when none is chosen) and its DOI, linked to doi.org, when it has one
 - the dataset's keywords
-- a **Cite** button, which jumps to the Cite panel
+- a **Metadata** button, which opens the dataset's metadata and its citation in other formats. See [How to read a record's metadata in another format](../read-a-records-metadata-in-another-format.md).
 - a **Share** menu, which shares the dataset's permalink
+
+The **Citation**, **BibTeX** and **RIS** tabs of the Metadata window give the citation. It is written as Creators (Year). Title. Publisher. Identifier. The year is the publication date, else the date it became available, else the year the dataset was added. The identifier is the DOI link or, with no DOI, the dataset's permalink. When the dataset has a data publication, the citation is of that publication and says to cite it rather than the page. With neither, a note says the citation points at the page and will use the DOI once one is recorded on [Identifiers](../editing-a-record/identifiers.md). Reference managers read the BibTeX and RIS files.
 
 A dataset with an image shows it filling the header's right-hand side, and on a phone as a banner above the header. Selecting the image opens it at full size. A dataset without an image shows the dataset icon on a ruled grid.
 
@@ -66,11 +68,9 @@ The narrow column holds these cards, from the top:
     - Keywords make it findable (recommended, opens Keywords)
     - A related publication is linked (recommended, no link)
     - The dataset is public (recommended, opens Edit details)
-- **Cite**, the citation written as Creators (Year). Title. Publisher. Identifier. The year is the publication date, else the date it became available, else the year the dataset was added. The identifier is the DOI link or, with no DOI, the dataset's permalink. When the dataset has a data publication, the panel cites that publication and says to cite it rather than the page. With neither, a note says the citation points at the page and will use the DOI once one is recorded on [Identifiers](../editing-a-record/identifiers.md). A switch in the panel's heading sets the format to **Text**, **BibTeX** or **RIS**. **Copy** copies the format on show, and for BibTeX and RIS a **Download** link saves it as a file named after the dataset. The panel keeps the format you chose for your next visit. Reference managers read the BibTeX and RIS files.
 - **Details**, one panel of facts in sections. A fact with no value shows a dash.
     - The details: **Project**, linked to its page, with a note such as "2 other datasets in this project". The row is left out when the dataset has no project, and also when you may not see the project. **Licence**, the licence's name linked to its text. When none is chosen, the row says "None chosen yet" and warns that nobody can safely reuse the data. **Last updated**.
     - **Identifiers**: the dataset's identifiers by type, with a DOI linked to doi.org, the **Portal ID** and the **Permalink**, the dataset's permanent link. Each has a button that copies it. People who may change the dataset see **Edit**, which opens [Identifiers](../editing-a-record/identifiers.md).
-    - **For machines**, with a **REST API** button that opens the dataset in the API. See [API documentation](../api/api-docs.md).
     - People who may delete the dataset see **Delete this dataset** as the last line, which opens [Delete](../editing-a-record/delete.md).
     People who may change the dataset see **Edit** on the panel, which opens Edit details.
 - **People**, everyone credited on the dataset. The first six are named with their roles and the organization they are credited from, then up to ten more are shown as faces, each linked to their page, and a link counts the rest. **See all** opens the Contributors tab, and for people who may manage the dataset **Manage** does. With nobody credited it says "No one is credited yet."

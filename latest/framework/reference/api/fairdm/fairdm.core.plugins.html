@@ -493,8 +493,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.format_cited_names"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.format_cited_names()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.build_citation"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.build_citation()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation_formats()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_address"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation_address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_cited_details"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_cited_details()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_timeline"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_timeline()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_license_entry"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_license_entry()</span></code></a></li>
@@ -630,8 +628,8 @@ keyword arguments, and other things.</p>
 <p>One format of a record’s citation as a file, at <code class="docutils literal notranslate"><span class="pre">&lt;record&gt;/cite/&lt;format&gt;/</span></code>.</p>
 <p>The record’s overview answers who may open it, and this view asks that overview, so
 a private record answers a stranger as its page does and an unknown record is not
-found. The file is the format’s value on the overview’s own context, so it is the
-one the Cite panel shows.</p>
+found. The file is written in one of the citation formats of the portal’s format
+list, so it is the citation the Metadata viewer shows.</p>
 <p>A portal plugin that sets its own <code class="docutils literal notranslate"><span class="pre">extra_views</span></code> must list this class to keep the
 addresses.</p>
 <p>Attributes:
@@ -681,7 +679,7 @@ request: The request.
 <p>Returns:
 The file, as an attachment named after the record.</p>
 <p>Raises:
-Http404: The format is not one of <code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>.</p>
+Http404: The format is not a citation format of the format list.</p>
 </dd></dl>
 
 </dd></dl>
@@ -871,39 +869,14 @@ is a doi.org link.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats">
-<span class="sig-name descname"><span class="pre">get_citation_formats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">citation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: get_citation_formats" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats" title="Link to this definition">¶</a></dt>
-<dd><p>List the ways to take the citation, for the Cite panel and the files.</p>
-<p>Args:
-citation: The :class:<code class="docutils literal notranslate"><span class="pre">~fairdm.core.citation.Citation</span></code>.
-text: The citation as text.</p>
-<p>Returns:
-One <code class="docutils literal notranslate"><span class="pre">{&quot;key&quot;,</span> <span class="pre">&quot;label&quot;,</span> <span class="pre">&quot;value&quot;,</span> <span class="pre">&quot;url&quot;,</span> <span class="pre">&quot;download&quot;}</span></code> entry per format, in
-the order of <code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>. <code class="docutils literal notranslate"><span class="pre">url</span></code> is the format’s address beside the
-record’s page, or <code class="docutils literal notranslate"><span class="pre">None</span></code> where the portal’s plugin does not mount
-:class:<code class="docutils literal notranslate"><span class="pre">CitationFile</span></code>.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.plugins.RecordOverviewPlugin.get_citation_address">
-<span class="sig-name descname"><span class="pre">get_citation_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: get_citation_address" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_address" title="Link to this definition">¶</a></dt>
-<dd><p>Give the address of one format of the record’s citation.</p>
-<p>Args:
-key: The format’s key, one of <code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>.</p>
-<p>Returns:
-The address, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the portal’s plugin does not mount
-:class:<code class="docutils literal notranslate"><span class="pre">CitationFile</span></code>.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.plugins.RecordOverviewPlugin.get_cited_details">
 <span class="sig-name descname"><span class="pre">get_cited_details</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">citation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: get_cited_details" href="#fairdm.core.plugins.RecordOverviewPlugin.get_cited_details" title="Link to this definition">¶</a></dt>
-<dd><p>Give the two keys every record’s citation card adds to its text.</p>
+<dd><p>Give the key every record’s citation adds to its text.</p>
 <p>Args:
 citation: The :class:<code class="docutils literal notranslate"><span class="pre">~fairdm.core.citation.Citation</span></code>.
 text: The citation as text.</p>
 <p>Returns:
-<code class="docutils literal notranslate"><span class="pre">work</span></code>, the citation, and <code class="docutils literal notranslate"><span class="pre">formats</span></code>, from :meth:<code class="docutils literal notranslate"><span class="pre">get_citation_formats</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">work</span></code>, the citation.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1183,8 +1156,6 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.format_cited_names"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.format_cited_names()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.build_citation"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.build_citation()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_formats"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation_formats()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_citation_address"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_citation_address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_cited_details"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_cited_details()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_timeline"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_timeline()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.RecordOverviewPlugin.get_license_entry"><code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin.get_license_entry()</span></code></a></li>
