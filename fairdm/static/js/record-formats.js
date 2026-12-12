@@ -178,6 +178,10 @@
       open(opener.dataset.rfOpen);
     });
 
+    // Copy is the page's shared copy script (overview.js); it tells the viewer when the
+    // browser refuses.
+    dialog.addEventListener("copy-failed", function () { showFailure(); });
+
     dialog.addEventListener("close", function () {
       if (location.hash.indexOf("#metadata") === 0 || location.hash === "#cite") {
         history.replaceState(null, "", location.pathname + location.search);

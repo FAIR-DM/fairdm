@@ -115,6 +115,9 @@
             status.hidden = false;
             setTimeout(function () { status.hidden = true; }, 1600);
           }
+        }, function () {
+          // The browser refused. A container that can say so (the Metadata viewer) listens.
+          button.dispatchEvent(new CustomEvent("copy-failed", { bubbles: true }));
         });
       });
     });
