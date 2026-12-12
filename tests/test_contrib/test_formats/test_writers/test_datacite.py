@@ -10,11 +10,12 @@ from django.contrib.auth.models import AnonymousUser
 from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.db import transaction
+from django.db.models import Prefetch
 from django.test import RequestFactory, override_settings
 from jsonschema import validators
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contrib.contributors.models import Contribution, Contributor
 from fairdm.contrib.contributors.services.withholding import (
     WITHHELD_NAME,
     Withholding,
@@ -32,6 +33,7 @@ from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES
 from fairdm.factories import (
+    ContributorIdentifierFactory,
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
@@ -419,3 +421,20 @@ class TestRegisteredFormats:
 
         assert json.loads(as_json)["titles"] == [{"title": dataset.name}]
         assert fromstring(as_xml).find("d:titles/d:title", NS).text == dataset.name
+
+
+@pytest.mark.django_db
+class TestCreditsReadAsTheBaseClass:
+    @pytest.mark.parametrize("write", ["to_json", "to_xml"])
+    @pytest.mark.parametrize("role", [CREATOR, f"{CONTRIBUTOR_ROLES}/editor"])
+    def test_a_credit_read_as_the_base_class_names_the_person(self, write, role):
+        project = ProjectFactory(funding=None, visibility=Visibility.PUBLIC)
+        person = PersonFactory()
+        ContributorIdentifierFactory(related=person)
+        project.add_contributor(person, with_roles=[role])
+        record = Project.objects.prefetch_related(
+            Prefetch("contributors", Contribution.objects.select_related("contributor"))
+        ).get(pk=project.pk)
+        assert type(record.contributors.all()[0].contributor) is Contributor
+
+        assert person.name in getattr(DataCite(record, a_request()), write)()

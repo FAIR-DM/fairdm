@@ -130,7 +130,7 @@ class ProjectDataCiteTransform(BaseTransform):
         for contribution in project.contributors.all():
             if contribution.contributor is None:
                 continue
-            representation = contribution.contributor.to_datacite()
+            representation = contribution.contributor.get_real_instance().to_datacite()
             # `.all()` reads the prefetch cache; `.values_list()` would query per contribution.
             for role in contribution.roles.all():
                 if role.uri == CREATOR:
