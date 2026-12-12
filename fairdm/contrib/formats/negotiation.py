@@ -26,7 +26,8 @@ def link_header(entries, permalink) -> str:
         permalink: The record's permanent address.
 
     Returns:
-        A ``cite-as`` entry for the permalink, then one ``describedby`` entry per format.
+        A ``cite-as`` entry for the permalink, then a ``describedby`` entry for each
+        format.
     """
     values = [f'<{permalink}>; rel="cite-as"']
     for entry in entries:

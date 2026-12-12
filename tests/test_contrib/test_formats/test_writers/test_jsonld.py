@@ -168,7 +168,7 @@ class TestSampleAndMeasurement:
 
 @pytest.fixture
 def full_dataset(db):
-    """A public dataset with an abstract, a keyword, dates, two creators and a curator."""
+    """A public dataset with an abstract, a keyword, dates, creators and a curator."""
     from controlled_vocabularies.models import Record
 
     dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
