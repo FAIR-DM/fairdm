@@ -57,6 +57,11 @@ class TestTheMetadataButton:
                 failures.append(kind)
         assert failures == []
 
+    def test_the_button_announces_that_it_opens_a_dialog(self, every_kind):
+        button = page_of(every_kind["dataset"]).select_one("a[data-rf-open]")
+
+        assert button["aria-haspopup"] == "dialog"
+
     def test_a_record_with_no_api_address_has_no_button(self, every_kind, monkeypatch):
         person = every_kind["person"]
         monkeypatch.setattr(type(person), "get_api_url", lambda self: None)
@@ -88,6 +93,54 @@ class TestTheViewer:
                 failures.append(f"{kind}: addresses")
             if shown != [key for key, _ in want] or ranks != sorted(ranks):
                 failures.append(f"{kind}: order")
+        assert failures == []
+
+    def test_a_divider_sits_between_two_tabs_of_different_families_only(
+        self, every_kind
+    ):
+        failures = []
+        for kind, record in every_kind.items():
+            row = page_of(record).select_one(".rf-tabs").find_all(recursive=False)
+            order = [
+                formats.get(el["data-rf-tab"]).family
+                if el.has_attr("data-rf-tab")
+                else None
+                for el in row
+            ]
+            tabs = [family for family in order if family]
+            want = [tabs[0]]
+            for family in tabs[1:]:
+                if family != want[-1]:
+                    want.append(None)
+                want.append(family)
+            if order != want:
+                failures.append(kind)
+        assert failures == []
+
+    def test_each_tab_carries_the_download_address_file_name_and_highlighting(
+        self, every_kind
+    ):
+        highlighting = {
+            "json": "json",
+            "jsonld": "json",
+            "datacite": "json",
+            "datacite-xml": "xml",
+            "text": "prose",
+            "bibtex": "plain",
+            "ris": "plain",
+        }
+        failures = []
+        for kind, record in every_kind.items():
+            for tab in tabs_of(page_of(record)):
+                fmt = formats.get(tab["key"])
+                got = (tab["download_url"], tab["filename"], tab["language"])
+                want = (
+                    format_address(record, fmt, download=True),
+                    f"{record.uuid}.{fmt.extension}",
+                    highlighting[tab["key"]],
+                )
+                if got != want:
+                    failures.append(f"{kind} {tab['key']}")
         assert failures == []
 
     def test_a_person_and_an_organization_have_no_datacite_xml_or_citation(
