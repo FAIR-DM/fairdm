@@ -211,6 +211,22 @@
 
 ````
 
+````{py:method} identifier() -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.identifier
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.identifier
+```
+
+````
+
+````{py:method} related_identifiers() -> list[dict]
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers
+```
+
+````
+
 ````{py:method} identifiers(parts) -> tuple[list, list]
 :canonical: fairdm.contrib.formats.writers.datacite.DataCite.identifiers
 

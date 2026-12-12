@@ -263,6 +263,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
 <li><a class="daisy-toc-link reference internal" href="#formats-the-portal-offers">Formats the portal offers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-a-samples-or-a-measurements-datacite-carries">What a sample’s or a measurement’s DataCite carries</a></li>
 <li><a class="daisy-toc-link reference internal" href="#why-the-formats-have-bare-media-types">Why the formats have bare media types</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ask-the-records-page-for-a-format">Ask the record’s page for a format</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#find-the-formats-from-the-page">Find the formats from the page</a></li>
@@ -390,6 +391,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+<section id="what-a-samples-or-a-measurements-datacite-carries">
+<h2>What a sample’s or a measurement’s DataCite carries<a class="headerlink" aria-label="Link to this heading: What a sample’s or a measurement’s DataCite carries" href="#what-a-samples-or-a-measurements-datacite-carries" title="Link to this heading">¶</a></h2>
+<p>A sample or a measurement with a location of its own gives it as one <code class="docutils literal notranslate"><span class="pre">geoLocationPoint</span></code> under <code class="docutils literal notranslate"><span class="pre">geoLocations</span></code>, in longitude and latitude. A measurement with no location of its own gives none, even when its sample has one, because the reader may not be allowed to open the sample. Both name the dataset they belong to with a related identifier whose <code class="docutils literal notranslate"><span class="pre">relationType</span></code> is <code class="docutils literal notranslate"><span class="pre">IsPartOf</span></code>: the dataset’s DOI with the type <code class="docutils literal notranslate"><span class="pre">DOI</span></code> where it has one, else its permalink with the type <code class="docutils literal notranslate"><span class="pre">URL</span></code>. A credited contributor’s <code class="docutils literal notranslate"><span class="pre">contributorType</span></code> is the DataCite type of their role, and <code class="docutils literal notranslate"><span class="pre">Other</span></code> for a role DataCite has no type for, such as a sample’s collector.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PORTAL</span><span class="si">}</span><span class="s2">/api/v1/samples/rock-samples/ssBxxe75ez79rzUMWqPG3bG/"</span><span class="p">,</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"format"</span><span class="p">:</span> <span class="s2">"datacite"</span><span class="p">},</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"geoLocations"</span><span class="p">))</span>  <span class="c1"># [{"geoLocationPoint": {"pointLongitude": ..., "pointLatitude": ...}}]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"relatedIdentifiers"</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"relationType"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"IsPartOf"</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
 <section id="why-the-formats-have-bare-media-types">
 <h2>Why the formats have bare media types<a class="headerlink" aria-label="Link to this heading: Why the formats have bare media types" href="#why-the-formats-have-bare-media-types" title="Link to this heading">¶</a></h2>
 <p>The JSON-LD format is written for schema.org, and a request may name that in a <code class="docutils literal notranslate"><span class="pre">profile</span></code> parameter, as in <code class="docutils literal notranslate"><span class="pre">application/ld+json;</span> <span class="pre">profile=&quot;https://schema.org/&quot;</span></code>. The portal matches the media type without the profile, so both forms are answered.</p>
@@ -452,6 +466,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
 <li><a class="daisy-toc-link reference internal" href="#formats-the-portal-offers">Formats the portal offers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-a-samples-or-a-measurements-datacite-carries">What a sample’s or a measurement’s DataCite carries</a></li>
 <li><a class="daisy-toc-link reference internal" href="#why-the-formats-have-bare-media-types">Why the formats have bare media types</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ask-the-records-page-for-a-format">Ask the record’s page for a format</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#find-the-formats-from-the-page">Find the formats from the page</a></li>

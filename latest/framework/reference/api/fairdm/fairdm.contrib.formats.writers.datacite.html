@@ -478,6 +478,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.to_xml"><code class="docutils literal notranslate"><span class="pre">DataCite.to_xml()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.permalink"><code class="docutils literal notranslate"><span class="pre">DataCite.permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.bare_doi"><code class="docutils literal notranslate"><span class="pre">DataCite.bare_doi()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifier"><code class="docutils literal notranslate"><span class="pre">DataCite.identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers"><code class="docutils literal notranslate"><span class="pre">DataCite.related_identifiers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifiers"><code class="docutils literal notranslate"><span class="pre">DataCite.identifiers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.creators"><code class="docutils literal notranslate"><span class="pre">DataCite.creators()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.contributors"><code class="docutils literal notranslate"><span class="pre">DataCite.contributors()</span></code></a></li>
@@ -684,6 +686,24 @@ The DOI as DataCite writes it, or an empty string for no value.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.formats.writers.datacite.DataCite.identifier">
+<span class="sig-name descname"><span class="pre">identifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" aria-label="Link to this definition: identifier" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifier" title="Link to this definition">¶</a></dt>
+<dd><p>The record’s DOI, or else its permalink, as DataCite’s identifier.</p>
+<p>Returns:
+The identifier with its type, <code class="docutils literal notranslate"><span class="pre">DOI</span></code> or <code class="docutils literal notranslate"><span class="pre">URL</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers">
+<span class="sig-name descname"><span class="pre">related_identifiers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: related_identifiers" href="#fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers" title="Link to this definition">¶</a></dt>
+<dd><p>Give the record’s permalink and, for a sample or measurement, its dataset.</p>
+<p>Returns:
+The related identifiers: the permalink as a variant form of the record, and
+the dataset, by its DOI where it has one and else its permalink, as the
+whole the record is part of.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.datacite.DataCite.identifiers">
 <span class="sig-name descname"><span class="pre">identifiers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: identifiers" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifiers" title="Link to this definition">¶</a></dt>
 <dd><p>Give the record’s identifier and the other identifiers it carries.</p>
@@ -769,9 +789,12 @@ One rights entry, or none when the record has no licence.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.datacite.DataCite.geo_locations">
 <span class="sig-name descname"><span class="pre">geo_locations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: geo_locations" href="#fairdm.contrib.formats.writers.datacite.DataCite.geo_locations" title="Link to this definition">¶</a></dt>
-<dd><p>Give the box that holds the locations of a project’s or dataset’s records.</p>
+<dd><p>Give where the record is: its own point, or the box holding its records.</p>
+<p>A sample or measurement gives only its own point. A measurement with none is
+never placed where its sample is, since the reader may not be allowed to open
+the sample.</p>
 <p>Returns:
-One geo location, or none when nothing is located or the record has no box.</p>
+One geo location, or none when nothing is located.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -819,7 +842,7 @@ data: The DataCite dictionary.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.datacite.DataCite.write_geo_locations">
 <span class="sig-name descname"><span class="pre">write_geo_locations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xml</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locations</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: write_geo_locations" href="#fairdm.contrib.formats.writers.datacite.DataCite.write_geo_locations" title="Link to this definition">¶</a></dt>
-<dd><p>Write the geo locations, each a box.</p>
+<dd><p>Write the geo locations, each a point or a box.</p>
 <p>Args:
 xml: The XML generator to write to.
 locations: The geo locations of the dictionary.</p>
@@ -902,6 +925,8 @@ The XML text.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.to_xml"><code class="docutils literal notranslate"><span class="pre">DataCite.to_xml()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.permalink"><code class="docutils literal notranslate"><span class="pre">DataCite.permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.bare_doi"><code class="docutils literal notranslate"><span class="pre">DataCite.bare_doi()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifier"><code class="docutils literal notranslate"><span class="pre">DataCite.identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers"><code class="docutils literal notranslate"><span class="pre">DataCite.related_identifiers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.identifiers"><code class="docutils literal notranslate"><span class="pre">DataCite.identifiers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.creators"><code class="docutils literal notranslate"><span class="pre">DataCite.creators()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.formats.writers.datacite.DataCite.contributors"><code class="docutils literal notranslate"><span class="pre">DataCite.contributors()</span></code></a></li>
