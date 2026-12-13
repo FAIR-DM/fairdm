@@ -284,6 +284,11 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   or measurement MUST name its dataset with a related identifier whose relation type is `IsPartOf`,
   the dataset's DOI with the type `DOI` where it has one, else its permalink with the type `URL`.
   (US2)
+- **FR-005b**: A dataset MUST name its project with a related identifier whose relation type is
+  `IsPartOf`, given as a dataset names itself, and MUST leave it out for a reader who may not open
+  the project. A measurement MUST name its sample with a related identifier whose relation type is
+  `IsDerivedFrom`, the sample's DOI with the type `DOI` where it has one, else its permalink with
+  the type `URL`, and MUST leave it out for a reader who may not open the sample (ADR 0033). (US2)
 - **FR-006**: A project MUST be DataCite's `Project`, a dataset `Dataset`, a sample
   `PhysicalObject` with its sample type as its resource type, and a measurement `Dataset` with its
   measurement type as its resource type. (US2)
@@ -291,6 +296,13 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   inside a record's metadata, with no resource of their own. (US1, US2)
 - **FR-008**: The JSON-LD format MUST describe the record in schema.org terms and MUST carry
   nothing the reader could not read on the record's page. (US1, US2)
+- **FR-008a**: Every kind's JSON-LD MUST give the address of the record's page as `@id` and `url`.
+  A dataset, sample or measurement MUST give its creators and the other people and organizations
+  credited on it as `creator` and `contributor`, each with its ORCID iD or ROR ID as `@id` and the
+  affiliation its page shows, and MUST give the publisher its citation names. A dataset MUST name
+  its project, and a sample or measurement its dataset, as a node with its own `@id`, and a project
+  the reader may not open MUST be left out. A sample, or a measurement the reader may see the
+  location of, MUST give it as `spatialCoverage`. (US1, US2)
 - **FR-009**: No format of a person may carry an email address, a credential or any account detail.
   A withheld name MUST be given as the page gives it. (US1, US2)
 

@@ -21,6 +21,7 @@ The export covers every project you select, private ones included, and it names 
 The JSON export downloads `projects_export.json`. It holds one schema.org JSON-LD entry for each project:
 
 - The type `ResearchProject`.
+- The address of the project's page, as `@id` and `url`.
 - The project's name.
 - The text of its abstract description, when it has one.
 - The people credited, without their email addresses.

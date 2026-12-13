@@ -96,9 +96,14 @@ class DataCite:
         return overview_of(self.record, self.request)
 
     @cached_property
+    def page(self) -> dict:
+        """What the record's page gathers, for the request's reader."""
+        return self.overview.get_context_data()
+
+    @cached_property
     def work(self):
         """The record's citation, as its overview gives it."""
-        return self.overview.get_context_data()["citation"]["work"]
+        return self.page["citation"]["work"]
 
     @cached_property
     def data(self) -> dict:
@@ -221,12 +226,14 @@ class DataCite:
         return {"identifier": self.permalink, "identifierType": "URL"}
 
     def related_identifiers(self) -> list[dict]:
-        """Give the record's permalink and, for a sample or measurement, its dataset.
+        """Give the record's permalink and the records the reader may open around it.
 
         Returns:
-            The related identifiers: the permalink as a variant form of the record, and
-            the dataset, by its DOI where it has one and else its permalink, as the
-            whole the record is part of.
+            The related identifiers: the permalink as a variant form of the record; for
+            a sample or measurement the dataset, and for a dataset the project, as the
+            whole the record is part of; and for a measurement its sample, as the record
+            it derives from. Each is given by its DOI where it has one and else its
+            permalink. A project or sample the reader may not open is left out.
         """
         related = [
             {
@@ -235,16 +242,33 @@ class DataCite:
                 "relationType": "IsVariantFormOf",
             }
         ]
+        whole = None
         if self.kind in ("sample", "measurement"):
-            whole = DataCite(self.record.dataset, self.request).identifier
-            related.append(
-                {
-                    "relatedIdentifier": whole["identifier"],
-                    "relatedIdentifierType": whole["identifierType"],
-                    "relationType": "IsPartOf",
-                }
-            )
+            whole = self.record.dataset
+        elif self.kind == "dataset" and self.page["project_info"]:
+            whole = self.page["project_info"]["project"]
+        if whole is not None:
+            related.append(self.relation(whole, "IsPartOf"))
+        if self.kind == "measurement" and self.page["sample_visible"]:
+            related.append(self.relation(self.record.sample, "IsDerivedFrom"))
         return related
+
+    def relation(self, record, relation_type) -> dict:
+        """Name another record by its DOI, or else its permalink.
+
+        Args:
+            record: The record to name.
+            relation_type: How this record relates to it.
+
+        Returns:
+            The related identifier.
+        """
+        named = DataCite(record, self.request).identifier
+        return {
+            "relatedIdentifier": named["identifier"],
+            "relatedIdentifierType": named["identifierType"],
+            "relationType": relation_type,
+        }
 
     def identifiers(self, parts) -> tuple[list, list]:
         """Give the record's identifier and the other identifiers it carries.

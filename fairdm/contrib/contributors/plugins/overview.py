@@ -115,7 +115,7 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
             "identifier_url": identifier.resolver_url if identifier else None,
             "links": contributor.get_links_display(),
             "languages": ", ".join(contributor.get_language_names()),
-            "json_ld": json_ld(jsonld.contributor_data(contributor)),
+            "json_ld": json_ld(jsonld.contributor_data(contributor, self.request)),
             "api_url": contributor.get_api_url(),
             "urls": {
                 "projects": safe_reverse(

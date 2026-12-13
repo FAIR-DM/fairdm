@@ -195,7 +195,7 @@ class ProjectAdmin(admin.ModelAdmin):
             "contributors__contributor",
             "contributors__roles",
         )
-        projects_data = [jsonld.project_data(project) for project in queryset]
+        projects_data = [jsonld.project_data(project, request) for project in queryset]
 
         response = HttpResponse(
             json.dumps(projects_data, indent=2), content_type="application/json"
