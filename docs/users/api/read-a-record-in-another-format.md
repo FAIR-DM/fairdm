@@ -74,6 +74,9 @@ A browser or a request with no format still gets the portal's JSON or its browsa
 
 ## What a sample's or a measurement's DataCite carries
 
+The DataCite JSON of every project, dataset, sample and measurement gives the address of its page, absolute, as `url`, and keeps its permalink as a related identifier whose `relationType` is `IsVariantFormOf`. DataCite XML has no element for the address.
+
+
 A sample or a measurement with a location of its own gives it as one `geoLocationPoint` under `geoLocations`, in longitude and latitude. A measurement with no location of its own gives none, even when its sample has one, because the reader may not be allowed to open the sample. Both name the dataset they belong to with a related identifier whose `relationType` is `IsPartOf`: the dataset's DOI with the type `DOI` where it has one, else its permalink with the type `URL`. A dataset names its project the same way, when the reader may open the project. A measurement names its sample with `IsDerivedFrom` only when the reader may open the sample. A sample or measurement whose citation names nobody is credited to its dataset's creators. A credited contributor's `contributorType` is the DataCite type of their role, and `Other` for a role DataCite has no type for, such as a sample's collector.
 
 ```python

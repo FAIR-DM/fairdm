@@ -277,7 +277,10 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   where it has no DOI. Every other identifier the record carries MUST be carried too. A sample or
   measurement whose citation names nobody MUST be credited to its dataset's creators. Contributors
   the record credits beyond its creators MUST be given with their roles: a role that has a DataCite
-  contributor type gives that type, and any other role gives `Other`. (US2)
+  contributor type gives that type, and any other role gives `Other`. DataCite JSON MUST also give
+  the address of the record's page, absolute, as `url`, on a project, dataset, sample and
+  measurement, and keep the permalink as a related identifier whose relation type is
+  `IsVariantFormOf`. DataCite XML has no element for it and is unchanged. (US2)
 - **FR-005a**: A sample or measurement with a location of its own MUST give it as one
   `geoLocationPoint` in `geoLocations`. A measurement with no location of its own gives none, and
   never its sample's, since the reader may not be allowed to open the sample (ADR 0033). A sample
@@ -299,7 +302,10 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
 - **FR-008a**: Every kind's JSON-LD MUST give the address of the record's page as `@id` and `url`.
   A dataset, sample or measurement MUST give its creators and the other people and organizations
   credited on it as `creator` and `contributor`, each with its ORCID iD or ROR ID as `@id` and the
-  affiliation its page shows, and MUST give the publisher its citation names. A dataset MUST name
+  affiliation its page shows, and MUST give the publisher its citation names. A project MUST give
+  its creators and its publisher by the same citation rules, and everyone else credited on it as
+  `contributor`. A measurement MUST be a schema.org `Dataset` whose `measurementTechnique` is its
+  measurement type, and a sample a `Thing` whose `additionalType` is its sample type. A dataset MUST name
   its project, and a sample or measurement its dataset, as a node with its own `@id`, and a project
   the reader may not open MUST be left out. A sample, or a measurement the reader may see the
   location of, MUST give it as `spatialCoverage`. (US1, US2)

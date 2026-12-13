@@ -10,6 +10,7 @@ from django.utils.xmlutils import SimplerXMLGenerator
 
 from fairdm.contrib.formats.registry import kind_of
 from fairdm.contrib.formats.writers import overview_of
+from fairdm.contrib.formats.writers.jsonld import address_of
 from fairdm.contrib.import_export.utils import SPDX_IDENTIFIERS, datacite_dates
 from fairdm.core.citation import CitedName
 from fairdm.core.project.transforms import ProjectDataCiteTransform
@@ -126,6 +127,7 @@ class DataCite:
             "publisher": self.work.publisher or UNAVAILABLE,
             "publicationYear": str(self.work.year or self.record.added.year),
             "types": self.types(),
+            "url": address_of(self.record, self.request),
         }
         optional = {
             "subjects": self.subjects(),
