@@ -77,8 +77,8 @@ def xml_schema():
 @pytest.fixture(scope="module")
 def json_validator():
     schema = json.loads((SCHEMAS / "datacite_4.3_schema.json").read_text())
-    # The stored schema describes the metadata block. A landing page's `url` is a sibling
-    # attribute of it in DataCite's JSON, so it is allowed here as an absolute address.
+    # The stored schema describes the metadata block. A landing page's `url` sits beside
+    # it in DataCite's JSON, so it is allowed here as an absolute address.
     schema["properties"]["url"] = {"type": "string", "pattern": "^https?://"}
     for definition, name in CLOSED_LISTS.items():
         include = fromstring(

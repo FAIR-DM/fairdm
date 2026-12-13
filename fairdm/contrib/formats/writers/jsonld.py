@@ -57,8 +57,8 @@ def project_data(project, request) -> dict:
 
     The creators are the credited contributors the project's citation names, and the
     publisher is the one it names, as for a dataset. Everyone else credited is a
-    ``contributor``. The ``email`` key is dropped from each, which is how the contributor
-    description is shared with callers who need the address.
+    ``contributor``. The ``email`` key is dropped from each, which is how the
+    contributor description is shared with callers who need the address.
 
     Args:
         project: The project to describe.
@@ -287,7 +287,7 @@ class JsonLd:
         return data
 
     def thing_data(self, type_name) -> dict:
-        """Describe a sample as a schema.org ``Thing`` and a measurement as a ``Dataset``.
+        """Describe a sample as a ``Thing`` and a measurement as a ``Dataset``.
 
         schema.org has no type for a specimen, so a sample is a ``Thing`` of its type.
         A measurement is data, as DataCite describes it, so it is a ``Dataset`` and its
