@@ -683,7 +683,7 @@ class TestRelatedRecords:
 
 @pytest.mark.django_db
 class TestCreditOfAMeasurement:
-    def test_a_measurement_whose_citation_names_nobody_is_credited_to_its_datasets_creators(
+    def test_a_measurement_with_nobody_cited_is_credited_to_its_datasets_creators(
         self,
     ):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC)

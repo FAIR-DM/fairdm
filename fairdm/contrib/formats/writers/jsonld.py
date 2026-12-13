@@ -188,7 +188,7 @@ class JsonLd:
         """Describe the publisher the record's citation names.
 
         Returns:
-            The publisher as an ``Organization``, or ``None`` when the citation has none.
+            The publisher as an ``Organization``, or ``None`` when it has none.
         """
         publisher = self.page["citation"]["work"].publisher
         return {"@type": "Organization", "name": publisher} if publisher else None

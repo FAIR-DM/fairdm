@@ -348,7 +348,7 @@ class TestChangingTheDescription:
 
 @pytest.fixture
 def people(db):
-    """A person with an ORCID iD and an affiliation, and the organization they work for."""
+    """A person with an ORCID iD and an affiliation, and where they work."""
     from fairdm.factories import AffiliationFactory, ContributorIdentifierFactory
 
     person = PersonFactory(email="private-orcid@example.org")
