@@ -8,13 +8,13 @@ The `jsonld` format is served as `application/ld+json` with the profile `https:/
 
 | Record | schema.org type | Carries |
 |---|---|---|
-| Project | `ResearchProject` | Address, name, abstract and the people credited |
+| Project | `ResearchProject` | Address, name, abstract, creators, other contributors and publisher |
 | Dataset | `Dataset` | Address, name, identifier, abstract, licence, keywords, creators, other contributors, publisher, collection period, the variables measured, the project and the site's catalogue |
 | Sample | `Thing` | `additionalType` naming the sample type, address, name, identifier, notes, creators, other contributors, publisher, its location as `spatialCoverage` and `isPartOf` naming the dataset |
-| Measurement | `Thing` | The same, with `additionalType` naming the measurement type and the location the page shows the reader |
+| Measurement | `Dataset` | The same, with `measurementTechnique` naming the measurement type and the location the page shows the reader |
 | Person, organization | `Person`, `Organization` | What `Contributor.to_public_schema_org()` gives |
 
-Every kind gives the address of its page as both `@id` and `url`. A person or organization's ORCID iD or ROR ID, and the link they gave, are then `sameAs`. A dataset's `isPartOf` names its project, and a sample's or measurement's names its dataset, each as a node with its own `@id`. A creator or contributor of a dataset, sample or measurement is the person's or organization's own description: the ORCID iD or ROR ID as `@id`, and the affiliation their page shows. A project the reader may not open is not named.
+Every kind gives the address of its page as both `@id` and `url`. A person or organization's ORCID iD or ROR ID, and the link they gave, are then `sameAs`. A dataset's `isPartOf` names its project, and a sample's or measurement's names its dataset, each as a node with its own `@id`. A project's creators are the contributors its citation names, as a dataset's are, and its publisher is the one the citation names. A creator or contributor of a project, dataset, sample or measurement is the person's or organization's own description: the ORCID iD or ROR ID as `@id`, and the affiliation their page shows. A project the reader may not open is not named.
 
 No kind carries an email address. A person whose name is withheld is described under the placeholder name. A dataset names its variables only to a viewer who may see its records and never gives a value, and a sample or measurement carries no result.
 

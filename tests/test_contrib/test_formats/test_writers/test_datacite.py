@@ -77,6 +77,9 @@ def xml_schema():
 @pytest.fixture(scope="module")
 def json_validator():
     schema = json.loads((SCHEMAS / "datacite_4.3_schema.json").read_text())
+    # The stored schema describes the metadata block. A landing page's `url` is a sibling
+    # attribute of it in DataCite's JSON, so it is allowed here as an absolute address.
+    schema["properties"]["url"] = {"type": "string", "pattern": "^https?://"}
     for definition, name in CLOSED_LISTS.items():
         include = fromstring(
             (SCHEMAS / "include" / f"datacite-{name}-v4.xsd").read_text()
@@ -190,6 +193,42 @@ class TestDevelopmentData:
 
         assert len(records) > 10
         assert not failures
+
+
+@pytest.mark.django_db
+class TestLandingPageUrl:
+    @pytest.fixture
+    def records(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        sample = RockSampleFactory(dataset=dataset)
+        return [
+            ProjectFactory(visibility=Visibility.PUBLIC),
+            dataset,
+            sample,
+            XRFMeasurementFactory(dataset=dataset, sample=sample),
+        ]
+
+    def test_every_record_gives_its_page_as_url(self, records):
+        for record in records:
+            data = DataCite(record, a_request()).data
+
+            assert data["url"] == f"http://testserver{record.get_absolute_url()}"
+
+    def test_the_permalink_stays_a_variant_form(self, records):
+        for record in records:
+            data = DataCite(record, a_request()).data
+
+            assert {
+                "relatedIdentifier": DataCite(record, a_request()).permalink,
+                "relatedIdentifierType": "URL",
+                "relationType": "IsVariantFormOf",
+            } in data["relatedIdentifiers"]
+
+    def test_the_xml_has_no_url_element(self, records):
+        for record in records:
+            xml = DataCite(record, a_request()).to_xml()
+
+            assert "<url>" not in xml
 
 
 @pytest.mark.django_db

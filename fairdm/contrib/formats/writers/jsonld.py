@@ -11,7 +11,7 @@ from fairdm.contrib.formats.registry import kind_of
 from fairdm.contrib.formats.writers import overview_of
 from fairdm.core.citation import CitedName
 from fairdm.core.overview import as_date
-from fairdm.core.vocabularies import ABSTRACT
+from fairdm.core.vocabularies import ABSTRACT, CREATOR
 
 CONTEXT = "https://schema.org/"
 
@@ -55,7 +55,9 @@ def contributor_data(contributor, request) -> dict:
 def project_data(project, request) -> dict:
     """Describe a project as a schema.org ``ResearchProject``.
 
-    The ``email`` key is dropped from each contributor, which is how the contributor
+    The creators are the credited contributors the project's citation names, and the
+    publisher is the one it names, as for a dataset. Everyone else credited is a
+    ``contributor``. The ``email`` key is dropped from each, which is how the contributor
     description is shared with callers who need the address.
 
     Args:
@@ -84,13 +86,20 @@ def project_data(project, request) -> dict:
     )
     if abstract:
         data["description"] = abstract.value
-    contributors = [
-        contribution.contributor.to_public_schema_org()
-        for contribution in project.contributors.all()
-        if contribution.contributor is not None
+    credited = [c for c in project.contributors.all() if c.contributor is not None]
+    cited = [
+        c
+        for c in credited
+        if c.in_citation and CREATOR in {role.uri for role in c.roles.all()}
     ]
-    if contributors:
-        data["contributor"] = contributors
+    if cited:
+        data["creator"] = [c.contributor.to_public_schema_org() for c in cited]
+    site = getattr(request, "site", None)
+    if site is not None and site.name:
+        data["publisher"] = {"@type": "Organization", "name": site.name}
+    others = [c for c in credited if c not in cited]
+    if others:
+        data["contributor"] = [c.contributor.to_public_schema_org() for c in others]
     return data
 
 
@@ -278,7 +287,11 @@ class JsonLd:
         return data
 
     def thing_data(self, type_name) -> dict:
-        """Describe a sample or measurement as a schema.org ``Thing`` of its type.
+        """Describe a sample as a schema.org ``Thing`` and a measurement as a ``Dataset``.
+
+        schema.org has no type for a specimen, so a sample is a ``Thing`` of its type.
+        A measurement is data, as DataCite describes it, so it is a ``Dataset`` and its
+        type is the ``measurementTechnique``.
 
         It builds on what the dataset's description carries, so a sample is named,
         linked, identified, credited and licensed the way its dataset is, and says which
@@ -287,7 +300,8 @@ class JsonLd:
 
         Args:
             type_name: The name of the record's own type, which becomes
-                ``additionalType``.
+                ``additionalType`` for a sample and ``measurementTechnique`` for a
+                measurement.
 
         Returns:
             The description.
@@ -297,12 +311,16 @@ class JsonLd:
         record = self.overview.base_object
         url = address_of(record, request)
         primary = page["primary_identifier"]
+        is_measurement = kind_of(record) == "measurement"
         data = OrderedDict(
             [
                 ("@context", CONTEXT),
-                ("@type", "Thing"),
+                ("@type", "Dataset" if is_measurement else "Thing"),
                 ("@id", url),
-                ("additionalType", capfirst(str(type_name))),
+                (
+                    "measurementTechnique" if is_measurement else "additionalType",
+                    capfirst(str(type_name)),
+                ),
                 ("name", page.get("record_title") or str(record)),
                 ("url", url),
                 ("identifier", primary["link"] if primary else url),
@@ -316,7 +334,7 @@ class JsonLd:
         self.add_people(data, self.cited_by())
         if publisher := self.publisher_of():
             data["publisher"] = publisher
-        if kind_of(record) == "measurement":
+        if is_measurement:
             effective = page["effective_location"]
             point = effective.point if effective else None
         else:
