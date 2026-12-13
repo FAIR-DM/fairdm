@@ -24,10 +24,10 @@ fairdm.utils.location
 
 fairdm.utils.models
 fairdm.utils.utils
-fairdm.utils.brand
-fairdm.utils.context_processors
-fairdm.utils.markdown
 fairdm.utils.permissions
+fairdm.utils.markdown
+fairdm.utils.brand
 fairdm.utils.inspection
+fairdm.utils.context_processors
 fairdm.utils.choices
 ```

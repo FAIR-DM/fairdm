@@ -162,6 +162,14 @@
 
 ````
 
+````{py:method} page() -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.page
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.page
+```
+
+````
+
 ````{py:method} work()
 :canonical: fairdm.contrib.formats.writers.datacite.DataCite.work
 
@@ -223,6 +231,14 @@
 :canonical: fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers
 
 ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.related_identifiers
+```
+
+````
+
+````{py:method} relation(record, relation_type) -> dict
+:canonical: fairdm.contrib.formats.writers.datacite.DataCite.relation
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.DataCite.relation
 ```
 
 ````

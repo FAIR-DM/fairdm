@@ -27,6 +27,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`address_of <fairdm.contrib.formats.writers.jsonld.address_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.address_of
+    :summary:
+    ```
 * - {py:obj}`contributor_data <fairdm.contrib.formats.writers.jsonld.contributor_data>`
   - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.contributor_data
     :summary:
@@ -35,8 +39,8 @@
   - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.project_data
     :summary:
     ```
-* - {py:obj}`creators_of <fairdm.contrib.formats.writers.jsonld.creators_of>`
-  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.creators_of
+* - {py:obj}`people_of <fairdm.contrib.formats.writers.jsonld.people_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.people_of
     :summary:
     ```
 * - {py:obj}`write <fairdm.contrib.formats.writers.jsonld.write>`
@@ -69,24 +73,31 @@
 
 ````
 
-````{py:function} contributor_data(contributor) -> dict
+````{py:function} address_of(record, request) -> str
+:canonical: fairdm.contrib.formats.writers.jsonld.address_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.address_of
+```
+````
+
+````{py:function} contributor_data(contributor, request) -> dict
 :canonical: fairdm.contrib.formats.writers.jsonld.contributor_data
 
 ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.contributor_data
 ```
 ````
 
-````{py:function} project_data(project) -> dict
+````{py:function} project_data(project, request) -> dict
 :canonical: fairdm.contrib.formats.writers.jsonld.project_data
 
 ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.project_data
 ```
 ````
 
-````{py:function} creators_of(contributors) -> list[dict]
-:canonical: fairdm.contrib.formats.writers.jsonld.creators_of
+````{py:function} people_of(contributors) -> list[dict]
+:canonical: fairdm.contrib.formats.writers.jsonld.people_of
 
-```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.creators_of
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.people_of
 ```
 ````
 
@@ -118,6 +129,22 @@
 
 ````
 
+````{py:method} credited_beyond(creators) -> list
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.credited_beyond
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.credited_beyond
+```
+
+````
+
+````{py:method} publisher_of() -> dict | None
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.publisher_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.publisher_of
+```
+
+````
+
 ````{py:method} variables_of() -> list[str]
 :canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.variables_of
 
@@ -138,6 +165,14 @@
 :canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data
 
 ```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data
+```
+
+````
+
+````{py:method} add_people(data, creators)
+:canonical: fairdm.contrib.formats.writers.jsonld.JsonLd.add_people
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.jsonld.JsonLd.add_people
 ```
 
 ````

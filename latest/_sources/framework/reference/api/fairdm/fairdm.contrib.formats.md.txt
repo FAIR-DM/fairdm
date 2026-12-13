@@ -22,11 +22,11 @@ fairdm.contrib.formats.writers
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contrib.formats.registry
+fairdm.contrib.formats.addresses
 fairdm.contrib.formats.rendering
 fairdm.contrib.formats.viewer
-fairdm.contrib.formats.negotiation
-fairdm.contrib.formats.apps
-fairdm.contrib.formats.addresses
+fairdm.contrib.formats.registry
 fairdm.contrib.formats.shipped
+fairdm.contrib.formats.apps
+fairdm.contrib.formats.negotiation
 ```
