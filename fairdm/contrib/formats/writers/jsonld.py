@@ -3,8 +3,10 @@
 import json
 from collections import OrderedDict
 
+from django.db.models import prefetch_related_objects
 from django.utils.text import capfirst
 
+from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.formats.registry import kind_of
 from fairdm.contrib.formats.writers import overview_of
 from fairdm.core.citation import CitedName
@@ -104,6 +106,12 @@ def people_of(contributors) -> list[dict]:
     Returns:
         A schema.org ``Person`` or ``Organization`` for each.
     """
+    contributors = list(contributors)
+    prefetch_related_objects(contributors, "identifiers")
+    prefetch_related_objects(
+        [c for c in contributors if isinstance(c, Person)],
+        "affiliations__organization__identifiers",
+    )
     return [contributor.to_public_schema_org() for contributor in contributors]
 
 

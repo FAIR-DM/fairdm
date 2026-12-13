@@ -461,3 +461,27 @@ class TestTheRecordsItBelongsTo:
         geo = written(sample)["spatialCoverage"]["geo"]
 
         assert (geo["latitude"], geo["longitude"]) == (48.9, 7.8)
+
+
+@pytest.mark.django_db
+class TestTheCostOfThePeople:
+    def test_the_queries_do_not_grow_with_the_people_credited(self, every_kind, people):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        from fairdm.factories import AffiliationFactory, ContributorIdentifierFactory
+
+        dataset = every_kind["dataset"]
+        Contribution.add_to(people, dataset, roles=[CREATOR])
+        written(dataset)
+
+        with CaptureQueriesContext(connection) as one:
+            written(dataset)
+        for _ in range(3):
+            person = credited(dataset)
+            ContributorIdentifierFactory(related=person)
+            AffiliationFactory(person=person, is_primary=True)
+        with CaptureQueriesContext(connection) as several:
+            written(dataset)
+
+        assert len(several) == len(one)
