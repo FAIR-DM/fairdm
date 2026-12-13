@@ -64,10 +64,8 @@ out.
 
 ### Session 2026-12-11
 
-- Q: Where does a link ending in `#cite` land while the Cite panel is still on the page? → A: It
-  opens the viewer on the citation, as the prototype does. The Cite button in the header still
-  scrolls to the Cite panel until that panel is removed (#855). A link ending in `#cite` is
-  therefore always the viewer's, before and after the panel goes.
+- Q: Where does a link ending in `#cite` land? → A: It opens the viewer on the citation, as the
+  prototype does. The page has no Cite button and no Cite panel.
 - Q: Which creators, year, publisher and identifier do the DataCite formats give? → A: The ones the
   record's citation gives: the same people, the same year and the portal as publisher. A record
   with a DOI gives its DOI as its identifier. A record without one gives its permalink, with the
@@ -182,6 +180,8 @@ and check each is a 303 to the DataCite JSON address. Request the page's headers
    `describedby`, and the record's permalink as `cite-as`.
 9. **Given** a project, dataset, sample or measurement, **When** a program reads its DataCite XML or
    DataCite JSON, **Then** the output is valid against DataCite's published kernel-4 schema.
+   **Given** a sample or measurement with a location of its own, **When** a program reads either
+   format, **Then** the location is there as a point and the dataset is named with `IsPartOf`.
 10. **Given** a sample or measurement of any type the portal registers, **When** a program asks its
     API address for a format, **Then** the address answers for that type, with no work by the
     portal developer.
@@ -276,7 +276,22 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   gives, and the record's DOI as its identifier, or its permalink with the identifier type `URL`
   where it has no DOI. Every other identifier the record carries MUST be carried too. A sample or
   measurement whose citation names nobody MUST be credited to its dataset's creators. Contributors
-  the record credits beyond its creators MUST be given with their roles. (US2)
+  the record credits beyond its creators MUST be given with their roles: a role that has a DataCite
+  contributor type gives that type, and any other role gives `Other`. DataCite JSON MUST also give
+  the address of the record's page, absolute, as `url`, on a project, dataset, sample and
+  measurement, and keep the permalink as a related identifier whose relation type is
+  `IsVariantFormOf`. DataCite XML has no element for it and is unchanged. (US2)
+- **FR-005a**: A sample or measurement with a location of its own MUST give it as one
+  `geoLocationPoint` in `geoLocations`. A measurement with no location of its own gives none, and
+  never its sample's, since the reader may not be allowed to open the sample (ADR 0033). A sample
+  or measurement MUST name its dataset with a related identifier whose relation type is `IsPartOf`,
+  the dataset's DOI with the type `DOI` where it has one, else its permalink with the type `URL`.
+  (US2)
+- **FR-005b**: A dataset MUST name its project with a related identifier whose relation type is
+  `IsPartOf`, given as a dataset names itself, and MUST leave it out for a reader who may not open
+  the project. A measurement MUST name its sample with a related identifier whose relation type is
+  `IsDerivedFrom`, the sample's DOI with the type `DOI` where it has one, else its permalink with
+  the type `URL`, and MUST leave it out for a reader who may not open the sample (ADR 0033). (US2)
 - **FR-006**: A project MUST be DataCite's `Project`, a dataset `Dataset`, a sample
   `PhysicalObject` with its sample type as its resource type, and a measurement `Dataset` with its
   measurement type as its resource type. (US2)
@@ -284,6 +299,16 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
   inside a record's metadata, with no resource of their own. (US1, US2)
 - **FR-008**: The JSON-LD format MUST describe the record in schema.org terms and MUST carry
   nothing the reader could not read on the record's page. (US1, US2)
+- **FR-008a**: Every kind's JSON-LD MUST give the address of the record's page as `@id` and `url`.
+  A dataset, sample or measurement MUST give its creators and the other people and organizations
+  credited on it as `creator` and `contributor`, each with its ORCID iD or ROR ID as `@id` and the
+  affiliation its page shows, and MUST give the publisher its citation names. A project MUST give
+  its creators and its publisher by the same citation rules, and everyone else credited on it as
+  `contributor`. A measurement MUST be a schema.org `Dataset` whose `measurementTechnique` is its
+  measurement type, and a sample a `Thing` whose `additionalType` is its sample type. A dataset MUST name
+  its project, and a sample or measurement its dataset, as a node with its own `@id`, and a project
+  the reader may not open MUST be left out. A sample, or a measurement the reader may see the
+  location of, MUST give it as `spatialCoverage`. (US1, US2)
 - **FR-009**: No format of a person may carry an email address, a credential or any account detail.
   A withheld name MUST be given as the page gives it. (US1, US2)
 
@@ -380,10 +405,6 @@ Checked against `main` on 2026-12-11, by reading the code or requesting the addr
 
 ## Boundary
 
-- **Removing what the viewer repeats** belongs to #855, after this feature merges: the Cite button
-  and the Cite panel, the citation's own list of formats, the fact sheet's "For machines" section
-  with its placeholder, the "REST API" button on person and organization pages, and one shared copy
-  script. This feature adds the Metadata button beside them.
 - **The publishing template's schema errors** are fixed by #852. This feature builds on whichever
   version of it is on `main` when it is built.
 - **Reading other formats in** stays with #176, and #245 stays open.

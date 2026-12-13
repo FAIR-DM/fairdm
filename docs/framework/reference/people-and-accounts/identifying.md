@@ -16,7 +16,7 @@ This page lists `Identifying`, the one place a person's ORCID iD is read and kep
 | `normalise(type_, value)` | `str` or `None` | Upper-cases a value, removes its spaces and returns it when it matches the type's pattern, else `None`. A pattern is applied with `fullmatch`, so a trailing newline or a non-ASCII digit does not match |
 | `holder_of(type_, value, exclude=None)` | identifier or `None` | The identifier row, in any identifier model, that holds the value. An ISNI is compared with its spaces removed on both sides, so either spelling finds it. `exclude` is a contributor whose own identifiers are not counted |
 
-`FORMATS`, `normalise` and `holder_of` are members of the class and take no person.
+`FORMATS`, `normalise` and `holder_of` are members of the `Identifying` class and take no person.
 
 `other_identifiers()` returns the person's identifiers of the offered types. `save_other_identifiers(rows)` takes pairs of a type and a value, in one transaction. It updates or creates the identifier of each type given, deletes the offered types not given, and leaves every other type of identifier alone. The method checks each value with `holder_of` inside the transaction, so a value another profile holds, in any identifier model and for an ISNI in either spelling, raises a `ValidationError` and changes nothing.
 

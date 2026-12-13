@@ -236,7 +236,7 @@ class TestCopyAndDownload:
     def test_copy_puts_the_whole_text_on_the_clipboard_and_says_so(self, viewer):
         text = viewer.locator("[data-rf-code]").text_content()
 
-        viewer.locator("[data-rf-copy]").click()
+        viewer.locator("[data-copy-from=rf-code]").click()
 
         expect(viewer.locator(".rf-dialog .ov-copied")).to_be_visible()
         assert viewer.evaluate("navigator.clipboard.readText()") == text
@@ -250,7 +250,7 @@ class TestCopyAndDownload:
         viewer.evaluate("navigator.clipboard.writeText('before')")
 
         tab(viewer, "ris").click()
-        viewer.locator("[data-rf-copy]").click()
+        viewer.locator("[data-copy-from=rf-code]").click()
 
         expect(viewer.locator(".rf-dialog .ov-copied")).not_to_be_visible()
         assert viewer.evaluate("navigator.clipboard.readText()") == "before"
@@ -261,7 +261,7 @@ class TestCopyAndDownload:
             "() => Promise.reject(new Error('no')); }"
         )
 
-        viewer.locator("[data-rf-copy]").click()
+        viewer.locator("[data-copy-from=rf-code]").click()
 
         expect(viewer.locator("[data-rf-error]")).to_be_visible()
         expect(viewer.locator(".rf-dialog .ov-copied")).not_to_be_visible()

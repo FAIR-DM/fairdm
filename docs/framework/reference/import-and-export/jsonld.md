@@ -8,11 +8,13 @@ The `jsonld` format is served as `application/ld+json` with the profile `https:/
 
 | Record | schema.org type | Carries |
 |---|---|---|
-| Project | `ResearchProject` | Name, abstract and the people credited |
-| Dataset | `Dataset` | Name, address, identifier, abstract, licence, keywords, creators, collection period, the variables measured, the project and the site's catalogue |
-| Sample | `Thing` | `additionalType` naming the sample type, name, address, identifier, notes, creators and `isPartOf` naming the dataset |
-| Measurement | `Thing` | The same, with `additionalType` naming the measurement type |
+| Project | `ResearchProject` | Address, name, abstract, creators, other contributors and publisher |
+| Dataset | `Dataset` | Address, name, identifier, abstract, licence, keywords, creators, other contributors, publisher, collection period, the variables measured, the project and the site's catalogue |
+| Sample | `Thing` | `additionalType` naming the sample type, address, name, identifier, notes, creators, other contributors, publisher, its location as `spatialCoverage` and `isPartOf` naming the dataset |
+| Measurement | `Dataset` | The same, with `measurementTechnique` naming the measurement type and the location the page shows the reader |
 | Person, organization | `Person`, `Organization` | What `Contributor.to_public_schema_org()` gives |
+
+Every kind gives the address of its page as both `@id` and `url`. A person or organization's ORCID iD or ROR ID, and the link they gave, are then `sameAs`. A dataset's `isPartOf` names its project, and a sample's or measurement's names its dataset, each as a node with its own `@id`. A project's creators are the contributors its citation names, as a dataset's are, and its publisher is the one the citation names. A creator or contributor of a project, dataset, sample or measurement is the person's or organization's own description: the ORCID iD or ROR ID as `@id`, and the affiliation their page shows. A project the reader may not open is not named.
 
 No kind carries an email address. A person whose name is withheld is described under the placeholder name. A dataset names its variables only to a viewer who may see its records and never gives a value, and a sample or measurement carries no result.
 
@@ -23,9 +25,10 @@ No kind carries an email address. A person whose name is withheld is described u
 | Function | Returns |
 |---|---|
 | `write(record, request)` | The indented JSON text, the writer of the `jsonld` format |
-| `project_data(project)` | The `ResearchProject` dictionary, which needs no request and is what the project admin's JSON export writes |
-| `contributor_data(contributor)` | The `Person` or `Organization` dictionary, with its context |
-| `creators_of(contributors)` | A `Person` or `Organization` for each contributor, named as the page names them |
+| `project_data(project, request)` | The `ResearchProject` dictionary, which is what the project admin's JSON export writes |
+| `contributor_data(contributor, request)` | The `Person` or `Organization` dictionary, with its context and the address of its page |
+| `people_of(contributors)` | A `Person` or `Organization` for each contributor, as `Contributor.to_public_schema_org()` gives it |
+| `address_of(record, request)` | The absolute address of a record's page |
 
 `JsonLd(overview, page)` describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one. Subclass it and override a method to change how a kind is described.
 
@@ -35,6 +38,8 @@ No kind carries an email address. A person whose name is withheld is described u
 | `dataset_data()` | The `Dataset` dictionary |
 | `thing_data(type_name)` | The `Thing` dictionary of a sample or measurement |
 | `cited_by()` | The contributors a sample's or measurement's citation names, in the citation's order |
+| `credited_beyond(creators)` | The contributors the record credits who are not among the creators |
+| `publisher_of()` | The citation's publisher as an `Organization`, or `None` |
 | `variables_of()` | The labels of the fields of the records of the dataset the viewer may see |
 
 ```python

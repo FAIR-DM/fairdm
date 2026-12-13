@@ -18,7 +18,7 @@ from fairdm.contrib.contributors.services.withholding import (
     Withholding,
 )
 from fairdm.contrib.formats.registry import KINDS, formats
-from fairdm.contrib.formats.writers import jsonld
+from fairdm.contrib.formats.writers import jsonld, overview_of
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import ABSTRACT, CONTRIBUTOR_ROLES, DESCRIPTION_TYPES
 from fairdm.factories import (
@@ -113,7 +113,7 @@ class TestEachKind:
             "project": "ResearchProject",
             "dataset": "Dataset",
             "sample": "Thing",
-            "measurement": "Thing",
+            "measurement": "Dataset",
             "person": "Person",
             "organization": "Organization",
         }
@@ -142,14 +142,19 @@ class TestSampleAndMeasurement:
         assert data["isPartOf"]["@type"] == "Dataset"
         assert data["isPartOf"]["name"] == sample.dataset.name
 
-    def test_a_measurement_is_a_thing_with_its_measurement_type(self, every_kind):
+    def test_a_measurement_is_a_dataset_with_its_measurement_type_as_technique(
+        self, every_kind
+    ):
         measurement = every_kind["measurement"]
 
         data = written(measurement)
 
-        assert data["@type"] == "Thing"
+        assert data["@type"] == "Dataset"
         real = measurement.get_real_instance()
-        assert data["additionalType"] == capfirst(str(type(real)._meta.verbose_name))
+        assert data["measurementTechnique"] == capfirst(
+            str(type(real)._meta.verbose_name)
+        )
+        assert "additionalType" not in data
         assert data["isPartOf"]["name"] == measurement.dataset.name
 
     def test_a_sample_names_the_people_its_citation_names(self, every_kind):
@@ -245,22 +250,70 @@ class TestWhatASampleAndAProjectCarry:
 
         assert written(sample)["description"] == "Found loose."
 
-    def test_a_project_names_its_abstract_and_each_credited_contributor(
-        self, every_kind
-    ):
+    def test_a_project_names_its_abstract(self, every_kind):
         from fairdm.factories import ProjectDescriptionFactory
 
         project = every_kind["project"]
         ProjectDescriptionFactory(related=project, type=ABSTRACT, value="A study.")
+
+        assert written(project)["description"] == "A study."
+
+
+@pytest.mark.django_db
+class TestAProjectsPeople:
+    def test_its_creators_are_the_cited_creators_and_the_rest_contribute(
+        self, every_kind
+    ):
+        project = every_kind["project"]
         Contribution.add_to(
             OrganizationFactory(name="Survey"), project, roles=[CREATOR]
         )
+        credited(project, f"{CONTRIBUTOR_ROLES}/data-curator", last_name="Noether")
+        uncited = PersonFactory(last_name="Hidden", email="hidden@example.org")
+        contribution = Contribution.add_to(uncited, project, roles=[CREATOR])
+        contribution.in_citation = False
+        contribution.save()
 
         data = written(project)
 
-        assert data["description"] == "A study."
-        assert "Survey" in [c["name"] for c in data["contributor"]]
-        assert len(data["contributor"]) == 2
+        assert len(data["creator"]) == 2
+        assert "Survey" in [c["name"] for c in data["creator"]]
+        assert "Noether" not in json.dumps(data["creator"])
+        assert sorted(c["familyName"] for c in data["contributor"]) == [
+            "Hidden",
+            "Noether",
+        ]
+
+    def test_it_names_the_publisher_its_citation_names(self, every_kind):
+        project = every_kind["project"]
+
+        data = written(project)
+
+        assert data["publisher"] == {
+            "@type": "Organization",
+            "name": Site.objects.get_current().name,
+        }
+
+    def test_the_creators_are_the_citations_authors(self, every_kind):
+        project = every_kind["project"]
+        Contribution.add_to(
+            OrganizationFactory(name="Survey"), project, roles=[CREATOR]
+        )
+        request = a_request()
+
+        work = overview_of(project, request).get_context_data()["citation"]["work"]
+
+        creators = [
+            c.get("name") or c["familyName"] for c in written(project)["creator"]
+        ]
+        assert len(creators) == len(work.authors)
+
+    def test_it_names_no_creator_when_nobody_is_credited(self, db):
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+
+        data = written(project)
+
+        assert "creator" not in data
 
 
 @pytest.mark.django_db
@@ -344,3 +397,144 @@ class TestChangingTheDescription:
 
         assert written(every_kind["dataset"])["name"] == "A portal's own name"
         assert before != "A portal's own name"
+
+
+@pytest.fixture
+def people(db):
+    """A person with an ORCID iD and an affiliation, and where they work."""
+    from fairdm.factories import AffiliationFactory, ContributorIdentifierFactory
+
+    person = PersonFactory(email="private-orcid@example.org")
+    ContributorIdentifierFactory(related=person, value="0000-0002-1825-0097")
+    organization = OrganizationFactory(name="Survey Institute")
+    AffiliationFactory(person=person, organization=organization, is_primary=True)
+    return person
+
+
+def address_of(record):
+    return f"http://testserver{record.get_absolute_url()}"
+
+
+@pytest.mark.django_db
+class TestTheRecordsOwnAddress:
+    @pytest.mark.parametrize(
+        "kind",
+        ["project", "dataset", "sample", "measurement", "person", "organization"],
+    )
+    def test_every_kind_gives_its_page_address_as_id_and_url(self, every_kind, kind):
+        record = every_kind[kind]
+
+        data = written(record)
+
+        assert data["@id"] == data["url"] == address_of(record)
+
+    def test_a_persons_orcid_iD_is_the_same_as_the_page(self, every_kind, people):
+        data = written(people)
+
+        assert data["@id"] == address_of(people)
+        assert "https://orcid.org/0000-0002-1825-0097" in data["sameAs"]
+
+
+@pytest.mark.django_db
+class TestThePeopleOfARecord:
+    @pytest.mark.parametrize("kind", ["dataset", "sample", "measurement"])
+    def test_a_creator_carries_the_orcid_iD_and_the_affiliation(
+        self, every_kind, people, kind
+    ):
+        record = every_kind[kind]
+        role = {
+            "dataset": CREATOR,
+            "sample": f"{CONTRIBUTOR_ROLES}/collection",
+            "measurement": f"{CONTRIBUTOR_ROLES}/measurement-collection",
+        }[kind]
+        Contribution.add_to(people, record, roles=[role])
+
+        data = written(record)
+
+        entry = next(c for c in data["creator"] if "@id" in c)
+        assert entry["@id"] == "https://orcid.org/0000-0002-1825-0097"
+        assert entry["affiliation"]["name"] == "Survey Institute"
+        assert "email" not in entry
+
+    @pytest.mark.parametrize("kind", ["dataset", "sample", "measurement"])
+    def test_someone_credited_beyond_the_creators_is_a_contributor(
+        self, every_kind, kind
+    ):
+        record = every_kind[kind]
+        credited(record, f"{CONTRIBUTOR_ROLES}/data-curator", last_name="Noether")
+
+        data = written(record)
+
+        assert "Noether" in [c["familyName"] for c in data["contributor"]]
+        assert "Noether" not in json.dumps(data.get("creator"))
+
+
+@pytest.mark.django_db
+class TestTheRecordsItBelongsTo:
+    @pytest.mark.parametrize("kind", ["dataset", "sample", "measurement"])
+    def test_it_names_its_publisher_as_the_citation_does(self, every_kind, kind):
+        data = written(every_kind[kind])
+
+        assert data["publisher"]["@type"] == "Organization"
+        assert data["publisher"]["name"]
+
+    def test_a_dataset_links_its_project_by_address(self, full_dataset):
+        data = written(full_dataset)
+
+        project = data["isPartOf"]
+        assert project["@id"] == project["url"] == address_of(full_dataset.project)
+
+    @pytest.mark.parametrize("kind", ["sample", "measurement"])
+    def test_a_sample_and_a_measurement_link_their_dataset_by_address(
+        self, every_kind, kind
+    ):
+        data = written(every_kind[kind])
+
+        dataset = every_kind["dataset"]
+        assert data["isPartOf"]["@id"] == address_of(dataset)
+
+    def test_a_private_project_is_not_named_to_a_reader_who_may_not_open_it(
+        self, full_dataset
+    ):
+        full_dataset.project.visibility = Visibility.PRIVATE
+        full_dataset.project.save()
+
+        assert "isPartOf" not in written(full_dataset)
+
+    def test_a_sample_with_a_location_gives_it_as_its_spatial_coverage(
+        self, every_kind
+    ):
+        from django.contrib.gis.geos import Point
+
+        sample = every_kind["sample"]
+        assert "spatialCoverage" not in written(sample)
+        sample.location = Point(7.8, 48.9, srid=4326)
+        sample.save()
+
+        geo = written(sample)["spatialCoverage"]["geo"]
+
+        assert (geo["latitude"], geo["longitude"]) == (48.9, 7.8)
+
+
+@pytest.mark.django_db
+class TestTheCostOfThePeople:
+    def test_the_queries_do_not_grow_with_the_people_credited(self, every_kind, people):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        from fairdm.factories import AffiliationFactory, ContributorIdentifierFactory
+
+        dataset = every_kind["dataset"]
+        Contribution.add_to(people, dataset, roles=[CREATOR])
+        written(dataset)
+
+        with CaptureQueriesContext(connection) as one:
+            written(dataset)
+        for _ in range(3):
+            person = credited(dataset)
+            ContributorIdentifierFactory(related=person)
+            AffiliationFactory(person=person, is_primary=True)
+        with CaptureQueriesContext(connection) as several:
+            written(dataset)
+
+        assert len(several) == len(one)

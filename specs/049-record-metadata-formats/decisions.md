@@ -90,11 +90,13 @@ publishes one.
 
 **ADR:** none — a choice of how the tests validate, nothing downstream inherits it
 
-## D2 A sample is a schema.org Thing with an additional type
+## D2 A sample is a schema.org Thing with an additional type, a measurement a Dataset
 
 schema.org has no type for a physical specimen. A sample's JSON-LD is a `Thing` whose
 `additionalType` names its sample type, as the prototype has it. A domain vocabulary may serve
-better and can replace it inside the one JSON-LD writer.
+better and can replace it inside the one JSON-LD writer. A measurement is data, as DataCite
+describes it, so its JSON-LD is a schema.org `Dataset` with its measurement type as
+`measurementTechnique`.
 
 **ADR:** none — local to the sample's JSON-LD writer
 

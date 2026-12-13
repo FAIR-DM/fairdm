@@ -26,7 +26,7 @@ The header is a band in the sample's colour. A sample with an image shows it fil
 - The sample's name.
 - A line of key facts: the sample's **Dataset**, linked to its page, its **Local ID** when it has one, its IGSN or DOI when it has one that resolves, linked to doi.org, and **Taken at** with the coordinates to four decimal places when it has a location. The coordinates jump to the Location panel.
 - Its keywords, as badges. These are keywords chosen from a controlled vocabulary. People who may change the sample see **Edit** beside them, or **Add keywords** when there are none.
-- Buttons: **Cite**, which jumps to the Cite panel, **Share**, and for people who may change the sample **Edit**, which opens [Edit details](edit-details.md).
+- Buttons: **Metadata**, which opens the sample's metadata and its citation in other formats (see [How to read a record's metadata in another format](../read-a-records-metadata-in-another-format.md)), **Share**, and for people who may change the sample **Edit**, which opens [Edit details](edit-details.md).
 
 **Share** opens a menu headed "Share this page" with Facebook, X / Twitter, Reddit, Pinterest, **Email** and **Copy link**. Every choice shares the sample's permalink, and **Copy link** copies it.
 
@@ -70,15 +70,15 @@ With none, it reads "No measurements have been made on this sample yet."
 
 A sample type can add panels of its own to the wide column, above Notes. This is where a portal's own fields appear on the page, usually as a panel of properties, each a label over its value, with a dash where nothing is recorded. People who may change the sample see **Edit** on it, which opens Edit details. A type that adds nothing shows nothing here.
 
-## Cite
+## Citation
 
-A panel headed **Cite**, at the top of the side column, gives the citation as **Text**, **BibTeX** or **RIS**, chosen with the switch in the panel's heading. **Copy** copies the format on show, and for BibTeX and RIS a **Download** link saves it as a file named after the sample. The panel keeps the format you chose for your next visit. The sample is cited by the people credited as Collector, the year of its collection date (or the year it was added), its name and type, and the IGSN link or, with no IGSN, the sample's permalink.
+The **Citation**, **BibTeX** and **RIS** tabs of the Metadata window give the citation. The sample is cited by the people credited as Collector, the year of its collection date (or the year it was added), its name and type, and the IGSN link or, with no IGSN, the sample's permalink.
 
 A sample with no IGSN reads "This sample has no IGSN, so the citation points at this page. An IGSN gives the physical specimen an identifier that outlives the portal."
 
 ## Location
 
-A panel headed **Location**, straight after Cite, shows a map with the point marked, then **Latitude** and **Longitude** to five decimal places. **Elevation** and **Uncertainty** follow, in metres, when they are recorded. The coordinates are decimal degrees in WGS 84. The map's tile credits sit behind the (i) button in its corner. People who may change the sample see **Edit**, which opens Edit details.
+A panel headed **Location**, at the top of the side column, shows a map with the point marked, then **Latitude** and **Longitude** to five decimal places. **Elevation** and **Uncertainty** follow, in metres, when they are recorded. The coordinates are decimal degrees in WGS 84. The map's tile credits sit behind the (i) button in its corner. People who may change the sample see **Edit**, which opens Edit details.
 
 With no location it reads "No location has been recorded for this sample."
 
@@ -94,7 +94,7 @@ A panel headed **Details** holds the sample's facts in sections. A fact with no 
 
 **Identifiers** follows. It lists each identifier the sample carries with its type. A DOI or IGSN that starts with `10.` links to doi.org. Below them are the sample's **Local ID**, when it has one, its **Portal ID** and its **Permalink**. Each identifier, the portal ID and the permalink have a button that copies it. People who may change the sample see **Edit**, which opens [Identifiers](../editing-a-record/identifiers.md).
 
-**For machines** has a **REST API** button that opens the sample's address in the API. People who may delete the sample see **Delete this sample** as the last line, which opens [Delete](../editing-a-record/delete.md).
+People who may delete the sample see **Delete this sample** as the last line, which opens [Delete](../editing-a-record/delete.md).
 
 ## Related samples
 

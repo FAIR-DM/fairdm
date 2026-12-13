@@ -28,21 +28,21 @@ page. This specification describes the design that review settled on.
 ### Session 2026-09-25
 
 - Q: The four redesigns disagree on how a page is extended. The sample and measurement pages name
-  their blocks after the record (`sample.cite`, `measurement.cite`), and the project and dataset
+  their blocks after the record (`sample.details`, `measurement.details`), and the project and dataset
   pages have no blocks at all. Which scheme do the pages share? → A: One set of names on every page,
-  under `overview.`: `overview.cite` means the same place on a project as on a measurement. A
+  under `overview.`: `overview.details` means the same place on a project as on a measurement. A
   developer who has extended one page already knows how to extend the other three.
 - Q: The side-column cards are built separately on each page. Where do the shared ones live? → A:
-  As components under the `overview` namespace, such as `c-overview.cite` and `c-overview.people`. A
+  As components under the `overview` namespace, such as `c-overview.sheet` and `c-overview.people`. A
   portal developer uses the same components to build a type's own panels, so they match the rest of
   the page.
 - Q: Several parts of the pages stand in for capabilities FairDM does not have yet: publishing,
-  importing data and metadata downloads. Do they ship? → A: Yes. They ship, with one treatment
+  and importing data. Do they ship? → A: Yes. They ship, with one treatment
   across all four pages that makes it plain they are not available yet. Nothing that stands in for
   a missing capability looks or behaves as if it works. Recent activity on the project and
   dataset pages is the panel specification 038 adds. The map of a project's or
-  dataset's samples is the panel specification 037 adds. Exporting a citation is part of the
-  citation panel (FS-036).
+  dataset's samples is the panel specification 037 adds. The citation and the other metadata formats
+  are read in the Metadata viewer (FS-036, FS-049).
 - Q: Projects, datasets and samples open their overview inside a tabbed detail view that plugins
   add pages to. The measurement page stands alone with no tabs. Does it stay that way? → A: No. The
   measurement page gets the same tab strip, so all four records look and extend alike, and a
@@ -74,11 +74,11 @@ page. This specification describes the design that review settled on.
   there before now live in the side column only, so no fact is shown twice.
 - Q: How are the side column's facts grouped? → A: One fact sheet, the Details panel, holds what
   the record belongs to, its licence, its status and its dates, then its identifiers, its funding
-  and how a machine reaches it, each a section of label-and-value rows. A missing value is a dash.
+  each a section of label-and-value rows. A missing value is a dash.
   The entry that said who can see the data is gone: on a sample or measurement the licence implies
   it, and on a dataset the header's badges and notices already say it.
 - Q: In what order do the side column's panels appear? → A: The readiness checklist (team only),
-  the citation, the fact sheet, a record's key dates where they sit in the side column, People,
+  the fact sheet, a record's key dates where they sit in the side column, People,
   then panels particular to the record. Every page follows that order. A panel the record's kind of
   page has is always shown, and says what is missing when there is nothing to show.
 - Q: Who appears in the People panel? → A: Everyone credited, including the people named in the
@@ -105,8 +105,8 @@ page. This specification describes the design that review settled on.
   are of more than one type, a row of filter buttons above the list shows one type at a time.
   Related samples go in the side column as one list, each entry saying how that sample relates to
   this one (parent sample or subsample).
-- Q: Does a sample's location get a map? → A: Yes, an interactive map in the side column, straight
-  after the citation, with the point marked and the coordinates listed with it. The tile credits
+- Q: Does a sample's location get a map? → A: Yes, an interactive map in the side column, at its
+  head, with the point marked and the coordinates listed with it. The tile credits
   start closed behind their (i) button. A measurement shows its own location on the
   same kind of map, or its sample's when it has none of its own, the sample has one and the viewer
   may see the sample.
@@ -150,7 +150,7 @@ page. This specification describes the design that review settled on.
   measured on, its dataset and the identifier that resolves.
 - Q: How are the other measurements on a sample shown on a measurement? → A: As a compact table of
   name, type, dataset and date added, up to twelve, which becomes a list on a phone.
-- Q: Where does a measurement's map go? → A: Straight after the citation, as on a sample.
+- Q: Where does a measurement's map go? → A: At the head of the side column, as on a sample.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -161,7 +161,7 @@ is, its status, who leads it, where and when it runs, its keywords and four head
 band across the page. The descriptions follow, one tab per description type. The five most recently
 updated datasets are listed, each saying whether it is published and which licence it carries. Bars
 of its records by type and a chart of how it grew show what it holds. Beside the content, the side
-column gives the facts a reuser checks before going further: how to cite it, then one fact sheet
+column gives the facts a reuser checks before going further: one fact sheet
 with the details of the project (its organisation, status, the licences its datasets carry, its
 dates and how far through its timeline it is), its identifiers and who funded it, then everyone
 credited on it by name with their roles. Each part the team may change carries its own Edit. The project's team also sees a warning when the project is private, and a
@@ -268,9 +268,9 @@ A researcher opens a sample to decide whether to re-examine it or cite it. They 
 status, and what that status means for re-examining it. They see a timeline of what happened to the
 specimen: when it was collected, prepared and stored, by whom and how. They see the measurements
 made on it, including measurements another team recorded in its own dataset. In the side column
-they see a citation in DataCite's form for a physical object, a map of where it was taken, where it
+they see a map of where it was taken, where it
 sits (project and dataset), its licence, its identifiers, the samples it is related to, each saying
-how, and the people credited. The header names its dataset, its IGSN and where it was taken, and the
+how, and the people credited. The Metadata window gives its citation in DataCite's form for a physical object. The header names its dataset, its IGSN and where it was taken, and the
 measurements can be narrowed to one type. Opening the type badge shows what the registry says about that kind
 of sample. A portal that defines a rock sample type adds a panel of rock properties and a rock-type
 badge by providing one template. It fills the blocks it wants and keeps everything else.
@@ -409,18 +409,17 @@ member of its dataset's team, including the one recorded in a different dataset 
   has MUST always be shown, saying what is missing when it has nothing to show. Only the readiness
   checklist is left out, for anyone not on the record's team:
   1. the readiness checklist (team only, and only where the record has one)
-  2. the citation
-  3. the fact sheet: details, identifiers, funding where the record carries it, and how a machine
-     reaches the record
-  4. the record's key dates, where they sit in the side column
-  5. People
-  6. panels particular to the record (related publications, location, related samples)
+  2. the fact sheet: details, identifiers and funding where the record carries it
+  3. the record's key dates, where they sit in the side column
+  4. People
+  5. panels particular to the record (related publications, location, related samples)
 
-  The sample page places its own panels among these (FR-039): its location straight after the
-  citation, and its related samples before People.
+  The sample page places its own panels among these (FR-039): its location at the head of the side
+  column, and its related samples before People. The citation is not a panel: it is read in the
+  Metadata viewer (FR-014).
 - **FR-004**: Each shared panel MUST be one component under the `overview` namespace, used by every
   page that shows that panel, and usable by a portal developer in a type's own template. The shared
-  panels are the readiness checklist, the citation, the fact sheet, People, descriptions, records by
+  panels are the readiness checklist, the fact sheet, People, descriptions, records by
   type, a headline figure, a panel with a heading and an Edit control, the Edit control itself, a
   dated history, a type's own properties, and a location on a map. Every map on the overview pages
   MUST be drawn by one shared script.
@@ -442,8 +441,8 @@ member of its dataset's team, including the one recorded in a different dataset 
 - **FR-010**: The fact sheet's details section MUST hold, as rows of one layout: the records this
   one belongs to (linked, and left out when the viewer may not see them), its licence (linked to the
   licence's text, or saying none is chosen), its status where it has one, and its dates. A row with
-  no value MUST show a dash. A record MAY add rows of the same layout. The fact sheet MUST end with
-  how a machine reaches the record (its API address, and metadata downloads as not yet available).
+  no value MUST show a dash. A record MAY add rows of the same layout. The fact sheet MUST NOT have
+  a section for how a machine reaches the record: the Metadata viewer gives the record's addresses.
 - **FR-011**: The People panel MUST show everyone credited on the record, including anyone named in
   the header. It MUST name the first six with their roles, then show up to ten more as faces, then
   count the rest, with a link to the full list of contributors where the record has one. Each MUST
@@ -454,11 +453,11 @@ member of its dataset's team, including the one recorded in a different dataset 
   copy it. DOIs and IGSNs MUST link to their resolver.
 - **FR-013**: The fact sheet's funding section MUST list each award with its funder, title and
   number, linked where the award records a link. When none is recorded, it MUST say so.
-- **FR-014**: The citation panel MUST offer the record's citation as Text, BibTeX and RIS, with a way
-  to copy the format on show and to download BibTeX and RIS as files, and say when the citation
-  points at the page because the record has no DOI. The format the reader chose MUST be remembered
-  for their next visit. The header's Cite MUST lead to it. The same three formats are also the
-  citation tabs of the Metadata viewer (specification 049).
+- **FR-014**: The record's citation MUST be offered as Text, BibTeX and RIS in the Metadata viewer
+  (specification 049), with a way to copy the format on show and to download it as a file, and say
+  when the citation points at the page because the record has no DOI. The header MUST have no Cite
+  button and the side column no Cite panel. The formats are the `text`, `bibtex` and `ris` entries
+  of the metadata format list. An address that ends in `#cite` MUST open the viewer on the citation.
 - **FR-015**: The descriptions panel MUST show each description the record has, the abstract first.
   With more than one, each MUST be reachable from a tab in the panel's heading. Long text MUST fold
   after a few lines with a way to read the rest. With none, it MUST show the record's first-run
@@ -505,7 +504,7 @@ member of its dataset's team, including the one recorded in a different dataset 
 
 - **FR-025**: The project page's header MUST carry its type, its status and, when private, its
   visibility as badges, name its leaders, give its organisation, when it runs and its DOI as key
-  facts, and offer Metadata (the record in its metadata formats, specification 049), Cite, Share
+  facts, and offer Metadata (the record in its metadata formats, specification 049), Share
   and, for its team, Edit as actions.
 - **FR-026**: Its figures MUST be datasets, samples, measurements and contributors.
 - **FR-027**: Its content column MUST carry the descriptions card, the five most recently updated
@@ -513,7 +512,7 @@ member of its dataset's team, including the one recorded in a different dataset 
   update, with a way to the full list and, for its team, Add dataset), its records by type as bars
   in each type's colour, and a chart of the running total of samples and measurements by month.
 - **FR-028**: Its side column MUST carry the readiness checklist of ten items taken from DataCite's
-  required and recommended properties, the citation, and a fact sheet holding its organisation,
+  required and recommended properties, and a fact sheet holding its organisation,
   status, the licences of its datasets, when it was added and last updated, and its timeline from
   start to end with how far through it the project is, then its identifiers and funding. People
   follows.
@@ -534,7 +533,7 @@ member of its dataset's team, including the one recorded in a different dataset 
   and a chart of the running total of samples and measurements by month. An empty dataset MUST
   show its first-run state in place of the records by type and the chart.
 - **FR-033**: Its side column MUST carry the "Ready to publish?" checklist of seven required and
-  three recommended items with Publish beneath it, the citation, a fact sheet holding its project
+  three recommended items with Publish beneath it, a fact sheet holding its project
   (with how many other datasets the project has), its licence and when it was last updated, then
   its identifiers. People follows, then related publications worded from the publication's side,
   with their count.
@@ -561,8 +560,7 @@ member of its dataset's team, including the one recorded in a different dataset 
 - **FR-038**: The history timeline MUST join the sample's dates, contributor roles and descriptions
   for each step in the specimen's life into one entry per step, in date order, showing each date as
   precisely as it was recorded. It MUST be drawn as a dated timeline, the date beside each step.
-- **FR-039**: Its side column MUST carry, in order: the citation (in DataCite's form for a physical
-  object, with the IGSN where there is one); its location on a map with its coordinates, with its
+- **FR-039**: Its side column MUST carry, in order: its location on a map with its coordinates, with its
   tile credits closed behind their (i) button; a fact sheet holding its project, dataset, licence,
   status with what it means for re-examining the specimen, and when it was added and last updated,
   then its identifiers; its related samples as one list, each saying how it relates to this sample;
@@ -589,8 +587,7 @@ member of its dataset's team, including the one recorded in a different dataset 
   type, dataset and date added.
 - **FR-045**: The procedure timeline MUST follow the same rules as FR-038, for set-up, measurement
   and take-down.
-- **FR-046**: Its side column MUST carry the citation (suggesting the dataset instead when the
-  measurement has no DOI), then its own location on a map, or its sample's where the measurement has
+- **FR-046**: Its side column MUST carry its own location on a map, or its sample's where the measurement has
   none and the sample has one and may be seen, then a fact sheet holding its project, dataset,
   licence, and when it was added and last updated, then its identifiers. People follows.
 - **FR-047**: Its breadcrumbs MUST lead from the list of measurements to the measurement, the same
@@ -650,9 +647,9 @@ page, and uses the anatomy, cards and blocks from US-1 without redefining them.
 
 - **Overview page**: The first tab of a project's, dataset's, sample's or measurement's detail
   view. It describes the record to someone deciding whether to reuse, cite or complete it.
-- **Card**: One box on an overview page, such as the fact sheet or the citation, also called a
+- **Card**: One box on an overview page, such as the fact sheet or People, also called a
   panel. A shared one is one component and looks and behaves the same on every page.
-- **Overview block**: A named part of an overview page (`overview.cite`, `overview.people`) that a
+- **Overview block**: A named part of an overview page (`overview.details`, `overview.people`) that a
   template can add to or replace.
 - **Type template**: A sample or measurement type's own overview template. It extends the shared
   page and is found by its name.
@@ -670,7 +667,7 @@ page, and uses the anatomy, cards and blocks from US-1 without redefining them.
 
 ### Measurable outcomes
 
-- **SC-001**: The same fact (details, people, identifiers, citation) sits in the same position and
+- **SC-001**: The same fact (details, people, identifiers) sits in the same position and
   is drawn by the same component on all four overview pages.
 - **SC-002**: A portal developer adds a card to a sample type's page, and changes its badges, with
   one template and no Python.

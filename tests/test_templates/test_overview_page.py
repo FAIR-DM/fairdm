@@ -1,6 +1,5 @@
 """Tests for the shared overview page skeleton, ``overview/page.html``."""
 
-import json
 from urllib.parse import quote
 
 import pytest
@@ -19,7 +18,6 @@ from fairdm.utils.choices import Visibility
 
 SIDE_COLUMN_MARKERS = [
     "READINESS-MARKER",
-    "CITATION-MARKER",
     "DETAILS-MARKER",
     "IDENTIFIER-MARKER",
     "FUNDER-MARKER",
@@ -61,18 +59,7 @@ def page_context(db):
             }
         ],
         "funding": [{"funderName": "FUNDER-MARKER"}],
-        "citation": {
-            "title": "Citation",
-            "formats": [
-                {
-                    "key": "text",
-                    "label": "Text",
-                    "value": "CITATION-MARKER",
-                    "url": None,
-                    "download": False,
-                }
-            ],
-        },
+        "citation": {"title": "Citation"},
     }
 
 
@@ -126,7 +113,7 @@ class TestSideColumn:
         html = render_template(name, page_context)
 
         assert "ONLY-THIS" in html
-        assert "CITATION-MARKER" not in html
+        assert "DETAILS-MARKER" not in html
 
 
 @pytest.mark.django_db
@@ -143,7 +130,6 @@ class TestABlockThatWrapsOthersKeepsItsContent:
 
         assert "EXTRA-CARD" in html
         assert "DETAILS-MARKER" in html
-        assert "CITATION-MARKER" in html
 
     def test_adding_to_the_details_card_keeps_its_rows(
         self, child_template, render_template, page_context
@@ -443,34 +429,3 @@ class TestSampleMapOnTheOverviewPage:
         assert page.select_one("[data-card=coverage]") is not None
         assert page.select_one("[data-map]") is None
         assert not any("maplibre-gl@" in (s.get("src") or "") for s in page("script"))
-
-
-@pytest.mark.django_db
-class TestCitePanelOnEveryRecordPage:
-    @pytest.fixture(params=["project", "sample"])
-    def shown(self, request, client):
-        """A record of one kind, its overview page, and the app it belongs to."""
-        record = RECORDS[request.param]()
-        response = client.get(record.get_absolute_url())
-        assert response.status_code == 200
-        return record, BeautifulSoup(response.content, "html.parser")
-
-    def test_the_panel_offers_text_bibtex_and_ris(self, shown):
-        _, page = shown
-
-        tabs = page.select("#cite [role=tablist] [role=tab]")
-
-        assert [t["data-format"] for t in tabs] == ["text", "bibtex", "ris"]
-
-    def test_each_format_carries_the_address_that_serves_it(self, shown):
-        record, page = shown
-        page_address = record.get_absolute_url()
-
-        formats = json.loads(page.find(id="cite-formats").string)
-
-        assert [f["key"] for f in formats] == ["text", "bibtex", "ris"]
-        by_key = {f["key"]: f for f in formats}
-        for key in ("bibtex", "ris"):
-            assert by_key[key]["download"] is True
-            assert by_key[key]["url"] == f"{page_address}cite/{key}/"
-        assert by_key["text"]["download"] is False

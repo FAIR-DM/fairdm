@@ -72,6 +72,23 @@ A browser or a request with no format still gets the portal's JSON or its browsa
 | `bibtex` | BibTeX | `application/x-bibtex` | `bib` | project, dataset, sample, measurement |
 | `ris` | RIS | `application/x-research-info-systems` | `ris` | project, dataset, sample, measurement |
 
+## What a sample's or a measurement's DataCite carries
+
+The DataCite JSON of every project, dataset, sample and measurement gives the address of its page, absolute, as `url`, and keeps its permalink as a related identifier whose `relationType` is `IsVariantFormOf`. DataCite XML has no element for the address.
+
+
+A sample or a measurement with a location of its own gives it as one `geoLocationPoint` under `geoLocations`, in longitude and latitude. A measurement with no location of its own gives none, even when its sample has one, because the reader may not be allowed to open the sample. Both name the dataset they belong to with a related identifier whose `relationType` is `IsPartOf`: the dataset's DOI with the type `DOI` where it has one, else its permalink with the type `URL`. A dataset names its project the same way, when the reader may open the project. A measurement names its sample with `IsDerivedFrom` only when the reader may open the sample. A sample or measurement whose citation names nobody is credited to its dataset's creators. A credited contributor's `contributorType` is the DataCite type of their role, and `Other` for a role DataCite has no type for, such as a sample's collector.
+
+```python
+data = requests.get(
+    f"{PORTAL}/api/v1/samples/rock-samples/ssBxxe75ez79rzUMWqPG3bG/",
+    params={"format": "datacite"},
+    timeout=30,
+).json()
+print(data.get("geoLocations"))  # [{"geoLocationPoint": {"pointLongitude": ..., "pointLatitude": ...}}]
+print([r for r in data["relatedIdentifiers"] if r["relationType"] == "IsPartOf"])
+```
+
 ## Why the formats have bare media types
 
 The JSON-LD format is written for schema.org, and a request may name that in a `profile` parameter, as in `application/ld+json; profile="https://schema.org/"`. The portal matches the media type without the profile, so both forms are answered.

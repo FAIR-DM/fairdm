@@ -178,16 +178,9 @@
       open(opener.dataset.rfOpen);
     });
 
-    dialog.querySelector("[data-rf-copy]").addEventListener("click", function () {
-      var text = current && cache[current.key];
-      if (text === undefined) return;
-      navigator.clipboard.writeText(text).then(function () {
-        var status = dialog.querySelector(".ov-copied");
-        if (status) { status.hidden = false; setTimeout(function () { status.hidden = true; }, 1600); }
-      }, function () {
-        showFailure();
-      });
-    });
+    // Copy is the page's shared copy script (overview.js); it tells the viewer when the
+    // browser refuses.
+    dialog.addEventListener("copy-failed", function () { showFailure(); });
 
     dialog.addEventListener("close", function () {
       if (location.hash.indexOf("#metadata") === 0 || location.hash === "#cite") {

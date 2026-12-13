@@ -21,9 +21,11 @@ from pyecharts.charts import Line
 
 from fairdm.contrib.contributors.models import Contribution, Contributor
 from fairdm.contrib.formats.negotiation import FormatRedirectMixin
+from fairdm.contrib.formats.registry import formats
+from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins import reverse as plugin_reverse
-from fairdm.core.citation import FORMATS, Citation, CitedName
+from fairdm.core.citation import Citation, CitedName
 from fairdm.core.overview import (
     describe_coverage,
     format_authors,
@@ -80,8 +82,8 @@ class CitationFile(Plugin, View):
 
     The record's overview answers who may open it, and this view asks that overview, so
     a private record answers a stranger as its page does and an unknown record is not
-    found. The file is the format's value on the overview's own context, so it is the
-    one the Cite panel shows.
+    found. The file is written in one of the citation formats of the portal's format
+    list, so it is the citation the Metadata viewer shows.
 
     A portal plugin that sets its own ``extra_views`` must list this class to keep the
     addresses.
@@ -122,14 +124,19 @@ class CitationFile(Plugin, View):
             The file, as an attachment named after the record.
 
         Raises:
-            Http404: The format is not one of ``FORMATS``.
+            Http404: The format is not a citation format of the format list.
         """
-        chosen = next((f for f in FORMATS if f.key == kwargs["format"]), None)
-        if chosen is None:
+        chosen = formats.get(kwargs["format"])
+        if chosen is None or chosen.family != "citation":
             raise Http404(_("No such citation format."))
         citation = self.owner.get_context_data()["citation"]
-        value = next(f["value"] for f in citation["formats"] if f["key"] == chosen.key)
-        response = HttpResponse(value, content_type=chosen.content_type)
+        try:
+            value = written(citation, chosen.key)
+        except KeyError:
+            raise Http404(_("No such citation format.")) from None
+        response = HttpResponse(
+            value, content_type=f"{chosen.media_type}; charset=utf-8"
+        )
         response["Content-Disposition"] = content_disposition_header(
             True, citation["work"].filename(chosen.extension)
         )
@@ -412,64 +419,17 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
             ris_type=ris_type,
         )
 
-    def get_citation_formats(self, citation, text) -> list[dict[str, Any]]:
-        """List the ways to take the citation, for the Cite panel and the files.
-
-        Args:
-            citation: The :class:`~fairdm.core.citation.Citation`.
-            text: The citation as text.
-
-        Returns:
-            One ``{"key", "label", "value", "url", "download"}`` entry per format, in
-            the order of ``FORMATS``. ``url`` is the format's address beside the
-            record's page, or ``None`` where the portal's plugin does not mount
-            :class:`CitationFile`.
-        """
-        values = {
-            "text": text,
-            "bibtex": citation.to_bibtex(),
-            "ris": citation.to_ris(),
-        }
-        return [
-            {
-                "key": f.key,
-                "label": f.label,
-                "value": values[f.key],
-                "url": self.get_citation_address(f.key),
-                "download": f.downloadable,
-            }
-            for f in FORMATS
-        ]
-
-    def get_citation_address(self, key) -> str | None:
-        """Give the address of one format of the record's citation.
-
-        Args:
-            key: The format's key, one of ``FORMATS``.
-
-        Returns:
-            The address, or ``None`` when the portal's plugin does not mount
-            :class:`CitationFile`.
-        """
-        try:
-            return plugin_reverse(self.base_object, "overview-citation", format=key)
-        except NoReverseMatch:
-            return None
-
     def get_cited_details(self, citation, text) -> dict[str, Any]:
-        """Give the two keys every record's citation card adds to its text.
+        """Give the key every record's citation adds to its text.
 
         Args:
             citation: The :class:`~fairdm.core.citation.Citation`.
             text: The citation as text.
 
         Returns:
-            ``work``, the citation, and ``formats``, from :meth:`get_citation_formats`.
+            ``work``, the citation.
         """
-        return {
-            "work": citation,
-            "formats": self.get_citation_formats(citation, text),
-        }
+        return {"work": citation}
 
     def get_timeline(self, steps, dates, descriptions, entries) -> list[dict[str, Any]]:
         """Join the three ways the vocabularies describe a step in a record's life.

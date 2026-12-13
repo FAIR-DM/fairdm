@@ -10,6 +10,7 @@ from django.utils.xmlutils import SimplerXMLGenerator
 
 from fairdm.contrib.formats.registry import kind_of
 from fairdm.contrib.formats.writers import overview_of
+from fairdm.contrib.formats.writers.jsonld import address_of
 from fairdm.contrib.import_export.utils import SPDX_IDENTIFIERS, datacite_dates
 from fairdm.core.citation import CitedName
 from fairdm.core.project.transforms import ProjectDataCiteTransform
@@ -96,9 +97,14 @@ class DataCite:
         return overview_of(self.record, self.request)
 
     @cached_property
+    def page(self) -> dict:
+        """What the record's page gathers, for the request's reader."""
+        return self.overview.get_context_data()
+
+    @cached_property
     def work(self):
         """The record's citation, as its overview gives it."""
-        return self.overview.get_context_data()["citation"]["work"]
+        return self.page["citation"]["work"]
 
     @cached_property
     def data(self) -> dict:
@@ -121,19 +127,14 @@ class DataCite:
             "publisher": self.work.publisher or UNAVAILABLE,
             "publicationYear": str(self.work.year or self.record.added.year),
             "types": self.types(),
+            "url": address_of(self.record, self.request),
         }
         optional = {
             "subjects": self.subjects(),
             "contributors": self.contributors(parts),
             "dates": self.dates(parts),
             "alternateIdentifiers": alternates,
-            "relatedIdentifiers": [
-                {
-                    "relatedIdentifier": self.permalink,
-                    "relatedIdentifierType": "URL",
-                    "relationType": "IsVariantFormOf",
-                }
-            ],
+            "relatedIdentifiers": self.related_identifiers(),
             "version": self.version(),
             "rightsList": self.rights(),
             "descriptions": parts.get("descriptions"),
@@ -214,6 +215,63 @@ class DataCite:
             value = value.removeprefix(prefix)
         return value
 
+    @cached_property
+    def identifier(self) -> dict:
+        """The record's DOI, or else its permalink, as DataCite's identifier.
+
+        Returns:
+            The identifier with its type, ``DOI`` or ``URL``.
+        """
+        doi = self.bare_doi(self.work.doi)
+        if doi:
+            return {"identifier": doi, "identifierType": "DOI"}
+        return {"identifier": self.permalink, "identifierType": "URL"}
+
+    def related_identifiers(self) -> list[dict]:
+        """Give the record's permalink and the records the reader may open around it.
+
+        Returns:
+            The related identifiers: the permalink as a variant form of the record; for
+            a sample or measurement the dataset, and for a dataset the project, as the
+            whole the record is part of; and for a measurement its sample, as the record
+            it derives from. Each is given by its DOI where it has one and else its
+            permalink. A project or sample the reader may not open is left out.
+        """
+        related = [
+            {
+                "relatedIdentifier": self.permalink,
+                "relatedIdentifierType": "URL",
+                "relationType": "IsVariantFormOf",
+            }
+        ]
+        whole = None
+        if self.kind in ("sample", "measurement"):
+            whole = self.record.dataset
+        elif self.kind == "dataset" and self.page["project_info"]:
+            whole = self.page["project_info"]["project"]
+        if whole is not None:
+            related.append(self.relation(whole, "IsPartOf"))
+        if self.kind == "measurement" and self.page["sample_visible"]:
+            related.append(self.relation(self.record.sample, "IsDerivedFrom"))
+        return related
+
+    def relation(self, record, relation_type) -> dict:
+        """Name another record by its DOI, or else its permalink.
+
+        Args:
+            record: The record to name.
+            relation_type: How this record relates to it.
+
+        Returns:
+            The related identifier.
+        """
+        named = DataCite(record, self.request).identifier
+        return {
+            "relatedIdentifier": named["identifier"],
+            "relatedIdentifierType": named["identifierType"],
+            "relationType": relation_type,
+        }
+
     def identifiers(self, parts) -> tuple[list, list]:
         """Give the record's identifier and the other identifiers it carries.
 
@@ -225,10 +283,7 @@ class DataCite:
             ``URL``, and the alternate identifiers.
         """
         doi = self.bare_doi(self.work.doi)
-        if doi:
-            primary = [{"identifier": doi, "identifierType": "DOI"}]
-        else:
-            primary = [{"identifier": self.permalink, "identifierType": "URL"}]
+        primary = [self.identifier]
         alternates = list(parts.get("alternateIdentifiers", []))
         alternates += [
             {
@@ -375,11 +430,27 @@ class DataCite:
         return [rights]
 
     def geo_locations(self) -> list[dict]:
-        """Give the box that holds the locations of a project's or dataset's records.
+        """Give where the record is: its own point, or the box holding its records.
+
+        A sample or measurement gives only its own point. A measurement with none is
+        never placed where its sample is, since the reader may not be allowed to open
+        the sample.
 
         Returns:
-            One geo location, or none when nothing is located or the record has no box.
+            One geo location, or none when nothing is located.
         """
+        if self.kind in ("sample", "measurement"):
+            point = self.record.location
+            if point is None:
+                return []
+            return [
+                {
+                    "geoLocationPoint": {
+                        "pointLongitude": point.x,
+                        "pointLatitude": point.y,
+                    }
+                }
+            ]
         coverage = getattr(self.record, "spatial_coverage", lambda: None)()
         if coverage is None:
             return []
@@ -570,7 +641,7 @@ class DataCite:
             self.write_funding(xml, data["fundingReferences"])
 
     def write_geo_locations(self, xml, locations):
-        """Write the geo locations, each a box.
+        """Write the geo locations, each a point or a box.
 
         Args:
             xml: The XML generator to write to.
@@ -579,10 +650,12 @@ class DataCite:
         xml.startElement("geoLocations", {})
         for location in locations:
             xml.startElement("geoLocation", {})
-            xml.startElement("geoLocationBox", {})
-            for side, value in location["geoLocationBox"].items():
-                leaf(xml, side, value)
-            xml.endElement("geoLocationBox")
+            for shape in ("geoLocationPoint", "geoLocationBox"):
+                if shape in location:
+                    xml.startElement(shape, {})
+                    for side, value in location[shape].items():
+                        leaf(xml, side, value)
+                    xml.endElement(shape)
             xml.endElement("geoLocation")
         xml.endElement("geoLocations")
 
