@@ -32,7 +32,7 @@ from fairdm.core.project.models import Project
 from fairdm.core.project.plugins import Overview as ProjectOverview
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
-from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES
+from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES, IGSN
 from fairdm.factories import (
     ContributorIdentifierFactory,
     DatasetFactory,
@@ -44,6 +44,7 @@ from fairdm.factories.core import (
     DatasetDateFactory,
     DatasetIdentifierFactory,
     ProjectIdentifierFactory,
+    SampleIdentifierFactory,
 )
 from fairdm.utils.choices import Visibility
 
@@ -513,7 +514,10 @@ class TestLocationAndDataset:
             "relationType": "IsPartOf",
         } in data["relatedIdentifiers"]
 
-    def test_a_dataset_is_part_of_nothing(self, dataset):
+    def test_a_dataset_with_no_project_is_part_of_nothing(self, dataset):
+        dataset.project = None
+        dataset.save()
+
         relations = DataCite(dataset, a_request()).data["relatedIdentifiers"]
 
         assert [r["relationType"] for r in relations] == ["IsVariantFormOf"]
@@ -592,3 +596,114 @@ class TestCreditsReadAsTheBaseClass:
         assert type(record.contributors.all()[0].contributor) is Contributor
 
         assert person.name in getattr(DataCite(record, a_request()), write)()
+
+
+@pytest.mark.django_db
+class TestRelatedRecords:
+    """A record names the records around it, as far as the reader may open them."""
+
+    @staticmethod
+    def related(record, relation, request=None):
+        data = DataCite(record, request or a_request()).data
+        return [
+            (r["relatedIdentifier"], r["relatedIdentifierType"])
+            for r in data["relatedIdentifiers"]
+            if r["relationType"] == relation
+        ]
+
+    def test_a_dataset_names_its_project_by_the_projects_permalink(
+        self, xml_schema, json_validator
+    ):
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, project=project)
+
+        writer = DataCite(dataset, a_request())
+
+        assert self.related(dataset, "IsPartOf") == [
+            (f"http://testserver/{project.uuid}/", "URL")
+        ]
+        data = json.loads(writer.to_json())
+        assert [e.message for e in json_validator.iter_errors(data)] == []
+        assert [str(e.reason) for e in xml_schema.iter_errors(writer.to_xml())] == []
+
+    def test_a_dataset_names_its_project_by_the_projects_doi_when_it_has_one(self):
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+        ProjectIdentifierFactory(related=project, value="10.1234/project")
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, project=project)
+
+        assert self.related(dataset, "IsPartOf") == [("10.1234/project", "DOI")]
+
+    def test_a_private_project_is_not_named_to_a_reader_who_may_not_open_it(self):
+        project = ProjectFactory(visibility=Visibility.PRIVATE)
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, project=project)
+
+        assert self.related(dataset, "IsPartOf") == []
+
+    def test_a_measurement_names_its_sample_when_the_reader_may_open_it(
+        self, xml_schema, json_validator
+    ):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        sample = RockSampleFactory(dataset=dataset)
+        measurement = XRFMeasurementFactory(dataset=dataset, sample=sample)
+
+        writer = DataCite(measurement, a_request())
+
+        assert self.related(measurement, "IsDerivedFrom") == [
+            (f"http://testserver/{sample.uuid}/", "URL")
+        ]
+        data = json.loads(writer.to_json())
+        assert [e.message for e in json_validator.iter_errors(data)] == []
+        assert [str(e.reason) for e in xml_schema.iter_errors(writer.to_xml())] == []
+
+    def test_a_measurement_names_its_sample_by_the_samples_igsn_when_it_has_one(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        sample = RockSampleFactory(dataset=dataset)
+        SampleIdentifierFactory(related=sample, type=IGSN, value="10.1234/sample")
+        measurement = XRFMeasurementFactory(dataset=dataset, sample=sample)
+
+        assert self.related(measurement, "IsDerivedFrom") == [("10.1234/sample", "DOI")]
+
+    def test_a_measurement_never_names_a_sample_the_reader_may_not_open(self):
+        sample = RockSampleFactory(
+            dataset=DatasetFactory(visibility=Visibility.PRIVATE)
+        )
+        measurement = XRFMeasurementFactory(
+            dataset=DatasetFactory(visibility=Visibility.PUBLIC), sample=sample
+        )
+
+        assert self.related(measurement, "IsDerivedFrom") == []
+
+    def test_a_sample_and_a_dataset_name_no_sample(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        sample = RockSampleFactory(dataset=dataset)
+
+        assert self.related(sample, "IsDerivedFrom") == []
+        assert self.related(dataset, "IsDerivedFrom") == []
+
+
+@pytest.mark.django_db
+class TestCreditOfAMeasurement:
+    def test_a_measurement_whose_citation_names_nobody_is_credited_to_its_datasets_creators(
+        self,
+    ):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        creator = PersonFactory()
+        Contribution.add_to(creator, dataset, roles=[CREATOR])
+        measurement = XRFMeasurementFactory(
+            dataset=dataset, sample=RockSampleFactory(dataset=dataset)
+        )
+        assert citation_of(measurement).authors == []
+
+        data = DataCite(measurement, a_request()).data
+
+        assert [c["name"] for c in data["creators"]] == [creator.name]
+
+    def test_it_is_unavailable_only_when_the_dataset_has_no_creators_either(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+        measurement = XRFMeasurementFactory(
+            dataset=dataset, sample=RockSampleFactory(dataset=dataset)
+        )
+
+        data = DataCite(measurement, a_request()).data
+
+        assert data["creators"] == [{"name": "(:unav)"}]
