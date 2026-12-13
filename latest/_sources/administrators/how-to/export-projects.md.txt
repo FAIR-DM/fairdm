@@ -24,7 +24,7 @@ The JSON export downloads `projects_export.json`. It holds one schema.org JSON-L
 - The address of the project's page, as `@id` and `url`.
 - The project's name.
 - The text of its abstract description, when it has one.
-- The people credited, without their email addresses.
+- The creators the project's citation names, the other people credited as contributors, and the site as publisher, without email addresses.
 
 The DataCite export downloads `projects_datacite.json`. It holds one DataCite entry for each project:
 

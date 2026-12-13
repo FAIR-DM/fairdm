@@ -574,8 +574,10 @@ The schema.org <code class="docutils literal notranslate"><span class="pre">Pers
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.jsonld.project_data">
 <span class="sig-name descname"><span class="pre">project_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" aria-label="Link to this definition: project_data" href="#fairdm.contrib.formats.writers.jsonld.project_data" title="Link to this definition">¶</a></dt>
 <dd><p>Describe a project as a schema.org <code class="docutils literal notranslate"><span class="pre">ResearchProject</span></code>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">email</span></code> key is dropped from each contributor, which is how the contributor
-description is shared with callers who need the address.</p>
+<p>The creators are the credited contributors the project’s citation names, and the
+publisher is the one it names, as for a dataset. Everyone else credited is a
+<code class="docutils literal notranslate"><span class="pre">contributor</span></code>. The <code class="docutils literal notranslate"><span class="pre">email</span></code> key is dropped from each, which is how the
+contributor description is shared with callers who need the address.</p>
 <p>Args:
 project: The project to describe.
 request: The current request.</p>
@@ -667,14 +669,18 @@ The description.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data">
 <span class="sig-name descname"><span class="pre">thing_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type_name</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" aria-label="Link to this definition: thing_data" href="#fairdm.contrib.formats.writers.jsonld.JsonLd.thing_data" title="Link to this definition">¶</a></dt>
-<dd><p>Describe a sample or measurement as a schema.org <code class="docutils literal notranslate"><span class="pre">Thing</span></code> of its type.</p>
+<dd><p>Describe a sample as a <code class="docutils literal notranslate"><span class="pre">Thing</span></code> and a measurement as a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>.</p>
+<p>schema.org has no type for a specimen, so a sample is a <code class="docutils literal notranslate"><span class="pre">Thing</span></code> of its type.
+A measurement is data, as DataCite describes it, so it is a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> and its
+type is the <code class="docutils literal notranslate"><span class="pre">measurementTechnique</span></code>.</p>
 <p>It builds on what the dataset’s description carries, so a sample is named,
 linked, identified, credited and licensed the way its dataset is, and says which
 dataset it belongs to. It carries only what the record’s page shows, and no
 result value.</p>
 <p>Args:
 type_name: The name of the record’s own type, which becomes
-<code class="docutils literal notranslate"><span class="pre">additionalType</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">additionalType</span></code> for a sample and <code class="docutils literal notranslate"><span class="pre">measurementTechnique</span></code> for a
+measurement.</p>
 <p>Returns:
 The description.</p>
 </dd></dl>

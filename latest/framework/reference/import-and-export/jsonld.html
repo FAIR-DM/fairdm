@@ -476,7 +476,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p>Project</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ResearchProject</span></code></p></td>
-<td><p>Address, name, abstract and the people credited</p></td>
+<td><p>Address, name, abstract, creators, other contributors and publisher</p></td>
 </tr>
 <tr class="row-odd"><td><p>Dataset</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></p></td>
@@ -487,8 +487,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">additionalType</span></code> naming the sample type, address, name, identifier, notes, creators, other contributors, publisher, its location as <code class="docutils literal notranslate"><span class="pre">spatialCoverage</span></code> and <code class="docutils literal notranslate"><span class="pre">isPartOf</span></code> naming the dataset</p></td>
 </tr>
 <tr class="row-odd"><td><p>Measurement</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Thing</span></code></p></td>
-<td><p>The same, with <code class="docutils literal notranslate"><span class="pre">additionalType</span></code> naming the measurement type and the location the page shows the reader</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></p></td>
+<td><p>The same, with <code class="docutils literal notranslate"><span class="pre">measurementTechnique</span></code> naming the measurement type and the location the page shows the reader</p></td>
 </tr>
 <tr class="row-even"><td><p>Person, organization</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
@@ -497,7 +497,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Every kind gives the address of its page as both <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code>. A person or organization’s ORCID iD or ROR ID, and the link they gave, are then <code class="docutils literal notranslate"><span class="pre">sameAs</span></code>. A dataset’s <code class="docutils literal notranslate"><span class="pre">isPartOf</span></code> names its project, and a sample’s or measurement’s names its dataset, each as a node with its own <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>. A creator or contributor of a dataset, sample or measurement is the person’s or organization’s own description: the ORCID iD or ROR ID as <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, and the affiliation their page shows. A project the reader may not open is not named.</p>
+<p>Every kind gives the address of its page as both <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code>. A person or organization’s ORCID iD or ROR ID, and the link they gave, are then <code class="docutils literal notranslate"><span class="pre">sameAs</span></code>. A dataset’s <code class="docutils literal notranslate"><span class="pre">isPartOf</span></code> names its project, and a sample’s or measurement’s names its dataset, each as a node with its own <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>. A project’s creators are the contributors its citation names, as a dataset’s are, and its publisher is the one the citation names. A creator or contributor of a project, dataset, sample or measurement is the person’s or organization’s own description: the ORCID iD or ROR ID as <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, and the affiliation their page shows. A project the reader may not open is not named.</p>
 <p>No kind carries an email address. A person whose name is withheld is described under the placeholder name. A dataset names its variables only to a viewer who may see its records and never gives a value, and a sample or measurement carries no result.</p>
 </section>
 <section id="functions-and-the-jsonld-class">
