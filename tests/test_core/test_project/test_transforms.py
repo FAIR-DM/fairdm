@@ -1,6 +1,7 @@
 """Tests for the DataCite and JSON-LD exports in ``fairdm.core.project.transforms``."""
 
 import pytest
+from django.test import RequestFactory
 
 from fairdm.contrib.formats.writers.jsonld import project_data
 from fairdm.core.project.transforms import to_datacite
@@ -166,7 +167,7 @@ class TestToJsonLd:
 
         project = ProjectFactory(name="A Research Project", funding=None)
 
-        data = project_data(project)
+        data = project_data(project, RequestFactory().get("/"))
 
         assert "@context" in data
         assert data["@type"] == "ResearchProject"
@@ -182,7 +183,7 @@ class TestToJsonLd:
             person, with_roles=[f"{CONTRIBUTOR_ROLES}/project-member"]
         )
 
-        data = project_data(project)
+        data = project_data(project, RequestFactory().get("/"))
 
         assert data["contributor"]
         for representation in data["contributor"]:
