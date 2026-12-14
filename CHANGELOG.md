@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.10.0] - 2026-12-14
+
 ### Changed
 
 - **DataCite JSON gives a record's page as `url`, a project's JSON-LD gives its creators and publisher, and a measurement's JSON-LD is a `Dataset`.** The DataCite JSON of a project, dataset, sample and measurement carries its page address as `url`, beside the permalink related identifier. A project's JSON-LD gives `creator` and `publisher` by the rules its citation uses, and everyone else credited as `contributor`. A measurement's JSON-LD is a schema.org `Dataset` with its measurement type as `measurementTechnique` where it was a `Thing` with `additionalType`; a sample stays a `Thing`.
