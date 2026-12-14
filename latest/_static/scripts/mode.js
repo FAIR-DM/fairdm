@@ -91,9 +91,7 @@
   window.sphinxDaisyui.mode = {
     apply: apply,
     choose: choose,
-    stored: stored,
     choice: choice,
-    offered: offered,
   };
 
   /* In auto the page follows the system, also when the theme menu is not placed. */

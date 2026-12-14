@@ -79,11 +79,12 @@
 
   function fillBanner(versions) {
     const preferred = versions.find((entry) => entry.preferred);
-    if (!preferred || preferred.version === match) return;
+    /* Without a version_match the build cannot tell which version it is. */
+    if (!match || !preferred || preferred.version === match) return;
     const current = versions.find((entry) => entry.version === match);
     const text = banner.dataset.textMessage
-      .replace("%(version)s", current ? nameOf(current) : match)
-      .replace("%(preferred)s", nameOf(preferred));
+      .replace("%(version)s", () => (current ? nameOf(current) : match))
+      .replace("%(preferred)s", () => nameOf(preferred));
     banner.textContent = text + " ";
     const root = webAddress(preferred.url);
     if (root) {

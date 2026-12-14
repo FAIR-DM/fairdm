@@ -12,7 +12,7 @@
 <meta name="description" content="A portal builds a REST API for its own records, so a script can read what a person reads and change what that person may change. Every sample and measurement type a portal adds gets its own address..." />
 
     <title>REST API &#8212; fairdm 0.10.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=ecf1b168" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
@@ -79,7 +79,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
 
     <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
-      <div class="navbar mx-auto min-h-16 max-w-[96rem] gap-2 px-3 sm:px-4">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
         <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
         <div class="flex min-w-0 items-center gap-2">
 <a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
@@ -137,29 +137,40 @@ commentsRunWhenDOMLoaded(addUtterances);
 
     <aside class="daisy-area-primary" aria-label="Site navigation">
       <div class="daisy-primary-inner">
-        <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
-          
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
 <a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
     <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
     <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
 </a>
-          <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
         </div>
-        <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
-          <nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
-            <ul class="menu menu-sm w-full p-0">
-                <li><a href="../../about/index.html">About</a></li>
-                <li><a href="../../users/index.html">Users</a></li>
-                <li><a href="../../administrators/index.html">Administrators</a></li>
-                <li><a href="../../portal-developers/index.html">Portal developers</a></li>
-                <li><a href="../index.html" class="menu-active" aria-current="true">Framework</a></li>
-                <li><a href="../../changelog.html">Changelog</a></li>
-                <li><a href="../../reference/glossary.html">Glossary</a></li>
-            </ul>
-          </nav>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
           
-<nav class="daisy-nav" aria-label="Documentation"><ul class="daisy-nav-list">
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/index.html">Extending pages</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Extending pages"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/create-a-plugin.html">Create a plugin</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/extending-pages/add-pages-to-a-plugin.html">Add pages to a plugin</a></li>
@@ -220,6 +231,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/rest-api/restrict-api-tokens-to-some-people.html">Restrict API tokens to some people</a></li>
 </ul>
 </li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/data-model/index.html">Data model</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Data model"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/project.html">Project</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/data-model/dataset.html">Dataset</a></li>
@@ -337,6 +351,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="configuration-over-code.html">Configuration over code</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="what-registering-a-type-produces.html">What registering a type produces</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="sample-and-measurement-storage.html">Sample and measurement storage</a></li>
@@ -351,6 +368,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">REST API</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="file-import-and-export.html">File import and export</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="why-factories-create-metadata-only-when-asked.html">Why factories create metadata only when asked</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Contributing</span></p>
+<ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../contributing/index.html">Contributing to FairDM</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Contributing to FairDM"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/set-up-a-development-checkout.html">Set up a development checkout</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/make-a-change.html">Make a change and open a pull request</a></li>
@@ -429,6 +449,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 </ul>
+</div>
 </nav>
           
         </div>
@@ -436,7 +457,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     </aside>
     <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
     <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
-      <div class="mx-auto max-w-[46rem] pt-6 pb-10">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
           <div class="daisy-article-header flex min-h-8 items-center gap-3">
             <div class="min-w-0 flex-1">
 <nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
@@ -522,7 +543,7 @@ and the <a class="reference internal" href="../reference/rest-api.html"><span cl
       <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
         <div class="flex flex-col gap-1"></div>
-        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.3.0.</p></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.4.0.</p></div>
       </div>
     </footer>
   </div>
