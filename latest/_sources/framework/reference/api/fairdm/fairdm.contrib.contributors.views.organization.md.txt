@@ -87,12 +87,12 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 
 ````
 
-````{py:attribute} toolbar_filters
-:canonical: fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters
+````{py:attribute} filter_layout
+:canonical: fairdm.contrib.contributors.views.organization.OrganizationListView.filter_layout
 :value: >
-   ['q', 'country']
+   'Layout(...)'
 
-```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationListView.toolbar_filters
+```{autodoc2-docstring} fairdm.contrib.contributors.views.organization.OrganizationListView.filter_layout
 ```
 
 ````

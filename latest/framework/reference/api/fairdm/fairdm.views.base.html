@@ -383,6 +383,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../contributing/rebuild-the-stylesheet.html">Rebuild the stylesheet</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../contributing/standards/testing.html">Testing standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../contributing/standards/django.html">Django standards</a></li>
@@ -603,8 +604,10 @@ Default: <code class="docutils literal notranslate"><span class="pre">None</span
 filterset_class: A <code class="docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code> subclass holding the
 page’s search (<code class="docutils literal notranslate"><span class="pre">mvp.filters.SearchFilter</span></code>), sort
 (<code class="docutils literal notranslate"><span class="pre">mvp.filters.SortFilter</span></code>) and filters. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.
-toolbar_filters (list[str]): Names of the filterset fields drawn in
-the toolbar. The others sit in the filter panel. Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+filter_layout: A crispy-forms <code class="docutils literal notranslate"><span class="pre">Layout</span></code> that says where each filter
+goes. <code class="docutils literal notranslate"><span class="pre">ToolbarDropdown</span></code> and <code class="docutils literal notranslate"><span class="pre">ToolbarInline</span></code> items sit in the
+toolbar and every other field sits in the filter panel. The search
+and the sort keep their own places. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>Override hooks:
 get_queryset(): Return the base queryset (add <code class="docutils literal notranslate"><span class="pre">select_related</span></code> /
 <code class="docutils literal notranslate"><span class="pre">prefetch_related</span></code> here for performance).
@@ -622,7 +625,9 @@ filter: Active <code class="docutils literal notranslate"><span class="pre">Filt
 object_list: The paginated queryset.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>import django_filters
+from crispy_forms.layout import Layout
 from mvp.filters import SearchFilter, SortFilter
+from mvp_forms.layout import ToolbarDropdown
 
 from fairdm.views import FairDMListView
 from .models import Project
@@ -640,7 +645,7 @@ class ProjectFilter(django_filters.FilterSet):
 class ProjectListView(FairDMListView):
     model = Project
     filterset_class = ProjectFilter
-    toolbar_filters = ["q", "status"]
+    filter_layout = Layout(ToolbarDropdown("status"))
     grid = {"cols": 1, "sm": 2, "lg": 3}
 </pre></div>
 </div>

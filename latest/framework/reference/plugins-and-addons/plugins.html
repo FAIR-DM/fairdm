@@ -383,6 +383,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/rebuild-the-stylesheet.html">Rebuild the stylesheet</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/testing.html">Testing standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/django.html">Django standards</a></li>
@@ -1170,7 +1171,7 @@ offered on an organization’s page only, to everyone the overview opens for, an
 none. <code class="docutils literal notranslate"><span class="pre">get_base_object()</span></code> raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code> for a person, so a person’s <code class="docutils literal notranslate"><span class="pre">members/</span></code> address answers
 404 for every viewer, signed in or not.</p>
 <p>It subclasses <code class="docutils literal notranslate"><span class="pre">PersonListView</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.views.person</span></code>, so it draws the
-People page’s cards, search and filters. <code class="docutils literal notranslate"><span class="pre">get_queryset()</span></code> narrows the people to the organization’s
+People page’s cards, search and filters, with the active and staff switches in the toolbar. <code class="docutils literal notranslate"><span class="pre">get_queryset()</span></code> narrows the people to the organization’s
 current, verified members, the same people <code class="docutils literal notranslate"><span class="pre">Organization.get_current_memberships()</span></code> returns:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>

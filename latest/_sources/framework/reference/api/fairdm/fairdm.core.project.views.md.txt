@@ -81,16 +81,6 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 
 ````
 
-````{py:attribute} toolbar_filters
-:canonical: fairdm.core.project.views.ProjectListView.toolbar_filters
-:value: >
-   ['q', 'o']
-
-```{autodoc2-docstring} fairdm.core.project.views.ProjectListView.toolbar_filters
-```
-
-````
-
 ````{py:attribute} page_width
 :canonical: fairdm.core.project.views.ProjectListView.page_width
 :value: >

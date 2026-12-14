@@ -383,6 +383,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/rebuild-the-stylesheet.html">Rebuild the stylesheet</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/testing.html">Testing standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/django.html">Django standards</a></li>
@@ -698,10 +699,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 <td><p>The filterset that holds the search (<code class="docutils literal notranslate"><span class="pre">mvp.filters.SearchFilter</span></code>), the sort (<code class="docutils literal notranslate"><span class="pre">mvp.filters.SortFilter</span></code>) and the filters</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toolbar_filters</span></code></p></td>
-<td><p>list of <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
-<td><p>The names of the filterset fields drawn in the toolbar. The others sit in the filter panel</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">filter_layout</span></code></p></td>
+<td><p>crispy-forms <code class="docutils literal notranslate"><span class="pre">Layout</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Where each filter goes: <code class="docutils literal notranslate"><span class="pre">ToolbarDropdown</span></code> and <code class="docutils literal notranslate"><span class="pre">ToolbarInline</span></code> items sit in the toolbar and every other field sits in the filter panel. The search and the sort keep their own places</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">empty_state_heading</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
@@ -742,7 +743,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="k">class</span><span class="w"> </span><span class="nc">ProjectListView</span><span class="p">(</span><span class="n">FairDMListView</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
     <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">ProjectFilter</span>
-    <span class="n">toolbar_filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">]</span>
+    <span class="n">filter_layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span><span class="n">ToolbarDropdown</span><span class="p">(</span><span class="s2">"status"</span><span class="p">))</span>
     <span class="n">grid</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cols"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"sm"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"lg"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
 </pre></div>
 </div>

@@ -121,12 +121,12 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 
 ````
 
-````{py:attribute} toolbar_filters
-:canonical: fairdm.contrib.contributors.views.person.PersonListView.toolbar_filters
+````{py:attribute} filter_layout
+:canonical: fairdm.contrib.contributors.views.person.PersonListView.filter_layout
 :value: >
-   ['q', 'is_active', 'is_staff']
+   'Layout(...)'
 
-```{autodoc2-docstring} fairdm.contrib.contributors.views.person.PersonListView.toolbar_filters
+```{autodoc2-docstring} fairdm.contrib.contributors.views.person.PersonListView.filter_layout
 ```
 
 ````

@@ -383,6 +383,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/rebuild-the-stylesheet.html">Rebuild the stylesheet</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/testing.html">Testing standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../contributing/standards/django.html">Django standards</a></li>
@@ -516,18 +517,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">SearchFilter</span></code> keeps the rows in which some word of the text appears in some of the named fields, ignoring case, and it returns each row once. It searches the first ten words, and <code class="docutils literal notranslate"><span class="pre">max_words</span></code> changes that. Each <code class="docutils literal notranslate"><span class="pre">SortFilter</span></code> option is a key, a label and the columns to order by. End the columns with a unique one, usually <code class="docutils literal notranslate"><span class="pre">&quot;pk&quot;</span></code>, so the order holds across pages.</p>
 </li>
 <li><p>Name the filter set on the view and say which of its fields the toolbar draws.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crispy_forms.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mvp_forms.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolbarDropdown</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CoreSampleListView</span><span class="p">(</span><span class="n">FairDMListView</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">CoreSample</span>
     <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">CoreSampleFilter</span>
-    <span class="n">toolbar_filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"q"</span><span class="p">,</span> <span class="s2">"lithology"</span><span class="p">]</span>
+    <span class="n">filter_layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span><span class="n">ToolbarDropdown</span><span class="p">(</span><span class="s2">"lithology"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>The toolbar draws the fields named in <code class="docutils literal notranslate"><span class="pre">toolbar_filters</span></code>, in that order, and the sort at the end of the row. A name that is not a field of the filter set raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>. The page’s filter panel holds every other field of the filter set.</p>
+<p>The toolbar draws the fields held by <code class="docutils literal notranslate"><span class="pre">ToolbarDropdown</span></code> and <code class="docutils literal notranslate"><span class="pre">ToolbarInline</span></code> items in <code class="docutils literal notranslate"><span class="pre">filter_layout</span></code>, in that order, between the search and the sort. A name that is not a field of the filter set raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>. The page’s filter panel holds every other field of the filter set.</p>
 </li>
-<li><p>Leave a range filter in the panel. A <code class="docutils literal notranslate"><span class="pre">RangeFilter</span></code> or a <code class="docutils literal notranslate"><span class="pre">DateFromToRangeFilter</span></code> with its default widget cannot be drawn in the toolbar, and naming one in <code class="docutils literal notranslate"><span class="pre">toolbar_filters</span></code> raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>.</p></li>
+<li><p>Leave a range filter in the panel. A <code class="docutils literal notranslate"><span class="pre">RangeFilter</span></code> or a <code class="docutils literal notranslate"><span class="pre">DateFromToRangeFilter</span></code> with its default widget cannot be drawn in the toolbar, and holding one in a toolbar item raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>.</p></li>
 <li><p>On a table view, sort by the column headers. A <code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code> drops a <code class="docutils literal notranslate"><span class="pre">SortFilter</span></code> from its filter set without an error, so the same filter set serves a list page and a table page. Set the table’s own <code class="docutils literal notranslate"><span class="pre">order_by</span></code> or <code class="docutils literal notranslate"><span class="pre">Meta.order_by</span></code> for the default order.</p></li>
 <li><p>For a registered sample or measurement type, set <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> on its configuration instead. The generated filter set gets a <code class="docutils literal notranslate"><span class="pre">q</span></code> filter over those fields and over the name, local ID and UUID of a sample, or the name and UUID of a measurement. See <a class="reference internal" href="../../../portal-developers/how-to/your-data-model/search-a-registered-type-by-more-than-its-name.html"><span class="std std-doc">How to search a registered type by more than its name</span></a>.</p></li>
 </ol>

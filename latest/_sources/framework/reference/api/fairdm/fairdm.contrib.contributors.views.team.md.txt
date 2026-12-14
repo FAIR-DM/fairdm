@@ -70,7 +70,7 @@ Bases: {py:obj}`fairdm.views.FairDMTemplateView`
 ````{py:attribute} page_info
 :canonical: fairdm.contrib.contributors.views.team.TeamView.page_info
 :value: >
-   '_(...)'
+   None
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.views.team.TeamView.page_info
 ```

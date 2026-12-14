@@ -181,16 +181,6 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 
 ````
 
-````{py:attribute} toolbar_filters
-:canonical: fairdm.core.dataset.views.DatasetListView.toolbar_filters
-:value: >
-   ['q', 'o']
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.toolbar_filters
-```
-
-````
-
 ````{py:attribute} page_width
 :canonical: fairdm.core.dataset.views.DatasetListView.page_width
 :value: >
