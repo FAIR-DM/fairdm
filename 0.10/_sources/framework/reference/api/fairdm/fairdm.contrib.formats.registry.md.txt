@@ -1,0 +1,281 @@
+# {py:mod}`fairdm.contrib.formats.registry`
+
+```{py:module} fairdm.contrib.formats.registry
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`MetadataFormat <fairdm.contrib.formats.registry.MetadataFormat>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat
+    :summary:
+    ```
+* - {py:obj}`FormatList <fairdm.contrib.formats.registry.FormatList>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`kind_of <fairdm.contrib.formats.registry.kind_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.kind_of
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`FAMILIES <fairdm.contrib.formats.registry.FAMILIES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.FAMILIES
+    :summary:
+    ```
+* - {py:obj}`KINDS <fairdm.contrib.formats.registry.KINDS>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.KINDS
+    :summary:
+    ```
+* - {py:obj}`KIND_NAMES <fairdm.contrib.formats.registry.KIND_NAMES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.KIND_NAMES
+    :summary:
+    ```
+* - {py:obj}`formats <fairdm.contrib.formats.registry.formats>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.formats
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} FAMILIES
+:canonical: fairdm.contrib.formats.registry.FAMILIES
+:value: >
+   ('json', 'xml', 'citation')
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FAMILIES
+```
+
+````
+
+````{py:data} KINDS
+:canonical: fairdm.contrib.formats.registry.KINDS
+:value: >
+   ('project', 'dataset', 'sample', 'measurement', 'person', 'organization')
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.KINDS
+```
+
+````
+
+````{py:data} KIND_NAMES
+:canonical: fairdm.contrib.formats.registry.KIND_NAMES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.KIND_NAMES
+```
+
+````
+
+`````{py:class} MetadataFormat
+:canonical: fairdm.contrib.formats.registry.MetadataFormat
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat
+```
+
+````{py:attribute} key
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.key
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.key
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.name
+```
+
+````
+
+````{py:attribute} media_type
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.media_type
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.media_type
+```
+
+````
+
+````{py:attribute} extension
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.extension
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.extension
+```
+
+````
+
+````{py:attribute} summary
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.summary
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.summary
+```
+
+````
+
+````{py:attribute} family
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.family
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.family
+```
+
+````
+
+````{py:attribute} kinds
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.kinds
+:type: tuple[str, ...]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.kinds
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.profile
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.profile
+```
+
+````
+
+````{py:attribute} writer
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.writer
+:type: collections.abc.Callable | None
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.writer
+```
+
+````
+
+````{py:attribute} spec_url
+:canonical: fairdm.contrib.formats.registry.MetadataFormat.spec_url
+:type: str
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.MetadataFormat.spec_url
+```
+
+````
+
+`````
+
+````{py:function} kind_of(record) -> str | None
+:canonical: fairdm.contrib.formats.registry.kind_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.kind_of
+```
+````
+
+`````{py:class} FormatList()
+:canonical: fairdm.contrib.formats.registry.FormatList
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.__init__
+```
+
+````{py:method} register(metadata_format: fairdm.contrib.formats.registry.MetadataFormat) -> fairdm.contrib.formats.registry.MetadataFormat
+:canonical: fairdm.contrib.formats.registry.FormatList.register
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.register
+```
+
+````
+
+````{py:method} get(key: str) -> fairdm.contrib.formats.registry.MetadataFormat | None
+:canonical: fairdm.contrib.formats.registry.FormatList.get
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.get
+```
+
+````
+
+````{py:method} by_media_type(media_type: str) -> fairdm.contrib.formats.registry.MetadataFormat | None
+:canonical: fairdm.contrib.formats.registry.FormatList.by_media_type
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.by_media_type
+```
+
+````
+
+````{py:method} for_kind(kind: str) -> list[fairdm.contrib.formats.registry.MetadataFormat]
+:canonical: fairdm.contrib.formats.registry.FormatList.for_kind
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.for_kind
+```
+
+````
+
+````{py:method} for_record(record) -> list[fairdm.contrib.formats.registry.MetadataFormat]
+:canonical: fairdm.contrib.formats.registry.FormatList.for_record
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.FormatList.for_record
+```
+
+````
+
+`````
+
+````{py:data} formats
+:canonical: fairdm.contrib.formats.registry.formats
+:value: >
+   'FormatList(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.formats
+```
+
+````

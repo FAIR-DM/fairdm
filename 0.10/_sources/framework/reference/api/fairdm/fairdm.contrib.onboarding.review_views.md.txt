@@ -1,0 +1,174 @@
+# {py:mod}`fairdm.contrib.onboarding.review_views`
+
+```{py:module} fairdm.contrib.onboarding.review_views
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ReviewRequestsView <fairdm.contrib.onboarding.review_views.ReviewRequestsView>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} ReviewRequestsView(**kwargs)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView
+
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.contrib.auth.mixins.UserPassesTestMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.__init__
+```
+
+````{py:attribute} template_name
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.template_name
+:value: >
+   'onboarding/review/requests.html'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.template_name
+```
+
+````
+
+````{py:attribute} page_lead
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.page_lead
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.page_lead
+```
+
+````
+
+````{py:attribute} handlers
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.handlers
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.handlers
+```
+
+````
+
+````{py:method} test_func()
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.test_func
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.test_func
+```
+
+````
+
+````{py:method} get_page_title()
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.get_page_title
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.get_page_title
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.get_context_data
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.post
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.post
+```
+
+````
+
+````{py:method} approve_claim(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.approve_claim
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.approve_claim
+```
+
+````
+
+````{py:method} decline_claim(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.decline_claim
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.decline_claim
+```
+
+````
+
+````{py:method} approve_request(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.approve_request
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.approve_request
+```
+
+````
+
+````{py:method} decline_request(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.decline_request
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.decline_request
+```
+
+````
+
+````{py:method} decide_request(request, pk, approve)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.decide_request
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.decide_request
+```
+
+````
+
+````{py:method} withhold_name(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.withhold_name
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.withhold_name
+```
+
+````
+
+````{py:method} keep_profile(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.keep_profile
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.keep_profile
+```
+
+````
+
+````{py:method} deal_with(request, pk)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.deal_with
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.deal_with
+```
+
+````
+
+````{py:method} decide_answer(request, decide, invitation, success)
+:canonical: fairdm.contrib.onboarding.review_views.ReviewRequestsView.decide_answer
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.review_views.ReviewRequestsView.decide_answer
+```
+
+````
+
+`````

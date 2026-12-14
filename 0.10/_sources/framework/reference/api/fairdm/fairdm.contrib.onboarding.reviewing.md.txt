@@ -1,0 +1,158 @@
+# {py:mod}`fairdm.contrib.onboarding.reviewing`
+
+```{py:module} fairdm.contrib.onboarding.reviewing
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Reviewing <fairdm.contrib.onboarding.reviewing.Reviewing>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing
+    :summary:
+    ```
+````
+
+### API
+
+````{py:exception} ReviewRefused()
+:canonical: fairdm.contrib.onboarding.reviewing.ReviewRefused
+
+Bases: {py:obj}`ValueError`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.ReviewRefused
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.ReviewRefused.__init__
+```
+
+````
+
+`````{py:class} Reviewing(by)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.__init__
+```
+
+````{py:method} side(person)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.side
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.side
+```
+
+````
+
+````{py:method} evidence(claimant, profile)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.evidence
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.evidence
+```
+
+````
+
+````{py:method} claim_sides(claim)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.claim_sides
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.claim_sides
+```
+
+````
+
+````{py:method} lock(claim)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.lock
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.lock
+```
+
+````
+
+````{py:method} approve_claim(claim)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.approve_claim
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.approve_claim
+```
+
+````
+
+````{py:method} decline_claim(claim, reason='')
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.decline_claim
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.decline_claim
+```
+
+````
+
+````{py:method} decide_request(request, approve)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.decide_request
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.decide_request
+```
+
+````
+
+````{py:method} lock_answer(invitation, answers)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.lock_answer
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.lock_answer
+```
+
+````
+
+````{py:method} record_review(invitation)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.record_review
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.record_review
+```
+
+````
+
+````{py:method} withhold(invitation)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.withhold
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.withhold
+```
+
+````
+
+````{py:method} keep(invitation)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.keep
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.keep
+```
+
+````
+
+````{py:method} deal_with(invitation)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.deal_with
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.deal_with
+```
+
+````
+
+````{py:method} notify(claim, reason)
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.notify
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.notify
+```
+
+````
+
+`````
