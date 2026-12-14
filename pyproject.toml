@@ -304,6 +304,10 @@ filterwarnings = [
     "ignore",
     "default:::keywords",
     "error::mvp.warnings.MVPDeprecationWarning",
+    # The table pages still name their toolbar filters with `toolbar_filters`, the only way
+    # django-mvp-tables and django-literature offer, and django-mvp has deprecated it in favour
+    # of a filter layout.
+    "ignore:toolbar_filters is deprecated:mvp.warnings.MVPDeprecationWarning",
 ]
 addopts = [
     "--strict-markers",

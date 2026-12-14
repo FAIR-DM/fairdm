@@ -36,18 +36,21 @@ You need a list view that subclasses `FairDMListView` or `FairDMTableView`, and 
 2. Name the filter set on the view and say which of its fields the toolbar draws.
 
    ```python
+   from crispy_forms.layout import Layout
+   from mvp_forms.layout import ToolbarDropdown
+
    from fairdm.views import FairDMListView
 
 
    class CoreSampleListView(FairDMListView):
        model = CoreSample
        filterset_class = CoreSampleFilter
-       toolbar_filters = ["q", "lithology"]
+       filter_layout = Layout(ToolbarDropdown("lithology"))
    ```
 
-   The toolbar draws the fields named in `toolbar_filters`, in that order, and the sort at the end of the row. A name that is not a field of the filter set raises `ImproperlyConfigured`. The page's filter panel holds every other field of the filter set.
+   The toolbar draws the fields held by `ToolbarDropdown` and `ToolbarInline` items in `filter_layout`, in that order, between the search and the sort. A name that is not a field of the filter set raises `ImproperlyConfigured`. The page's filter panel holds every other field of the filter set.
 
-3. Leave a range filter in the panel. A `RangeFilter` or a `DateFromToRangeFilter` with its default widget cannot be drawn in the toolbar, and naming one in `toolbar_filters` raises `ImproperlyConfigured`.
+3. Leave a range filter in the panel. A `RangeFilter` or a `DateFromToRangeFilter` with its default widget cannot be drawn in the toolbar, and holding one in a toolbar item raises `ImproperlyConfigured`.
 
 4. On a table view, sort by the column headers. A `FairDMTableView` drops a `SortFilter` from its filter set without an error, so the same filter set serves a list page and a table page. Set the table's own `order_by` or `Meta.order_by` for the default order.
 

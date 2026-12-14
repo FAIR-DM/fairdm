@@ -23,7 +23,6 @@ class ProjectListView(FairDMListView):
     filterset_class = ProjectFilter
     list_item_template = "project/project_card.html"
     grid = {"cols": 1, "gap": 4}
-    toolbar_filters = ["q", "o"]
     # Laid out as the dataset list is: one step narrower than a list's default, and the
     # filters in a panel that slides in from the end at every width.
     page_width = PageWidth.MEDIUM
