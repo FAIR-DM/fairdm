@@ -1,0 +1,33 @@
+/* The entry of FairDM's stylesheet, built by `python manage.py mvp_tailwind build --minify`
+   into fairdm/static/css/fairdm-tailwind.css. That file is committed and ships in the wheel, so
+   a portal built on FairDM needs no build tooling of its own. The page loads it in place of
+   django-mvp's prebuilt stylesheet, which has no rules for django-mvp-tables or
+   django-literature. It lives outside assets/, which portals serve as static files. */
+@import "tailwindcss" source(none);
+@plugin "daisyui" {
+  themes: all;
+}
+@plugin "@tailwindcss/typography";
+
+/* The stylesheets of every installed app that names one (django-mvp, django-mvp-forms,
+   django-mvp-tables, django-literature), written by the command. Not committed: it holds
+   paths into this machine's site-packages. */
+@import "./_apps.css";
+
+/* FairDM's own templates and code. */
+@source "../fairdm";
+@source not "../fairdm/static";
+
+/* The complete daisyUI component set, as django-mvp's prebuilt stylesheet has, so a portal's
+   own templates can use any daisyUI component without building a stylesheet of their own. */
+@source "../node_modules/daisyui/components/**/*.js";
+@source "../node_modules/daisyui/utilities/**/*.js";
+
+/* Classes django-mvp's prebuilt stylesheet has from its own demo, which no file here writes.
+   Listed so this build holds every class that one does, and a portal's template written
+   against it keeps its look. */
+@source inline("bg-base-200/60");
+@source inline("bg-base-300/50");
+@source inline("bg-primary/5");
+@source inline("min-h-14");
+@source inline("prose-sm");

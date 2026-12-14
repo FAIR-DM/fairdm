@@ -55,7 +55,6 @@ class DatasetListView(FairDMListView):
     page_icon = "dataset"
     list_item_template = "dataset/dataset_card.html"
     grid = {"cols": 1, "gap": 4}
-    toolbar_filters = ["q", "o"]
     # One step narrower than a list's default, and the filters in a panel that slides in
     # from the end at every width rather than a column beside the list on a wide screen.
     page_width = PageWidth.MEDIUM

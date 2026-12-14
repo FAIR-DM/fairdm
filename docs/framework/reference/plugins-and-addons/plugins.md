@@ -427,7 +427,7 @@ none. `get_base_object()` raises `Http404` for a person, so a person's `members/
 404 for every viewer, signed in or not.
 
 It subclasses `PersonListView` from `fairdm.contrib.contributors.views.person`, so it draws the
-People page's cards, search and filters. `get_queryset()` narrows the people to the organization's
+People page's cards, search and filters, with the active and staff switches in the toolbar. `get_queryset()` narrows the people to the organization's
 current, verified members, the same people `Organization.get_current_memberships()` returns:
 
 | Membership | Listed |

@@ -234,8 +234,13 @@ class TestHeaderImage:
         page = soup(render_template("overview/page.html", page_context))
 
         assert page.select_one("button[data-opens]") is None
-        # The header's site search is a dialog too, and is not an image to open.
-        assert [d for d in page("dialog") if d.get("id") != "mvp-search"] == []
+        # The header's site search and the share sheet are dialogs too, and are not images to open.
+        images = [
+            d
+            for d in page("dialog")
+            if d.get("id") != "mvp-search" and not d.get("id", "").startswith("share-")
+        ]
+        assert images == []
 
 
 @pytest.mark.django_db
@@ -379,13 +384,13 @@ class TestPermalinkOnEveryOverviewPage:
     def test_every_choice_in_the_share_menu_carries_the_permalink(self, shown):
         permalink, page = shown
 
-        copy_link = page.select_one("a[onclick*=clipboard]")
+        copy_link = page.select_one("[data-mvp-share-copy]").find_parent("li")
         choices = copy_link.find_parent("ul").select("a")
 
         assert len(choices) > 1
         for choice in choices:
-            address = choice.get("href", "") + choice.get("onclick", "")
-            assert permalink in address or quote(permalink) in address
+            assert permalink in choice["href"] or quote(permalink) in choice["href"]
+        assert copy_link["data-url"] == permalink
 
 
 @pytest.mark.django_db

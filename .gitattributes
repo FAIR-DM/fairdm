@@ -29,3 +29,6 @@
 *.eot binary
 *.pyc binary
 *.sqlite3 binary
+
+# Built by `manage.py mvp_tailwind build --minify`; see docs/contributing/rebuild-the-stylesheet.md.
+fairdm/static/css/fairdm-tailwind.css linguist-generated=true

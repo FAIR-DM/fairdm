@@ -1,6 +1,8 @@
 """Views for listing organisations."""
 
+from crispy_forms.layout import Layout
 from django.utils.translation import gettext_lazy as _
+from mvp_forms.layout import ToolbarInline
 
 from fairdm.views import FairDMListView
 
@@ -16,4 +18,4 @@ class OrganizationListView(FairDMListView):
     title = _("Organizations")
     list_item_template = "contributors/contributor_card.html"
     grid = {"md": 2, "xl": 3}
-    toolbar_filters = ["q", "country"]
+    filter_layout = Layout(ToolbarInline("country"))

@@ -102,7 +102,7 @@ A paginated list drawn as cards or custom items. The search, the sort and the fi
 | `grid` | dict | `{"cols": 1, "gap": 2}` | The responsive grid, passed to the template as `grid_config` |
 | `list_item_template` | `str` or `None` | `None` | The template drawn for each item. `None` uses `<app_label>/<model_name>_list_item.html` |
 | `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset that holds the search (`mvp.filters.SearchFilter`), the sort (`mvp.filters.SortFilter`) and the filters |
-| `toolbar_filters` | list of `str` | `[]` | The names of the filterset fields drawn in the toolbar. The others sit in the filter panel |
+| `filter_layout` | crispy-forms `Layout` or `None` | `None` | Where each filter goes: `ToolbarDropdown` and `ToolbarInline` items sit in the toolbar and every other field sits in the filter panel. The search and the sort keep their own places |
 | `empty_state_heading` | `str` or `None` | "There's nothing here yet" | The heading shown when the list is empty. `None` shows none |
 | `empty_state_message` | `str` or `None` | A line pointing at the create button | The text under that heading. It is left out for a user who cannot create |
 
@@ -135,7 +135,7 @@ class ProjectFilter(django_filters.FilterSet):
 class ProjectListView(FairDMListView):
     model = Project
     filterset_class = ProjectFilter
-    toolbar_filters = ["q", "status"]
+    filter_layout = Layout(ToolbarDropdown("status"))
     grid = {"cols": 1, "sm": 2, "lg": 3}
 ```
 

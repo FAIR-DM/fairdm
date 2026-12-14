@@ -10,8 +10,8 @@
 {% endcomment %}
 
 {% block styles %}
-  {{ block.super }}
-  {# The layout's own utilities, all prefixed `dce:`, which django-mvp's build has no way to know about. #}
+  <link rel="stylesheet" href="{% static 'css/fairdm-tailwind.css' %}" />
+  {# The layout's own utilities, all prefixed `dce:`, which FairDM's build has no way to know about. #}
   <link rel="stylesheet" href="{% static 'css/daisy-cotton-ext.css' %}" />
   <link rel="stylesheet" href="{% static 'css/fairdm-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/fairdm.css' %}" />

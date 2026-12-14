@@ -72,8 +72,10 @@ class FairDMListView(MetadataMixin, MVPListView):
         filterset_class: A ``django_filters.FilterSet`` subclass holding the
             page's search (``mvp.filters.SearchFilter``), sort
             (``mvp.filters.SortFilter``) and filters. Default: ``None``.
-        toolbar_filters (list[str]): Names of the filterset fields drawn in
-            the toolbar. The others sit in the filter panel. Default: ``[]``.
+        filter_layout: A crispy-forms ``Layout`` that says where each filter
+            goes. ``ToolbarDropdown`` and ``ToolbarInline`` items sit in the
+            toolbar and every other field sits in the filter panel. The search
+            and the sort keep their own places. Default: ``None``.
 
     Override hooks:
         get_queryset(): Return the base queryset (add ``select_related`` /
@@ -95,7 +97,9 @@ class FairDMListView(MetadataMixin, MVPListView):
     Example::
 
         import django_filters
+        from crispy_forms.layout import Layout
         from mvp.filters import SearchFilter, SortFilter
+        from mvp_forms.layout import ToolbarDropdown
 
         from fairdm.views import FairDMListView
         from .models import Project
@@ -113,7 +117,7 @@ class FairDMListView(MetadataMixin, MVPListView):
         class ProjectListView(FairDMListView):
             model = Project
             filterset_class = ProjectFilter
-            toolbar_filters = ["q", "status"]
+            filter_layout = Layout(ToolbarDropdown("status"))
             grid = {"cols": 1, "sm": 2, "lg": 3}
     """
 

@@ -15,6 +15,7 @@ These pages are for experienced Django developers working on FairDM's own code. 
 - [Running the tests](testing/index.md)
 - [Working on the documentation](documentation/index.md)
 - [Changing the base views](change-the-base-views.md)
+- [Rebuilding the stylesheet](rebuild-the-stylesheet.md)
 
 ## Standards
 
@@ -38,6 +39,7 @@ run-fairdm-outside-docker
 testing/index
 documentation/index
 change-the-base-views
+rebuild-the-stylesheet
 standards/testing
 standards/code-documentation
 standards/django

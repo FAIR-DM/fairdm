@@ -1117,14 +1117,14 @@ wheels = [
 
 [[package]]
 name = "django-content-license"
-version = "0.3.2"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/be/ec/c46dc29eca76aa80373de63556dc6831ec5f87710a4f8daee63d03a03515/django_content_license-0.3.2.tar.gz", hash = "sha256:8a2be931457db9d1ff5cd1c8fd8524f360d56192ee4749c71e6cea123e6f380a", size = 25816, upload-time = "2026-11-27T13:55:27.232Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/f6/c0901a59c85ac429e9e8a799ee30279a292c181edfbbd601ad3ca91c9ee0/django_content_license-0.4.0.tar.gz", hash = "sha256:fab4b11d508bfa0608c0fb2d7591a22d5abfaab466c1517bf6ffb66c5a6be7cf", size = 25814, upload-time = "2026-12-14T06:50:44.944Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/e5/a7e5c9974a4d64447b1c02a09d5b5c6db802f587ff185d5ee0b8d13f8016/django_content_license-0.3.2-py3-none-any.whl", hash = "sha256:721f8cbf94f33a3931fbcb997433e2e227aec2557fca368e51439e598ee19b55", size = 26953, upload-time = "2026-11-27T13:55:26.198Z" },
+    { url = "https://files.pythonhosted.org/packages/61/3a/ad8a63f92150b62e33f02d2828258994107b3e0ec306f2a6666784d4eff7/django_content_license-0.4.0-py3-none-any.whl", hash = "sha256:2332769ac11baa0be7f113ce47d51bba11c169724764434ba38e78d784f48f81", size = 26951, upload-time = "2026-12-14T06:50:43.401Z" },
 ]
 
 [[package]]
@@ -1257,14 +1257,14 @@ wheels = [
 
 [[package]]
 name = "django-easy-icons"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/53/ca/85a14426ba0bdd31442c68e2c8a56e89c5fc43751216c9c2e01b6bd75cf6/django_easy_icons-0.6.0.tar.gz", hash = "sha256:7be23b3d8e16022c382c3e35ae38a6ea547bf3741da1e58258b83c7b242602c2", size = 15231, upload-time = "2026-07-14T14:05:10.923Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/76/3b01117f7a0002140fe97d814e962a977d0d9c5c41328da63cb8f1fa0ea9/django_easy_icons-0.7.0.tar.gz", hash = "sha256:0c88c35344259df389a738bc892b1c3ad16307e0770539b235e718737d7eb999", size = 16569, upload-time = "2026-12-14T05:14:02.289Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/02/7f/3acc791253b3d23a412e43a1ef886d87f2f11a56e8a4207b1af156ed0ff6/django_easy_icons-0.6.0-py3-none-any.whl", hash = "sha256:ddddbfa7dd9cb1112310018d7be212cf057db200e69a06c4dc4b66bbebbd30df", size = 16936, upload-time = "2026-07-14T14:05:09.728Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/46/e53c523cc2e7aba4f85ce24162181e89eb2f7f0a262267bf84600647da2a/django_easy_icons-0.7.0-py3-none-any.whl", hash = "sha256:db92145e1efeaf0b86f4f845c5c525107dba4240e90f432f18633e9160d1bbba", size = 16091, upload-time = "2026-12-14T05:14:00.744Z" },
 ]
 
 [[package]]
@@ -1378,22 +1378,23 @@ wheels = [
 
 [[package]]
 name = "django-literature"
-version = "0.4.4"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bibtexparser" },
     { name = "django" },
     { name = "django-partial-dates" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/24/c0/8b8c4332877d732ecb0b701a586bef1cc5aac1457472dc958e98dac133cf/django_literature-0.4.4.tar.gz", hash = "sha256:816326c37c5b8ae4d39d58ce385344f21c0b63c3a078b2594960ef39cbeced10", size = 112995, upload-time = "2026-12-10T09:40:02.008Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/43/1a/039a6cea353aeed803572e3a8f5b7e9ae781d7d548296e21bf926e2d907b/django_literature-0.5.0.tar.gz", hash = "sha256:8282f36d01783f28bd1c472498f2b8cb63dea121aae064dbaffd74ce72712f43", size = 115727, upload-time = "2026-12-14T06:45:18.65Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/05/fef71b0eef8f0762c3f7307100ac746fd3f11fe7ef1f69b41d16fa4371b9/django_literature-0.4.4-py3-none-any.whl", hash = "sha256:3ada257954ed9b4461763cb8704643c3a1d10b34cdbe178bfbbd8271f78f3ea1", size = 138978, upload-time = "2026-12-10T09:40:00.281Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/13/2cdc92fe52e69fc6174c2c33490a0b33aabccde7918b2f4bb78f232855f0/django_literature-0.5.0-py3-none-any.whl", hash = "sha256:acebdd6ba8abf0aa51e140c6870f404c975378cbe2dd6754a9c03884c4d5cbdc", size = 143292, upload-time = "2026-12-14T06:45:16.955Z" },
 ]
 
 [package.optional-dependencies]
 ui = [
     { name = "django-crispy-forms" },
     { name = "django-filter" },
+    { name = "django-flex-menus" },
     { name = "django-mvp" },
     { name = "django-mvp-forms" },
     { name = "django-mvp-tables" },
@@ -1439,7 +1440,7 @@ wheels = [
 
 [[package]]
 name = "django-mvp"
-version = "0.48.0"
+version = "0.52.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "coloraide" },
@@ -1459,22 +1460,22 @@ dependencies = [
     { name = "modelsearch" },
     { name = "tinycss2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6f/17/9b0d0d46777cc67b7c47acce57dd78e3759019252f2dafaab04bebe482b9/django_mvp-0.48.0.tar.gz", hash = "sha256:b1027b3d708d630eae67da0333ccc12fd7b299271d008464d84f3c5a6935ac36", size = 405243, upload-time = "2026-12-09T13:49:26.487Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/6b/b85e83c4bd2c2f9a58f0cb0023ed632e2ac84d826096da3efc7025c9b49d/django_mvp-0.52.0.tar.gz", hash = "sha256:2454f399a2ddd1045eb0a075473eb135690fa93026779838f2d7a9519c7d8fe8", size = 430423, upload-time = "2026-12-14T06:03:28.473Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/7a/53f5eac52e8b00974c946be0d415bba7fe58b24a6fc04e306f49fe71eac6/django_mvp-0.48.0-py3-none-any.whl", hash = "sha256:1abf76bd61411aba26d8343afcb2ef399ed79c112bd7f966e9a91b4ba1a9c6b4", size = 481946, upload-time = "2026-12-09T13:49:25.116Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/ed/b552dec1034c9a18c51388689821d70df8937d1b7c2385cd0282d2582298/django_mvp-0.52.0-py3-none-any.whl", hash = "sha256:6a18a1f2adbcc636e45fc6bcf2ddf777b84d0ae139bb0a93826447741a50ae1a", size = 513586, upload-time = "2026-12-14T06:03:27.094Z" },
 ]
 
 [[package]]
 name = "django-mvp-accounts"
-version = "0.6.0"
+version = "0.6.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-mvp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/f0/2efe79194ba66fc374f6e7c1e8c8864189f05cf5ef9af889dde712c9d104/django_mvp_accounts-0.6.0.tar.gz", hash = "sha256:9649d7d6777df9afdfd66553fa61c58f3eda50480f9f50f5bb30e778d7889c80", size = 62341, upload-time = "2026-12-10T09:13:31.032Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/66/35a5e6cd11cbb86b586602ed35a430e9ea3d752ec2a0eb74b187487402b4/django_mvp_accounts-0.6.3.tar.gz", hash = "sha256:583126830706810f544fcc1d449167dc56783e995f1c9f8922fb17d3178f2d40", size = 62339, upload-time = "2026-12-14T07:10:26.736Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/af/ec8eb836e356f4d7378824164f534843328c982b717e32a8ff16745e10a1/django_mvp_accounts-0.6.0-py3-none-any.whl", hash = "sha256:fffa540dfa520c013b0b62e9d6db44d897c0f5c6956306dd5ec0bd7e5522755b", size = 81652, upload-time = "2026-12-10T09:13:29.866Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/fe/053a0820fa079c39472d38b41638f2e487b7dc0640a8e498a321fe4c7a99/django_mvp_accounts-0.6.3-py3-none-any.whl", hash = "sha256:e7189ab0059671b93dcc5cee315bcaf1e4dff22a7f156b6431e3d3c7875fe3c1", size = 81653, upload-time = "2026-12-14T07:10:25.471Z" },
 ]
 
 [package.optional-dependencies]
@@ -1485,29 +1486,29 @@ api = [
 
 [[package]]
 name = "django-mvp-charts"
-version = "0.3.7"
+version = "0.3.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-mvp" },
     { name = "pyecharts" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/94/c7/a27b6d13a26c95cbf158d18e3064c1409b91e077353f2c367764ae2d5f2b/django_mvp_charts-0.3.7.tar.gz", hash = "sha256:552985c977afedb632982392977b209100fc333b3d9ab64cd7f64555cf0f7039", size = 16570, upload-time = "2026-12-10T09:19:30.075Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/97/4e/27fd18bdf8ba62e00a3e3b4181c49e0aa4c36afc1e8ebdb9558e423d797d/django_mvp_charts-0.3.9.tar.gz", hash = "sha256:498922f86fa8c7cd51eb83c39f032de53309ac8b8300ee3a30e556595fb135cc", size = 16570, upload-time = "2026-12-14T07:18:44.028Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0e/7f/024fff47f97013d348f89f74e5ddf8a327dc0a158f594ea3ed56d7883efd/django_mvp_charts-0.3.7-py3-none-any.whl", hash = "sha256:09983855bfbf3736e29b57363ccb79c55d6810f5475a1d748103ae3c20a9160a", size = 17033, upload-time = "2026-12-10T09:19:29.046Z" },
+    { url = "https://files.pythonhosted.org/packages/55/14/d63eec49101bcd618e6de466aae968ffc7e7d1e42a00ad1e4cf9f2bb33e6/django_mvp_charts-0.3.9-py3-none-any.whl", hash = "sha256:d16cac0f6ad2c910c56a876185e62bbb9e930e54782c7eef3e690ab6dd71d9c4", size = 17038, upload-time = "2026-12-14T07:18:42.992Z" },
 ]
 
 [[package]]
 name = "django-mvp-community"
-version = "0.1.10"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-mvp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/e9/94d722c6403ee9916e87a65e8de2bfd523da04371e247cdade54bcdb4db8/django_mvp_community-0.1.10.tar.gz", hash = "sha256:ca26b292e3c104a4a27f413d3c6549820a90bcb6eddc19df826a4b9284a98b53", size = 36878, upload-time = "2026-12-10T09:19:35.375Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8a/40/95e334c53e7bdfed45da09aee81cb085e45a2e7c38c6657f28f0af6cf022/django_mvp_community-0.2.2.tar.gz", hash = "sha256:4e12519d08af169f9b55e036af5b46b2f0aad2cbcc6bc344f917ec721cbd4f11", size = 41965, upload-time = "2026-12-14T07:27:16.653Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/4d/7b9a0751cf4debd473d2ed538897c1305e8e6259a0248859bb25005d7857/django_mvp_community-0.1.10-py3-none-any.whl", hash = "sha256:4bec1d2e9a2982ccc271f726e8880a3dab21273946758f6b302d5c977cfbe1a0", size = 57795, upload-time = "2026-12-10T09:19:34.348Z" },
+    { url = "https://files.pythonhosted.org/packages/39/2f/f8b0349d12175923b4c8df5bba5c9f96ac3982865e27bb41811a9959c1de/django_mvp_community-0.2.2-py3-none-any.whl", hash = "sha256:07d5a96b28ef744ef7af832c8b06050973da050c7513feaa156be4725e9fbb9f", size = 63740, upload-time = "2026-12-14T07:27:15.524Z" },
 ]
 
 [package.optional-dependencies]
@@ -1517,7 +1518,7 @@ activity = [
 
 [[package]]
 name = "django-mvp-compliance"
-version = "0.6.5"
+version = "0.6.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -1526,22 +1527,22 @@ dependencies = [
     { name = "markdown" },
     { name = "nh3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cd/cd/c934bf0585c3ff50dc4e2dc3d7de98d559afa4ab389d3077b8a5d477640b/django_mvp_compliance-0.6.5.tar.gz", hash = "sha256:3c112f6178f6d12716dbd357339bfc3844af1f2beeea16638bab7638d404500a", size = 211677, upload-time = "2026-12-10T09:33:49.211Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/52/0f48b613dd47849a7aa4847e327559debb9cf3c059dd9784ae6ca46b8028/django_mvp_compliance-0.6.8.tar.gz", hash = "sha256:26e43fd44f3917cf78d8187efcad5ecffb7eb81112d5dc9382d2e87e1dcea3bf", size = 211675, upload-time = "2026-12-14T07:41:20.669Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2f/51/748ee5ad2e290a92233b40681e8249bd6c1820c2de5578cadf4449b972d2/django_mvp_compliance-0.6.5-py3-none-any.whl", hash = "sha256:609d8144ef12a519502e05be6596c6ea4fa1c00516ba28d2072c0725aab64c83", size = 228893, upload-time = "2026-12-10T09:33:47.541Z" },
+    { url = "https://files.pythonhosted.org/packages/1d/cb/94b8c28615a3b2b887f778aa0e21d55ea6bb4be75819c874d902c74a9efb/django_mvp_compliance-0.6.8-py3-none-any.whl", hash = "sha256:5d4c1821a0fb98cc1c18fc63ab2e086df58a5b785eb221ca27925dc85326af7b", size = 228894, upload-time = "2026-12-14T07:41:19.51Z" },
 ]
 
 [[package]]
 name = "django-mvp-forms"
-version = "0.11.5"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-crispy-forms" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b7/c4/6c70d3400ee9b84ee528e689e2389f4a8b4d71738bd314f34a31c7259814/django_mvp_forms-0.11.5.tar.gz", hash = "sha256:41d16903f4ed90ca52921c9a4c8fafac04610e7e495b88069a7e2d76f46bd964", size = 267322, upload-time = "2026-12-11T11:19:51.712Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b8/b7/428f98550a2f3b5950053398b4f072943ab693cda1fb6b26f05f4a4d597f/django_mvp_forms-0.12.0.tar.gz", hash = "sha256:176772f489bf727e21faaccadff35b7b8bc21f9743f1676081e9c14d843290f9", size = 270301, upload-time = "2026-12-12T23:26:10.265Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/8e/59af61c485bb805e9b6f6e8f4931154505a1084962818b76f2e96b366aae/django_mvp_forms-0.11.5-py3-none-any.whl", hash = "sha256:d82d0e12c402e2454059106bbb76f91eb6a8f623ef326438b9d04b34417b2921", size = 219202, upload-time = "2026-12-11T11:19:49.733Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/ae/5f1e65e3fe0fc1358f31a47e71736b09b13b4a73f600d343ad1d103d88c1/django_mvp_forms-0.12.0-py3-none-any.whl", hash = "sha256:d68e0af97be57045cca12f01a57244dbb0f0c62e19eeb59fa11217cc51f2ba3a", size = 222182, upload-time = "2026-12-12T23:26:08.525Z" },
 ]
 
 [package.optional-dependencies]
@@ -1564,28 +1565,29 @@ wheels = [
 
 [[package]]
 name = "django-mvp-tables"
-version = "0.2.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
+    { name = "django-easy-icons" },
     { name = "django-mvp" },
     { name = "django-tables2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/08/3e/1be183e3d0081a5201be054ca0b2b7514d78b0926550094fdab8a1bd0f3f/django_mvp_tables-0.2.0.tar.gz", hash = "sha256:ce0f3972cf5d12eeff72812c2aa95b490cd29129486121f02c8cb941af3a154f", size = 41522, upload-time = "2026-12-10T09:11:02.279Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/5d/9f928a8b153aefd0ba1c88274019c247c43fa8deaeac97dccbfbc70288c8/django_mvp_tables-0.4.0.tar.gz", hash = "sha256:51e2a6f3601a6f3e931cdf570ead5b05b1964f8dc5575abe6f19b7e5e80422f6", size = 57230, upload-time = "2026-12-14T06:32:47.034Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/8a/880ee508ac0808a18ce729dede4867390d38c06847fc0c024c60cc8816ae/django_mvp_tables-0.2.0-py3-none-any.whl", hash = "sha256:10171116427ca3aedc89dd00f1230132419f0c463bc5041cfd18b91af638ccb8", size = 37361, upload-time = "2026-12-10T09:11:01.181Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/9d/605907d0e7dfb6f8576623c887c4ca6eb3d3aaf7fd844da641ec6439595c/django_mvp_tables-0.4.0-py3-none-any.whl", hash = "sha256:4904a39bc4a4bdeb0978971e058c0d4782a1224cafe90dda364318aba8e2b144", size = 51156, upload-time = "2026-12-14T06:32:45.6Z" },
 ]
 
 [[package]]
 name = "django-object-preferences"
-version = "0.3.1"
+version = "0.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/ab/533248d30267ca221283ee52d2d840b0277fdeeaf34782a4c79dc2151753/django_object_preferences-0.3.1.tar.gz", hash = "sha256:e290598d6452abd2b18cdfd121bdd9a4a0f396908f0d2c495510ae3c056913fd", size = 19040, upload-time = "2026-11-10T16:33:24.506Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/17/5e/e18aa8024b026b9e4a0537436065fa3aaccb7e70218355648244f3d81443/django_object_preferences-0.3.2.tar.gz", hash = "sha256:02df6680fc901f60219fe8806cc9f8201993c9d15beab040609c1573b7d87cf9", size = 19040, upload-time = "2026-12-14T05:40:21.127Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6a/07/5b8f23f603943437e7e1f18024fc7795ff3b2bc19ba649030779e01e2d8a/django_object_preferences-0.3.1-py3-none-any.whl", hash = "sha256:e7194c673fe1ef99b59e7bac39a93d2d2eec17c6ea1d583a0a29c6ac8c6021b7", size = 20648, upload-time = "2026-11-10T16:33:23.254Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/23/ea5b7160b045993ed7662d3dc606bd9eb26a2a72664b4010814faacf29b5/django_object_preferences-0.3.2-py3-none-any.whl", hash = "sha256:2ea26e097fed354e2d67d2dc10ea53fd60821f78aff39049a663a2fcc7c1bbfc", size = 20647, upload-time = "2026-12-14T05:40:19.843Z" },
 ]
 
 [[package]]
@@ -1611,14 +1613,14 @@ wheels = [
 
 [[package]]
 name = "django-partial-dates"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/4d/a032ffb5855515c782b3526bc74ef5ec927dbe282a3ac67f7f10e98b927e/django_partial_dates-0.1.0.tar.gz", hash = "sha256:3987780f12d0ed3dd9db013411e463cc59926d3de49782da5fbf3e52a795af05", size = 20517, upload-time = "2026-11-02T08:45:41.577Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/f0/759c5c34aa68ce74956a0111123fddbac7e5488e9b585fc50fde11f7f18c/django_partial_dates-0.1.1.tar.gz", hash = "sha256:90c97e3196963f72dab56691a43ca9f7e6b61157e56f3b24100642df4d3eb547", size = 20516, upload-time = "2026-12-14T06:21:25.636Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ea/de/9ed7ef028f5edffdf64ef0ae2238cb68977dd285b4bf8df2b2e0f65566d1/django_partial_dates-0.1.0-py3-none-any.whl", hash = "sha256:862203cb1b4a1b30da39a775fe301dba39287e95ca44d6db012abd6be2571cd5", size = 25437, upload-time = "2026-11-02T08:45:40.136Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/64/e962cf72d406d120b1a07bd3f7f4ccadf31f92e7cb2b8ffb1523168fb6cd/django_partial_dates-0.1.1-py3-none-any.whl", hash = "sha256:8a3898259dafe71584820a96961e94169b51219094a8e2ae99494ea139498ce3", size = 25437, upload-time = "2026-12-14T06:21:24.505Z" },
 ]
 
 [[package]]
@@ -2165,14 +2167,14 @@ requires-dist = [
     { name = "django-auto-prefetch", specifier = ">=1.12.0,<2.0.0" },
     { name = "django-celery-beat", specifier = ">=2.5.0,<3.0.0" },
     { name = "django-cleanup", specifier = ">=8.1.0,<10.0.0" },
-    { name = "django-content-license", specifier = ">=0.3.2,<0.4.0" },
+    { name = "django-content-license", specifier = ">=0.4.0,<0.5.0" },
     { name = "django-controlled-vocabularies", specifier = ">=0.4.1,<0.5.0" },
     { name = "django-cors-headers", specifier = ">=4.7.0,<5.0.0" },
     { name = "django-countries", specifier = ">=7.6.1,<10.0.0" },
     { name = "django-crispy-forms", specifier = ">=2.3,<3.0" },
     { name = "django-dbbackup", specifier = ">=5.3,<6" },
     { name = "django-downloadview", specifier = ">=2.3.0,<3.0.0" },
-    { name = "django-easy-icons", specifier = ">=0.6.0,<0.7" },
+    { name = "django-easy-icons", specifier = ">=0.7.0,<0.8" },
     { name = "django-environ", specifier = ">=0.10.0,<0.15.0" },
     { name = "django-filter", specifier = ">=24.3,<27.0" },
     { name = "django-flex-menus", specifier = ">=0.4.7,<0.5" },
@@ -2181,16 +2183,16 @@ requires-dist = [
     { name = "django-htmx", specifier = ">=1.29.0,<2.0.0" },
     { name = "django-import-export", specifier = ">=4.0.3,<5.0.0" },
     { name = "django-lifecycle", specifier = ">=1.2.4,<2.0.0" },
-    { name = "django-literature", extras = ["ui"], specifier = ">=0.4.4,<0.5.0" },
+    { name = "django-literature", extras = ["ui"], specifier = ">=0.5.0,<0.6.0" },
     { name = "django-meta", specifier = ">=2.1.0,<3.0.0" },
     { name = "django-model-utils", specifier = ">=4.3.1,<6.0.0" },
-    { name = "django-mvp", specifier = ">=0.48.0,<0.49.0" },
-    { name = "django-mvp-accounts", extras = ["api"], specifier = ">=0.6.0,<0.7.0" },
+    { name = "django-mvp", specifier = ">=0.52.0,<0.53.0" },
+    { name = "django-mvp-accounts", extras = ["api"], specifier = ">=0.6.3,<0.7.0" },
     { name = "django-mvp-charts", specifier = ">=0.3.7,<0.4.0" },
-    { name = "django-mvp-community", extras = ["activity"], specifier = ">=0.1.10,<0.2.0" },
+    { name = "django-mvp-community", extras = ["activity"], specifier = ">=0.2.2,<0.3.0" },
     { name = "django-mvp-compliance", specifier = ">=0.6.5,<0.7.0" },
-    { name = "django-mvp-forms", specifier = ">=0.11.3,<0.12" },
-    { name = "django-mvp-tables", specifier = ">=0.2.0,<0.3.0" },
+    { name = "django-mvp-forms", specifier = ">=0.12.0,<0.13" },
+    { name = "django-mvp-tables", specifier = ">=0.4.0,<0.5.0" },
     { name = "django-object-preferences", specifier = ">=0.3.1,<0.4.0" },
     { name = "django-ordered-model", specifier = ">=3.7.4,<4.0.0" },
     { name = "django-parler", specifier = ">=2.3,<3.0" },

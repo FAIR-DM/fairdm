@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "The toolchain that builds fairdm/static/css/fairdm-tailwind.css. See docs/contributing/stylesheet.md.",
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.2",
+    "@tailwindcss/typography": "0.5.20",
+    "daisyui": "5.7.0",
+    "tailwindcss": "4.3.2"
+  }
+}

@@ -112,3 +112,6 @@ fairdm/templates/fairdm/cards/standard_copy.html
 vault/
 # Generated from docstrings by sphinx-autodoc2 on every build
 docs/framework/reference/api/
+
+# Written by `manage.py mvp_tailwind` with paths into site-packages.
+/tailwind/_apps.css

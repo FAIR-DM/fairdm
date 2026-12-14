@@ -22,11 +22,13 @@ class TeamView(FairDMTemplateView):
         "Meet the individuals that maintain this portal and keep the community "
         "thriving."
     )
-    page_info = _(
-        "Data portals don't run themselves! Behind every portal is a dedicated team "
-        "of contributors who help maintain and improve the space for the benefit of "
-        "the wider community. Thanks to everyone who helps make this possible."
-    )
+    page_info = {
+        "text": _(
+            "Data portals don't run themselves! Behind every portal is a dedicated team "
+            "of contributors who help maintain and improve the space for the benefit of "
+            "the wider community. Thanks to everyone who helps make this possible."
+        )
+    }
     page_info_actions = [
         {
             "text": _("About portal roles"),
