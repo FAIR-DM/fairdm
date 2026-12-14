@@ -25,6 +25,9 @@ authors = [{ name = "Samuel Jennings" }]
 requires-python = '>=3.13,<4.0'
 dependencies = [
     "celery (>=5.6.2,<6.0.0)",
+    # Imported by kombu's Redis transport (kombu/transport/redis.py), which kombu 5.7
+    # no longer installs it for.
+    "packaging>=24.0",
     'django[argon2] (>=6.0,<7.0.0)',
     'django-adminactions (>=2.0.0,<3.0.0)',
     'django-allauth[mfa,socialaccount] (>=65.19.4,<66.0.0)',
@@ -384,6 +387,7 @@ DEP002 = [
     "django-storages",
     "drf-orjson-renderer",
     "gunicorn",
+    "packaging",
     "psycopg2-binary",
     "pymdown-extensions",
     "redis",
