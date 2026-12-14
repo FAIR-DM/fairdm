@@ -5,11 +5,15 @@
   FairDM's own stylesheet is linked here rather than from any one page's
   template, so it reaches every page — plugin views included, since they render
   inside this base template and cannot add a `<link>` of their own. It loads
-  after django-mvp's build, so what it declares wins.
+  after FairDM's Tailwind build, so what it declares wins.
+
+  That build takes the place of django-mvp's prebuilt stylesheet: it holds everything that one
+  does, and the rules of django-mvp-tables and django-literature, which ship no stylesheet of
+  their own.
 {% endcomment %}
 {% block styles %}
-  {{ block.super }}
-  {# The page blocks' own utilities, all prefixed `dce:`, which django-mvp's build has no way to know about. #}
+  <link rel="stylesheet" href="{% static 'css/fairdm-tailwind.css' %}" />
+  {# The page blocks' own utilities, all prefixed `dce:`, which FairDM's build has no way to know about. #}
   <link rel="stylesheet" href="{% static 'css/daisy-cotton-ext.css' %}" />
   <link rel="stylesheet" href="{% static 'css/fairdm-theme.css' %}" />
   <link rel="stylesheet" href="{% static 'css/fairdm.css' %}" />

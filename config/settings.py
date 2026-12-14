@@ -36,3 +36,9 @@ CONTROLLED_VOCABULARIES = {
         "sample-status",
     )
 }
+
+# `python manage.py mvp_tailwind build --minify` builds FairDM's committed stylesheet from here.
+MVP_TAILWIND = {
+    "input": BASE_DIR / "tailwind" / "fairdm.css",  # noqa: F821
+    "output": BASE_DIR / "fairdm" / "static" / "css" / "fairdm-tailwind.css",  # noqa: F821
+}
