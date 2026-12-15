@@ -4,6 +4,7 @@
 -   [ ] If there is a related issue, make sure it is linked to this PR.
 -   [ ] If you've fixed a bug or added code that should be tested, add tests!
 -   [ ] Documentation in `docs` is updated
+-   [ ] Specs changed (name them), or none
 
 **Description of changes**
 

@@ -273,7 +273,7 @@ improve performance. Use these patterns in your views and APIs:
 See Also:
     - Developer Guide > Models > Dataset Metadata
     - Developer Guide > Registry > Metadata Configuration
-    - specs/004-core-datasets/quickstart.md
+    - specs/004-core-datasets/spec.md
 """
 
 from fairdm.core.models import Measurement, Sample
