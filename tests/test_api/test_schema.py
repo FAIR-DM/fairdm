@@ -1,4 +1,4 @@
-"""Tests for the generated OpenAPI schema (Feature 011 US5)."""
+"""Tests for the generated OpenAPI schema (FS-020 US-13)."""
 
 import pytest
 from django.contrib.auth.models import AnonymousUser

@@ -1,4 +1,4 @@
-"""Tests for the request limits of the FairDM API (Feature 011 US6)."""
+"""Tests for the request limits of the FairDM API (FS-020 US-14 scenarios 1 and 2)."""
 
 import pytest
 from django.core.cache.backends.locmem import LocMemCache

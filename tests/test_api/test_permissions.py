@@ -1,4 +1,4 @@
-"""Permission enforcement tests for FairDM API (Feature 011 â€” US4)."""
+"""Permission enforcement tests for FairDM API (FS-020 US-4 and US-8)."""
 
 import pytest
 from django.urls import reverse

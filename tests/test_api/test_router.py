@@ -1,4 +1,4 @@
-"""Tests for FairDM API router auto-registration and the API root (Feature 011 US1)."""
+"""Tests for FairDM API router auto-registration and the API root (FS-020 US-10 and US-13 scenario 8)."""
 
 import pytest
 from django.urls import reverse

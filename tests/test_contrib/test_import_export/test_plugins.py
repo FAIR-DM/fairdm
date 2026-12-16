@@ -143,7 +143,7 @@ def rock_csv():
 
 
 class TestPermission:
-    """Every page answers a person who may not import with a 404 (FR-001)."""
+    """Every page answers a person who may not import with a 404 (FS-018 US-7 scenario 3)."""
 
     @pytest.fixture
     def pages(self, open_dataset, job_url):

@@ -269,7 +269,7 @@ class TestColumnContents:
 
 
 class TestColumnRange:
-    """FR-004: a column's range is the range the field stores."""
+    """FS-018 US-1 scenario 5: a column's range is the range the field stores."""
 
     @pytest.mark.django_db
     def test_a_decimal_field_holds_no_more_whole_digits_than_it_stores(self, column_of):

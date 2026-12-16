@@ -1,4 +1,4 @@
-"""Tests for FairDM API viewsets (Feature 011 â€” US1)."""
+"""Tests for FairDM API viewsets (FS-020 US-1 to US-8 and US-10)."""
 
 from datetime import UTC, datetime
 from types import SimpleNamespace

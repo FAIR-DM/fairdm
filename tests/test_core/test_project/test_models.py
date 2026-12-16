@@ -603,7 +603,7 @@ class TestProjectIsActive:
 
 @pytest.mark.django_db
 class TestProjectSpatialCoverage:
-    """AS 2.11 and FR-023: the box holds the locations of the datasets the viewer may open."""
+    """FS-017 US-4 scenario 4: the box holds the locations of the datasets the viewer may open."""
 
     @staticmethod
     def at(longitude, latitude):

@@ -1,4 +1,4 @@
-"""Pytest fixtures for the FairDM REST API test suite (Feature 011)."""
+"""Pytest fixtures for the FairDM REST API test suite (FS-020)."""
 
 import pytest
 from rest_framework.test import APIClient

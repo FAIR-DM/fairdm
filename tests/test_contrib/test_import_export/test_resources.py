@@ -597,7 +597,7 @@ class TestPrivateDataset:
 
 
 class TestEveryRegisteredType:
-    """Every registered sample and measurement type imports a file (SC-006)."""
+    """Every registered sample and measurement type imports a file (FS-018 US-1 scenario 8)."""
 
     @pytest.fixture
     def anchor(self, open_dataset):

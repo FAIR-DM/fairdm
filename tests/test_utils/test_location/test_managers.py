@@ -39,7 +39,7 @@ def hidden(db):
 
 @pytest.mark.django_db
 class TestSampleInside:
-    """AS 2.1, 2.2 and 2.7: an area returns exactly the samples inside it, edge included."""
+    """FS-017 US-2 scenarios 1 and 4: an area returns exactly the samples inside it, edge included."""
 
     @pytest.fixture
     def samples(self, released):
@@ -89,7 +89,7 @@ class TestSampleInside:
 
 @pytest.mark.django_db
 class TestSampleWithinDistance:
-    """AS 2.3: samples within a distance, measured on the ground, near the equator and near the pole."""
+    """FS-017 US-2 scenario 2: samples within a distance, measured on the ground, near the equator and near the pole."""
 
     def test_metres_at_the_equator(self, released):
         near = RockSampleFactory(dataset=released, location=at(0.08, 0.0))
@@ -126,7 +126,7 @@ class TestSampleWithinDistance:
 
 @pytest.mark.django_db
 class TestSampleNearest:
-    """AS 2.4: nearest orders by distance and carries the distance."""
+    """FS-017 US-2 scenario 3: nearest orders by distance and carries the distance."""
 
     def test_samples_come_nearest_first_with_the_distance_to_each(self, released):
         middle = RockSampleFactory(dataset=released, location=at(0.0, 0.5))
@@ -150,7 +150,7 @@ class TestSampleNearest:
 
 @pytest.mark.django_db
 class TestSampleLookupsWithVisibility:
-    """AS 2.8: the lookups combine with ``visible_to``, in either order."""
+    """FS-017 US-2 scenario 6: the lookups combine with ``visible_to``, in either order."""
 
     @pytest.fixture
     def samples(self, released, hidden):
@@ -185,7 +185,7 @@ class TestSampleLookupsWithVisibility:
 
 @pytest.mark.django_db
 class TestOrganizationLookups:
-    """AS 2.1 to 2.4 for organizations, which hold a plain point."""
+    """FS-017 US-2 scenario 4: the lookups for organizations, which hold a plain point."""
 
     @pytest.fixture
     def organizations(self):
@@ -215,7 +215,7 @@ class TestOrganizationLookups:
 
 @pytest.mark.django_db
 class TestMeasurementLookups:
-    """AS 2.5, 2.6 and 2.8: a measurement is found by its own location, else its sample's for a viewer who may open the sample."""
+    """FS-017 US-2 scenarios 5 and 6: a measurement is found by its own location, else its sample's for a viewer who may open the sample."""
 
     ROME = (12.5, 41.9)
     BERLIN = (13.4, 52.5)
@@ -361,7 +361,7 @@ class TestMeasurementLookups:
 
 @pytest.mark.django_db
 class TestQueryPlan:
-    """SC-005 and FR-020: the area and distance lookups read a spatial index, not the whole table."""
+    """FS-017 US-2 scenario 7: the area and distance lookups read a spatial index, not the whole table."""
 
     # With sequential scans switched off the planner takes an index whenever the
     # query can use one, so the plan answers "can the lookup use the index" and
