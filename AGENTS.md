@@ -59,8 +59,10 @@ the `v*` tag and the GitHub release, and the published release uploads the packa
 ## Development workflow
 
 Feature work follows a spec-driven process: spec → plan → tasks → implement → review → PR, with a
-`specs/NNN-slug/` directory per feature. `specs/` holds one spec per feature, and the specs are kept current. A pull request that
-changes specified behaviour edits that spec in the same pull request, so the spec reads as
-current. A change to behaviour no spec covers creates none.
+`specs/NNN-slug/` directory per feature. Each folder keeps `spec.md`, `research.md`,
+`decisions.md` and, where there is one, `planning-notes.md`. Plans, task lists and the other working
+files are removed when the feature merges; git history keeps them. Specs are kept current: when how
+a feature is meant to work changes, its `spec.md` is edited in the same pull request so it reads as
+the new version.
 
 Project standards and the quality bar live in `CONSTITUTION.md`.
