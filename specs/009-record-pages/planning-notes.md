@@ -1,4 +1,8 @@
-# Planning notes: show recent activity on project and dataset pages
+# FS-009 planning notes
+
+Built from:
+
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/038-recent-activity/planning-notes.md (one-to-one)
 
 Notes for research and planning. The plan answers each one by name.
 
@@ -40,8 +44,8 @@ is on `main`, as `cotton/overview/panel.html`.
 `fairdm/templates/cotton/ov/activity.html` lands as FairDM's Recent activity panel, on the
 overview panel `main` already has, with a template override of django-mvp-community's activity row
 where its look differs from the prototype's line. The plan names each file it
-ports and where it lands in `main`. A plan that redraws a screen the prototype already has fails the
-design review. Every merge is checked side by side against the prototype's screens for this
+ports and where it lands in `main`. A plan that redraws a screen the prototype already has fails
+review. Every merge is checked side by side against the prototype's screens for this
 feature: the project page `/projects/p2u5RQQxsGcHgpnCE6TMcJQ/` and the dataset page
 `/datasets/dAKZzsr4nsJSL4WMHeK4zao/` on the prototype's database, at 390 and 1440 pixels wide,
 signed out and signed in as `regular.user@example.com` (on the team) and

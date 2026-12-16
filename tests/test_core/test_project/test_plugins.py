@@ -836,7 +836,7 @@ class TestOverviewFunding:
 
 @pytest.mark.django_db
 class TestOverviewCardsAlwaysShown:
-    """FR-003 and the Edge Cases: a card the page has is shown even with nothing to put in it."""
+    """FS-009 US-3 scenario 1: a card the page has is shown even with nothing to put in it."""
 
     SIDE_CARDS = ["details", "people", "identifiers", "funding"]
 
@@ -994,7 +994,7 @@ class TestOverviewCharts:
 
 @pytest.mark.django_db
 class TestOverviewFollowsTheActiveLanguage:
-    """FR-057: dates in chart labels and descriptions use the locale's named formats."""
+    """FS-009 US-1 scenario 8: dates in chart labels and descriptions use the locale's named formats."""
 
     def _growth_labels(self, page):
         options = page.find(id="project-growth").find(

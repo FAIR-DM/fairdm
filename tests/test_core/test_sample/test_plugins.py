@@ -686,7 +686,7 @@ class TestOverviewStatus:
 
 @pytest.mark.django_db
 class TestOverviewCardsAlwaysShown:
-    """FR-003 and the Edge Cases: a card the page has is shown even with nothing to put in it."""
+    """FS-009 US-3 scenario 1: a card the page has is shown even with nothing to put in it."""
 
     def test_a_bare_sample_shows_every_side_card(self, client, rock):
         response = _page(client, rock)
@@ -703,7 +703,7 @@ class TestOverviewCardsAlwaysShown:
 
 @pytest.mark.django_db
 class TestOverviewEditingLinks:
-    """FR-036: the sample's editing pages are reached from the page, not from tabs."""
+    """FS-009 US-5 scenarios 1 and 2: the sample's editing pages are reached from the page, not from tabs."""
 
     EDITING_PAGES = ["edit", "descriptions", "keywords", "key-dates", "identifiers"]
 

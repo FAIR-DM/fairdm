@@ -495,7 +495,7 @@ class TestOverviewBreadcrumbs:
 
 @pytest.mark.django_db
 class TestOverviewCardsAlwaysShown:
-    """FR-003 and the Edge Cases: a card the page has is shown even with nothing to put in it."""
+    """FS-009 US-3 scenario 1: a card the page has is shown even with nothing to put in it."""
 
     def test_a_bare_measurement_shows_every_side_card(self, client, xrf):
         response = _page(client, xrf)
