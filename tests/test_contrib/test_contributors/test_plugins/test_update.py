@@ -95,7 +95,7 @@ def _stored(person):
 
 @pytest.mark.django_db
 class TestPersonUpdate:
-    # Scenario 2
+    # FS-004 US-7 scenario 2
     def test_a_save_returns_to_the_overview_and_says_it_was_saved(
         self, signed_in, keeper, profile_data
     ):
@@ -143,7 +143,7 @@ class TestPersonUpdate:
         assert form["name"].value() == "Original Name"
         assert form["links"].value() == "https://example.org/original"
 
-    # Scenario 4
+    # FS-004 US-7 scenario 3
     def test_a_cleared_name_stores_nothing_and_keeps_what_else_was_typed(
         self, signed_in, keeper, profile_data
     ):
@@ -163,7 +163,7 @@ class TestPersonUpdate:
         )
         assert _stored(keeper) == before
 
-    # Scenario 5
+    # FS-004 US-7 scenario 3
     @pytest.mark.parametrize(
         ("field", "value", "code"),
         [
@@ -202,7 +202,7 @@ class TestPersonUpdate:
         assert response.context["form"].has_error("image", code="invalid_image")
         assert _stored(keeper) == before
 
-    # Scenario 6
+    # FS-004 US-7 scenario 4
     def test_a_removed_photo_leaves_the_profile_without_one(
         self, signed_in, profile_data
     ):
@@ -217,7 +217,7 @@ class TestPersonUpdate:
         person.refresh_from_db()
         assert not person.image
 
-    # Scenario 11
+    # FS-004 US-7 scenario 2
     def test_opening_the_page_and_leaving_changes_nothing(self, signed_in, keeper):
         before = _stored(keeper)
         modified = keeper.modified
@@ -256,7 +256,7 @@ class TestPersonUpdate:
         assert not stored.is_staff
         assert stored.password == keeper.password
 
-    # Scenario 10
+    # FS-004 US-7 scenario 5
     def test_the_page_offers_no_way_to_change_the_account_or_what_it_does_not_cover(
         self, signed_in
     ):
@@ -296,7 +296,7 @@ class TestPersonUpdate:
         hrefs = [a["href"] for a in _page(response).select("a[href]")]
         assert f"{reverse('onboarding:affiliations')}?next=profile" in hrefs
 
-    # Scenario 9
+    # FS-004 US-7 scenario 6
     @pytest.mark.parametrize("method", ["get", "post"])
     def test_a_visitor_is_sent_to_sign_in_and_nothing_is_stored(
         self, keeper, profile_data, method
@@ -309,7 +309,7 @@ class TestPersonUpdate:
         assert response.url.startswith(reverse("account_login"))
         assert _stored(keeper) == before
 
-    # Scenario 8
+    # FS-004 US-7 scenario 6
     @pytest.mark.parametrize("method", ["get", "post"])
     def test_a_signed_in_stranger_is_refused_and_nothing_is_stored(
         self, signed_in, keeper, stranger, profile_data, method
@@ -343,7 +343,7 @@ class TestPersonUpdate:
 
         assert response.status_code == 404
 
-    # Scenario 3
+    # FS-004 US-7 scenario 2
     def test_a_changed_name_shows_on_a_record_the_person_is_credited_on(
         self, signed_in, keeper, profile_data
     ):
@@ -496,7 +496,7 @@ def kept_organization(db):
 
 @pytest.mark.django_db
 class TestOrganizationUpdate:
-    # Scenario 2
+    # FS-005 US-6 scenario 3
     @pytest.mark.parametrize("who", ["owner", "admin"])
     def test_a_save_returns_to_the_overview_and_says_it_was_saved(
         self, signed_in, kept_organization, organization_profile_data, who
@@ -555,7 +555,7 @@ class TestOrganizationUpdate:
         assert form["website"].value() == "https://example.org/original"
         assert form["city"].value() == "Berlin"
 
-    # Scenario 3
+    # FS-005 US-6 scenario 3
     def test_a_changed_name_shows_on_a_project_the_organization_owns_and_on_a_members_profile(
         self, signed_in, kept_organization, organization_profile_data
     ):
@@ -577,7 +577,7 @@ class TestOrganizationUpdate:
         assert "Potsdam Research Institute" in on_member
         assert "Original Institute" not in on_member
 
-    # Scenario 4
+    # FS-005 US-6 scenario 4
     @pytest.mark.parametrize("beneath", ["itself", "child", "grandchild"])
     def test_a_parent_that_would_form_a_loop_stores_nothing_and_is_reported_on_the_field(
         self, signed_in, kept_organization, organization_profile_data, beneath
@@ -599,7 +599,7 @@ class TestOrganizationUpdate:
         assert response.context["form"].has_error("parent", code="parent_loop")
         assert _organization_stored(organization) == before
 
-    # Scenario 5
+    # FS-005 US-6 scenario 4
     def test_clearing_the_parent_makes_the_organization_part_of_nothing_and_leaves_its_children(
         self, signed_in, kept_organization, organization_profile_data
     ):
@@ -617,7 +617,7 @@ class TestOrganizationUpdate:
         assert organization.parent is None
         assert child.parent == organization
 
-    # Scenario 6
+    # FS-005 US-6 scenario 5
     def test_a_cleared_name_stores_nothing_and_keeps_what_else_was_typed(
         self, signed_in, kept_organization, organization_profile_data
     ):
@@ -675,7 +675,7 @@ class TestOrganizationUpdate:
         organization.refresh_from_db()
         assert not organization.image
 
-    # Scenario 7
+    # FS-005 US-6 scenario 2
     def test_a_field_filled_in_from_the_checklist_is_counted_as_in_place_after_the_save(
         self, signed_in, organization_profile_data, image_upload
     ):
@@ -699,7 +699,7 @@ class TestOrganizationUpdate:
         assert done_after[1:] == [True] * 5
         assert done_after[0] == done_before[0]
 
-    # Scenario 8
+    # FS-005 US-6 scenario 6
     @pytest.mark.parametrize("who", ["member", "superuser"])
     def test_someone_who_does_not_keep_the_record_is_refused_and_nothing_is_stored(
         self, signed_in, kept_organization, organization_profile_data, who
@@ -726,7 +726,7 @@ class TestOrganizationUpdate:
         assert response.url.startswith(reverse("account_login"))
         assert _organization_stored(organization) == before
 
-    # Scenario 9
+    # FS-005 US-6 scenario 6
     def test_an_administrator_whose_affiliation_has_ended_is_refused_and_nothing_is_stored(
         self, signed_in, kept_organization, organization_profile_data
     ):
@@ -754,7 +754,7 @@ class TestOrganizationUpdate:
         assert response.url.startswith(reverse("account_login"))
         assert _organization_stored(organization) == before
 
-    # Scenario 10
+    # FS-005 US-6 scenario 7
     def test_the_page_offers_no_way_to_change_the_ror_identifier_the_members_or_the_owner(
         self, signed_in, kept_organization
     ):
@@ -811,7 +811,7 @@ class TestOrganizationUpdate:
         assert not stored.identifiers.exists()
         assert set(stored.affiliations.values_list("pk", flat=True)) == members_before
 
-    # Scenario 11
+    # FS-005 US-7 scenario 3
     def test_an_organization_nobody_keeps_is_refused_to_anyone_who_is_not_a_community_manager(
         self, signed_in, organization_profile_data
     ):
@@ -948,7 +948,7 @@ class TestCommunityManagerUpdate:
         )
         assert response.context["person"] == person
 
-    # FR-009
+    # FS-004 US-8 scenario 1 and FS-005 US-7 scenario 1
     def test_the_form_is_the_one_the_keeper_gets_with_the_same_fields(
         self, signed_in, community_manager, keeper
     ):
@@ -972,7 +972,7 @@ class TestCommunityManagerUpdate:
         assert type(theirs.context["form"]) is type(own.context["form"])
         assert list(theirs.context["form"].fields) == list(own.context["form"].fields)
 
-    # Scenario 1, FR-020
+    # FS-004 US-8 scenario 2
     def test_saving_an_unclaimed_profile_leaves_it_unclaimed(
         self, signed_in, community_manager, profile_data
     ):
@@ -984,7 +984,7 @@ class TestCommunityManagerUpdate:
         assert _account_state(person) == before
         assert person.account_state == AccountState.INVITED
 
-    # Scenario 3, FR-020
+    # FS-004 US-8 scenario 2
     def test_saving_an_inactive_profile_leaves_the_account_inactive(
         self, signed_in, community_manager, profile_data
     ):
@@ -996,7 +996,7 @@ class TestCommunityManagerUpdate:
         assert _account_state(person) == before
         assert person.is_active is False
 
-    # Scenario 4
+    # FS-004 US-8 scenario 3
     def test_a_person_with_an_active_account_is_refused_and_nothing_is_stored(
         self, signed_in, community_manager, keeper, profile_data
     ):
@@ -1024,7 +1024,7 @@ class TestCommunityManagerUpdate:
         assert response.status_code == 403
         assert _stored(person) == before
 
-    # Scenario 5
+    # FS-004 US-8 scenario 4
     def test_a_profile_claimed_after_the_page_was_opened_refuses_the_save(
         self, signed_in, community_manager, profile_data
     ):
@@ -1056,7 +1056,7 @@ class TestCommunityManagerUpdate:
         assert response.status_code == 403
         assert _stored(person) == before
 
-    # Scenario 6
+    # FS-004 US-8 scenario 4
     def test_after_reactivation_the_person_edits_and_sees_the_community_managers_changes(
         self, signed_in, community_manager, profile_data
     ):
@@ -1076,7 +1076,7 @@ class TestCommunityManagerUpdate:
         assert person.name == "Back Again"
         assert person.profile == "Mathematician and writer."
 
-    # Scenario 7
+    # FS-005 US-7 scenario 2
     def test_saving_an_organization_leaves_its_affiliations_unchanged(
         self, signed_in, community_manager, kept_organization, organization_profile_data
     ):
@@ -1138,7 +1138,7 @@ class TestCommunityManagerUpdate:
         assert organization.name == "Potsdam Research Institute"
         assert not organization.affiliations.exists()
 
-    # Scenario 8
+    # FS-004 US-8 scenario 2
     @pytest.mark.parametrize("make", [_unclaimed, _inactive])
     def test_nothing_on_a_corrected_profile_names_the_community_manager(
         self, signed_in, community_manager, profile_data, make
@@ -1157,7 +1157,7 @@ class TestCommunityManagerUpdate:
         assert "Zebulon" not in visitor
         assert "zebulon@example.org" not in visitor
 
-    # Scenario 9
+    # FS-004 US-8 scenario 5 and FS-005 US-6 scenario 6
     @pytest.mark.parametrize("role", ["Data Curator", "Developer"])
     def test_a_data_curator_or_developer_is_refused_a_person_and_an_organization(
         self, signed_in, profile_data, organization_profile_data, role
@@ -1179,7 +1179,7 @@ class TestCommunityManagerUpdate:
         assert _stored(person) == person_before
         assert _organization_stored(organization) == organization_before
 
-    # Scenario 10
+    # FS-004 US-8 scenario 5
     def test_someone_removed_from_the_role_is_refused(
         self, signed_in, community_manager, profile_data
     ):

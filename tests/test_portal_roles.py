@@ -276,7 +276,7 @@ class TestDeclaredPermissionsExist:
 
 def _delete_group_by_raw_sql(name: str) -> None:
     """Remove a group row, and its permission associations, without going
-    through the ORM (research R6): the guard under test holds for every ORM
+    through the ORM (FS-003 research R6): the guard under test holds for every ORM
     writer and deliberately does not hold against raw SQL, which is the only
     way a test can put a shipped role's row into "does not exist yet"
     without the guard refusing the removal itself."""

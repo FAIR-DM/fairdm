@@ -1,4 +1,8 @@
-# Planning notes: FS-046 Link ORCID and add other personal identifiers
+# FS-004 planning notes
+
+Built from:
+
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/046-personal-identifiers/planning-notes.md (one-to-one; the setting-up step is also FS-006)
 
 Notes for the build. Each one must be answered by name.
 
@@ -13,13 +17,13 @@ rules". The step is `AccountsStep` in `fairdm/contrib/onboarding/views.py`, Your
 `save_identifiers` in `forms.py`, the types and their formats are `IDENTIFIER_FIELDS` and
 `clean_identifier` in `services.py`, and linking is the `orcid_linked` receiver in `signals.py`
 with `orcid_social_account`, `orcid_of` and `add_orcid_identifier` in `services.py`. The menu
-entry is in `menus.py`. The prototype is served at http://devserver:8000; the screens are
-http://devserver:8000/welcome/personal-identifiers/ and
-http://devserver:8000/account-center/identity/ as `regular.user@example.com` after
+entry is in `menus.py`. The prototype is served on the project's development server; the screens are
+`/welcome/personal-identifiers/` and
+`/account-center/identity/` as `regular.user@example.com` after
 `python manage.py seed_onboarding_prototype`.
 
-Build order (hand-over, "The build"): FS-044, then FS-045, then this feature. FS-044 builds the
-setting-up frame, the confirm step and the home page's list this feature adds to. FS-045 builds the
+Build order (hand-over, "The build"): FS-006, then FS-005, then this feature. FS-006 builds the
+setting-up frame and the confirm step, and FS-021 the home page's list, that this feature adds to. FS-005 builds the
 domain rule Your identity reads for emails.
 
 The prototype's ORCID sign-in is allauth's test provider (`dummy`) styled as ORCID's page, and
@@ -30,7 +34,7 @@ guards against: the build must test it with the `orcid` provider.
 
 ## The look this feature ports
 
-Ported, never redrawn. Each lands in `main` where FS-044 puts the setting-up app, and the plan
+Ported, never redrawn. Each lands in `main` where FS-006 puts the setting-up app, and the plan
 names each file:
 
 - `fairdm/contrib/onboarding/templates/onboarding/welcome/accounts.html`: the "Personal
@@ -42,18 +46,18 @@ names each file:
   iD" notice at its top is left out: it comes with "Is this you?".
 - The confirm step's ORCID iD and other identifiers rows from
   `fairdm/contrib/onboarding/templates/onboarding/welcome/check.html`, added to the confirm step
-  FS-044 ports.
+  FS-006 ports.
 - The "Link your ORCID iD" entry of `onboarding_tasks` in
-  `fairdm/contrib/onboarding/templatetags/onboarding.py`, added to the list FS-044 ports.
+  `fairdm/contrib/onboarding/templatetags/onboarding.py`, added to the list FS-021 ports.
 - From `fairdm/contrib/onboarding/static/onboarding/onboarding.css`, the rules these screens use
-  that FS-044 and FS-045 do not already port (`.ob-orcid`, `.ob-mono`, `.ob-why--plain`,
+  that FS-006 and FS-005 do not already port (`.ob-orcid`, `.ob-mono`, `.ob-why--plain`,
   `.ob-actions--end` and any others the two templates use).
 
 **One ORCID panel, not two** (hand-over, "Duplication to remove"): "The accounts step and the
 identity page draw the ORCID panel twice (`welcome/accounts.html` and `partials/identity.html`).
 One component." The build makes it one Cotton component used by the step and by Your identity, and
 the step's section and Your identity's card both come from it. No card goes inside the step's card
-(FS-044's frame rule).
+(FS-006's frame rule).
 
 The hand-over's "Inline `style=` attributes across the templates stand in for spacing utilities"
 applies to `partials/identity.html`'s lists, which carry them.

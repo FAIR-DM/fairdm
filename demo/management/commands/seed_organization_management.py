@@ -1,4 +1,4 @@
-"""Development data for managing an organization (specification 047).
+"""Development data for managing an organization (FS-005).
 
 DJANGO_ENV=development python manage.py seed_organization_management
 """

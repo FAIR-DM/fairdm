@@ -1,4 +1,4 @@
-"""Tests for the ``show_config`` management command (FR-019, FR-020)."""
+"""Tests for the ``show_config`` management command (FS-001 US-4)."""
 
 from io import StringIO
 
