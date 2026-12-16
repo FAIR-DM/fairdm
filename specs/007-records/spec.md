@@ -131,11 +131,11 @@ Delivered before this spec was written; described from the code in https://githu
 
 **Acceptance scenarios**
 
-1. **Given** a migrated portal, **When** `sync_vocabularies` runs, **Then** every vocabulary a concept field names is loaded, FairDM's own five included, and each kind of record's description, date and identifier types offer the members of its collection.
+1. **Given** a portal being set up, **When** its setup runs `sync_vocabularies` after `migrate`, **Then** every vocabulary a concept field names is loaded, FairDM's own five included, each kind of record's description, date and identifier types offer the members of its collection, and a record of any of the four kinds can be created.
 2. **Given** a portal that declares a vocabulary's source in `CONTROLLED_VOCABULARIES`, **When** `sync_vocabularies` runs, **Then** it reads the vocabulary from there. **Given** none declared, **Then** it reads it from its published address.
 3. **Given** a new release of a vocabulary, **When** `sync_vocabularies` runs again, **Then** its new terms are offered, with no migration.
 4. **Given** FairDM's models, **When** the code is imported or a record is saved, **Then** nothing is fetched over the network.
-5. **Given** a vocabulary that is not loaded, **When** a description, date or identifier type is asked for with `get_type_concepts()`, **Then** the answer is empty. **Given** a sample, **Then** it cannot be saved until the sample status vocabulary is loaded.
+5. **Given** a vocabulary that is not loaded, **When** a description, date or identifier type is asked for with `get_type_concepts()`, **Then** the answer is empty. **Given** a portal on which `migrate` has run and `sync_vocabularies` has not, **When** a sample is saved, **Then** it is refused, because the sample status vocabulary is not loaded.
 6. **Given** a record, **When** concepts from any loaded vocabulary are added as keywords and words of the researcher's own as free keywords, **Then** both are stored, the keywords as references to their concepts, and the two stay apart.
 7. **Given** a portal whose records hold terms by their old stored names, **When** `upgrade_vocabularies` runs after the vocabularies are loaded, **Then** every term is stored by its address, or, if any has no match, each unmatched value is listed and nothing changes.
 
@@ -191,7 +191,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### Vocabularies and keywords
 
 - FairDM's fields draw on five vocabularies published at https://github.com/FAIR-DM/fairdm-vocabularies: description types, date types, identifier types, contributor roles (FS-008) and sample status (FS-013). `fairdm/core/vocabularies.py` holds their addresses and the addresses of the terms FairDM's code names, and `collection_members()` reads a collection's members in its order. A term is stored by its address.
-- `sync_vocabularies` (from django-controlled-vocabularies) loads every vocabulary a concept field on an installed model names, from the source a portal declares in `CONTROLLED_VOCABULARIES` or else from the vocabulary's address. A portal runs it after `migrate` and again to take a new release. Neither `migrate` nor the base image's start sequence runs it. Until it has run, every collection is empty and a sample has no status to default to.
+- `sync_vocabularies` (from django-controlled-vocabularies) loads every vocabulary a concept field on an installed model names, from the source a portal declares in `CONTROLLED_VOCABULARIES` or else from the vocabulary's address. Running it is a required step of every portal's setup, after `migrate`, and a portal runs it again to take a new release. Neither `migrate` nor the base image's start sequence runs it, so getting a portal running takes several commands. Until it has run, every collection is empty and a sample has no status to default to.
 - `upgrade_vocabularies` converts a portal whose records stored terms by name, before `migrate`, once the vocabularies are loaded.
 - `keywords` is a `MultiConceptField` that takes concepts from any loaded vocabulary. `tags` are free keywords (`TaggableManager` through `fairdm.models.TaggedItem`). Which vocabularies a project list filters on is `FAIRDM_PROJECT["keywords"]` (FS-010).
 
@@ -211,6 +211,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **An IGSN is validated as a DataCite DOI**, or a legacy handle, because IGSNs moved to DataCite across many prefixes. A stricter check rejects real identifiers.
 - **A project and a dataset record their creator** on the record itself, because a credit can be removed and the fact of creating it cannot. Full revision history is not kept.
 - **Names are not unique.** The portal ID names a record unambiguously.
+- **`migrate` does not load the vocabularies** (ruled 2026-12-16). `sync_vocabularies` is a required step of every portal's setup. Tooling that automates setting up and redeploying a portal is future work for FS-023 and FS-024.
 
 ## Out of scope
 

@@ -200,6 +200,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **A result names a record's parent only when the person may open it**, as the record's own page does.
 - **The search, the dialog and the header field are django-mvp's as they ship.** FairDM adds no look of its own.
 - **What a list's filter offers follows the list** (`docs/adr/0038-each-autocomplete-scope-is-its-own-view.md`): a public list's filter offers public records to everyone; the samples and measurements tables on a person's page offer that person their private ones and everyone else public ones.
+- **A person's Projects and Datasets tabs list public records only, to every viewer, the person included** (ruled 2026-12-16), so their filters offer public records to everyone. This follows FS-004.
 - **Keyword filters stay on a counted multiple select** until a concept filter exists.
 - **The API swaps a record filter for a plain one**, as it matches records by portal ID and draws no control.
 

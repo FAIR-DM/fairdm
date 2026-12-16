@@ -409,7 +409,11 @@ takes `owner` at construction, so such a filter builds its field per request.
   person's or an organisation's page (`ContributorProjects` and `ContributorDatasets` in
   `fairdm/contrib/contributors/plugins/person.py`) list public records only, to every viewer,
   the person included, and their filters stay at `public`; the clarification on a list of one
-  person's records gives "the projects on their profile" as its example.
+  person's records gives "the projects on their profile" as its example. **Ruled by the maintainer on
+  2026-12-16: a person's Projects and Datasets tabs list public records only, to every viewer, the
+  person included**, as the code, the contributor pages' decision "Private projects and datasets
+  are left out for every viewer" (now in FS-005's decisions) and FS-004 have it. The clarification's
+  rule stands for the Samples and Measurements tabs, where `owner` already applies it.
 - **The keyword filters are still on the stopgap** (filtering by a related record, D7 and D21;
   research "Vocabulary concepts wait for their own field"). The concept fields on record forms are
   django-controlled-vocabularies' own since #609 ("Store controlled terms as vocabulary addresses
