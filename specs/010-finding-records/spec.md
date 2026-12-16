@@ -6,7 +6,9 @@ A portal holds more records than anyone can scroll through, so every list of the
 
 ## User stories
 
-### US-1 — A developer gives a list page its search, sort and filters
+### US-1 — A developer gives a list page its search, sort and filters — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer subclasses `FairDMListView` for a list of cards or `FairDMTableView` for a table, and gives it one filter set holding the search, the sort and the filters. They write no template, script or address for any of them.
 
@@ -19,7 +21,9 @@ The developer subclasses `FairDMListView` for a list of cards or `FairDMTableVie
 5. **Given** a list that sets no page size, **When** it holds more records than one page, **Then** a card list shows 25 a page and a table 100, with a pager.
 6. **Given** a filter set built on `BaseListFilter`, **When** the list is drawn, **Then** it offers a "Has image" filter.
 
-### US-2 — A developer narrows a list by a related record
+### US-2 — A developer narrows a list by a related record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer declares `RecordMultipleFilter` with the multiple picker for one kind of record (FS-002) and the relation it filters, and the list gains a searchable filter that offers only records the person may be shown.
 
@@ -31,7 +35,9 @@ The developer declares `RecordMultipleFilter` with the multiple picker for one k
 4. **Given** `TagFilter(field_name="tags__name")`, **When** the list is drawn, **Then** the filter offers the tags in use on records the list's scope would offer, and never adds one.
 5. **Given** a filter set that the REST API also uses, **When** the API builds it, **Then** each record filter is replaced by a plain filter over the records it offers at its scope, so the API matches them by their portal ID (FS-020).
 
-### US-3 — A user searches a list
+### US-3 — A user searches a list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor, signed in or not, types into the search box at the top of a list and the list narrows to the records that match.
 
@@ -44,7 +50,9 @@ A visitor, signed in or not, types into the search box at the top of a list and 
 5. **Given** a search, **When** the list is drawn, **Then** it says how many records match across every page, and pages through them.
 6. **Given** a searched list, **When** its address is opened again or by someone else, **Then** the same search is applied and shown in the box.
 
-### US-4 — A user sorts a list
+### US-4 — A user sorts a list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor, signed in or not, orders a list from its sort, or a table by its column headings, and the order holds across every page.
 
@@ -55,7 +63,9 @@ A visitor, signed in or not, orders a list from its sort, or a table by its colu
 3. **Given** a table of samples or measurements, **When** a person chooses a column heading that sorts, **Then** the rows are ordered by that column, and choosing it again reverses the order.
 4. **Given** a list opened with no sort chosen, **When** it is drawn, **Then** its records are in the list's default order, the same on every visit.
 
-### US-5 — A user narrows a list with filters
+### US-5 — A user narrows a list with filters — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor opens a list's filters, from the toolbar or the filter panel, and narrows the list to the records they want.
 
@@ -68,7 +78,9 @@ A visitor opens a list's filters, from the toolbar or the filter panel, and narr
 5. **Given** a filter whose choices come from related records, **When** it is opened, **Then** it offers no record the viewer may not see, and no choice reveals that one exists.
 6. **Given** a type's table, **When** a person filters it by a partial date, **Then** a date that is not a date is refused in the field, and the list is not broken by it.
 
-### US-6 — A user filters a list by a related record
+### US-6 — A user filters a list by a related record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor filters a table of samples by dataset: they search for datasets by name, tick several, and the table narrows to the samples in any of them. The project, dataset and measurement lists filter by their related records the same way.
 
@@ -85,7 +97,9 @@ A visitor filters a table of samples by dataset: they search for datasets by nam
 9. **Given** a project's or a dataset's page, **When** a person searches a record filter on its tables, **Then** it offers the records they may view. **Given** a dataset's own tables, **Then** they have no dataset filter.
 10. **Given** a caller over a filter's request limit (FS-002), **When** they search it again, **Then** the request is refused without searching and the answer says when to try again. **Given** another visitor searching the same filter at that moment, **Then** their search is answered as normal.
 
-### US-7 — A user finds a record from any page
+### US-7 — A user finds a record from any page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 Anyone, signed in or not, types part of a record's name or one of its identifiers into the header's search, and sees the matching projects, datasets, samples, measurements, people, organisations and literature, grouped by record type, each one a link to the record's page.
 

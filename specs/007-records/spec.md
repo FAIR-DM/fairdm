@@ -6,7 +6,9 @@ A portal holds four kinds of record, one inside the other: a project holds datas
 
 ## User stories
 
-### US-1 — A developer builds on the record hierarchy
+### US-1 — A developer builds on the record hierarchy — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer reads a project's datasets, a dataset's samples and measurements, and a measurement's sample through the relations the records carry, and relies on what happens to the records below when one above is deleted.
 
@@ -20,7 +22,9 @@ The developer reads a project's datasets, a dataset's samples and measurements, 
 6. **Given** a sample that a measurement names, **When** the sample is deleted on its own, **Then** it is refused while the measurement remains. **When** the measurement is deleted in the same operation, **Then** both go.
 7. **Given** a record's datasets, samples or measurements, **When** a dataset that is private is reached through a relation or a deletion, **Then** it is reached, whatever the default way of reading datasets hides.
 
-### US-2 — A developer relies on what every record carries
+### US-2 — A developer relies on what every record carries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -31,7 +35,9 @@ The developer reads a project's datasets, a dataset's samples and measurements, 
 5. **Given** a record, **When** a portal stores settings of its own on it in `options`, **Then** they are kept with the record and nothing in FairDM reads them.
 6. **Given** names, descriptions and keywords in any script, **When** they are saved, **Then** they are stored unchanged.
 
-### US-3 — A user opens any record from its portal ID
+### US-3 — A user opens any record from its portal ID — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor has a record's portal ID, from a sample label, a paper or a colleague, and opens `<portal>/<portal ID>/`. They land on the record's page, wherever the portal keeps it.
 
@@ -46,7 +52,9 @@ A visitor has a record's portal ID, from a sample label, a paper or a colleague,
 7. **Given** a person who has not claimed their profile, or whose account is deactivated, **When** a visitor opens their link, **Then** they arrive at the person's page.
 8. **Given** any address at the portal's root that is not shaped like a portal ID, including one of the right length whose first letter no kind of record uses, or a page the portal or an addon declares at the root, **When** a visitor opens it, **Then** it behaves as it would if the link did not exist.
 
-### US-4 — A user shares or cites a record by its permalink
+### US-4 — A user shares or cites a record by its permalink — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A visitor reading a record's page wants a link to it that will keep working: to print on a label, put in a paper or send to someone. They take it from the record's page or its Share menu, and the portal's own citations and metadata use it too.
 
@@ -59,7 +67,9 @@ A visitor reading a record's page wants a link to it that will keep working: to 
 5. **Given** a dataset with a DOI, or a sample with an IGSN, **When** the portal writes its citation, **Then** the citation points at the DOI or IGSN.
 6. **Given** a record with no DOI, **When** its metadata is read in the DataCite format (FS-019), **Then** it names the record by its permalink.
 
-### US-5 — A developer records typed descriptions on a record
+### US-5 — A developer records typed descriptions on a record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer attaches an abstract, a statement of methods or any other description to a record, each under its own type, so that a reader or another system can ask for the abstract alone.
 
@@ -72,7 +82,9 @@ The developer attaches an abstract, a statement of methods or any other descript
 5. **Given** a description, **When** it is written in Markdown and is no longer than 20,000 characters, **Then** it is stored as written. A longer one is refused.
 6. **Given** a record carrying descriptions, **When** it is deleted, **Then** its descriptions are deleted with it.
 
-### US-6 — A developer records a record's key dates
+### US-6 — A developer records a record's key dates — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer records when a project ran, when a dataset's data was collected and released, when a sample was collected, prepared or destroyed, and when a measurement was set up, each as a date of its own type and as precise as it is known.
 
@@ -85,7 +97,9 @@ The developer records when a project ran, when a dataset's data was collected an
 5. **Given** a dataset with a collection start, **When** a collection end before it is attached, or the start is moved after the end, **Then** the save is refused and the message names both dates.
 6. **Given** a project with an end date and no start, or a dataset with a collection end and no start, **When** the end is saved, **Then** it is accepted.
 
-### US-7 — A developer gives a record identifiers the outside world recognises
+### US-7 — A developer gives a record identifiers the outside world recognises — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 The developer attaches a DOI to a dataset so it can be cited, an IGSN to a sample so it can be resolved outside the portal, a grant number to a project so the funder's records can be matched to it.
 
@@ -111,7 +125,9 @@ A researcher enters a record's DOI or IGSN, in the portal or through the API, an
 3. **Given** a record page showing a DOI, or an IGSN in its DOI form, **When** a reader follows it, **Then** it opens at `https://doi.org/`. **Given** a legacy IGSN handle, **Then** it is shown without a link.
 4. **Given** an identifier of any type, **When** a reader copies it from the record's page, **Then** they copy its link where it has one and its value otherwise.
 
-### US-9 — A developer loads the vocabularies a portal uses and keywords records from them
+### US-9 — A developer loads the vocabularies a portal uses and keywords records from them — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -123,7 +139,9 @@ A researcher enters a record's DOI or IGSN, in the portal or through the API, an
 6. **Given** a record, **When** concepts from any loaded vocabulary are added as keywords and words of the researcher's own as free keywords, **Then** both are stored, the keywords as references to their concepts, and the two stay apart.
 7. **Given** a portal whose records hold terms by their old stored names, **When** `upgrade_vocabularies` runs after the vocabularies are loaded, **Then** every term is stored by its address, or, if any has no match, each unmatched value is listed and nothing changes.
 
-### US-10 — A developer knows who added a record and when
+### US-10 — A developer knows who added a record and when — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 

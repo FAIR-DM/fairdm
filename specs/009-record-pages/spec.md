@@ -6,7 +6,9 @@ Projects, datasets, samples and measurements each have an overview page, and the
 
 ## User stories
 
-### US-1 — A user finds the same facts in the same places on every record's page
+### US-1 — A user finds the same facts in the same places on every record's page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -22,7 +24,9 @@ Projects, datasets, samples and measurements each have an overview page, and the
 10. **Given** the chart or map library fails to load in the browser, **When** the page is read, **Then** it still reads, each chart's text alternative still says what the chart shows, and coordinates are still listed with the map.
 11. **Given** any record's page, **When** it is rendered, **Then** the schema.org description in its head carries nothing the viewer could not read on the page itself.
 
-### US-2 — A user reads a record's fact sheet, descriptions and people
+### US-2 — A user reads a record's fact sheet, descriptions and people — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -34,7 +38,9 @@ Projects, datasets, samples and measurements each have an overview page, and the
 6. **Given** a contributor credited on a record who is a person or an organisation, **When** the header, People or the citation names them, **Then** either kind is handled.
 7. **Given** a very long record title or creator name, **When** the page opens at any breakpoint, **Then** neither the header nor the side column breaks.
 
-### US-3 — A user sees every panel a page has, and what is not available yet
+### US-3 — A user sees every panel a page has, and what is not available yet — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -43,7 +49,9 @@ Projects, datasets, samples and measurements each have an overview page, and the
 3. **Given** a viewer who is not on the record's team, **When** the page opens, **Then** the readiness checklist is the one panel not shown to them.
 4. **Given** a capability FairDM does not have yet, such as publishing a dataset, **When** a record's page stands in for it, **Then** it is treated the same way on every page: it says it is not available yet and does not look or behave as if it works. A button standing in for a missing action is disabled and says why.
 
-### US-4 — A developer changes one part of a record's page through its named blocks
+### US-4 — A developer changes one part of a record's page through its named blocks — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -55,7 +63,9 @@ Projects, datasets, samples and measurements each have an overview page, and the
 6. **Given** a portal that serves the charting or map library itself, **When** it fills `overview.chart_library` or `overview.map_library`, **Then** the page loads the portal's copy.
 7. **Given** the developer documentation, **When** a developer reads it, **Then** it lists the blocks in page order with what each holds, describes the shared panels, and works an example of extending a page.
 
-### US-5 — A user on a record's team edits its details and descriptions from its page
+### US-5 — A user on a record's team edits its details and descriptions from its page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A researcher on a dataset's team opens one of its measurements, corrects the value through the header's Edit, then writes up how it was made through the Edit on the panel that shows its notes. The same two controls are on the sample, the dataset and the project.
 
@@ -76,7 +86,9 @@ A researcher on a dataset's team opens one of its measurements, corrects the val
 13. **Given** a prompt or checklist item on a record's page that leads its team to an editing page, such as the one shown when no description has been written, **When** it is followed, **Then** it arrives at the shared page for that record.
 14. **Given** any of a record's editing pages or its delete page, **When** it is shown, **Then** it offers a way back to the record's page: its breadcrumb trail names the record and links to it, and the delete page also has a Back control that leads there.
 
-### US-6 — A user on a record's team edits its key dates and identifiers
+### US-6 — A user on a record's team edits its key dates and identifiers — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A researcher records when a sample was collected and prepared from the Edit on its dates, and adds its IGSN from the Edit beside its identifiers. A project's start, end and grant identifier are edited the same way.
 
@@ -92,7 +104,9 @@ A researcher records when a sample was collected and prepared from the Edit on i
 8. **Given** an identifier value already held by another record, or the same value entered twice on the page, **When** it is saved, **Then** the page reports the collision on the row and saves nothing.
 9. **Given** someone who may not change the record, **When** they request its key dates or identifiers page, **Then** access is decided exactly as in US-5.
 
-### US-7 — A user on a record's team edits its keywords
+### US-7 — A user on a record's team edits its keywords — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -102,7 +116,9 @@ A researcher records when a sample was collected and prepared from the Edit on i
 4. **Given** a portal that configures no keyword vocabulary, **When** the keywords page is shown, **Then** it works and says nothing that suggests a fault.
 5. **Given** someone who may not change the record, **When** they request its keywords page, **Then** access is decided exactly as in US-5.
 
-### US-8 — A user on a record's team deletes it from its page
+### US-8 — A user on a record's team deletes it from its page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A researcher who entered a measurement against the wrong sample deletes it from the last line of its fact sheet, is told what goes with it, confirms, and lands on its dataset.
 
@@ -119,7 +135,9 @@ A researcher who entered a measurement against the wrong sample deletes it from 
 9. **Given** a record that became protected after its delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 10. **Given** a measurement with no name, **When** its editing or delete pages are shown, **Then** they name it by its portal ID, as its page does.
 
-### US-9 — A developer's registered sample and measurement types get the editing pages with no work
+### US-9 — A developer's registered sample and measurement types get the editing pages with no work — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -130,7 +148,9 @@ A researcher who entered a measurement against the wrong sample deletes it from 
 5. **Given** a developer drawing a type's own panel, **When** they ask `edit_links()` for a record, **Then** they get the address of each editing page the viewer may use, keyed by the part it changes, and nothing for a page the viewer may not use.
 6. **Given** the developer documentation, **When** it is read, **Then** it says which pages a registered type receives, how each is reached and which right opens it.
 
-### US-10 — A user sees what has happened to a project or dataset lately
+### US-10 — A user sees what has happened to a project or dataset lately — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 A reader opens a project and sees, newest first and grouped by day, that a dataset was created in it, that samples and measurements were added to one of its datasets, that a dataset was published, that the project's details were edited and that someone joined it.
 
@@ -152,7 +172,9 @@ A reader opens a project and sees, newest first and grouped by day, that a datas
 14. **Given** samples added and some later deleted, or a dataset deleted, **When** the panels are read, **Then** counts cover only what still exists, a line whose records are all gone is not shown, and nothing is shown about the deleted dataset.
 15. **Given** a dataset moved to another project, **When** the panels are read, **Then** its activity shows on the project it now belongs to and not on the one it left.
 
-### US-11 — A user reads all of a project's or dataset's activity
+### US-11 — A user reads all of a project's or dataset's activity — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
@@ -160,7 +182,9 @@ A reader opens a project and sees, newest first and grouped by day, that a datas
 2. **Given** a page number beyond the last, **When** it is asked for, **Then** the portal answers "not found".
 3. **Given** a project or dataset the reader may not open, **When** they ask for its full list, **Then** the portal answers as for a record that does not exist.
 
-### US-12 — A developer's portal records activity and never exposes it elsewhere
+### US-12 — A developer's portal records activity and never exposes it elsewhere — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/883
 
 **Acceptance scenarios**
 
