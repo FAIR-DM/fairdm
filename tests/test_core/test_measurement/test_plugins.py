@@ -104,7 +104,7 @@ def xrf(released):
 
 @pytest.mark.django_db
 class TestOverviewAddress:
-    """US-4 scenario 1 and FR-040."""
+    """FS-014 US-6 scenario 1."""
 
     def test_the_page_opens_at_the_measurements_permanent_address(self, client, xrf):
         assert xrf.get_absolute_url() == f"/measurements/{xrf.uuid}/"
@@ -113,7 +113,7 @@ class TestOverviewAddress:
 
 @pytest.mark.django_db
 class TestOverviewTemplateChoice:
-    """FR-048 and FR-049, and US-4 scenario 2."""
+    """FS-015 US-12 scenarios 4 and 5."""
 
     def test_a_type_with_its_own_template_uses_it_and_keeps_the_shared_page(
         self, client, xrf
@@ -157,7 +157,7 @@ class TestOverviewTemplateChoice:
 
 @pytest.mark.django_db
 class TestOverviewFollowsItsOwnDataset:
-    """FR-020 and US-4 scenarios 3 and 4."""
+    """FS-014 US-7 scenarios 1 and 2."""
 
     def test_a_visitor_opens_a_measurement_whatever_the_state_of_its_samples_dataset(
         self, client, released
@@ -273,7 +273,7 @@ class TestOverviewSample:
 
 @pytest.mark.django_db
 class TestOverviewHeader:
-    """FR-043: the header's key facts name the sample, dataset and identifier."""
+    """FS-014 US-6 scenario 3: the header's key facts name the sample, dataset and identifier."""
 
     def test_the_sample_the_viewer_may_open_is_linked_from_the_header(
         self, client, xrf
@@ -299,7 +299,7 @@ class TestOverviewHeader:
 
 @pytest.mark.django_db
 class TestOverviewResult:
-    """US-4 scenario 7."""
+    """FS-014 US-6 scenario 2."""
 
     def test_a_type_that_declares_a_value_shows_it_with_its_uncertainty(self, released):
         icp = ICP_MS_MeasurementFactory(
@@ -347,7 +347,7 @@ class TestOverviewResult:
 
 @pytest.mark.django_db
 class TestOverviewTypeBadge:
-    """FR-036 and US-4 scenario 8."""
+    """FS-015 US-15 scenarios 1 and 2."""
 
     def test_a_type_the_registry_describes_opens_a_dialog(self, client, xrf):
         response = _page(client, xrf)
@@ -365,7 +365,7 @@ class TestOverviewTypeBadge:
 
 @pytest.mark.django_db
 class TestOverviewSiblings:
-    """FR-023 and US-4 scenario 9."""
+    """FS-014 US-6 scenarios 5 and 7."""
 
     def test_only_measurements_in_published_datasets_are_listed_for_a_visitor(
         self, xrf
@@ -447,7 +447,7 @@ class TestOverviewSiblings:
 
 @pytest.mark.django_db
 class TestOverviewProcedure:
-    """FR-041: how the measurement was made, put back together from dates, roles and descriptions."""
+    """FS-014 US-6 scenario 4: how the measurement was made, put back together from dates, roles and descriptions."""
 
     def test_a_dated_step_appears_in_the_timeline(self, xrf):
         MeasurementDate.objects.create(
@@ -484,7 +484,7 @@ class TestOverviewCitation:
 
 @pytest.mark.django_db
 class TestOverviewBreadcrumbs:
-    """FR-047 and US-4 scenario 10."""
+    """FS-014 US-6 scenario 8."""
 
     def test_the_trail_leads_from_the_list_of_its_type_to_the_measurement(self, xrf):
         trail = _context(xrf)["breadcrumbs"]
@@ -521,7 +521,7 @@ class TestOverviewCardsAlwaysShown:
 
 @pytest.mark.django_db
 class TestOverviewUnnamedMeasurement:
-    """FR-047: a measurement with no name is called by its portal ID."""
+    """FS-014 US-6 scenario 8: a measurement with no name is called by its portal ID."""
 
     @pytest.fixture
     def unnamed(self, released):

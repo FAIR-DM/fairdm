@@ -134,7 +134,6 @@ A researcher who entered a measurement against the wrong sample deletes it from 
 8. **Given** a record its own rules protect from deletion, **When** someone requests its delete page, **Then** the page says the record cannot be deleted, names what prevents it by kind (measurements, public datasets) as far as the viewer may see those records and counts the rest, and offers no way to confirm.
 9. **Given** a record that became protected after its delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 10. **Given** a measurement with no name, **When** its editing or delete pages are shown, **Then** they name it by its portal ID, as its page does.
-11. **Given** a published dataset, **When** someone who may delete it requests its delete page, **Then** the page says that a published dataset cannot be deleted and offers no way to confirm. **Given** a dataset published after its delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 
 ### US-9 — A developer's registered sample and measurement types get the editing pages with no work — **delivered**
 
@@ -219,7 +218,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### Deleting a record
 
 - `DeleteRecord` asks for the record's name, or a nameless measurement's portal ID, before it deletes (`require_confirmation`). A project and a dataset say what goes with them as counts by record type (`related_objects_summary`); a sample and a measurement list the rows, leaving out the record's own base row and any relationship that names a sample the viewer may not see, which are counted instead.
-- A published dataset (its `published` flag set) cannot be deleted. Its delete page says that a published dataset cannot be deleted and offers no confirmation, and a dataset published after the page was drawn is caught when the deletion is confirmed. Removing a published dataset means unpublishing it first, which is FS-016's. On `main` this is not built: https://github.com/FAIR-DM/fairdm/issues/884.
+- A record's own delete rules are in its spec (FS-011 to FS-014), and the shared delete page shows a refusal in the protected state below. Among them, a published dataset cannot be deleted (FS-012 US-13); on `main` this is not built: https://github.com/FAIR-DM/fairdm/issues/884.
 - A record that cannot be deleted gets a page that says what stops it by kind (`protected_kind`: measurements or public datasets), names the blocking records the viewer may see and counts the rest, and offers no confirmation (`editing/delete_record.html`). A protection that takes effect after the page was drawn is caught when the deletion is confirmed, and the page is drawn again in its protected state. On `main`, what protects a record is: a project with a public dataset (`PublicDatasetsProtect`, FS-011), and a sample with measurements made on it (`Measurement.sample` is `on_delete=RESTRICT`, FS-013), which also stops deleting a dataset whose samples another dataset measures. Nothing else refuses a deletion on `main`; each record's own delete rules are its spec's.
 - After a sample or measurement is deleted the person lands on its dataset, or on the dataset list when they may not open the dataset; after a project or dataset, on its list. The message says "Deleted <name>."
 
@@ -242,7 +241,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Dates and identifiers have pages of their own**, and descriptions are one area per type the vocabulary offers.
 - **Who may use an editing page is the right the portal already checks**: 404 only when the viewer may not see the record, 403 when they may see it and may not use the page, and the check is repeated on save.
 - **The keywords page edits free keywords alone.** Choosing keywords from a vocabulary is its own feature.
-- **A published dataset cannot be deleted** (ruled 2026-12-16). Removing one will mean unpublishing it first, through a takedown request the portal's data assessors review, which belongs to publishing a dataset (FS-016).
+- **A record's own delete rules belong to its spec.** That a published dataset cannot be deleted (ruled 2026-12-16) is a dataset's own rule, in FS-012; removing one will mean unpublishing it first, through a takedown request the portal's data assessors review, which belongs to publishing a dataset (FS-016).
 - **Otherwise deleting adds no protection of its own.** The page says what goes with the record, asks for its name, and refuses only what the record's own rules refuse.
 - **Recent activity shows project-level and dataset-level events only**, the newest 8 lines, and judges who may see each line when the page is viewed.
 - **Additions are read from when each record was added**; only publishing, edits and joining are recorded, all as not public. An import writes nothing extra and an upgraded portal shows its past.

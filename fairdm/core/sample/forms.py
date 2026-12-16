@@ -77,7 +77,7 @@ class SampleFormMixin(LocationFormMixin, ManagerOnlyFieldsMixin):
             else:
                 logger.warning(
                     "%s offers no dataset choices: no request (or no authenticated "
-                    "user on it) was passed, so FR-036's safe default excludes every "
+                    "user on it) was passed, so the safe default excludes every "
                     "dataset, including public ones.",
                     type(self).__name__,
                 )

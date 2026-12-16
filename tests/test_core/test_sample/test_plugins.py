@@ -165,7 +165,7 @@ class TestOverviewAddress:
 
 @pytest.mark.django_db
 class TestOverviewTemplateChoice:
-    """FR-048 and FR-049, and US-3 scenarios 1 to 3."""
+    """FS-015 US-12 scenarios 1 to 3 and 5."""
 
     def test_a_type_with_its_own_template_uses_it_and_keeps_the_shared_page(
         self, client, rock
@@ -215,7 +215,7 @@ class TestOverviewTemplateChoice:
 
 @pytest.mark.django_db
 class TestOverviewFollowsItsDataset:
-    """FR-019 and US-3 scenarios 4 and 5."""
+    """FS-013 US-8 scenarios 1 and 2."""
 
     @pytest.mark.parametrize(("public", "published"), [(False, True), (True, False)])
     def test_a_visitor_gets_not_found_unless_the_dataset_is_public_and_published(
@@ -264,7 +264,7 @@ class TestOverviewFollowsItsDataset:
 
 @pytest.mark.django_db
 class TestOverviewMeasurements:
-    """FR-023 and US-3 scenarios 6 and 7."""
+    """FS-013 US-7 scenarios 2 and 4."""
 
     def test_measurements_in_another_teams_unpublished_dataset_are_not_listed(
         self, rock
@@ -331,7 +331,7 @@ class TestOverviewMeasurements:
 
 @pytest.mark.django_db
 class TestOverviewMeasurementTypes:
-    """FR-037 and US-3 scenario 13."""
+    """FS-013 US-7 scenario 3."""
 
     def test_each_type_is_counted_among_the_visible_measurements_most_first(self, rock):
         XRFMeasurementFactory.create_batch(2, dataset=rock.dataset, sample=rock)
@@ -372,7 +372,7 @@ class TestOverviewMeasurementTypes:
 
 @pytest.mark.django_db
 class TestOverviewHeaderFacts:
-    """FR-036 and US-3 scenario 14."""
+    """FS-013 US-6 scenario 1."""
 
     def test_the_header_links_to_the_dataset(self, client, rock):
         page = _page(client, rock).page
@@ -403,7 +403,7 @@ class TestOverviewHeaderFacts:
 
 @pytest.mark.django_db
 class TestOverviewRelatedSamples:
-    """FR-023 and US-3 scenario 8."""
+    """FS-013 US-7 scenarios 5 and 6."""
 
     @pytest.fixture
     def family(self, rock):
@@ -463,7 +463,7 @@ class TestOverviewRelatedSamples:
 
 @pytest.mark.django_db
 class TestOverviewHistory:
-    """FR-038 and US-3 scenario 9."""
+    """FS-013 US-6 scenario 5."""
 
     def test_steps_are_in_date_order_each_dated_as_precisely_as_recorded(self, rock):
         for kind, value in [
@@ -514,7 +514,7 @@ class TestOverviewHistory:
 
 @pytest.mark.django_db
 class TestOverviewLocation:
-    """US-3 scenario 10."""
+    """FS-013 US-6 scenario 7."""
 
     def test_a_sample_with_a_location_shows_a_map_and_lists_the_coordinates(
         self, client, released
@@ -574,7 +574,7 @@ class TestOverviewLocation:
 
 @pytest.mark.django_db
 class TestOverviewTypeBadge:
-    """FR-036 and US-3 scenario 11."""
+    """FS-015 US-15 scenarios 1 to 3."""
 
     def test_a_type_the_registry_describes_opens_a_dialog(self, client, rock):
         response = _page(client, rock)
@@ -637,7 +637,7 @@ class TestOverviewTypeBadge:
 
 @pytest.mark.django_db
 class TestOverviewStatus:
-    """FR-039 and US-3 scenario 12."""
+    """FS-013 US-6 scenarios 3 and 4."""
 
     def test_a_destroyed_specimen_is_announced_as_kept_on_record(
         self, client, released
