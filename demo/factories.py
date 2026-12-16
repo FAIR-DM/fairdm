@@ -49,7 +49,7 @@ relation = DatasetLiteratureRelationFactory(
 
 - Developer Guide > Testing > Factory Best Practices
 - Developer Guide > Testing > Fixture Generation
-- specs/004-core-datasets/quickstart.md
+- specs/004-core-datasets/spec.md
 """
 
 import factory

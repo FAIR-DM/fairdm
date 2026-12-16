@@ -461,6 +461,5 @@ See [Contributing Guide](../docs/contributing/index.md) for details.
 ## Further Reading
 
 - [Plugin System Documentation](../docs/developers/how-to/create-a-plugin.md)
-- [Framework Architecture](../specs/008-plugin-system/plan.md)
-- [Quick Start Examples](../specs/008-plugin-system/quickstart.md)
+- [Plugin system specification](../specs/008-plugin-system/spec.md)
 - [API Reference](../docs/api/plugins.md)
