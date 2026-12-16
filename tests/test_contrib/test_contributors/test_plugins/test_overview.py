@@ -113,7 +113,7 @@ class TestPersonOverview:
             assert record.get_absolute_url() not in content
             assert record.name not in content
 
-    # Scenario 2
+    # FS-004 US-5 scenario 1
     def test_a_member_of_a_private_project_does_not_see_it_listed(
         self, get_page, credited_world
     ):
@@ -179,7 +179,7 @@ class TestPersonOverview:
         assert all_url in _hrefs(_card(page, "projects"))
         assert _figure(page, all_url) == 3
 
-    # Scenario 5
+    # FS-004 US-5 scenario 2
     def test_an_authenticated_orcid_id_and_a_typed_in_one_are_linked_and_told_apart(
         self, get_page, claimed_person, orcid_signed_in
     ):
@@ -217,7 +217,7 @@ class TestPersonOverview:
 
         assert _header(page).select_one("a[href*='orcid.org']") is None
 
-    # Scenario 6
+    # FS-004 US-5 scenario 3
     def test_an_unclaimed_profile_gets_a_notice_with_the_claim_action_disabled(
         self, get_page, unclaimed_person
     ):
@@ -249,7 +249,7 @@ class TestPersonOverview:
             claimed_person.date_joined.year
         )
 
-    # Scenario 7
+    # FS-004 US-5 scenario 3
     def test_an_inactive_account_gets_a_notice_and_keeps_its_credited_work(
         self, get_page, db
     ):
@@ -264,7 +264,7 @@ class TestPersonOverview:
         assert notice.select_one("button") is None
         assert _entries(page, "projects") == [project.get_absolute_url()]
 
-    # Scenario 8
+    # FS-004 US-5 scenario 4
     def test_the_header_names_the_primary_organization_and_its_location(
         self, get_page, claimed_person
     ):
@@ -312,7 +312,7 @@ class TestPersonOverview:
         assert older.start_display in rows[3] and older.end_display in rows[3]
         assert older.end_display != older.start_display
 
-    # Scenario 9
+    # FS-004 US-5 scenario 4
     def test_a_pending_primary_affiliation_names_its_organization_nowhere(
         self, get_page, claimed_person
     ):
@@ -340,7 +340,7 @@ class TestPersonOverview:
 
         assert _header(page).select_one("a[href^='/contributor/']") is None
 
-    # Scenario 10
+    # FS-004 US-5 scenario 5
     def test_each_role_is_listed_with_its_count_most_frequent_first(
         self, get_page, credited_world
     ):
@@ -406,7 +406,7 @@ class TestPersonOverview:
         assert link["href"] == mate.get_absolute_url()
         assert link["aria-label"] == "Collaborator Name"
 
-    # Scenario 12
+    # FS-004 US-5 scenario 6
     def test_a_person_with_nothing_still_shows_every_card_and_says_what_is_missing(
         self, get_page, claimed_person
     ):
@@ -437,7 +437,7 @@ class TestPersonOverview:
 
         assert _card(page, "about").select_one("[role=alert]") is not None
 
-    # Scenario 13
+    # FS-004 US-5 scenario 7
     def test_the_page_head_carries_the_schema_org_description(
         self, get_page, claimed_person
     ):
@@ -481,7 +481,7 @@ class TestPersonOverview:
         assert str(first_tab(Contributor).name) == str(first_tab(Project).name)
         assert first_tab(Contributor).view_name == "contributor:overview"
 
-    # SC-003
+    # FS-004 US-5 scenario 1
     @pytest.mark.parametrize("who", ["visitor", "member"])
     def test_each_figure_equals_the_number_of_entries_in_its_tab(
         self, get_page, credited_world, who
@@ -503,7 +503,7 @@ class TestPersonOverview:
             datasets.context["object_list"]
         )
 
-    # Scenario 1
+    # FS-004 US-7 scenario 1
     def test_on_their_own_profile_the_header_action_links_to_the_editing_page(
         self, get_page, claimed_person
     ):
@@ -520,7 +520,7 @@ class TestPersonOverview:
         ]
         assert len(links) == 1
 
-    # Scenario 7
+    # FS-004 US-6 scenario 4
     def test_each_checklist_item_the_page_can_fix_links_to_its_field(
         self, get_page, db
     ):
@@ -699,7 +699,7 @@ def owner_world(django_db_setup, django_db_blocker):
 
 @pytest.mark.django_db
 class TestOrganizationOverview:
-    # Scenario 1
+    # FS-005 US-5 scenario 2
     def test_the_owned_and_the_credited_projects_are_both_listed_once_with_the_owned_marked(
         self, get_page, owner_world
     ):
@@ -716,7 +716,7 @@ class TestOrganizationOverview:
             p.get_absolute_url() for p in (world.owned, world.owned_and_credited)
         )
 
-    # Scenario 2
+    # FS-005 US-5 scenario 2
     def test_the_public_datasets_of_an_owned_project_count_whether_or_not_it_is_credited_on_them(
         self, get_page, owner_world
     ):
@@ -741,7 +741,7 @@ class TestOrganizationOverview:
         assert _figure(page, _tab_url(organization, "datasets")) == 3
         assert len(_entries(page, "datasets")) == 3
 
-    # Scenario 3
+    # FS-005 US-5 scenario 2
     @pytest.mark.parametrize("who", ["visitor", "member"])
     def test_no_private_record_is_counted_or_named_anywhere_on_the_page(
         self, get_page, owner_world, who
@@ -767,7 +767,7 @@ class TestOrganizationOverview:
         assert _figure(page, _tab_url(world.organization, "projects")) == 3
         assert _figure(page, _tab_url(world.organization, "datasets")) == 3
 
-    # Scenario 4
+    # FS-005 US-5 scenario 2
     def test_the_records_of_its_members_are_not_counted_as_its_own(
         self, get_page, owner_world
     ):
@@ -780,7 +780,7 @@ class TestOrganizationOverview:
         assert world.members_dataset.get_absolute_url() not in content
         assert _figure(page, _tab_url(world.organization, "projects")) == 3
 
-    # Scenario 5
+    # FS-005 US-5 scenario 3
     def test_only_current_verified_members_are_listed_and_counted_in_their_order(
         self, get_page, db
     ):
@@ -837,7 +837,7 @@ class TestOrganizationOverview:
 
         assert _members(page) == [p.get_absolute_url() for p in people]
 
-    # Scenarios 7 and 8
+    # FS-005 US-5 scenario 4
     def test_the_hierarchy_lists_the_parent_the_siblings_with_this_one_and_its_children(
         self, get_page, db
     ):
@@ -881,7 +881,7 @@ class TestOrganizationOverview:
         assert card.select_one("[role=alert]") is not None
         assert card.select_one("ul") is None
 
-    # Scenario 9
+    # FS-005 US-5 scenario 5
     def test_an_organization_with_a_location_shows_a_map(self, get_page, db):
         organization = OrganizationFactory(
             location=GEOSPoint(13.06566, 52.39886, srid=4326)
@@ -900,7 +900,7 @@ class TestOrganizationOverview:
 
         assert _card(page, "location") is None
 
-    # Scenario 10
+    # FS-005 US-5 scenario 8
     def test_a_signed_in_person_who_is_not_a_member_sees_asking_to_join_as_not_available(
         self, get_page, owner_world
     ):
@@ -938,7 +938,7 @@ class TestOrganizationOverview:
         assert _join_actions(page) == []
         assert _management_menu(page) == []
 
-    # Scenario 11
+    # FS-005 US-5 scenario 6
     def test_an_organization_with_nothing_recorded_still_shows_every_card_but_the_map(
         self, get_page, db
     ):
@@ -962,7 +962,7 @@ class TestOrganizationOverview:
         assert "identifiers" in shown
         assert "location" not in shown
 
-    # SC-003
+    # FS-005 US-5 scenarios 1 and 2
     @pytest.mark.parametrize("who", ["visitor", "member"])
     def test_each_figure_equals_the_number_of_entries_in_its_tab_for_an_organization_that_owns_a_project_it_is_not_credited_on(
         self, get_page, owner_world, who
@@ -1009,7 +1009,7 @@ class TestOrganizationOverview:
         assert response.context["can_edit"] is True
         assert response.context["update_url"] == organization.get_update_url()
 
-    # Scenario 7
+    # FS-005 US-6 scenario 2
     def test_the_checklist_items_the_page_can_fix_link_to_their_fields_and_the_ror_item_is_unchanged(
         self, get_page, keeper_world
     ):
@@ -1068,7 +1068,7 @@ def incomplete_person(db):
 
 @pytest.mark.django_db
 class TestPersonChecklist:
-    # Scenario 1
+    # FS-004 US-6 scenario 1
     def test_the_person_sees_each_item_and_how_many_are_in_place(
         self, get_page, incomplete_person
     ):
@@ -1135,7 +1135,7 @@ class TestPersonChecklist:
             _card(after, "readiness")
         )
 
-    # Scenario 4
+    # FS-004 US-6 scenario 3
     def test_an_orcid_id_typed_in_does_not_put_the_item_in_place(
         self, get_page, incomplete_person
     ):
@@ -1170,7 +1170,7 @@ class TestPersonChecklist:
         assert _header(page).select_one("a[href*='/organization/']") is None
         assert _checklist(page) == (1, 5)
 
-    # Scenario 5
+    # FS-004 US-5 scenario 9
     def test_the_person_is_offered_editing_in_place_of_the_contact_action(
         self, get_page, db
     ):
@@ -1258,7 +1258,7 @@ class TestOrganizationChecklist:
         assert _management_menu(page)
         assert _join_actions(page) == []
 
-    # FR-032
+    # FS-005 US-6 scenario 2
     @pytest.mark.parametrize(("who", "offered"), [("owner", True), ("member", False)])
     def test_only_the_people_who_keep_the_record_are_offered_writing_its_description(
         self, get_page, keeper_world, who, offered
@@ -1353,7 +1353,7 @@ class TestCommunityManagerOverview:
         assert page.select(f"a[href^='{update_url}']") == []
         assert response.context["can_edit"] is False
 
-    # Scenario 11
+    # FS-004 US-8 scenario 1
     def test_on_a_person_they_see_no_checklist(self, get_page, community_manager):
         person = PersonFactory(
             is_active=True, is_claimed=False, email=None, profile="", links=[]

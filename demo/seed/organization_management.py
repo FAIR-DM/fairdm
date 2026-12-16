@@ -1,4 +1,4 @@
-"""Seed every state of managing an organization, specification 047.
+"""Seed every state of managing an organization, FS-005.
 
 Development only. Signs in through ``regular.user`` at ``example.com``, password
 ``password``. Safe to run twice: it removes what it created before creating it again.
