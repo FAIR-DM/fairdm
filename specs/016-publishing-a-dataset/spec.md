@@ -6,7 +6,9 @@ A dataset's description and its data are released separately. Its visibility say
 
 ## User stories
 
-### US-1 — A developer reads which datasets, samples and measurements are published
+### US-1 — A developer reads which datasets, samples and measurements are published — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A developer writing a query decides whether publication matters to it, and asks for published records by name.
 
@@ -17,7 +19,9 @@ A developer writing a query decides whether publication matters to it, and asks 
 3. **Given** samples and measurements in published and unpublished datasets, **When** they are read with `published()`, **Then** those whose own dataset is published are returned. **Given** a measurement in a published dataset made on a sample of an unpublished one, **Then** the measurement is returned: its own dataset decides, not its sample's.
 4. **Given** `Sample.objects` and `Measurement.objects`, **When** they are read without `published()`, **Then** publication narrows nothing, so code that needs published records says so.
 
-### US-2 — An administrator marks a dataset published
+### US-2 — An administrator marks a dataset published — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A portal administrator marks a dataset published in the administration interface. It is the only place the flag is set, so releasing data is never a single click on a researcher's own page.
 
@@ -27,7 +31,9 @@ A portal administrator marks a dataset published in the administration interface
 2. **Given** a dataset that lacks required items on its "Ready to publish?" checklist, **When** an administrator marks it published, **Then** it is saved: setting the flag runs no completeness check, asks for no review and records no transition.
 3. **Given** a member of a dataset's team, **When** they open every page of the portal that creates or edits it, **Then** none offers to publish or unpublish it. **When** they write the dataset through the API with a `published` value, **Then** the flag does not change (FS-020).
 
-### US-3 — A visitor reads a dataset's samples and measurements once it is published
+### US-3 — A visitor reads a dataset's samples and measurements once it is published — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A visitor finds a dataset whose description has interested them. Once it is published, they can open what it holds, wherever the portal shows samples and measurements.
 

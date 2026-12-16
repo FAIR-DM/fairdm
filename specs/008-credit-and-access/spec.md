@@ -6,7 +6,9 @@ A project, a dataset, a sample and a measurement each credit the people and orga
 
 ## User stories
 
-### US-1 — A developer credits a contributor on a record
+### US-1 — A developer credits a contributor on a record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A credit is one entry per contributor per record, whatever they did, so a person who collected and analysed appears once.
 
@@ -20,7 +22,9 @@ A credit is one entry per contributor per record, whatever they did, so a person
 6. **Given** a superuser, **When** they are credited outside debug mode, **Then** the credit is refused.
 7. **Given** a person holding a level through a credit, **When** the credit is deleted, on its own or with others in one deletion, **Then** the level goes with it.
 
-### US-2 — A developer asks what a person may do on a record
+### US-2 — A developer asks what a person may do on a record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 **Acceptance scenarios**
 
@@ -33,7 +37,9 @@ A credit is one entry per contributor per record, whatever they did, so a person
 7. **Given** a person who holds a portal role, **When** they are asked about a record they are not credited on, **Then** they are answered by the role's rights (FS-003), which no level changes.
 8. **Given** a person and a level, **When** `with_level(user, level)` is called on a record type's queryset, **Then** it returns the records they hold at least that level on, on the record or from above. **When** `accessible_to(user, level)` is called, **Then** it also returns every record for someone a portal-wide right reaches.
 
-### US-3 — A developer shows each viewer only the records they may see
+### US-3 — A developer shows each viewer only the records they may see — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A developer writing a page, a list or an export asks the record type for what a viewer may see, and gets the rule every other surface applies.
 
@@ -46,7 +52,9 @@ A developer writing a page, a list or an export asks the record type for what a 
 5. **Given** a superuser or a Data Curator, **When** `visible_to(user)` is read, **Then** every record is returned.
 6. **Given** a sample or measurement of a registered type, **When** its page asks whether the viewer may see it, **Then** the base record's rule answers, whatever manager the type declares.
 
-### US-4 — A developer reads what a contributor is credited on
+### US-4 — A developer reads what a contributor is credited on — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 **Acceptance scenarios**
 
@@ -56,7 +64,9 @@ A developer writing a page, a list or an export asks the record type for what a 
 4. **Given** a person credited on a public project, a private project and a public dataset in a private project, **When** the projects and datasets a profile may name are read, **Then** only the public project is returned, for every viewer. **Given** an organisation, **Then** the projects it owns and the datasets in them count too, none twice.
 5. **Given** a contributor, **When** the samples or measurements associated with them are read, **Then** they are those credited to them, those in a dataset credited to them and those in a dataset of a project credited to them, unfiltered by who is looking, for the caller to narrow.
 
-### US-5 — A developer brings a portal up to date without anyone losing access
+### US-5 — A developer brings a portal up to date without anyone losing access — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 **Acceptance scenarios**
 
@@ -67,7 +77,9 @@ A developer writing a page, a list or an export asks the record type for what a 
 5. **Given** a person who could change a dataset and not delete its samples by a right of their own, **When** it is migrated, **Then** they can still change them, and deleting a sample needs the manage level.
 6. **Given** stored rights held by a superuser, by the placeholder for anonymous visitors, or for a permission no level covers, **When** it is migrated, **Then** none of them becomes a credit. **Given** a person who cannot sign in, **Then** they are listed all the same.
 
-### US-6 — A user credits the people and organisations behind a record
+### US-6 — A user credits the people and organisations behind a record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A data manager credits the colleagues and the funder behind a dataset, then the person who collected one of its samples and the one who made one of its measurements, each with the roles that describe what they did.
 
@@ -86,7 +98,9 @@ A data manager credits the colleagues and the funder behind a dataset, then the 
 11. **Given** a sample or measurement of a type the portal registered, **When** its page is opened, **Then** the tab works as on any other, with no work by the portal's developer.
 12. **Given** a record with no contributors, **When** a manager opens the tab, **Then** both lists say they are empty and both Add buttons are offered.
 
-### US-7 — A user credits a person from where they were at the time
+### US-7 — A user credits a person from where they were at the time — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A researcher did the fieldwork at one institute and has since moved. The dataset's manager credits them from the first institute, and the dataset keeps saying so when they move again.
 
@@ -101,7 +115,9 @@ A researcher did the fieldwork at one institute and has since moved. The dataset
 7. **Given** an organisation nobody on the record is credited from, **When** a manager removes it, **Then** it goes and a notice offers Undo. **Given** one that was listed through a person who is then removed or credited from elsewhere, **Then** it stays on the record and can now be removed.
 8. **Given** an organisation picked from a person's ORCID affiliations, **When** the portal holds one with the same ROR ID, **Then** that one is used. **When** the affiliation carries a Funder Registry, Ringgold or GRID ID instead, **Then** it is resolved to a ROR ID through ROR and matched by it. **When** nothing matches by ROR ID or by name, **Then** an organisation is made.
 
-### US-8 — A user credits someone who is not in the portal yet
+### US-8 — A user credits someone who is not in the portal yet — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A dataset's manager credits a collaborator who has never used the portal, found through ORCID, and a retired technician with no ORCID iD, by name.
 
@@ -117,7 +133,9 @@ A dataset's manager credits a collaborator who has never used the portal, found 
 8. **Given** a registry that cannot be reached, or a manager past 60 registry searches in a minute, **When** they search it, **Then** the step says so and nothing is added from it, while the portal search and adding by name alone keep working. **Given** the same search repeated within five minutes, **Then** it is answered without asking the registry again.
 9. **Given** an ORCID record with no public name, or a ROR record that is withdrawn, **When** it is found, **Then** it cannot be chosen. **Given** a search matching many entries, **Then** the step shows the first ones and says there are more.
 
-### US-9 — A user lets a colleague into a private record
+### US-9 — A user lets a colleague into a private record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A principal investigator lets a new postdoc into a private dataset, raises them a week later so they can change it, and removes a visiting student when their stay ends, without asking a portal administrator.
 
@@ -147,7 +165,9 @@ A manager raises someone who has not claimed their profile yet. The tab tells th
 2. **Given** that person once their account is active, **When** the manager reads the tab, **Then** nothing says so any longer, and the level applies.
 3. **Given** a viewer who may not manage the record, **When** they read the tab, **Then** nothing about it is shown.
 
-### US-11 — A user's record always has someone who can manage it
+### US-11 — A user's record always has someone who can manage it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A researcher creates a project and a dataset and finds themself listed on both as a manager. They cannot remove themself until a colleague can manage the dataset too.
 
@@ -172,7 +192,9 @@ A researcher adds a sample to a dataset they may change (FS-013) and is listed o
 1. **Given** a signed-in person who adds a sample or a measurement from the portal's pages, **When** it is saved, **Then** they are listed on it at the manage level.
 2. **Given** a superuser who adds one, **When** it is saved, **Then** it is added and they are not listed.
 
-### US-13 — A user puts a record's people in the order it is cited in
+### US-13 — A user puts a record's people in the order it is cited in — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A dataset is about to be cited in a paper. Its manager drags the lead author to the top, the supervisor to the end, and leaves a technician credited but out of the citation.
 
@@ -186,7 +208,9 @@ A dataset is about to be cited in a paper. Its manager drags the lead author to 
 6. **Given** a record whose people are all switched off, **When** its citation is written, **Then** it names the organisations.
 7. **Given** someone who may not manage the record, **When** they request a change of order, **Then** it is refused and nothing changes.
 
-### US-14 — A Data Curator steps in on any record
+### US-14 — A Data Curator steps in on any record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 A team's only manager has left. A Data Curator raises a remaining contributor to manage, without being listed on the dataset.
 
@@ -198,7 +222,9 @@ A team's only manager has left. A Data Curator raises a remaining contributor to
 4. **Given** a Data Curator, **When** they try to remove or lower the last person who counts, or remove an organisation people on the record are credited from, **Then** they are refused like anyone else.
 5. **Given** a person holding only the Community Manager or the Developer role, or removed from the Data Curator role, **When** they request a private record they are not credited on, **Then** they are refused.
 
-### US-15 — A visitor never learns that a private record exists
+### US-15 — A visitor never learns that a private record exists — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 **Acceptance scenarios**
 
@@ -206,7 +232,9 @@ A team's only manager has left. A Data Curator raises a remaining contributor to
 2. **Given** a sample or measurement of a private dataset that is not published, **When** such a viewer requests its page or its record in the REST API, **Then** it answers as for one that does not exist.
 3. **Given** a private record, **When** its address is requested by such a viewer, **Then** nothing in the answer differs from the answer for an address nothing was ever stored at.
 
-### US-16 — A user sees what a person or organisation is credited on
+### US-16 — A user sees what a person or organisation is credited on — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/912
 
 **Acceptance scenarios**
 
