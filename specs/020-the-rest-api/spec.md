@@ -121,6 +121,8 @@ A laboratory's instrument software holds a token belonging to a researcher on a 
 
 ### US-9 — A member of a dataset's team cannot delete a published dataset through the API
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/904
+
 A published dataset may be cited and its data reused, so the API refuses to delete it, as the dataset's delete page does (FS-012).
 
 **Acceptance scenarios**
@@ -192,6 +194,8 @@ A research group runs its portal on one modest server. Out of the box a crawler 
 6. **Given** a portal checked for deployment whose settings do not say how many proxies stand in front of it, **When** the deployment checks run, **Then** the operator is warned that the limits may count callers wrongly, and the portal still starts.
 
 ### US-15 — A developer's script searches a list through the API
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/905
 
 A script looks for the datasets about one subject with the same search a visitor types on the datasets list, and gets the closest matches first.
 

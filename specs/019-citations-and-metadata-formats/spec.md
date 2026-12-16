@@ -98,6 +98,8 @@ A program that registers DOIs, or a publication addon, reads a record's DataCite
 
 ### US-7 — A search engine walks a listing of a portal's public records
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/902
+
 A dataset search engine finds a portal's records by crawling. The portal offers a listing of its public records that a crawler can walk, and each page it lists carries the record's schema.org description.
 
 **Acceptance scenarios**
@@ -107,6 +109,8 @@ A dataset search engine finds a portal's records by crawling. The portal offers 
 3. **Given** a record in the listing, **When** a crawler opens its page, **Then** the page carries the record's schema.org description (US-6).
 
 ### US-8 — A portal administrator learns what the portal tells machines
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/903
 
 **Acceptance scenarios**
 
