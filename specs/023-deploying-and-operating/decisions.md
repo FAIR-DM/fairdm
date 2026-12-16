@@ -599,6 +599,15 @@ From the maintainer's ruling of 2026-12-16, made while the specifications were c
   whether a configured setup pipeline should run when a container starts, is still open; the
   pipeline it named was removed in #610.
 
+## Rulings during the review of this specification
+
+From the maintainer's rulings of 2026-12-16, made on the pull request that wrote this specification.
+
+- **Upgrading a portal and reading its logs stay part of deploying a portal** (ruled by the
+  maintainer on 2026-12-16). `docs/ROADMAP.md` marks R26 delivered, but its deliverable "upgrades
+  and log access documented" has no page. FS-023 US-13 keeps it as declared and not yet built,
+  tracked in https://github.com/FAIR-DM/fairdm/issues/890.
+
 ## Where the code differs
 
 Checked against the code on this branch. Each item names the material above that no longer matches, what the code does instead, and why where history shows it.

@@ -417,6 +417,19 @@ and does not touch the `__fdm_setup_module__` protocol, which R27 owns.
 
 **ADR:** none — the isolation an addon's settings get is part of the addon contract, which R27 owns. Recorded here so R27 inherits the reasoning rather than rediscovering it.
 
+## Rulings during the review of this specification
+
+From the maintainer's rulings of 2026-12-16, made on the pull request that wrote this specification. The case below was listed among the 008 specification's edge cases, with no outcome given.
+
+- **The same plugin class registered twice against one record type is refused** (ruled by the
+  maintainer on 2026-12-16). The portal refuses to start, with the same `PluginRegistrationError`
+  as two plugins claiming one name. Registering one class against two different record types stays
+  allowed (FS-022 US-4). Today the second registration is accepted: `validate_against_existing` in
+  `fairdm/contrib/plugins/checks.py` skips the comparison with the same class
+  (`if other is plugin_class: continue`), and `PluginRegistry.register` appends it again, so the
+  class is listed twice for that record type. Filed as
+  https://github.com/FAIR-DM/fairdm/issues/901.
+
 ## Where the code differs
 
 Checked against the code on this branch. Each item names the material above that no longer matches, what the code does instead, and why where history shows it.

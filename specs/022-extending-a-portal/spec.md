@@ -71,7 +71,8 @@ The developer mistypes a registration: two plugins claiming one path, a decorato
 6. **Given** a plugin whose additional views claim the same segment, or one with no `url_path`, or one that is not a plugin, is the plugin itself or declares additional views of its own, **When** the portal starts, **Then** it refuses and names the problem.
 7. **Given** a `check` that is neither a bool nor something that can be called, such as a `classmethod`, **When** the portal starts, **Then** it refuses, rather than letting everyone in.
 8. **Given** the same plugin name registered against two different record types, **When** the portal starts, **Then** it starts, because names are unique for each record type rather than across them.
-9. **Given** any refusal, **When** it is raised, **Then** it is raised as the registering module is imported, so it stops every start, a production start included, with a `PluginRegistrationError` reading `<plugin> registered against <model>: <problem>`.
+9. **Given** the same plugin class registered twice against one record type, **When** the portal starts, **Then** it refuses with the same error as two plugins claiming one name.
+10. **Given** any refusal, **When** it is raised, **Then** it is raised as the registering module is imported, so it stops every start, a production start included, with a `PluginRegistrationError` reading `<plugin> registered against <model>: <problem>`.
 
 ### US-5 — A developer gives a plugin several pages under one tab — **delivered**
 
@@ -261,6 +262,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **What is shown is what opens.** The tab and the page ask one function, so they cannot disagree, and a check that raises hides the tab rather than breaking the page.
 - **Every page states its own access rule** (ADR 0012). An additional view inherits nothing from its plugin; repeating a rule is intended.
 - **A registration that cannot work is refused when it is made**, at import, so a production start fails on it as a development start does.
+- **One plugin class is registered once on a record type** (ruled 2026-12-16). A second registration of the same class is refused like a name clash; today it is accepted (#901).
 - **Any Django model can take plugins.** FairDM mounts five record types, the person and organisation pages among them, and a portal mounts its own.
 - **Every record has a page of its own, measurements included** (ADR 0007), so measurements take plugins. There is no location record to attach to (ADR 0032).
 - **Permission questions go to Django's one permission call**, answered from the person's level on the record and from the shipped portal roles.

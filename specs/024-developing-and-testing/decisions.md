@@ -309,6 +309,20 @@ and returns at once.
   gain stories as their documentation is written, such as deploying a portal to a single server
   and setting up its storage. None of them is written here yet.
 
+## Rulings during the review of this specification
+
+From the maintainer's rulings of 2026-12-16, made on the pull request that wrote this specification.
+
+- **`generate_fake_data` refuses to run outside development** (ruled by the maintainer on
+  2026-12-16), as the other commands that create development data do. Today it runs in any
+  environment, and its `--clear` option deletes every person and organisation in the database.
+  Filed as https://github.com/FAIR-DM/fairdm/issues/893.
+- **`DJANGO_SUPERUSER_EMAIL` has no default** (ruled by the maintainer on 2026-12-16). Today it
+  defaults to `super.user@example.com` (`fairdm/conf/environment.py`), one of the development
+  addresses `fairdm.E501` looks for, so a production portal whose first administrator kept the
+  default would refuse to start. The setting itself belongs to portal setup (FS-001). Filed as
+  https://github.com/FAIR-DM/fairdm/issues/894.
+
 ## Where the code differs
 
 - **The development accounts are at `example.com`, not `fairdm.org`** (development accounts, D29;
