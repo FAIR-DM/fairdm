@@ -223,7 +223,7 @@ class TestBothLoadingsComposeWithFilteringAndOrdering:
 
 @pytest.mark.django_db
 class TestVisibleTo:
-    """FR-020: a measurement follows its own dataset, whatever the state of its sample's."""
+    """FS-014 US-7 scenario 1: a measurement follows its own dataset, whatever the state of its sample's."""
 
     @pytest.fixture
     def measurements(self):

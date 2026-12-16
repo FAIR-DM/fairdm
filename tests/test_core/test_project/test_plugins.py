@@ -335,7 +335,7 @@ def _json_ld(page):
 
 @pytest.mark.django_db
 class TestOverviewFiguresAndChartsCountWhatTheViewerMaySee:
-    """US-1 scenarios 1 and 2: a visitor's counts follow the datasets they may see."""
+    """FS-011 US-8 scenarios 2 and 3: a visitor's counts follow the datasets they may see."""
 
     def test_a_visitor_counts_the_public_datasets_only(self, client, overview_showcase):
         response = _page(client, overview_showcase.project)
@@ -918,7 +918,7 @@ class TestOverviewFirstRun:
 
 @pytest.mark.django_db
 class TestOverviewCharts:
-    """SC-006: each chart states in text what it shows, and records by type are counted."""
+    """FS-009 US-1 scenario 9 and FS-011 US-8 scenario 5: each chart states in text what it shows, and records by type are counted."""
 
     def test_each_chart_is_named_and_points_at_its_text_alternative(
         self, client, overview_showcase

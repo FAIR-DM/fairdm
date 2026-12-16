@@ -524,7 +524,7 @@ def holding(django_db_setup, django_db_blocker):
 
 
 class TestOverviewWhatAVisitorSeesBeforePublication:
-    """US-2 scenarios 1 to 3 and FR-022, FR-024."""
+    """FS-012 US-9 scenarios 1 and 2, and US-10 scenarios 1 and 6."""
 
     def test_the_team_sees_the_counts_and_both_charts_and_a_notice(
         self, client, holding
@@ -584,7 +584,7 @@ class TestOverviewWhatAVisitorSeesBeforePublication:
 
 
 class TestOverviewEmptyCardFollowsWhatTheViewerMaySee:
-    """FR-022: an unpublished dataset's overview says nothing of whether it holds records."""
+    """FS-012 US-8 scenario 11 and US-9 scenario 1: an unpublished dataset's overview says nothing of whether it holds records."""
 
     def test_the_team_sees_the_empty_card_on_an_empty_dataset(self, client):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
@@ -642,7 +642,7 @@ class TestOverviewEmptyCardImportButton:
 
 
 class TestOverviewReadinessChecklist:
-    """FR-033: seven required items and three recommended ones."""
+    """FS-012 US-10 scenarios 1, 2 and 4: seven required items and three recommended ones."""
 
     def test_a_complete_but_private_dataset_is_ready_because_publishing_makes_it_public(
         self, client
@@ -678,7 +678,7 @@ class TestOverviewReadinessChecklist:
 
 
 class TestOverviewCitation:
-    """US-2 scenario 4."""
+    """FS-012 US-8 scenario 9."""
 
     def _citation(self, dataset):
         return written(_context(dataset)["citation"], "text")
@@ -803,7 +803,7 @@ class TestOverviewCitation:
 
 
 class TestOverviewCharts:
-    """US-2 scenarios 5 to 7."""
+    """FS-012 US-8 scenarios 6 and 11."""
 
     def test_the_records_by_type_count_every_type_samples_and_measurements_apart(
         self, client, holding
@@ -845,7 +845,7 @@ class TestOverviewCharts:
 
 
 class TestOverviewHeaderFacts:
-    """FR-030: the licence and the resolving identifier are key facts in the header."""
+    """FS-012 US-8 scenario 1: the licence and the resolving identifier are key facts in the header."""
 
     def header_of(self, client, dataset):
         return _page(client, dataset).page.find("h1").find_parent("header")
@@ -870,7 +870,7 @@ class TestOverviewHeaderFacts:
 
 
 class TestOverviewFiguresLeadToTheirLists:
-    """FR-031: the contributors figure leads to the contributors tab.
+    """FS-012 US-8 scenario 2: the contributors figure leads to the contributors tab.
 
     The publications figure leads to the Related publications panel.
     """
@@ -925,7 +925,7 @@ class TestOverviewFiguresLeadToTheTabs:
 
 
 class TestOverviewFirstRun:
-    """US-2 scenario 6."""
+    """FS-012 US-8 scenario 11."""
 
     def _unavailable_actions(self, client, dataset):
         page = _page(client, dataset).page
@@ -954,7 +954,7 @@ class TestOverviewFirstRun:
 
 
 class TestOverviewTimeline:
-    """US-2 scenarios 8 and 9."""
+    """FS-012 US-8 scenarios 3 to 5."""
 
     def _steps(self, page):
         """The date each timeline step shows, in the order they are drawn."""
@@ -1089,7 +1089,7 @@ class TestOverviewTimeline:
 
 
 class TestOverviewRelatedPublications:
-    """US-2 scenario 10."""
+    """FS-012 US-8 scenario 7."""
 
     def test_each_relation_is_worded_from_the_publications_side_and_the_closest_come_first(
         self, client
@@ -1122,7 +1122,7 @@ class TestOverviewRelatedPublications:
 
 
 class TestOverviewProject:
-    """US-2 scenario 11."""
+    """FS-012 US-8 scenario 8."""
 
     def test_a_project_the_viewer_may_not_see_is_neither_named_nor_linked(self, client):
         project = ProjectFactory(
@@ -1155,7 +1155,7 @@ class TestOverviewProject:
 
 @pytest.mark.django_db
 class TestOverviewProjectSiblingCount:
-    """SC-003: the count of other datasets in the project never includes one the viewer cannot open."""
+    """FS-012 US-8 scenario 8: the count of other datasets in the project never includes one the viewer cannot open."""
 
     @pytest.fixture
     def project(self):
@@ -1227,7 +1227,7 @@ class TestOverviewProjectSiblingCount:
 
 
 class TestOverviewSchemaOrgDescription:
-    """FR-034 and FR-056."""
+    """FS-012 US-8 scenario 10 and FS-009 US-1 scenario 11."""
 
     def test_a_visitor_to_a_public_unpublished_dataset_gets_no_variables(
         self, client, holding

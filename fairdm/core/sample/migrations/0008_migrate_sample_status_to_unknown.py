@@ -1,5 +1,5 @@
 # The status vocabulary changed to custody states, and no previous term maps to one, so every row
-# becomes unknown (FS-005). It uses `update()` so no previous value is validated on the way. No
+# becomes unknown (FS-013 US-1 scenario 4). It uses `update()` so no previous value is validated on the way. No
 # reverse: the previous values are discarded.
 
 from django.db import migrations

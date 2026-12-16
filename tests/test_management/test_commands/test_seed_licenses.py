@@ -1,4 +1,4 @@
-"""Tests for the ``seed_licenses`` management command (FR-007a, D-018, R4)."""
+"""Tests for the ``seed_licenses`` management command (FS-012 US-5)."""
 
 import pytest
 from django.core.management import call_command
