@@ -6,7 +6,9 @@ A sample is a physical or digital specimen collected as part of a dataset: a roc
 
 ## User stories
 
-### US-1 — A user records where a specimen is now
+### US-1 — A user records where a specimen is now — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A curator records that a core is in storage, that a thin section is being worked on, or that a sample was used up, and a reader deciding whether to ask for it reads that before anything else.
 
@@ -27,7 +29,9 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/849
 2. **Given** a sample with no status recorded, **When** its page opens, **Then** it says the status is unknown.
 3. **Given** a sample read through the API (FS-020), **When** its status is returned, **Then** it is the concept's address, and the API's documentation says so.
 
-### US-3 — A developer records and walks where a sample came from
+### US-3 — A developer records and walks where a sample came from — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 The developer records that a slide was cut from a block, or a subsample split from a core, and walks the chain from a parent to everything taken from it or from a specimen back to its origin.
 
@@ -41,7 +45,9 @@ The developer records that a slide was cut from a block, or a subsample split fr
 6. **Given** a sample hierarchy, **When** it is walked through the sample's own helpers or through the queryset, **Then** both give the same answer, because there is one implementation of the walk.
 7. **Given** a sample with no parent, **When** it is read, **Then** it is a complete record; provenance is optional.
 
-### US-4 — A developer relies on what a sample carries of its own
+### US-4 — A developer relies on what a sample carries of its own — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -51,7 +57,9 @@ The developer records that a slide was cut from a block, or a subsample split fr
 4. **Given** a sample's field labels, guidance text, status terms, administrative labels and validation messages, **When** the active language changes, **Then** each resolves in that language, not in the one in force when the code was imported.
 5. **Given** a portal that needs to record a specimen's material, **When** it defines its sample type, **Then** it adds the field to its own type; the sample record carries no material field.
 
-### US-5 — A portal administrator manages samples in the administration interface
+### US-5 — A portal administrator manages samples in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -63,7 +71,9 @@ The developer records that a slide was cut from a block, or a subsample split fr
 6. **Given** a sample open for editing, **When** its portal ID and its dates of adding and last change are shown, **Then** they cannot be changed, and its dataset can be chosen from every dataset, private ones included.
 7. **Given** any registered sample type, **When** its administration page is opened, **Then** it offers the same editors as every other.
 
-### US-6 — A user reads what a sample is and where it is now
+### US-6 — A user reads what a sample is and where it is now — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher opens a sample to decide whether to re-examine it or cite it. They read its type and its status and what that status means for getting hold of it, the steps in its life with who took them and how, where it was taken, and where it sits in the portal.
 
@@ -79,7 +89,9 @@ A researcher opens a sample to decide whether to re-examine it or cite it. They 
 8. **Given** a sample, **When** its citation is read in the Metadata viewer, **Then** it is in DataCite's form for a physical object: the people credited with collecting it, the year it was collected or else added, its name and type, and its IGSN or, where it has none, its permalink with a note saying why an IGSN is worth having.
 9. **Given** any sample's page, **When** its schema.org description is read, **Then** it describes a `Thing` whose `additionalType` names its sample type and whose `isPartOf` names its dataset, and carries nothing the viewer could not read on the page.
 
-### US-7 — A user follows a sample to its measurements and related samples
+### US-7 — A user follows a sample to its measurements and related samples — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher sees the measurements made on a specimen, including those another team recorded in its own dataset, narrows them to one method, and follows the specimen to the samples it came from and those taken from it.
 
@@ -92,7 +104,9 @@ A researcher sees the measurements made on a specimen, including those another t
 5. **Given** a sample with parent samples and subsamples, **When** its page opens, **Then** its Related samples panel lists them together, each saying whether it is a parent sample or a subsample, naming its type and marked when it sits in another dataset.
 6. **Given** related samples in datasets the viewer may not see, **When** the panel is read, **Then** they are counted without being named or linked, and the figure counts only those shown.
 
-### US-8 — A user opens a sample only when its dataset lets them
+### US-8 — A user opens a sample only when its dataset lets them — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -100,7 +114,9 @@ A researcher sees the measurements made on a specimen, including those another t
 2. **Given** a sample whose dataset is private, or public and not yet published, or in a private project, **When** a visitor opens it, **Then** they get the same "not found" as for a sample that does not exist. **When** a member of the dataset's team opens it, **Then** the page opens, with a notice that only people with access to the dataset can see the sample until the dataset is published.
 3. **Given** a sample of a portal's own type, **When** it is opened at the sample's address or its old `overview/` address, **Then** the overview opens at the sample's own address under the same rule.
 
-### US-9 — A user on a dataset's team deletes a sample
+### US-9 — A user on a dataset's team deletes a sample — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher who entered a sample twice deletes the copy from the last line of its fact sheet, is told what goes with it, confirms, and lands on its dataset. A sample that other teams have measured stays.
 
@@ -127,7 +143,9 @@ A researcher on a dataset's team adds a specimen to it from the dataset's page, 
 4. **Given** a value a field does not accept, or a required one left out, **When** it is saved, **Then** nothing is saved, the field says what is wrong and everything else entered is kept.
 5. **Given** someone who may not change the dataset, **When** they request the add page directly, **Then** they are refused, as for the editing pages (FS-009).
 
-### US-11 — A user browses one type's samples across the portal
+### US-11 — A user browses one type's samples across the portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader opens the listing of a portal's ice cores, pages through them in a table whose columns are the type's own, and moves to the listing of another sample type from the same page.
 
@@ -141,7 +159,9 @@ A reader opens the listing of a portal's ice cores, pages through them in a tabl
 6. **Given** a sample listing, **When** its heading is read, **Then** it offers every registered sample type's listing and no measurement type's, each with the number of samples it lists, the most numerous first, the current one marked. **When** another is chosen, **Then** it opens with no search or filter carried across.
 7. **Given** a listing, **When** its toolbar is read, **Then** it offers to export the samples it shows (FS-018).
 
-### US-12 — A user narrows a list of samples
+### US-12 — A user narrows a list of samples — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -152,7 +172,9 @@ A reader opens the listing of a portal's ice cores, pages through them in a tabl
 5. **Given** a sortable column, **When** the reader sorts by it, **Then** the rows follow it, both ways. **Given** no sort chosen, **Then** the rows are oldest added first, in a stable order across pages.
 6. **Given** a filter on a portal-wide listing that offers records as its choices, **When** it is opened, **Then** it offers the same records to a visitor and to a signed-in researcher (FS-010).
 
-### US-13 — A user browses a dataset's, a project's or a contributor's samples
+### US-13 — A user browses a dataset's, a project's or a contributor's samples — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader opens a dataset, a project, a person or an organisation and follows its Samples tab to the samples associated with it, one type's table at a time.
 
@@ -172,7 +194,9 @@ A reader opens a dataset, a project, a person or an organisation and follows its
 12. **Given** a tab's table of 100 rows and one of 10, **When** each is loaded, **Then** both issue the same number of queries.
 13. **Given** a dataset's Samples tab and a person who may import into the dataset, **When** the tab is opened, **Then** it offers Import for the shown type (FS-018).
 
-### US-14 — A developer's registered sample type is listed with no work
+### US-14 — A developer's registered sample type is listed with no work — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 

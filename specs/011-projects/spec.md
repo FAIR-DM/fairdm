@@ -6,7 +6,9 @@ A project is the outermost record a portal holds: the piece of research that its
 
 ## User stories
 
-### US-1 — A developer relies on what a project carries
+### US-1 — A developer relies on what a project carries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -16,7 +18,9 @@ A project is the outermost record a portal holds: the piece of research that its
 4. **Given** projects changed at different times, **When** they are read with no ordering applied, **Then** the most recently changed comes first.
 5. **Given** a project created outside the portal's pages, by an import, a fixture or the API, **When** no visibility is given, **Then** it is private. On the create page, public is chosen in advance (US-6).
 
-### US-2 — A developer records who funded a project
+### US-2 — A developer records who funded a project — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A project carries the awards that funded it in the shape DataCite defines for a funding reference, so that a publication addon or a metadata format can hand them on without translating them.
 
@@ -28,7 +32,9 @@ A project carries the awards that funded it in the shape DataCite defines for a 
 4. **Given** an award whose funder identifier scheme is not one DataCite defines, **When** it is saved, **Then** it is refused, and the message names the accepted schemes.
 5. **Given** funding with a key outside the six a funding reference may carry, a part that is not text, or a value that is not a list of awards, **When** it is saved, **Then** it is refused, and a message about an unknown key names the accepted ones.
 
-### US-3 — A developer loads projects with their metadata in a bounded number of queries
+### US-3 — A developer loads projects with their metadata in a bounded number of queries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -36,7 +42,9 @@ A project carries the awards that funded it in the shape DataCite defines for a 
 2. **Given** projects loaded for a list with `with_list_data()`, **When** each card's dataset count is read, **Then** it counts the project's datasets that are not private, with no query per project.
 3. **Given** the projects list, **When** it draws a page of cards with their contributors, **Then** the number of queries does not grow with the number of projects.
 
-### US-4 — An administrator finds, corrects and exports projects in the administration interface
+### US-4 — An administrator finds, corrects and exports projects in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -48,7 +56,9 @@ A project carries the awards that funded it in the shape DataCite defines for a 
 6. **Given** several projects selected, **When** they are exported as JSON or as DataCite JSON, **Then** one file holds all of them, in the formats FS-019 describes.
 7. **Given** a project open for editing, **When** its funding is changed, **Then** it is edited as JSON and refused as in US-2 when it is not a valid list of awards.
 
-### US-5 — A user finds a project in the projects list
+### US-5 — A user finds a project in the projects list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -57,7 +67,9 @@ A project carries the awards that funded it in the shape DataCite defines for a 
 3. **Given** the list, **When** a visitor searches, sorts and filters it, **Then** the search finds a project by its name, its portal ID or an identifier it carries, the sort is by name or by date created, and the filters are status, owning organisation, contributor, tag and keywords, working as FS-010 describes.
 4. **Given** a signed-in person, **When** they open the list, **Then** it offers a way to create a project. **Given** a visitor who is not signed in, **Then** it does not.
 
-### US-6 — A user registers a project
+### US-6 — A user registers a project — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher starting work registers it from its name, its stage and who may see it, and fills in the rest from the project's page.
 
@@ -69,7 +81,9 @@ A researcher starting work registers it from its name, its stage and who may see
 4. **Given** a valid submission, **When** the project is created, **Then** the person who created it is credited on it as Creator, ProjectMember and ContactPerson at the manage level, so they may change and delete it (FS-008), and the project records who created it (FS-007).
 5. **Given** a valid submission, **When** the form is accepted, **Then** the researcher arrives at the new project's page.
 
-### US-7 — A user on a project's team edits its details
+### US-7 — A user on a project's team edits its details — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -78,7 +92,9 @@ A researcher starting work registers it from its name, its stage and who may see
 3. **Given** a change to any of those fields, **When** it is saved, **Then** the project's page shows the new value. **Given** the name cleared, **Then** nothing is saved and the name is reported missing.
 4. **Given** a private project, **When** someone who may manage it opens its page, **Then** the notice saying it is private offers Change visibility, which leads to its details page.
 
-### US-8 — A user reads a project's page
+### US-8 — A user reads a project's page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 Someone arrives at a project from a grant report or a paper. In one band across the top they read what it is, its status, who leads it, where and when it runs, and how many datasets, samples, measurements and contributors it has. Below are its descriptions, its most recently updated datasets, what it holds and how it grew; beside them, the fact sheet a reuser checks before going further.
 
@@ -98,7 +114,9 @@ Someone arrives at a project from a grant report or a paper. In one band across 
 12. **Given** any project, **When** its page is rendered, **Then** its schema.org description is in the page head.
 13. **Given** any project, **When** its tabs are read, **Then** they are its overview, its datasets, its contributors (FS-008), its samples (FS-013) and its measurements (FS-014). **Given** the datasets tab, **Then** it lists the project's datasets the viewer may see.
 
-### US-9 — A user on a project's team sees what the project's record still lacks
+### US-9 — A user on a project's team sees what the project's record still lacks — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -106,7 +124,9 @@ Someone arrives at a project from a grant report or a paper. In one band across 
 2. **Given** an item not yet done, **When** it is read, **Then** it leads to the page where that part of the project is edited: the descriptions, contributors, key dates, keywords, identifiers or details page, or the project's datasets. Funding has no such page in the portal, so its item leads nowhere.
 3. **Given** a visitor or anyone else not on the project's team, **When** they open its page, **Then** the checklist is not shown.
 
-### US-10 — A user on a project's team deletes it
+### US-10 — A user on a project's team deletes it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher who registered a project twice deletes the empty copy from its page.
 

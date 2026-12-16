@@ -6,7 +6,9 @@ A dataset is the unit a portal cites and distributes. It may sit in a project, a
 
 ## User stories
 
-### US-1 — A developer relies on what a dataset carries of its own
+### US-1 — A developer relies on what a dataset carries of its own — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -16,7 +18,9 @@ A dataset is the unit a portal cites and distributes. It may sit in a project, a
 4. **Given** a dataset, **When** its `published` flag is read, **Then** it is unset until someone sets it, and it is independent of the dataset's visibility, which governs its metadata alone.
 5. **Given** several datasets changed at different times, **When** they are read with no ordering stated, **Then** the most recently changed comes first.
 
-### US-2 — A developer relates a dataset to the literature about it
+### US-2 — A developer relates a dataset to the literature about it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -26,7 +30,9 @@ A dataset is the unit a portal cites and distributes. It may sit in a project, a
 4. **Given** a dataset related to an item under one type, **When** the same item is related under another type, **Then** both relations are kept. **When** the same relation is recorded again, **Then** it is refused.
 5. **Given** a dataset with related literature, **When** the dataset is deleted, **Then** its relations go with it and the literature items stay.
 
-### US-3 — A developer reads datasets through a manager that leaves out private ones
+### US-3 — A developer reads datasets through a manager that leaves out private ones — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A developer writing a query that does not think about visibility gets no private dataset, and reaching one is an explicit choice a reader of the code can see.
 
@@ -38,7 +44,9 @@ A developer writing a query that does not think about visibility gets no private
 4. **Given** a sample, a measurement or a description, date or identifier of a private dataset, **When** it follows its relation to the dataset, **Then** the dataset is reached. **Given** a project being deleted, **When** the deletion reaches its private datasets, **Then** they are deleted with it.
 5. **Given** an administrator in the administration interface, **When** the list of datasets is shown, **Then** private datasets are in it.
 
-### US-4 — A developer loads datasets and their metadata in a bounded number of queries
+### US-4 — A developer loads datasets and their metadata in a bounded number of queries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -46,7 +54,9 @@ A developer writing a query that does not think about visibility gets no private
 2. **Given** a page of datasets loaded with `with_list_data()`, **When** each is drawn as a card, **Then** its project, licence, keywords, descriptions and contributors are already loaded and its sample and measurement counts are annotated, so the datasets list's query count does not grow with the number of datasets.
 3. **Given** a dataset, **When** it is asked whether it holds data, **Then** it answers in one query: not while it has no samples and no measurements, and yes once either is added.
 
-### US-5 — A developer gives a portal the recommended licences
+### US-5 — A developer gives a portal the recommended licences — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -54,7 +64,9 @@ A developer writing a query that does not think about visibility gets no private
 2. **Given** a portal on which `seed_licenses` has run, **When** it runs again, **Then** nothing changes, including a licence the portal has edited under one of those names.
 3. **Given** a portal that offers other licences as well, **When** `seed_licenses` runs, **Then** they are left as they are.
 
-### US-6 — A user finds a dataset in the datasets list
+### US-6 — A user finds a dataset in the datasets list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A visitor opens the datasets list to see what a portal holds, narrows it by licence or project, and opens one.
 
@@ -67,7 +79,9 @@ A visitor opens the datasets list to see what a portal holds, narrows it by lice
 5. **Given** the datasets list, **When** its filters are opened, **Then** it filters by licence and by project, and the project filter offers public projects alone, to everyone.
 6. **Given** a card, **When** it is selected, **Then** the dataset's page opens.
 
-### US-7 — A user registers a dataset
+### US-7 — A user registers a dataset — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher registers a dataset from its name, whether its metadata is public, the licence its data will carry and, if it has one, the project it belongs to. They are credited on it from the moment it exists.
 
@@ -80,7 +94,9 @@ A researcher registers a dataset from its name, whether its metadata is public, 
 5. **Given** a submission with no project, **When** it is saved, **Then** the dataset is created in no project.
 6. **Given** a valid submission, **When** the dataset is created, **Then** the researcher is credited on it as Creator, ProjectMember and ContactPerson at the level that lets them manage it, the dataset records who created it, and the researcher lands on the dataset's page.
 
-### US-8 — A user reads a dataset's page
+### US-8 — A user reads a dataset's page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reuser opens a dataset and learns what it is, who made it and under which licence, whether its data is published, what it holds and how it grew, when each step of its life happened, how to cite it and which publications relate to it.
 
@@ -100,7 +116,9 @@ A reuser opens a dataset and learns what it is, who made it and under which lice
 12. **Given** a private dataset, **When** someone who may change it opens its page, **Then** a notice above the header says it is private, with a way to change its visibility.
 13. **Given** a private dataset, or a public one in a private project, **When** someone who may not see it opens its address, **Then** the portal answers as for a dataset that does not exist.
 
-### US-9 — A user reads a dataset whose data is not published yet
+### US-9 — A user reads a dataset whose data is not published yet — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A visitor finds a public dataset that is still being worked on. They can read what it is about, and are told its records open once it is published.
 
@@ -110,7 +128,9 @@ A visitor finds a public dataset that is still being worked on. They can read wh
 2. **Given** the same dataset, **When** a member of its team opens it, **Then** they see the figures and the charts, and the notice says anyone can read the description while the records stay hidden until it is published.
 3. **Given** a published, public dataset, **When** anyone opens it, **Then** no notice about publication is shown.
 
-### US-10 — A user on a dataset's team sees what stands between it and publication
+### US-10 — A user on a dataset's team sees what stands between it and publication — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -121,7 +141,9 @@ A visitor finds a public dataset that is still being worked on. They can read wh
 5. **Given** the checklist, **When** its foot is read, **Then** a Publish control stands beneath it, shown as not available yet.
 6. **Given** a dataset whose data is public, or a viewer who may not change it, **When** the page opens, **Then** no checklist is shown.
 
-### US-11 — A user on a dataset's team corrects its details
+### US-11 — A user on a dataset's team corrects its details — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -131,7 +153,9 @@ A visitor finds a public dataset that is still being worked on. They can read wh
 4. **Given** the details page, **When** a data publication is chosen from the portal's literature and saved, **Then** the dataset's page cites it.
 5. **Given** the details page, **When** the name is cleared and saved, **Then** nothing is saved and the field says what is wrong.
 
-### US-12 — A user on a dataset's team deletes it
+### US-12 — A user on a dataset's team deletes it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher removes a dataset they set up by mistake. Before confirming, they are told how many samples and measurements of each type go with it.
 
@@ -155,7 +179,9 @@ Once a dataset is published, others may cite it and reuse its data, so it is not
 2. **Given** a dataset published after its delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 3. **Given** an unpublished dataset, **When** its deletion is confirmed, **Then** it is deleted as in US-12.
 
-### US-14 — An administrator finds and repairs datasets in the administration interface
+### US-14 — An administrator finds and repairs datasets in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A portal administrator repairs what went wrong elsewhere: they find a dataset by its name, its portal ID, one of its identifiers or its project, and correct its metadata on one page.
 

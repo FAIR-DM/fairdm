@@ -6,7 +6,9 @@ A portal defines its own sample and measurement types, whatever its science: a r
 
 ## User stories
 
-### US-1 — A developer registers a sample or measurement type and gets its components
+### US-1 — A developer registers a sample or measurement type and gets its components — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher has defined a `RockSample` model. They write a configuration class naming the model and the fields that matter, and the portal can store, show, filter, serve and administer rock samples with nothing else written.
 
@@ -25,7 +27,9 @@ A researcher has defined a `RockSample` model. They write a configuration class 
 11. **Given** a configuration that describes the type, **When** it is registered, **Then** it may carry a display name, a description, the authority that maintains its schema, keywords, a repository address, a citation for its protocol and a maintainer, and the registry returns them as declared.
 12. **Given** a registered type, **When** the portal starts, **Then** the type also has a listing of its own, an entry in the navigation (US-13), the editing pages every record shares (FS-009), spreadsheet columns (FS-018) and its records in the API (FS-020), with nothing written for it beyond the registration.
 
-### US-2 — A developer replaces one component of a type without touching the others
+### US-2 — A developer replaces one component of a type without touching the others — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A portal needs a table with a computed column that a field list cannot describe. The developer writes that one `Table` class, attaches it to the configuration, and every other component goes on being generated.
 
@@ -38,7 +42,9 @@ A portal needs a table with a computed column that a field list cannot describe.
 5. **Given** a sample type registered with an admin class not built on `SampleChildAdmin`, or a measurement type with one not built on `MeasurementChildAdmin`, **When** it is registered, **Then** registration fails with a message naming the base it should have been built on.
 6. **Given** a type whose configuration supplies its own table class, **When** its listing is shown, **Then** that class is used unchanged.
 
-### US-3 — A developer's mistakes in a registration stop the portal at start-up
+### US-3 — A developer's mistakes in a registration stop the portal at start-up — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -53,7 +59,9 @@ A portal needs a table with a computed column that a field list cannot describe.
 9. **Given** two registered types whose listings would have the same address, **When** the portal starts, **Then** it stops with a message naming both, rather than one listing hiding the other.
 10. **Given** any of these mistakes, **When** the portal starts under a production web server rather than a management command, **Then** it still stops, because the configuration is checked when the type is registered and not by Django's system checks.
 
-### US-4 — A developer builds a component in code when a field list cannot say it
+### US-4 — A developer builds a component in code when a field list cannot say it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A portal needs a filter set chosen at start-up according to which optional dependency is installed. The developer overrides `get_filterset_class()` on the configuration and returns their own, and every part of the framework that needs a filter set for that type gets it.
 
@@ -64,7 +72,9 @@ A portal needs a filter set chosen at start-up according to which optional depen
 3. **Given** an overridden accessor, **When** it is called twice, **Then** the override runs both times, because nothing is cached.
 4. **Given** an overridden accessor, **When** any part of the framework needs that component, **Then** it reaches it through the accessor, so no part of the framework can receive the generated class in place of the override.
 
-### US-5 — A developer finds out what a portal has registered
+### US-5 — A developer finds out what a portal has registered — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A developer building a page across every sample type asks the registry which types exist and gets each one's configuration, without naming a model in their own code.
 
@@ -76,7 +86,9 @@ A developer building a page across every sample type asks the registry which typ
 4. **Given** a registered type, **When** `registry.get_for_model()` is called with the model class or with the string `"app_label.model_name"`, **Then** the same configuration is returned for both.
 5. **Given** a model that is not registered, **When** `registry.is_registered()` is asked about it, **Then** it answers `False` without raising. **Given** a template that asks what the registry knows about such a model, **Then** it gets nothing and no error.
 
-### US-6 — A developer relies on the sample and measurement bases
+### US-6 — A developer relies on the sample and measurement bases — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -85,7 +97,9 @@ A developer building a page across every sample type asks the registry which typ
 3. **Given** the framework's own test factories, **When** a test needs a sample or a measurement, **Then** it builds one through a concrete type's factory, because the framework's own sample and measurement factories are abstract and never create a bare record.
 4. **Given** registered types, **When** an administrator adds a sample or a measurement in the administration interface, **Then** it asks which type, offers every registered type of that kind and nothing else, and opens that type's own admin page.
 
-### US-7 — A developer builds a type on the framework's base configuration
+### US-7 — A developer builds a type on the framework's base configuration — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -113,7 +127,9 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/899
 2. **Given** a configuration that declares no description, **When** the type's description is asked for, **Then** it falls back to the model's verbose name.
 3. **Given** a configuration that declares a display name or a description, **When** it is asked for, **Then** the declared one is returned.
 
-### US-10 — A developer's type inherits the form and filter behaviour every sample or measurement needs
+### US-10 — A developer's type inherits the form and filter behaviour every sample or measurement needs — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A developer writing a form or a filter set for a type inherits the common behaviour rather than restating it, and a type that supplies neither gets the same behaviour from what the registry generates.
 
@@ -126,7 +142,9 @@ A developer writing a form or a filter set for a type inherits the common behavi
 5. **Given** a registered type that supplies neither a form nor a filter set, **When** the registry generates them, **Then** both carry the mixins' behaviour rather than plain defaults.
 6. **Given** a form that defines guidance text for a field, **When** the field is drawn, **Then** the guidance text is there. **Given** any control the form offers, **Then** every address it refers to resolves.
 
-### US-11 — A developer declares which fields a type's search covers
+### US-11 — A developer declares which fields a type's search covers — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A portal's rock samples are usually looked up by their rock type. The developer adds `search_fields = ["rock_type"]` to the configuration, and a word typed into the rock samples listing's search box also finds rock samples by their type.
 
@@ -138,7 +156,9 @@ A portal's rock samples are usually looked up by their rock type. The developer 
 4. **Given** a word held only by a field that is neither declared nor searched by default, **When** it is searched, **Then** no record is found on the strength of it.
 5. **Given** a declared search field that does not exist, or that is not a text field (`CharField` or `TextField`), **When** the type is registered, **Then** registration fails with a message naming the type and the field, rather than the search failing on a visitor's first word.
 
-### US-12 — A developer gives a type its own record page with one template
+### US-12 — A developer gives a type its own record page with one template — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A portal that defines a rock sample type adds a panel of rock properties and a rock-type badge to its samples' pages by providing one template that fills the blocks it wants and keeps everything else.
 
@@ -154,7 +174,9 @@ A portal that defines a rock sample type adds a panel of rock properties and a r
 8. **Given** a type whose model declares a plain manager of its own, **When** one of its records is opened by its dataset's team or by a visitor, **Then** the page opens for the team and answers "not found" to a visitor who may not see it, as for any other type (FS-008).
 9. **Given** the demo portal, **When** its records are opened, **Then** one sample type and one measurement type have pages of their own, and one of each uses the shared page.
 
-### US-13 — A user finds every sample and measurement type in the portal's navigation
+### US-13 — A user finds every sample and measurement type in the portal's navigation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -165,7 +187,9 @@ A portal that defines a rock sample type adds a panel of rock properties and a r
 5. **Given** a portal with no registered types of one kind, **When** the navigation is drawn, **Then** no empty heading is shown for that kind.
 6. **Given** a portal that has not installed the collections application, or that has removed the Samples or Measurements heading, **When** any page is opened, **Then** the navigation is still drawn.
 
-### US-14 — A user moves between the listings of one kind
+### US-14 — A user moves between the listings of one kind — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader looking at the listing of rock samples sees a tab for every sample type the portal holds, each with how many records it lists, and opens the soil samples in one step.
 
@@ -178,7 +202,9 @@ A reader looking at the listing of rock samples sees a tab for every sample type
 5. **Given** a portal with exactly one registered type of a kind, **When** its listing is drawn, **Then** the row holds that one tab, marked current, and offers no journey elsewhere.
 6. **Given** a listing that has been searched and filtered, **When** another type is chosen, **Then** that listing opens unfiltered rather than carrying terms that mean nothing to it.
 
-### US-15 — A user reads what the registry says about a record's type
+### US-15 — A user reads what the registry says about a record's type — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher opening a measurement wants to know what kind of measurement it is and the protocol it follows. They open the type badge in its header and read the type's description, its keywords, who maintains its schema and the protocol citation.
 

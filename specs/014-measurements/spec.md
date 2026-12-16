@@ -6,7 +6,9 @@ A measurement is the record of one observation or result obtained from a sample:
 
 ## User stories
 
-### US-1 — A developer relies on what a measurement carries
+### US-1 — A developer relies on what a measurement carries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 Beyond what every record carries (FS-007), a measurement carries the dataset it belongs to, the sample it was made on, the researcher's own label for it, and an address of its own.
 
@@ -18,7 +20,9 @@ Beyond what every record carries (FS-007), a measurement carries the dataset it 
 4. **Given** several measurements of the same type made on the same sample, **When** they are saved, **Then** all are valid: repeating an analysis is ordinary practice.
 5. **Given** a measurement, **When** it is shown as text, **Then** it reads as its value where its type nominates one, otherwise its name, otherwise its portal ID.
 
-### US-2 — A developer's measurement type reports its value with its uncertainty
+### US-2 — A developer's measurement type reports its value with its uncertainty — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A developer defining an ICP-MS measurement type gives it a `value` and an `uncertainty` as quantity fields, and every place the portal shows the result shows "5.00 ± 0.30 µg/l".
 
@@ -31,7 +35,9 @@ A developer defining an ICP-MS measurement type gives it a `value` and an `uncer
 5. **Given** a stored uncertainty that cannot be applied to the value, such as a negative one or one in other units, **When** the value is asked for, **Then** the plain value is returned and the measurement still opens, so it can be corrected.
 6. **Given** the demonstration portal, **When** its ICP-MS measurement type is read, **Then** it nominates a value and records an uncertainty, so the convention is exercised.
 
-### US-3 — A developer loads many measurements without a query for each
+### US-3 — A developer loads many measurements without a query for each — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -39,7 +45,9 @@ A developer defining an ICP-MS measurement type gives it a `value` and an `uncer
 2. **Given** measurements with descriptions, dates and identifiers, **When** they are loaded with `with_metadata()`, **Then** the number of queries does not grow with the number of measurements.
 3. **Given** either loading, **When** it is combined with the other and with ordinary filtering and ordering, **Then** the combination applies correctly.
 
-### US-4 — A user records a measurement on a sample from another dataset
+### US-4 — A user records a measurement on a sample from another dataset — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher records their own results on a specimen another group collected. The results are attributed to the researcher's dataset, and the specimen stays attributed to the other group's.
 
@@ -66,7 +74,9 @@ A researcher who has just analysed a specimen opens their dataset, or the sample
 5. **Given** someone who may not add measurements to the dataset, **When** they open its pages, **Then** no way to add one is offered, and a direct request is refused.
 6. **Given** a portal with no measurement type registered, **When** someone on a dataset's team looks for a way to add one, **Then** none is offered.
 
-### US-6 — A user reads a measurement's result and how it was obtained
+### US-6 — A user reads a measurement's result and how it was obtained — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher opens a measurement to judge whether its value is comparable with theirs. They read the result, how it was set up, measured and taken down and by whom, the sample it was made on, and the other measurements on the same sample.
 
@@ -85,14 +95,18 @@ A researcher opens a measurement to judge whether its value is comparable with t
 11. **Given** a measurement's page, **When** its schema.org description is read, **Then** it describes the measurement as data whose measurement technique is its type and carries no result value.
 12. **Given** an address under `/measurement/<portal ID>/`, where measurements' pages used to live, **When** it is opened, **Then** it leads permanently to the same page under `/measurements/<portal ID>/`, keeping the rest of the path and the query string.
 
-### US-7 — A user opens a measurement only when its own dataset lets them
+### US-7 — A user opens a measurement only when its own dataset lets them — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
 1. **Given** a measurement whose own dataset is open to a visitor, **When** a visitor opens it, **Then** the page opens, whatever the state of its sample's dataset.
 2. **Given** a measurement whose own dataset is private, or public and not yet published, **When** a visitor opens it, **Then** they get the same "not found" as for a measurement that does not exist. **When** someone who may see the dataset's records opens it, **Then** it opens.
 
-### US-8 — A developer shows a measurement type's own result and properties on its page
+### US-8 — A developer shows a measurement type's own result and properties on its page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A developer whose XRF measurement type records an element and a concentration, and no single value, shows both in the header and lists the type's other fields in the content column, by filling the measurement page's own blocks.
 
@@ -102,7 +116,9 @@ A developer whose XRF measurement type records an element and a concentration, a
 2. **Given** the same template, **When** it fills `overview.properties` with the `c-overview.props` and `c-overview.prop` components, **Then** the type's own fields are listed at the head of the content column, as label-over-value properties.
 3. **Given** the measurement page, **When** a developer reads its blocks, **Then** `overview.result`, `overview.properties`, `overview.procedure`, `overview.notes`, `overview.sample`, `overview.siblings` and `overview.location` each hold the part named in US-6, and each can be added to or replaced as the shared blocks can (FS-009).
 
-### US-9 — A user browses one type's measurements across the portal
+### US-9 — A user browses one type's measurements across the portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader opens the listing of a portal's heat-flow measurements, pages through them in a table whose columns are the type's own, and moves to the listing of another measurement type from the same page.
 
@@ -117,7 +133,9 @@ A reader opens the listing of a portal's heat-flow measurements, pages through t
 7. **Given** a measurement listing, **When** its heading is read, **Then** it offers every registered measurement type's listing and no sample type's, each with the number of measurements it lists, the most numerous first, the current one marked. **When** another is chosen, **Then** it opens with no search or filter carried across.
 8. **Given** a portal with one registered measurement type, **When** its listing is opened, **Then** the row of types holds that type alone, marked current, and offers no other journey.
 
-### US-10 — A user narrows a list of measurements
+### US-10 — A user narrows a list of measurements — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 **Acceptance scenarios**
 
@@ -130,7 +148,9 @@ A reader opens the listing of a portal's heat-flow measurements, pages through t
 7. **Given** two filters applied together, **When** the list is shown, **Then** only measurements satisfying both remain.
 8. **Given** the dataset and sample filters on a portal-wide listing, **When** their choices are offered, **Then** they offer the same records to a visitor and to a signed-in researcher, and never one the list could not show (FS-010).
 
-### US-11 — A user browses a dataset's, a project's or a contributor's measurements
+### US-11 — A user browses a dataset's, a project's or a contributor's measurements — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader opens a dataset, a project, a person or an organisation and follows its Measurements tab to the measurements associated with it, one type's table at a time.
 
@@ -150,7 +170,9 @@ A reader opens a dataset, a project, a person or an organisation and follows its
 12. **Given** a tab's table of 100 rows and one of 10, **When** each is loaded, **Then** both issue the same number of queries.
 13. **Given** a page with no measurements of the chosen type that the viewer may see, whether it has none or they are hidden from the viewer, **When** the tab is opened, **Then** the tab is there and says in the same words that there are none here yet.
 
-### US-12 — A user reads every measurement made on a sample
+### US-12 — A user reads every measurement made on a sample — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A reader opens a sample to compare what has been measured on it, and its Measurements tab lists every measurement made on it that they may see, one table per type, so results from different methods are read side by side.
 
@@ -166,7 +188,9 @@ A reader opens a sample to compare what has been measured on it, and its Measure
 8. **Given** the sample's page, **When** the reader follows its Measurements figure, **Then** they reach its Measurements panel. **When** they follow that panel's link, or a measurement page's other measurements on the same sample, **Then** they arrive at this tab.
 9. **Given** a tab of any size, **When** it is loaded, **Then** the number of queries does not grow with the number of rows.
 
-### US-13 — A user on a dataset's team deletes a measurement
+### US-13 — A user on a dataset's team deletes a measurement — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 A researcher who entered a measurement against the wrong sample deletes it from its page and lands on its dataset (FS-009).
 
@@ -178,7 +202,9 @@ A researcher who entered a measurement against the wrong sample deletes it from 
 4. **Given** a sample whose only measurement was just deleted, **When** the sample is deleted, **Then** it is no longer refused (FS-013).
 5. **Given** a dataset, **When** it is deleted, **Then** its measurements go with it, whatever dataset their samples belong to.
 
-### US-14 — A portal administrator manages measurements in the administration interface
+### US-14 — A portal administrator manages measurements in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/900
 
 An administrator finds a measurement, corrects it and edits its descriptions, dates, identifiers and credits from one page, whatever its type.
 
