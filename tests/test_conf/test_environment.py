@@ -1,4 +1,4 @@
-"""Tests for the shared ``django-environ`` ``Env()`` declaration (FR-004, FR-006, research R6)."""
+"""Tests for the shared ``django-environ`` ``Env()`` declaration (FS-001 US-1 and US-3, FS-001 research R6)."""
 
 import os
 

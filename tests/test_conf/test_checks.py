@@ -616,7 +616,7 @@ def unreachable_database(monkeypatch):
 
 def _delete_group_by_raw_sql(name: str) -> None:
     """Remove a group row, and its permission associations, without going through
-    the ORM (research R6) - the ORM guard T021 installs on ``Group`` refuses this
+    the ORM (FS-003 research R6) - the ORM guard that FS-003 US-5 installs on ``Group`` refuses this
     the same way it refuses an administrator, so a test that wants "the role does
     not exist yet" has to reach around it, exactly as a shell or a script could."""
     from django.db import connection

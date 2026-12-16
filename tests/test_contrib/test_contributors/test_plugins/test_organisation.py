@@ -35,7 +35,7 @@ def _tabs(page, contributor):
 
 @pytest.mark.django_db
 class TestOrganizationMembers:
-    # User Story 4, scenario 1
+    # FS-005 US-5 scenario 7
     def test_the_current_verified_members_are_listed_owner_first_then_administrators(
         self, get_page
     ):
@@ -56,7 +56,7 @@ class TestOrganizationMembers:
             member_b,
         ]
 
-    # User Story 4, scenario 2
+    # FS-005 US-5 scenario 7
     def test_pending_and_former_members_are_listed_for_no_viewer(self, get_page):
         organization = OrganizationFactory()
         pending = _join(organization, "Pending", Affiliation.MembershipType.PENDING)
@@ -69,7 +69,7 @@ class TestOrganizationMembers:
             assert pending not in listed
             assert former not in listed
 
-    # User Story 4, scenario 4
+    # FS-005 US-5 scenario 7
     def test_the_tab_comes_right_after_the_overview(self, get_page):
         organization = OrganizationFactory()
 
@@ -78,7 +78,7 @@ class TestOrganizationMembers:
         tabs = _tabs(page, organization)
         assert tabs[:2] == [organization.get_absolute_url(), _members_url(organization)]
 
-    # User Story 4, scenario 5
+    # FS-004 US-5 scenario 8 and FS-005 US-5 scenario 7
     def test_a_person_has_no_members_tab(self, get_page):
         person = PersonFactory(is_active=True, is_claimed=True, password="x")
 
@@ -86,7 +86,7 @@ class TestOrganizationMembers:
 
         assert _members_url(person) not in _tabs(page, person)
 
-    # User Story 4, scenario 6
+    # FS-004 US-5 scenario 8 and FS-005 US-5 scenario 7
     def test_a_persons_members_address_is_not_found(self, get_page):
         person = PersonFactory(is_active=True, is_claimed=True, password="x")
 
@@ -94,7 +94,7 @@ class TestOrganizationMembers:
 
         assert response.status_code == 404
 
-    # User Story 4, scenario 7
+    # FS-005 US-5 scenario 7
     def test_an_organization_without_members_gets_the_tab_saying_it_has_none(
         self, get_page
     ):
@@ -109,7 +109,7 @@ class TestOrganizationMembers:
         assert list(tab.context["object_list"]) == []
         assert tab.context["empty_state"]["heading"]
 
-    # User Story 4, scenario 8
+    # FS-005 US-5 scenario 3
     def test_the_overviews_count_of_members_not_shown_links_to_the_tab(
         self, get_page, monkeypatch
     ):
@@ -127,7 +127,7 @@ class TestOrganizationMembers:
         value = figure.find_parent(class_="stat").select_one(".stat-value")
         assert int(value.get_text(strip=True)) == tab.context["paginator"].count
 
-    # SC-005
+    # FS-005: the Members tab runs a fixed number of queries
     def test_the_number_of_queries_does_not_grow_with_the_members(self, client):
         def queries_for(count):
             organization = OrganizationFactory()
