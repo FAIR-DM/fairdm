@@ -1,4 +1,4 @@
-"""Tests for FairDM API pagination (Feature 011 â€” US1)."""
+"""Tests for FairDM API pagination (FS-020 US-3 scenario 1 and US-14 scenario 3)."""
 
 import pytest
 from django.urls import reverse

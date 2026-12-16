@@ -468,7 +468,7 @@ class TestMoveKeepsManager:
 
 @pytest.mark.django_db
 class TestDatasetSpatialCoverage:
-    """AS 2.9 to 2.10 and FR-023: the box holds what the viewer may open, measurements included."""
+    """FS-017 US-4 scenarios 1, 2 and 5: the box holds what the viewer may open, measurements included."""
 
     @pytest.fixture
     def dataset(self):

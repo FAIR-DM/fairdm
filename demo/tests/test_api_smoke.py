@@ -1,4 +1,4 @@
-"""FairDM Demo App — API Smoke Tests (Feature 011 T048)."""
+"""FairDM Demo App — API Smoke Tests (FS-020 US-1 and US-10)."""
 
 import pytest
 from django.urls import reverse

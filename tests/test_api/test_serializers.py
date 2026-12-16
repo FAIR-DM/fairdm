@@ -1,4 +1,4 @@
-"""Tests for FairDM API serializer generation (Feature 011 â€” US6)."""
+"""Tests for FairDM API serializer generation (FS-020 US-10)."""
 
 import pytest
 from rest_framework import serializers

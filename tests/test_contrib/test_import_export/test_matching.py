@@ -177,7 +177,7 @@ class TestHeadingMatcher:
 
     @pytest.mark.django_db
     class TestNeedsMatching:
-        """When the person must look at the matching (FR-009)."""
+        """When the person must look at the matching (FS-018 US-8 scenario 1)."""
 
         @pytest.fixture
         def whole(self, rock_matcher):

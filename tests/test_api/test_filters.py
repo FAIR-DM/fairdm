@@ -1,4 +1,4 @@
-"""Visibility filter tests for FairDM API (Feature 011 â€” US4)."""
+"""Visibility filter tests for FairDM API (FS-020 US-3 to US-7)."""
 
 import pytest
 from django.urls import reverse

@@ -208,7 +208,7 @@ class TestOverviewFollowsItsOwnDataset:
 
 @pytest.mark.django_db
 class TestOverviewSample:
-    """FR-020 and US-4 scenarios 5 and 6."""
+    """FS-014 US-6 scenarios 6 and 7 and FS-017 US-7 scenarios 2 to 4."""
 
     @pytest.fixture
     def hidden_sample(self, released):
@@ -462,7 +462,7 @@ class TestOverviewProcedure:
 
 @pytest.mark.django_db
 class TestOverviewCitation:
-    """FR-044: the page suggests citing the dataset where the measurement has no DOI."""
+    """FS-014 US-6 scenario 10 and FS-019 US-2 scenario 2: the page suggests citing the dataset where the measurement has no DOI."""
 
     def test_a_measurement_with_no_doi_points_the_citation_at_its_dataset(self, xrf):
         citation = _context(xrf)["citation"]
@@ -544,7 +544,7 @@ class TestOverviewUnnamedMeasurement:
 
 @pytest.mark.django_db
 class TestOverviewLocation:
-    """US-3 scenarios 2 to 4, FR-013, FR-014 and FR-025."""
+    """FS-017 US-7 scenarios 2 to 4 and FS-014 US-6 scenarios 6 and 7."""
 
     def _measurement(self, released, *, own=None, sample_location=None, hidden=False):
         sample = RockSampleFactory(

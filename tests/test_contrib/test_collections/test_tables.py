@@ -203,7 +203,7 @@ class TestOrdering:
 # The suite ignores warnings it does not name, so a dotted accessor would go unseen.
 @pytest.mark.filterwarnings("error:Use '__' to separate path components")
 class TestLocationColumns:
-    """AS 2.12 to 2.14 and FR-027: latitude and longitude read the record's location."""
+    """FS-017 US-6 scenario 10 and US-7 scenario 5: latitude and longitude read the record's location."""
 
     @pytest.fixture
     def released(self):

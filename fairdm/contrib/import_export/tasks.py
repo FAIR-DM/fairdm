@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 # A file of 50,000 rows of the widest demo type took 11 minutes to check and 13 to
 # import, so each task may run for 40 minutes before it is asked to stop and five more
-# before it is killed. See specs/041-records-import/research.md.
+# before it is killed. See specs/018-spreadsheet-import-and-export/research.md.
 CHECK_LIMITS = {"soft_time_limit": 2400, "time_limit": 2700}
 IMPORT_LIMITS = {"soft_time_limit": 2400, "time_limit": 2700}
 UNDO_LIMITS = {"soft_time_limit": 2400, "time_limit": 2700}

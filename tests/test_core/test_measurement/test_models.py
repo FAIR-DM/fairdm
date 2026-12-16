@@ -280,7 +280,7 @@ class TestMoveKeepsManager:
 
 @pytest.mark.django_db
 class TestMeasurementEffectiveLocation:
-    """FR-013 and FR-014: own location first, the sample's only for a viewer who may open it."""
+    """FS-017 US-3 scenarios 1 to 3: own location first, the sample's only for a viewer who may open it."""
 
     @pytest.fixture
     def released(self):

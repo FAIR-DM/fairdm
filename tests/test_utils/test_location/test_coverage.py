@@ -22,7 +22,7 @@ def dataset(db):
 
 @pytest.mark.django_db
 class TestSpatialCoverage:
-    """FR-021 and FR-022: the smallest box holding every location, narrower across the 180th meridian."""
+    """FS-017 US-4 scenarios 1 to 3: the smallest box holding every location, narrower across the 180th meridian."""
 
     def test_the_box_holds_every_location(self, dataset):
         RockSampleFactory(dataset=dataset, location=at(12.5, 41.9))

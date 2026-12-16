@@ -292,7 +292,7 @@ class TestBuildMetadataDates:
 
 
 class TestBuildMetadataGeoLocation:
-    """FS-030 US7 (#511): the geoLocationBox holds the dataset's public locations."""
+    """FS-019 US-5 and FS-017 US-4 (#511): the geoLocationBox holds the dataset's public locations."""
 
     def test_the_box_holds_every_location_in_the_dataset(self, dataset):
         sample = RockSampleFactory(dataset=dataset, location=at(10.0, 10.0))

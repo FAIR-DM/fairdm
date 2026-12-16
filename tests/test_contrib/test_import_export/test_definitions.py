@@ -14,7 +14,7 @@ from fairdm.registry import registry
 
 
 class TestLookup:
-    """FR-011 and FR-012: one definition per registered type."""
+    """FS-018 US-3 scenarios 1 and 2: one definition per registered type."""
 
     def test_one_definition_per_registered_type(self):
         names = [definition.name for definition in import_definitions.all()]
@@ -69,7 +69,7 @@ class TestLookup:
 
 
 class TestRegister:
-    """FR-013: a project adds its own definition."""
+    """FS-018 US-3 scenario 3: a project adds its own definition."""
 
     def test_added_definition_is_found_and_listed(self, added_definitions):
         own = ImportDefinition(name="rocks-by-hand", model=RockSample, formats=("csv",))
@@ -110,7 +110,7 @@ class TestRegister:
 
 
 class TestImportDefinitions:
-    """FR-013: the definitions are one object a portal can subclass."""
+    """FS-018 US-3 scenario 3: the definitions are one object a portal can subclass."""
 
     def test_a_collection_keeps_what_it_adds_to_itself(self):
         own = ImportDefinition(name="rocks-by-hand", model=RockSample, formats=("csv",))
