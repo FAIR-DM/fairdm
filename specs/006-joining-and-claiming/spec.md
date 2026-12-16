@@ -161,6 +161,7 @@ A community manager who finds that two people in the portal are the same person 
 2. **Given** one person selected and "Merge selected Person into another", **When** the community manager chooses the person to keep and confirms, **Then** the kept person gains the other's credits, identifiers, affiliations, email addresses, social accounts and stored permissions on anything but projects, datasets, samples and measurements, is claimed, and the other is deleted with its sessions ended.
 3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels.
 4. **Given** any failure part-way, **When** the merge stops, **Then** nothing is merged. A person whose name is withheld cannot be merged.
+5. **Given** a Portal Administrator, a superuser or a staff member who does not hold the Community Manager role, **When** they open the people list or the merge page, **Then** neither the merge nor the invitation action is offered and the merge page refuses them.
 
 ### US-12 — A community manager decides a profile claimed by name only — **delivered**
 
@@ -208,7 +209,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 - Sign-up is open when the `allow_signup` switch (django-waffle) is on and either `FAIRDM_INVITATION_ONLY_SIGNUP` is `False` or the session holds the `account_verified_email` an invitation set. ORCID sign-up also needs the switch.
 - "Requests to review" (`onboarding:review-requests`, `/review/requests/`) is open only to an active holder of the Community Manager role (`PortalRoles.is_held_by`, FS-003). A superuser in no group and the other roles are refused, and the menu entry is drawn only for the role. A visitor is sent to sign in.
 - "Manage an organisation" (`onboarding:organization-manage`) is open to any signed-in person.
-- The administration's invitation and merge actions need `contributors.change_person`.
+- The administration's invitation and merge actions, and the merge page, are open only to an active holder of the Community Manager role (FS-003). Holding `contributors.change_person` is not enough: a Portal Administrator, a superuser or a staff member without the role is refused. A Portal Administrator who needs them is given the Community Manager role as well.
 - A second decision on an item already decided changes nothing and says so.
 
 ### Claiming
@@ -252,7 +253,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Taking control follows the evidence**: an email at an unmanaged organisation's domain makes the person its owner; otherwise its managers or, when it has none, a community manager decide.
 - **A confirmed email is one allauth has verified**, the same reading everywhere evidence is weighed.
 - **Withholding moves the details out of the profile** so that every reader is covered at once, keeps every credit, and keeps the details so the decision can be undone (docs/adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md).
-- **Claims and merges belong to a named role, not to superusers** (docs/adr/0021-claims-and-merges-belong-to-a-named-role.md). **A person with no name is held at the name step** (docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md), and **the steps are a tuple** (docs/adr/0050-the-steps-of-setting-up-are-a-tuple.md).
+- **Claims and merges belong to a named role, not to superusers** (docs/adr/0021-claims-and-merges-belong-to-a-named-role.md). **Only the Community Manager merges people and sends invitations** (ruled 2026-12-16, FS-003); the code still checks `contributors.change_person` (https://github.com/FAIR-DM/fairdm/issues/878). **A person with no name is held at the name step** (docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md), and **the steps are a tuple** (docs/adr/0050-the-steps-of-setting-up-are-a-tuple.md).
 
 ## Out of scope
 

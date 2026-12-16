@@ -832,8 +832,12 @@ Five flags on changed tests, all additive: new test classes, plus two existing a
   `contributors.change_person`, and the Portal Administrator holds that permission so that it can
   edit a person's roles (D15). The merge and invitation actions and the merge view are therefore
   open to both roles, which `docs/administrators/reference/portal-roles.md` states. D13 says no
-  role but the Community Manager holds them, and D21's "Revisit if" names exactly this case. No
-  later decision settles which is intended, and FS-003 states neither.
+  role but the Community Manager holds them, and D21's "Revisit if" names exactly this case.
+  **Ruled by the maintainer on 2026-12-16: only the Community Manager may merge people and send
+  invitations.** A Portal Administrator who needs to do this is given the Community Manager role as
+  well, since a person can hold several roles. FS-003 and FS-006 state the ruling. The code
+  still lets anyone holding `contributors.change_person` do both, superusers and staff included;
+  the fix, which also corrects the administrator documentation, is https://github.com/FAIR-DM/fairdm/issues/878.
 - **Profile claim links are now invitations** (research R12, D13, D21). `claim_link_view` no
   longer exists; the Person administration offers `send_invitation_action` beside
   `merge_person_action`, under the same `contributors.change_person` question. Changed in #813
