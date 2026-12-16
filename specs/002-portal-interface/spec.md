@@ -6,7 +6,9 @@ Every page a FairDM portal serves sits inside one application shell, built on dj
 
 ## User stories
 
-### US-1 — A developer starts a portal with a complete interface
+### US-1 — A developer starts a portal with a complete interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer calls `fairdm.setup()` in the settings and uses `fairdm.conf.urls`. Every page, including an addon's and a plugin's, renders inside the shell with the portal's navigation, stylesheets and scripts, before the developer writes a template.
 
@@ -15,7 +17,9 @@ The developer calls `fairdm.setup()` in the settings and uses `fairdm.conf.urls`
 3. **Given** a portal that ships its own template at a path FairDM ships, **When** the page renders, **Then** the portal's template is used, because a portal's apps come before FairDM's.
 4. **Given** an error page, **When** it renders, **Then** it carries FairDM's stylesheets and theme. **Given** `DEBUG = True`, **Then** `/400/`, `/403/`, `/404/` and `/500/` show each error page.
 
-### US-2 — A developer changes the portal's look
+### US-2 — A developer changes the portal's look — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** `MVP_CONFIG["theme"]` set after `fairdm.setup()`, **When** a page renders, **Then** it uses the named default theme, and the theme button switches to the named dark theme. **Given** `choices`, **Then** the button offers those themes.
 2. **Given** a theme name that matches nothing, **When** a page renders, **Then** it falls back to the default theme without an error.
@@ -23,24 +27,32 @@ The developer calls `fairdm.setup()` in the settings and uses `fairdm.conf.urls`
 4. **Given** the portal's own `brand/logo.svg`, `brand/logo_dark.svg`, `brand/icon.svg`, `brand/icon_dark.svg` and `brand/favicon.svg` in its static files, **When** a page renders, **Then** they replace FairDM's.
 5. **Given** `manage.py mvp_pwa_icons` run after replacing the icon, **When** a visitor installs the portal as an app, **Then** it carries the new icons. **Given** `MVP_CONFIG["pwa"] = False`, **Then** the "Install the app" entry and its heading are gone.
 
-### US-3 — A developer changes the entrance pages
+### US-3 — A developer changes the entrance pages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a portal that ships `cotton/entrance/aside.html`, **When** the sign-in page renders wider than the `lg` breakpoint, **Then** the pane shows the portal's template, which receives `name`, `description`, `authority` and `authority_url`.
 2. **Given** a portal that ships `mvp_accounts/entrance/base.html`, **When** any entrance page renders, **Then** the portal's layout is used.
 3. **Given** a window narrower than the `lg` breakpoint, **When** an entrance page renders, **Then** the pane is left out and the form has the page.
 
-### US-4 — A developer links to a legal document
+### US-4 — A developer links to a legal document — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a published document with the slug `terms-of-use`, **When** a template reverses `mvp_compliance:document` with that slug, **Then** the link opens `/legal/terms-of-use/` showing the version in force.
 2. **Given** a slug that names no document, or a document with nothing published, **When** its link is opened, **Then** the answer is "not found", to a visitor and a signed-in person alike.
 3. **Given** a portal with no published document, **When** any page renders, **Then** FairDM draws no link to a legal document and nobody is asked to agree to anything.
 
-### US-5 — A developer offers the portal in the languages its community uses
+### US-5 — A developer offers the portal in the languages its community uses — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** `LANGUAGES` narrowed in the portal's settings, **When** `PARLER_LANGUAGES` or `PARLER_DEFAULT_LANGUAGE_CODE` names a code outside it (or without a base code in it), **Then** the portal stops with `fairdm.E400`, naming both settings.
 2. **Given** message catalogues in the portal's `project/locale/`, **When** a page renders in that language, **Then** the portal's and FairDM's own text is translated.
 
-### US-6 — A developer adds a picker to a form or filter
+### US-6 — A developer adds a picker to a form or filter — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts it on a form, or wraps it in a filter from `fairdm.contrib.autocomplete.filters`. They write no view, address or script.
 
@@ -53,13 +65,17 @@ The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts
 7. **Given** a registered type whose generated form or filter has a relation to a project, dataset, sample or measurement, **When** it renders, **Then** it uses the matching picker with no configuration.
 8. **Given** `depends_on`, `prefer`, `type` or `scope` a field cannot take, **When** the field is created, **Then** it raises `ValueError`.
 
-### US-7 — A developer stores a partial date or Markdown text
+### US-7 — A developer stores a partial date or Markdown text — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a model field `fairdm.db.fields.PartialDateField`, **When** a form is generated for the model, **Then** it draws FairDM's partial date form field, with the model field's label and help text, required unless the model field is blank.
 2. **Given** a text field holding Markdown, **When** a template prints it through `{{ value|safe_markdown }}`, **Then** the page shows the rendered, cleaned HTML, and the template needs no `|safe`.
 3. **Given** a Markdown extension added to `FAIRDM_MARKDOWN_EXTENSIONS`, **When** text is rendered, **Then** the extension applies, and any tag or attribute it emits outside the cleaner's rules is removed.
 
-### US-8 — A visitor finds their way around the portal
+### US-8 — A visitor finds their way around the portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a visitor on a wide screen, **When** a page renders, **Then** the sidebar lists Home, Projects, Datasets, Samples and Measurements (each only when a type of that kind is registered), Literature, and the Community, Documentation and Resources headings.
 2. **Given** a visitor who is not signed in, **When** the sidebar renders, **Then** "Manage an organisation" and "Requests to review" are not listed, and the footer offers a log-in button.
@@ -67,7 +83,9 @@ The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts
 4. **Given** a narrow screen, **When** a page renders, **Then** a dock shows Home, Projects, Datasets, Profile (Log in for a visitor, returning to the page) and Menu, which opens the sidebar. The item for the section the page is in is marked current.
 5. **Given** a signed-in person, **When** they open the account menu in the sidebar footer, **Then** it has the Account Center, their profile, and Log out.
 
-### US-9 — A Portal Administrator sets the portal's identity and authority
+### US-9 — A Portal Administrator sets the portal's identity and authority — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a Portal Administrator in the administration interface, **When** they save the portal identity's name, short name, description, keywords, logos and icons, **Then** they are stored on the one portal identity, which cannot be added to or deleted.
 2. **Given** a saved portal name, **When** the entrance pages, the home page or the administration interface render, **Then** they show it. **Given** none, **Then** the entrance pages and home page show `SITE_NAME`, and the administration interface keeps its own header and title.
@@ -75,18 +93,24 @@ The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts
 4. **Given** an authority with a name and an address, **When** the entrance pane renders, **Then** it says "Run by" the authority, linked to its address. **Given** an authority with no name, **Then** the line is left out.
 5. **Given** a portal with several languages in `PARLER_LANGUAGES`, **When** the name, short name or description is saved in each, **Then** each language shows its own, falling back to English.
 
-### US-10 — A visitor reads a legal document
+### US-10 — A visitor reads a legal document — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a published document, **When** a visitor opens `/legal/<slug>/`, **Then** they read the version in force. **Given** `?version=<number>`, **Then** they read that published version.
 2. **Given** a signed-in person, **When** they open the Agreements entry of the Account Center, **Then** they see the versions they have accepted.
 
-### US-11 — A visitor chooses a theme and a language
+### US-11 — A visitor chooses a theme and a language — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** any page, **When** the visitor presses the theme button, **Then** the theme steps through light, dark and automatic, and the choice is remembered in their browser.
 2. **Given** a portal offering several languages, **When** the visitor chooses one in the language dialog, **Then** the following pages use it. **Given** a signed-in person, **Then** the choice is also stored as their language preference.
 3. **Given** a date shown as precisely as it was recorded, **When** the page is in another language, **Then** the date follows that language's formats.
 
-### US-12 — A researcher chooses where a new record goes
+### US-12 — A researcher chooses where a new record goes — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a researcher who can edit a private dataset, **When** they search the sample form's dataset field for part of its name, **Then** it is offered. A public dataset they cannot edit, and a private dataset they cannot see, are not.
 2. **Given** offered datasets, **When** the results are shown, **Then** each gives its project and whether it is private.
@@ -94,13 +118,17 @@ The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts
 4. **Given** a researcher who can edit a private project, **When** they search the dataset form's project field, **Then** it is offered, and projects they cannot edit are not.
 5. **Given** more matches than a page holds, **When** the researcher asks for more, **Then** the next page is offered.
 
-### US-13 — A researcher chooses the sample a measurement was made on
+### US-13 — A researcher chooses the sample a measurement was made on — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a dataset chosen on the measurement form, **When** the researcher searches the sample field, **Then** that dataset's samples come first in a group of their own, followed by other samples they may see.
 2. **Given** a sample's local ID or an identifier it carries typed exactly, **When** results are shown, **Then** that sample is first. Each result gives its type, local ID and dataset.
 3. **Given** a visible sample from another dataset, **When** it is chosen and saved, **Then** the measurement names it. **Given** a sample the researcher may not see submitted anyway, **Then** the form is refused.
 
-### US-14 — A researcher chooses a person or an organisation
+### US-14 — A researcher chooses a person or an organisation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** organisations, **When** a researcher searches by part of a name or an alternative name, **Then** the matches are offered. **Given** a ROR identifier typed exactly, **Then** that organisation is first.
 2. **Given** a researcher with a current, verified affiliation, **When** a search matches that organisation, **Then** it is in "Your organizations", ahead of the rest. Each organisation shows its city and country.
@@ -108,23 +136,31 @@ The developer imports a field from `fairdm.contrib.autocomplete.fields` and puts
 4. **Given** a person, **When** someone types that person's email address, **Then** the person is not offered, and no result shows an email address.
 5. **Given** a person nobody has claimed, **When** they are offered, **Then** the result marks them as unclaimed. Each person shows their picture, primary affiliation and ORCID iD.
 
-### US-15 — A researcher links a dataset to its data publication
+### US-15 — A researcher links a dataset to its data publication — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** publications in the portal's literature, **When** the researcher types part of a title or an author's name, **Then** the matches are offered, each with its authors and year.
 2. **Given** a DOI typed exactly, with or without a `doi:` or `https://doi.org/` prefix, **When** results are shown, **Then** that publication is first.
 3. **Given** a publication chosen, **When** the form is saved, **Then** the dataset links to it.
 
-### US-16 — A researcher tags a record
+### US-16 — A researcher tags a record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a tag in use on a record the researcher may view, **When** they type part of it, **Then** it is offered. A tag in use on no record they may view is not.
 2. **Given** a tag nobody has used, **When** they type it and confirm, **Then** it is added when the form is saved. Reopening the form shows the record's tags chosen.
 
-### US-17 — A researcher records a date as precisely as they know it
+### US-17 — A researcher records a date as precisely as they know it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a partial date field, **When** the researcher types `2019`, `2019-05` or `2019-05-14`, **Then** it is stored with year, month or day precision, and stray hyphens are dropped.
 2. **Given** a stored partial date, **When** a page shows it, **Then** it shows the year alone, the month and year, or the full date, in the active language's formats.
 
-### US-18 — A researcher writes a description in Markdown
+### US-18 — A researcher writes a description in Markdown — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 1. **Given** a description, profile or note written in Markdown, **When** its page renders, **Then** it is shown formatted.
 2. **Given** Markdown holding a script tag, an event-handler attribute or a `javascript:` link, **When** it renders, **Then** those are removed, and the stored text is unchanged.

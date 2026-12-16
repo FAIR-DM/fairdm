@@ -6,7 +6,9 @@ An organisation is the contributor that stands for an institution, such as a uni
 
 ## User stories
 
-### US-1 — A developer relies on organisations and affiliations
+### US-1 — A developer relies on organisations and affiliations — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer reads organisations, their hierarchy and their members through the models and querysets of `fairdm.contrib.contributors`, and asks an organisation who manages it, who may edit it and what its email domains are, without writing those rules again.
 
@@ -21,7 +23,9 @@ The developer reads organisations, their hierarchy and their members through the
 7. **Given** an owner and another current, verified member who has joined the portal with an active account, **When** `transfer_ownership()` is called, **Then** the member becomes the owner and the former owner an administrator, in one transaction. **Given** a pending, ended, unclaimed or deactivated member, **Then** it is refused and nothing changes.
 8. **Given** an organisation with a ROR ID, **When** `domains()` is asked, **Then** it answers ROR's domains for it. **Given** one with no ROR ID that is part of another, **Then** it answers its parent's.
 
-### US-2 — A developer's portal keeps its organisations up to date from ROR
+### US-2 — A developer's portal keeps its organisations up to date from ROR — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 An organisation with a ROR ID fetches its record from ROR when the identifier is saved or changed, and again every week, and records whether the last fetch worked.
 
@@ -32,7 +36,9 @@ An organisation with a ROR ID fetches its record from ROR when the identifier is
 3. **Given** a fetch that works, **When** it is stored, **Then** the record is kept as the organisation's synced data, `last_synced` is that date and `sync_status` is `succeeded`, and the organisation's place and, when blank, its name are taken from the record.
 4. **Given** ROR answers 429 with a wait, a server error or a timeout, **When** the fetch fails, **Then** it is retried after the wait or with a growing delay, at most three times, and `sync_status` is `failed` with `sync_error` saying why.
 
-### US-3 — A developer adds a ROR lookup to a form
+### US-3 — A developer adds a ROR lookup to a form — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer puts `RorChoiceField` on a form of their own, and a person searches ROR by name and chooses one entry.
 
@@ -43,7 +49,9 @@ The developer puts `RorChoiceField` on a form of their own, and a person searche
 3. **Given** ROR does not answer, **When** the person searches, **Then** the address answers 503, the field shows its standard failure message, and the form can still be saved.
 4. **Given** one caller sending searches faster than anyone types, **When** they pass the limit, **Then** their searches are refused before ROR is asked.
 
-### US-4 — A portal administrator maintains organisations in the administration interface
+### US-4 — A portal administrator maintains organisations in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -52,7 +60,9 @@ The developer puts `RorChoiceField` on a form of their own, and a person searche
 3. **Given** one organisation selected and a new owner chosen in the action bar, **When** **Transfer Ownership** is run by someone with `manage_organization` on it, **Then** the transfer happens. **Given** someone without it, **Then** it is refused.
 4. **Given** an organisation that has synced data from ROR, **When** it is opened, **Then** the fields that came from ROR are read-only there.
 
-### US-5 — A user reads an organisation's page and its members
+### US-5 — A user reads an organisation's page and its members — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A visitor opens an organisation named as a project's owner or as someone's affiliation, and learns what it is, where it sits, who belongs to it and what research it is behind.
 
@@ -67,7 +77,9 @@ A visitor opens an organisation named as a project's owner or as someone's affil
 7. **Given** any organisation, **When** its Members tab is opened, by anyone the page opens for, **Then** it lists the same members in the same order on the People page's cards, comes right after the overview, and says nobody is listed when there is nobody. **Given** a person's page, **Then** it has no Members tab and the address answers "not found".
 8. **Given** a signed-in person who is not a member, **When** they open the page, **Then** asking to join is shown as not available yet.
 
-### US-6 — A user who manages an organisation edits its details
+### US-6 — A user who manages an organisation edits its details — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The owner or an administrator sees what the organisation's record still lacks, and changes its logo, name, other names, type, parent, place, description, website and other links.
 
@@ -81,7 +93,9 @@ The owner or an administrator sees what the organisation's record still lacks, a
 6. **Given** an ordinary member, a person with no affiliation, a Data Curator, a superuser, or an administrator whose affiliation has ended or whose account is inactive, **When** they request the editing page, **Then** no edit action is offered and the request is refused, on opening and on saving.
 7. **Given** the editing page, **When** it is shown, **Then** it offers no way to change the ROR ID, the members or the owner.
 
-### US-7 — A community manager edits any organisation
+### US-7 — A community manager edits any organisation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -89,7 +103,9 @@ The owner or an administrator sees what the organisation's record still lacks, a
 2. **Given** a Community Manager who saves an organisation they have no affiliation to, **When** the page is opened, **Then** it shows the new values, nothing marks the edit as theirs, and its owner, administrators and members are unchanged.
 3. **Given** an organisation with no owner and no administrators, **When** anyone who is not a Community Manager requests its editing page, **Then** they are refused.
 
-### US-8 — A user says where they work
+### US-8 — A user says where they work — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A signed-in person, while setting up their profile (FS-006, where saying they work at no organisation also answers the step) or afterwards from their editing page, finds the organisation they work at in their ORCID record, the portal or ROR, or types its name, and adds it with a department, Since and Until, and whether it is their primary affiliation.
 
@@ -105,7 +121,9 @@ A signed-in person, while setting up their profile (FS-006, where saying they wo
 8. **Given** ROR cannot be reached, **When** they search, **Then** the portal's organisations and adding by name are still offered, and picking one only ROR held asks them to try again.
 9. **Given** a person who has finished setting up, **When** they open their editing page, **Then** it says where their organisations are managed and leads to Where you work, which works as it does while setting up and returns them to the editing page.
 
-### US-9 — A user keeps their affiliations up to date
+### US-9 — A user keeps their affiliations up to date — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -116,7 +134,9 @@ A signed-in person, while setting up their profile (FS-006, where saying they wo
 5. **Given** an owner affiliation, **When** they try to end or remove it, **Then** it is refused and they are told to hand the organisation on first.
 6. **Given** an action naming another person's affiliation, **When** it is sent, **Then** nothing changes.
 
-### US-10 — A user asks to manage an organisation's page
+### US-10 — A user asks to manage an organisation's page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A signed-in person opens Manage an organisation from the Community menu, finds their institute with the organisation picker, and asks to manage it, giving their position and a note.
 
@@ -129,7 +149,9 @@ A signed-in person opens Manage an organisation from the Community menu, finds t
 5. **Given** a request already waiting, **When** the person opens the organisation again, **Then** they are told when they asked and who it is with, and cannot send a second. **Given** they already manage it, **Then** they are told so and led to its people.
 6. **Given** a person who manages organisations or has asked, **When** they open the page, **Then** it lists each organisation they manage with their standing and what waits for them, and each request with its status and who it is with or when it was decided.
 
-### US-11 — A user who manages an organisation looks after its people
+### US-11 — A user who manages an organisation looks after its people — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -141,7 +163,9 @@ A signed-in person opens Manage an organisation from the Community menu, finds t
 6. **Given** the owner and another manager, **When** the owner hands ownership on, **Then** the other becomes owner and the former owner an administrator, in one step.
 7. **Given** a Community Manager, **When** they open any people page, **Then** they can do what a manager does except hand ownership on. **Given** anyone else, **Then** they are refused.
 
-### US-12 — A user adds an organisation that ROR does not list
+### US-12 — A user adds an organisation that ROR does not list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 

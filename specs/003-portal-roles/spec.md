@@ -8,7 +8,9 @@ A portal role is portal-wide. It is not a contribution role, which records credi
 
 ## User stories
 
-### US-1 — A developer brings up a portal with the four roles already installed
+### US-1 — A developer brings up a portal with the four roles already installed — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer installs FairDM and runs `migrate`. The four roles are there, each with the rights its job needs. Nobody invents a role or ticks boxes to get to a working start. A portal that predates the roles gains them on its next `migrate`, and the people already in its old groups keep their rights.
 
@@ -20,7 +22,9 @@ The developer installs FairDM and runs `migrate`. The four roles are there, each
 4. **Given** a shipped role whose permissions were edited in the administration interface, **When** `migrate` runs, **Then** its permissions are set back to exactly the declared list, and its members are unchanged.
 5. **Given** a portal that registers a new sample or measurement type, **When** `migrate` runs, **Then** the Data Curator holds that type's view, add, change and delete permissions.
 
-### US-2 — A Portal Administrator gives people portal roles
+### US-2 — A Portal Administrator gives people portal roles — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The Portal Administrator opens a person in the administration interface and adds them to, or removes them from, any role in the **Groups** field. They also change the portal's identity and its governing authority. They cannot change what any role may do.
 
@@ -34,7 +38,9 @@ The Portal Administrator opens a person in the administration interface and adds
 6. **Given** a person removed from every role that carries rights, **When** they next make a request, **Then** the administration interface is closed to them, unless they are marked as staff.
 7. **Given** a role holder whose account is deactivated, **When** their rights are assessed, **Then** they hold nothing through the role.
 
-### US-3 — A Data Curator looks after any record in the portal
+### US-3 — A Data Curator looks after any record in the portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The Data Curator helps a research team that has got stuck. They can reach the administration interface, see every project, dataset, sample and measurement in the portal including private ones, and correct any of them, whoever created it.
 
@@ -46,7 +52,9 @@ The Data Curator helps a research team that has got stuck. They can reach the ad
 4. **Given** a Data Curator who corrects a record belonging to somebody else, **When** a reader views the record, **Then** nothing on it marks the change as a curator's.
 5. **Given** a person holding `dataset.change_dataset` granted directly, or through a group the portal made itself, **When** they open a private dataset's pages, **Then** they are refused: only a shipped role's permissions reach every record.
 
-### US-4 — A Community Manager looks after the portal's people
+### US-4 — A Community Manager looks after the portal's people — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The Community Manager looks after accounts, unclaimed and duplicate profiles, organisations and affiliations. They hold nothing over the research records.
 
@@ -57,7 +65,9 @@ The Community Manager looks after accounts, unclaimed and duplicate profiles, or
 3. **Given** a Community Manager, **When** they change a person, **Then** they can deactivate or reactivate the account with **Active**, and they cannot see or set `is_superuser`, `is_staff`, `password` or the person's groups.
 4. **Given** a Community Manager, **When** they try to change a project, dataset, sample or measurement, or to delete a person, **Then** they are refused.
 
-### US-5 — A developer cannot lose a shipped role by accident
+### US-5 — A developer cannot lose a shipped role by accident — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer, signed in as a superuser and tidying up the administration interface, tries to delete or rename a role. The portal refuses and says why. If a role goes missing some other way, a production portal does not start with a gap in the set, and the failure names what is missing.
 
@@ -70,7 +80,9 @@ The developer, signed in as a superuser and tidying up the administration interf
 5. **Given** the same database under `DJANGO_ENV=development`, **When** the portal starts, **Then** it starts, and `manage.py check --deploy` reports `fairdm.E500`.
 6. **Given** a database that has never been migrated, or a production portal upgrading to a version that adds the roles, **When** `migrate` or one of the upgrade commands that run before it is run, **Then** the missing roles never stop it.
 
-### US-6 — A user sees who runs the portal
+### US-6 — A user sees who runs the portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A visitor wants to know who is behind the portal: who is in charge, who looks after the data, who to talk to about an account, and who built it. The Team page names them, grouped by role.
 

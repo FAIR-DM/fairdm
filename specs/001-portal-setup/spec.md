@@ -6,7 +6,9 @@ A portal gets its whole Django configuration from one call, `fairdm.setup()`, ma
 
 ## User stories
 
-### US-1 — A developer gets a complete settings baseline from one call
+### US-1 — A developer gets a complete settings baseline from one call — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer writes a settings module that imports FairDM and calls `fairdm.setup()`. The portal then has a complete, working configuration — database, cache, background tasks, static and media files, authentication, email, logging, security headers and the REST API — without writing or copying any of it.
 
@@ -17,7 +19,9 @@ The developer writes a settings module that imports FairDM and calls `fairdm.set
 3. **Given** a portal that passes `apps=[...]`, **When** Django resolves a template or static file that both the portal and FairDM ship at the same path, **Then** the portal's file is used.
 4. **Given** `stack.env`, `stack.<environment>.env` and an `env_file=` argument, **When** settings resolve, **Then** the files are read in that order, only the explicit `env_file` overwrites a variable already set, and every deployment-varying value can come from the environment.
 
-### US-2 — A developer varies configuration by environment
+### US-2 — A developer varies configuration by environment — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The portal runs the same code in development and in production. The difference is a set of override modules layered over the production baseline and chosen by `DJANGO_ENV`.
 
@@ -30,7 +34,9 @@ The portal runs the same code in development and in production. The difference i
 5. **Given** a portal whose settings module is not in `config/`, **When** it places an override module beside its settings module, **Then** the override is found.
 6. **Given** a portal that wants a staging environment, **When** it ships `staging.py` beside its settings module and sets `DJANGO_ENV=staging`, **Then** its module applies over the production baseline, because FairDM ships no staging module of its own.
 
-### US-3 — A developer's misconfigured production portal refuses to start
+### US-3 — A developer's misconfigured production portal refuses to start — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer deploying to production learns about missing or unsafe configuration when the portal fails to start, in one message naming everything that is wrong, rather than from a quiet fallback or a failure weeks later.
 
@@ -44,7 +50,9 @@ The developer deploying to production learns about missing or unsafe configurati
 6. **Given** a portal that sets no `DJANGO_SECRET_KEY`, **When** it starts on the production baseline, **Then** it refuses, because FairDM's source carries no working secret key, allowed host, site domain or administrative password to fall back on.
 7. **Given** a portal that narrows `LANGUAGES` so that `PARLER_LANGUAGES` names a language it no longer has, **When** the portal starts in any environment, **Then** it stops with FairDM's `fairdm.E400` naming both settings and the remedy, rather than with django-parler's own error.
 
-### US-4 — A developer sees which layer produced a setting
+### US-4 — A developer sees which layer produced a setting — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer debugging unexpected behaviour asks the portal what its configuration resolved to and which layer set each value, rather than reading four files and reasoning about precedence.
 
@@ -56,7 +64,9 @@ The developer debugging unexpected behaviour asks the portal what its configurat
 4. **Given** a layer that changes a list in place, such as `INSTALLED_APPS += [...]`, **When** the developer asks about that setting, **Then** that layer is named as its producer.
 5. **Given** a secret setting, **When** the developer asks about it, **Then** the printed value is cleansed.
 
-### US-5 — A developer overrides any FairDM default without editing FairDM
+### US-5 — A developer overrides any FairDM default without editing FairDM — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The portal changes any setting FairDM owns — branding, feature flags, a third-party package's configuration — by assigning it after the `setup()` call, and upgrading FairDM does not disturb it.
 
@@ -66,7 +76,9 @@ The portal changes any setting FairDM owns — branding, feature flags, a third-
 2. **Given** a setting FairDM composes from several inputs, such as `SPECTACULAR_SETTINGS`, **When** a portal overrides it by name, **Then** it takes effect with no special handling in `setup()`.
 3. **Given** a portal that passes a setting to `setup()` as a keyword argument, **When** the settings module runs, **Then** the call fails, because assignment after the call is the only way to override.
 
-### US-6 — A developer adds an addon whose settings sit at a defined point
+### US-6 — A developer adds an addon whose settings sit at a defined point — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 An addon named in `setup(addons=[...])` contributes its own settings, and the portal can always override what the addon set.
 

@@ -6,7 +6,9 @@ People are credited on a portal's records before most of them have an account, s
 
 ## User stories
 
-### US-1 — A developer decides who may join their portal
+### US-1 — A developer decides who may join their portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 The developer turns self-service sign-up on or off with the `allow_signup` switch, closes it to everyone but invited people with `FAIRDM_INVITATION_ONLY_SIGNUP`, and keeps `ACCOUNT_EMAIL_VERIFICATION = "mandatory"`, which every way of claiming a profile by email relies on.
 
@@ -17,7 +19,9 @@ The developer turns self-service sign-up on or off with the `allow_signup` switc
 3. **Given** `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** an address an unclaimed profile holds is confirmed, **Then** nothing is claimed, no error is shown and sign-up goes on as normal.
 4. **Given** a portal's own code holding a signed claim token, **When** it calls `claim_via_token` for a signed-in person, **Then** the profile the token names is joined to that person, and a token that is tampered with, older than `CLAIM_TOKEN_MAX_AGE` or for a claimed profile is refused with `ClaimingError`.
 
-### US-2 — A user joins a portal
+### US-2 — A user joins a portal — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person signs up with their email address, a password and their name, or with ORCID, enters the code the portal emails them, agrees to any legal document the portal requires, and lands on the first step of setting up their profile.
 
@@ -30,7 +34,9 @@ A person signs up with their email address, a password and their name, or with O
 5. **Given** an ORCID sign-up that gives an address an existing account holds, or that a credited profile holds, **When** the form is sent, **Then** the address is treated as taken and nothing is claimed.
 6. **Given** the portal has published a legal document that must be agreed to, **When** a newly signed-in person opens any page, **Then** they are sent to agree to it first, and the documents themselves and signing out stay open.
 
-### US-3 — A user signs up with the email a profile was credited under
+### US-3 — A user signs up with the email a profile was credited under — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A researcher credited under their email address signs up with that address, and the new account is the credited profile, so their credits are already on it and they never end up with two.
 
@@ -41,7 +47,9 @@ A researcher credited under their email address signs up with that address, and 
 3. **Given** that sign-up gave names that differ from the profile's, **When** the code has not been entered, **Then** the profile's stored names and everything else a visitor sees are unchanged, and only a name the profile lacks is filled from the form.
 4. **Given** the address is held by a profile that is deactivated, claimed, has signed in before or has its name withheld, **When** someone signs up with it, **Then** the address is treated as taken and the profile is left as it was.
 
-### US-4 — A community manager invites a person who was credited before joining
+### US-4 — A community manager invites a person who was credited before joining — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A community manager selects credited people in the administration and sends each an invitation, so a person who has never heard of the portal learns what they are credited on.
 
@@ -51,7 +59,9 @@ A community manager selects credited people in the administration and sends each
 2. **Given** a selected profile that is claimed, deactivated or has no email address, **When** the action runs, **Then** no invitation is made for it and the manager is told why.
 3. **Given** the same profile invited twice, **When** either link is opened, **Then** each works until the profile is claimed or the invitation closes.
 
-### US-5 — A user answers an invitation to a credited profile
+### US-5 — A user answers an invitation to a credited profile — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person opens the invitation's link and decides what happens to their name: they set up an account on the profile, say it is not them, or ask not to be listed.
 
@@ -63,7 +73,9 @@ A person opens the invitation's link and decides what happens to their name: the
 4. **Given** "This isn't me", or "Don't list me" with a reason (they didn't take part, they took part but don't want their name shown, or something else) and an optional note, **When** the person sends it, **Then** the answer is recorded for a community manager and the person is thanked. **Given** "Don't list me" without a reason, **Then** the form is shown again.
 5. **Given** an invitation that was set up as an account or reviewed by a community manager, whose profile is claimed, deactivated or has signed in, or that is older than `CLAIM_TOKEN_MAX_AGE`, **When** anyone opens it, **Then** a closed page shows no profile, credits or address and records nothing. An answer of "This isn't me" or "Don't list me" can be changed until a community manager has dealt with it.
 
-### US-6 — A user sets up their profile in steps
+### US-6 — A user sets up their profile in steps — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person who has just joined goes through the steps in a frame of their own: their name in parts, where they work, their identifiers, "Is this you?", a profile image, biography and links, and confirm. Only the name is required to finish, and they can leave to finish later once they have one.
 
@@ -80,7 +92,9 @@ A person who has just joined goes through the steps in a frame of their own: the
 9. **Given** the confirm step, **When** the person confirms, **Then** setting up is recorded as finished, who can see the profile is unchanged, and they go to the dashboard. A step opened by its address afterwards offers a way back to the portal instead of "Finish later".
 10. **Given** any step, **When** it is used with the keyboard alone and a screen reader, **Then** every field, the run of steps and every action is reached and announced with its label, and an error is announced with its field.
 
-### US-7 — A user says where they work while setting up
+### US-7 — A user says where they work while setting up — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person adds the organisations they work at from the step, or says they work at none, and can come back to the step after setting up.
 
@@ -91,7 +105,9 @@ A person adds the organisations they work at from the step, or says they work at
 3. **Given** a person with no organisation, **When** they say they work at no organisation, **Then** the step is answered. **When** they continue with no organisation and without saying so, **Then** they are refused with a message. Adding an organisation later clears the answer.
 4. **Given** a person who has finished setting up, **When** they open their profile's editing page, **Then** it says where their organisations are managed and leads to the step, and saving the step returns them to the editing page.
 
-### US-8 — A user gives their identifiers while setting up
+### US-8 — A user gives their identifiers while setting up — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person links their ORCID iD and adds a ResearcherID or ISNI from the step, or skips it.
 
@@ -103,7 +119,9 @@ A person links their ORCID iD and adds a ResearcherID or ISNI from the step, or 
 4. **Given** a person who has started setting up and has no linked ORCID iD, **When** they open the home page, **Then** linking an ORCID iD is listed as left until one is linked.
 5. **Given** a signed-in person who links an ORCID iD that an unclaimed profile holds, **When** ORCID sends them back, **Then** the account is linked to them, the unclaimed profile is not claimed and keeps the iD, and "Is this you?" offers it.
 
-### US-9 — A user finds the profiles credited to them ("Is this you?")
+### US-9 — A user finds the profiles credited to them ("Is this you?") — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A person setting up sees the profiles that may be theirs and brings the work credited to them under their account without asking an administrator.
 
@@ -117,7 +135,9 @@ A person setting up sees the profiles that may be theirs and brings the work cre
 6. **Given** a chosen profile that is claimed, deactivated, signed in to or withheld by the time the person continues, **When** it is joined, **Then** it is refused with a message and recorded as a failed entry in the claiming log.
 7. **Given** no profile matches, **When** the step opens, **Then** it says so and the person continues. The step cannot be skipped.
 
-### US-10 — A user takes control of an organisation nobody manages
+### US-10 — A user takes control of an organisation nobody manages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A researcher at an institute finds it from "Manage an organisation" and is told how control will be decided for them: at once by their email, or by the organisation's managers, or by a community manager.
 
@@ -129,7 +149,9 @@ A researcher at an institute finds it from "Manage an organisation" and is told 
 4. **Given** a person with a request waiting, or who already manages the organisation, **When** they open it again, **Then** they are told so and cannot send a second request.
 5. **Given** a person who manages organisations or has made requests, **When** they open "Manage an organisation", **Then** it lists the organisations they manage with how much is waiting in each, and their requests with where each stands.
 
-### US-11 — A community manager merges two people who are one
+### US-11 — A community manager merges two people who are one — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A community manager who finds that two people in the portal are the same person merges them in the administration, keeping every credit.
 
@@ -140,7 +162,9 @@ A community manager who finds that two people in the portal are the same person 
 3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels.
 4. **Given** any failure part-way, **When** the merge stops, **Then** nothing is merged. A person whose name is withheld cannot be merged.
 
-### US-12 — A community manager decides a profile claimed by name only
+### US-12 — A community manager decides a profile claimed by name only — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A community manager opens "Requests to review" and decides each claim that nothing but a name supports, from what the page shows of both sides.
 
@@ -153,7 +177,9 @@ A community manager opens "Requests to review" and decides each claim that nothi
 5. **Given** a claim whose profile has since been claimed, deactivated, withheld or removed, **When** the community manager tries to join it, **Then** nothing is joined, they are told why, and the claim can only be declined. A removed profile shows the name it had when claimed.
 6. **Given** the page's three parts (claims, organisation requests, invitation answers), **When** it opens, **Then** each shows how many it holds, and one with nothing waiting says so.
 
-### US-13 — A community manager decides who manages an organisation nobody manages
+### US-13 — A community manager decides who manages an organisation nobody manages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 On the same page, the community manager approves or declines requests to manage an organisation that has no managers and that no email of the person's supports.
 
@@ -162,7 +188,9 @@ On the same page, the community manager approves or declines requests to manage 
 1. **Given** a request waiting for a community manager, **When** the page opens, **Then** it shows the person, the organisation, their position and note, and that no email of theirs is at its domains. Requests waiting for an organisation's own managers are not listed.
 2. **Given** a waiting request, **When** it is approved, **Then** the person becomes the owner when the organisation has no owner, an administrator otherwise, and never a second owner. **When** it is declined, **Then** the person gains nothing. Either way who decided and when is recorded, and nobody is emailed.
 
-### US-14 — A community manager acts on an answer to an invitation
+### US-14 — A community manager acts on an answer to an invitation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 On the same page, the community manager acts on each "This isn't me" and "Don't list me": they withhold the person's name, keep the profile as it is, or mark the answer dealt with.
 

@@ -6,7 +6,9 @@ Everyone credited on a portal is a contributor, and a person is the first kind o
 
 ## User stories
 
-### US-1 — A developer credits people and organisations through one contributor record
+### US-1 — A developer credits people and organisations through one contributor record — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 `Contributor` is a polymorphic base with two concrete types, `Person` and `Organization`. Both carry the attribution data citation needs, so a developer credits either kind without branching on which it is.
 
@@ -18,7 +20,9 @@ Everyone credited on a portal is a contributor, and a person is the first kind o
 4. **Given** a language that is not an ISO 639-1 code, **When** the contributor is validated, **Then** it is refused with a message naming the value.
 5. **Given** any field a contributor carries, **When** its label or help text is read, **Then** both are translatable.
 
-### US-2 — A developer uses the person as the portal's account
+### US-2 — A developer uses the person as the portal's account — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -28,7 +32,9 @@ Everyone credited on a portal is a contributor, and a person is the first kind o
 4. **Given** a person who has claimed their account, **When** they try to remove their email address, **Then** the change is refused.
 5. **Given** a person nobody has claimed, who has no usable password and has never signed in, **When** a password reset is asked for their address, **Then** it does not reach them: claiming is the only way in.
 
-### US-3 — A developer finds people by account state
+### US-3 — A developer finds people by account state — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -36,7 +42,9 @@ Everyone credited on a portal is a contributor, and a person is the first kind o
 2. **Given** people in every state, **When** each state's filter is run, **Then** it returns exactly the people in that state, and the four together return everyone once.
 3. **Given** superusers and the anonymous placeholder, **When** real contributors are asked for, **Then** they are left out.
 
-### US-4 — A Portal Administrator maintains people in the administration interface
+### US-4 — A Portal Administrator maintains people in the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -45,7 +53,9 @@ Everyone credited on a portal is a contributor, and a person is the first kind o
 3. **Given** a person's screen, **When** it opens, **Then** the outcome of the last ORCID fetch is shown read-only.
 4. **Given** an administrator who is not a superuser, **When** they open a person, **Then** the password, staff and superuser fields are not offered, and the roles field only with the right to view roles.
 
-### US-5 — A user reads a person's page
+### US-5 — A user reads a person's page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 A visitor follows a credit to the person behind it and learns who they are, where they work, whether their ORCID iD is authenticated, what they are credited on in this portal and who they work with.
 
@@ -61,7 +71,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 8. **Given** any person, **When** the page opens, **Then** its first tab is the overview, there is no Statistics, Network or Members tab, and the Members address answers "not found".
 9. **Given** a person on their own page, **When** it opens, **Then** Edit profile is offered and Contact is not. **Given** anyone else, a superuser included, **Then** Contact is shown as not available yet.
 
-### US-6 — A user sees what their own profile is missing
+### US-6 — A user sees what their own profile is missing — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -70,7 +82,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 3. **Given** a person whose ORCID iD was typed in, or whose primary affiliation is pending, **When** they open their own page, **Then** that item is not in place.
 4. **Given** a missing photo, biography or links, **When** the person follows that item, **Then** they arrive at the field that fixes it. **Given** a missing ORCID iD, **Then** the item leads to the page where an account is connected.
 
-### US-7 — A user edits their own profile
+### US-7 — A user edits their own profile — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -81,7 +95,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 5. **Given** the editing page, **When** it opens, **Then** it offers no way to change the email address, password, connected sign-ins, ORCID iD, affiliations, roles or account status, and says where those are managed.
 6. **Given** a signed-in person with no portal role, **When** they open or post to someone else's editing page, **Then** no edit action was offered, they are refused and nothing changes. **Given** a visitor, **Then** they are sent to sign in first.
 
-### US-8 — A Community Manager keeps the profiles of people without an active account
+### US-8 — A Community Manager keeps the profiles of people without an active account — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -91,7 +107,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 4. **Given** an editing page a community manager has open, **When** the person claims the profile or the account is made active again before the save, **Then** the save is refused, and from then on only the person edits it.
 5. **Given** a Data Curator, a Developer, a superuser or a former community manager, **When** they ask for someone else's editing page, **Then** they are refused.
 
-### US-9 — A user links their ORCID iD
+### US-9 — A user links their ORCID iD — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -103,7 +121,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 6. **Given** a linked iD, **When** they unlink it on the connections page, **Then** the iD leaves their profile. **Given** it is their only way to sign in, **Then** unlinking is refused.
 7. **Given** a portal with no ORCID application, **When** Your identity opens, **Then** it says ORCID cannot be linked here and offers no sign-in.
 
-### US-10 — A user adds their other identifiers
+### US-10 — A user adds their other identifiers — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -112,7 +132,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 3. **Given** a value not in its type's format, a value any other contributor holds in either spelling, a second row of one type, or a row with only a type or only a value, **When** they save, **Then** it is refused on that row and nothing is saved. A row with neither is ignored.
 4. **Given** a changed or removed row, **When** they save, **Then** the profile holds the new value or no longer holds it, and identifiers of other types are untouched.
 
-### US-11 — A user sees how they sign in and the emails they hold
+### US-11 — A user sees how they sign in and the emails they hold — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -121,7 +143,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 3. **Given** accounts of other providers, **When** the page opens, **Then** each is listed with its provider, leading to the connections page.
 4. **Given** several email addresses, **When** the page opens, **Then** each is listed, primary first, saying whether it is primary and confirmed and, for a confirmed one, which of the person's organisations its domain is at, leading to the email page.
 
-### US-12 — A developer's portal keeps people in step with ORCID
+### US-12 — A developer's portal keeps people in step with ORCID — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
@@ -130,7 +154,9 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 3. **Given** a failed fetch, **When** it ends, **Then** the person records that it failed and why. **Given** a 429 that names a wait, **Then** the fetch is retried after it.
 4. **Given** a migrated portal, **When** its schedule is read, **Then** a weekly task refreshes people whose record was never fetched or is older than seven days, and a portal's changed or disabled schedule is kept.
 
-### US-13 — A developer adapts a person's page and editing form
+### US-13 — A developer adapts a person's page and editing form — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
