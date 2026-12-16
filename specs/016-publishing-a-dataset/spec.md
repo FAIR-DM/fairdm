@@ -2,7 +2,7 @@
 
 **Serves**: G13 (A dataset moves from working state to visible through a checked process), G12 (Private and public data sit side by side, controlled per object), G14 (Dataset metadata is complete enough for a formal-publication addon to submit it unaided), G19 (A dataset carries versions, so an earlier state of it stays retrievable and citable)
 
-A dataset's description and its data are released separately. Its visibility says whether anyone may read what it is about (FS-012, FS-008). Publishing it releases the samples and measurements it holds, so that others may cite and reuse them, and from then on the dataset cannot be deleted (FS-012). Today a portal administrator publishes a dataset by setting its `published` flag in the administration interface. No page of the portal sets or clears it, and the Publish control beneath a dataset's "Ready to publish?" checklist is shown as not available yet. A developer reads which datasets, samples and measurements are published through a queryset method, and visitors see a published dataset's records under the release rule (FS-008). Declared and not built: a checked process in which a dataset's team asks for publication and a reviewer the portal nominates decides it; a takedown request, reviewed by the portal's data assessors, that unpublishes a dataset so that it can then be deleted; a report of what a dataset still lacks before a publication addon takes it to a publisher; and versions of a published dataset.
+A dataset's description and its data are released separately. Its visibility says whether anyone may read what it is about (FS-012, FS-008). Publishing it makes it public and releases the samples and measurements it holds, so that others may cite and reuse them. From then on the dataset cannot be made private again, neither it nor any of its samples and measurements can be deleted (FS-012), and no import is offered on it, so a file can neither add to it nor change it (FS-018); only a granted takedown request unpublishes it. Today a portal administrator publishes a dataset by setting its `published` flag in the administration interface. No page of the portal sets or clears it, and the Publish control beneath a dataset's "Ready to publish?" checklist is shown as not available yet. A developer reads which datasets, samples and measurements are published through a queryset method, and visitors see a published dataset's records under the release rule (FS-008). Today marking a dataset published leaves its visibility as it was, and nothing refuses making a published dataset private, deleting its records or importing into it (US-7, US-8, FS-018 US-13). Declared and not built: a checked process in which a dataset's team asks for publication and a reviewer the portal nominates decides it; a takedown request, reviewed by the portal's data assessors, that unpublishes a dataset so that it can then be deleted; a report of what a dataset still lacks before a publication addon takes it to a publisher; and versions of a published dataset.
 
 ## User stories
 
@@ -39,9 +39,9 @@ A visitor finds a dataset whose description has interested them. Once it is publ
 
 **Acceptance scenarios**
 
-1. **Given** a public dataset in no private project, **When** it is published, **Then** a visitor sees its samples and measurements: its figures, charts, map and Samples and Measurements tabs (FS-012 US-8), each record's own page (FS-013, FS-014), the portal-wide listings (FS-013, FS-014), the API (FS-020) and its records' metadata (FS-019).
+1. **Given** a public dataset in no private project (in one: FS-008 US-18), **When** it is published, **Then** a visitor sees its samples and measurements: its figures, charts, map and Samples and Measurements tabs (FS-012 US-8), each record's own page (FS-013, FS-014), the portal-wide listings (FS-013, FS-014), the API (FS-020) and its records' metadata (FS-019).
 2. **Given** a dataset that is not published, **When** a visitor looks for its samples and measurements anywhere in the portal, **Then** none is shown, counted, linked or offered among a filter's choices, and the visitor reads only the dataset's description where it is public (FS-012 US-9).
-3. **Given** a published dataset in a private project, **When** a visitor looks for its samples and measurements, **Then** none is shown: a private project hides what is beneath it (FS-008).
+3. **Given** a published dataset that is private, **When** a visitor opens its page, its tabs, one of its records' pages or its records in the API, **Then** none of its samples and measurements is shown. The portal-wide listings are FS-008 US-18.
 4. **Given** a published dataset whose records a visitor has browsed, **When** it is unpublished, **Then** its records leave every listing, page and count at the next request.
 5. **Given** a measurement in a published dataset made on a sample of an unpublished dataset, **When** a visitor reads the measurement, **Then** it is shown, and the sample is neither named nor linked (FS-014).
 
@@ -85,6 +85,34 @@ A developer writing an addon that submits datasets to a data repository reads a 
 2. **Given** a published dataset that lacks nothing, **When** an addon asks, **Then** nothing is reported.
 3. **Given** the developer documentation, **When** an addon's author reads it, **Then** it states what an addon may rely on: which formats it reads, what is reported missing, and where a DOI the publisher returns is recorded.
 
+### US-7 — A user's published dataset is public and stays public
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+A dataset is published while its team still has it set to private. Publishing makes it public, and once it is published nobody on the team can quietly take it private again: others may already be citing it.
+
+**Acceptance scenarios**
+
+1. **Given** a private dataset, **When** it is marked published, in the administration interface or by any other route, **Then** it is saved public as well as published.
+2. **Given** a published dataset, **When** someone who may manage it tries to make it private on its details page or through the REST API, **Then** it is refused with the reason, and it stays public.
+3. **Given** a published dataset, **When** an administrator tries to save it private in the administration interface, **Then** it is refused with the reason.
+4. **Given** a published dataset, **When** a takedown request for it is granted (US-5), **Then** it is unpublished, and its visibility can be changed again.
+
+### US-8 — A user cannot delete a published dataset's samples and measurements
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+A researcher on a published dataset's team spots a sample they would rather not have released and tries to delete it. The portal refuses, because the dataset's citation refers to it, and tells them that a takedown request is the way to remove released data.
+
+**Acceptance scenarios**
+
+1. **Given** a sample or measurement of a published dataset, **When** someone who may delete it opens its delete page, **Then** the page says that a record of a published dataset cannot be deleted and offers no way to confirm. **When** the dataset is published after the page was opened and the deletion is confirmed, **Then** it is refused and the page says why.
+2. **Given** the same record, **When** its deletion is requested through the REST API, **Then** it is refused with the reason, and the record stays.
+3. **Given** the same record, **When** an administrator deletes it in the administration interface, on its own or among others with the delete-selected action, **Then** it is refused, and nothing is deleted.
+4. **Given** a published dataset's past imports, **When** its team opens one, **Then** no Undo is offered, so nothing an import added is deleted by undoing it (FS-018 US-13).
+5. **Given** a sample or measurement of a dataset that is not published, **When** someone who may delete it deletes it, **Then** it is deleted as before (FS-013, FS-014).
+6. **Given** a published dataset whose records have to go, **When** its team wants them removed, **Then** the way offered is a takedown request (US-5).
+
 ## Behaviour
 
 ### The published flag
@@ -101,10 +129,12 @@ A developer writing an addon that submits datasets to a data repository reads a 
 
 ### What publishing releases
 
-- Who may see a dataset's samples and measurements is the release rule, which is FS-008's. FS-016 says what publishing changes under it. As the code does it today, most views release a record when its own dataset is public and published and no private project hides it (`released_to_everyone()`, `RecordVisibilityMixin.visible_to`, `Dataset.data_is_public`, `dataset_records_visible`). The portal-wide listings test that the record's own dataset is published and that no private project hides it (`DataTableView.get_queryset`, FS-013, FS-014). Whether a published dataset that is still private releases its records, and so what the listings should show, is an open question recorded in FS-008's decisions.md; decisions.md here records what release means for samples and measurements as the code does it.
+- Who may see a dataset's samples and measurements is the release rule, which is FS-008's: a record is released to everyone once its own dataset is public and published, whatever the dataset's project, on every page, list, count and filter choice, the portal-wide listings included (FS-008 US-17, US-18). FS-016 says what publishing changes under it.
+- Publishing a dataset makes it public, wherever the flag is set, and a published dataset cannot be made private again on its details page, through the API or in the administration interface; only a granted takedown request (US-5) unpublishes it (US-7). A published dataset is therefore always public, and its records are released.
 - A dataset that is not published releases no sample or measurement to anyone without a level on it: a visitor reads its description where it is public, and no figures, charts, map or variables drawn from its records (FS-012 US-9). Its team sees them (FS-008).
 - Nothing caches what a listing holds, so unpublishing a dataset withdraws its records at the next request.
-- Setting the flag does not change the dataset's visibility: the administration interface saves a private dataset as published. Publishing through the checked process (US-4) makes the dataset public, which is why "The dataset is public" is only a recommended item on the checklist (FS-012 US-10).
+- **What the code does today, until https://github.com/FAIR-DM/fairdm/issues/913.** Setting the flag does not change the dataset's visibility: the administration interface saves a private dataset as published (`tests/test_core/test_dataset/test_admin.py`), and nothing refuses making a published dataset private. Most views release a record when its own dataset is public and published and no private project is above it (`released_to_everyone()`, `RecordVisibilityMixin.visible_to`, `Dataset.data_is_public`, `dataset_records_visible`), and `data_is_public` checks both fields because they are still set separately. The portal-wide listings test that the record's own dataset is published and that no private project is above it, without its visibility (`DataTableView.get_queryset`, FS-013, FS-014).
+- "The dataset is public" is only a recommended item on the checklist (FS-012 US-10), because publishing makes the dataset public.
 
 ### Publishing from the dataset's page
 
@@ -115,8 +145,9 @@ A developer writing an addon that submits datasets to a data repository reads a 
 ### Deleting and taking down a published dataset
 
 - A published dataset cannot be deleted (FS-012 US-13; through the API, FS-020 US-9). On `main` nothing refuses it (https://github.com/FAIR-DM/fairdm/issues/884, https://github.com/FAIR-DM/fairdm/issues/904). Deleting a project together with its datasets is refused if any of them is published (FS-011).
-- Removing a published dataset means unpublishing it first, through a takedown request the portal's data assessors review (US-5, https://github.com/FAIR-DM/fairdm/issues/296). The request is a record of its own, not a switch. It is not built.
-- Whether the samples and measurements of a published dataset may be deleted, or changed and deleted by an import or its undo, is open (decisions.md, "Open questions"). Nothing refuses either today: the delete pages (FS-013 US-9, FS-014 US-13), the API (FS-020), the administration interface and undoing an import (FS-018 US-12) read no `published` flag.
+- Nor can any of its samples and measurements, by any route: their delete pages (FS-013 US-9, FS-014 US-13), the API (FS-020), the administration interface, or undoing an import, which a published dataset does not offer (FS-018 US-13) (US-8). On `main` none of these reads the `published` flag (https://github.com/FAIR-DM/fairdm/issues/913).
+- Removing a published dataset, or any of its records, means unpublishing it first, through a takedown request the portal's data assessors review (US-5, https://github.com/FAIR-DM/fairdm/issues/296). The request is a record of its own, not a switch. It is not built.
+- A published dataset offers no import and no undo, on its pages or anywhere else, so a file can neither add to it nor change it; its records can still be exported (FS-018 US-13). Today `can_import`, `RecordResource`, `ImportRun` and `ImportUndo` read no `published` flag (https://github.com/FAIR-DM/fairdm/issues/913).
 
 ### Handing a dataset to a publisher
 
@@ -137,12 +168,14 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Publication is a queryset method, not a default manager** (ADR 0018), so reading published records is explicit and nothing else changes.
 - **A record's own dataset decides whether it is released**, never the dataset of a record it hangs from (research R1; ADR 0015, held by FS-013 and FS-014).
 - **A published dataset may not be deleted** (ruled 2026-12-16). Removing one goes through a takedown request the portal's data assessors review, which unpublishes it so that it can then be deleted.
-- **Open, for the maintainer**: whether a published dataset's samples and measurements may be deleted, and whether an import or its undo may change a published dataset. The release rule itself is FS-008's.
+- **Publishing makes a dataset public, and a published dataset cannot be made private again** (ruled 2026-12-16). Only a granted takedown request unpublishes it.
+- **A published dataset's samples and measurements cannot be deleted anywhere** (ruled 2026-12-16): not on their delete pages, through the API, in the administration interface, or by undoing an import. They are removed only through a takedown request, as the dataset is.
+- **A published dataset offers no import and no undo** (ruled 2026-12-16): a file can neither add to it nor change it. Export stays (FS-018). The release rule itself is FS-008's.
 
 ## Out of scope
 
 - The dataset record, its visibility, the "Ready to publish?" checklist, the dataset's page and its delete page and rules: FS-012. A project's delete rules: FS-011.
-- Who may see a dataset's samples and measurements (the release rule), what a private project hides, levels and who may manage a dataset: FS-008.
+- Who may see a dataset's samples and measurements (the release rule), levels and who may manage a dataset: FS-008. What a visitor who may not see a dataset's project is shown of it: FS-011.
 - The portal's roles, and a reviewer role for the checked process until it exists: FS-003. Recent activity: FS-009.
 - The portal-wide listings and the Samples and Measurements tabs: FS-013 and FS-014. Maps: FS-017. Importing into a dataset and undoing an import: FS-018. Citations and DataCite metadata: FS-019. The REST API: FS-020.
 - Submitting a dataset to an external publisher, minting identifiers and talking to a registration agency: a publication addon.

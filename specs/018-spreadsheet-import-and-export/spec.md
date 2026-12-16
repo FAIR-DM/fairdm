@@ -114,7 +114,7 @@ A person who may change a dataset presses Import on one type's table in it, or p
 
 **Acceptance scenarios**
 
-1. **Given** a dataset's Samples or Measurements tab showing one type, **When** a person who may import into the dataset presses Import, **Then** they go straight to that type's import page.
+1. **Given** a dataset's Samples or Measurements tab showing one type, **When** a person who may import into the dataset presses Import, **Then** they go straight to that type's import page. A published dataset offers no import (US-13).
 2. **Given** a dataset that holds no samples or measurements, or its past imports, **When** a person who may import into it chooses to import, **Then** one dialog opens listing the portal's registered sample types and measurement types, each with how many records of it the dataset holds, the columns a new record needs, and a link to its import page.
 3. **Given** a person who may view the dataset but not change it, or a signed-out visitor, **When** they open a records table or an import address of the dataset, **Then** they see no Import button and every import address answers "not found".
 4. **Given** a type's import page, **When** the person opens it, **Then** it shows the guide to the type's columns, the formats it reads, a template in Excel (with the guide and the allowed values) and in CSV, a link to the type's Table Schema, downloads of the dataset's current records of that type when it holds any, and the dataset's recent imports of that type.
@@ -188,11 +188,25 @@ A person opens an import that went wrong and undoes it: what it added is deleted
 
 **Acceptance scenarios**
 
-1. **Given** an imported file whose records nobody has changed since, **When** a person who may import into the dataset opens it, **Then** it offers Undo, which asks first in a dialog saying what the undo deletes and restores.
+1. **Given** an imported file whose records nobody has changed since, **When** a person who may import into the dataset opens it, **Then** it offers Undo, which asks first in a dialog saying what the undo deletes and restores. An import of a published dataset is US-13.
 2. **Given** the undo confirmed, **When** it runs, in the background, **Then** every record the import added is deleted and every record it changed gets back the values it had before, in one transaction, and the import is recorded as undone, with who undid it and when. Asking twice starts one undo. It is open to anyone who may import into the dataset, not only to whoever ran the import.
 3. **Given** an imported file, **When** any record it added or changed has been changed or deleted since, by any means, or a sample it added has measurements, **Then** its page shows, in place of Undo, a note naming the first records in the way and counting the rest.
 4. **Given** an undo asked for, **When** a record changes between the page and the undo, **Then** the undo is refused, nothing is changed, and the import's page names the records in the way.
 5. **Given** an undone import, **When** the dataset's samples and measurements are read, **Then** they hold the same values as before the import.
+
+### US-13 — A user on a published dataset's team finds no import offered
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+Once a dataset is published, others may cite its samples and measurements, so nothing a file does may add to them or change them. Its team can still download them.
+
+**Acceptance scenarios**
+
+1. **Given** a published dataset, **When** someone who may import into it opens its Samples or Measurements tab, its empty-data panel or its past imports, **Then** no Import button and no dialog of types is shown, and every import address of the dataset answers as for someone who may not import.
+2. **Given** an import started before the dataset was published, **When** it reaches its check or its import after publication, **Then** it is refused with the reason, and nothing is added or changed.
+3. **Given** a published dataset's past imports, **When** someone who may import into it opens one, **Then** no Undo is offered. **When** an undo is asked for directly, **Then** it is refused, and nothing is deleted or restored.
+4. **Given** a published dataset, **When** anyone who may see its records downloads them, a type's template or its Table Schema, **Then** the download works as for any dataset.
+5. **Given** a dataset that is not published, **When** someone who may import into it imports or undoes an import, **Then** it works as US-7 to US-12 describe.
 
 ## Behaviour
 
@@ -228,7 +242,7 @@ A person opens an import that went wrong and undoes it: what it added is deleted
 
 ### Starting an import
 
-- The import pages are plugins registered on `Dataset` with `menu=False` (FS-022) in `fairdm/contrib/import_export/plugins.py`: `ImportStart` at `import/<type>/` (`import`), with `ImportTemplate` (`template.xlsx`, `template.csv`) beneath it, and `DatasetImports` at `imports/` (`imports`), with `JobDetail` (`<job>/`), `JobColumns` (`<job>/columns/`), `JobStatus` (`<job>/status/`) and `JobProblems` (`<job>/problems.xlsx`) beneath it. Every one checks `can_import`, which needs `dataset.import_data` (the edit level, FS-008), and answers anyone else with a 404 (`PrivateRecordNotFoundMixin`).
+- The import pages are plugins registered on `Dataset` with `menu=False` (FS-022) in `fairdm/contrib/import_export/plugins.py`: `ImportStart` at `import/<type>/` (`import`), with `ImportTemplate` (`template.xlsx`, `template.csv`) beneath it, and `DatasetImports` at `imports/` (`imports`), with `JobDetail` (`<job>/`), `JobColumns` (`<job>/columns/`), `JobStatus` (`<job>/status/`) and `JobProblems` (`<job>/problems.xlsx`) beneath it. Every one checks `can_import`, which needs `dataset.import_data` (the edit level, FS-008), and answers anyone else with a 404 (`PrivateRecordNotFoundMixin`). A published dataset offers no import and no undo to anyone (US-13); today `can_import` reads only the permission and no `published` flag (https://github.com/FAIR-DM/fairdm/issues/913). The REST API offers no import.
 - `RecordsTab.import_context` gives a dataset's tab the import page of the type it shows (`import_url`), for a person who may import. `import_chooser` builds the dialog of types, drawn by `<c-import.import-menu>` on django-mvp's `<c-modal>`; the dataset's empty-data panel (FS-012) and past imports open it with both kinds.
 - `ImportOptionsForm` (`fairdm/contrib/import_export/forms.py`) offers `mode` (`ImportJob.Mode`: both, add, update) and `empty` (`ImportJob.Empty`: keep, clear) with django-mvp-forms' `CardSelect`, each choice explained on the import page and labelled alone on column matching. `UploadForm` and `FileReader` (`fairdm/contrib/import_export/reader.py`) refuse a file over `MAX_BYTES` (20 MB) or `MAX_ROWS` (50,000), of another format, with no headings or no rows, or whose first sheet unpacks too large, before any `ImportJob` is created. CSV's delimiter is sniffed; OpenDocument is read with odfpy, first table only.
 
@@ -253,7 +267,7 @@ A person opens an import that went wrong and undoes it: what it added is deleted
 
 - `DatasetImports` lists the dataset's `ImportJob`s, newest first, through `<c-import.job-list>`. An `ImportJob` belongs to its dataset (`on_delete=models.CASCADE`).
 - `JobDetail` works out, when it is drawn, whether undo can succeed (`ImportUndo.conflicts`), and shows the Undo button and its confirmation dialog, or a note naming up to `blocked_shown` records in the way and counting the rest. The undo action moves an imported job to undoing with one conditional update and queues `undo_job`; `ImportUndo(job).undo` locks the dataset, checks again, and deletes what was added and restores what was changed in one transaction, or returns the job to imported with the records in the way in its `error`.
-- A record is in the way when it is missing, its digest differs (any save counts, even one that changes no value), or a sample the import added has measurements. Undo needs only the dataset's import permission and reads no other rule; whether a published dataset's samples and measurements may be changed or deleted is FS-016's.
+- A record is in the way when it is missing, its digest differs (any save counts, even one that changes no value), or a sample the import added has measurements. Undo needs the dataset's import permission and is not offered on a published dataset (US-13); today `ImportUndo` reads no `published` flag (https://github.com/FAIR-DM/fairdm/issues/913).
 - `discard_stale_jobs` discards an unfinished job left for `STALE_DAYS` (30) days and deletes its file, leaving undoing jobs alone. `seed_discard_task` (`fairdm/contrib/import_export/apps.py`) creates its `django_celery_beat` `PeriodicTask` on `post_migrate`.
 
 ### What the import module replaced
@@ -273,6 +287,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **A file is checked before anything is saved, and imported whole or not at all.** A file with any problem saves nothing; the import works through the file again and goes back to the check if the dataset changed.
 - **An import never deletes, never touches another dataset's records, and a row never finds a record by name.**
 - **Importing and undoing need the edit level on the dataset**, and undo is not limited to whoever ran the import.
+- **A published dataset offers no import and no undo** (ruled 2026-12-16): its released records may not be added to or changed by a file. Export stays.
 - **Undo is all or nothing, refused on any change since**, detected by a digest of each record the import touched (ADR 0047).
 - **The uploaded file is deleted when the import finishes**, and an import left unfinished is discarded after 30 days; the record of what happened stays.
 - **Row outcomes are a table of rows** (ADR 0046), read a page at a time.
@@ -282,7 +297,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - What a sample and a measurement carry, the Local ID and the portal ID: FS-007, FS-013, FS-014. A type's registration, its `fields`, `exclude` and `resource_fields`, and its other components: FS-015.
 - Who holds the edit level on a dataset, and which records a viewer may see: FS-008. A dataset's page, its empty-data panel and its delete rules: FS-012. The records tabs and listings themselves, their search, sort and filters: FS-010, FS-013, FS-014.
 - What a location cell holds and how a location is checked: FS-017.
-- Publishing a dataset, what release means for its samples and measurements, whether an import or an undo may change a published dataset, and the publish confirmation in `fairdm/contrib/import_export/` (#347): FS-016.
+- Publishing a dataset, what release means for its samples and measurements, and the publish confirmation in `fairdm/contrib/import_export/` (#347): FS-016.
 - A dataset's DataCite metadata and its other formats: FS-019. Samples and measurements through the API: FS-020. Scheduled tasks and the worker a portal runs: FS-023. Development data: FS-024.
 - A dataset exported as one archive covering its samples, measurements and metadata, and several types in one file: later work of R21. Using another dataset's samples in one's own dataset (#212). Importing keywords, tags, descriptions, dates, identifiers other than the portal ID and the Local ID, and contributors. A type's own foreign key to another model as a column. A background export.
 

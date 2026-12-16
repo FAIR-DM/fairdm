@@ -2,7 +2,7 @@
 
 **Serves**: G4 (Contributions can be recorded and revised against any object in the core model), G8 (Portal roles and their permissions ship with the framework, so running a portal is a standard job rather than a bespoke setup), G12 (Private and public data sit side by side, controlled per object)
 
-A project, a dataset, a sample and a measurement each credit the people and organisations behind them, and each says who may open it, change it and manage it. One contribution joins a contributor to a record: it carries the contribution roles they played, which are credit and nothing else, their place in the order the record names its people, whether the record's citation names them, the organisation a person is credited from on that record, and, for a person, a level of access: view, edit or manage, each including the one before. A level on a project reaches its datasets, and a level on a dataset reaches its samples and measurements. A private record opens only to the people holding a level on it or above it and to portal staff whose role reaches every record; anyone else is told it does not exist. A developer asks one question of a record, `has_perm`, and lists records with the same rule. On a portal, a record's team credits people and organisations on its Contributors tab, including someone the portal does not hold yet, found through ORCID or ROR or entered by name; lets a colleague into a private record by listing them; puts its people in the order the record is cited in; and can never leave a record without someone to manage it. A Data Curator steps in on any record. What a person or organisation is credited on is read from the same credits. Which records a dataset's publication releases to everyone is open (decisions.md, "Open questions").
+A project, a dataset, a sample and a measurement each credit the people and organisations behind them, and each says who may open it, change it and manage it. One contribution joins a contributor to a record: it carries the contribution roles they played, which are credit and nothing else, their place in the order the record names its people, whether the record's citation names them, the organisation a person is credited from on that record, and, for a person, a level of access: view, edit or manage, each including the one before. A level on a project reaches its datasets, and a level on a dataset reaches its samples and measurements. A private record opens only to the people holding a level on it or above it and to portal staff whose role reaches every record; anyone else is told it does not exist. A dataset's own visibility decides who may read it: a project's visibility bears on nothing beneath it, so a team keeps a dataset private, under embargo for instance, by making the dataset private. A sample or measurement is released to everyone once its own dataset is public and published, and publishing a dataset makes it public (FS-016). A developer asks one question of a record, `has_perm`, and lists records with the same rule. On a portal, a record's team credits people and organisations on its Contributors tab, including someone the portal does not hold yet, found through ORCID or ROR or entered by name; lets a colleague into a private record by listing them; puts its people in the order the record is cited in; and can never leave a record without someone to manage it. A Data Curator steps in on any record. What a person or organisation is credited on is read from the same credits. Today a private project still hides the datasets beneath it, and the portal-wide listings test publication without visibility; both are to change (US-17, US-18).
 
 ## User stories
 
@@ -46,7 +46,7 @@ A developer writing a page, a list or an export asks the record type for what a 
 **Acceptance scenarios**
 
 1. **Given** a private project or dataset, **When** someone who holds no level on it or above it, and no portal-wide right, requests it through a page built on the shared page classes, **Then** the page answers "not found", as for a record that does not exist.
-2. **Given** a public dataset in a private project, **When** datasets are read through `get_visible()`, **Then** it is left out.
+2. **Given** a private dataset, **When** datasets are read through `get_visible()`, **Then** it is left out. Where a public dataset sits in a private project is US-17.
 3. **Given** a sample or measurement whose own dataset is private and not published, **When** `visible_to(user)` is read for a visitor or a person holding no level on it, **Then** the record is left out. **Given** one whose dataset is public and published and in no private project, **Then** it is returned for everyone.
 4. **Given** a person holding the view level on a dataset or its project, **When** `visible_to(user)` is read, **Then** the dataset's samples and measurements are returned whatever the dataset's flags. **Given** a person listed on one sample only, **Then** that sample is returned and its siblings are not.
 5. **Given** a superuser or a Data Curator, **When** `visible_to(user)` is read, **Then** every record is returned.
@@ -61,7 +61,7 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** a contributor credited on a project, a dataset, a sample and a measurement, the last two of registered types, **When** their credits are read, **Then** each of the four is reported, with counts by kind.
 2. **Given** contributors credited alongside one another, **When** a contributor's collaborators are read, **Then** they are the others credited on the same records, most often first.
 3. **Given** credits under several roles, **When** the credits under one role are asked for, **Then** only those are returned.
-4. **Given** a person credited on a public project, a private project and a public dataset in a private project, **When** the projects and datasets a profile may name are read, **Then** only the public project is returned, for every viewer. **Given** an organisation, **Then** the projects it owns and the datasets in them count too, none twice.
+4. **Given** a person credited on a public project, a private project and a private dataset, **When** the projects and datasets a profile may name are read, **Then** only the public project is returned, for every viewer. Where a public dataset sits in a private project is US-17. **Given** an organisation, **Then** the projects it owns and the datasets in them count too, none twice.
 5. **Given** a contributor, **When** the samples or measurements associated with them are read, **Then** they are those credited to them, those in a dataset credited to them and those in a dataset of a project credited to them, unfiltered by who is looking, for the caller to narrow.
 
 ### US-5 — A developer brings a portal up to date without anyone losing access — **delivered**
@@ -151,7 +151,7 @@ A principal investigator lets a new postdoc into a private dataset, raises them 
 8. **Given** a person holding a level from a record above, **When** a manager opens the tab, **Then** they are shown under "Access from other records" with the level and where it comes from, without actions.
 9. **Given** a person listed on a dataset in a private project they hold nothing on, **When** they open the dataset, **Then** it opens, and the project stays closed to them.
 10. **Given** a signed-in person who holds no level on a private record or above it and no portal role that reaches it, **When** they request the record, any of its tabs or any of its editing pages, **Then** they get the same answer as for a record that does not exist.
-11. **Given** a public project, or a public dataset in no private project, **When** anyone opens it, **Then** it opens whatever level they hold, and levels still decide who may change and manage it.
+11. **Given** a public project, or a public dataset in no private project, **When** anyone opens it, **Then** it opens whatever level they hold, and levels still decide who may change and manage it. A public dataset in a private project is US-18.
 
 ### US-10 — A user managing a record sees that a level has not taken effect yet
 
@@ -228,7 +228,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 **Acceptance scenarios**
 
-1. **Given** a private project or dataset, or a public dataset in a private project, **When** a visitor or a person holding nothing on it requests its page, any of its tabs, its Contributors tab, its editing pages, its citation and metadata addresses or its record in the REST API, **Then** each answers as for a record that does not exist.
+1. **Given** a private project or dataset, **When** a visitor or a person holding nothing on it requests its page, any of its tabs, its Contributors tab, its editing pages, its citation and metadata addresses or its record in the REST API, **Then** each answers as for a record that does not exist. A private project reached from a public dataset in it is FS-011 US-12.
 2. **Given** a sample or measurement of a private dataset that is not published, **When** such a viewer requests its page or its record in the REST API, **Then** it answers as for one that does not exist.
 3. **Given** a private record, **When** its address is requested by such a viewer, **Then** nothing in the answer differs from the answer for an address nothing was ever stored at.
 
@@ -238,9 +238,38 @@ Delivered before this spec was written; described from the code in https://githu
 
 **Acceptance scenarios**
 
-1. **Given** a person credited on public and private projects and datasets, **When** anyone reads their page, the person included, **Then** its figures, cards and Projects and Datasets tabs count and list the public projects and the public datasets in no private project, and no other.
+1. **Given** a person credited on public and private projects and datasets, **When** anyone reads their page, the person included, **Then** its figures, cards and Projects and Datasets tabs count and list the public projects and the public datasets, and no private one. Where a public dataset sits in a private project is US-18.
 2. **Given** an organisation, **When** its page is read, **Then** the projects and datasets it is credited on, those it owns and those in its projects are counted and listed by the same rule, none twice.
-3. **Given** a person's collaborators, **When** they are listed on their page, **Then** they come only from credits on records the page may name: public projects, public datasets in no private project, and samples and measurements the viewer may see in no private project. A collaborator met only on a private record is not shown.
+3. **Given** a person's collaborators, **When** they are listed on their page, **Then** they come only from credits on records the page may name: public projects, public datasets, and samples and measurements the viewer may see. A collaborator met only on a private record is not shown. Where a record sits in a private project is US-18.
+
+### US-17 — A developer releases a dataset and its records by the dataset's own visibility
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+A developer writing a page, a list, a picker or an export asks the record type what a viewer may see and gets one rule, in which a project's visibility plays no part.
+
+**Acceptance scenarios**
+
+1. **Given** a public dataset in a private project, **When** datasets are read through `get_visible()`, or a dataset is asked whether it opens to everyone, **Then** it is included. **Given** a private dataset in a public project, **Then** it is left out.
+2. **Given** a sample or measurement whose own dataset is public and published, **When** `released_to_everyone()` or `visible_to(user)` is read for a visitor, **Then** it is returned whatever the visibility of the dataset's project. **Given** one whose dataset is private, or public and not published, **Then** it is left out.
+3. **Given** a dataset that is published and private, **When** its samples and measurements are read for a visitor by any of these methods, **Then** none is returned.
+4. **Given** a person credited on a public dataset in a private project, **When** the projects and datasets a profile may name are read, **Then** the dataset is returned and the project is not.
+5. **Given** every queryset method, filter and permission check a page, list, export, picker or the REST API reads to decide what a viewer may see, **When** it is read, **Then** none of them reads a project's visibility for a dataset, a sample or a measurement.
+
+### US-18 — A user keeps a dataset private, or opens it, whatever its project
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+A team works in a private project. One of its datasets is published and public, so anyone can read and reuse it; another is under embargo, so the team keeps that dataset private until the embargo ends.
+
+**Acceptance scenarios**
+
+1. **Given** a public dataset in a private project, **When** a visitor opens it, finds it in the datasets list, the site search or the home page, or reads it through the REST API, **Then** it is there as any public dataset is. **When** it is published, **Then** its samples and measurements are shown, counted and offered wherever the portal shows them.
+2. **Given** a private dataset, **When** a visitor or a person who holds nothing on it or above it looks for it or its records anywhere, **Then** none is shown, whatever the visibility of its project.
+3. **Given** a dataset that is published and private, **When** a visitor opens the portal-wide listings of samples and measurements, **Then** its records are not listed, counted or offered among a filter's choices, as on every other page.
+4. **Given** a person or organisation credited on a public dataset in a private project, **When** anyone reads their page, **Then** the dataset is counted and listed, and so are its samples and measurements once it is published. The private project is not.
+5. **Given** a public dataset in a private project, **When** a visitor opens its page, **Then** it names and links its project, and following the link tells them only that the project is private (FS-011 US-12).
+6. **Given** a private project, **When** someone holding nothing on it requests the project itself, its tabs or its editing pages, **Then** it stays closed to them as US-15 describes.
 
 ## Behaviour
 
@@ -273,8 +302,8 @@ Delivered before this spec was written; described from the code in https://githu
 ### Who may see a record
 
 - A project's and a dataset's `visibility` has two values, private and public (`Visibility`, `fairdm/utils/choices.py`); a sample and a measurement have none of their own.
-- A project opens to everyone when it is public (`Project.open_to_everyone`), a dataset when it is public and its project public or absent (`Dataset.open_to_everyone`); otherwise each needs `project.view_project` or `dataset.view_dataset` (`project_is_visible` in `fairdm/core/project/plugins.py`, `dataset_is_visible` in `fairdm/core/dataset/plugins.py`). `get_visible()` lists the public ones no private project hides. `Dataset.objects` leaves private datasets out (FS-012).
-- A sample or measurement follows its own dataset. In the code, `released_to_everyone()` (`fairdm/core/managers.py`) gives the records anyone may see: its dataset public and published, and no private project hiding it. `visible_to(user)` adds what the user holds a level on and every record for a superuser or Data Curator. The pages, tabs, maps, search, home page, REST API, exports and pickers use these, as decisions.md "Open questions" lists; the portal-wide listings of each type read `published()` and `outside_private_projects()` instead (FS-013, FS-014). Which of these is the release rule is an open question (Q1, Q2), and FS-016 publishes a dataset.
+- **The release rule.** A project opens to everyone when it is public, a dataset when it is public, whatever its project. A sample or measurement follows its own dataset and is released to everyone once that dataset is public and published. Publishing a dataset makes it public and it cannot be made private again (FS-016 US-7). A project's visibility decides nothing about its datasets or their records; the most it may ever do is set the visibility a new dataset in it starts with, and today every new dataset starts private (FS-012). Every page, tab, list, count, filter choice, map, search, export, picker and the REST API applies the rule, the portal-wide listings included. A public dataset's page links its project even when the project is private (FS-011 US-12).
+- **What the code does today, until https://github.com/FAIR-DM/fairdm/issues/913.** A project opens to everyone when it is public (`Project.open_to_everyone`), a dataset when it is public and its project public or absent (`Dataset.open_to_everyone`); otherwise each needs `project.view_project` or `dataset.view_dataset` (`project_is_visible` in `fairdm/core/project/plugins.py`, `dataset_is_visible` in `fairdm/core/dataset/plugins.py`). `get_visible()` lists the public datasets no private project hides (`no_private_project`, `outside_private_projects()`). `Dataset.objects` leaves private datasets out (FS-012). `released_to_everyone()` (`fairdm/core/managers.py`) gives the samples and measurements anyone may see: its dataset public and published, and no private project above it. `visible_to(user)` adds what the user holds a level on and every record for a superuser or Data Curator. The portal-wide listings of each type read `published()` and `outside_private_projects()` instead, so a published and private dataset's records are listed there (FS-013, FS-014). decisions.md, "Rulings during the review of this specification", lists every place the code reads a project's visibility.
 - A refusal never confirms a private record: `PrivateRecordNotFoundMixin` (`fairdm/contrib/plugins/mixins.py`) answers 404 for a project or dataset that is not `open_to_everyone`, and the typed overview of a sample or measurement answers 404 for a record `visible_to` leaves out (FS-009, FS-015). How the editing pages refuse is FS-009's.
 
 ### A record always has a manager
@@ -285,7 +314,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### What a contributor is credited on
 
 - `Contributor.credited_object_ids`, `projects`, `datasets`, `samples` and `measurements` read a contributor's credits, registered types included; `get_credit_counts` counts them by kind; `get_collaborators` lists the others on the same records, most shared first; `ContributionQuerySet.by_role` narrows credits by role (`fairdm/contrib/contributors/models.py`, `managers.py`).
-- `get_public_projects` and `get_public_datasets` are the source of a contributor's page and its Projects and Datasets tabs: public, in no private project, for every viewer; an organisation's include what it owns. `get_visible_contributions(user)` gives the credits a page may name, and the collaborators are drawn from them. `get_associated_records` gives a contributor's samples and measurements, unfiltered, for the tabs to narrow (FS-013, FS-014).
+- `get_public_projects` and `get_public_datasets` are the source of a contributor's page and its Projects and Datasets tabs: public, for every viewer, and today also in no private project (US-17); an organisation's include what it owns. `get_visible_contributions(user)` gives the credits a page may name, and the collaborators are drawn from them. `get_associated_records` gives a contributor's samples and measurements, unfiltered, for the tabs to narrow (FS-013, FS-014).
 
 ### Upgrading
 
@@ -306,13 +335,14 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **A registry being down never stops a team crediting someone**, and a person made on the tab has no email address, so an unclaimed profile cannot be taken over through a password reset.
 - **Upgrading keeps every right anyone held**, by listing people at the lowest level that covers it. Deleting a sample now needs the manage level.
 - **What a person or organisation is credited on shows public records only**, the same for every viewer.
-- **The release rule for samples and measurements, and the records of a published but private dataset on the portal-wide listings, are open** (decisions.md, "Open questions").
+- **A dataset's own visibility decides; a project's visibility has no bearing on its datasets or their records** (ruled 2026-12-16). A team keeps a dataset private by making the dataset private. A sample or measurement is released to everyone once its dataset is public and published, and publishing makes a dataset public.
+- **The portal-wide listings, their counts and filter choices follow the same rule as every other view** (ruled 2026-12-16). A published dataset cannot be made private again; only a granted takedown request unpublishes it (FS-016).
 
 ## Out of scope
 
 - The contributor records themselves, a person's and an organisation's pages and editing them, and affiliations: FS-004, FS-005. Claiming a profile and merging people: FS-006. The four portal roles and their rights: FS-003.
 - What every record carries, and the contributor roles vocabulary's loading: FS-007. The shared overview, editing and delete pages: FS-009. How lists search, sort and filter: FS-010.
-- Each record's own create page, page and lists: FS-011 to FS-014, including the portal-wide listings of samples and measurements and adding a sample or measurement from the portal's pages. Publishing a dataset, what it releases, deleting a published dataset's records and the takedown request: FS-016.
+- Each record's own create page, page and lists: FS-011 to FS-014, including the portal-wide listings of samples and measurements and adding a sample or measurement from the portal's pages. Publishing a dataset, keeping a published dataset public, deleting a published dataset's records and the takedown request: FS-016. What a private project shows a visitor who follows a public dataset's link to it: FS-011.
 - A record's citation and metadata formats, which read the order and `in_citation`: FS-019. The REST API's credits and endpoints: FS-020. Development data and accounts: FS-024.
 - Telling a person they were added, asking a record's team for access (#407), inviting a person by email, editing a person's affiliations from the tab, leaving a record one cannot manage, giving a manager to records created by import or in the administration interface, rights for a whole group, merging organisations, and a visibility between private and public (#168).
 

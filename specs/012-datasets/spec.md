@@ -73,7 +73,7 @@ A visitor opens the datasets list to see what a portal holds, narrows it by lice
 
 **Acceptance scenarios**
 
-1. **Given** datasets of both visibilities, some in private projects, **When** anyone opens the datasets list, signed in or not and whatever they hold on any record, **Then** it lists the public datasets no private project hides, and no other.
+1. **Given** datasets of both visibilities, **When** anyone opens the datasets list, signed in or not and whatever they hold on any record, **Then** it lists the public datasets, and no other. Where a public dataset sits in a private project is FS-008 US-18.
 2. **Given** a public dataset, **When** it is published or unpublished, **Then** the list holds it either way.
 3. **Given** a dataset in the list, **When** its card is read, **Then** it shows the dataset's name, its image or icon, its contributors, the name of its project unlinked, its abstract as plain text, its keywords as badges, its portal ID with a way to copy it, its licence and when it was last updated.
 4. **Given** a published dataset in the list, **When** its card is read, **Then** it says it is published and counts its samples and measurements, in words where there are none. **Given** an unpublished one, **Then** its card says nothing about publication and counts nothing.
@@ -103,7 +103,7 @@ A reuser opens a dataset and learns what it is, who made it and under which lice
 
 **Acceptance scenarios**
 
-1. **Given** a dataset, **When** its page opens, **Then** its header carries a Dataset badge and one of Published, Unpublished or Private, names its creators, and gives as key facts its project where the viewer may see it, its licence (a dash when none is chosen) and its DOI, linked.
+1. **Given** a dataset, **When** its page opens, **Then** its header carries a Dataset badge and one of Published, Unpublished or Private, names its creators, and gives as key facts its project where the viewer may see it (a public dataset in a private project: FS-011 US-12), its licence (a dash when none is chosen) and its DOI, linked.
 2. **Given** a dataset, **When** its figures are read, **Then** they count its contributors, leading to its Contributors tab, and its related publications, leading to its related publications panel. **Given** a viewer who may see its records, **Then** they also count its samples and measurements, each leading to its tab, and equal to what those tabs hold for that viewer.
 3. **Given** a dataset with collection, submission, publication, availability and withdrawal dates, **When** its timeline is read, **Then** the collection period, the date it was added to the portal and those dates are listed in the order they happened, each as precisely as it was recorded.
 4. **Given** a dataset with no Published date, **When** its timeline is read, **Then** it carries a publication step, still to come while its data is not public and done with no date once it is, placed before a withdrawal when there is one.
@@ -115,7 +115,7 @@ A reuser opens a dataset and learns what it is, who made it and under which lice
 10. **Given** any dataset, **When** its page is rendered, **Then** the page head carries a schema.org `Dataset` description that names the variables its sample and measurement types record, without values, for a viewer who may see its records, and names none for anyone else.
 11. **Given** a dataset holding no samples or measurements, **When** someone who may change it opens its page, **Then** a panel says it holds nothing yet, with a way to import data where they may import. **When** anyone else who may see its records opens it, **Then** the panel says nothing has been added yet. Neither draws an empty chart.
 12. **Given** a private dataset, **When** someone who may change it opens its page, **Then** a notice above the header says it is private, with a way to change its visibility.
-13. **Given** a private dataset, or a public one in a private project, **When** someone who may not see it opens its address, **Then** the portal answers as for a dataset that does not exist.
+13. **Given** a private dataset, **When** someone who may not see it opens its address, **Then** the portal answers as for a dataset that does not exist.
 
 ### US-9 — A user reads a dataset whose data is not published yet — **delivered**
 
@@ -195,6 +195,18 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 5. **Given** a dataset carrying a DOI, **When** its licence is changed and saved, **Then** the administrator is warned that metadata published under the old licence may need updating elsewhere.
 6. **Given** the actions offered on the list, **When** they are read, **Then** none changes the visibility of several datasets at once.
 
+### US-15 — A user reads a dataset's statistics
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/406
+
+A reader deciding whether to reuse a dataset wants to see, field by field, what its samples and measurements hold.
+
+**Acceptance scenarios**
+
+1. **Given** a dataset, **When** anyone who may open it opens its Statistics tab, **Then** it gives per-field summaries of its samples and measurements, such as count, range, mean, share missing and distribution.
+2. **Given** a dataset with records the viewer may not see, **When** they read the tab, **Then** every figure is taken only over records they may see.
+3. **Given** a reader who wants one field plotted against another, or the dataset's views, downloads or citations, **When** they read the tab, **Then** none is offered: those are left to an addon.
+
 ## Behaviour
 
 ### The dataset record
@@ -209,7 +221,7 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 ### Reading datasets
 
 - `objects = DatasetManager()` is declared first, so it is the default manager, and excludes private datasets. `all_objects = DatasetQuerySet.as_manager()` returns every dataset. No queryset method widens a narrowed query. Following a relation to a dataset, or a deletion that reaches one, uses the base manager, `prefetch_manager`, which sees every dataset (FS-007). A project's `datasets` is built on the default manager's class, so it leaves private datasets out; code that needs every dataset of a project reads `Dataset.all_objects.filter(project=…)`.
-- `DatasetQuerySet` offers `get_visible()` (public datasets no private project hides), `outside_private_projects()`, `visible_to(user)` (FS-008), `published()` (FS-016), `with_related()`, `with_contributors()`, `with_list_data()` (the list's card data and `sample_count` and `measurement_count` annotations) and `with_metadata()` (descriptions, dates, identifiers, contributors and keywords).
+- `DatasetQuerySet` offers `get_visible()` (public datasets; today also outside private projects, which FS-008 US-17 removes), `outside_private_projects()`, `visible_to(user)` (FS-008), `published()` (FS-016), `with_related()`, `with_contributors()`, `with_list_data()` (the list's card data and `sample_count` and `measurement_count` annotations) and `with_metadata()` (descriptions, dates, identifiers, contributors and keywords).
 
 ### Licences
 
@@ -217,7 +229,7 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 
 ### The datasets list
 
-- `DatasetListView` at `datasets/` (`dataset-list`) lists `Dataset.objects` outside private projects, through `with_list_data()`, as cards (`<c-dataset.card>`, `fairdm/core/dataset/templates/cotton/dataset/card.html`), one column wide, with the filters in a panel that slides in from the end. Whether a dataset is published does not change which datasets it lists. A person's levels do not add private datasets to it.
+- `DatasetListView` at `datasets/` (`dataset-list`) lists `Dataset.objects` through `with_list_data()`, and today only those outside private projects (FS-008 US-18, https://github.com/FAIR-DM/fairdm/issues/913), as cards (`<c-dataset.card>`, `fairdm/core/dataset/templates/cotton/dataset/card.html`), one column wide, with the filters in a panel that slides in from the end. Whether a dataset is published does not change which datasets it lists. A person's levels do not add private datasets to it.
 - `DatasetFilter` searches the name, portal ID, identifiers, descriptions and keywords, sorts by date created, last update and name, and filters by licence and project (a `RecordMultipleFilter` at public scope). How lists search, sort and filter is FS-010's.
 
 ### Creating a dataset
@@ -233,11 +245,12 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 - `get_access` names the state Private, Unpublished (public, data not public) or Published (`data_is_public`). Notices: Private for someone who may change it, with Change visibility; Unpublished, worded for the team or for a visitor; Withdrawn when a Withdrawn date is recorded.
 - `get_citation_details` cites the data publication when `reference` is set, else builds the citation from the creators whose credit is `in_citation`, the Published, Available or added year, and the DOI or the permalink. The Metadata viewer and the formats are FS-019's.
 - `get_readiness` builds the checklist for someone who holds `dataset.change_dataset` while `data_is_public` is false. The Publish control beneath it is `<c-actions.pending>` (FS-016).
-- `get_project_info` names the project only where `project_is_visible`, and counts the project's other datasets the viewer may open (all of them for someone who may change the project).
+- `get_project_info` names the project only where `project_is_visible` (a private project is to be named and linked, FS-011 US-12), and counts the project's other datasets the viewer may open (all of them for someone who may change the project).
+- A dataset has no Statistics tab (US-15, https://github.com/FAIR-DM/fairdm/issues/406).
 
 ### Editing and deleting a dataset
 
-- A dataset is edited through the shared editing pages (FS-009). `EditDetails` uses `DatasetForm` (`image`, `name`, `project`, `license`, `reference`, `visibility`; `reference` a `PublicationChoiceField`, `visibility` a choice of Private and Public). `DatasetForm.manager_only_fields` are `visibility` and `project`, which `ManagerOnlyFieldsMixin` leaves out for someone who may not manage the dataset (FS-008).
+- A dataset is edited through the shared editing pages (FS-009). `EditDetails` uses `DatasetForm` (`image`, `name`, `project`, `license`, `reference`, `visibility`; `reference` a `PublicationChoiceField`, `visibility` a choice of Private and Public). `DatasetForm.manager_only_fields` are `visibility` and `project`, which `ManagerOnlyFieldsMixin` leaves out for someone who may not manage the dataset (FS-008). A published dataset cannot be made private (FS-016 US-7); today nothing refuses it.
 - `DeleteRecord` lists what goes with a dataset as counts by record type (`related_objects_summary`) and lands on `dataset-list`. Deleting a dataset deletes its samples and measurements and its descriptions, dates, identifiers and literature relations; a sample of another dataset that its measurements name stays. It is refused while a measurement in another dataset names one of its samples (`Measurement.sample` is `on_delete=RESTRICT`, FS-013).
 - A published dataset cannot be deleted. Removing one means unpublishing it first, which is FS-016's. On `main` this is not built: `DeleteRecord` does not read `published`, so a published dataset is deleted like any other (https://github.com/FAIR-DM/fairdm/issues/884).
 - A dataset in a project is kept when the project is deleted, no longer in any project, unless the person deleting the project chooses to delete its datasets too; that choice is refused if any of them is published (FS-011 US-11). On `main` a dataset is deleted with its project, which is refused while any of the project's datasets is public.
@@ -256,7 +269,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **The create page asks for four things** (name, visibility, licence, project) through one declared form, and offers only projects the researcher may use.
 - **A licence default applies however a dataset is created**, read from the portal's setting when the dataset is saved.
 - **FairDM recommends three licences**, CC0 1.0, CC BY 4.0 and CC BY-SA 4.0, and seeds them with the `seed_licenses` command, a required step of setting up a portal (ruled 2026-12-16), not with a migration, because which licences a portal offers is its own choice. The NonCommercial and NoDerivatives licences fail the Open Definition and are not seeded.
-- **The datasets list shows public datasets to everyone**, whether published or not.
+- **The datasets list shows public datasets to everyone**, whether published or not, and whatever their project's visibility (FS-008, ruled 2026-12-16).
 - **A visitor reads an unpublished dataset's description and nothing drawn from its records**: no counts, charts, map or variables.
 - **"The dataset is public" is a recommended checklist item**, because publishing makes a dataset public.
 - **A published dataset cannot be deleted** (ruled 2026-12-16). A public dataset that is not published can be, and the delete page says what goes with it. Removing a published dataset will mean unpublishing it first, through a takedown request the portal's data assessors review (FS-016).
@@ -265,7 +278,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 ## Out of scope
 
 - What every record carries, including a dataset's descriptions, dates, identifiers, keywords, portal ID, permalink and creator, and what becomes of a dataset when its project is deleted: FS-007, FS-011.
-- Credit, contributors, roles and levels on a dataset, who may see, change, manage or delete it, the fields only a manager is offered, and what a private project hides: FS-008.
+- Credit, contributors, roles and levels on a dataset, who may see, change, manage or delete it, the fields only a manager is offered, and the release rule, under which a project's visibility has no bearing on its datasets: FS-008.
 - The shared page anatomy, the editing pages and the delete page every record has, and recent activity: FS-009. How lists search, sort and filter, and the site search: FS-010.
 - A project's page, its Add dataset and the rule that a project holding a public dataset cannot be deleted: FS-011. A dataset's Samples and Measurements tabs: FS-013 and FS-014.
 - Publishing a dataset, the Publish action, what release means for a dataset's samples and measurements, and unpublishing a dataset through a takedown request the portal's data assessors review, so that it can then be deleted: FS-016.

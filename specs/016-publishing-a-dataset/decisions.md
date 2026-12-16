@@ -161,15 +161,34 @@ Questions put to the maintainer and their answers, as recorded in the old specif
 
 The same day, the maintainer ruled on deleting a project (https://github.com/FAIR-DM/fairdm/issues/297): its datasets are kept, no longer in any project, unless the person deleting it chooses to delete them too, and that choice is refused if any of them is published (FS-011).
 
-The ruling does not say whether the samples and measurements of a published dataset may be deleted, or changed by an import or its undo. Those are open questions, below.
+The ruling did not say whether the samples and measurements of a published dataset may be deleted, or changed by an import or its undo. The maintainer ruled on deleting them later the same day ("Rulings during the review of this specification", below); the maintainer then ruled that a published dataset offers no import and no undo (below).
 
 On `main`, nothing refuses deleting a published dataset. `DeleteRecord` (`fairdm/core/editing.py:384`) does not read `published` (https://github.com/FAIR-DM/fairdm/issues/884), and neither does the API's `BaseViewSet.perform_destroy` (`fairdm/api/viewsets.py:107`; https://github.com/FAIR-DM/fairdm/issues/904).
 
-## Open questions
+## Rulings during the review of this specification
 
-Recorded 2026-12-16. Each is the maintainer's to decide. The specification describes what the code does, its scenarios keep to what both sides agree on, and nothing here chooses.
+Ruled by the maintainer on 2026-12-16, on the questions this specification first recorded as open. None remains open. Each section gives the ruling, his reasoning, what had been weighed and what the code did when it was ruled.
 
-### Deleting a published dataset's samples and measurements
+### What release means for a dataset's samples and measurements, and publishing makes a dataset public
+
+**Ruled: a sample or measurement is released to everyone once its own dataset is public and published. Publishing a dataset makes it public, and a published dataset cannot be made private again; only a granted takedown request (US-5) unpublishes it. A project's visibility has no bearing on whether its datasets or their records are visible. The portal-wide listings, their counts and filter choices follow the same rule as every other view.** The release rule is FS-008's, and FS-008's decisions.md records the ruling in full, with the maintainer's reasoning ("Whether a project is private should have no bearing except perhaps controlling the default state."). This specification states what publishing changes under it as US-7; the code change is https://github.com/FAIR-DM/fairdm/issues/913.
+
+**The maintainer's reasoning, for publishing.** Once a dataset is published others may cite it, so publishing makes it public, and it cannot quietly return to private. The published-but-private state that the listings and `data_is_public` were written around then stops arising, and one rule serves every view.
+
+**What the code did when it was ruled.** The question had been recorded here as pointing to FS-008's open question. As the code did it:
+
+- Most views release a record when its own dataset is public and published and no private project hides that dataset: `released_to_everyone()` (`fairdm/core/managers.py:25-38`) and `RecordVisibilityMixin.visible_to` (`fairdm/core/managers.py:179`), read by the sample's and measurement's pages, a dataset's, project's and contributor's Samples and Measurements tabs, their counts, charts and maps, the record search, exports and the metadata formats; `Dataset.data_is_public` (`fairdm/core/dataset/models.py:391-398`) and `dataset_records_visible` (`fairdm/core/dataset/plugins.py:75-96`) on the dataset's page; `get_public_filter` and `FairDMVisibilityFilter` (`fairdm/api/filters.py:38`, `:71`) in the API.
+- The portal-wide listings release a record when its own dataset is published and no private project hides it, and do not read the dataset's own visibility: `DataTableView.get_queryset` (`fairdm/contrib/collections/views.py:79-86`, `published().outside_private_projects()`), the sample column (`MeasurementTable.render_sample`, `fairdm/contrib/collections/tables.py:226-254`) and the filter choice lists (`published_related_queryset`, `fairdm/registry/factories.py:386-415`).
+- Nothing makes a published dataset public. The administration interface saves a private dataset as published (`tests/test_core/test_dataset/test_admin.py:38`), and `data_is_public` checks both fields because, as its docstring says, "Publishing is meant to make a dataset public, so a published dataset should never be private. The two fields are still set separately, so both are checked." 018 assumed the same ("A published dataset is always public, because publishing makes it public. The code does not enforce that yet. Enforcing it belongs to the checked publication process (R22), not to these pages."), and its key entity Published says "a published dataset is never private".
+- Every side agreed on the rest, and the ruling keeps it except for the private project: a dataset that is not published releases no sample or measurement to a visitor anywhere, a record's own dataset decides, and a dataset unpublished stops releasing its records at the next request. A private project hid what was beneath it, which the ruling reverses.
+
+### A published dataset's samples and measurements cannot be deleted
+
+**Ruled: the samples and measurements of a published dataset cannot be deleted anywhere: not on their delete pages, through the API, in the administration interface, or by undoing an import. They are removed only through a takedown request, as the dataset itself is (US-5).** US-8 states it; the code change is https://github.com/FAIR-DM/fairdm/issues/913.
+
+**The maintainer's reasoning.** The reason a published dataset may not be deleted is that others cite it and reuse its data, and the data is its samples and measurements: deleting them one at a time would empty a cited dataset as surely as deleting it. So they are protected with the dataset, and one route, the takedown request, removes released data.
+
+**What was weighed.** The question was recorded as open earlier the same day.
 
 **The case.** The ruling above protects a published dataset from deletion. It says nothing of the samples and measurements the dataset holds. Deleting them one at a time removes the data a citation of the dataset refers to as surely as deleting the dataset would. Nothing refuses it today.
 
@@ -184,7 +203,7 @@ Recorded 2026-12-16. Each is the maintainer's to decide. The specification descr
 - The edge case of the old shared editing pages specification (024, now FS-009): "A dataset is public. Its samples and measurements may still be edited and deleted by those with the right to, as they may be today." It speaks of a public dataset, written before a published state existed. Its FR-031 lists what protects a record from deletion: a project with a public dataset and a sample with measurements made on it, and nothing else.
 - The ruling names the dataset only.
 
-**What the code does today.** Nothing reads `published` when a sample or measurement is deleted, by any route:
+**What the code did when it was ruled.** Nothing reads `published` when a sample or measurement is deleted, by any route:
 
 - The portal's delete page, `DeleteRecord` (`fairdm/core/editing.py:384`), reads no `published` flag. It refuses a project that holds a public dataset (`fairdm/core/editing.py:492-494`) and whatever the deletion collector finds restricted or protected, which for a sample is a measurement made on it (`Measurement.sample`, `on_delete=models.RESTRICT`, `fairdm/core/measurement/models.py:100-106`). A measurement's own rules refuse nothing.
 - The API: every sample and measurement viewset is built on `BaseViewSet` (`generate_viewset`, `fairdm/api/viewsets.py:312`), whose `perform_destroy` (`fairdm/api/viewsets.py:107-129`) refuses only `PublicDatasetsProtect`, `ProtectedError` and `RestrictedError`.
@@ -196,24 +215,21 @@ Recorded 2026-12-16. Each is the maintainer's to decide. The specification descr
 
 ### Importing into, or undoing an import of, a published dataset
 
+**Ruled by the maintainer on 2026-12-16:** "published records can't be modified during import. Import should not even be offered for published datasets." On a published dataset the import action is not shown or offered anywhere, so an import can neither add to nor change a published dataset, and undoing an import cannot touch it either. Export stays available. FS-018 states it as its US-13, and its decisions.md records the ruling; the code change is https://github.com/FAIR-DM/fairdm/issues/913.
+
+**His reasoning.** Released records are what others cite and reuse, so a file may not alter them, and offering an import only to refuse what it would do serves nobody. It completes the rulings above: a published dataset stays public, its records cannot be deleted, and they cannot be changed by an import.
+
+**What was weighed.** The question was recorded as open earlier the same day.
+
 **The case.** Importing into a dataset adds and changes its samples and measurements. Undoing an import deletes the records it added and restores the values it changed. On a published dataset both change released data. FS-018's decisions.md describes it under "Where the code differs" ("Undo asks for the dataset's import permission and nothing else"), and FS-018's Behaviour and Out of scope point here.
 
 **One side: undo is refused wherever the portal would refuse the same change by hand, a published dataset included.** The old import specification (041, now FS-018): its US2 scenario 4 ("Given an undo of records the portal would not let the person delete or change by hand … refused as the portal refuses it by hand"), its FR-026 ("or when the portal would refuse the person that deletion or change by hand") and its D8 ("it is refused wherever the portal would refuse the same deletion or change by hand, for instance on a published dataset").
 
 **The other side: undo needs only the import permission.** 041's D20, ruled on the maintainer's behalf on 2026-11-24: "undo needs only the dataset's import permission … The per-record permission check is dropped", reasoning that the portal holds no rule about a dataset's published state that blocks a change. FS-018 states D20 as its current intent.
 
-**What later bears on it.** The ruling of 2026-12-16 protects a published dataset from deletion; it says nothing of its records or of imports.
+**What later bears on it.** The ruling of 2026-12-16 protects a published dataset from deletion. A later ruling the same day protects its samples and measurements from deletion by any route, undoing an import included ("A published dataset's samples and measurements cannot be deleted", above), so an undo that would delete records an import added to a published dataset is refused. The ruling on import, above, then settled the rest.
 
-**What the code does today.** Neither side's published-dataset rule is checked. `ImportUndo` (`fairdm/contrib/import_export/undo.py:23`) checks no permission of its own and reads no `published` flag; a record is in its way only when it is missing, has changed since the import or has measurements (`ImportUndo.conflicts`, `undo.py:88`; `JobDetail.undo_blocked`, `fairdm/contrib/import_export/plugins.py:845`). The import pages need only `dataset.import_data` (`can_import`, `fairdm/contrib/import_export/plugins.py:51-63`), held at the edit level (`fairdm/contrib/contributors/access.py:26`). `RecordResource` and `ImportRun` read no `published` flag, so an import adds to and changes a published dataset like any other.
-
-### What release means for a dataset's samples and measurements
-
-The release rule, who may see a dataset's samples and measurements, is FS-008's, and the open question on it (whether a sample or measurement is released when its dataset is public, or only when it is public and published, and how a private project bears on it) is recorded in FS-008's decisions.md. So is the related question of a dataset that is published and still private, whose records the portal-wide listings show today while every other public view requires public and published. This specification points there; what it says of release waits on those answers. As the code does it today:
-
-- Most views release a record when its own dataset is public and published and no private project hides that dataset: `released_to_everyone()` (`fairdm/core/managers.py:25-38`) and `RecordVisibilityMixin.visible_to` (`fairdm/core/managers.py:179`), read by the sample's and measurement's pages, a dataset's, project's and contributor's Samples and Measurements tabs, their counts, charts and maps, the record search, exports and the metadata formats; `Dataset.data_is_public` (`fairdm/core/dataset/models.py:391-398`) and `dataset_records_visible` (`fairdm/core/dataset/plugins.py:75-96`) on the dataset's page; `get_public_filter` and `FairDMVisibilityFilter` (`fairdm/api/filters.py:38`, `:71`) in the API.
-- The portal-wide listings release a record when its own dataset is published and no private project hides it, and do not read the dataset's own visibility: `DataTableView.get_queryset` (`fairdm/contrib/collections/views.py:79-86`, `published().outside_private_projects()`), the sample column (`MeasurementTable.render_sample`, `fairdm/contrib/collections/tables.py:226-254`) and the filter choice lists (`published_related_queryset`, `fairdm/registry/factories.py:386-415`).
-- Nothing makes a published dataset public. The administration interface saves a private dataset as published (`tests/test_core/test_dataset/test_admin.py:38`), and `data_is_public` checks both fields because, as its docstring says, "Publishing is meant to make a dataset public, so a published dataset should never be private. The two fields are still set separately, so both are checked." 018 assumed the same ("A published dataset is always public, because publishing makes it public. The code does not enforce that yet. Enforcing it belongs to the checked publication process (R22), not to these pages."), and its key entity Published says "a published dataset is never private".
-- Everyone agrees on the rest: a dataset that is not published releases no sample or measurement to a visitor anywhere, a private project hides what is beneath it, a record's own dataset decides, and a dataset unpublished stops releasing its records at the next request.
+**What the code did when it was ruled.** Neither side's published-dataset rule is checked. `ImportUndo` (`fairdm/contrib/import_export/undo.py:23`) checks no permission of its own and reads no `published` flag; a record is in its way only when it is missing, has changed since the import or has measurements (`ImportUndo.conflicts`, `undo.py:88`; `JobDetail.undo_blocked`, `fairdm/contrib/import_export/plugins.py:845`). The import pages need only `dataset.import_data` (`can_import`, `fairdm/contrib/import_export/plugins.py:51-63`), held at the edit level (`fairdm/contrib/contributors/access.py:26`). `RecordResource` and `ImportRun` read no `published` flag, so an import adds to and changes a published dataset like any other.
 
 ## Where the code differs
 
@@ -228,3 +244,7 @@ Checked against the code on this branch. Each item names the material above that
 ### Publishing from the dataset's page
 
 - **Publish sits beneath "Ready to publish?" and does nothing yet** (018's clarification "Where does Publish sit on a dataset? → A: In its "Ready to publish?" panel"). It is drawn with `<c-actions.pending>`, disabled, for someone who may manage a dataset whose data is not public (`fairdm/core/dataset/templates/dataset/dataset_detail.html:35-45`), as FS-012 records. An older publish confirmation, `DatasetPublishConfirm` (`fairdm/contrib/import_export/views.py:20-61`), asks for `dataset.can_publish` and is routed nowhere (https://github.com/FAIR-DM/fairdm/issues/347); its Learn more link leads to a users' guide page that does not exist (https://github.com/FAIR-DM/fairdm/issues/616). `can_publish` is declared in `Dataset.Meta.permissions` (`fairdm/core/dataset/models.py:378`), held at the manage level (`fairdm/contrib/contributors/access.py:35`) and by the Data Curator across the portal (`fairdm/portal_roles.py:85`). A docstring in `PortalRoles._permissions_for` (`fairdm/portal_roles.py:282`) still says that no model declares it.
+
+### The rulings of 2026-12-16
+
+- **Publishing does not yet make a dataset public, and a published dataset's records can still be deleted** (the rulings above, US-7, US-8). Until https://github.com/FAIR-DM/fairdm/issues/913 is built, the administration interface saves a private dataset as published, nothing refuses making a published dataset private, and the delete pages, the API's `BaseViewSet.perform_destroy`, the administration interface and `ImportUndo.delete_created` delete a published dataset's samples and measurements, and the import pages and undo read no `published` flag, as the rulings' "What the code did when it was ruled" lists.

@@ -1104,11 +1104,17 @@ credit for the same reason.
 
 **ADR:** none. An implementation detail of one method.
 
-## Open questions
+## Rulings during the review of this specification
 
-Recorded on 2026-12-16. Two questions about the release rule are the maintainer's to decide. Until they are decided, the specification describes what the code does and keeps its scenarios to what every side agrees on: a record of a private dataset that is not published is never shown to a visitor, a record of a public, published dataset in no private project is shown to everyone, and a person holding a level on a record, its dataset or that dataset's project sees it whatever the dataset's flags. Two related questions are FS-016's and are recorded in its decisions.md: whether the samples and measurements of a published dataset may be deleted, and whether an import into a published dataset, or undoing one, may change them (the second is also described under FS-018's import history).
+Ruled by the maintainer on 2026-12-16, on two questions this specification first recorded as open. Each section gives the ruling, his reasoning, what had been weighed, and what the code did when it was ruled. The code change is https://github.com/FAIR-DM/fairdm/issues/913; US-17 and US-18 state what it builds. Related rulings of the same day are recorded in FS-016's decisions.md: publishing a dataset makes it public and it cannot be made private again, a published dataset's samples and measurements cannot be deleted, and a published dataset offers no import and no undo (FS-018).
 
 ### Q1 — What releases a sample or a measurement to everyone
+
+**Ruled: a sample or measurement is released to everyone once its own dataset is public and published. Publishing a dataset makes it public. A project's visibility has no bearing on whether its datasets or their records are visible; at most it sets the default visibility of a new dataset created in it.** A team keeps a dataset private, for instance under embargo, by setting the dataset's own visibility. A public dataset in a private project links to the project, and a visitor who may not see the project is shown that it is private, with a lock symbol, instead of the project's page (FS-011 US-12).
+
+**The maintainer's reasoning.** "Whether a project is private should have no bearing except perhaps controlling the default state." A dataset is the unit a portal cites and releases, so its own visibility is the one place a team says whether it may be read; a project above it is how a team organises its work, not a second lock on what it has chosen to release. The ruling reverses the rule the code had, in which a private project hid every dataset and record beneath it everywhere (https://github.com/FAIR-DM/fairdm/pull/629). Today every new dataset starts private (FS-012); nothing yet reads the project's visibility for that default.
+
+**What was weighed.**
 
 **The case.** A sample or a measurement has no visibility of its own. It follows its own dataset (a measurement its own, never its sample's). For someone who holds no level on it, on its dataset or on that dataset's project, and no portal-wide right, what makes it visible: its dataset being public, its dataset being published, or both? And does a private project above the dataset hide it?
 
@@ -1129,7 +1135,7 @@ Recorded on 2026-12-16. Two questions about the release rule are the maintainer'
 
 **A private project.** 023's Released, `CONTEXT.md` and https://github.com/FAIR-DM/fairdm/pull/629 ("Hide every dataset and record inside a private project") hide a dataset's records behind a private project. 022 FR-046: "A person listed on a record MUST be able to open it at their level whatever the visibility of the records above it, and MUST gain nothing over those records from it."
 
-**What the code does today.**
+**What the code did when it was ruled.**
 
 - `released_to_everyone()` (`fairdm/core/managers.py:25-38`): the record's own dataset is public **and** published, and no private project hides it (`no_private_project`, `fairdm/core/managers.py:9-22`).
 - `RecordVisibilityMixin.visible_to(user)` (`fairdm/core/managers.py:179-206`): those records, and those the user holds the view level on, on the record or from its dataset or that dataset's project, and every record for a user whom `view_dataset` or `change_dataset` reaches on every record (a superuser or a Data Curator).
@@ -1143,6 +1149,12 @@ Recorded on 2026-12-16. Two questions about the release rule are the maintainer'
 
 ### Q2 — The records of a published but private dataset on the portal-wide listings
 
+**Ruled: this follows from Q1. The portal-wide listings, their counts and their filter choices use the same rule as every other view: a record is listed when its own dataset is public and published. A published dataset cannot be made private again; only a granted takedown request unpublishes it (FS-016 US-5, https://github.com/FAIR-DM/fairdm/issues/296).**
+
+**The maintainer's reasoning.** With publishing making a dataset public, and a published dataset unable to return to private, the published-but-private state the listings were built around stops arising, and one rule serves every view. A row on a listing then never leads to a page that refuses the same visitor. ADRs 0013 and 0015, which describe the listings' old rule, are amended when the code changes.
+
+**What was weighed.**
+
 **The case.** A dataset that is published and private. The portal-wide listing of each sample and measurement type lists its records, to every viewer. Every other view lists or opens them only for someone holding a level, because they require the dataset to be public as well as published. A row on a listing can therefore lead to a sample whose page answers "not found" to the same visitor.
 
 **Publication alone decides presence on a listing.**
@@ -1153,7 +1165,7 @@ Recorded on 2026-12-16. Two questions about the release rule are the maintainer'
 
 **Public and published, as every other view has it.** 018's key entity Published and its assumption, 023's Released and `CONTEXT.md` "Visibility", quoted under Q1, and every surface Q1 lists.
 
-**What the code does today.**
+**What the code did when it was ruled.**
 
 - `DataTableView.get_queryset` (`fairdm/contrib/collections/views.py:79-92`) lists `published().outside_private_projects()`, and its type tabs count the same (`fairdm/contrib/collections/views.py:122-128`). `published()` (`fairdm/core/managers.py:159-169`) reads `dataset__published` alone and `outside_private_projects()` (`:171-177`) the project; neither reads the dataset's visibility.
 - The filters' choice lists: `published_related_queryset` (`fairdm/registry/factories.py:386-415`) offers `Dataset.all_objects.published().outside_private_projects()`; its docstring calls a published-but-private dataset "the ordinary state".
@@ -1192,3 +1204,7 @@ Checked against the code on `main` on 2026-12-16. The sections above keep what t
 ### What a contributor is credited on
 
 - **019 D10** holds: `get_visible_contributions` marks each credit with `kind`, and with `record` for projects and datasets only.
+
+### The release rule
+
+- **A private project still hides what is beneath it, and the listings still test publication alone** (the rulings on Q1 and Q2 above, US-17, US-18). Until https://github.com/FAIR-DM/fairdm/issues/913 is built, the code does what those sections list under "What the code did when it was ruled": `no_private_project`, `outside_private_projects()` and `released_to_everyone()` (`fairdm/core/managers.py`), `Dataset.open_to_everyone` and `get_visible()` (`fairdm/core/dataset/models.py`), `get_public_filter` (`fairdm/api/filters.py`), the pickers (`fairdm/contrib/autocomplete/views.py`), the listings (`fairdm/contrib/collections/views.py`, `tables.py`, `fairdm/registry/factories.py`) and `get_public_datasets` and `get_visible_contributions` (`fairdm/contrib/contributors/models.py`) read a project's visibility, and nothing makes a published dataset public.

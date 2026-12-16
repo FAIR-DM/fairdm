@@ -68,7 +68,7 @@ A visitor follows a credit to the person behind it and learns who they are, wher
 5. **Given** a person credited in several roles and with many collaborators, **When** the page opens, **Then** each role is listed with its count, most frequent first, and the collaborators card shows the most frequent eighteen, ties by name, and counts the rest.
 6. **Given** a person with nothing recorded but a name, **When** a visitor opens the page, **Then** every card is still shown and says what is missing.
 7. **Given** any person, **When** the page renders, **Then** its schema.org description is in the page head, and neither carries the email address.
-8. **Given** any person, **When** the page opens, **Then** its first tab is the overview, there is no Statistics, Network or Members tab, and the Members address answers "not found".
+8. **Given** any person, **When** the page opens, **Then** its first tab is the overview, there is no Statistics, Network or Members tab, and the Members address answers "not found". A Statistics tab is US-14.
 9. **Given** a person on their own page, **When** it opens, **Then** Edit profile is offered and Contact is not. **Given** anyone else, a superuser included, **Then** Contact is shown as not available yet.
 
 ### US-6 — A user sees what their own profile is missing — **delivered**
@@ -162,6 +162,20 @@ Delivered before this spec was written; described from the code in https://githu
 
 1. **Given** a portal's subclass of `PersonProfileForm` named under `person` in `FAIRDM_PROFILE_FORMS`, **When** anyone edits a person, **Then** that form is used. **Given** no entry, **Then** the shipped form is.
 2. **Given** a portal template that extends a person's page, **When** it overrides one of its `overview.` blocks, **Then** that card changes and the rest render as shipped.
+
+
+### US-14 — A user reads a person's statistics
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/406
+
+A reader wants to see what a person has contributed over time and in which roles, and who they have worked with.
+
+**Acceptance scenarios**
+
+1. **Given** a person, **When** anyone opens their Statistics tab, **Then** it shows what they have contributed over time and in which roles, and who they have worked with.
+2. **Given** a person credited on records the viewer may not see, **When** they read the tab, **Then** every figure is taken only over records they may see.
+3. **Given** a reader who wants one field plotted against another, or views, downloads or citations, **When** they read the tab, **Then** none is offered: those are left to an addon.
+4. **Given** the tab built, **When** a person's page opens, **Then** a Statistics tab is among its tabs, and US-5 scenario 8 no longer holds for it.
 
 ## Behaviour
 
