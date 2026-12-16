@@ -2,7 +2,7 @@
 
 **Serves**: G1 (A core data model of projects, datasets, samples, measurements and contributors that domain schemas can extend and rely on), G5 (A modern, extensible interface that every portal gets by default, with no frontend work), G6 (Core records can be created and edited by hand through the portal), G12 (Private and public data sit side by side, controlled per object), G14 (Dataset metadata is complete enough for a formal-publication addon to submit it unaided)
 
-A project is the outermost record a portal holds: the piece of research that its datasets, and through them its samples and measurements, were collected for. Beyond what every record carries (FS-007), a project has a lifecycle status, an optional owning organisation and the awards that funded it, held in the shape DataCite defines for a funding reference. A researcher finds projects in the projects list, registers one from three fields and becomes its manager, and fills in the rest through the editing pages every record shares (FS-009). A project's page is the landing page people are sent to from a grant report or a paper: who leads it, when it runs, what its datasets hold and how much of it the reader may see, with a checklist for its team of what the record still lacks. Deleting a project never deletes a published dataset with it. An administrator finds, corrects and exports projects in the administration interface, and a developer loads projects with all their metadata in a bounded number of queries.
+A project is the outermost record a portal holds: the piece of research that its datasets, and through them its samples and measurements, were collected for. Beyond what every record carries (FS-007), a project has a lifecycle status, an optional owning organisation and the awards that funded it, held in the shape DataCite defines for a funding reference. A researcher finds projects in the projects list, registers one from three fields and becomes its manager, and fills in the rest through the editing pages every record shares (FS-009). A project's page is the landing page people are sent to from a grant report or a paper: who leads it, when it runs, what its datasets hold and how much of it the reader may see, with a checklist for its team of what the record still lacks. Deleting a project keeps its datasets, no longer in a project, unless the person deleting it chooses to delete them too. An administrator finds, corrects and exports projects in the administration interface, and a developer loads projects with all their metadata in a bounded number of queries.
 
 ## User stories
 
@@ -136,16 +136,20 @@ A researcher who registered a project twice deletes the empty copy from its page
 2. **Given** a project whose own rules refuse its deletion, **When** its deletion is attempted on the delete page, through the API (FS-020) or in code, **Then** nothing is deleted, the delete page says what stops it and offers no way to confirm, and the API answers with the reason.
 3. **Given** a project deleted, **When** the deletion completes, **Then** the person lands on the projects list and is told it was deleted.
 
-### US-11 — A user's published dataset is never deleted with its project
+### US-11 — A user deletes a project and keeps its datasets, or deletes them too
 
-Issue: https://github.com/FAIR-DM/fairdm/issues/895
+Issue: https://github.com/FAIR-DM/fairdm/issues/297
 
-A published dataset may not be deleted (FS-012), so it never goes with its project when the project is deleted, whether it is public or private.
+A research group closes a project it registered for a grant that was never awarded. Two of its datasets belong to other work, so the group deletes the project and keeps them. Another time, the group deletes a project together with the draft datasets it set up for it.
 
 **Acceptance scenarios**
 
-1. **Given** a project holding a published dataset, public or private, **When** someone who may delete the project attempts its deletion, on the delete page, through the API (FS-020) or in code, **Then** the published dataset is not deleted.
-2. **Given** a dataset of the project published after the project's delete page was opened, **When** the deletion is confirmed, **Then** the published dataset is not deleted.
+1. **Given** a project with datasets, **When** someone who may delete it confirms the deletion without asking for its datasets to be deleted, **Then** the project is deleted, and each of its datasets stays, with its samples and measurements, no longer in any project.
+2. **Given** a project with datasets, **When** its delete page is shown, **Then** it says that its datasets will be kept, and offers an option to delete its datasets too.
+3. **Given** that option chosen, **When** the deletion is confirmed, **Then** the datasets the person may delete are deleted with the project, with their samples and measurements, and any dataset of the project they may not delete stays, no longer in any project. The page has said which datasets go and which stay.
+4. **Given** that option chosen and a published dataset among the project's datasets, **When** the deletion is confirmed, **Then** it is refused as a whole: nothing is deleted, nothing is detached, and the page says that a published dataset cannot be deleted (FS-012) and names it as far as the viewer may see it.
+5. **Given** that option chosen and a dataset of the project published after the delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
+6. **Given** a project with datasets, **When** it is deleted through the API (FS-020) or in code, **Then** its datasets are kept, no longer in any project.
 
 ## Behaviour
 
@@ -182,11 +186,11 @@ A published dataset may not be deleted (FS-012), so it never goes with its proje
 
 ### Deleting a project
 
-- `prevent_project_deletion_with_datasets`, a `pre_delete` receiver in `fairdm/core/project/models.py`, raises `PublicDatasetsProtect` (carrying the blocking datasets) when the project has a public dataset, however the deletion is attempted. A project with only private datasets is deleted with them by cascade (FS-007).
-- The shared delete page (`DeleteRecord`, FS-009) lists a project's public datasets as what stops it before anyone confirms, and catches `PublicDatasetsProtect` on confirmation to draw the page again in that state. The API's delete answers with `DeleteRefused` (`fairdm/api/viewsets.py`).
+- Deleting a project keeps its datasets: each dataset's `project` is set to none, and the dataset keeps its samples, measurements, credits and visibility. Deleting the datasets as well is a choice on the project's delete page; it deletes only the datasets the person may delete (FS-008), keeps the rest, and is refused as a whole if any of the project's datasets is published, because a published dataset cannot be deleted (FS-012). Ruled 2026-12-16 (https://github.com/FAIR-DM/fairdm/issues/297).
+- On `main` this is not built: `Dataset.project` is `on_delete=CASCADE`, so a project's datasets are deleted with it, and `prevent_project_deletion_with_datasets`, a `pre_delete` receiver in `fairdm/core/project/models.py`, raises `PublicDatasetsProtect` (carrying the blocking datasets) when the project has a public dataset, however the deletion is attempted.
+- On `main` the shared delete page (`DeleteRecord`, FS-009) lists a project's public datasets as what stops it before anyone confirms, and catches `PublicDatasetsProtect` on confirmation to draw the page again in that state. The API's delete answers with `DeleteRefused` (`fairdm/api/viewsets.py`).
 - A private dataset whose samples another dataset's measurements were made on also stops the deletion, through `Measurement.sample` (`on_delete=RESTRICT`, FS-013).
-- Which of a project's datasets should stop its deletion, or whether its datasets should be detached from it instead, is an open question: https://github.com/FAIR-DM/fairdm/issues/297. The rules above are what the code does.
-- A published dataset may not be deleted (FS-012), so it may not go with its project either (US-11). On `main` a published dataset that is private is deleted with its project, because the receiver checks only `visibility`.
+- On `main` a published dataset that is private is deleted with its project, because the receiver checks only `visibility`.
 
 ### Administration
 
@@ -204,7 +208,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Visibility and the owning organisation are offered only to someone who may manage the project**, because they decide who holds rights over it.
 - **The page counts only what the viewer may see**, so a visitor's figures match the tabs they can open.
 - **Projects do not choose a page template by type**: they have a fixed schema, and a portal overrides the template or its blocks.
-- **A published dataset is never deleted with its project** (ruled 2026-12-16 for datasets, FS-012). Which other datasets stop a project's deletion, or whether they are detached from it instead, is open (#297).
+- **Deleting a project keeps its datasets unless the person chooses to delete them too** (ruled 2026-12-16, #297). A dataset is cited and credited on its own, so it outlives the project it was filed under; deleting datasets is never a side effect. The choice to delete them deletes only what the person may delete, and is refused whole if any is published (FS-012).
 - **Bulk status actions set the status their label names**, and an administrator sees at a glance which projects lack an abstract or a start date.
 
 ## Out of scope

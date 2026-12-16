@@ -41,7 +41,7 @@ A developer writing a query that does not think about visibility gets no private
 1. **Given** a private and a public dataset, **When** datasets are read through `Dataset.objects`, **Then** only the public one is returned.
 2. **Given** the same two datasets, **When** they are read through `Dataset.all_objects`, **Then** both are returned, and every condition applied to that route holds.
 3. **Given** a query already narrowed through `Dataset.objects`, **When** its methods are read, **Then** none of them offers to add private datasets back.
-4. **Given** a sample, a measurement or a description, date or identifier of a private dataset, **When** it follows its relation to the dataset, **Then** the dataset is reached. **Given** a project being deleted, **When** the deletion reaches its private datasets, **Then** they are deleted with it.
+4. **Given** a sample, a measurement or a description, date or identifier of a private dataset, **When** it follows its relation to the dataset, **Then** the dataset is reached. **Given** a project being deleted with the choice to delete its datasets too, **When** the deletion reaches its private datasets, **Then** they are reached and deleted with it (FS-011).
 5. **Given** an administrator in the administration interface, **When** the list of datasets is shown, **Then** private datasets are in it.
 
 ### US-4 — A developer loads datasets and their metadata in a bounded number of queries — **delivered**
@@ -63,6 +63,7 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** a portal with no licences, **When** `seed_licenses` runs, **Then** CC0 1.0, CC BY 4.0 and CC BY-SA 4.0 exist, each with its text and address, and no NonCommercial or NoDerivatives licence is created.
 2. **Given** a portal on which `seed_licenses` has run, **When** it runs again, **Then** nothing changes, including a licence the portal has edited under one of those names.
 3. **Given** a portal that offers other licences as well, **When** `seed_licenses` runs, **Then** they are left as they are.
+4. **Given** a portal being set up, **When** its setup runs `seed_licenses` after `migrate`, as it runs `sync_vocabularies` (FS-007), **Then** the recommended licences are offered. **Given** a portal on which `migrate` has run and `seed_licenses` has not, **Then** it holds no licence and a new dataset carries none.
 
 ### US-6 — A user finds a dataset in the datasets list — **delivered**
 
@@ -212,7 +213,7 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 
 ### Licences
 
-- `seed_licenses` (`fairdm/management/commands/seed_licenses.py`) creates the licences in `RECOMMENDED_LICENSE_NAMES` (CC0 1.0, CC BY 4.0, CC BY-SA 4.0) with `get_or_create` on the licence name, reading their text and address from `django-content-license`'s own fixture, and leaves alone a licence already recorded under one of those names. Neither `migrate` nor the base image's start sequence runs it; the portal tutorial runs it after `migrate` and `sync_vocabularies`. A portal adds any other licence it wants itself.
+- `seed_licenses` (`fairdm/management/commands/seed_licenses.py`) creates the licences in `RECOMMENDED_LICENSE_NAMES` (CC0 1.0, CC BY 4.0, CC BY-SA 4.0) with `get_or_create` on the licence name, reading their text and address from `django-content-license`'s own fixture, and leaves alone a licence already recorded under one of those names. Running it is a required step of every portal's setup, after `migrate`, as `sync_vocabularies` is (FS-007); neither `migrate` nor the base image's start sequence runs it, and the portal tutorial runs it after `migrate` and `sync_vocabularies`. A portal adds any other licence it wants itself.
 
 ### The datasets list
 
@@ -239,7 +240,7 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 - A dataset is edited through the shared editing pages (FS-009). `EditDetails` uses `DatasetForm` (`image`, `name`, `project`, `license`, `reference`, `visibility`; `reference` a `PublicationChoiceField`, `visibility` a choice of Private and Public). `DatasetForm.manager_only_fields` are `visibility` and `project`, which `ManagerOnlyFieldsMixin` leaves out for someone who may not manage the dataset (FS-008).
 - `DeleteRecord` lists what goes with a dataset as counts by record type (`related_objects_summary`) and lands on `dataset-list`. Deleting a dataset deletes its samples and measurements and its descriptions, dates, identifiers and literature relations; a sample of another dataset that its measurements name stays. It is refused while a measurement in another dataset names one of its samples (`Measurement.sample` is `on_delete=RESTRICT`, FS-013).
 - A published dataset cannot be deleted. Removing one means unpublishing it first, which is FS-016's. On `main` this is not built: `DeleteRecord` does not read `published`, so a published dataset is deleted like any other (https://github.com/FAIR-DM/fairdm/issues/884).
-- A dataset in a project is deleted with the project, which is refused while any of its datasets is public (FS-011).
+- A dataset in a project is kept when the project is deleted, no longer in any project, unless the person deleting the project chooses to delete its datasets too; that choice is refused if any of them is published (FS-011 US-11). On `main` a dataset is deleted with its project, which is refused while any of the project's datasets is public.
 
 ### Administration
 
@@ -249,11 +250,12 @@ A portal administrator repairs what went wrong elsewhere: they find a dataset by
 
 Full reasoning, rejected alternatives and history: [decisions.md](decisions.md). Research: [research.md](research.md).
 
+- **Private by default, with openness encouraged at every reasonable step** (ruled 2026-12-16, #764). A dataset created in code is private; the create page pre-selects Public, so a person who registers one is invited to share it.
 - **`Dataset.objects` leaves private datasets out**, so code that forgets to ask exposes nothing. `Dataset.all_objects` is the explicit route, and no method widens a query already narrowed.
 - **Visibility governs a dataset's metadata; publication governs its data.** Saying what one is working on belongs to the researcher; releasing data is a checked process (FS-016).
 - **The create page asks for four things** (name, visibility, licence, project) through one declared form, and offers only projects the researcher may use.
 - **A licence default applies however a dataset is created**, read from the portal's setting when the dataset is saved.
-- **FairDM recommends three licences**, CC0 1.0, CC BY 4.0 and CC BY-SA 4.0, and seeds them with the `seed_licenses` command, not with a migration, because which licences a portal offers is its own choice. The NonCommercial and NoDerivatives licences fail the Open Definition and are not seeded.
+- **FairDM recommends three licences**, CC0 1.0, CC BY 4.0 and CC BY-SA 4.0, and seeds them with the `seed_licenses` command, a required step of setting up a portal (ruled 2026-12-16), not with a migration, because which licences a portal offers is its own choice. The NonCommercial and NoDerivatives licences fail the Open Definition and are not seeded.
 - **The datasets list shows public datasets to everyone**, whether published or not.
 - **A visitor reads an unpublished dataset's description and nothing drawn from its records**: no counts, charts, map or variables.
 - **"The dataset is public" is a recommended checklist item**, because publishing makes a dataset public.
@@ -262,7 +264,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Out of scope
 
-- What every record carries, including a dataset's descriptions, dates, identifiers, keywords, portal ID, permalink and creator, and a dataset being deleted with its project: FS-007.
+- What every record carries, including a dataset's descriptions, dates, identifiers, keywords, portal ID, permalink and creator, and what becomes of a dataset when its project is deleted: FS-007, FS-011.
 - Credit, contributors, roles and levels on a dataset, who may see, change, manage or delete it, the fields only a manager is offered, and what a private project hides: FS-008.
 - The shared page anatomy, the editing pages and the delete page every record has, and recent activity: FS-009. How lists search, sort and filter, and the site search: FS-010.
 - A project's page, its Add dataset and the rule that a project holding a public dataset cannot be deleted: FS-011. A dataset's Samples and Measurements tabs: FS-013 and FS-014.
