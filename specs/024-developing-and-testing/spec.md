@@ -6,7 +6,9 @@ A developer builds a portal on their own machine before anyone uses it, and test
 
 ## User stories
 
-### US-1 — A developer sets up a new portal on their own machine
+### US-1 — A developer sets up a new portal on their own machine — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer writes a compose file that runs FairDM's development image beside PostGIS, installs the portal's locked dependencies, and runs the portal's setup: `migrate`, then `sync_vocabularies`, then `seed_licenses`. Each is a command of its own, and nothing yet runs them together.
 
@@ -17,7 +19,9 @@ The developer writes a compose file that runs FairDM's development image beside 
 3. **Given** a portal on which `migrate` has run and `sync_vocabularies` has not, **When** a sample is saved, **Then** it is refused, because the vocabulary of sample statuses is not loaded (FS-007). Neither `migrate` nor the start of the portal loads the vocabularies.
 4. **Given** a portal on which `seed_licenses` has run, **When** it runs again, **Then** the three recommended licences exist once each and a licence the portal edited is left as it is.
 
-### US-2 — A developer runs their portal on the development image
+### US-2 — A developer runs their portal on the development image — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer's compose file names the development image and no Dockerfile of the portal's own. The source is mounted into the container, the dependencies are kept in a volume, and an edit reloads the server.
 
@@ -29,7 +33,9 @@ The developer's compose file names the development image and no Dockerfile of th
 4. **Given** a portal whose locked dependencies include packages installed from git and packages that compile, **When** they are installed on the development image, **Then** they install, with no system package added by the portal.
 5. **Given** a worker on the same image that waits for the web service to be healthy, **When** the stack starts, **Then** the two never install into the dependency volume at once, and the worker runs the portal's background tasks.
 
-### US-3 — A FairDM contributor runs FairDM's demo portal and its tests on the development image
+### US-3 — A FairDM contributor runs FairDM's demo portal and its tests on the development image — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A contributor to FairDM clones the repository and runs `docker compose up`. They get the demo portal on the development image built from their checkout, with the source mounted, and run the test suite in the same image as the pull-request checks.
 
@@ -56,7 +62,9 @@ The developer needs to see what a curator sees, then what a community manager se
 6. **Given** a portal built on FairDM and not part of it, **When** its developer runs the command in their own development environment, **Then** it works there exactly as it does for FairDM itself.
 7. **Given** a portal outside development whose database holds one of the development accounts, or another account a development command creates with the published password, **When** it starts or `manage.py check --deploy` runs, **Then** the check `fairdm.E501` names each such address and the portal refuses to start. **Given** a portal in development holding them, **When** `manage.py check --deploy` runs, **Then** `fairdm.E501` reports nothing.
 
-### US-5 — A developer fills a development database with fake records
+### US-5 — A developer fills a development database with fake records — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer runs `generate_fake_data` and gets people, organisations, projects, datasets, samples and measurements to look at, using the factories they wrote for their own sample and measurement types.
 
@@ -69,7 +77,9 @@ The developer runs `generate_fake_data` and gets people, organisations, projects
 5. **Given** `--clear`, **When** the command runs, **Then** every measurement, sample, dataset, project, credit, person and organisation in the database is deleted before new records are created.
 6. **Given** the records the command created, **When** the developer opens them, **Then** each project and dataset is private, and a project is owned by one of the organisations credited on it when it has one.
 
-### US-6 — A developer builds the records a test needs with FairDM's factories
+### US-6 — A developer builds the records a test needs with FairDM's factories — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer imports factories from `fairdm.factories` and creates exactly the projects, datasets, people and credits a test needs, with every required field filled in and no metadata they did not ask for.
 
@@ -84,7 +94,9 @@ The developer imports factories from `fairdm.factories` and creates exactly the 
 7. **Given** `ContributionFactory(contributor=person, content_object=record, level=ContributionLevel.MANAGE)`, **When** it is called, **Then** the person is credited on the record at that level, and a test can check what they may do with it.
 8. **Given** a factory of the developer's own, **When** it declares `factory.Faker("partial_date")` or another of FairDM's generators, **Then** the generator is found by name, with nothing to register.
 
-### US-7 — A FairDM contributor loads development data that reaches every state of the demo's pages
+### US-7 — A FairDM contributor loads development data that reaches every state of the demo's pages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A contributor working on a page of the demo portal runs one seed command and can open each state the page answers for, as a visitor and as a member of a team, without building records by hand.
 

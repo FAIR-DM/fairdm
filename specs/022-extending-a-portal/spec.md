@@ -6,7 +6,9 @@ A portal, or an addon several portals share, needs pages and settings that FairD
 
 ## User stories
 
-### US-1 — A developer adds a page to a record by registering a view
+### US-1 — A developer adds a page to a record by registering a view — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer writes a view class that summarises a sample's analysis history, combines it with `Plugin`, and registers it against `Sample` in their app's `plugins.py`. They restart, and the page is served at a predictable address with a tab on every sample, without editing a URL configuration or a template.
 
@@ -36,7 +38,9 @@ The developer registers an existing update view as a plugin. The view already re
 5. **Given** a plugin that adds its own template context, **When** the page renders, **Then** both its context and what FairDM supplies are present.
 6. **Given** a plugin that declares the stylesheets and scripts its page needs in an inner `Media` class, **When** the page renders, **Then** those assets are included in the response.
 
-### US-3 — A developer restricts a page so that what is shown and what opens are the same
+### US-3 — A developer restricts a page so that what is shown and what opens are the same — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer restricts a curation plugin to people who may curate. They state the rule once, on the plugin. A person who does not qualify sees no tab and, on typing the address, is refused.
 
@@ -69,7 +73,9 @@ The developer mistypes a registration: two plugins claiming one path, a decorato
 8. **Given** the same plugin name registered against two different record types, **When** the portal starts, **Then** it starts, because names are unique for each record type rather than across them.
 9. **Given** any refusal, **When** it is raised, **Then** it is raised as the registering module is imported, so it stops every start, a production start included, with a `PluginRegistrationError` reading `<plugin> registered against <model>: <problem>`.
 
-### US-5 — A developer gives a plugin several pages under one tab
+### US-5 — A developer gives a plugin several pages under one tab — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer builds a notes feature on samples: a list, a page to add a note and a page to edit one. They declare the add and edit pages on the plugin. All three share one address prefix and one tab, and each states who may open it.
 
@@ -83,7 +89,9 @@ The developer builds a notes feature on samples: a list, a page to add a note an
 6. **Given** an additional view, **When** it is served, **Then** it reaches the record on the same terms as the plugin itself.
 7. **Given** the plugin's template, **When** it links to an additional view with `{% plugin_url 'notes-note-edit' pk=note.pk %}`, **Then** the link leads to that view for the current record.
 
-### US-6 — A developer sets a page's tab, or leaves it out
+### US-6 — A developer sets a page's tab, or leaves it out — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer registers a plugin reached only from a button on another page, and does not want a tab for it. They decline the tab at registration. On another plugin they set the label, the icon and the position of the tab, and the tabs show all three.
 
@@ -95,7 +103,9 @@ The developer registers a plugin reached only from a button on another page, and
 4. **Given** a plugin registered with neither, **When** the tabs are drawn, **Then** its tab carries a name derived from the plugin's name and FairDM's default icon.
 5. **Given** a plugin class that declares a `menu` dictionary, **When** the tabs are drawn, **Then** the dictionary has no effect, because the decorator is the only place a tab is declared.
 
-### US-7 — A developer shows part of a page only to the record's team
+### US-7 — A developer shows part of a page only to the record's team — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer extends a dataset's page and adds an edit link to one of its blocks. In the template they ask whether the viewer holds the edit level on the dataset and show the link only when they do. They write no view and pass no flag into the context.
 
@@ -108,7 +118,9 @@ The developer extends a dataset's page and adds an edit link to one of its block
 5. **Given** something that is not a project, dataset, sample or measurement, or no record at all, **When** a template asks for a level on it, **Then** the answer is no.
 6. **Given** a level that does not exist, **When** a template asks for it, **Then** rendering fails and names the level.
 
-### US-8 — A user moves between a record's pages from its tabs
+### US-8 — A user moves between a record's pages from its tabs — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A visitor opens a sample and finds its overview first, then the pages the portal adds to it, as a row of tabs in the header. They choose one, and the page opens with that tab marked. A tab they may not open is not there.
 
@@ -120,7 +132,9 @@ A visitor opens a sample and finds its overview first, then the pages the portal
 4. **Given** a record the person may see but none of whose added pages they may open, **When** they open the record, **Then** its page opens with only the tabs they may open.
 5. **Given** a page added to a record, **When** it opens, **Then** its breadcrumb trail leads back to the list of that record type and to the record itself.
 
-### US-9 — A developer adds an action or a panel to a record's overview page
+### US-9 — A developer adds an action or a panel to a record's overview page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer gives their sample type an "Import data" button and a panel of its own. They fill the overview page's named blocks in the type's template, draw the panel with FairDM's shared panel, and the page's team sees the action where the thing it changes is shown.
 
@@ -132,7 +146,9 @@ The developer gives their sample type an "Import data" button and a panel of its
 4. **Given** a template that fills `overview.side` with `{{ block.super }}` and a card of its own, **When** the page is drawn, **Then** the card is added after FairDM's and every card FairDM draws is kept.
 5. **Given** a block that needs data FairDM does not compute, **When** the developer subclasses the record's `Overview` plugin and adds the data in `get_context_data`, or overrides one of its methods, **Then** the block can draw it and the rest of the page is unchanged.
 
-### US-10 — A developer packages shared setup as an addon that a portal enables with one line
+### US-10 — A developer packages shared setup as an addon that a portal enables with one line — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer has several portals that need the same apps, middleware and settings. They put them in a package with a setup module, and each portal enables the package by naming it in its `fairdm.setup()` call.
 
@@ -143,7 +159,9 @@ The developer has several portals that need the same apps, middleware and settin
 3. **Given** an addon package with a `urls` module, **When** the portal starts, **Then** FairDM includes it at the site root through `fairdm.conf.urls`, and the portal adds nothing to its own URL configuration.
 4. **Given** a setup module that raises partway through, **When** settings are built, **Then** none of what it wrote is kept, because the module runs against a private copy of the settings that is merged only when it runs to the end. Where the addon's settings sit in the order, and whether the portal starts, are FS-001's.
 
-### US-11 — A developer builds a portal page on FairDM's base views
+### US-11 — A developer builds a portal page on FairDM's base views — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer writes an About page, a form for a model of their own and a confirmation page that deletes one. They subclass FairDM's base views, and every page sits in the portal's shell and describes itself to search engines and link previews.
 

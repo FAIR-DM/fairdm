@@ -6,7 +6,9 @@ A research group with no operations staff has to be able to put a portal into pr
 
 ## User stories
 
-### US-1 — A developer builds their portal's production image on FairDM's images
+### US-1 — A developer builds their portal's production image on FairDM's images — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer writes a short production Dockerfile. It installs the portal's locked dependencies on the development image, then copies them and the portal's code onto the runtime image of the same version. The container applies migrations, collects static files and serves the portal. The developer installs no system packages and chooses no user, paths or start command.
 
@@ -24,7 +26,9 @@ The developer writes a short production Dockerfile. It installs the portal's loc
 10. **Given** settings that reach the container only through its environment, **When** it starts, **Then** static files are collected with those settings, because collecting happens at start and not at build.
 11. **Given** a developer following the deployment guide from an empty database, **When** they reach its end, **Then** the portal answers requests with no step beyond those the guide lists.
 
-### US-2 — A developer adds their own steps to the start sequence
+### US-2 — A developer adds their own steps to the start sequence — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A portal runs work of its own before its server starts, such as a management command after migrating. The developer adds a step like that to the image's start sequence without copying out and restating the steps the image already runs.
 
@@ -37,7 +41,9 @@ A portal runs work of its own before its server starts, such as a management com
 5. **Given** a later image version that changes the default steps, **When** the portal moves to it, **Then** the portal gets the new default steps and its own step still runs, with no change to the portal.
 6. **Given** a container started as a worker, the scheduler or any other command, **When** it starts, **Then** no start step runs.
 
-### US-3 — A developer runs a background worker and the scheduler beside the web container
+### US-3 — A developer runs a background worker and the scheduler beside the web container — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer starts a Celery worker and Celery beat from the portal's own image, with the same environment as the web container, so background tasks and scheduled tasks such as the backups run.
 
@@ -64,7 +70,9 @@ The developer brings a new portal from an empty database to one that can hold re
 5. **Given** a portal's web container, **When** it starts, **Then** it runs `migrate` and `collectstatic` and none of the other setup steps. **Given** a portal that adds `sync_vocabularies` or `seed_licenses` as start steps, **Then** they run on every start, after migrations.
 6. **Given** a developer deploying a portal, **When** they follow the deployment documentation, **Then** it names every step of the setup flow, in order, and which ones to repeat on each deployment.
 
-### US-5 — A developer keeps a production portal's files and backups on S3
+### US-5 — A developer keeps a production portal's files and backups on S3 — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 The developer gives a production portal an S3 bucket, at AWS or at another S3-compatible provider, and the portal keeps its uploaded files and its backups there, so a replaced container loses neither and the proxy serves nothing but the portal.
 
@@ -77,7 +85,9 @@ The developer gives a production portal an S3 bucket, at AWS or at another S3-co
 5. **Given** a portal that assigns its own `STORAGES`, **When** settings resolve, **Then** its storages are used.
 6. **Given** a portal that kept its files and backups on volumes, **When** the developer follows the documentation to move them, **Then** each file keeps its path in the bucket, the backups land under `backups/`, the database does not change, and the portal starts with no storage warning.
 
-### US-6 — A developer deploys a portal and it is backed up by default
+### US-6 — A developer deploys a portal and it is backed up by default — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A developer deploys a portal on FairDM's images, with the scheduler running beside the web server and the worker as the deployment guide shows. They write no backup configuration. Every week the portal backs up its database and, separately, its media files, encrypted to the public key the developer supplies. After deployment the developer adjusts the backups in the administration interface's periodic tasks: they change a schedule, disable one, or run a backup there and then, for instance before an upgrade. Their changes hold through every later deployment.
 
@@ -105,7 +115,9 @@ A developer deploys a portal on FairDM's images, with the scheduler running besi
 20. **Given** a running portal, **When** a developer runs a default task from the administration interface, or runs the documented backup command in a container, **Then** a new backup is written at once, encrypted, stored and counted like a scheduled one.
 21. **Given** an empty media store, **When** the media backup runs, **Then** it writes an empty archive and succeeds.
 
-### US-7 — A developer restores the portal from a backup
+### US-7 — A developer restores the portal from a backup — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 Something has gone wrong: records were deleted by mistake, or the machine is gone. The developer finds the backups they have, picks one, and restores the database and the media from it by following the documentation. They have practised it beforehand: the documentation shows them how to restore a backup into a separate, empty deployment to check that their backups restore.
 
@@ -118,7 +130,9 @@ Something has gone wrong: records were deleted by mistake, or the machine is gon
 5. **Given** a backup and the wrong private key, **When** a developer restores it, **Then** the restore fails before the database or the media is touched.
 6. **Given** the administration interface, **When** a superuser looks for a restore, **Then** none is offered: a restore replaces the whole database and stays a documented command.
 
-### US-8 — A maintainer releases a new version of the images
+### US-8 — A maintainer releases a new version of the images — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A maintainer changes the image definition and wants portals to have it. In the repository's Actions tab they run the image release workflow and choose a patch, minor or major bump. The workflow works out the next image version, builds and checks both images, publishes them under that version, and creates a GitHub release for it.
 
@@ -131,7 +145,9 @@ A maintainer changes the image definition and wants portals to have it. In the r
 5. **Given** a release run that stopped after publishing one of the two images, **When** the maintainer runs it again, **Then** it publishes the missing image and leaves the published one untouched.
 6. **Given** an image release, **When** it is published, **Then** both images are built for amd64.
 
-### US-9 — A FairDM contributor learns at review that their change breaks the images
+### US-9 — A FairDM contributor learns at review that their change breaks the images — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A FairDM contributor opens a pull request that needs a new system library, or that changes the image definition. If either image can no longer run FairDM, a check on their pull request fails before anyone merges it.
 
@@ -142,7 +158,9 @@ A FairDM contributor opens a pull request that needs a new system library, or th
 3. **Given** a pull request, **When** its checks build the images, **Then** nothing is published.
 4. **Given** the images built on a pull request, **When** the checks run a portal on them, **Then** the example portal Dockerfile the guide shows is the one built, so the guide cannot drift from what is checked.
 
-### US-10 — A superuser checks the portal's services from the administration interface
+### US-10 — A superuser checks the portal's services from the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A superuser running a portal opens the operations dashboard in the administration interface. From its background-task panel they see whether a worker is running, which tasks ran, which failed and why; from the Redis panel how much memory it uses and what keys it holds; from the cache panel what the cache holds. They need no shell on the server and no setup in their portal. A Data Curator signed in to the same administration interface sees no link to the dashboard and cannot open it.
 
@@ -164,7 +182,9 @@ A superuser running a portal opens the operations dashboard in the administratio
 14. **Given** a portal that removes the control-room applications from its settings, **When** it starts, **Then** it starts normally, the administration interface works, and no dashboard is offered.
 15. **Given** an installed addon that brings a further control-room panel, **When** a superuser opens the dashboard, **Then** the panel is listed, under the portal's access settings.
 
-### US-11 — A developer inspects a portal's routes and signals while building it
+### US-11 — A developer inspects a portal's routes and signals while building it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A developer building a portal adds the URL and signal panel packages to their development dependencies and runs the portal with development settings. Signed in as a superuser, they open the operations dashboard and find two more panels: one lists every URL route in the portal and the view each one reaches, and one lists the signal receivers connected in the portal. A production portal opens neither.
 
@@ -175,7 +195,9 @@ A developer building a portal adds the URL and signal panel packages to their de
 3. **Given** a portal running with development settings, **When** a staff account that is not a superuser requests either panel, **Then** it is refused.
 4. **Given** the URL panel, **When** a superuser opens a route, **Then** the panel sends no request from the portal to any address.
 
-### US-12 — A superuser loads a fixture into the portal from the administration interface
+### US-12 — A superuser loads a fixture into the portal from the administration interface — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/892
 
 A superuser exports chosen rows from a list in the administration interface as a fixture, and loads a fixture file into a portal through an upload page, without a shell on the server.
 
