@@ -13,19 +13,19 @@
 :titlesonly:
 :maxdepth: 3
 
-fairdm.views
+fairdm.factories
 fairdm.registry
+fairdm.utils
+fairdm.core
+fairdm.templatetags
+fairdm.management
+fairdm.forms
+fairdm.api
 fairdm.db
+fairdm.views
+fairdm.contrib
 fairdm.backups
 fairdm.conf
-fairdm.management
-fairdm.templatetags
-fairdm.utils
-fairdm.contrib
-fairdm.api
-fairdm.forms
-fairdm.factories
-fairdm.core
 ```
 
 ## Submodules
@@ -35,11 +35,11 @@ fairdm.core
 :maxdepth: 1
 
 fairdm.models
-fairdm.search
-fairdm.plugins
+fairdm.config
 fairdm.permissions
 fairdm.menus
+fairdm.search
 fairdm.portal_roles
+fairdm.plugins
 fairdm.apps
-fairdm.config
 ```
