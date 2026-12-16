@@ -70,8 +70,8 @@ A portal developer changes or removes what a person is told about setting up the
 
 **Acceptance scenarios**
 
-1. **Given** a portal template that fills every place holding the setting-up panel with content of its own and without the panel, **When** a person with setting up left opens the home page, **Then** the portal's content shows where the panel was and the panel does not, at every screen width.
-2. **Given** a portal template that fills those places with nothing, **When** a person with setting up left opens the home page, **Then** no panel is shown at any width.
+1. **Given** a portal template that fills both places holding the setting-up panel, `dashboard.setting_up` and `dashboard.setting_up_narrow`, with content of its own and without the panel, **When** a person with setting up left opens the home page, **Then** the portal's content shows where the panel was and the panel does not, at every screen width.
+2. **Given** a portal template that fills both places with nothing, **When** a person with setting up left opens the home page, **Then** no panel is shown at any width.
 3. **Given** a portal template that keeps the panel and adds content of its own beside it, **When** a person with setting up left opens the home page, **Then** both show.
 4. **Given** a portal that has filled the dashboard's `getting_started` place, **When** a person with setting up left opens the home page, **Then** the portal's content and the panel both show, each in its own place.
 
@@ -201,7 +201,7 @@ A person who chose to finish setting up their profile later (FS-006) sees on the
 ### The setting-up panel
 
 - `get_setting_up` returns `None` for a visitor, and otherwise `Onboarding.objects.status_for(person)`: `None` for a person who never started setting up, or who has confirmed with nothing left and no claim waiting; else `parts` (each a `label`, a `why` and the `url_name` of its step), `done`, `total` and `waiting`. The parts are the steps marked `citable` in `STEPS` (FS-006) that are left, then confirming; a step's `task` is its label here ("Tell us your name", "Add where you work", "Link your ORCID iD") and its `why` the line under it. Linking an ORCID iD is listed right after the name until one is linked. `waiting` counts the person's pending `ProfileClaim`s.
-- `c-dashboard.setting-up` draws "Finish onboarding" with a `c-progress` bar, "N of M done" and a link to each part, and, while a claim waits, "Your profile is in review" as a panel of its own. It is drawn in two places: `dashboard.setting_up_narrow`, the first place of the wide column, hidden from `lg` up, and `dashboard.setting_up`, the first place of the side column, hidden below `lg`. A template that fills one of them fills the other the same way.
+- `c-dashboard.setting-up` draws "Finish onboarding" with a `c-progress` bar, "N of M done" and a link to each part, and, while a claim waits, "Your profile is in review" as a panel of its own. It is drawn in two places: `dashboard.setting_up_narrow`, the first place of the wide column, hidden from `lg` up, and `dashboard.setting_up`, the first place of the side column, hidden below `lg`. A template that replaces or removes the panel fills both places the same way; filling only `dashboard.setting_up` leaves FairDM's panel showing below `lg`.
 
 ## Decisions
 
@@ -216,6 +216,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **The organisations panel lists current memberships only**, with no count of requests to join: a pending request is not a member.
 - **Every place is a template block, and an empty one draws nothing**, so later panels and a portal's own fill places without changing the layout. Each column ends with a place for a portal's own panels.
 - **The panels are Cotton components whose data are `get_*` methods on the home view**, as the landing page's sections are, so a portal overrides a method rather than patching a module.
+- **The setting-up panel has a place at the top of each column**, `dashboard.setting_up` in the side column and `dashboard.setting_up_narrow` in the wide one, and the stylesheet shows one per width, so a person sees it first wherever the page starts. A developer fills or empties both. This supersedes ADR 0051's single place before the columns; the documentation and tests follow in https://github.com/FAIR-DM/fairdm/issues/907.
 - **The setting-up panel lists what makes a person citable, and confirming.** About you improves a profile but credits nobody, so it is never listed. A claim waiting for a community manager is noted apart from what is left.
 
 ## Out of scope
