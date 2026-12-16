@@ -109,7 +109,7 @@ Anyone, signed in or not, types part of a record's name or one of its identifier
 2. **Given** any page that shows the portal's header, **When** a person presses the search's keyboard shortcut, **Then** the same dialog opens.
 3. **Given** a public project, dataset, sample, measurement, person, organisation and literature reference whose names share a word, **When** a person types that word, **Then** each record is listed under its own record type, in that order of types, and links to the record's page.
 4. **Given** a sample with a local ID, **When** a person searches for that local ID, **Then** the sample is found. **And** a project, dataset, sample or measurement is found by its portal ID. **And** each record type finds a record by the same text its own list's search finds it by.
-5. **Given** a record the person may not open (a private project, a dataset inside a private project, a sample of a private dataset), **When** they search for its name, **Then** it is neither listed nor counted.
+5. **Given** a record the person may not open (a private project, a private dataset, a sample of a private dataset), **When** they search for its name, **Then** it is neither listed nor counted.
 6. **Given** a person who holds a level on a private project, **When** they search for its name, **Then** the project is found, and so are its datasets, samples and measurements that they may open.
 7. **Given** a signed-out visitor, **When** they search, **Then** the search works and finds only the records a visitor may open.
 8. **Given** a query that matches more records of a type than the dialog or results page shows, **When** the person follows that type's link to the rest, **Then** they see every match of that type that they may open, twenty a page.

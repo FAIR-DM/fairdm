@@ -780,6 +780,16 @@ have. The per-record permission check is dropped.
 
 **ADR:** none — local to this feature.
 
+## Rulings during the review of this specification
+
+### A published dataset offers no import, and its imports cannot be undone
+
+**Ruled by the maintainer on 2026-12-16:** "published records can't be modified during import. Import should not even be offered for published datasets." On a published dataset the import action is not shown or offered anywhere, so an import can neither add to nor change a published dataset, and undoing an import cannot touch it either. Export stays available. US-13 states it; the code change is https://github.com/FAIR-DM/fairdm/issues/913.
+
+**His reasoning.** A published dataset's samples and measurements are what others cite and reuse, so no route may alter them, and a file is the quickest way to alter many at once. Not offering import at all, rather than offering it and refusing what it would change, leaves nothing for a team to try and be turned away from.
+
+**What it settles.** The question had been recorded as open in the publishing specification (FS-016) the same day, between 041's D8 ("it is refused wherever the portal would refuse the same deletion or change by hand, for instance on a published dataset") and D20 ("undo needs only the dataset's import permission … The per-record permission check is dropped"). D20 still holds for an unpublished dataset: undo needs the import permission and no per-record check. On a published dataset neither import nor undo is offered.
+
 ## Where the code differs
 
 Checked against the code on this branch. Each item names the material above that no longer matches, what the code does instead, and why where history shows it.
@@ -808,6 +818,6 @@ Checked against the code on this branch. Each item names the material above that
 ### Past imports, undo and retention
 
 - **An import has an undoing state** (the old specification's Key Entities list ten states). `ImportJob.Status` has eleven: `undoing` was added by D29.
-- **Undo asks for the dataset's import permission and nothing else** (D2: "Undo needs the same level"; D8: "it is refused wherever the portal would refuse the same deletion or change by hand, for instance on a published dataset"; the old FR-026: "or when the portal would refuse the person that deletion or change by hand"; D20's first paragraph: "undo asks `change_<model>` of each record it touches"). D20's ruling is what the code does: `ImportUndo` checks no permission of its own and reads no rule about a dataset's publication. The import pages need `dataset.import_data`. Whether a published dataset's samples and measurements may be changed or deleted, by an undo or otherwise, is publishing's question (FS-016).
+- **Undo asks for the dataset's import permission and nothing else** (D2: "Undo needs the same level"; D8: "it is refused wherever the portal would refuse the same deletion or change by hand, for instance on a published dataset"; the old FR-026: "or when the portal would refuse the person that deletion or change by hand"; D20's first paragraph: "undo asks `change_<model>` of each record it touches"). D20's ruling is what the code does: `ImportUndo` checks no permission of its own and reads no rule about a dataset's publication. The import pages need `dataset.import_data`. On 2026-12-16 the maintainer ruled that a published dataset offers no import and no undo ("Rulings during the review of this specification", below); the code does not yet read `published` (https://github.com/FAIR-DM/fairdm/issues/913).
 - **The import's page works out whether undo can succeed before it shows Undo** (D29: "The job page shows the Undo button on every imported job without reading any record and shows the refusal after the task"). https://github.com/FAIR-DM/fairdm/pull/710 (https://github.com/FAIR-DM/fairdm/issues/709) reversed this: `JobDetail.undo_blocked` calls `ImportUndo.conflicts` with no lock when the page is drawn, reading the touched records 500 at a time, and shows a note naming up to three records in the way and counting the rest, in place of the Undo button and its dialog. The undo task still checks again under the dataset's lock. The old specification's FR-026 was amended to say so.
 - **A row that adds a record lists the file's values, and a problem row is named by its name cell, while the file is stored** (D21: "The review page reads the stored file the same way to name a row that needs changes and to list the values of a row that adds a record"). Added by https://github.com/FAIR-DM/fairdm/pull/710, as D21 describes; once the file is deleted the rows list no value and a problem row falls back to its row number.

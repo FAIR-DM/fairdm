@@ -13,7 +13,7 @@ def _tab_url(contributor, tab):
 
 @pytest.mark.django_db
 class TestContributorTabs:
-    # Scenario 14
+    # FS-008 US-16 scenario 1
     def test_the_projects_tab_lists_the_public_projects_only(
         self, get_page, credited_world
     ):

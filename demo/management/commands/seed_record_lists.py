@@ -1,4 +1,4 @@
-"""Development data for the Samples and Measurements tabs (specification 023).
+"""Development data for the Samples and Measurements tabs (FS-013 and FS-014).
 
 DJANGO_ENV=development python manage.py seed_record_lists
 """

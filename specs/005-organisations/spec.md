@@ -188,6 +188,19 @@ The owner or an administrator corrects the organisation's city, country or map p
 4. **Given** a manager of the organisation on its page, **When** it is shown, **Then** a small symbol next to the place shows whether it is synchronised, with at most a short tooltip. **Given** anyone else, visitors and members included, **Then** no symbol is shown.
 5. **Given** an organisation whose synchronisation is off, **When** a manager uses **Sync with ROR**, **Then** ROR's city, country and map point are put back, synchronisation is on, and the weekly refresh includes the organisation again.
 
+
+### US-14 — A user reads an organisation's statistics
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/406
+
+A reader wants to see what an organisation's members have produced over time, and which organisations it works with.
+
+**Acceptance scenarios**
+
+1. **Given** an organisation, **When** anyone opens its Statistics tab, **Then** it shows the output of its members over time, and which organisations it works with.
+2. **Given** records the viewer may not see, **When** they read the tab, **Then** every figure is taken only over records they may see.
+3. **Given** a reader who wants one field plotted against another, or views, downloads or citations, **When** they read the tab, **Then** none is offered: those are left to an addon.
+
 ## Behaviour
 
 ### The records
@@ -235,7 +248,7 @@ The owner or an administrator corrects the organisation's city, country or map p
 | `manage/organizations/<uuid>/people/` | `onboarding:organization-people` | The people page |
 | `autocomplete/ror/` | `autocomplete:ror` | `RorAutocompleteView` behind `RorChoiceField` |
 
-- The page uses the record overview anatomy (FS-009): notices, header, figures, then a wide content column beside a narrow side column, with blocks under the `overview.` prefix. Its first tab is the overview; there are no Statistics or Network tabs. An organisation that does not exist answers "not found".
+- The page uses the record overview anatomy (FS-009): notices, header, figures, then a wide content column beside a narrow side column, with blocks under the `overview.` prefix. Its first tab is the overview; there are no Statistics or Network tabs. A Statistics tab is US-14, not built (https://github.com/FAIR-DM/fairdm/issues/406). An organisation that does not exist answers "not found".
 - The page's side column, in order: checklist, identifiers, links, map (only with a point), hierarchy, recent activity (not yet available). The content column: description, members, projects and datasets (five each, in progress first, then most recently updated), a map of where members work (not yet available). Request to join is shown as not available yet; Sync with ROR is described under Synchronisation from ROR. An identifier whose type has no resolver is listed without a link, and a link or language the portal cannot name is shown as recorded. If the map library fails to load, the page still reads and the header still gives the city and country. The Members tab's queries do not grow with the number of members.
 - The editing form (`OrganizationProfileForm`) has sections: logo, name, other names, type and parent; Location (city and country, coordinates); About (description); Online (website, other links). Lists are one per line; empty and repeated entries are dropped. The website is stored as the first link. Removing the logo leaves the initials. The parent is chosen with the organisation picker (FS-002).
 

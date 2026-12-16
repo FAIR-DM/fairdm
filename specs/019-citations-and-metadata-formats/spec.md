@@ -117,7 +117,7 @@ A dataset search engine finds a portal's records by crawling. The portal offers 
 **Acceptance scenarios**
 
 1. **Given** a portal, **When** a crawler asks for the listing of its records, **Then** it lists the address of the page of every public project, dataset, sample and measurement.
-2. **Given** a private record, or a public one that a private project or dataset hides, **When** the listing is read, **Then** the record is not in it.
+2. **Given** a private record, or a sample or measurement its dataset does not release (FS-008), **When** the listing is read, **Then** the record is not in it. Where a public dataset sits in a private project is FS-008 US-18.
 3. **Given** a record in the listing, **When** a crawler opens its page, **Then** the page carries the record's schema.org description (US-6).
 
 ### US-8 — A portal administrator learns what the portal tells machines

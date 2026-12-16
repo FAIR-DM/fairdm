@@ -128,7 +128,7 @@ class TestPersonOverview:
         )
         assert _figure(page, _tab_url(world.person, "projects")) == 1
 
-    # Scenario 3
+    # FS-008 US-16 scenario 3
     def test_someone_who_shares_only_a_private_record_is_not_a_collaborator(
         self, get_page, credited_world
     ):

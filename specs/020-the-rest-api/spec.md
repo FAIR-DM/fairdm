@@ -62,7 +62,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 1. **Given** a private record, **When** a visitor, or a signed-in person who may not see it, requests the list it would be in, **Then** it is not in the list and not counted. **When** they request it directly, **Then** they are answered as for a record that does not exist.
 2. **Given** a private record, **When** someone who may see it (FS-008) requests it, **Then** they receive it.
-3. **Given** a public dataset in a private project, **When** someone who holds no level on the dataset or the project requests it, **Then** they are answered as for a record that does not exist, and it is in no list they receive.
+3. **Given** a private dataset in a public project, **When** someone who holds no level on the dataset or the project requests it, **Then** they are answered as for a record that does not exist, and it is in no list they receive. A public dataset in a private project is FS-008 US-18.
 4. **Given** a public dataset whose data is not published, **When** anyone requests it, **Then** its own record is returned. **When** someone who may not see its records requests its samples or measurements, **Then** none is listed, none is counted, and each is answered as a record that does not exist.
 5. **Given** a record whose parent the caller may not see, such as a measurement made on a sample of a private dataset, **When** it is returned, **Then** that reference is empty. **Given** someone who may see the parent, **Then** it is named.
 6. **Given** a person's level on a record removed while their token is in use, **When** their next request reaches the API, **Then** it is judged by the level they hold then.
@@ -107,7 +107,7 @@ Having found a researcher, the directory's developer asks the dataset list for t
 **Acceptance scenarios**
 
 1. **Given** a person or an organization credited on public projects and datasets, **When** the project list or the dataset list is requested for them, **Then** exactly those records are returned.
-2. **Given** a contributor credited on a private project, a private dataset or a dataset in a private project, **When** either list is requested for them, **Then** that record is not returned and not counted, whoever asks, the contributor and the record's team included.
+2. **Given** a contributor credited on a private project or a private dataset, **When** either list is requested for them, **Then** that record is not returned and not counted, whoever asks, the contributor and the record's team included.
 3. **Given** an organization that owns a project it is not credited on, **When** the project list is requested for it, **Then** that project is not returned.
 4. **Given** a contributor who does not exist, or an account the people list leaves out, **When** either list is requested for them, **Then** the list is empty.
 
@@ -258,7 +258,7 @@ A script looks for the datasets about one subject with the same search a visitor
 
 ### Who may read
 
-- `FairDMVisibilityFilter` keeps a list to what the caller may see: public projects, public datasets outside a private project, samples and measurements released to everyone (`get_public_filter`, `released_to_everyone()`), and the records a signed-in caller holds at least the view level on, directly or from above (`accessible_to`). Organizations have no visibility of their own and are all listed. `DatasetViewSet` reads `Dataset.all_objects`, so the filter, not the default manager, decides (FS-012). A record the caller may not see is answered `404`, as a record that does not exist is. Who may see what is FS-008's.
+- `FairDMVisibilityFilter` keeps a list to what the caller may see: public projects, public datasets (today only those outside a private project, which FS-008 US-17 removes, https://github.com/FAIR-DM/fairdm/issues/913), samples and measurements released to everyone (`get_public_filter`, `released_to_everyone()`), and the records a signed-in caller holds at least the view level on, directly or from above (`accessible_to`). Organizations have no visibility of their own and are all listed. `DatasetViewSet` reads `Dataset.all_objects`, so the filter, not the default manager, decides (FS-012). A record the caller may not see is answered `404`, as a record that does not exist is. Who may see what is FS-008's.
 - `FairDMObjectPermissions` decides a single record by the concrete type's permissions, so a proxy of a registered type is judged as the type itself.
 
 ### Writing

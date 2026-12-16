@@ -108,7 +108,7 @@ Someone arrives at a project from a grant report or a paper. In one band across 
 6. **Given** any project, **When** its fact sheet is read, **Then** its details are its owning organisation, its status, the licences of its public datasets with how many carry each and how many carry none, when it was added and last updated, and its timeline.
 7. **Given** a project with a start and an end date, **When** it is opened before, during and after that period, **Then** its timeline says it has not started yet, which year of how many it is in, with a bar of how far through it is, or that it has finished.
 8. **Given** a project whose status is Searching for collaborators, **When** anyone opens it, **Then** a notice says the project is looking for collaborators and names whom to contact, its contact person or else its first leader, with a link to their page.
-9. **Given** a private project, **When** someone on its team opens it, **Then** a notice says it is private and that none of its datasets can be found by anyone else until it is made public.
+9. **Given** a private project, **When** someone on its team opens it, **Then** a notice says it is private. What it says of the project's datasets is US-12.
 10. **Given** a project with no datasets, **When** someone on its team opens it, **Then** the datasets panel says what datasets are for and offers Add dataset, and no empty chart is drawn. **When** anyone else opens it, **Then** the panel says no datasets have been shared from it yet.
 11. **Given** someone on a project's team, **When** they use Add dataset, **Then** it leads to the create page for a dataset (FS-012), with the project named in its address.
 12. **Given** any project, **When** its page is rendered, **Then** its schema.org description is in the page head.
@@ -151,6 +151,31 @@ A research group closes a project it registered for a grant that was never award
 5. **Given** that option chosen and a dataset of the project published after the delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 6. **Given** a project with datasets, **When** it is deleted through the API (FS-020) or in code, **Then** its datasets are kept, no longer in any project.
 
+### US-12 — A visitor who follows a public dataset's link to its private project is told the project is private
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/913
+
+A visitor reads a public dataset and wants to know what project it came from. The project is private, so they are told so, marked with a lock, and shown nothing else of it. A project's privacy hides only the project, never the public datasets in it (FS-008).
+
+**Acceptance scenarios**
+
+1. **Given** a public dataset in a private project, **When** a visitor who may not see the project opens the dataset's page, **Then** the page names its project and links to it.
+2. **Given** that link, **When** the visitor follows it, **Then** instead of the project's page they are shown that the project is private, marked with a lock symbol, and nothing else of the project: no description, figures, team, tabs or other datasets.
+3. **Given** someone who may see the project, **When** they follow the same link, **Then** the project's page opens as usual.
+4. **Given** a private project, **When** someone on its team opens it, **Then** its notice says that it is private and that each of its datasets is seen according to the dataset's own visibility, and no longer that its datasets cannot be found by anyone else.
+
+### US-13 — A user reads a project's statistics
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/406
+
+A reader wants a project in numbers: what its datasets hold, field by field, and how the project has grown.
+
+**Acceptance scenarios**
+
+1. **Given** a project, **When** anyone who may open it opens its Statistics tab, **Then** it gives per-field summaries of the samples and measurements across its datasets, such as count, range, mean, share missing and distribution, and how the project has grown over time.
+2. **Given** a project with records the viewer may not see, **When** they read the tab, **Then** every figure is taken only over records they may see.
+3. **Given** a reader who wants one field plotted against another, or the project's views, downloads or citations, **When** they read the tab, **Then** none is offered: those are left to an addon.
+
 ## Behaviour
 
 ### The project record
@@ -179,7 +204,7 @@ A research group closes a project it registered for a grant that was never award
 
 ### The project's page
 
-- `Overview` in `fairdm/core/project/plugins.py` is the project's overview plugin (`RecordOverviewPlugin`, FS-009) with `template_name = "project/project_detail.html"`. Its `check` is `project_is_visible`, and `PrivateRecordNotFoundMixin` makes a private project answer a stranger with "not found"; who may see it is FS-008's. `DatasetList` is the Datasets tab (`order=100`), listing `Dataset.all_objects.filter(project=…).visible_to(user)`. The Contributors tab is FS-008's, and the Samples and Measurements tabs are FS-013's and FS-014's.
+- `Overview` in `fairdm/core/project/plugins.py` is the project's overview plugin (`RecordOverviewPlugin`, FS-009) with `template_name = "project/project_detail.html"`. Its `check` is `project_is_visible`, and `PrivateRecordNotFoundMixin` makes a private project answer a stranger with "not found"; who may see it is FS-008's. A private project reached from a public dataset in it is to show that it is private, with a lock symbol, instead (US-12, https://github.com/FAIR-DM/fairdm/issues/913); today it answers "not found", and a public dataset in a private project is itself hidden. The team's notice still says none of the project's datasets can be found by anyone else. A project has no Statistics tab (US-13, https://github.com/FAIR-DM/fairdm/issues/406). `DatasetList` is the Datasets tab (`order=100`), listing `Dataset.all_objects.filter(project=…).visible_to(user)`. The Contributors tab is FS-008's, and the Samples and Measurements tabs are FS-013's and FS-014's.
 - What the page counts is read through `visible_to(user)`: the datasets, samples and measurements the viewer may see, so the figures equal the tabs. `get_counts` gives the figures and their descriptions; `get_team` the leads (`lead_roles`: project leader, then project manager), the contact person and everyone else; `get_datasets_preview` the `dataset_preview` (5) most recently updated datasets; `get_licenses` the licences of the public datasets the viewer may see; `get_progress` the timeline; `get_details` the fact sheet's details; `get_citation_details` the citation, pointing at the project's DOI or else its permalink (FS-007, FS-019); `get_readiness(page)` the checklist, for someone who may change the project only. The keywords item counts keywords drawn from a vocabulary, while the keywords page edits free keywords only (FS-009), so following it does not yet complete the item; choosing keywords from a vocabulary is #298. `get_type_mix` and `get_growth_chart` are shared (FS-009); the sample map is FS-017's and recent activity FS-009's.
 - `project/project_detail.html` extends `overview/page.html` and fills `overview.badges`, `overview.facts`, `overview.notices`, `overview.figures`, `overview.main` (with the project's own `overview.about`, `overview.datasets`, `overview.charts`, `overview.map` and `overview.activity`) and `overview.details_extra` (the timeline row). The charts panel is drawn only when there is something to chart.
 - Projects have no subtypes, so a project's page does not look for a type's own template; a portal that wants a different project page overrides `project/project_detail.html` or one of its blocks.
