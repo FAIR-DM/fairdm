@@ -96,12 +96,16 @@ A developer building a page across every sample type asks the registry which typ
 
 ### US-8 — A developer builds a measurement type on the framework's base and still replaces one component
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/898
+
 **Acceptance scenarios**
 
 1. **Given** a measurement type whose configuration inherits `BaseMeasurementConfiguration` and declares `table_class`, `form_class` or `filterset_class`, **When** it is registered, **Then** it is accepted, the supplied class is used, and the other components still carry the fields every measurement has with the type's own.
 2. **Given** a configuration on that base that declares the same component's field list and class itself, **When** it is registered, **Then** it is refused as in US-3.
 
 ### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/899
 
 **Acceptance scenarios**
 

@@ -145,6 +145,8 @@ A researcher removes a dataset they set up by mistake. Before confirming, they a
 
 ### US-13 — A user cannot delete a published dataset
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/884
+
 Once a dataset is published, others may cite it and reuse its data, so it is not removed.
 
 **Acceptance scenarios**

@@ -19,6 +19,8 @@ A curator records that a core is in storage, that a thin section is being worked
 
 ### US-2 — A user reads a sample's status by its name wherever it is shown
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/849
+
 **Acceptance scenarios**
 
 1. **Given** a sample, **When** its status is shown on its page, in a listing or a Samples tab, in the status filter or in the administration interface, **Then** the term's label is shown in the reader's language, not the concept's address.
@@ -112,6 +114,8 @@ A researcher who entered a sample twice deletes the copy from the last line of i
 6. **Given** a sample deleted, **When** the deletion completes, **Then** the person lands on the dataset it belonged to, or on the list of datasets when they may not open that dataset.
 
 ### US-10 — A user on a dataset's team adds a sample from the portal's pages
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/896
 
 A researcher on a dataset's team adds a specimen to it from the dataset's page, choosing its type, without asking an administrator.
 

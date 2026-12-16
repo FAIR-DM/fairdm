@@ -118,6 +118,8 @@ A researcher who registered a project twice deletes the empty copy from its page
 
 ### US-11 — A user's published dataset is never deleted with its project
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/895
+
 A published dataset may not be deleted (FS-012), so it never goes with its project when the project is deleted, whether it is public or private.
 
 **Acceptance scenarios**

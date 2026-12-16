@@ -53,6 +53,8 @@ A researcher records their own results on a specimen another group collected. Th
 
 ### US-5 — A user on a dataset's team adds a measurement from the portal's pages
 
+Issue: https://github.com/FAIR-DM/fairdm/issues/897
+
 A researcher who has just analysed a specimen opens their dataset, or the sample, and adds the measurement there, choosing its type and filling in the type's form, without restating the dataset or the sample.
 
 **Acceptance scenarios**
