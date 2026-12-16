@@ -461,5 +461,5 @@ See [Contributing Guide](../docs/contributing/index.md) for details.
 ## Further Reading
 
 - [Plugin System Documentation](../docs/developers/how-to/create-a-plugin.md)
-- [Plugin system specification](../specs/008-plugin-system/spec.md)
+- [Extending a portal specification](../specs/022-extending-a-portal/spec.md)
 - [API Reference](../docs/api/plugins.md)
