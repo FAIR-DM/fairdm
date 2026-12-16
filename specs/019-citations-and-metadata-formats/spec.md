@@ -6,7 +6,9 @@ Every project, dataset, sample, measurement, person and organisation on a portal
 
 ## User stories
 
-### US-1 — A user reads a record's metadata in another format
+### US-1 — A user reads a record's metadata in another format — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A reader on a dataset's page presses Metadata, reads its DataCite XML, copies the address it is served from and sends it to a colleague.
 
@@ -23,7 +25,9 @@ A reader on a dataset's page presses Metadata, reads its DataCite XML, copies th
 9. **Given** a browser with JavaScript turned off, **When** the reader follows Metadata, **Then** they reach the record's JSON at its API address. **Given** a click on Metadata with a modifier key, **Then** the browser follows it as a link.
 10. **Given** a private record, **When** someone who may open its page opens the viewer, **Then** every format loads for them.
 
-### US-2 — A user takes a record's citation into their reference manager
+### US-2 — A user takes a record's citation into their reference manager — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A reader on a project's, dataset's, sample's or measurement's page wants to cite it. They open the Metadata viewer on its citation, switch to BibTeX or RIS, and download a file their reference manager imports as one entry, typing nothing.
 
@@ -40,7 +44,9 @@ A reader on a project's, dataset's, sample's or measurement's page wants to cite
 9. **Given** a name or title holding characters BibTeX or RIS treat as markup, such as braces, percent signs, dollar signs, a backslash or a caret, or letters outside English, **When** it is read back, **Then** it reads as written on the record, and an organisation stays one name. **Given** a line break in a title, **Then** it reads back as a space.
 10. **Given** a reader using the portal in another language, **When** they take a citation, **Then** it is the same in each format: the formats' own field names are never translated and the record's values never altered.
 
-### US-3 — A reference manager or a script fetches a record's citation from its own address
+### US-3 — A reference manager or a script fetches a record's citation from its own address — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A reader's reference manager, or a script citing many records, fetches a citation without opening the record's page.
 
@@ -51,7 +57,9 @@ A reader's reference manager, or a script citing many records, fetches a citatio
 3. **Given** a private record, **When** someone who may not open its page opens one of its citation addresses, **Then** the answer is the same as for its page. **When** someone who may open the page does, **Then** they get the citation.
 4. **Given** a citation address for a record that does not exist, or naming a format that is not a citation format, **When** anyone opens it, **Then** they get the portal's not-found answer.
 
-### US-4 — An API client fetches a record's metadata in a format
+### US-4 — An API client fetches a record's metadata in a format — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A program holding a record's API address asks it for a format. A program holding only the record's page address asks the page and is sent on, as DOI content negotiation does.
 
@@ -68,7 +76,9 @@ A program holding a record's API address asks it for a format. A program holding
 9. **Given** a private record, or a sample or measurement in a private dataset, **When** a program that may not open it asks its page or any format address, **Then** it is answered not found, as the page is.
 10. **Given** a person, **When** any of their formats is read, **Then** it carries no email address, credential or account detail, and a withheld name is given as their page gives it.
 
-### US-5 — An API client reads a record's DataCite metadata
+### US-5 — An API client reads a record's DataCite metadata — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A program that registers DOIs, or a publication addon, reads a record's DataCite metadata and finds everything it needs.
 
@@ -85,7 +95,9 @@ A program that registers DOIs, or a publication addon, reads a record's DataCite
 9. **Given** a person or an organisation, **When** a program reads its DataCite JSON, **Then** it is a valid DataCite creator, and the record has no DataCite XML.
 10. **Given** a dataset, **When** dataset publishing writes its DataCite XML, **Then** it is the dataset's DataCite XML format, word for word (FS-016).
 
-### US-6 — A search engine reads a record's schema.org description
+### US-6 — A search engine reads a record's schema.org description — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -117,7 +129,9 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/903
 1. **Given** a portal administrator, **When** they read the documentation for administrators, **Then** it explains what a portal exposes to machines (the metadata formats, the schema.org description in each page's head, the `Link` header and the listing of public records) and that only records a visitor may open are exposed.
 2. **Given** the same documentation, **When** an administrator follows it, **Then** they can check for themselves what a record exposes, from its page and its addresses.
 
-### US-9 — A portal developer adds a metadata format
+### US-9 — A portal developer adds a metadata format — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer whose community needs another format, a domain standard say, adds it to the portal's format list once.
 
@@ -128,7 +142,9 @@ A developer whose community needs another format, a domain standard say, adds it
 3. **Given** a format naming a family or a kind of record the list does not know, **When** the portal starts, **Then** it stops with a message naming it.
 4. **Given** the documentation for portal developers, **When** they read it, **Then** it shows how to add a format, with a working example.
 
-### US-10 — A portal developer's own sample and measurement types get every format
+### US-10 — A portal developer's own sample and measurement types get every format — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 

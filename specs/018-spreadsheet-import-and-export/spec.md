@@ -6,7 +6,9 @@ A research group's data arrives as spreadsheets, and a portal is filled from the
 
 ## User stories
 
-### US-1 — A developer asks a type for its columns
+### US-1 — A developer asks a type for its columns — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer building on FairDM, or on a portal's own sample and measurement types, needs to know what a file of a type's records holds: to write it, to read it, or to show a person what it should hold.
 
@@ -22,7 +24,9 @@ A developer building on FairDM, or on a portal's own sample and measurement type
 8. **Given** a portal's own sample or measurement type, **When** it is registered, **Then** it has a table schema, an import definition, a column guide, a Table Schema download, an Export menu on its tables and an import into a dataset, with nothing written for it by the portal's developer.
 9. **Given** a portal's developer who overrides `get_table_schema()` on a type's configuration, **When** the type's columns are asked for anywhere, **Then** the override's columns are used.
 
-### US-2 — A developer reads and writes cells through a column's widget
+### US-2 — A developer reads and writes cells through a column's widget — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -34,7 +38,9 @@ A developer building on FairDM, or on a portal's own sample and measurement type
 6. **Given** a sample column read for a dataset and a person, **When** a cell holds the portal ID of a sample the person may see, **Then** it reads as that sample, whichever dataset holds it. **When** it holds the Local ID or a name unique within that dataset, **Then** it reads as that dataset's sample. **When** it names a sample the person may not see, or one that does not exist, **Then** the refusal is the same for both. **When** a Local ID or name is shared by more than one sample in the dataset, **Then** it is refused with a reason that asks for the portal ID.
 7. **Given** a number-with-a-unit column, **When** a cell holds a bare number, **Then** it reads in the column's unit. **When** it holds a number and a compatible unit, **Then** it reads as that quantity in the column's unit. **When** the unit is not compatible, **Then** it is refused.
 
-### US-3 — A developer looks up and registers an import definition
+### US-3 — A developer looks up and registers an import definition — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 An import definition names a kind of file and says what it holds. Every page that reads or writes a file of a type finds its columns through it, by name.
 
@@ -45,7 +51,9 @@ An import definition names a kind of file and says what it holds. Every page tha
 3. **Given** a developer's own import definition, **When** they register it under a new name, **Then** looking that name up gives it. **When** they register it under a name already known, **Then** the registration is refused with a reason.
 4. **Given** a built-in definition, **When** its formats are read, **Then** they are the formats the portal reads on import, read from the portal's settings each time.
 
-### US-4 — A developer places the column guide on a page
+### US-4 — A developer places the column guide on a page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -53,7 +61,9 @@ An import definition names a kind of file and says what it holds. Every page tha
 2. **Given** the guide at a phone's width and at a desktop's, **When** it is read by assistive technology, **Then** each group is one table with a caption and its column headers.
 3. **Given** a concept column with a long list of allowed values, **When** the guide shows it, **Then** it may show part of the list.
 
-### US-5 — A user downloads a type's Table Schema
+### US-5 — A user downloads a type's Table Schema — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A researcher preparing a spreadsheet for a portal, a data manager checking files before sending them, or a script they wrote, wants the columns of a type in a form a machine reads, so a standard tool can check a file before it is uploaded anywhere.
 
@@ -69,7 +79,9 @@ A researcher preparing a spreadsheet for a portal, a data manager checking files
 8. **Given** a portal in a language other than English, **When** its Table Schema is read, **Then** the titles and descriptions are in the portal's language and the field names are the same as in English.
 9. **Given** a type with no stored records, **When** its Table Schema is read, **Then** it is the same as for a type with many.
 
-### US-6 — A user downloads the rows of a records table
+### US-6 — A user downloads the rows of a records table — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A person looking at a records table (a dataset's, project's, person's or organisation's Samples or Measurements tab, or a portal-wide listing) opens the Export menu in the table's title row, picks a format and, when a search or filter is active, whether they want the rows it shows or every row. The file downloads at once, in the columns an import of that type reads, so they can edit it and bring it back.
 
@@ -94,7 +106,9 @@ A person looking at a records table (a dataset's, project's, person's or organis
 17. **Given** a table that lists no rows, including one whose search matches nothing, **When** the person looks at it, **Then** there is no Export menu.
 18. **Given** an export asked for by address in a format that is not offered, or on a table that lists no type, **When** the request arrives, **Then** it answers "not found" and sends no file.
 
-### US-7 — A user on a dataset's team starts an import
+### US-7 — A user on a dataset's team starts an import — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A person who may change a dataset presses Import on one type's table in it, or picks a type from the dialog of types, and lands on that type's import page. There they read the guide to the type's columns, download a template if they want one, choose what the file may do and what an empty cell means, and upload a file.
 
@@ -109,7 +123,9 @@ A person who may change a dataset presses Import on one type's table in it, or p
 7. **Given** a file that is not one of those four formats, is over 20 MB, has more than 50,000 rows, has no headings or has no rows, **When** it is uploaded, **Then** it is refused with the reason and no import is recorded.
 8. **Given** a file uploaded on a type's import page, **When** it is read, **Then** it is read as that type alone: one file holds one type.
 
-### US-8 — A user on a dataset's team matches a file's columns
+### US-8 — A user on a dataset's team matches a file's columns — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -119,7 +135,9 @@ A person who may change a dataset presses Import on one type's table in it, or p
 4. **Given** a file with neither a portal ID nor a Local ID column, while adding and updating, **When** its columns are matched, **Then** the person is warned that every row will add a new record and that importing it again would add them again. **Given** only one of latitude and longitude matched, **Then** the person is warned.
 5. **Given** a column the person chose to ignore, **When** the file is imported, **Then** the rest of the file is imported.
 
-### US-9 — A user on a dataset's team reads what each row of a file would do
+### US-9 — A user on a dataset's team reads what each row of a file would do — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -136,7 +154,9 @@ A person who may change a dataset presses Import on one type's table in it, or p
 11. **Given** a file with any row needing changes, **When** the check finishes, **Then** it cannot be imported, and the person can download it back as a workbook with the problems written beside each row and the cells at fault marked, or upload a corrected file.
 12. **Given** a file exported from a records table and imported back unchanged into the same dataset, **When** it is checked, **Then** every row is unchanged.
 
-### US-10 — A user on a dataset's team imports a checked file
+### US-10 — A user on a dataset's team imports a checked file — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -148,7 +168,9 @@ A person who may change a dataset presses Import on one type's table in it, or p
 6. **Given** a file that mixes this dataset's records with another dataset's, **When** it is imported, **Then** this dataset's rows are imported and the others are left out. Records missing from a file are left as they are: an import never deletes.
 7. **Given** an import that has ended, imported, discarded or unreadable, **When** it ends, **Then** the uploaded file is deleted and the record of the import, with its counts and row outcomes, stays.
 
-### US-11 — A user on a dataset's team looks back over its imports
+### US-11 — A user on a dataset's team looks back over its imports — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -158,7 +180,9 @@ A person who may change a dataset presses Import on one type's table in it, or p
 4. **Given** an import left unfinished for 30 days, **When** that time passes, **Then** it is recorded as discarded and its file deleted, by a scheduled task.
 5. **Given** an import whose dataset is deleted, **When** the dataset goes, **Then** the import goes with it.
 
-### US-12 — A user on a dataset's team undoes an import
+### US-12 — A user on a dataset's team undoes an import — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A person opens an import that went wrong and undoes it: what it added is deleted and what it changed gets back the values it had. When the dataset has moved on since, undo is refused and they are told which records stand in the way.
 

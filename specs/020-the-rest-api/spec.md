@@ -6,7 +6,9 @@ Every record a portal holds is reachable by a program, complete, with nothing fo
 
 ## User stories
 
-### US-1 — A developer's script reads a complete project, dataset, sample or measurement
+### US-1 — A developer's script reads a complete project, dataset, sample or measurement — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 Someone writing an analysis script asks for the list of datasets, picks one and receives it whole, follows the address of its samples and receives each with every field its type records, and follows on to the measurements with their measured values. They never sign in, because the dataset is public.
 
@@ -20,7 +22,9 @@ Someone writing an analysis script asks for the list of datasets, picks one and 
 6. **Given** a list, **When** it is requested, **Then** each record in it carries the same fields as the record's own address returns.
 7. **Given** a request for a sample or measurement type the portal has not registered, or for a portal ID nothing has, **When** it is answered, **Then** it is answered as an address that does not exist.
 
-### US-2 — A developer's script attributes a record from the one response
+### US-2 — A developer's script attributes a record from the one response — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 Someone writing a harvester requests a dataset and reads its credits in the order its team put them: each name, a person's given and family name, the ORCID iD with its scheme, the institution they are credited from with its ROR ID, and their roles. They write a citation and a metadata record without asking the API anything else, and do the same for a project, a sample and a measurement.
 
@@ -35,7 +39,9 @@ Someone writing a harvester requests a dataset and reads its credits in the orde
 7. **Given** a credit whose contributor or whose organization has been deleted, **When** the record is returned, **Then** a credit that names nobody is left out, and one whose organization is gone shows no affiliation.
 8. **Given** a credit, **When** its fields are read, **Then** they are enough to fill a DataCite creator or contributor entry (name, name type, given and family name, name identifiers with their schemes, and the affiliation with its identifier and scheme) without a further request.
 
-### US-3 — A developer's script walks, narrows and sorts a list
+### US-3 — A developer's script walks, narrows and sorts a list — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A script walks every sample of one type in a dataset, page by page, sorted by name, and the next night asks only for what changed since.
 
@@ -48,7 +54,9 @@ A script walks every sample of one type in a dataset, page by page, sorted by na
 5. **Given** any list, **When** it is requested for the records changed after a moment, before a moment, or both, **Then** only those are returned. **When** the moment cannot be read, **Then** the request is refused and names the parameter.
 6. **Given** a record deleted while a script pages through its list, **When** the next page is requested, **Then** it is still answered, and may be one record short.
 
-### US-4 — A developer's script is shown only what its caller may see
+### US-4 — A developer's script is shown only what its caller may see — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -59,7 +67,9 @@ A script walks every sample of one type in a dataset, page by page, sorted by na
 5. **Given** a record whose parent the caller may not see, such as a measurement made on a sample of a private dataset, **When** it is returned, **Then** that reference is empty. **Given** someone who may see the parent, **Then** it is named.
 6. **Given** a person's level on a record removed while their token is in use, **When** their next request reaches the API, **Then** it is judged by the level they hold then.
 
-### US-5 — A developer's script pages through the people a portal holds
+### US-5 — A developer's script pages through the people a portal holds — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer building a directory asks for people: each page gives every person's name, identifiers and the organization they mainly belong to. They narrow the list to one institute, look one person up by ORCID iD, and request one person in full.
 
@@ -74,7 +84,9 @@ A developer building a directory asks for people: each page gives every person's
 7. **Given** an account the portal's own people list leaves out, such as a superuser, **When** the list is requested, **Then** it is absent, and requesting it directly is answered as for a person that does not exist.
 8. **Given** a profile nobody has claimed, **When** it is requested, **Then** it is returned as any other person is.
 
-### US-6 — A developer's script pages through the organizations a portal holds
+### US-6 — A developer's script pages through the organizations a portal holds — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 The same developer asks for organizations, narrows the list to one country and then to the departments of one university, and requests one organization with its parent, its parts and its current members.
 
@@ -86,7 +98,9 @@ The same developer asks for organizations, narrows the list to one country and t
 4. **Given** the list of organizations, **When** it is requested for a type, a country, a parent organization, those that are part of no other, or an identifier, **Then** only matching organizations are returned.
 5. **Given** an organization with several hundred members, **When** it is requested, **Then** the number of database queries does not grow with the number of members.
 
-### US-7 — A developer's script finds what a person or an organization is credited on
+### US-7 — A developer's script finds what a person or an organization is credited on — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 Having found a researcher, the directory's developer asks the dataset list for that person's datasets, and the project list for an institute's projects.
 
@@ -97,7 +111,9 @@ Having found a researcher, the directory's developer asks the dataset list for t
 3. **Given** an organization that owns a project it is not credited on, **When** the project list is requested for it, **Then** that project is not returned.
 4. **Given** a contributor who does not exist, or an account the people list leaves out, **When** either list is requested for them, **Then** the list is empty.
 
-### US-8 — A member of a record's team creates, changes and deletes records through the API
+### US-8 — A member of a record's team creates, changes and deletes records through the API — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A laboratory's instrument software holds a token belonging to a researcher on a dataset's team. After each run it creates a sample in that dataset, then a measurement on the sample with its measured values. When a value is corrected it changes that one field, and when a run is thrown out it deletes the measurement. A colleague who may only view the dataset tries the same and is refused each time.
 
@@ -130,7 +146,9 @@ A published dataset may be cited and its data reused, so the API refuses to dele
 1. **Given** a published dataset and someone who may otherwise delete it, **When** they delete it through the API, **Then** it is refused with a reason saying that a published dataset cannot be deleted, and nothing is deleted.
 2. **Given** an unpublished dataset, public or private, **When** someone who may delete it deletes it through the API, **Then** it is deleted as in US-8.
 
-### US-10 — A portal developer gets an API for a registered type and decides what it carries
+### US-10 — A portal developer gets an API for a registered type and decides what it carries — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal developer registers a new sample type and, without writing anything else, it has a list address and a record address, appears in the API's root and its documentation, and can be read and written. Later they say in the registration which fields the API carries, then name a serializer of their own for a computed field. A colleague adds a viewset of their own for something the registry does not cover.
 
@@ -145,7 +163,9 @@ A portal developer registers a new sample type and, without writing anything els
 7. **Given** a type's plural name changed between releases of a portal, **When** the portal starts, **Then** its address and route names change with it, the old address answers as one that does not exist, and the documentation for portal developers says so before the name is changed.
 8. **Given** a developer who registers a viewset of their own on the framework's router before the API's addresses are loaded, **When** the portal starts, **Then** it is served beside the generated endpoints and appears in the documentation.
 
-### US-11 — A user creates and revokes API tokens on their account pages
+### US-11 — A user creates and revokes API tokens on their account pages — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A researcher signs in as usual, with their second factor, opens their account pages and creates a token that lasts ninety days for a script. When the laptop is lost they revoke it, and the script's next request is refused.
 
@@ -156,7 +176,9 @@ A researcher signs in as usual, with their second factor, opens their account pa
 3. **Given** a token revoked, expired or never issued, **When** a request carries it, **Then** it is refused as unauthenticated.
 4. **Given** a portal that limits tokens to some people, **When** a person it leaves out opens their account pages, **Then** they are offered no token pages, and they can still read public records without a token.
 
-### US-12 — A developer's script calls the API with a token, a session or from another website
+### US-12 — A developer's script calls the API with a token, a session or from another website — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -165,7 +187,9 @@ A researcher signs in as usual, with their second factor, opens their account pa
 3. **Given** a page on another website, **When** it calls the API, **Then** it can read public records and can write with a token, and a portal sign-in cookie it carries is not accepted.
 4. **Given** a single record's address, **When** it is asked for another metadata format its kind of record has, **Then** it answers in that format (FS-019). **Given** a list, **Then** it answers in JSON only, and a format no list has is not found.
 
-### US-13 — A developer finds out what the API offers and tries it in the browser
+### US-13 — A developer finds out what the API offers and tries it in the browser — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer who has never seen the portal opens its API documentation from the sidebar. It lists every endpoint the portal has, the sample and measurement types this portal registered included, with the fields each accepts and returns, and they try a request from the page.
 
@@ -180,7 +204,9 @@ A developer who has never seen the portal opens its API documentation from the s
 7. **Given** the documentation, **When** it describes how to authenticate, the limits and paging, **Then** it names the ways of authenticating in plain words, without the name of the package that provides tokens, and what it says is what the portal does.
 8. **Given** the address of the API's root, **When** it is requested, **Then** the response links to every list endpoint.
 
-### US-14 — A portal operator keeps the API within what one small server can carry
+### US-14 — A portal operator keeps the API within what one small server can carry — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A research group runs its portal on one modest server. Out of the box a crawler that hammers the API is slowed down within a minute and cut off for the day soon after, while a colleague's nightly harvest with a token runs to completion. When a partner institute needs to pull the whole portal weekly, the operator raises the limit for signed-in callers in the settings and restarts.
 

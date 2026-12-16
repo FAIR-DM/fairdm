@@ -6,7 +6,9 @@ A portal's address `/` shows two pages. A visitor who has not signed in lands on
 
 ## User stories
 
-### US-1 — A developer sets what the landing page says
+### US-1 — A developer sets what the landing page says — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal names itself, says what it is for and chooses a picture for the top of its landing page without writing a template.
 
@@ -19,7 +21,9 @@ A portal names itself, says what it is for and chooses a picture for the top of 
 5. **Given** a portal with no saved description, **When** the landing page renders, **Then** its about section shows `PORTAL_DESCRIPTION`. **Given** a saved description, **Then** the saved one is shown.
 6. **Given** `ACCOUNT_ALLOW_REGISTRATION` on, **When** a visitor reads the landing page, **Then** it offers to create an account. **Given** it off, **Then** it offers to sign in only.
 
-### US-2 — A developer adds, replaces or removes a section of the landing page
+### US-2 — A developer adds, replaces or removes a section of the landing page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal adds a section of its own, such as a funder's acknowledgement or a notice that its records are examples, at the point of the landing page where it belongs.
 
@@ -30,7 +34,9 @@ A portal adds a section of its own, such as a funder's acknowledgement or a noti
 3. **Given** a portal template that fills the empty header block, **When** the page renders, **Then** the portal's navigation bar appears above the hero.
 4. **Given** a developer writing a page of their own, **When** they draw a landing section's component and pass it its data, **Then** the section renders there as it does on the landing page.
 
-### US-3 — A developer changes what a landing page section shows
+### US-3 — A developer changes what a landing page section shows — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal lists more of its latest datasets, or features chosen ones, by subclassing the home view and routing `/` to it.
 
@@ -40,7 +46,9 @@ A portal lists more of its latest datasets, or features chosen ones, by subclass
 2. **Given** a subclass that overrides the method feeding a section, **When** a visitor opens `/`, **Then** the section shows what the method returns. **When** it returns nothing, **Then** the section is left out.
 3. **Given** the methods FairDM provides, **When** each is called, **Then** it returns only records a visitor who has not signed in may open.
 
-### US-4 — A developer adds, replaces or removes a panel on the dashboard
+### US-4 — A developer adds, replaces or removes a panel on the dashboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal's developer adds a panel of the portal's own to the dashboard's wide or side column, such as a call for contributions or a funder's deadline, or replaces or removes one of the panels FairDM ships, by extending FairDM's dashboard template and filling a named place, without copying the rest of the page.
 
@@ -54,7 +62,9 @@ A portal's developer adds a panel of the portal's own to the dashboard's wide or
 6. **Given** a portal's own panels, **When** they are added after the last panel of either column, **Then** they go in the place at the end of that column, whichever FairDM panel is last.
 7. **Given** a developer reading the documentation, **When** they look up the dashboard, **Then** every named place is listed in page order, with which column it is in and what fills it by default.
 
-### US-5 — A developer replaces or removes the setting-up panel
+### US-5 — A developer replaces or removes the setting-up panel — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal developer changes or removes what a person is told about setting up their profile, the same way as every other panel of the dashboard.
 
@@ -65,7 +75,9 @@ A portal developer changes or removes what a person is told about setting up the
 3. **Given** a portal template that keeps the panel and adds content of its own beside it, **When** a person with setting up left opens the home page, **Then** both show.
 4. **Given** a portal that has filled the dashboard's `getting_started` place, **When** a person with setting up left opens the home page, **Then** the portal's content and the panel both show, each in its own place.
 
-### US-6 — A developer gives the dashboard data of the portal's own
+### US-6 — A developer gives the dashboard data of the portal's own — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A portal shows its people something only it knows, such as their reporting deadlines, by subclassing the home view and adding data for a panel to read.
 
@@ -75,7 +87,9 @@ A portal shows its people something only it knows, such as their reporting deadl
 2. **Given** a subclass that sets how many datasets and projects the work panels list, **When** a signed-in person opens `/`, **Then** each panel lists that many at most and still counts every record the person holds.
 3. **Given** a developer drawing one of FairDM's dashboard panels on a page of their own, **When** they pass its component the data the home view gives it, **Then** the panel renders there as on the dashboard.
 
-### US-7 — A visitor learns what a portal holds from its landing page
+### US-7 — A visitor learns what a portal holds from its landing page — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A visitor who has not signed in opens a portal and learns, from one page, what it is for, who runs it, how much it holds, what was added lately, what kinds of samples and measurements it records and who is behind it, and finds their way in.
 
@@ -94,7 +108,9 @@ A visitor who has not signed in opens a portal and learns, from one page, what i
 11. **Given** a portal holding more datasets, projects or people, **When** the landing page renders, **Then** it makes no more database queries than it did with fewer.
 12. **Given** a signed-in person, **When** they open `/`, **Then** they get their dashboard instead, and nothing of the landing page.
 
-### US-8 — A user returns to their own work from the dashboard
+### US-8 — A user returns to their own work from the dashboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A signed-in person opens the portal's home page and finds their own datasets and projects, each with its state and what they may do with it, and goes from there to the record they want.
 
@@ -113,7 +129,9 @@ A signed-in person opens the portal's home page and finds their own datasets and
 11. **Given** a person reading the page on a phone, **When** they open `/`, **Then** everything in the wide column comes before the side column.
 12. **Given** a person holding one record and one holding a hundred, **When** each opens `/`, **Then** the page makes the same number of database queries.
 
-### US-9 — A user reaches their organisations and tools from the dashboard
+### US-9 — A user reaches their organisations and tools from the dashboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -122,7 +140,9 @@ A signed-in person opens the portal's home page and finds their own datasets and
 3. **Given** a signed-in person, **When** they open `/`, **Then** Tools links to their API tokens, the API documentation and their account settings, each with a line on what it is for. **And** a superuser also gets a link to the control room (FS-023), which nobody else is offered.
 4. **Given** a portal that does not route one of the tools' pages, **When** a person opens `/`, **Then** that tool is left out, and the page still renders.
 
-### US-10 — A user starts something new from the dashboard
+### US-10 — A user starts something new from the dashboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 From the home page a signed-in person starts a new project, starts a new dataset, or imports a file into one of the datasets they may import into, chosen from a dialog.
 
@@ -137,7 +157,9 @@ From the home page a signed-in person starts a new project, starts a new dataset
 7. **Given** a person who may import into no dataset, **When** they choose to import a file, **Then** they are told that a file is imported into a dataset and are taken to create one, with no dialog.
 8. **Given** a person using only a keyboard, **When** they reach the import choice and activate it, **Then** the dialog opens with focus inside it, the datasets can be reached and chosen from the keyboard, and the dialog closes back to the page.
 
-### US-11 — A user picks up setting up their profile from the dashboard
+### US-11 — A user picks up setting up their profile from the dashboard — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A person who chose to finish setting up their profile later (FS-006) sees on the home page what is left of it and how far they have come, and opens the step that is left from there.
 

@@ -6,7 +6,9 @@ A location says where on the Earth a record is. Every sample and every measureme
 
 ## User stories
 
-### US-1 — A developer relies on what a location holds
+### US-1 — A developer relies on what a location holds — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -17,7 +19,9 @@ A location says where on the Earth a record is. Every sample and every measureme
 5. **Given** a sample or a measurement with a location, **When** it is deleted, **Then** its location goes with it and nothing else refers to it.
 6. **Given** the address `/location/<lon>/<lat>/`, **When** it is opened, **Then** the portal answers "not found": a location has no page of its own.
 
-### US-2 — A developer finds records by where they are
+### US-2 — A developer finds records by where they are — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer writing a page or a report asks the database for the samples, measurements or organisations inside an area, within a distance of a point or nearest a point, and combines each with any other filter. None of it loads every location into Python.
 
@@ -31,7 +35,9 @@ A developer writing a page or a report asks the database for the samples, measur
 6. **Given** any of these lookups, **When** it is combined with `visible_to()` for a viewer, in either order, **Then** the result holds only records in the area that the viewer may open, and no measurement placed there only by a sample the viewer may not open.
 7. **Given** a portal holding many located samples, **When** an area or distance lookup runs, **Then** the database reads a spatial index rather than every row.
 
-### US-3 — A developer reads where a measurement is, for a viewer
+### US-3 — A developer reads where a measurement is, for a viewer — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A measurement is usually made where its sample was taken, so it records a location of its own only when it was made somewhere else.
 
@@ -43,7 +49,9 @@ A measurement is usually made where its sample was taken, so it records a locati
 4. **Given** measurements read with `with_effective_location(user)`, **When** each is read, **Then** it carries `effective_location` by the same rule.
 5. **Given** a measurement with a location of its own, **When** its sample's location changes, **Then** the measurement's location is unchanged.
 
-### US-4 — A developer asks for the area a dataset's or a project's records cover
+### US-4 — A developer asks for the area a dataset's or a project's records cover — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -53,7 +61,9 @@ A measurement is usually made where its sample was taken, so it records a locati
 4. **Given** a project, **When** a developer asks for its `spatial_coverage(user)`, **Then** they get the box holding the located records the viewer may see in the project's datasets that the viewer may open: the public ones and those they hold a level on.
 5. **Given** a measurement placed only by a sample the viewer may not open, **When** the coverage is read for that viewer, **Then** it adds nothing to the box.
 
-### US-5 — A developer gives a registered type a location, or leaves it out
+### US-5 — A developer gives a registered type a location, or leaves it out — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -62,7 +72,9 @@ A measurement is usually made where its sample was taken, so it records a locati
 3. **Given** a sample type that declares no field list of its own, **When** its components are generated, **Then** it has the location input, because the base sample configuration lists `location`. **Given** a measurement type that declares none, **Then** it has none, because the base measurement configuration does not list it.
 4. **Given** a form of the developer's own over a model with a location, **When** it mixes in `LocationFormMixin`, **Then** the form shows the location input, saves the point, elevation and uncertainty to the record, and opens again on the stored values.
 
-### US-6 — A user records where a sample was taken
+### US-6 — A user records where a sample was taken — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A researcher types the coordinates from their field notebook as signed decimal degrees in WGS 84, as a GPS receiver records them, south and west negative. Where the notebook uses a projected system or degrees, minutes and seconds, they convert it first.
 
@@ -79,7 +91,9 @@ A researcher types the coordinates from their field notebook as signed decimal d
 9. **Given** a sample with a location, **When** its page is opened, **Then** its location panel maps the point and gives the latitude and longitude to five decimal places, and the elevation and uncertainty where they are recorded (FS-013).
 10. **Given** a list of samples, **When** its rows are read, **Then** each gives its latitude as the latitude and its longitude as the longitude, to five decimal places, and a sample with no location is still listed.
 
-### US-7 — A user records where a measurement was made
+### US-7 — A user records where a measurement was made — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A reading taken in the field at a site some distance from the core it belongs to is recorded where it was made. Most measurements never need a location of their own.
 
@@ -91,7 +105,9 @@ A reading taken in the field at a site some distance from the core it belongs to
 4. **Given** a measurement with no location of its own whose sample the viewer may not open, **When** its page is opened, **Then** no location is shown, and the panel says why (FS-014).
 5. **Given** a list of measurements, **When** its rows are read, **Then** each gives the measurement's own latitude and longitude, else its sample's for a viewer who may open the sample, else none.
 
-### US-8 — A user places an organisation
+### US-8 — A user places an organisation — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A profile maintainer adds an organisation from ROR and it gets the coordinates ROR publishes for it. For one ROR does not know, or places wrongly, they type the point on the organisation's form.
 
@@ -103,7 +119,9 @@ A profile maintainer adds an organisation from ROR and it gets the coordinates R
 4. **Given** an organisation with a point, **When** the maintainer clears both coordinates, **Then** the point is removed. **When** the form is saved unchanged, **Then** the point stays where it was.
 5. **Given** coordinates that cannot be read or are out of range, **When** the form is submitted, **Then** it is refused and nothing is stored.
 
-### US-9 — A developer reads a record's location through the API
+### US-9 — A developer reads a record's location through the API — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A developer writing a harvester requests samples, measurements and organisations from the API and reads each location in a form a GIS reads.
 
@@ -117,7 +135,9 @@ A developer writing a harvester requests samples, measurements and organisations
 6. **Given** a person, **When** they are returned, **Then** the response carries no location of their own.
 7. **Given** a request that creates or changes a sample or a measurement, **When** it carries a location, **Then** the stored location is left as it was: locations are read through the API and never written.
 
-### US-10 — A user exports and imports locations with their samples and measurements
+### US-10 — A user exports and imports locations with their samples and measurements — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A research group's data arrives as spreadsheets, and a location that cannot go in with its row has to be typed again by hand.
 
@@ -129,7 +149,9 @@ A research group's data arrives as spreadsheets, and a location that cannot go i
 4. **Given** measurements with and without locations of their own, **When** they are exported, **Then** a row carries only the measurement's own location.
 5. **Given** an export or an import, **When** it is read, **Then** a location is never a table of its own: it is columns of its record's row.
 
-### US-11 — A user sees where a project's or a dataset's samples come from
+### US-11 — A user sees where a project's or a dataset's samples come from — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 A reader of a project's or a dataset's page wants to know where its samples were taken. The page maps every sample they may open that has a location, and says how many are mapped and how many have none.
 
@@ -146,7 +168,9 @@ A reader of a project's or a dataset's page wants to know where its samples were
 9. **Given** a record in which the viewer may open no sample, including a public dataset whose records are not released to them, **When** they open its page, **Then** the page shows no map panel.
 10. **Given** a sample that moves or loses its location, **When** the page is next opened, **Then** the map and the counts follow.
 
-### US-12 — A user opens a sample from the map
+### US-12 — A user opens a sample from the map — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
@@ -157,7 +181,9 @@ A reader of a project's or a dataset's page wants to know where its samples were
 5. **Given** the map has opened, **When** the reader looks for the tile credits, **Then** they are closed behind an information control, and selecting it opens them.
 6. **Given** the pointer over the map, **When** the reader scrolls with no modifier key held, **Then** the page scrolls and the map does not zoom. The map zooms with its own controls, a pinch, or a scroll with the platform's modifier key held.
 
-### US-13 — A user learns what the sample map shows without using it
+### US-13 — A user learns what the sample map shows without using it — **delivered**
+
+Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/906
 
 **Acceptance scenarios**
 
