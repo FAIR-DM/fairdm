@@ -1,4 +1,14 @@
-# Research — 008 The plugin system
+# FS-022 research
+
+Built from:
+
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/008-plugin-system/research.md (all of it)
+
+The section below keeps its own numbers. A D-number in research.md refers to the decisions section of the same topic in [decisions.md](decisions.md). FR, SC and US numbers are those of the specification the topic came from, linked above. The old addon material (from the portal setup specification) has no research of its own beyond what FS-001 holds.
+
+## The plugin system
+
+From 008.
 
 Three questions were left open by `decisions.md`: how a plugin declares additional views, how the
 predicate and the per-view permissions combine into one decision, and how location plugins mount.
@@ -8,7 +18,7 @@ It also records a live defect found while answering the second question. That ca
 
 ---
 
-## 0. Sample detail pages return 500 on `main` today
+### 0. Sample detail pages return 500 on `main` today
 
 Four of the five plugins registered against `Sample` declare
 `check = check_has_edit_permission`, whose signature is `(request, instance, **kwargs)`
@@ -44,9 +54,9 @@ its output.
 
 ---
 
-## 1. How a plugin declares additional view classes
+### 1. How a plugin declares additional view classes
 
-### What exists
+#### What exists
 
 `Plugin.subviews` is a class attribute (`base.py:47`); `get_urls` (`base.py:78-102`) mounts each
 child under a nested namespace. One production use, `contributors/plugins/shared.py:84`. Weaknesses,
@@ -71,7 +81,7 @@ all confirmed by reading and by building the live URLconf:
 The class-attribute mutation at `registry.py:129` is the same defect as D12; multi-model
 registration and unbound children are one bug.
 
-### Prior art
+#### Prior art
 
 | | Django admin | DRF `ViewSet` | neapolitan `CRUDView` |
 |---|---|---|---|
@@ -87,14 +97,14 @@ Three things follow. Nobody uses a nested namespace — all three flatten the ch
 parent's prefix. Everybody binds parent context onto the *instance*, never onto the class. And
 nobody validates that a unit's children collide, so FR-031 has no prior art and has to be built.
 
-### What this repo already settled
+#### What this repo already settled
 
-`specs/002-fairdm-registry/decisions.md` D2 and D9 settle both halves and are not in tension:
+FS-015's decisions D2 and D9 (from the model registry's specification) settle both halves and are not in tension:
 declaration is a class attribute, resolution is a single method, and nothing reads the attribute
 directly. That is exactly admin's `inlines` + `get_inlines()` pair, where `get_inline_instances`
-iterates the hook and never touches the attribute. Sam's "class method" is the resolution half.
+iterates the hook and never touches the attribute. The maintainer's "class method" is the resolution half.
 
-### Recommendation
+#### Recommendation
 
 `extra_views` as a class attribute plus `get_extra_views()` as the single classmethod that reads it.
 An additional view is an ordinary `Plugin` subclass, so FR-025 holds by construction rather than by
@@ -121,9 +131,9 @@ ship with no collision detection.
 
 ---
 
-## 2. How the predicate and the permissions become one decision
+### 2. How the predicate and the permissions become one decision
 
-### What the navigation package requires
+#### What the navigation package requires
 
 `check(request, **kwargs) -> bool`, called at `flex_menu/menu.py:363` with the caller's kwargs
 forwarded. Today `fairdm/templates/base.html:31` passes `uuid=object.uuid`, so **the record itself
@@ -134,7 +144,7 @@ Two behaviours to design around. An exception in a check is not caught anywhere 
 that is finding 0. And a processed menu item keeps only a fixed set of attributes
 (`menu.py:428-458`), so anything a check needs must live in its closure.
 
-### Why nothing an author can write works today
+#### Why nothing an author can write works today
 
 `base.py:180` reads `self.check`, which triggers descriptor binding and calls
 `fn(plugin_instance, request)`. `registry.py:157` passes the unbound attribute, and the package calls
@@ -149,7 +159,7 @@ that is finding 0. And a processed menu item keeps only a fixed set of attribute
 positional and no kwargs. Every predicate in the tree is broken in at least one path, and
 `is_instance_of` — the one helper the package exports — refuses every request when used.
 
-### The object-level permission trap
+#### The object-level permission trap
 
 `request.user.has_perm(perm, obj)` **does not include model-level permissions**:
 `ModelBackend._get_permissions` returns `set()` as soon as `obj is not None`
@@ -162,7 +172,7 @@ copy: `user.has_perm(p) or user.has_perm(p, obj)`.
 
 **D13 is amended accordingly.**
 
-### Query cost
+#### Query cost
 
 Derived from source, not measured. A denied object-level check on a Sample costs roughly 8–11
 queries, because `_user_has_perm` only short-circuits on a grant and
@@ -174,7 +184,7 @@ the request by `(permission, id(obj))`. A record page uses two or three distinct
 so the checks collapse to two or three real evaluations. These numbers must be pinned with
 `django_assert_num_queries` during implementation rather than trusted.
 
-### How admin keeps two consumers consistent
+#### How admin keeps two consumers consistent
 
 This is the load-bearing prior art. `ModelAdmin.get_model_perms` returns the result of the same
 `has_*_permission` methods the pages enforce (`options.py:776-787`), and `AdminSite._build_app_dict`
@@ -182,7 +192,7 @@ renders a link only when the predicate of the page it points at passes
 (`sites.py:508-521`). **A link is shown if and only if its destination is openable.** Admin never
 asks a broader question to decide whether to render a narrower link.
 
-### Recommendation
+#### Recommendation
 
 One module-level function, `can_open(view_class, request, obj)`, in a new `access.py`. Two callers:
 dispatch, and a closure the registry hands to the navigation package. A regression test should assert
@@ -201,7 +211,7 @@ both paths reach the same function object, so FR-020 holds structurally rather t
   parent is permitted but whose children are not still shows one entry; the children are refused at
   their own dispatch and were never advertised.
 
-  **Corrected after design review.** An earlier draft of this section said the inverse case — the
+  **Corrected after review.** An earlier draft of this section said the inverse case — the
   parent refused, a child still reachable by address — was "correct under D7 because the child was
   never shown". That is wrong, and it defeats the guarantee the whole story exists for. An
   additional view inherits `Plugin.check = True`, so reading the predicate off the view class alone
@@ -219,7 +229,7 @@ page the user cannot open, and the intersection hides one they can.
 
 ---
 
-## 3. How location plugins mount
+### 3. How location plugins mount
 
 **`Point` has no `uuid` field.** It is identified by `unique_together = ("x", "y")`
 (`fairdm/contrib/location/models.py:42`), and `PointDetailView.get_object` resolves it from `lon`
@@ -242,7 +252,7 @@ plugin system stops knowing the word `uuid`.
 
 ---
 
-## Consequences for `decisions.md`
+### Consequences for `decisions.md`
 
 - **D13 is amended**: the single `has_perm(perm, obj)` call it describes drops model-level
   permissions. The correct expression is `has_perm(p) or has_perm(p, obj)`.
@@ -253,7 +263,7 @@ plugin system stops knowing the word `uuid`.
 - D5's open question is answered, and is larger than recorded: addressing must become part of the
   registration.
 
-## Follow-ons outside this feature
+### Follow-ons outside this feature
 
 - `get_plugin_url` is called at `contributors/plugins/shared.py:39` and defined nowhere.
 - The four `@plugins.register` uses in `contrib/import_export/views.py` are applied without calling

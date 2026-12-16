@@ -1,11 +1,50 @@
-# Research: publish a FairDM base image that portals build their containers on
+# FS-024 research
+
+Built from:
+
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/017-portal-roles/research.md (the opening and R7, the development accounts; FS-003 holds the rest of the file)
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/031-base-image/research.md (the sections that bear on the development image: the opening, the planning note, "What the code and the environment already give", R1 to R5, R9 and "What already exists"; FS-023 holds the whole file, these sections included)
+
+Each section below keeps its own R-numbers and D-numbers. A D-number in research.md refers to the decisions section of the same topic in [decisions.md](decisions.md). FR, SC, US and AS numbers are those of the specification the topic came from, linked above.
+
+## Development accounts
+
+From 017.
+
+What the framework already does, and what each of those findings settles. Every claim here was
+read from the code on the branch's base commit (`1a03eec`).
+
+### R7 — The demo's development accounts have no home yet, and a fixture is the wrong shape for them
+
+`generate_fake_data` builds projects, datasets, samples and measurements. `seed_licenses` seeds
+reference data. `DJANGO_SETUP_TOOLS` creates one superuser from environment variables. Nothing
+creates a named account, and `fairdm/fixtures/` holds two `loaddata` fixtures.
+
+A JSON fixture was the obvious route and does not survive contact with this user model:
+
+- `Person` subclasses `Contributor`, which is polymorphic, so every fixture row must carry a
+  correct `polymorphic_ctype` id — a content-type primary key that differs between databases.
+- The password would ship as a pre-computed Argon2 hash, pinned to today's hasher parameters, and
+  silently stops matching when they change.
+- Being able to sign in without confirming an address means an allauth `EmailAddress` row per
+  account, with `verified=True`, which the fixture would also have to pin by id.
+
+**Settles:** a management command that creates the accounts through the ORM (FR-022 to FR-029). It
+hashes the password at run time, resolves content types by lookup, and can refuse outright when the
+resolved environment is not `development` — a `loaddata` of a shipped JSON file cannot refuse
+anything. "Fixture" in the request means shipped development data, and this is the form of it that
+works.
+
+## The development image
+
+From 031.
 
 Investigated against `origin/main` at `a4a93b71` (v0.1.0). Citations into installed packages are
 to the resolved virtual environment of this branch, `.venv/lib/python3.13/site-packages/`.
 
-## Planning notes
+### Planning notes
 
-### Tag the images by release, once #525 runs
+#### Tag the images by release, once #525 runs
 
 **Adopted.** #525 merged as #532, and v0.1.0 was released on 2026-10-16 by the Prepare Release →
 Tag Release flow. Tag Release creates the release with `RELEASE_TOKEN`, a personal access token,
@@ -16,7 +55,7 @@ was released before this feature and gets no images: a run on its tag would use 
 tag, which has no image definition. The first images come with the first release that carries
 this feature.
 
-## What the code and the environment already give
+### What the code and the environment already give
 
 - **The development image definition.** `compose/django/Dockerfile` installs `gdal-bin` and `git`
   on `python:3.13-slim`, copies uv in, and keeps the environment at `/opt/venv`. #509 proved it
@@ -50,9 +89,9 @@ this feature.
   fairdm-discussions nor fairdm-docs, so the demo builds with `uv sync --no-dev`, the way a portal's
   production image would.
 
-## Decisions
+### Decisions
 
-### R1. One Dockerfile, two targets
+#### R1. One Dockerfile, two targets
 
 `docker/Dockerfile` has a `runtime` stage on `python:3.13-slim` and a `development` stage built
 `FROM runtime`, adding `build-essential`, `libpq-dev` and `git`. The development image is then
@@ -65,13 +104,13 @@ Alternatives: `ghcr.io/osgeo/gdal` images ship GDAL and their own Python, which 
 and not FairDM's 3.13. Building GDAL from source is slower and gains nothing over Debian's
 packages.
 
-### R2. Runtime packages
+#### R2. Runtime packages
 
 `gdal-bin` (libgdal, GEOS, PROJ) and `libpq5`. psycopg2-binary bundles its own libpq, but a
 portal that installs psycopg or psycopg2 from source needs the system one at runtime, and the spec
 lists it (FR-002).
 
-### R3. User and paths
+#### R3. User and paths
 
 A `fairdm` user and group with uid and gid 1000, home `/home/fairdm`. `WORKDIR /app`, owned by
 `fairdm`, with `/app/static` and `/app/media` created and owned by it. The environment is
@@ -81,7 +120,7 @@ A `fairdm` user and group with uid and gid 1000, home `/home/fairdm`. `WORKDIR /
 `PYTHONUNBUFFERED=1`, `PYTHONDONTWRITEBYTECODE=1`, `PORT=8000`. uv is copied from
 `ghcr.io/astral-sh/uv`, pinned to a minor version.
 
-### R4. The start sequence is a shell entrypoint
+#### R4. The start sequence is a shell entrypoint
 
 `docker/entrypoint.sh`, installed as `/usr/local/bin/fairdm-entrypoint` and set as `ENTRYPOINT`,
 with `CMD ["web"]`.
@@ -107,7 +146,7 @@ Not adopted: `django-setup-tools`, configured in `fairdm/conf/settings/apps.py:2
 called (#193). Its lists differ from the sequence portals run, and its `on_initial` list includes
 `createsuperuser`, which prompts. Settling that is #193's (decisions D4).
 
-### R5. FairDM's compose stack builds the development target and syncs at start
+#### R5. FairDM's compose stack builds the development target and syncs at start
 
 The development image holds no dependencies (FR-003), so the stack keeps them in a named volume
 on `/opt/venv` and runs `uv sync --locked` before the server starts. The first start installs
@@ -118,38 +157,7 @@ because it has to run the definition on the branch, not a published one (FR-011)
 
 `compose/django/Dockerfile` and the `compose/` directory go.
 
-### R6. The example portal Dockerfile is a real file, built in CI
-
-`docker/portal.Dockerfile` is the complete production Dockerfile the guide shows, included into
-the page with `literalinclude` so the guide cannot drift from it. It takes the image name and
-version as build arguments with published defaults. CI builds FairDM's own demo portal with it,
-on the images just built from the branch, and runs the checks in R8 against that container. This
-is what proves SC-001 and SC-005: the example installs no system package and starts from an
-empty database.
-
-### R7. Tests of the entrypoint run in the suite, without Docker
-
-`tests/test_docker/test_entrypoint.py` runs `docker/entrypoint.sh` with `subprocess`, with a `PATH`
-holding stand-in `python`, `gunicorn` and `celery` scripts that record their arguments, and
-`FAIRDM_START_DIR` pointing at a temporary directory. It asserts the order of the steps, that a
-failing step stops the start and the server never runs, the worker mode, and that any other
-command runs as given. These are the behaviours a specification decides, and they run in seconds
-on every pull request. `tests/test_docker/` is declared in `[tool.forge.conformance]
-non-mirror-paths`, because its subject is a shell script.
-
-### R8. What only a built image can show is checked in CI by a script
-
-`docker/smoke-test.sh` runs against the built demo portal image and a PostGIS service:
-
-- the container starts, migrates, collects and compresses, and `/` answers with a 200
-- `PORT=8123` makes it answer on 8123
-- the server process is not uid 0
-- `python -c "from django.contrib.gis import gdal, geos; …"` succeeds with no library path set
-- the `worker` command starts Celery and runs no migration
-- with the database unreachable, the container exits non-zero and nothing ever answers on the port
-- a step mounted into `/docker-entrypoint.d/` ran after migrations and before the server
-
-### R9. Every pull request runs the suite inside the development image
+#### R9. Every pull request runs the suite inside the development image
 
 `test-suite.yml` builds the `development` target from the branch with `docker/build-push-action`
 (`load: true`, `push: false`, layers cached in the GitHub Actions cache), then runs
@@ -158,19 +166,7 @@ reached through the host network. The required check keeps its name. The step th
 GDAL on the runner goes. Running as root inside the job's container lets the mounted checkout,
 which the runner's user owns, receive `coverage.xml`.
 
-### R10. A new image workflow builds, checks and publishes
-
-`.github/workflows/image.yml` runs on every pull request, on pushes to `main`, on
-`release: published`, and by hand. One job builds both targets and the demo portal, runs
-`docker/smoke-test.sh`, and only then, and only when the ref is a `v*` tag, logs in to the
-registry with `GITHUB_TOKEN` (`packages: write`) and pushes whichever of the two tags does not
-exist yet, leaving any that does untouched (FR-013, plan P6). A failure anywhere before the
-push publishes nothing (FR-014). Images are built for `linux/amd64` only (FR-015).
-
-The check is named `Image`. Making it required on the ruleset is a tightening that follows once
-the check has reported on `main`.
-
-## What already exists
+### What already exists
 
 | New piece | Where the search stopped |
 |---|---|

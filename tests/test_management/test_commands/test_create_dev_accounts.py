@@ -1,4 +1,4 @@
-"""Tests for the ``create_dev_accounts`` management command (FR-022 to FR-029, T026)."""
+"""Tests for the ``create_dev_accounts`` management command (FS-024 US-4)."""
 
 import os
 import subprocess
