@@ -174,6 +174,20 @@ Delivered before this spec was written; described from the code in https://githu
 3. **Given** a parent that only ROR holds, **When** saved, **Then** the parent is added with its ROR ID and the new organisation is part of it. **Given** ROR does not answer, **Then** the form returns with an error.
 4. **Given** no name, no kind, an invalid website, or a name the portal already holds in any case, **When** submitted, **Then** nothing is saved and the error is beside the field. A website typed without a scheme is stored with `https://`.
 
+### US-13 — A user who manages an organisation chooses whether its place follows ROR
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/879
+
+The owner or an administrator corrects the organisation's city, country or map point, and the weekly refresh stops overwriting it. When they want ROR's values back, one action puts them back and the refresh starts again.
+
+**Acceptance scenarios**
+
+1. **Given** an organisation with a ROR ID, **When** it is added or given its ROR ID, **Then** it is synchronised with ROR. **Given** an organisation without a ROR ID, **Then** it has no synchronisation, no symbol and no action.
+2. **Given** a synchronised organisation, **When** a changed city, country or map point is saved on its editing page, **Then** synchronisation turns off. **When** only something else is changed (logo, name, other names, type, parent, description, website or other links), **Then** it stays on.
+3. **Given** an organisation whose synchronisation is off, **When** the weekly refresh runs, **Then** the organisation is left untouched.
+4. **Given** a manager of the organisation on its page, **When** it is shown, **Then** a small symbol next to the place shows whether it is synchronised, with at most a short tooltip. **Given** anyone else, visitors and members included, **Then** no symbol is shown.
+5. **Given** an organisation whose synchronisation is off, **When** a manager uses **Sync with ROR**, **Then** ROR's city, country and map point are put back, synchronisation is on, and the weekly refresh includes the organisation again.
+
 ## Behaviour
 
 ### The records
@@ -202,7 +216,8 @@ Delivered before this spec was written; described from the code in https://githu
 ### Synchronisation from ROR
 
 - Saving or changing a ROR identifier queues `sync_contributor_identifier`. `refresh_all_contributors` queues up to 100 identifiers unsynced or older than seven days. The task stores the record through `record_fetch()` or the reason through `record_failed_fetch()`, the only writers of `sync_status`, `sync_error` and `last_synced`. It fills the organisation's `city`, `country` and `location` from the record's first location, and its name only when blank.
-- What a refresh does to a city, country or point a manager has edited by hand is not settled ([decisions.md](decisions.md), "Where the code differs").
+- **Synchronisation is on or off for the whole organisation.** It is on by default for an organisation with a ROR ID. The weekly refresh writes only the place (`city`, `country`, `location`) and a blank name, so saving a changed city, country or map point on the editing page turns synchronisation off, and saving anything else leaves it on. While it is off, the refresh leaves the organisation untouched.
+- Only the organisation's managers see the state: a small synchronised or not-synchronised symbol next to the place on its page, with at most a short tooltip. While it is off, a manager is offered **Sync with ROR**, which puts back ROR's values for the place, turns synchronisation on and returns the organisation to the weekly refresh. It takes the place of the Manage menu's **Update from ROR**. The symbol's look is agreed with the maintainer before it is built (https://github.com/FAIR-DM/fairdm/issues/879).
 
 ### Pages and addresses
 
@@ -221,7 +236,7 @@ Delivered before this spec was written; described from the code in https://githu
 | `autocomplete/ror/` | `autocomplete:ror` | `RorAutocompleteView` behind `RorChoiceField` |
 
 - The page uses the record overview anatomy (FS-009): notices, header, figures, then a wide content column beside a narrow side column, with blocks under the `overview.` prefix. Its first tab is the overview; there are no Statistics or Network tabs. An organisation that does not exist answers "not found".
-- The page's side column, in order: checklist, identifiers, links, map (only with a point), hierarchy, recent activity (not yet available). The content column: description, members, projects and datasets (five each, in progress first, then most recently updated), a map of where members work (not yet available). Request to join and Update from ROR are shown as not available yet. An identifier whose type has no resolver is listed without a link, and a link or language the portal cannot name is shown as recorded. If the map library fails to load, the page still reads and the header still gives the city and country. The Members tab's queries do not grow with the number of members.
+- The page's side column, in order: checklist, identifiers, links, map (only with a point), hierarchy, recent activity (not yet available). The content column: description, members, projects and datasets (five each, in progress first, then most recently updated), a map of where members work (not yet available). Request to join is shown as not available yet; Sync with ROR is described under Synchronisation from ROR. An identifier whose type has no resolver is listed without a link, and a link or language the portal cannot name is shown as recorded. If the map library fails to load, the page still reads and the header still gives the city and country. The Members tab's queries do not grow with the number of members.
 - The editing form (`OrganizationProfileForm`) has sections: logo, name, other names, type and parent; Location (city and country, coordinates); About (description); Online (website, other links). Lists are one per line; empty and repeated entries are dropped. The website is stored as the first link. Removing the logo leaves the initials. The parent is chosen with the organisation picker (FS-002).
 
 ## Decisions
@@ -239,6 +254,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Declining or removing a person removes their affiliation** rather than putting a false end date on it.
 - **The admin keeps its owner-only rule** for writing administrator affiliations; the portal follows the managers rule.
 - **The ROR ID is never typed into an editing page**; it comes from ROR when an organisation is added.
+- **Synchronisation with ROR is on or off for the whole organisation** (ruled 2026-12-16): "either you want to sync the record or you don't". Editing the place by hand turns it off, and Sync with ROR turns it back on. The code overwrites hand edits on every refresh until https://github.com/FAIR-DM/fairdm/issues/879 is built.
 
 ## Out of scope
 

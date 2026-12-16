@@ -1533,7 +1533,7 @@ silent duplicate.
 What the code on this branch does where a section above no longer describes it, and, where the
 history shows it, why.
 
-- **What a ROR refresh does to a hand edit is not settled** (editing, the clarification on fields
+- **A ROR refresh overwrites a hand edit of the place** (editing, the clarification on fields
   filled from ROR and "Hand edits to fields filled from ORCID or ROR are allowed"; the
   organisation's page, "Update from ROR"). Both said nothing refreshes a record from its registry.
   #642 ("Refresh contributor profiles from ORCID and ROR and record each fetch's outcome") built
@@ -1543,8 +1543,19 @@ history shows it, why.
   refresh. The name is filled only when blank. The ORCID side fills only a blank name. In the
   administration interface an organisation with synced data shows its name, other names, links,
   city and country read-only (`OrganizationAdmin.get_readonly_fields`), while the portal's editing
-  form offers them. #642 records no decision on which should win, and none came later. The
+  form offers them. #642 records no decision on which should win. The
   organisation's Manage menu still shows **Update from ROR** as not available yet.
+  **Ruled by the maintainer on 2026-12-16: synchronisation with ROR is on or off for the whole
+  organisation**, because "either you want to sync the record or you don't". It is on by default for
+  an organisation with a ROR ID. Editing the place by hand (city, country or map point, the only
+  fields the refresh writes apart from filling a blank name) turns it off; editing anything else
+  leaves it on. While it is off, the weekly refresh does not touch the organisation. Only the
+  organisation's managers see the state, as a small synchronised or not-synchronised symbol next to
+  the place on its page, with at most a short tooltip; visitors see nothing. A manager turns it back
+  on with one action, **Sync with ROR**, which puts back ROR's values for the place and starts the
+  weekly refresh again. FS-005 states the ruling as US-13. Since #642 the code has no such state:
+  the refresh overwrites a hand edit of the place on every successful fetch. The work, including
+  agreeing the symbol's look with the maintainer before it is built, is https://github.com/FAIR-DM/fairdm/issues/879.
 - **An organisation's type may be empty, and ROR fills none** (the organisation record, D6 and R1;
   the clarification on logo, URL and type). `Organization.type` is `null=True, blank=True`, so
   nothing refuses an organisation without one. `RORTransform().import_data`, which `Ror().profile`
