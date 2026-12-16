@@ -1,4 +1,4 @@
-"""Seed every state of the record tabs of specification 023, a sample's included.
+"""Seed every state of the Samples and Measurements tabs of FS-013 and FS-014, a sample's included.
 
 Development only. Signs in through ``regular.user`` and ``staff.user`` at ``example.com``, password
 ``password``. Safe to run twice: it removes what it created before creating it again.

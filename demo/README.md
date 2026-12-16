@@ -318,7 +318,7 @@ class MyLocationPlugin(Plugin, TemplateView):
 
 ---
 
-## Contributor Features (Feature 009)
+## Contributor Features (FS-004, FS-005 and FS-008)
 
 The demo app demonstrates contributor-related features including Person/Organization models, affiliation workflows, metadata transforms, and privacy controls.
 

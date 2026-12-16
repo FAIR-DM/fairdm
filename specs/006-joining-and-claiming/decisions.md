@@ -15,6 +15,7 @@ Built from:
 - https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/047-organisation-management/decisions.md (the decisions about taking control: D1, D3, D5, D7, D10, D11, D13 to D18; the rest are FS-005's)
 - https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/048-community-review/spec.md (its clarifications)
 - https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/048-community-review/decisions.md
+- https://github.com/FAIR-DM/fairdm/blob/834205f65a2109d891689b616788f03c12a899d8/specs/009-fairdm-contributors/decisions.md (D15, on where duplicate detection belongs; the rest is FS-004's and FS-005's)
 
 Each section below keeps its own D-numbers. A D-number in research.md refers to the decisions section of the same topic. The D-numbers of "Joining and claiming a profile" are in research.md, where the 2026-02 research wrote its decision records.
 
@@ -1090,6 +1091,23 @@ reason has nowhere to go. `Managing.decline_request` still takes a note, which t
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
 
+## Duplicate detection
+
+From 009, the 2026-08-20 specification of contributors and contributions; its other decisions are in FS-004's and FS-005's decisions. FR numbers in this section refer to that file.
+
+### D15 — Duplicate detection belongs to the claiming specification
+
+**Self-resolved.**
+
+FR-014 required duplicate detection "based on names and identifiers". The code that does it —
+`find_duplicate_candidates` (`services/matching.py:18`), fuzzy name matching at a 0.85 threshold — is
+already required verbatim by 010's FR-013, and its only consumer is the duplicate
+panel on the administrative person screen, which feeds that specification's merge flow.
+
+The requirement is dropped here rather than duplicated. Its identifier half is genuinely absent —
+neither the service nor the periodic task looks at an identifier — and that gap is recorded against
+010, whose requirement it is.
+
 ## Where the code differs
 
 Checked against the code on this branch.
@@ -1147,3 +1165,7 @@ Checked against the code on this branch.
 - **Evidence also counts the organisations the profile works at** (FR-004: "an organization the profile is credited at"). `Reviewing.evidence` looks at the profile's affiliations as well as the organisations it is credited from.
 - **The claimant's email goes to `claimant.email`** (Assumption: "the claimant's primary email"). `Reviewing.notify` sends to the person's `email` field, which is their primary address only while it is kept in step with allauth's.
 - **The queues list the newest first** (#852), as the approved design does.
+
+### Duplicate detection
+
+- **Duplicate detection still reads names only, and the code has moved** (009 D15). `find_duplicate_candidates` is at `services/matching.py:27`, not line 18, still scoring names with a 0.85 default, and the duplicate panel on the administration's person screen is still its only caller. The periodic task, `detect_duplicate_contributors` in `tasks.py`, groups people by their lowercased name. Neither looks at an identifier. `candidates_for` in the same module, added by #813 for a person setting up their profile, is the one matcher that uses an identifier: it offers unclaimed profiles by the ORCID iD the person signed in with, then by a confirmed email, then by name.

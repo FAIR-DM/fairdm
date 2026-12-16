@@ -116,11 +116,11 @@ The developer attaches a DOI to a dataset so it can be cited, an IGSN to a sampl
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/880
 
-A researcher enters a record's DOI or IGSN, in the portal or through the API, and a mistyped one is caught when they enter it rather than being stored as readily as a real one. A reader of the record follows each identifier to the registry that issued it.
+A researcher enters a record's DOI or IGSN in the portal, and a mistyped one is caught when they enter it rather than being stored as readily as a real one. A reader of the record follows each identifier to the registry that issued it.
 
 **Acceptance scenarios**
 
-1. **Given** a person entering a record's identifier in the portal or through the API (FS-020), **When** the value does not have the form its scheme defines, **Then** it is refused, and they are told what form was expected.
+1. **Given** a person entering a record's identifier in the portal, **When** the value does not have the form its scheme defines, **Then** it is refused, and they are told what form was expected.
 2. **Given** an identifier that has the right form but does not resolve at its registry, **When** it is entered, **Then** the person who entered it is told.
 3. **Given** a record page showing a DOI, or an IGSN in its DOI form, **When** a reader follows it, **Then** it opens at `https://doi.org/`. **Given** a legacy IGSN handle, **Then** it is shown without a link.
 4. **Given** an identifier of any type, **When** a reader copies it from the record's page, **Then** they copy its link where it has one and its value otherwise.
@@ -169,7 +169,8 @@ Delivered before this spec was written; described from the code in https://githu
 - `<portal>/<portal ID>/` is the record's **permalink**. It is not stored. `PermalinkView` (`fairdm/views/permalink.py`) answers it with a temporary redirect, keeping any query string, to the overview address for the ID's first letter (`OVERVIEW_URL_NAMES`: `project:overview`, `dataset:overview`, `sample:overview`, `measurement:overview`, `contributor:overview`). It looks nothing up: the overview page serves the record's own type, and answers "not found" alike for a record the visitor may not open and for one that does not exist.
 - `PORTAL_ID_PATTERN` is built at import from the `uuid` fields' prefixes, alphabet and length, so a portal ID's shape is defined in one place. The `permalink` pattern is the last one in `fairdm/conf/urls.py`, after every addon's, so a page the portal or an addon declares always wins. A link without its closing slash reaches it through `APPEND_SLASH`.
 - `get_permalink(record, request=None)` gives the path, or the absolute link for a request. The `{% permalink record as permalink %}` tag gives the absolute link in templates. The record page's fact sheet (`<c-overview.sheet>`) and the person and organisation pages' identifiers card (`<c-card.identifiers>`) show the portal ID and the permalink, each with a copy button. The Share menu (`<c-mvp.addons.share-dropdown>`) shares the permalink.
-- A citation of a record with no DOI or IGSN points at its permalink (the citation plugins of each record, FS-019), as do DataCite metadata and the `Link` header's `cite-as` entry on a record's page (FS-019). The API's `url` stays the address of the record's page (FS-020).
+- A citation of a record with no DOI or IGSN points at its permalink (the citation plugins of each record, FS-019), as do DataCite metadata and the `Link` header's `cite-as` entry on a record's page (FS-019). The API gives a record's page address as `html_url` and its address in the API as `url`; neither is the permalink (FS-020).
+- The API reads a record's identifiers and does not write them; writing them through the API is https://github.com/FAIR-DM/fairdm/issues/462 (FS-020). Once it does, an identifier entered through the API is checked as one entered in the portal is (US-8).
 
 ### Descriptions, dates and identifiers
 
