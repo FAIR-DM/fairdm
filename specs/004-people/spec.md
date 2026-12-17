@@ -214,7 +214,7 @@ A reader wants to see what a person has contributed over time and in which roles
 
 ### Administration
 
-`UserAdmin` registered for `Person`: account, profile and fetch fields on one screen, inlines for email addresses, affiliations and identifiers, `ClaimedStatusFilter` reading `is_claimed` and `is_active`, the derived account state in the list, import and export of people, and the invitation and merge actions and duplicate candidates of FS-006. `get_readonly_fields` adds `email`, and `AccountEmailInline` refuses adding, changing and deleting addresses, for a user who is not a superuser on a person whose `holds_an_account()` is true, because a password reset goes to that address.
+`UserAdmin` registered for `Person`: account, profile and fetch fields on one screen, inlines for email addresses, affiliations and identifiers, `ClaimedStatusFilter` reading `is_claimed` and `is_active`, the derived account state in the list, import and export of people (`PersonResource` finds a row's person by `uuid`, or by ORCID iD alone when the row has one, and refuses a row whose person is claimed), and the invitation and merge actions and duplicate candidates of FS-006. `get_readonly_fields` adds `email`, and `AccountEmailInline` refuses adding, changing and deleting addresses, for a user who is not a superuser on a person whose `holds_an_account()` is true, because a password reset goes to that address.
 
 ## Decisions
 
