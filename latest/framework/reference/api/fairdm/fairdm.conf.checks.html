@@ -603,7 +603,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Report fairdm.E006 when a <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> cookie name is paired with an insecure flag.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_api_proxy_count" title="fairdm.conf.checks.check_api_proxy_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_api_proxy_count</span></code></a></p></td>
-<td><p>Report fairdm.W601 when REST_FRAMEWORK has no NUM_PROXIES.</p></td>
+<td><p>Report fairdm.E601 when no count of the proxies in front of the portal is set.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_celery_broker" title="fairdm.conf.checks.check_celery_broker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_celery_broker</span></code></a></p></td>
 <td><p>Report fairdm.E300 when CELERY_BROKER_URL is not configured.</p></td>
@@ -873,10 +873,11 @@ email, so a portal that cannot send any lets nobody in.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.conf.checks.check_api_proxy_count">
 <span class="sig-name descname"><span class="pre">check_api_proxy_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_api_proxy_count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_api_proxy_count" href="#fairdm.conf.checks.check_api_proxy_count" title="Link to this definition">¶</a></dt>
-<dd><p>Report fairdm.W601 when REST_FRAMEWORK has no NUM_PROXIES.</p>
-<p>Without it, the API takes a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the
-caller writes, so the request limits can be avoided. Any value an operator sets, <code class="docutils literal notranslate"><span class="pre">0</span></code> and
-<code class="docutils literal notranslate"><span class="pre">None</span></code> included, is a decision and is left alone.</p>
+<dd><p>Report fairdm.E601 when no count of the proxies in front of the portal is set.</p>
+<p>Without a count, the API and the search boxes take a caller’s address from
+the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so their limits can
+be avoided. <code class="docutils literal notranslate"><span class="pre">None</span></code> is Django REST framework’s default and reads the whole
+header, so it is refused too.</p>
 </dd></dl>
 
 <dl class="py function">

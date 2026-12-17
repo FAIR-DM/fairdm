@@ -267,7 +267,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="count-api-callers-behind-a-proxy">
 <h1>Count API callers behind a proxy<a class="headerlink" aria-label="Link to this heading: Count API callers behind a proxy" href="#count-api-callers-behind-a-proxy" title="Link to this heading">¶</a></h1>
-<p>The API limits an anonymous caller by the address the request comes from, and behind a reverse proxy or a load balancer it reads the right address only when the portal knows how many proxies there are. You set that number when you deploy a portal, and again when you add or remove a proxy.</p>
+<p>The API limits an anonymous caller by the address the request comes from, and behind a reverse proxy or a load balancer it reads the right address only when the portal knows how many proxies there are. A production portal refuses to start without it. You set that number when you deploy a portal, and again when you add or remove a proxy.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>Count the proxies between a visitor and the portal. A reverse proxy, a load balancer and a content delivery network each count as one. Each must add the address it received the request from to the end of the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header.</p>
@@ -275,14 +275,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="steps">
 <h2>Steps<a class="headerlink" aria-label="Link to this heading: Steps" href="#steps" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
-<li><p>Open the settings module that calls <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>.</p></li>
-<li><p>After the <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> call, set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> in <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK</span></code> to that count. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> when nothing stands in front of the portal.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
-
-<span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
-
-<span class="c1"># One reverse proxy between the visitor and the portal</span>
-<span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"NUM_PROXIES"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<li><p>Set the <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> environment variable to that count, where the portal reads its other variables, such as the environment file of its container. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> when nothing stands in front of the portal.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NUM_PROXIES=1
+</pre></div>
+</div>
+<p>To set it in code instead, assign it after the <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> call in the settings module.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"NUM_PROXIES"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
 </pre></div>
 </div>
 </li>
@@ -296,10 +294,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">fairdm.W601</span></code> no longer appears. Any value you set ends the warning, <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">None</span></code> included. FairDM chooses no value for you, because the right number depends on your deployment.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code> no longer appears, and a production portal starts. FairDM chooses no value for you, because the right number depends on your deployment, so a production portal refuses to start until it has one.</p>
 <p>The API takes the caller’s address from the entry of <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> that sits that many places from the right, the one your own proxy wrote. Without the setting, the API takes the whole header, which the caller writes. A script that sends a different value in it on every request is then counted as a new caller each time, and the limits never stop it.</p>
 <p>Use the exact count. A number larger than the real count reaches an entry further left, which the caller wrote and can change. A number smaller than the real count counts every visitor by the address of a proxy.</p>
-<p>The same count applies to the limits on the search boxes, which count callers the way the API does. The check is described in <a class="reference internal" href="../../../administrators/reference/configuration-checks.html#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set"><span class="std std-ref">Configuration checks</span></a>. The reason for counting by address is in <a class="reference internal" href="../../../framework/explanation/how-api-callers-are-limited.html"><span class="std std-doc">How API callers are limited</span></a>.</p>
+<p>The same count applies to the limits on the search boxes, which count callers the way the API does. The check is described in <a class="reference internal" href="../../../administrators/reference/configuration-checks.html#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set"><span class="std std-ref">Configuration checks</span></a>. The reason for counting by address is in <a class="reference internal" href="../../../framework/explanation/how-api-callers-are-limited.html"><span class="std std-doc">How API callers are limited</span></a>.</p>
 </section>
 </section>
 

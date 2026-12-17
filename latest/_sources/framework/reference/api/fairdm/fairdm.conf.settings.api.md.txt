@@ -6,3 +6,43 @@
 ```{autodoc2-docstring} fairdm.conf.settings.api
 :allowtitles:
 ```
+
+## Module Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`env <fairdm.conf.settings.api.env>`
+  - ```{autodoc2-docstring} fairdm.conf.settings.api.env
+    :summary:
+    ```
+* - {py:obj}`proxy_count <fairdm.conf.settings.api.proxy_count>`
+  - ```{autodoc2-docstring} fairdm.conf.settings.api.proxy_count
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} env
+:canonical: fairdm.conf.settings.api.env
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.settings.api.env
+```
+
+````
+
+````{py:data} proxy_count
+:canonical: fairdm.conf.settings.api.proxy_count
+:value: >
+   'strip(...)'
+
+```{autodoc2-docstring} fairdm.conf.settings.api.proxy_count
+```
+
+````

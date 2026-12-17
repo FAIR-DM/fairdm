@@ -1280,10 +1280,10 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 A key of [`REST_FRAMEWORK`](#rest_framework).
 
-- **Type**: `int` or `None`
-- **Default**: Not set. `check --deploy` reports `fairdm.W601` while the key is absent.
+- **Type**: `int`
+- **Default**: The value of the `NUM_PROXIES` environment variable. Not set when the variable is unset, and a production portal then refuses to start (`fairdm.E601`). A variable that is not a whole number stops the settings from loading.
 - **What it does**: How many proxies stand between a visitor and the portal. The API and the search boxes use it to read the caller's address from `X-Forwarded-For`, so their limits count the right caller.
-- **Accepts**: The exact number of proxies, `0` for none, or `None`. Any value you set ends the warning. See [How to count API callers behind a proxy](../../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
+- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [How to count API callers behind a proxy](../../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
 
 ### `PAGE_SIZE`
 
@@ -1483,7 +1483,7 @@ These settings configure packages that FairDM installs. A portal rarely changes 
 
 `fairdm.setup()` reads these variables through django-environ. A variable can be set in the process environment, in `stack.env`, in `stack.<environment>.env` or in the file named by `env_file`, in the order [Configuration](configuration.md#environment-files) gives. The [container images](container-images.md) set or read a few more variables of their own.
 
-Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are described above, because the variable and the setting share a name. The email variables `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_HOST_PASSWORD`, `EMAIL_HOST_USER`, `EMAIL_PORT` and `EMAIL_USE_TLS` are described under the [Email](#email) setting of the same name. `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` are described under [Database](#database) in the same way.
+Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are described above, because the variable and the setting share a name. The email variables `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_HOST_PASSWORD`, `EMAIL_HOST_USER`, `EMAIL_PORT` and `EMAIL_USE_TLS` are described under the [Email](#email) setting of the same name. `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` are described under [Database](#database) in the same way, and `NUM_PROXIES` under the [`REST_FRAMEWORK` key](#num_proxies) of the same name.
 
 ### `BACKUP_DIR`
 

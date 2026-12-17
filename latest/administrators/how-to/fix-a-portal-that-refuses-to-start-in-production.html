@@ -253,6 +253,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set">The message names fairdm.E601, or says the number of proxies is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named">The message names fairdm.E702, or says no bucket is named</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">The message says “FairDM configuration is invalid” and names fairdm.E400</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-an-addon-and-says-its-setup-module-could-not-be-found-or-raised-an-error">The message names an addon and says its setup module could not be found or raised an error</a></li>
@@ -339,6 +340,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A person holds the email address of a development account, and those accounts share a published password.</p>
 <p>Delete the accounts the message names. Only a superuser can delete a person. If the portal really is a development portal, set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> instead.</p>
 </section>
+<section id="the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set">
+<h2>The message names fairdm.E601, or says the number of proxies is not set<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E601, or says the number of proxies is not set" href="#the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set" title="Link to this heading">¶</a></h2>
+<p>The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> when nothing stands in front of the portal. <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.html"><span class="std std-doc">How to count API callers behind a proxy</span></a> explains how to count them.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NUM_PROXIES</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
 <section id="the-message-names-fairdm-e702-or-says-no-bucket-is-named">
 <h2>The message names fairdm.E702, or says no bucket is named<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E702, or says no bucket is named" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named" title="Link to this heading">¶</a></h2>
 <p>A production portal keeps its uploaded files and its backups in S3, and no bucket is set for them.</p>
@@ -397,6 +406,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set">The message names fairdm.E601, or says the number of proxies is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e702-or-says-no-bucket-is-named">The message names fairdm.E702, or says no bucket is named</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">The message says “FairDM configuration is invalid” and names fairdm.E400</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-an-addon-and-says-its-setup-module-could-not-be-found-or-raised-an-error">The message names an addon and says its setup module could not be found or raised an error</a></li>

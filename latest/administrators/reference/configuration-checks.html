@@ -259,7 +259,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e500-a-portal-role-is-missing">fairdm.E500: a portal role is missing</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e501-development-accounts-exist-outside-development">fairdm.E501: development accounts exist outside development</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e600-a-registered-type-cannot-be-created-through-the-api">fairdm.E600: a registered type cannot be created through the API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.W601: the number of proxies in front of the API is not set</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.E601: the number of proxies in front of the API is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
@@ -432,9 +432,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>No</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W601</span></code></p></td>
-<td><p>Warning</p></td>
-<td><p>No</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>Yes</p></td>
 <td><p>No</p></td>
 </tr>
 </tbody>
@@ -619,15 +619,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Fix</strong>: Add the field to <code class="docutils literal notranslate"><span class="pre">serializer_fields</span></code> or <code class="docutils literal notranslate"><span class="pre">fields</span></code> in the type’s registration, or to the serializer the registration names. See <a class="reference internal" href="../../framework/reference/registering-types/model-configuration.html"><span class="std std-doc">Model configuration</span></a>.</p></li>
 </ul>
 </section>
-<section id="fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set">
-<h2>fairdm.W601: the number of proxies in front of the API is not set<a class="headerlink" aria-label="Link to this heading: fairdm.W601: the number of proxies in front of the API is not set" href="#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">
+<h2>fairdm.E601: the number of proxies in front of the API is not set<a class="headerlink" aria-label="Link to this heading: fairdm.E601: the number of proxies in front of the API is not set" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Warning.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>. This check never stops the portal from starting.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK</span></code> has no <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> key. The API then takes a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes. Any value you set silences the warning, <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">None</span></code> included.</p></li>
-<li><p><strong>Fix</strong>: Set the number of proxies between the visitor and the portal, or <code class="docutils literal notranslate"><span class="pre">0</span></code> when there is none. See <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.html"><span class="std std-doc">How to count API callers behind a proxy</span></a>.</p></li>
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;NUM_PROXIES&quot;]</span></code> is not a whole number of zero or more: the key is absent, or it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, a negative number or not a number. The API and the search boxes then take a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so a caller who changes the header on every request is never limited. <code class="docutils literal notranslate"><span class="pre">None</span></code> is Django REST framework’s own default and reads the whole header, so it is refused as well.</p></li>
+<li><p><strong>Fix</strong>: Set the <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> environment variable to the number of proxies between the visitor and the portal, or <code class="docutils literal notranslate"><span class="pre">0</span></code> when there is none. See <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.html"><span class="std std-doc">How to count API callers behind a proxy</span></a>.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"NUM_PROXIES"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NUM_PROXIES</span><span class="o">=</span><span class="m">1</span>
 </pre></div>
 </div>
 </section>
@@ -742,7 +742,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e500-a-portal-role-is-missing">fairdm.E500: a portal role is missing</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e501-development-accounts-exist-outside-development">fairdm.E501: development accounts exist outside development</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e600-a-registered-type-cannot-be-created-through-the-api">fairdm.E600: a registered type cannot be created through the API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-w601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.W601: the number of proxies in front of the API is not set</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.E601: the number of proxies in front of the API is not set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>

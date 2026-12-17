@@ -477,6 +477,21 @@ commentsRunWhenDOMLoaded(addUtterances);
               <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.conf.settings.api.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.api.env"><code class="docutils literal notranslate"><span class="pre">env</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.api.proxy_count"><code class="docutils literal notranslate"><span class="pre">proxy_count</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+          </details>
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.conf.settings.api">
 <span id="fairdm-conf-settings-api"></span><h1><a class="reference internal" href="#module-fairdm.conf.settings.api" title="fairdm.conf.settings.api"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.api</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.conf.settings.api" href="#module-fairdm.conf.settings.api" title="Link to this heading">¶</a></h1>
@@ -497,6 +512,38 @@ CORS_ALLOWED_ORIGINS = ["https://my-frontend.example.com"]
 <p>Overriding <code class="docutils literal notranslate"><span class="pre">FAIRDM_API_TITLE</span></code>/<code class="docutils literal notranslate"><span class="pre">FAIRDM_API_DESCRIPTION</span></code> after <code class="docutils literal notranslate"><span class="pre">setup()</span></code>
 has no effect on <code class="docutils literal notranslate"><span class="pre">SPECTACULAR_SETTINGS</span></code> — that dict is already built by the
 time this layer’s assignment runs. Override <code class="docutils literal notranslate"><span class="pre">SPECTACULAR_SETTINGS</span></code> itself.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.settings.api.env" title="fairdm.conf.settings.api.env"><code class="xref py py-obj docutils literal notranslate"><span class="pre">env</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.settings.api.proxy_count" title="fairdm.conf.settings.api.proxy_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">proxy_count</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.conf.settings.api.env">
+<span class="sig-name descname"><span class="pre">env</span></span><a class="headerlink" aria-label="Link to this definition: env" href="#fairdm.conf.settings.api.env" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.conf.settings.api.proxy_count">
+<span class="sig-name descname"><span class="pre">proxy_count</span></span><a class="headerlink" aria-label="Link to this definition: proxy_count" href="#fairdm.conf.settings.api.proxy_count" title="Link to this definition">¶</a></dt>
+<dd><p>‘strip(…)’</p>
+</dd></dl>
+
+</section>
+</section>
 </section>
 
         </article>
@@ -515,7 +562,22 @@ time this layer’s assignment runs. Override <code class="docutils literal notr
       </div>
     </main>
       <aside class="daisy-area-secondary" aria-label="Page tools">
-        <div class="daisy-secondary daisy-secondary-inner"></div>
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.api.env"><code class="docutils literal notranslate"><span class="pre">env</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.settings.api.proxy_count"><code class="docutils literal notranslate"><span class="pre">proxy_count</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav></div>
       </aside>
 
     <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">

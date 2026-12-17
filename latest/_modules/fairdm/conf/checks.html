@@ -1039,25 +1039,28 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="check_api_proxy_count">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_api_proxy_count">[docs]</a>
-<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_api_proxy_count</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Report fairdm.W601 when REST_FRAMEWORK has no NUM_PROXIES.</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E601 when no count of the proxies in front of the portal is set.</span>
 
-<span class="sd">    Without it, the API takes a caller's address from the ``X-Forwarded-For`` header, which the</span>
-<span class="sd">    caller writes, so the request limits can be avoided. Any value an operator sets, ``0`` and</span>
-<span class="sd">    ``None`` included, is a decision and is left alone.</span>
+<span class="sd">    Without a count, the API and the search boxes take a caller's address from</span>
+<span class="sd">    the ``X-Forwarded-For`` header, which the caller writes, so their limits can</span>
+<span class="sd">    be avoided. ``None`` is Django REST framework's default and reads the whole</span>
+<span class="sd">    header, so it is refused too.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="s2">"NUM_PROXIES"</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"REST_FRAMEWORK"</span><span class="p">,</span> <span class="p">{}):</span>
+    <span class="n">proxies</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"REST_FRAMEWORK"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"NUM_PROXIES"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">proxies</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span> <span class="ow">and</span> <span class="n">proxies</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
     <span class="k">return</span> <span class="p">[</span>
-        <span class="n">CheckWarning</span><span class="p">(</span>
-            <span class="s2">"REST_FRAMEWORK has no NUM_PROXIES, so the API limits count callers by a header "</span>
-            <span class="s2">"the caller controls."</span><span class="p">,</span>
+        <span class="n">Error</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"REST_FRAMEWORK['NUM_PROXIES'] is </span><span class="si">{</span><span class="n">proxies</span><span class="si">!r}</span><span class="s2"> - the request limits "</span>
+            <span class="s2">"would count callers by a header the caller controls."</span><span class="p">,</span>
             <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
-                <span class="s2">"Set REST_FRAMEWORK['NUM_PROXIES'] to the number of proxies in front of the "</span>
-                <span class="s2">"portal. See docs/portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md."</span>
+                <span class="s2">"Set NUM_PROXIES to the number of proxies in front of the portal, "</span>
+                <span class="s2">"0 for none. See docs/portal-developers/how-to/"</span>
+                <span class="s2">"settings-and-deployment/count-api-callers-behind-a-proxy.md."</span>
             <span class="p">),</span>
-            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.W601"</span><span class="p">,</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E601"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">]</span></div>
 
