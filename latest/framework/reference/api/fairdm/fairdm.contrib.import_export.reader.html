@@ -492,7 +492,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_UNCOMPRESSED"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_UNCOMPRESSED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_UNCOMPRESSED_ODS"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_UNCOMPRESSED_ODS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_REPEAT"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_REPEAT</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES"><code class="docutils literal notranslate"><span class="pre">FileReader.SHEET_ENTRIES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.ENCODINGS"><code class="docutils literal notranslate"><span class="pre">FileReader.ENCODINGS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.file_format"><code class="docutils literal notranslate"><span class="pre">FileReader.file_format()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.blank"><code class="docutils literal notranslate"><span class="pre">FileReader.blank()</span></code></a></li>
@@ -562,10 +561,11 @@ FORMATS: The formats that are read, as file extensions without the dot.
 MAX_BYTES: The largest file read.
 MAX_ROWS: The most data rows a file may hold.
 MAX_COLUMNS: The most cells kept of a row. Cells past it are never read.
-MAX_UNCOMPRESSED: The largest a workbook’s first sheet may be once unpacked.
-MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet’s content may
-be once unpacked. odfpy builds the whole document in memory at about
-twenty times the size of the XML, so this is far below
+MAX_UNCOMPRESSED: The largest a workbook may be once every part of it is
+unpacked.
+MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet may be once
+every part of it is unpacked. odfpy builds the whole document in memory
+at about twenty times the size of the XML, so this is far below
 <code class="docutils literal notranslate"><span class="pre">MAX_UNCOMPRESSED</span></code>.
 MAX_REPEAT: The most empty cells one repeated cell of an OpenDocument row
 is expanded to.</p>
@@ -609,12 +609,6 @@ is expanded to.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.reader.FileReader.MAX_REPEAT">
 <span class="sig-name descname"><span class="pre">MAX_REPEAT</span></span><a class="headerlink" aria-label="Link to this definition: MAX_REPEAT" href="#fairdm.contrib.import_export.reader.FileReader.MAX_REPEAT" title="Link to this definition">¶</a></dt>
 <dd><p>1024</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES">
-<span class="sig-name descname"><span class="pre">SHEET_ENTRIES</span></span><a class="headerlink" aria-label="Link to this definition: SHEET_ENTRIES" href="#fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -691,15 +685,19 @@ The row’s cells as a list.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.reader.FileReader.check_unpacked">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check_unpacked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/import_export/reader.html#FileReader.check_unpacked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_unpacked" href="#fairdm.contrib.import_export.reader.FileReader.check_unpacked" title="Link to this definition">¶</a></dt>
-<dd><p>Refuse a workbook or spreadsheet whose first sheet unpacks too large.</p>
-<p>The size is read from the archive’s index, so nothing is unpacked.</p>
+<dd><p>Refuse a workbook or spreadsheet that unpacks too large.</p>
+<p>Every part of the archive counts, not only the sheet: a workbook’s shared
+strings and styles are read whole, and its first sheet need not be the one
+named <code class="docutils literal notranslate"><span class="pre">sheet1.xml</span></code>. The sizes are read from the archive’s index, so nothing
+is unpacked, and a part is never read past the size its index gives.</p>
 <p>Args:
 raw: The file’s bytes.
 fmt: <code class="docutils literal notranslate"><span class="pre">xlsx</span></code> or <code class="docutils literal notranslate"><span class="pre">ods</span></code>.</p>
 <p>Raises:
 FileProblem: With code <code class="docutils literal notranslate"><span class="pre">unreadable</span></code> when the file is not an archive and
-<code class="docutils literal notranslate"><span class="pre">too_large_unpacked</span></code> when the sheet is over <code class="docutils literal notranslate"><span class="pre">MAX_UNCOMPRESSED</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">MAX_UNCOMPRESSED_ODS</span></code> for an OpenDocument file.</p>
+<code class="docutils literal notranslate"><span class="pre">too_large_unpacked</span></code> when its parts together are over
+<code class="docutils literal notranslate"><span class="pre">MAX_UNCOMPRESSED</span></code>, or <code class="docutils literal notranslate"><span class="pre">MAX_UNCOMPRESSED_ODS</span></code> for an OpenDocument
+file.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -827,7 +825,6 @@ FileProblem: With code <code class="docutils literal notranslate"><span class="p
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_UNCOMPRESSED"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_UNCOMPRESSED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_UNCOMPRESSED_ODS"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_UNCOMPRESSED_ODS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.MAX_REPEAT"><code class="docutils literal notranslate"><span class="pre">FileReader.MAX_REPEAT</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES"><code class="docutils literal notranslate"><span class="pre">FileReader.SHEET_ENTRIES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.ENCODINGS"><code class="docutils literal notranslate"><span class="pre">FileReader.ENCODINGS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.file_format"><code class="docutils literal notranslate"><span class="pre">FileReader.file_format()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.reader.FileReader.blank"><code class="docutils literal notranslate"><span class="pre">FileReader.blank()</span></code></a></li>

@@ -48,7 +48,7 @@ The filters are on the right of the list.
 - **Import** loads people from a spreadsheet. Every row is applied without a confirmation step. It appears only to someone who holds the permission to add people, `contributors.add_person`. The four shipped portal roles do not hold it, so by default only a superuser sees it.
 - **Export** downloads people as a file. It appears to anyone who can view people.
 
-The import reads these columns: `uuid`, `name`, `first_name`, `last_name`, `orcid`, `ror_id` and `affiliation`. A row with an `orcid` finds or creates the person from ORCID. A row naming an affiliation links the person to that organization as a **Member** and creates the organization when it does not exist, using the `ror_id` when given. A row that matches a claimed person is refused, so an import cannot overwrite an account in use. The import pauses 1.5 seconds after each row to stay under the registries' limits. The `uuid` identifies a row and is never written.
+The import reads these columns: `uuid`, `name`, `first_name`, `last_name`, `orcid`, `ror_id` and `affiliation`. A row with an `orcid` finds or creates the person from ORCID. A row naming an affiliation links the person to that organization as a **Member** and creates the organization when it does not exist, using the `ror_id` when given. A row finds its person by `uuid`, or by ORCID iD alone when it has one, and no other column, such as `id`, picks the person. A row that matches a claimed person is refused, so an import cannot overwrite an account in use. The import pauses 1.5 seconds after each row to stay under the registries' limits. The `uuid` identifies a row and is never written.
 
 ### Actions
 

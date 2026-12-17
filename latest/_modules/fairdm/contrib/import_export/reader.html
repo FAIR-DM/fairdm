@@ -584,10 +584,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        MAX_BYTES: The largest file read.</span>
 <span class="sd">        MAX_ROWS: The most data rows a file may hold.</span>
 <span class="sd">        MAX_COLUMNS: The most cells kept of a row. Cells past it are never read.</span>
-<span class="sd">        MAX_UNCOMPRESSED: The largest a workbook's first sheet may be once unpacked.</span>
-<span class="sd">        MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet's content may</span>
-<span class="sd">            be once unpacked. odfpy builds the whole document in memory at about</span>
-<span class="sd">            twenty times the size of the XML, so this is far below</span>
+<span class="sd">        MAX_UNCOMPRESSED: The largest a workbook may be once every part of it is</span>
+<span class="sd">            unpacked.</span>
+<span class="sd">        MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet may be once</span>
+<span class="sd">            every part of it is unpacked. odfpy builds the whole document in memory</span>
+<span class="sd">            at about twenty times the size of the XML, so this is far below</span>
 <span class="sd">            ``MAX_UNCOMPRESSED``.</span>
 <span class="sd">        MAX_REPEAT: The most empty cells one repeated cell of an OpenDocument row</span>
 <span class="sd">            is expanded to.</span>
@@ -600,7 +601,6 @@ window.runMermaid = runMermaid;</script>
     <span class="n">MAX_UNCOMPRESSED</span> <span class="o">=</span> <span class="mi">200</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
     <span class="n">MAX_UNCOMPRESSED_ODS</span> <span class="o">=</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
     <span class="n">MAX_REPEAT</span> <span class="o">=</span> <span class="mi">1024</span>
-    <span class="n">SHEET_ENTRIES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"xlsx"</span><span class="p">:</span> <span class="s2">"xl/worksheets/sheet1.xml"</span><span class="p">,</span> <span class="s2">"ods"</span><span class="p">:</span> <span class="s2">"content.xml"</span><span class="p">}</span>
     <span class="n">ENCODINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"utf-8-sig"</span><span class="p">,</span> <span class="s2">"cp1252"</span><span class="p">,</span> <span class="s2">"latin-1"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="FileReader.file_format">
@@ -736,9 +736,12 @@ window.runMermaid = runMermaid;</script>
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.import_export.reader.html#fairdm.contrib.import_export.reader.FileReader.check_unpacked">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_unpacked</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">fmt</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Refuse a workbook or spreadsheet whose first sheet unpacks too large.</span>
+<span class="w">        </span><span class="sd">"""Refuse a workbook or spreadsheet that unpacks too large.</span>
 
-<span class="sd">        The size is read from the archive's index, so nothing is unpacked.</span>
+<span class="sd">        Every part of the archive counts, not only the sheet: a workbook's shared</span>
+<span class="sd">        strings and styles are read whole, and its first sheet need not be the one</span>
+<span class="sd">        named ``sheet1.xml``. The sizes are read from the archive's index, so nothing</span>
+<span class="sd">        is unpacked, and a part is never read past the size its index gives.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            raw: The file's bytes.</span>
@@ -746,21 +749,17 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            FileProblem: With code ``unreadable`` when the file is not an archive and</span>
-<span class="sd">                ``too_large_unpacked`` when the sheet is over ``MAX_UNCOMPRESSED``, or</span>
-<span class="sd">                ``MAX_UNCOMPRESSED_ODS`` for an OpenDocument file.</span>
+<span class="sd">                ``too_large_unpacked`` when its parts together are over</span>
+<span class="sd">                ``MAX_UNCOMPRESSED``, or ``MAX_UNCOMPRESSED_ODS`` for an OpenDocument</span>
+<span class="sd">                file.</span>
 <span class="sd">        """</span>
         <span class="n">ceiling</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MAX_UNCOMPRESSED</span>
         <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"ods"</span><span class="p">:</span>
             <span class="n">ceiling</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">ceiling</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MAX_UNCOMPRESSED_ODS</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span> <span class="k">as</span> <span class="n">archive</span><span class="p">:</span>
-                <span class="n">names</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">namelist</span><span class="p">()</span>
-                <span class="n">entry</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">SHEET_ENTRIES</span><span class="p">[</span><span class="n">fmt</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">entry</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-                    <span class="n">sheets</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"xl/worksheets/"</span><span class="p">))</span>
-                    <span class="n">entry</span> <span class="o">=</span> <span class="n">sheets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">sheets</span> <span class="k">else</span> <span class="n">entry</span>
-                <span class="n">size</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">getinfo</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span><span class="o">.</span><span class="n">file_size</span>
-        <span class="k">except</span> <span class="p">(</span><span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">):</span>
+                <span class="n">size</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">file_size</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">archive</span><span class="o">.</span><span class="n">infolist</span><span class="p">())</span>
+        <span class="k">except</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">FileProblem</span><span class="p">(</span>
                 <span class="n">_</span><span class="p">(</span><span class="s2">"The file is not a spreadsheet this page can open."</span><span class="p">),</span> <span class="s2">"unreadable"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>

@@ -115,16 +115,6 @@ Bases: {py:obj}`Exception`
 
 ````
 
-````{py:attribute} SHEET_ENTRIES
-:canonical: fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.import_export.reader.FileReader.SHEET_ENTRIES
-```
-
-````
-
 ````{py:attribute} ENCODINGS
 :canonical: fairdm.contrib.import_export.reader.FileReader.ENCODINGS
 :value: >
