@@ -1,7 +1,7 @@
 {# @description The card a dataset is drawn as in a listing: banner, type and counts, title, contributors, abstract, keywords and identifier. The whole card is one link to the dataset. #}
 {# @prop object:text | description:"The dataset, loaded with DatasetQuerySet.with_list_data()." #}
 <c-vars object />
-{% load i18n static thumbnail %}
+{% load i18n static fairdm %}
 {% comment %}
   Dataset card for the public listing (#333), mirroring `project/project_card.html` and sharing its `record-card` classes, so change both together.
   Drawn directly because `cotton/components/object_card.html` uses Bootstrap-era classes that no longer resolve. It reflows on its own width (`@container`), and its stylesheet is linked once from base.html, never here.

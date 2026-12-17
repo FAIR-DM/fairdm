@@ -1,6 +1,9 @@
 """Template tags and filters used across FairDM templates."""
 
+import logging
+
 from django import template
+from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist
 from django.db import models
 from django.template.loader import render_to_string
@@ -15,6 +18,7 @@ from fairdm.utils.markdown import markdownify
 from fairdm.views.permalink import get_permalink
 
 register = template.Library()
+logger = logging.getLogger(__name__)
 ureg = qsettings.DJANGO_PINT_UNIT_REGISTER
 
 
@@ -222,6 +226,42 @@ def avatar_url(contributor, **kwargs):
         return contributor.image.url
     else:
         return render_to_string("icons/user.svg")
+
+
+@register.filter
+def thumbnail_url(source, alias):
+    """Return the address of an image's thumbnail, or nothing when it cannot be made.
+
+    easy-thumbnails' filter of the same name leaves a missing or broken source file out
+    without a word, so a portal never learns its media are gone. This one logs a warning
+    naming the file. With ``THUMBNAIL_DEBUG`` on, as in development, it raises instead.
+
+    Args:
+        source: An image field's file, or anything easy-thumbnails accepts.
+        alias: The name of a thumbnail size in ``THUMBNAIL_ALIASES``.
+
+    Returns:
+        The thumbnail's address, or an empty string.
+
+    Raises:
+        Exception: The thumbnail could not be made and ``THUMBNAIL_DEBUG`` is on.
+    """
+    from easy_thumbnails.files import get_thumbnailer
+
+    if not source:
+        return ""
+    try:
+        return get_thumbnailer(source)[alias].url
+    except Exception:
+        if settings.THUMBNAIL_DEBUG:
+            raise
+        logger.warning(
+            "No %r thumbnail for %r: the image is missing or cannot be read.",
+            alias,
+            getattr(source, "name", source),
+            exc_info=True,
+        )
+        return ""
 
 
 @register.simple_tag(takes_context=True)
