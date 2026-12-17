@@ -6,6 +6,7 @@
 - ``can_open`` / ``has_perm`` — the access decision and its memoised permission check
 - ``holds_level`` — whether the viewer holds a level on a record
 - ``is_instance_of`` — narrows a plugin to one subtype of a polymorphic record
+- ``record_is_visible`` — whether the viewer may see a record, which every page applies
 - ``reverse`` — resolves a plugin address for a record
 
 Attributes are resolved on first access because Django imports this package during
@@ -15,7 +16,13 @@ Attributes are resolved on first access because Django imports this package duri
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover - import-time surface for type checkers only
-    from .access import can_open, has_perm, holds_level, is_instance_of
+    from .access import (
+        can_open,
+        has_perm,
+        holds_level,
+        is_instance_of,
+        record_is_visible,
+    )
     from .base import Plugin
     from .registration import registry
     from .utils import reverse, slugify
@@ -26,6 +33,7 @@ __all__ = [
     "has_perm",
     "holds_level",
     "is_instance_of",
+    "record_is_visible",
     "register",
     "registry",
     "reverse",
@@ -38,6 +46,7 @@ _LAZY = {
     "has_perm": (".access", "has_perm"),
     "holds_level": (".access", "holds_level"),
     "is_instance_of": (".access", "is_instance_of"),
+    "record_is_visible": (".access", "record_is_visible"),
     "registry": (".registration", "registry"),
     "reverse": (".utils", "reverse"),
     "slugify": (".utils", "slugify"),

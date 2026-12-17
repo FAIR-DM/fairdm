@@ -14,6 +14,50 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _MEMO_ATTR = "_fairdm_plugin_perm_cache"
+VISIBLE_MEMO_ATTR = "_fairdm_plugin_visible_cache"
+
+
+def record_is_visible(request: HttpRequest, obj: Model | None) -> bool:
+    """Say whether the request's user may see a project, dataset, sample or measurement.
+
+    The rule the record's own page applies. Every plugin page of such a record
+    applies it before its own ``check`` and ``permission``, so a page that states
+    no rule, or ``check = True``, never opens a private record for someone who
+    cannot see it. Any other record, such as a person, and no record at all,
+    pass. The answer is memoised on the request, so a page with many tabs asks
+    once.
+
+    Args:
+        request: The current request.
+        obj: The record, or ``None``.
+
+    Returns:
+        True when the user may see the record.
+    """
+    from fairdm.core.dataset.models import Dataset
+    from fairdm.core.dataset.plugins import dataset_is_visible
+    from fairdm.core.measurement.models import Measurement
+    from fairdm.core.project.models import Project
+    from fairdm.core.project.plugins import project_is_visible
+    from fairdm.core.sample.models import Sample
+
+    if obj is None or not isinstance(obj, (Project, Dataset, Sample, Measurement)):
+        return True
+    memo = getattr(request, VISIBLE_MEMO_ATTR, None)
+    if memo is None:
+        memo = {}
+        setattr(request, VISIBLE_MEMO_ATTR, memo)
+    key = (obj._meta.concrete_model._meta.label, obj.pk)
+    if key not in memo:
+        if isinstance(obj, Project):
+            memo[key] = project_is_visible(request, obj)
+        elif isinstance(obj, Dataset):
+            memo[key] = dataset_is_visible(request, obj)
+        else:
+            base = Sample if isinstance(obj, Sample) else Measurement
+            visible = base.objects.visible_to(request.user)
+            memo[key] = visible.filter(pk=obj.pk).exists()
+    return memo[key]
 
 
 def is_instance_of(*model_classes: type[Model]) -> Callable[..., bool]:
@@ -142,9 +186,11 @@ def can_open(
 ) -> bool:
     """Decide whether the user may open this view for this record.
 
-    A view answers for itself: only its own ``check`` and ``permission`` are read. An
-    additional view listed in a plugin's ``extra_views`` takes nothing from that plugin, so
-    it states its own rule or stays open while the plugin is refused.
+    The record's visibility comes first (:func:`record_is_visible`): no page
+    opens a record its reader may not see. Then the view answers for itself:
+    only its own ``check`` and ``permission`` are read. An additional view listed
+    in a plugin's ``extra_views`` takes nothing from that plugin, so it states its
+    own rule.
 
     Args:
         view_class: The plugin or additional view class.
@@ -154,6 +200,9 @@ def can_open(
     Returns:
         True when the predicate and every required permission pass.
     """
+    if not record_is_visible(request, obj):
+        return False
+
     owner = getattr(view_class, "plugin_class", None) or view_class
     check = resolve_check(owner)
 

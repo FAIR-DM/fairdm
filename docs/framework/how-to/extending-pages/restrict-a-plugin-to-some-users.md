@@ -1,6 +1,6 @@
 # Restrict a plugin to some users
 
-A plugin's tab and its page are open to everyone who can reach the record until you give it a rule. You restrict one when only some people should see the tab or open the page.
+A plugin's tab and its page are open to everyone who may see the record until you give it a rule. You restrict one when only some people should see the tab or open the page.
 
 ## Before you start
 
@@ -42,25 +42,9 @@ A plugin has two settings that decide who gets in, and they are one guarantee. A
 
    A permission counts when the user holds it on this record, which a model-wide permission does only through a shipped portal role. Give a list to require all of them.
 
-3. If the record can be private, write its visibility rule yourself. A plugin reads its record through the model's `all_objects` manager when the model has one, which skips the filtering of the default manager. A private record therefore reaches the plugin, and the plugin must refuse it. This is the rule FairDM's project pages use:
+3. You do not write the record's visibility rule. On a project, dataset, sample or measurement, FairDM asks [`record_is_visible`](../../reference/plugins-and-addons/plugins.md#record_is_visible) before your `check` and `permission`, so a private record never opens for someone who may not see it, and the page answers them that it was not found. Your rule can only narrow who gets in. The `is_instance_of` rule in step 1 therefore shows the tab on private samples of that type only to the people who may see them.
 
-   ```python
-   from fairdm.plugins import has_perm
-   from fairdm.utils.choices import Visibility
-
-
-   def project_is_visible(request, obj):
-       """A public project always, a private one only with project.view_project."""
-       if obj is None:
-           return True
-       if obj.visibility == Visibility.PUBLIC:
-           return True
-       return has_perm(request, "project.view_project", obj)
-   ```
-
-   Set it as `check = staticmethod(project_is_visible)` on every plugin registered against projects.
-
-4. To answer 404 for a private record instead of a sign-in redirect or a permission error, list `PrivateRecordNotFoundMixin` before `Plugin`.
+4. To answer 404 when your own rule refuses a record that is not public, instead of a sign-in redirect or a permission error, list `PrivateRecordNotFoundMixin` before `Plugin`.
 
    ```python
    from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
@@ -69,14 +53,14 @@ A plugin has two settings that decide who gets in, and they are one guarantee. A
 
    @plugins.register(Project, label="Review")
    class Review(PrivateRecordNotFoundMixin, Plugin, FairDMTemplateView):
-       check = staticmethod(project_is_visible)
+       permission = "project.change_project"
    ```
 
    A 403 or a redirect would tell whoever typed the address that something exists there. A refusal on a public record is the usual one, so the person is told why. The mixin reads `visibility` from the record, so it suits projects and datasets.
 
 ## The result
 
-A person who fails the rule does not see the tab. If they type the address, they get the refusal: a sign-in redirect when they are signed out, a permission error when they are signed in, or a 404 with the mixin on a private record.
+A person who fails the rule does not see the tab. If they type the address, they get the refusal: a 404 when they may not see the record, otherwise a sign-in redirect when they are signed out, a permission error when they are signed in, or a 404 with the mixin on a record that is not public.
 
 Each page states its own rule. An additional view in `extra_views` takes nothing from its plugin, so give each one its own `check` or `permission`. See [How to add pages to a plugin](add-pages-to-a-plugin.md). The reason is recorded in [Every page states its own access rules](../../../adr/0012-every-page-states-its-own-access-rules.md).
 
