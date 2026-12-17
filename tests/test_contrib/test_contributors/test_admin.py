@@ -1024,3 +1024,232 @@ class TestSendInvitationAction:
         assert Invitation.objects.filter(profile=profile).count() == 1
         messages = [str(m) for m in get_messages(response.wsgi_request)]
         assert "1 invitation was sent." in messages
+
+
+def role_holder(role_name, email):
+    """Return an active, claimed person holding the named portal role."""
+    from django.contrib.auth.models import Group
+
+    from fairdm.portal_roles import PortalRoles
+
+    PortalRoles.reconcile()
+    holder = PersonFactory(email=email, is_active=True, is_claimed=True, password="x")
+    holder.groups.add(Group.objects.get(name=role_name))
+    return holder
+
+
+PEOPLE_CARE_ROLES = ["Community Manager", "Portal Administrator"]
+
+
+def account_of_kind(kind):
+    """Return a person someone can sign in to, of the given kind."""
+    from allauth.socialaccount.models import SocialAccount
+    from django.utils import timezone
+
+    if kind == "superuser":
+        # As `createsuperuser` makes one: never marked claimed, never signed in.
+        return PersonFactory(
+            email="root@example.org", is_superuser=True, is_staff=True, password="x"
+        )
+    if kind == "claimed":
+        return PersonFactory(email="claimed@example.org", is_claimed=True, password="x")
+    if kind == "role holder":
+        return role_holder("Data Curator", "curator@example.org")
+    if kind == "signed in once":
+        person = PersonFactory(email="signed-in@example.org")
+        Person.objects.filter(pk=person.pk).update(last_login=timezone.now())
+        person.refresh_from_db()
+        return person
+    if kind == "deactivated":
+        return PersonFactory(
+            email="deactivated@example.org",
+            is_claimed=True,
+            is_active=False,
+            password="x",
+        )
+    if kind == "orcid only":
+        person = PersonFactory(email="orcid-only@example.org")
+        SocialAccount.objects.create(user=person, provider="orcid", uid="0000-0001")
+        return person
+    raise ValueError(kind)
+
+
+ACCOUNT_KINDS = [
+    "superuser",
+    "claimed",
+    "role holder",
+    "signed in once",
+    "deactivated",
+    "orcid only",
+]
+
+
+def unchanged_change_form_data(page):
+    """Return the POST data that saves a person's change page as it was rendered."""
+    form = page.context["adminform"].form
+    data = {}
+    for name, field in form.fields.items():
+        value = form.initial.get(name, field.initial)
+        if value is None:
+            continue
+        if isinstance(value, (list, tuple)):
+            data[name] = [getattr(item, "pk", item) for item in value]
+        elif hasattr(value, "pk"):
+            data[name] = value.pk
+        elif isinstance(value, bool):
+            if value:
+                data[name] = "on"
+        else:
+            data[name] = value
+    data.pop("image", None)
+    for inline in page.context["inline_admin_formsets"]:
+        management = inline.formset.management_form
+        prefix = management.prefix
+        data[f"{prefix}-TOTAL_FORMS"] = 0
+        data[f"{prefix}-INITIAL_FORMS"] = 0
+        data[f"{prefix}-MIN_NUM_FORMS"] = 0
+        data[f"{prefix}-MAX_NUM_FORMS"] = 1000
+    return data
+
+
+@pytest.mark.django_db
+class TestPeopleCareRolesCannotChangeTheEmailOfAnAccount:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    def test_the_change_page_offers_no_email_field(self, client, role, kind):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        account = account_of_kind(kind)
+
+        page = client.get(
+            reverse("admin:contributors_person_change", args=[account.pk])
+        )
+
+        assert page.status_code == 200
+        assert "email" not in page.context["adminform"].form.fields
+
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    def test_posting_a_new_email_leaves_the_account_unchanged(self, client, role, kind):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        account = account_of_kind(kind)
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+
+        client.post(url, data)
+
+        account.refresh_from_db()
+        assert account.email != "elsewhere@example.net"
+
+    def test_a_password_reset_never_reaches_an_address_the_role_posted(self, client):
+        from django.core import mail
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        root = account_of_kind("superuser")
+        url = reverse("admin:contributors_person_change", args=[root.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+        client.post(url, data)
+        client.logout()
+        mail.outbox.clear()
+
+        client.post(
+            reverse("account_reset_password"), {"email": "elsewhere@example.net"}
+        )
+
+        # allauth may say the address has no account, but never sends a reset link.
+        to_the_address = [m for m in mail.outbox if "elsewhere@example.net" in m.to]
+        assert not [m for m in to_the_address if "/reset/key/" in m.body]
+
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_the_email_of_a_profile_nobody_can_sign_in_to_stays_editable(
+        self, client, role
+    ):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        profile = Person.objects.create_unclaimed(
+            first_name="Lena", last_name="Hoffmann"
+        )
+        url = reverse("admin:contributors_person_change", args=[profile.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "lena@example.com"
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        profile.refresh_from_db()
+        assert profile.email == "lena@example.com"
+
+    def test_a_superuser_may_change_the_email_of_any_account(self, admin_client):
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data["email"] = "new-address@example.org"
+
+        response = admin_client.post(url, data)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.email == "new-address@example.org"
+
+
+@pytest.mark.django_db
+class TestPeopleCareRolesCannotMergeAwayAnAccount:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    def test_the_merge_page_refuses_to_discard_an_account(self, client, role, kind):
+        holder = role_holder(role, "people-care@example.com")
+        account = account_of_kind(kind)
+        client.force_login(holder)
+
+        response = client.post(
+            reverse("admin:contributors_person_merge", args=[account.pk]),
+            {"merge_into": holder.pk},
+        )
+
+        assert Person.objects.filter(pk=account.pk).exists()
+        assert response.status_code == 302
+        assert response.url == reverse(
+            "admin:contributors_person_change", args=[account.pk]
+        )
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert any("sign in to" in message for message in messages)
+
+    def test_opening_the_merge_page_for_an_account_is_refused_too(self, client):
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        account = account_of_kind("claimed")
+
+        response = client.get(
+            reverse("admin:contributors_person_merge", args=[account.pk])
+        )
+
+        assert response.status_code == 302
+
+    def test_a_community_manager_still_merges_a_profile_nobody_can_sign_in_to(
+        self, client
+    ):
+        holder = role_holder("Community Manager", "people-care@example.com")
+        profile = Person.objects.create_unclaimed(
+            first_name="Lena", last_name="Hoffmann"
+        )
+        keep = Person.objects.create_unclaimed(first_name="Lena", last_name="Hoffmann")
+        client.force_login(holder)
+
+        response = client.post(
+            reverse("admin:contributors_person_merge", args=[profile.pk]),
+            {"merge_into": keep.pk},
+        )
+
+        assert response.status_code == 302
+        assert not Person.objects.filter(pk=profile.pk).exists()
+
+    def test_a_superuser_may_merge_away_an_account(self, admin_client):
+        account = account_of_kind("claimed")
+        keep = PersonFactory(email="keep@example.org", is_claimed=True, password="x")
+
+        response = admin_client.post(
+            reverse("admin:contributors_person_merge", args=[account.pk]),
+            {"merge_into": keep.pk},
+        )
+
+        assert response.status_code == 302
+        assert not Person.objects.filter(pk=account.pk).exists()

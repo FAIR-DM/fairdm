@@ -68,6 +68,8 @@ The role cannot delete a person, and it holds nothing over projects, datasets, s
 
 The Users list offers the action **Merge selected Person into another** to anyone who holds the permission to change people. That is both the Community Manager and the Portal Administrator role.
 
+Neither role may change the email address of a person somebody can sign in to, or merge such a person away. Both are left to a superuser, because a password reset goes to that address and a merge hands the discarded person's access to the survivor. See [People](people.md#sections).
+
 ## Developer
 
 The role holds no permission. A person who holds only this role has the access of any signed-in person. The role lists them on the portal's [Team](../../users/community/team.md) page.

@@ -2,7 +2,7 @@
 
 A merge moves everything one person record holds onto another and deletes the first. You do this when the same researcher appears twice, for example as an imported profile and as a registered account.
 
-Only people who hold the permission to change people see **Merge selected Person into another**. The Portal Administrator and Community Manager roles hold it, and so does a superuser.
+Only people who hold the permission to change people see **Merge selected Person into another**. The Portal Administrator and Community Manager roles hold it, and so does a superuser. Only a superuser may merge away a person somebody can sign in to, such as a claimed account, a person who has signed in or a superuser; anyone else is sent back to that person's page. Either role can still keep such a person and merge a duplicate profile into it.
 
 ```{warning}
 A merge cannot be undone. The record you merge away is deleted, and so are the sessions it held. Check which record is which before you confirm.

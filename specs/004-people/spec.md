@@ -52,6 +52,7 @@ Delivered before this spec was written; described from the code in https://githu
 2. **Given** the people list, **When** it is filtered by claim status, **Then** the result agrees with each person's account state, and each row shows that state.
 3. **Given** a person's screen, **When** it opens, **Then** the outcome of the last ORCID fetch is shown read-only.
 4. **Given** an administrator who is not a superuser, **When** they open a person, **Then** the password, staff and superuser fields are not offered, and the roles field only with the right to view roles.
+5. **Given** an administrator who is not a superuser and a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **When** they open the person or post a change, **Then** the email address and the email address list are read-only and a posted address is ignored. A superuser may change them, and a profile nobody can sign in to keeps an editable address.
 
 ### US-5 — A user reads a person's page — **delivered**
 
@@ -213,7 +214,7 @@ A reader wants to see what a person has contributed over time and in which roles
 
 ### Administration
 
-`UserAdmin` registered for `Person`: account, profile and fetch fields on one screen, inlines for email addresses, affiliations and identifiers, `ClaimedStatusFilter` reading `is_claimed` and `is_active`, the derived account state in the list, import and export of people, and the invitation and merge actions and duplicate candidates of FS-006.
+`UserAdmin` registered for `Person`: account, profile and fetch fields on one screen, inlines for email addresses, affiliations and identifiers, `ClaimedStatusFilter` reading `is_claimed` and `is_active`, the derived account state in the list, import and export of people, and the invitation and merge actions and duplicate candidates of FS-006. `get_readonly_fields` adds `email`, and `AccountEmailInline` refuses adding, changing and deleting addresses, for a user who is not a superuser on a person whose `holds_an_account()` is true, because a password reset goes to that address.
 
 ## Decisions
 

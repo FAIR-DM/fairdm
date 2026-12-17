@@ -125,7 +125,7 @@ Code that needs a person's role reads it with `PortalRoles.is_held_by(user, role
 
 ### The administration interface
 
-`CustomAdminSite.has_permission()` and its sign-in form admit an active person who is marked as staff or holds a role in `PortalRoles.rights_carrying()`. What they see inside depends on each section's view permission. The Person form drops `is_superuser`, `is_staff` and `password` for anyone but a superuser, and `groups` for anyone without `auth.view_group`. The merge and invitation actions, and the merge view, require `contributors.change_person`.
+`CustomAdminSite.has_permission()` and its sign-in form admit an active person who is marked as staff or holds a role in `PortalRoles.rights_carrying()`. What they see inside depends on each section's view permission. The Person form drops `is_superuser`, `is_staff` and `password` for anyone but a superuser, and `groups` for anyone without `auth.view_group`. On a person somebody holds as an account (`Person.holds_an_account()`: a superuser or staff member, claimed, signed in once, with a password or a connected sign-in, active or not) it shows `email` and the email address list read-only to anyone but a superuser. The merge and invitation actions, and the merge view, require `contributors.change_person`, and the merge view discards such a person only for a superuser (FS-006).
 
 ### Protection
 

@@ -883,6 +883,28 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         """
         return self.is_active and (self.is_claimed or self.last_login is not None)
 
+    def holds_an_account(self) -> bool:
+        """Say whether somebody holds this person as an account, active or not.
+
+        True for a superuser or staff member, a claimed person, one who has signed in,
+        one with a password and one with a connected sign-in such as ORCID. Deactivation
+        does not change the answer, so deactivating an account and reactivating it later
+        never opens it to the people-care roles. A profile made for credit alone, or
+        invited and not yet claimed, holds no account.
+
+        Returns:
+            True when somebody can sign in to this person, or could once reactivated.
+        """
+        has_password = bool(self.password) and self.has_usable_password()
+        return (
+            self.is_superuser
+            or self.is_staff
+            or self.is_claimed
+            or self.last_login is not None
+            or has_password
+            or self.socialaccount_set.exists()
+        )
+
     def can_reset_password(self) -> bool:
         """Say whether a password reset may reach this person.
 

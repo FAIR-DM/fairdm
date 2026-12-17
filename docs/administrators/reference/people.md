@@ -57,7 +57,7 @@ The **Action** menu offers these. Tick the people first.
 | Action | Does |
 |---|---|
 | Delete selected users | Deletes the people. It appears only to someone who may delete people. |
-| Merge selected Person into another | Opens the merge page for the one person ticked. Selecting none or several is refused. It appears only to someone who can change people. |
+| Merge selected Person into another | Opens the merge page for the one person ticked. Selecting none or several is refused. It appears only to someone who can change people. Only a superuser may merge away a person somebody can sign in to; see [The merge page](#the-merge-page). |
 
 ### When the list is empty
 
@@ -85,7 +85,7 @@ The form also shows the inline sections listed below.
 | Account | Password, Active, Staff status, Superuser status. |
 | Permissions | Groups. |
 
-UUID, Last synced, Date added and Last modified are read-only. **Preferred name** is the display name, and **Profile** is the biography. **Active** is the flag that deactivates an account. **Groups** is where a person is given or loses a portal role.
+UUID, Last synced, Date added and Last modified are read-only. **Email address** is read-only too, to anyone but a superuser, on a person somebody can sign in to: a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in such as ORCID, whether or not the account is active now. A password reset goes to that address, so only a superuser may change it. A profile nobody can sign in to keeps an editable address, so it can be given the address an invitation goes to. **Preferred name** is the display name, and **Profile** is the biography. **Active** is the flag that deactivates an account. **Groups** is where a person is given or loses a portal role.
 
 ### Inline sections
 
@@ -95,7 +95,7 @@ UUID, Last synced, Date added and Last modified are read-only. **Preferred name*
 | Affiliations | Organization, Type, Primary organization. |
 | Identifiers | Type, Identifier. For example an ORCID iD. An identifier value is unique across the portal, and a person holds one of each type. |
 
-Each inline starts with no empty row. Use its **Add another** link. Adding an identifier queues a background sync with the registry.
+The **Email addresses** rows are read-only by the same rule as **Email address**. Each inline starts with no empty row. Use its **Add another** link. Adding an identifier queues a background sync with the registry.
 
 ### Possible Duplicate Persons
 
@@ -109,6 +109,8 @@ The panel only suggests. Nothing is merged or claimed because two names look ali
 ### The merge page
 
 The page is titled **Merge Person** and warns that the merge cannot be undone. It has one field, **Merge into**, which finds people by name, alternative name or ORCID iD and never offers a superuser. **Confirm Merge** runs the merge and **Cancel** returns to the list. A table under the form counts the contributions, identifiers and affiliations that will move.
+
+The page refuses to merge away a person somebody can sign in to, by the rule under [Sections](#sections), for anyone but a superuser. It returns to that person's change form and says why. The person can still be the one kept.
 
 ## What you can do here
 

@@ -310,3 +310,43 @@ class TestMergeGuards:
             merge_module.merge_persons(keep_person, discard_person)
 
         assert Person.objects.filter(pk=discard_person.pk).exists()
+
+
+class TestMergeRefusesToDiscardAnAccountForPeopleCare:
+    @pytest.fixture
+    def account(self, db):
+        from fairdm.factories import PersonFactory
+
+        return PersonFactory(email="claimed@example.org", is_claimed=True, password="x")
+
+    def test_a_community_manager_cannot_discard_an_account(
+        self, db, keep_person, account, community_manager
+    ):
+        from fairdm.contrib.contributors.exceptions import ClaimingError
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        with pytest.raises(ClaimingError):
+            merge_persons(keep_person, account, initiated_by=community_manager)
+
+        assert Person.objects.filter(pk=account.pk).exists()
+
+    def test_a_superuser_may_discard_an_account(
+        self, db, keep_person, account, superuser
+    ):
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        merge_persons(keep_person, account, initiated_by=superuser)
+
+        assert not Person.objects.filter(pk=account.pk).exists()
+
+    def test_a_community_manager_may_discard_a_profile_nobody_can_sign_in_to(
+        self, db, keep_person, discard_person, community_manager
+    ):
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        merge_persons(keep_person, discard_person, initiated_by=community_manager)
+
+        assert not Person.objects.filter(pk=discard_person.pk).exists()

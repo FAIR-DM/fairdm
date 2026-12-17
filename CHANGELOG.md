@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Only a superuser changes the email address of, or merges away, a person somebody can sign in to.** A Community Manager or Portal Administrator sees the email address and the email address list read-only on such a person in the administration, and anything they post to them is ignored. The merge page refuses to discard such a person for anyone but a superuser and returns to the person's page with a message, and `merge_persons` raises `ClaimingError` when `initiated_by` may not discard the person. A person counts as somebody's account when they are a superuser or staff member, are claimed, have signed in, have a password or have a connected sign-in such as ORCID, whether or not the account is active now (`Person.holds_an_account()`). Profiles nobody can sign in to are edited and merged as before. Until now these roles could change the address of, and merge away, any account, superusers' included.
+
 ### Changed
 
 - Update fairdm-docs to 0.0.3 and sphinx-daisyui to 0.4.0.

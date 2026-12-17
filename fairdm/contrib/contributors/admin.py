@@ -151,12 +151,41 @@ class ClaimedStatusFilter(admin.SimpleListFilter):
         return queryset
 
 
+def may_change_email_of(request, person) -> bool:
+    """Say whether the user may change the email addresses of ``person``.
+
+    A password reset goes to a person's address, so only a superuser changes the
+    address of a person somebody holds as an account (``Person.holds_an_account``).
+    A profile nobody holds stays editable, so it can be given the address an
+    invitation is sent to.
+    """
+    return person is None or request.user.is_superuser or not person.holds_an_account()
+
+
 class AccountEmailInline(admin.TabularInline):
-    """Inline for a person's email addresses."""
+    """Inline for a person's email addresses, read-only where the address is guarded."""
 
     model = EmailAddress
     fields = ["email", "primary", "verified"]
     extra = 0
+
+    def has_add_permission(self, request, obj=None):
+        """Refuse a new address where the user may not change the addresses."""
+        return may_change_email_of(request, obj) and super().has_add_permission(
+            request, obj
+        )
+
+    def has_change_permission(self, request, obj=None):
+        """Refuse a changed address where the user may not change the addresses."""
+        return may_change_email_of(request, obj) and super().has_change_permission(
+            request, obj
+        )
+
+    def has_delete_permission(self, request, obj=None):
+        """Refuse a removed address where the user may not change the addresses."""
+        return may_change_email_of(request, obj) and super().has_delete_permission(
+            request, obj
+        )
 
 
 class ContributionInline(admin.StackedInline):
@@ -337,6 +366,13 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
                 narrowed.append((name, {**options, "fields": fields}))
         return narrowed
 
+    def get_readonly_fields(self, request, obj=None):
+        """Show ``email`` read-only to a user who may not change the address."""
+        readonly = list(super().get_readonly_fields(request, obj))
+        if not may_change_email_of(request, obj):
+            readonly.append("email")
+        return readonly
+
     def get_form(self, request, obj=None, **kwargs):
         """Drop ``password`` from the built form for a non-superuser."""
         # `password` is a declared form field, which the metaclass re-adds whatever the fieldsets say.
@@ -494,7 +530,9 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         """Render the merge page for a person and merge them into the chosen person on POST.
 
         Merging deletes the discarded person and moves their affiliations, permissions, emails
-        and social account, so the permission check comes first.
+        and social account, so the permission check comes first. A non-superuser may
+        not discard a person somebody holds as an account (``may_merge_away``), and is
+        sent back to that person's page.
 
         Args:
             request: The current request.
@@ -515,16 +553,29 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
 
         from fairdm.contrib.contributors.exceptions import ClaimingError
         from fairdm.contrib.contributors.forms.person import MergePersonForm
-        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.contrib.contributors.services.merge import (
+            ACCOUNT_MERGE_REFUSAL,
+            may_merge_away,
+            merge_persons,
+        )
 
         person = get_object_or_404(Person, pk=pk)
+        if not may_merge_away(person, request.user):
+            messages.error(request, ACCOUNT_MERGE_REFUSAL % {"person": person})
+            return redirect(
+                reverse("admin:contributors_person_change", args=[person.pk])
+            )
 
         if request.method == "POST":
             form = MergePersonForm(request.POST, exclude_pk=person.pk)
             if form.is_valid():
                 keep = form.cleaned_data["merge_into"]
                 try:
-                    merge_persons(person_keep=keep, person_discard=person)
+                    merge_persons(
+                        person_keep=keep,
+                        person_discard=person,
+                        initiated_by=request.user,
+                    )
                     messages.success(
                         request,
                         _("Successfully merged %(discard)s into %(keep)s.")
