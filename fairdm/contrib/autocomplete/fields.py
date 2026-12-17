@@ -323,7 +323,8 @@ class RecordFieldMixin:
         neither offered nor stored is not shown at all.
 
         Args:
-            value: The chosen primary key, or the list of them.
+            value: The chosen value, or the list of them: a primary key, or the field's
+                ``to_field_name`` where it names another field.
 
         Returns:
             A list of ``{"value", "label"}`` dicts.
@@ -332,9 +333,10 @@ class RecordFieldMixin:
         values = [v for v in values if v not in (None, "")]
         if not values:
             return []
+        key = self.to_field_name or "pk"
         try:
-            chosen = list(self.allowed().filter(pk__in=values))
-        except (TypeError, ValueError):
+            chosen = list(self.allowed().filter(**{f"{key}__in": values}))
+        except (TypeError, ValueError, ValidationError):
             return []
         offered = set(
             self.offered()
@@ -343,7 +345,7 @@ class RecordFieldMixin:
         )
         return [
             {
-                "value": str(record.pk),
+                "value": str(getattr(record, key)),
                 "label": record.name
                 if record.pk in offered
                 else str(_("Private record")),
