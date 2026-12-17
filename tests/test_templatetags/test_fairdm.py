@@ -2,6 +2,7 @@
 
 import pytest
 from bs4 import BeautifulSoup
+from easy_thumbnails.exceptions import InvalidImageFormatError
 from django.contrib.auth.models import AnonymousUser
 from django.template import Context, Template
 from django.urls import resolve, reverse
@@ -144,7 +145,7 @@ class TestDockTags:
 
 @pytest.mark.django_db
 class TestThumbnailUrl:
-    """A thumbnail whose source file is missing or broken renders no image and is logged."""
+    """A thumbnail whose file is missing or broken renders no image, and is logged."""
 
     @staticmethod
     def render(person):
@@ -155,7 +156,7 @@ class TestThumbnailUrl:
     def test_a_good_image_gives_its_thumbnail(self):
         person = PersonFactory(with_image=True)
 
-        assert self.render(person).startswith("[/") or "://" in self.render(person)
+        assert "thumb" in self.render(person)
 
     def test_no_image_gives_nothing(self):
         assert self.render(PersonFactory()) == "[]"
@@ -175,7 +176,7 @@ class TestThumbnailUrl:
         person = PersonFactory()
         person.image.name = "missing/nowhere.png"
 
-        with pytest.raises(Exception):
+        with pytest.raises(InvalidImageFormatError):
             self.render(person)
 
 

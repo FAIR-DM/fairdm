@@ -7,8 +7,6 @@ from easy_thumbnails.files import get_thumbnailer
 
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 
-logger = logging.getLogger(__name__)
-
 
 def avatar_url(contributor, size=None):
     """Resolve a contributor's avatar for django-mvp's ``c-avatar``.
@@ -30,7 +28,7 @@ def avatar_url(contributor, size=None):
     try:
         return get_thumbnailer(image)[alias].url
     except Exception:  # A missing file draws the placeholder, never a server error.
-        logger.warning(
+        logging.getLogger(__name__).warning(
             "No %r avatar for %r: the image is missing or cannot be read.",
             alias,
             image.name,
