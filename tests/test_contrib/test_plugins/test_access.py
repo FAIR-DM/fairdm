@@ -465,3 +465,92 @@ class TestWhatARecordPageCosts:
         assert with_three == with_one, (
             f"{with_one} -> {with_three}: permission checks are not being memoised"
         )
+
+
+@pytest.mark.django_db
+class TestEveryPageFollowsItsRecord:
+    """A page of a record opens only for someone who may see the record."""
+
+    @staticmethod
+    def open_page(plugin_class, record, user):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+
+        request = RequestFactory().get("/")
+        request.user = user or AnonymousUser()
+        return plugin_class.as_view(registered_model=type(record)._meta.concrete_model)(
+            request, uuid=record.uuid
+        )
+
+    @staticmethod
+    def page(**attributes):
+        return type(
+            "Notes",
+            (Plugin, TemplateView),
+            {"template_name": "fairdm/plugin.html", **attributes},
+        )
+
+    @pytest.fixture
+    def private_dataset(self):
+        return DatasetFactory(project=None, visibility=Visibility.PRIVATE)
+
+    @pytest.mark.parametrize(
+        "rule", [{}, {"check": True}], ids=["no rule", "explicitly open"]
+    )
+    def test_a_private_record_is_not_found_by_a_visitor(self, private_dataset, rule):
+        from django.http import Http404
+
+        with pytest.raises(Http404):
+            self.open_page(self.page(**rule), private_dataset, None)
+
+    def test_a_check_of_its_own_does_not_open_a_private_sample(self):
+        from django.http import Http404
+
+        sample = RockSampleFactory(
+            dataset=DatasetFactory(project=None, visibility=Visibility.PRIVATE)
+        )
+        plugin = self.page(check=staticmethod(is_instance_of(type(sample))))
+
+        with pytest.raises(Http404):
+            self.open_page(plugin, sample, None)
+
+    def test_a_person_with_a_level_on_the_record_opens_it(self, private_dataset):
+        user = UserFactory()
+        ContributionFactory(
+            content_object=private_dataset,
+            contributor=user,
+            level=ContributionLevel.VIEW,
+        )
+
+        response = self.open_page(self.page(), private_dataset, user)
+
+        assert response.status_code == 200
+
+    def test_a_public_record_opens_for_a_visitor(self):
+        dataset = DatasetFactory(
+            project=None, visibility=Visibility.PUBLIC, published=True
+        )
+
+        response = self.open_page(self.page(), dataset, None)
+
+        assert response.status_code == 200
+
+    def test_the_tab_is_hidden_too(self, private_dataset):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+
+        assert can_open(self.page(check=True), request, private_dataset) is False
+
+    def test_the_rule_is_public(self, private_dataset):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+
+        from fairdm.plugins import record_is_visible
+
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+
+        assert record_is_visible(request, private_dataset) is False
