@@ -5,7 +5,7 @@
 <c-vars contributor class />
 {% with c=contributor|as_contributor %}
   {% if c %}
-    {% with roles=contributor.roles.all location=c.get_location_display totals=c.get_credit_totals members=c.members.count %}
+    {% with roles=contributor.roles.all location=c.get_location_display totals=c.get_credit_totals members=c.get_current_memberships|length %}
       <c-card class="h-full py-5 {{ class }}">
         <c-slot name="figure">
           <div class="px-6 pt-6">

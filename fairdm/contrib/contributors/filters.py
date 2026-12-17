@@ -3,28 +3,31 @@
 import django_filters as df
 from django import forms
 from django.utils.translation import gettext_lazy as _
+from django_countries import countries
 from mvp.filters import SearchFilter
 
-from .models import Contributor
+from .models import Contributor, Person
 
 
 class PersonFilter(df.FilterSet):
-    """Filter people by status, name, city, country and affiliation."""
+    """Filter people by name, and by the city, country and name of an organisation they belong to.
 
-    is_active = df.BooleanFilter(
-        label=_("Active"),
-        initial=False,
-    )
-    is_staff = df.BooleanFilter(
-        label=_("Staff"),
-        initial=False,
-    )
+    A public list, so nothing here narrows by account state: who is staff or deactivated
+    is for the administration interface.
+    """
+
     q = SearchFilter(fields=["name"], label=_("Contributor Name"))
     city = df.CharFilter(
-        label=_("City"), field_name="affiliations__city", lookup_expr="icontains"
+        label=_("City"),
+        field_name="affiliations__organization__city",
+        lookup_expr="icontains",
+        distinct=True,
     )
-    country = df.CharFilter(
-        label=_("Country"), field_name="affiliations__country", lookup_expr="icontains"
+    country = df.ChoiceFilter(
+        label=_("Country"),
+        field_name="affiliations__organization__country",
+        choices=countries,
+        distinct=True,
     )
     affiliation = df.CharFilter(
         label=_("Affiliation"),
@@ -33,8 +36,8 @@ class PersonFilter(df.FilterSet):
     )
 
     class Meta:
-        model = Contributor
-        fields = ["is_active", "is_staff", "city", "country"]
+        model = Person
+        fields = ["city", "country"]
 
 
 class OrganizationFilter(df.FilterSet):

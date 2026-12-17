@@ -24,7 +24,7 @@ class PersonListView(FairDMListView):
     list_item_template = "contributors/contributor_card.html"
     grid = {"md": 2, "xl": 3}
     show_create_action = False
-    filter_layout = Layout(ToolbarInline("is_active", "is_staff"))
+    filter_layout = Layout(ToolbarInline("country"))
 
     def get_queryset(self):
         """Prefetch what each person's card reads."""
