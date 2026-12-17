@@ -6,6 +6,7 @@ import logging
 from typing import TYPE_CHECKING
 
 from django.db import transaction
+from django.utils.translation import gettext_lazy as _
 
 from fairdm.contrib.contributors.exceptions import ClaimingError
 
@@ -13,6 +14,29 @@ if TYPE_CHECKING:
     from fairdm.contrib.contributors.models import Person
 
 logger = logging.getLogger(__name__)
+
+ACCOUNT_MERGE_REFUSAL = _(
+    "Someone can sign in to %(person)s, so only a superuser may merge it into "
+    "another person."
+)
+
+
+def may_merge_away(person: Person, by: Person | None) -> bool:
+    """Say whether ``by`` may merge ``person`` away, deleting it.
+
+    Only a superuser may discard a person somebody holds as an account
+    (:meth:`~fairdm.contrib.contributors.models.Person.holds_an_account`), because the
+    survivor takes its credits, levels, organisation ownership, email addresses and
+    sign-ins. Anyone allowed to merge may discard a profile nobody holds.
+
+    Args:
+        person: The person who would be deleted.
+        by: The person asking, or None for code that runs without one, such as a shell.
+
+    Returns:
+        True when the merge may discard ``person``.
+    """
+    return by is None or by.is_superuser or not person.holds_an_account()
 
 
 def merge_persons(
@@ -34,14 +58,16 @@ def merge_persons(
         person_discard: The person that is deleted.
         method: The ``ClaimMethod`` written to the claiming log. Defaults to an
             administrator's merge.
-        initiated_by: The person who asked for the merge, for the claiming log.
+        initiated_by: The person who asked for the merge, for the claiming log and for
+            :func:`may_merge_away`.
 
     Returns:
         The updated ``person_keep``.
 
     Raises:
-        ClaimingError: Both arguments are the same person, or either has its name
-            withheld.
+        ClaimingError: Both arguments are the same person, either has its name
+            withheld, or ``initiated_by`` may not discard ``person_discard``
+            (:func:`may_merge_away`).
     """
     from fairdm.contrib.contributors.models import WithheldProfile
 
@@ -53,6 +79,8 @@ def merge_persons(
         raise ClaimingError(
             "A profile with its name withheld cannot be merged, so its details stay."
         )
+    if not may_merge_away(person_discard, initiated_by):
+        raise ClaimingError(ACCOUNT_MERGE_REFUSAL % {"person": person_discard})
 
     with transaction.atomic():
         _reassign_contributions(person_keep, person_discard)

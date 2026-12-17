@@ -162,6 +162,7 @@ A community manager who finds that two people in the portal are the same person 
 3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels.
 4. **Given** any failure part-way, **When** the merge stops, **Then** nothing is merged. A person whose name is withheld cannot be merged.
 5. **Given** a Portal Administrator, a superuser or a staff member who does not hold the Community Manager role, **When** they open the people list or the merge page, **Then** neither the merge nor the invitation action is offered and the merge page refuses them.
+6. **Given** a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **When** anyone but a superuser opens their merge page or confirms a merge that would discard them, **Then** nothing is merged and they are returned to the person's page with the reason. The person can still be the one kept.
 
 ### US-12 — A community manager decides a profile claimed by name only — **delivered**
 
@@ -210,6 +211,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 - "Requests to review" (`onboarding:review-requests`, `/review/requests/`) is open only to an active holder of the Community Manager role (`PortalRoles.is_held_by`, FS-003). A superuser in no group and the other roles are refused, and the menu entry is drawn only for the role. A visitor is sent to sign in.
 - "Manage an organisation" (`onboarding:organization-manage`) is open to any signed-in person.
 - The administration's invitation and merge actions, and the merge page, are open only to an active holder of the Community Manager role (FS-003). Holding `contributors.change_person` is not enough: a Portal Administrator, a superuser or a staff member without the role is refused. A Portal Administrator who needs them is given the Community Manager role as well.
+- Only a superuser merges away a person somebody holds as an account (`may_merge_away`, `Person.holds_an_account()`), because the survivor takes the discarded person's levels, organisation ownership, email addresses and sign-ins. `merge_persons` raises `ClaimingError` for any other `initiated_by`, and the merge page passes the signed-in user.
 - A second decision on an item already decided changes nothing and says so.
 
 ### Claiming
