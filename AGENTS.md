@@ -51,8 +51,10 @@ Required status checks (exact names, as they report on a pull request):
 - `call-build / Build Package`
 - `call-tests / Test Python 3.13, Django 6.0`
 
-CI calls the shared workflows in `django-mvp/shared`, pinned to `v0.6.0`, from
-`.github/workflows/build.yml` and `.github/workflows/tests.yml`. Releases run through
+The build and test checks are this repository's own workflows: `.github/workflows/build.yml`
+runs `build-checks.yml` and `.github/workflows/tests.yml` runs `test-suite.yml`. The Security Scan
+fails on a dependency with a known vulnerability that has a published fix. The release workflows
+call the shared workflows in `django-mvp/shared`, pinned to `v0.6.0`. Releases run through
 `prepare-release.yml` → `tag-release.yml` → `publish.yml`: a merged release pull request creates
 the `v*` tag and the GitHub release, and the published release uploads the package to PyPI.
 

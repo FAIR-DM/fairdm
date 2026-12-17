@@ -74,12 +74,11 @@ jobs:
         run: uv sync --locked
 
       - name: Run bandit security linter
-        # This is a report, not a gate (ADR 0007): findings never fail the
-        # build at v0.x, but a scanner that produces no report must — a broken
-        # scanner silently looking like a clean scan is exactly how this job
-        # went unnoticed (django-mvp/shared#23). The `|| true` swallows only
-        # bandit's own "issues found" exit code; the emitted artefact is
-        # asserted on next, never a piped exit code.
+        # bandit is a report, not a gate: its findings are listed in the job
+        # summary and never fail the build, but a scanner that produces no
+        # report must, since a broken scanner looks exactly like a clean scan
+        # (django-mvp/shared#23). The `|| true` swallows only bandit's own
+        # "issues found" exit code; the report is checked next.
         #
         # bandit reads source files and needs nothing from the project
         # environment, so it runs in a throwaway one rather than being added to
@@ -90,6 +89,9 @@ jobs:
         run: |
           test -s bandit-report.json
           python3 -c "import json; json.load(open('bandit-report.json'))"
+
+      - name: List bandit findings in the job summary
+        run: python3 -I .github/scripts/security_report.py bandit bandit-report.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload bandit report
         uses: actions/upload-artifact@v7
@@ -106,6 +108,15 @@ jobs:
         # synced, so it audits the packages actually installed rather than the
         # runner's bare system interpreter; --local excludes anything outside
         # that environment from the report.
+        #
+        # pip-audit exits 1 on any known vulnerability, including one with no
+        # fix to upgrade to, so its exit code decides nothing here. The report
+        # is checked next, and the step after that fails the build on every
+        # vulnerability with a published fix.
+        #
+        # To accept a vulnerability that has a fix, add `--ignore-vuln <ID>`
+        # below with a comment on the line above it giving the reason. None
+        # are accepted today.
         run: |
           uv pip install pip-audit
           uv run pip-audit --local --format json --output pip-audit-report.json --progress-spinner off || true
@@ -114,6 +125,12 @@ jobs:
         run: |
           test -s pip-audit-report.json
           python3 -c "import json; json.load(open('pip-audit-report.json'))"
+
+      - name: Fail on vulnerabilities with a published fix
+        # Every vulnerability is listed in the job summary. One with a fixed
+        # version fails the build until the dependency is upgraded; one with
+        # no fix yet is listed and passes.
+        run: python3 -I .github/scripts/security_report.py pip-audit pip-audit-report.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload pip-audit report
         uses: actions/upload-artifact@v7

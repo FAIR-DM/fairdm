@@ -12,6 +12,7 @@ on:
       - '.pre-commit-config.yaml'
       - '.github/workflows/build.yml'
       - '.github/workflows/build-checks.yml'
+      - '.github/scripts/security_report.py'
   # No paths filter on pull_request: these checks are ruleset-required, and a
   # path-filtered required check never reports on out-of-scope PRs, blocking merge.
   pull_request:
