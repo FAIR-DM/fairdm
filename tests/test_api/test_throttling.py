@@ -128,7 +128,7 @@ class TestLimits:
 
 @pytest.mark.django_db
 class TestCallerBehindAProxy:
-    """The limits count the address the portal's own proxy wrote, not what the caller sent."""
+    """The limits count the address the portal's proxy wrote, not the caller's."""
 
     def test_a_forged_forwarded_address_does_not_reset_the_count(
         self, api_client, url, set_rates, settings
