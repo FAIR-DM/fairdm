@@ -788,7 +788,7 @@ class OrganizationAutocompleteView(ContributorAutocompleteView):
     model = Organization
     identifier_type = ROR
     search_lookups = ["name__icontains", "alternative_names__icontains"]
-    value_fields = []
+    value_fields = ["uuid"]
     near_heading = _("Your organizations")
     far_heading = _("Other organizations")
 

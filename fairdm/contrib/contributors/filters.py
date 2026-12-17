@@ -1,5 +1,7 @@
 """Filter sets for the contributor listings."""
 
+from dataclasses import replace
+
 import django_filters as df
 from django import forms
 from django.utils.translation import gettext_lazy as _
@@ -11,6 +13,26 @@ from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 
 from .models import Contributor, Organization, Person
+
+
+class OrganizationByUuidField(OrganizationMultipleChoiceField):
+    """Choose organizations by searching, carried in the address by their ``uuid``.
+
+    A filter's choice is part of a public address, which names an organization the way its
+    page does, never by its sequential database id.
+    """
+
+    def __init__(self, *args, **kwargs):
+        kwargs["to_field_name"] = "uuid"
+        super().__init__(*args, **kwargs)
+
+    def build_config(self):
+        """Return the shared configuration, with the ``uuid`` as each option's value.
+
+        Returns:
+            The django-tomselect configuration of the field's widget.
+        """
+        return replace(super().build_config(), value_field="uuid")
 
 
 def country_filter(**kwargs):
@@ -49,9 +71,9 @@ class PersonFilter(df.FilterSet):
         field_name="affiliations__organization__country", distinct=True
     )
     affiliation = RecordMultipleFilter(
-        OrganizationMultipleChoiceField,
+        OrganizationByUuidField,
         label=_("Affiliation"),
-        field_name="affiliations__organization",
+        field_name="affiliations__organization__uuid",
         distinct=True,
     )
 
