@@ -18,6 +18,8 @@ has no effect on ``SPECTACULAR_SETTINGS`` — that dict is already built by the
 time this layer's assignment runs. Override ``SPECTACULAR_SETTINGS`` itself.
 """
 
+from django.core.exceptions import ImproperlyConfigured
+
 from fairdm.api.settings import (
     CORS_ALLOW_ALL_ORIGINS,
     CORS_ALLOWED_ORIGINS,
@@ -29,6 +31,20 @@ from fairdm.api.settings import (
     REST_KNOX,
     SPECTACULAR_SETTINGS,
 )
+
+env = globals()["env"]
+
+# No default: the right count depends on the deployment, and production refuses to start
+# without one (fairdm.E601).
+proxy_count = env("NUM_PROXIES", default="").strip()
+if proxy_count:
+    try:
+        REST_FRAMEWORK = {**REST_FRAMEWORK, "NUM_PROXIES": int(proxy_count)}
+    except ValueError:
+        raise ImproperlyConfigured(
+            f"NUM_PROXIES must be a whole number of proxies, not {proxy_count!r}."
+        ) from None
+del proxy_count
 
 # Re-exported so `include()` picks them up in the caller's namespace.
 __all__ = [

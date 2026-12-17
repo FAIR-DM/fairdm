@@ -17,6 +17,7 @@ ENV_VAR_PREFIXES = (
     "EMAIL_",
     "S3_",
     "SENTRY_",
+    "NUM_PROXIES",
 )
 
 

@@ -45,7 +45,7 @@ A check registered as a deployment check runs only when you pass `--deploy`. A c
 | `fairdm.E800` | Error | Yes | No |
 | `fairdm.E801` | Error | Yes | No |
 | `fairdm.E600` | Error | No | Yes |
-| `fairdm.W601` | Warning | No | No |
+| `fairdm.E601` | Error | Yes | No |
 
 ## fairdm.E001: the secret key is empty, insecure or too short
 
@@ -191,15 +191,15 @@ REDIS_URL=redis://localhost:6379/1
 - **Reports**: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.
 - **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../framework/reference/registering-types/model-configuration.md).
 
-## fairdm.W601: the number of proxies in front of the API is not set
+## fairdm.E601: the number of proxies in front of the API is not set
 
-- **Severity**: Warning.
-- **Tags**: `security`, `deploy`. This check never stops the portal from starting.
-- **Reports**: `REST_FRAMEWORK` has no `NUM_PROXIES` key. The API then takes a caller's address from the `X-Forwarded-For` header, which the caller writes. Any value you set silences the warning, `0` and `None` included.
-- **Fix**: Set the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: `REST_FRAMEWORK["NUM_PROXIES"]` is not a whole number of zero or more: the key is absent, or it is `None`, a negative number or not a number. The API and the search boxes then take a caller's address from the `X-Forwarded-For` header, which the caller writes, so a caller who changes the header on every request is never limited. `None` is Django REST framework's own default and reads the whole header, so it is refused as well.
+- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
 
-```python
-REST_FRAMEWORK["NUM_PROXIES"] = 1
+```bash
+NUM_PROXIES=1
 ```
 
 ## fairdm.E700: no backup public key is set

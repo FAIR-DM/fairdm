@@ -56,9 +56,7 @@ class TestSettingUpAProfile:
         expect(rows).to_have_count(1)
 
         form.get_by_role("button", name=re.compile("^Continue")).click()
-        expect(page).to_have_url(
-            live_server.url + reverse("onboarding:affiliations")
-        )
+        expect(page).to_have_url(live_server.url + reverse("onboarding:affiliations"))
         nameless_person.refresh_from_db()
         assert nameless_person.alternative_names == ["Lena Meyer"]
 
