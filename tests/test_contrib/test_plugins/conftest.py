@@ -30,7 +30,13 @@ def project(db):
 
 @pytest.fixture
 def dataset(db, project):
-    return Dataset.objects.create(name="Test Dataset", project=project)
+    # Public and published, so every reader may see it and a plugin's own rule decides.
+    return Dataset.objects.create(
+        name="Test Dataset",
+        project=project,
+        visibility=Dataset.VISIBILITY_CHOICES.PUBLIC,
+        published=True,
+    )
 
 
 @pytest.fixture

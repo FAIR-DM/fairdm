@@ -406,7 +406,7 @@ class TestRecordPageAccess:
 @pytest.mark.django_db
 class TestPredicateFailureDoesNotBreakThePage:
     def test_a_predicate_written_to_the_wrong_signature_hides_its_entry(
-        self, client, monkeypatch
+        self, client, monkeypatch, sample
     ):
         from fairdm.contrib.plugins import registry
         from fairdm.core.sample.models import Sample
@@ -420,7 +420,6 @@ class TestPredicateFailureDoesNotBreakThePage:
         plugin_class = registered[0][0]
         monkeypatch.setattr(plugin_class, "check", wrong_signature, raising=False)
 
-        sample = RockSampleFactory()
         response = client.get(reverse("sample:overview", kwargs={"uuid": sample.uuid}))
         assert response.status_code == 200
 
