@@ -7,6 +7,7 @@ from django.db import transaction
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from fairdm.contrib.contributors.exceptions import ClaimingError
 from fairdm.contrib.contributors.models import (
@@ -26,6 +27,11 @@ from fairdm.contrib.identity.models import Identity
 
 from .joining import credits_of
 from .models import Invitation, ProfileClaim
+
+
+OWN_CLAIM_REFUSAL = gettext_lazy(
+    "This is your own claim, so another Community Manager decides it."
+)
 
 
 class ReviewRefused(ValueError):
@@ -154,9 +160,9 @@ class Reviewing:
             claim: The `ProfileClaim` to approve.
 
         Raises:
-            ReviewRefused: The claim is decided already, its profile is gone, or the
-                join refuses it, for instance because the profile was claimed or has
-                signed in since. The claim stays as it was, and a refused join keeps
+            ReviewRefused: The claim is decided already, is the manager's own, its
+                profile is gone, or the join refuses it, for instance because the
+                profile was claimed or has signed in since. The claim stays as it was, and a refused join keeps
                 its entry in the claiming log.
         """
         refusal = ""
@@ -164,6 +170,8 @@ class Reviewing:
             locked = self.lock(claim)
             if locked.status != ProfileClaim.Status.PENDING:
                 refusal = _("That claim is already decided.")
+            elif locked.claimant_id == self.by.pk:
+                refusal = str(OWN_CLAIM_REFUSAL)
             elif locked.profile_id is None:
                 refusal = _("That profile no longer exists. You can still decline.")
             else:
@@ -198,13 +206,16 @@ class Reviewing:
             reason: What the manager tells the claimant, empty for nothing.
 
         Raises:
-            ReviewRefused: The claim is decided already. Nothing is changed.
+            ReviewRefused: The claim is decided already or is the manager's own.
+                Nothing is changed.
         """
         refusal = ""
         with transaction.atomic():
             locked = self.lock(claim)
             if locked.status != ProfileClaim.Status.PENDING:
                 refusal = _("That claim is already decided.")
+            elif locked.claimant_id == self.by.pk:
+                refusal = str(OWN_CLAIM_REFUSAL)
             else:
                 locked.status = ProfileClaim.Status.DECLINED
                 locked.decided_by = self.by

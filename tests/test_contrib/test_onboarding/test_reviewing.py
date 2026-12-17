@@ -684,3 +684,19 @@ class TestDealWith:
             reviewing.deal_with(not_me)
 
         assert reviewed_by(not_me) == (True, manager)
+
+
+class TestDecidingOnesOwnClaim:
+    @pytest.mark.parametrize("decide", ["approve", "decline"])
+    def test_the_claimant_cannot_decide_their_own_claim(self, claimant, claim, decide):
+        own = Reviewing(claimant)
+
+        with pytest.raises(ReviewRefused):
+            if decide == "approve":
+                own.approve_claim(claim)
+            else:
+                own.decline_claim(claim)
+
+        claim.refresh_from_db()
+        assert claim.status == ProfileClaim.Status.PENDING
+        assert Person.objects.filter(pk=claim.profile_id).exists()
