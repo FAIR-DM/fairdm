@@ -265,6 +265,32 @@ class TestFileReader:
 
             assert code_of(raw, NAMES[kind]) == "too_large_unpacked"
 
+        @pytest.mark.parametrize("kind", ["xlsx", "ods"])
+        def test_every_part_of_the_archive_counts_toward_the_limit(
+            self, monkeypatch, file_of, kind
+        ):
+            # A small sheet beside a large part that is read with it, such as a
+            # workbook's shared strings, is refused as well.
+            import io
+            import zipfile
+
+            raw = file_of(kind, [HEADINGS, *ROWS])
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                sheet_size = sum(entry.file_size for entry in archive.infolist())
+            padded = io.BytesIO()
+            with (
+                zipfile.ZipFile(io.BytesIO(raw)) as source,
+                zipfile.ZipFile(padded, "w", zipfile.ZIP_DEFLATED) as target,
+            ):
+                for entry in source.namelist():
+                    target.writestr(entry, source.read(entry))
+                target.writestr("padding.xml", b" " * (sheet_size * 4))
+            limit = sheet_size * 2  # Room for the file as it was, not the padding.
+            monkeypatch.setattr(FileReader, "MAX_UNCOMPRESSED", limit)
+            monkeypatch.setattr(FileReader, "MAX_UNCOMPRESSED_ODS", limit)
+
+            assert code_of(padded.getvalue(), NAMES[kind]) == "too_large_unpacked"
+
 
 def xlsx_claiming(rows, dimension):
     """Build a workbook whose sheet declares ``dimension`` as its used range."""

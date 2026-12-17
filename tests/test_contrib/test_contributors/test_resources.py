@@ -114,6 +114,39 @@ class TestGetInstanceRefusesClaimedPerson:
         assert claimed.name == original_name
         assert claimed.is_claimed is True
 
+    def test_an_id_column_does_not_reach_a_claimed_person(
+        self, resource, instance_loader, monkeypatch
+    ):
+        from fairdm.contrib.contributors.utils.transforms import ORCIDTransform
+
+        claimed = PersonFactory(
+            email="claimed-by-id@example.com", is_active=True, is_claimed=True
+        )
+        original_name = claimed.name
+        monkeypatch.setattr(
+            ORCIDTransform,
+            "fetch_from_api",
+            staticmethod(
+                lambda orcid: {
+                    "orcid-identifier": {"path": orcid},
+                    "person": {
+                        "name": {
+                            "credit-name": {"value": "Imported Name"},
+                            "given-names": {"value": "Imported"},
+                            "family-name": {"value": "Name"},
+                        }
+                    },
+                }
+            ),
+        )
+
+        row = {"orcid": ORCID_ID, "id": claimed.pk, "name": "Imported Name"}
+        person = resource.get_instance(instance_loader, row)
+
+        assert person.pk != claimed.pk
+        claimed.refresh_from_db()
+        assert claimed.name == original_name
+
 
 @pytest.mark.django_db
 class TestGetInstanceDoesNotResolveByName:

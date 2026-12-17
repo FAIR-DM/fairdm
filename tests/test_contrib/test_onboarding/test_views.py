@@ -1842,9 +1842,7 @@ class TestStatusFor:
 
         assert IDENTIFIERS_URL in self.urls(named.person)
 
-    def test_a_person_with_no_iD_who_did_affiliations_has_two_of_four_done(
-        self, named
-    ):
+    def test_a_person_with_no_iD_who_did_affiliations_has_two_of_four_done(self, named):
         named.mark("affiliations")
 
         status = Onboarding.objects.status_for(named.person)
@@ -1921,9 +1919,7 @@ class TestStepRecords:
         assert "identifiers" in named.skipped
         assert response.url == reverse(PROFILES_URL)
 
-    def test_continuing_records_it_as_done_and_goes_to_is_this_you(
-        self, client, named
-    ):
+    def test_continuing_records_it_as_done_and_goes_to_is_this_you(self, client, named):
         response = client.post(reverse(IDENTIFIERS_URL), {"action": "continue"})
 
         named.refresh_from_db()
@@ -2990,9 +2986,7 @@ class TestInvitationPage:
     def test_an_answer_nobody_reviewed_can_be_changed(self, client, invitation):
         invitations.answer(invitation, Invitation.Answer.NOT_ME)
 
-        client.post(
-            self.url(invitation), {"answer": "object", "objection": "no-name"}
-        )
+        client.post(self.url(invitation), {"answer": "object", "objection": "no-name"})
 
         invitation.refresh_from_db()
         assert invitation.answer == Invitation.Answer.OBJECTED

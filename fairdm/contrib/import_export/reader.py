@@ -37,9 +37,10 @@ class FileReader:
         MAX_BYTES: The largest file read.
         MAX_ROWS: The most data rows a file may hold.
         MAX_COLUMNS: The most cells kept of a row. Cells past it are never read.
-        MAX_UNCOMPRESSED: The largest a workbook's first sheet may be once unpacked.
-        MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet's content may
-            be once unpacked. odfpy builds the whole document in memory at about
+        MAX_UNCOMPRESSED: The largest a workbook may be once every part of it is
+            unpacked.
+        MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet may be once
+            every part of it is unpacked. odfpy builds the whole document in memory at about
             twenty times the size of the XML, so this is far below
             ``MAX_UNCOMPRESSED``.
         MAX_REPEAT: The most empty cells one repeated cell of an OpenDocument row
@@ -53,7 +54,6 @@ class FileReader:
     MAX_UNCOMPRESSED = 200 * 1024 * 1024
     MAX_UNCOMPRESSED_ODS = 24 * 1024 * 1024
     MAX_REPEAT = 1024
-    SHEET_ENTRIES = {"xlsx": "xl/worksheets/sheet1.xml", "ods": "content.xml"}
     ENCODINGS = ("utf-8-sig", "cp1252", "latin-1")
 
     @classmethod
@@ -169,9 +169,12 @@ class FileReader:
 
     @classmethod
     def check_unpacked(cls, raw, fmt):
-        """Refuse a workbook or spreadsheet whose first sheet unpacks too large.
+        """Refuse a workbook or spreadsheet that unpacks too large.
 
-        The size is read from the archive's index, so nothing is unpacked.
+        Every part of the archive counts, not only the sheet: a workbook's shared
+        strings and styles are read whole, and its first sheet need not be the one
+        named ``sheet1.xml``. The sizes are read from the archive's index, so nothing
+        is unpacked, and a part is never read past the size its index gives.
 
         Args:
             raw: The file's bytes.
@@ -179,21 +182,17 @@ class FileReader:
 
         Raises:
             FileProblem: With code ``unreadable`` when the file is not an archive and
-                ``too_large_unpacked`` when the sheet is over ``MAX_UNCOMPRESSED``, or
-                ``MAX_UNCOMPRESSED_ODS`` for an OpenDocument file.
+                ``too_large_unpacked`` when its parts together are over
+                ``MAX_UNCOMPRESSED``, or ``MAX_UNCOMPRESSED_ODS`` for an OpenDocument
+                file.
         """
         ceiling = cls.MAX_UNCOMPRESSED
         if fmt == "ods":
             ceiling = min(ceiling, cls.MAX_UNCOMPRESSED_ODS)
         try:
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-                names = archive.namelist()
-                entry = cls.SHEET_ENTRIES[fmt]
-                if entry not in names:
-                    sheets = sorted(n for n in names if n.startswith("xl/worksheets/"))
-                    entry = sheets[0] if sheets else entry
-                size = archive.getinfo(entry).file_size
-        except (zipfile.BadZipFile, KeyError):
+                size = sum(entry.file_size for entry in archive.infolist())
+        except zipfile.BadZipFile:
             raise FileProblem(
                 _("The file is not a spreadsheet this page can open."), "unreadable"
             ) from None

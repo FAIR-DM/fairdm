@@ -318,9 +318,7 @@ class TestDatasetCreateView:
         response = client.get(reverse("dataset-create"))
         assert response.status_code == 200
 
-    def test_a_valid_post_redirects_and_credits_the_creator_in_every_role(
-        self, client
-    ):
+    def test_a_valid_post_redirects_and_credits_the_creator_in_every_role(self, client):
         user = UserFactory()
         client.force_login(user)
         project = ProjectFactory()
