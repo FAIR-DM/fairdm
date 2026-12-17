@@ -10,13 +10,13 @@ People are credited on a portal's records before most of them have an account, s
 
 Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
-The developer turns self-service sign-up on or off with the `allow_signup` switch, closes it to everyone but invited people with `FAIRDM_INVITATION_ONLY_SIGNUP`, and keeps `ACCOUNT_EMAIL_VERIFICATION = "mandatory"`, which every way of claiming a profile by email relies on.
+The developer turns self-service sign-up on or off with the `allow_signup` switch, closes it to everyone but invited people with `FAIRDM_INVITATION_ONLY_SIGNUP`. Every way of claiming a profile by email relies on `ACCOUNT_EMAIL_VERIFICATION = "mandatory"`, so a production portal refuses to start with any other value or with no mail server to send the codes through (FS-001 US-3). Only a development portal runs with verification off.
 
 **Acceptance scenarios**
 
 1. **Given** the `allow_signup` switch is off, **When** anyone opens the sign-up page or signs in with ORCID for the first time, **Then** sign-up is closed.
 2. **Given** the switch is on and `FAIRDM_INVITATION_ONLY_SIGNUP = True`, **When** a visitor opens the sign-up page, **Then** sign-up is closed, **and** a visitor who comes from an invitation's "This is me" can still sign up.
-3. **Given** `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** an address an unclaimed profile holds is confirmed, **Then** nothing is claimed, no error is shown and sign-up goes on as normal.
+3. **Given** a development portal whose `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** an address an unclaimed profile holds is confirmed, **Then** nothing is claimed, no error is shown and sign-up goes on as normal.
 4. **Given** a portal's own code holding a signed claim token, **When** it calls `claim_via_token` for a signed-in person, **Then** the profile the token names is joined to that person, and a token that is tampered with, older than `CLAIM_TOKEN_MAX_AGE` or for a claimed profile is refused with `ClaimingError`.
 
 ### US-2 — A user joins a portal — **delivered**
@@ -161,7 +161,7 @@ A community manager who finds that two people in the portal are the same person 
 2. **Given** one person selected and "Merge selected Person into another", **When** the community manager chooses the person to keep and confirms, **Then** the kept person gains the other's credits, identifiers, affiliations, email addresses, social accounts and stored permissions on anything but projects, datasets, samples and measurements, is claimed, and the other is deleted with its sessions ended.
 3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels.
 4. **Given** any failure part-way, **When** the merge stops, **Then** nothing is merged. A person whose name is withheld cannot be merged.
-5. **Given** a Portal Administrator, a superuser or a staff member who does not hold the Community Manager role, **When** they open the people list or the merge page, **Then** neither the merge nor the invitation action is offered and the merge page refuses them.
+5. **Given** a Portal Administrator or a staff member who does not hold the Community Manager role, **When** they open the people list or the merge page, **Then** neither the merge nor the invitation action is offered and the merge page refuses them. **Given** a superuser, **Then** both are offered.
 6. **Given** a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **When** anyone but a superuser opens their merge page or confirms a merge that would discard them, **Then** nothing is merged and they are returned to the person's page with the reason. The person can still be the one kept.
 
 ### US-12 — A community manager decides a profile claimed by name only — **delivered**
@@ -210,7 +210,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 - Sign-up is open when the `allow_signup` switch (django-waffle) is on and either `FAIRDM_INVITATION_ONLY_SIGNUP` is `False` or the session holds the `account_verified_email` an invitation set. ORCID sign-up also needs the switch.
 - "Requests to review" (`onboarding:review-requests`, `/review/requests/`) is open only to an active holder of the Community Manager role (`PortalRoles.is_held_by`, FS-003). A superuser in no group and the other roles are refused, and the menu entry is drawn only for the role. A visitor is sent to sign in.
 - "Manage an organisation" (`onboarding:organization-manage`) is open to any signed-in person.
-- The administration's invitation and merge actions, and the merge page, are open only to an active holder of the Community Manager role (FS-003). Holding `contributors.change_person` is not enough: a Portal Administrator, a superuser or a staff member without the role is refused. A Portal Administrator who needs them is given the Community Manager role as well.
+- The administration's invitation and merge actions, and the merge page, are open only to an active holder of the Community Manager role and to a superuser (FS-003). Holding `contributors.change_person` is not enough: a Portal Administrator or a staff member without the role is refused. A Portal Administrator who needs them is given the Community Manager role as well. A superuser keeps them because discarding a person somebody signs in to is theirs alone.
 - Only a superuser merges away a person somebody holds as an account (`may_merge_away`, `Person.holds_an_account()`), because the survivor takes the discarded person's levels, organisation ownership, email addresses and sign-ins. `merge_persons` raises `ClaimingError` for any other `initiated_by`, and the merge page passes the signed-in user.
 - A second decision on an item already decided changes nothing and says so.
 
@@ -246,7 +246,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 - **A sign-up with a credited address becomes that profile**, rather than a second account later merged. The profile stays unclaimed, and unchanged to visitors, until the code proves the address.
-- **Email claiming needs mandatory verification**, or anyone who knows a credited address could take over a researcher's record. When it is not mandatory, the guard is silent.
+- **Email claiming needs mandatory verification**, or anyone who knows a credited address could take over a researcher's record. Production refuses to start without it and without a mail server, because an operator whose mail does not work is otherwise pushed to turn verification off. In development, where it can be off, the guard is silent.
 - **Names suggest, never claim.** A name match is a suggestion for a person to decide, because names are not unique identifiers.
 - **The invitation replaced the one-time claim link.** The portal emails the person itself, the page shows only what anyone can see, and the answer is recorded.
 - **A signed-in person linking ORCID never claims another profile.** The unclaimed holder of the iD is left for "Is this you?".
@@ -255,7 +255,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Taking control follows the evidence**: an email at an unmanaged organisation's domain makes the person its owner; otherwise its managers or, when it has none, a community manager decide.
 - **A confirmed email is one allauth has verified**, the same reading everywhere evidence is weighed.
 - **Withholding moves the details out of the profile** so that every reader is covered at once, keeps every credit, and keeps the details so the decision can be undone (docs/adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md).
-- **Claims and merges belong to a named role, not to superusers** (docs/adr/0021-claims-and-merges-belong-to-a-named-role.md). **Only the Community Manager merges people and sends invitations** (ruled 2026-12-16, FS-003); the code still checks `contributors.change_person` (https://github.com/FAIR-DM/fairdm/issues/878). **A person with no name is held at the name step** (docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md), and **the steps are a tuple** (docs/adr/0050-the-steps-of-setting-up-are-a-tuple.md).
+- **Claims and merges belong to a named role, not to superusers** (docs/adr/0021-claims-and-merges-belong-to-a-named-role.md). **Only the Community Manager, or a superuser, merges people and sends invitations** (FS-003); `contributors.change_person` alone opens neither. **A person with no name is held at the name step** (docs/adr/0049-a-person-with-no-name-is-held-at-the-name-step.md), and **the steps are a tuple** (docs/adr/0050-the-steps-of-setting-up-are-a-tuple.md).
 
 ## Out of scope
 

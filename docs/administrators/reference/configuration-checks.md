@@ -14,6 +14,7 @@ Every check carries the tags shown in its entry. You pass a tag to `manage.py ch
 | `security` | Secrets, hosts, debug mode and cookies. |
 | `translation` | The language settings. |
 | `models` | The portal's registered sample and measurement types. |
+| `email` | The email settings. |
 | `deploy` | A FairDM check that runs only with `--deploy`. |
 | `production_critical` | A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting. |
 
@@ -41,8 +42,10 @@ A check registered as a deployment check runs only when you pass `--deploy`. A c
 | `fairdm.E701` | Error | Yes | No |
 | `fairdm.E702` | Error | Yes | No |
 | `fairdm.W700` | Warning | No | Yes |
+| `fairdm.E800` | Error | Yes | No |
+| `fairdm.E801` | Error | Yes | No |
 | `fairdm.E600` | Error | No | Yes |
-| `fairdm.W601` | Warning | No | No |
+| `fairdm.E601` | Error | Yes | No |
 
 ## fairdm.E001: the secret key is empty, insecure or too short
 
@@ -188,15 +191,15 @@ REDIS_URL=redis://localhost:6379/1
 - **Reports**: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.
 - **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../framework/reference/registering-types/model-configuration.md).
 
-## fairdm.W601: the number of proxies in front of the API is not set
+## fairdm.E601: the number of proxies in front of the API is not set
 
-- **Severity**: Warning.
-- **Tags**: `security`, `deploy`. This check never stops the portal from starting.
-- **Reports**: `REST_FRAMEWORK` has no `NUM_PROXIES` key. The API then takes a caller's address from the `X-Forwarded-For` header, which the caller writes. Any value you set silences the warning, `0` and `None` included.
-- **Fix**: Set the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: `REST_FRAMEWORK["NUM_PROXIES"]` is not a whole number of zero or more: the key is absent, or it is `None`, a negative number or not a number. The API and the search boxes then take a caller's address from the `X-Forwarded-For` header, which the caller writes, so a caller who changes the header on every request is never limited. `None` is Django REST framework's own default and reads the whole header, so it is refused as well.
+- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
 
-```python
-REST_FRAMEWORK["NUM_PROXIES"] = 1
+```bash
+NUM_PROXIES=1
 ```
 
 ## fairdm.E700: no backup public key is set
@@ -226,6 +229,28 @@ REST_FRAMEWORK["NUM_PROXIES"] = 1
 - **Tags**: `security`.
 - **Reports**: The `dbbackup` storage in `STORAGES` is a `FileSystemStorage` and the portal runs in production. FairDM's production settings put backups in the S3 bucket, so the warning comes from a portal whose own settings assign `STORAGES["dbbackup"]`. Backups on the server's own disk are lost with the server. The check does not stop the portal starting, and `migrate` prints it.
 - **Fix**: Remove the portal's own `STORAGES["dbbackup"]`, so backups go to the S3 bucket under `backups/`, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add `fairdm.W700` to `SILENCED_SYSTEM_CHECKS`.
+
+## fairdm.E800: email verification is not mandatory
+
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: `ACCOUNT_EMAIL_VERIFICATION` is anything other than `"mandatory"`. A person who signs up with the address of a profile nobody has claimed becomes that profile, and only a confirmed address proves the address is theirs. The development settings set `"none"`, so a development portal never sees this check unless you run `check --deploy`.
+- **Fix**: Remove the assignment from your settings. FairDM's production default is `"mandatory"`.
+
+## fairdm.E801: the portal cannot send email
+
+- **Severity**: Error.
+- **Tags**: `email`, `deploy`, `production_critical`.
+- **Reports**: One of two conditions. Sign-up, address confirmation, password reset and invitations all send email, so a portal that cannot send it lets nobody in.
+  - `EMAIL_BACKEND` is the SMTP backend, the default, and `EMAIL_HOST` is empty.
+  - `EMAIL_BACKEND` is one of Django's backends that deliver nothing: the console, dummy, file or in-memory backend.
+- **Fix**: Set `EMAIL_HOST` to your mail server, with `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `EMAIL_USE_TLS` as the server needs. A backend that sends through a delivery service's API, such as one from django-anymail, needs no host and passes.
+
+```bash
+EMAIL_HOST=smtp.example.org
+EMAIL_HOST_USER=portal@example.org
+EMAIL_HOST_PASSWORD=<password>
+```
 
 ## What you can do with the checks
 

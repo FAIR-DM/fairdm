@@ -71,7 +71,10 @@ The `web` command starts the portal on the production baseline, so [the producti
 | [`POSTGRES_HOST`](settings.md#postgres_host), [`POSTGRES_DB`](settings.md#postgres_db), [`POSTGRES_USER`](settings.md#postgres_user), [`POSTGRES_PASSWORD`](settings.md#postgres_password) | Yes, or `DATABASE_URL` | [`POSTGRES_PORT`](settings.md#postgres_port) defaults to `5432` |
 | [`DATABASE_URL`](settings.md#database_url) | Yes, or the `POSTGRES_*` variables | |
 | [`REDIS_URL`](settings.md#redis_url) | Yes | The cache and the Celery broker |
+| [`NUM_PROXIES`](settings.md#num_proxies) | Yes | The number of proxies in front of the portal, `0` for none |
 | [`BACKUP_PUBLIC_KEY`](settings.md#backup_public_key) | Yes | The public key backups are encrypted to |
+| [`EMAIL_HOST`](settings.md#email_host) | Yes, unless `EMAIL_BACKEND` sends without one | The mail server. [`EMAIL_PORT`](settings.md#email_port) defaults to `587` and [`EMAIL_USE_TLS`](settings.md#email_use_tls) to `True`; set [`EMAIL_HOST_USER`](settings.md#email_host_user) and [`EMAIL_HOST_PASSWORD`](settings.md#email_host_password) as the server needs |
+| [`DJANGO_DEFAULT_FROM_EMAIL`](settings.md#django_default_from_email) | No | The sender address of the portal's email; `noreply@` the site domain when unset |
 | [`S3_BUCKET_NAME`](settings.md#s3_bucket_name) | Yes | The bucket that holds uploaded files and backups |
 | [`S3_ACCESS_KEY_ID`](settings.md#s3_access_key_id), [`S3_SECRET_ACCESS_KEY`](settings.md#s3_secret_access_key) | Yes, unless the server supplies credentials another way | The key the portal reads and writes the bucket with |
 | [`S3_ENDPOINT_URL`](settings.md#s3_endpoint_url) | For a provider other than AWS | The address of the provider's S3 service |

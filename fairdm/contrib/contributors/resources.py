@@ -5,9 +5,7 @@ import time
 from django.core.exceptions import ValidationError
 from import_export import fields, resources
 
-from fairdm.core.vocabularies import ORCID
-
-from .models import Affiliation, ContributorIdentifier, Organization, Person
+from .models import Affiliation, Organization, Person
 from .utils import update_or_create_from_orcid, update_or_create_from_ror
 
 
@@ -77,19 +75,16 @@ class PersonResource(resources.ModelResource):
             ValidationError: The row matches an already-claimed person, which an import must not overwrite.
         """
         if orcid := row.get("orcid"):
-            existing = ContributorIdentifier.objects.filter(
-                value=orcid, type_id=ORCID
-            ).first()
-            if (
-                existing
-                and isinstance(existing.related, Person)
-                and existing.related.is_claimed
-            ):
+            # The person is found by the iD alone, as update_or_create_from_orcid finds
+            # them: a row's other columns never pick which person it overwrites.
+            if Person.objects.filter(
+                identifiers__value=orcid, is_claimed=True
+            ).exists():
                 raise ValidationError(
                     f"Row {row.get('name')!r}: ORCID {orcid} belongs to an "
                     "already-claimed person and cannot be modified by import."
                 )
-            person, created = update_or_create_from_orcid(orcid, id=row.get("id"))
+            person, created = update_or_create_from_orcid(orcid)
             if created:
                 # Same result as `UserManager.create_unclaimed`: unclaimed but active, so an invitation can still reach them.
                 person.email = None

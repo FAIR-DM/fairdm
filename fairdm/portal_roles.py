@@ -174,6 +174,15 @@ class PortalRoles:
         return [role.name for role in cls.ROLES]
 
     @classmethod
+    def groups(cls):
+        """Return the groups of the shipped roles.
+
+        Returns:
+            A queryset of ``Group``.
+        """
+        return Group.objects.filter(name__in=cls.shipped_names())
+
+    @classmethod
     def is_held_by(cls, user, role: PortalRole) -> bool:
         """Say whether a user is an active member of a role's group.
 

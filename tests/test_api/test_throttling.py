@@ -124,3 +124,23 @@ class TestLimits:
         answers = passes(api_client, url, 3)
 
         assert answers == [200, 200, 429]
+
+
+@pytest.mark.django_db
+class TestCallerBehindAProxy:
+    """The limits count the address the portal's proxy wrote, not the caller's."""
+
+    def test_a_forged_forwarded_address_does_not_reset_the_count(
+        self, api_client, url, set_rates, settings
+    ):
+        settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+        set_rates(anon_burst="3/minute")
+
+        answers = [
+            api_client.get(
+                url, HTTP_X_FORWARDED_FOR=f"10.0.0.{i}, 192.0.2.7"
+            ).status_code
+            for i in range(5)
+        ]
+
+        assert answers == [200, 200, 200, 429, 429]

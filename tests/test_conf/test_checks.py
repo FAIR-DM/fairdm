@@ -551,13 +551,20 @@ class TestCheckCommandIntegration:
         CELERY_BROKER_URL="redis://localhost:6379/0",
         CELERY_TASK_ALWAYS_EAGER=False,
         BACKUP_PUBLIC_KEY=BACKUP_PUBLIC_KEY,
+        ACCOUNT_EMAIL_VERIFICATION="mandatory",
+        EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        EMAIL_HOST="smtp.example.com",
     )
     def test_check_deploy_passes_with_valid_config(self, monkeypatch, no_running_loop):
         # The test run sets DJANGO_ALLOW_ASYNC_UNSAFE for the browser tests, and
         # Django's deploy check rejects it, as it should for a deployment.
         monkeypatch.delenv("DJANGO_ALLOW_ASYNC_UNSAFE", raising=False)
+        from django.conf import settings
 
-        call_command("check", deploy=True)
+        with override_settings(
+            REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+        ):
+            call_command("check", deploy=True)
 
 
 # The full check run includes the vocabulary checks, which read the database.
@@ -838,7 +845,7 @@ class TestDevAccountsAbsent:
 
 
 class TestApiProxyCountCheck:
-    """A portal that has not said how many proxies stand in front of it is warned."""
+    """A production portal must say how many proxies stand in front of it."""
 
     @staticmethod
     def rest_framework(**extra):
@@ -850,36 +857,119 @@ class TestApiProxyCountCheck:
         }
         return {**values, **extra}
 
-    def test_a_portal_without_num_proxies_is_warned(self):
+    def test_a_portal_without_num_proxies_is_refused(self):
         from fairdm.conf.checks import check_api_proxy_count
 
         with override_settings(REST_FRAMEWORK=self.rest_framework()):
             found = check_api_proxy_count(app_configs=None)
 
-        assert [(type(item), item.id) for item in found] == [
-            (CheckWarning, "fairdm.W601")
-        ]
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E601")]
 
-    @pytest.mark.parametrize("proxies", [0, None])
-    def test_a_portal_that_set_it_is_not_warned(self, proxies):
+    @pytest.mark.parametrize("proxies", [None, -1, "1", True])
+    def test_a_value_that_is_not_a_count_is_refused(self, proxies):
+        # None is Django REST framework's own default, which reads the whole header.
+        from fairdm.conf.checks import check_api_proxy_count
+
+        with override_settings(REST_FRAMEWORK=self.rest_framework(NUM_PROXIES=proxies)):
+            found = check_api_proxy_count(app_configs=None)
+
+        assert [item.id for item in found] == ["fairdm.E601"]
+
+    @pytest.mark.parametrize("proxies", [0, 1, 3])
+    def test_a_count_passes(self, proxies):
         from fairdm.conf.checks import check_api_proxy_count
 
         with override_settings(REST_FRAMEWORK=self.rest_framework(NUM_PROXIES=proxies)):
             assert check_api_proxy_count(app_configs=None) == []
 
-    def test_the_warning_is_part_of_the_deployment_checks(self):
-        from django.core.checks import Tags
+    def test_the_check_stops_a_production_boot(self):
         from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import DeployTags
 
         with override_settings(REST_FRAMEWORK=self.rest_framework()):
             found = registry.run_checks(
-                tags=[Tags.security], include_deployment_checks=True
+                tags=[DeployTags.production_critical], include_deployment_checks=True
             )
 
-        assert "fairdm.W601" in [message.id for message in found]
+        assert "fairdm.E601" in [message.id for message in found]
+
+
+class TestEmailVerificationCheck:
+    @pytest.mark.parametrize("value", ["none", "optional"])
+    def test_verification_other_than_mandatory_is_an_error(self, value):
+        from fairdm.conf.checks import check_email_verification_mandatory
+
+        with override_settings(ACCOUNT_EMAIL_VERIFICATION=value):
+            found = check_email_verification_mandatory(app_configs=None)
+
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E800")]
+        assert repr(value) in found[0].msg
+
+    def test_mandatory_verification_passes(self):
+        from fairdm.conf.checks import check_email_verification_mandatory
+
+        with override_settings(ACCOUNT_EMAIL_VERIFICATION="mandatory"):
+            assert check_email_verification_mandatory(app_configs=None) == []
+
+
+class TestEmailBackendCheck:
+    SMTP = "django.core.mail.backends.smtp.EmailBackend"
+
+    def test_smtp_without_a_host_is_an_error(self):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(EMAIL_BACKEND=self.SMTP, EMAIL_HOST=""):
+            found = check_email_backend_configured(app_configs=None)
+
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E801")]
+        assert "EMAIL_HOST" in found[0].msg
+
+    @pytest.mark.parametrize("kind", ["console", "dummy", "filebased", "locmem"])
+    def test_a_backend_that_delivers_nothing_is_an_error(self, kind):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        backend = f"django.core.mail.backends.{kind}.EmailBackend"
+        with override_settings(EMAIL_BACKEND=backend, EMAIL_HOST="smtp.example.com"):
+            found = check_email_backend_configured(app_configs=None)
+
+        assert [item.id for item in found] == ["fairdm.E801"]
+        assert backend in found[0].msg
+
+    def test_smtp_with_a_host_passes(self):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(EMAIL_BACKEND=self.SMTP, EMAIL_HOST="smtp.example.com"):
+            assert check_email_backend_configured(app_configs=None) == []
+
+    def test_a_third_party_backend_passes_without_a_host(self):
+        # Delivery services such as django-anymail send through an API, not SMTP.
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(
+            EMAIL_BACKEND="anymail.backends.mailgun.EmailBackend", EMAIL_HOST=""
+        ):
+            assert check_email_backend_configured(app_configs=None) == []
 
 
 class TestProductionGate:
+    @override_settings(
+        DJANGO_ENV="production",
+        ACCOUNT_EMAIL_VERIFICATION="none",
+        EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        EMAIL_HOST="",
+    )
+    def test_unverified_sign_up_and_no_mail_server_stop_a_production_boot(self, db):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import DeployTags
+
+        gate = registry.run_checks(
+            tags=[DeployTags.production_critical], include_deployment_checks=True
+        )
+
+        assert {"fairdm.E800", "fairdm.E801"} <= {message.id for message in gate}
+
     @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY="not a key")
     def test_each_of_these_stops_a_production_boot(self, db):
         # A missing role, a development account and a backup key that cannot encrypt.

@@ -58,16 +58,22 @@ You need:
    POSTGRES_USER=<database user>
    POSTGRES_PASSWORD=<database password>
    REDIS_URL=redis://<redis host>:6379/0
+   NUM_PROXIES=<the number of proxies in front of the portal, 1 for a single reverse proxy>
    BACKUP_PUBLIC_KEY=<the armoured public key on one line, with \n in place of each line break>
    S3_BUCKET_NAME=<bucket name>
    S3_ACCESS_KEY_ID=<access key>
    S3_SECRET_ACCESS_KEY=<secret key>
    S3_ENDPOINT_URL=<the provider's S3 address, left out for AWS>
+   EMAIL_HOST=<mail server>
+   EMAIL_PORT=587
+   EMAIL_HOST_USER=<mail server user>
+   EMAIL_HOST_PASSWORD=<mail server password>
+   DJANGO_DEFAULT_FROM_EMAIL=<the address people receive the portal's email from, noreply@ the site domain when left out>
    ```
 
    [Container images](../../../framework/reference/settings-and-deployment/container-images.md#variables-a-production-portal-needs) lists the variables the production checks require, and [Settings](../../../framework/reference/settings-and-deployment/settings.md#environment-variables) describes each one.
 
-   The portal refuses to start in production without `BACKUP_PUBLIC_KEY` or `S3_BUCKET_NAME`. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line.
+   The portal refuses to start in production without `BACKUP_PUBLIC_KEY`, `S3_BUCKET_NAME`, `EMAIL_HOST` or `NUM_PROXIES`. Sign-up, address confirmation and password reset all send email, so a portal that cannot send it lets nobody in. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line. [How to count API callers behind a proxy](count-api-callers-behind-a-proxy.md) explains the count.
 
 6. Start the portal.
 
@@ -105,7 +111,7 @@ A worker builds the media archive on its own local disk before it uploads it to 
 
 The container applies the database migrations, collects the static files and starts gunicorn on port 8000. If a step fails, the container exits with that step's status and names what is missing. Collecting the static files fails when a stylesheet points at a file that is not there, or when a module calls `static()` as it is imported, because each file is written under a hashed name (see [`STORAGES`](../../../framework/reference/settings-and-deployment/settings.md#storages)). The log lines of the start sequence are in [Container images](../../../framework/reference/settings-and-deployment/container-images.md#start-sequence).
 
-`check --deploy` exits with `0` when every check passes and `1` when it finds an error. It reports `fairdm.W601` until you tell the portal how many proxies stand in front of it. See [How to count API callers behind a proxy](count-api-callers-behind-a-proxy.md). Each check and its fix is in [Configuration checks](../../../administrators/reference/configuration-checks.md).
+`check --deploy` exits with `0` when every check passes and `1` when it finds an error. Each check and its fix is in [Configuration checks](../../../administrators/reference/configuration-checks.md).
 
 The container serves static files itself. Uploaded files and backups go to the bucket, so a replaced container loses neither, and the proxy serves nothing but the portal: each uploaded file's address points at the bucket, and the visitor's browser fetches it from there. With [`S3_ENDPOINT_URL`](../../../framework/reference/settings-and-deployment/settings.md#s3_endpoint_url) set, that address starts with the endpoint, so a store run beside the portal must be reachable from outside at the same address. To keep files anywhere else, assign [`STORAGES`](../../../framework/reference/settings-and-deployment/settings.md#storages) in the portal's settings. A portal that kept its files on a volume moves them with [How to move a portal's files and backups to S3](move-a-portals-files-and-backups-to-s3.md).
 

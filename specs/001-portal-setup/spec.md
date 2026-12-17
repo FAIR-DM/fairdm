@@ -48,7 +48,9 @@ The developer deploying to production learns about missing or unsafe configurati
 4. **Given** `DJANGO_ENV=development` with the same values missing, **When** the portal starts, **Then** it starts, no configuration check is reported, and development values apply.
 5. **Given** any environment, **When** a developer runs `manage.py check --deploy`, **Then** the full set of checks reports against production standards, whatever the current environment.
 6. **Given** a portal that sets no `DJANGO_SECRET_KEY`, **When** it starts on the production baseline, **Then** it refuses, because FairDM's source carries no working secret key, allowed host, site domain or administrative password to fall back on.
-7. **Given** a portal that narrows `LANGUAGES` so that `PARLER_LANGUAGES` names a language it no longer has, **When** the portal starts in any environment, **Then** it stops with FairDM's `fairdm.E400` naming both settings and the remedy, rather than with django-parler's own error.
+7. **Given** the production baseline in force and `ACCOUNT_EMAIL_VERIFICATION` set to `"none"` or `"optional"`, **When** the portal starts, **Then** it refuses, naming the setting. **Given** `DJANGO_ENV=development`, **Then** those values are accepted.
+8. **Given** the production baseline in force and the SMTP email backend with no `EMAIL_HOST`, or a backend that delivers no email (console, dummy, file or in-memory), **When** the portal starts, **Then** it refuses, naming the mail server as missing. A backend that sends through a delivery service without a host is accepted.
+9. **Given** a portal that narrows `LANGUAGES` so that `PARLER_LANGUAGES` names a language it no longer has, **When** the portal starts in any environment, **Then** it stops with FairDM's `fairdm.E400` naming both settings and the remedy, rather than with django-parler's own error.
 
 ### US-4 — A developer sees which layer produced a setting — **delivered**
 
@@ -133,6 +135,9 @@ Production-critical checks are Django system checks registered with `deploy=True
 | `fairdm.E001` | A secret key that is empty, insecure or too short |
 | `fairdm.E003`, `fairdm.E004` | Allowed hosts that are empty, or wildcarded |
 | `fairdm.E005` | `DEBUG` on |
+| `fairdm.E800` | `ACCOUNT_EMAIL_VERIFICATION` other than `"mandatory"` |
+| `fairdm.E801` | An email backend that cannot deliver: SMTP with no `EMAIL_HOST`, or Django's console, dummy, file or in-memory backend |
+| `fairdm.E601` | No whole-number count of the proxies in front of the portal in `REST_FRAMEWORK["NUM_PROXIES"]` (FS-020) |
 
 Other features add their own production-critical checks to the same tag: the portal roles (FS-003), the development accounts (FS-024), and backups and file storage (FS-023). Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.
 

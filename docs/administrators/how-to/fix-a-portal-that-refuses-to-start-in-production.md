@@ -54,6 +54,25 @@ DJANGO_ALLOWED_HOSTS=example.com,www.example.com
 
 Set `DJANGO_DEBUG=False`, or remove the variable, and remove any `DEBUG = True` in your settings.
 
+## The message names fairdm.E800, or says email verification must be mandatory
+
+`ACCOUNT_EMAIL_VERIFICATION` is set to `"none"` or `"optional"` in your settings.
+
+Remove the assignment. FairDM's production default is `"mandatory"`, and a production portal accepts no other value. To let people in while the mail server is not ready, fix the mail server instead (fairdm.E801).
+
+## The message names fairdm.E801, or says the portal cannot send email
+
+`EMAIL_HOST` is empty, or `EMAIL_BACKEND` is a backend that delivers no email, such as the console backend.
+
+Set `EMAIL_HOST` to your mail server, with `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `EMAIL_USE_TLS` as the server needs, and remove any `EMAIL_BACKEND` that points at a development backend.
+
+```bash
+EMAIL_HOST=smtp.example.org
+EMAIL_PORT=587
+EMAIL_HOST_USER=portal@example.org
+EMAIL_HOST_PASSWORD=<password>
+```
+
 ## The message names fairdm.E200, or says the cache is not shared
 
 The `default` cache is a per-process backend, or `REDIS_URL` is unset.
@@ -75,6 +94,16 @@ Run `python manage.py migrate`. The command is allowed to run while a role is mi
 A person holds the email address of a development account, and those accounts share a published password.
 
 Delete the accounts the message names. Only a superuser can delete a person. If the portal really is a development portal, set `DJANGO_ENV=development` instead.
+
+## The message names fairdm.E601, or says the number of proxies is not set
+
+The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.
+
+Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md) explains how to count them.
+
+```bash
+NUM_PROXIES=1
+```
 
 ## The message names fairdm.E702, or says no bucket is named
 

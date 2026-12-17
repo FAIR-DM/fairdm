@@ -87,6 +87,8 @@ portal_env() {
         "POSTGRES_USER=$db_user" \
         "POSTGRES_PASSWORD=$db_password" \
         "REDIS_URL=$redis_url" \
+        "EMAIL_HOST=smtp.example.com" \
+        "NUM_PROXIES=0" \
         "S3_BUCKET_NAME=smoke-portal" \
         "S3_ACCESS_KEY_ID=smoke-access-key" \
         "S3_SECRET_ACCESS_KEY=smoke-secret-key"

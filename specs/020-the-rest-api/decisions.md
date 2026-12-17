@@ -359,10 +359,13 @@ key date is a partial date, which a plain date filter cannot compare against, so
 set imports `PartialDateFilter` from the measurement filter set instead of defining a second one.
 *Revisit if:* a third filter set needs it, when it moves to a shared module.
 
-**The proxy warning has the id `fairdm.W601`.** It sits in the API range with a `W` for its
-severity, runs only under `check --deploy`, and is outside the production-critical subset, so it
-cannot stop a portal from starting. Any value in `REST_FRAMEWORK["NUM_PROXIES"]` ends it.
-*Revisit if:* a default number of proxies can be chosen safely, which depends on the deployment.
+**The proxy check has the id `fairdm.E601` and stops a production start.** It sits in the API
+range and is in the production-critical subset, because a portal that ships with the limits open
+gives no sign of it and its operator may never run `check --deploy`. It passes only a whole number
+of zero or more: `None` is Django REST framework's default and reads the whole header, so it fails
+open like an absent key. The count comes from the `NUM_PROXIES` environment variable, with no
+default, since the right number depends on the deployment.
+*Revisit if:* a default number of proxies can be chosen safely.
 
 **ADR:** none — choices local to how this feature is built, nothing outside it inherits them.
 
@@ -1153,7 +1156,7 @@ Checked against the code on this branch. Each item names the material above that
 
 ### Limits, paging and other websites
 
-- **The limits, page sizes and other websites are as D13, D14 and D23 describe**: `AnonBurstThrottle` (30 a minute), `AnonDailyThrottle` (2,000 a day), `UserBurstThrottle` (120 a minute) and `UserDailyThrottle` (20,000 a day), the last two through `SignedInThrottle`; `FairDMPagination` reads `REST_FRAMEWORK["PAGE_SIZE"]` (100) and `FAIRDM_API_MAX_PAGE_SIZE` (1,000) when it answers; `CORS_ALLOW_ALL_ORIGINS` is on, credentials are not allowed, and `CORS_URLS_REGEX` limits it to `/api/`. `fairdm.W601` (D24) is in `fairdm/conf/checks.py`.
+- **The limits, page sizes and other websites are as D13, D14 and D23 describe**: `AnonBurstThrottle` (30 a minute), `AnonDailyThrottle` (2,000 a day), `UserBurstThrottle` (120 a minute) and `UserDailyThrottle` (20,000 a day), the last two through `SignedInThrottle`; `FairDMPagination` reads `REST_FRAMEWORK["PAGE_SIZE"]` (100) and `FAIRDM_API_MAX_PAGE_SIZE` (1,000) when it answers; `CORS_ALLOW_ALL_ORIGINS` is on, credentials are not allowed, and `CORS_URLS_REGEX` limits it to `/api/`. `fairdm.E601` (D24) is in `fairdm/conf/checks.py`.
 
 ### The generated documentation
 
