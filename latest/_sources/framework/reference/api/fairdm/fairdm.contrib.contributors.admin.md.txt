@@ -843,6 +843,22 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 
 ````
 
+````{py:method} formfield_for_manytomany(db_field, request, **kwargs)
+:canonical: fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany
+```
+
+````
+
+````{py:method} save_related(request, form, formsets, change)
+:canonical: fairdm.contrib.contributors.admin.UserAdmin.save_related
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.save_related
+```
+
+````
+
 ````{py:method} has_import_permission(request)
 :canonical: fairdm.contrib.contributors.admin.UserAdmin.has_import_permission
 

@@ -576,6 +576,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany"><code class="docutils literal notranslate"><span class="pre">UserAdmin.formfield_for_manytomany()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.save_related"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_related()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_import_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_import_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_export_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_export_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_actions()</span></code></a></li>
@@ -1195,6 +1197,20 @@ membership grants a role’s rights.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany">
+<span class="sig-name descname"><span class="pre">formfield_for_manytomany</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: formfield_for_manytomany" href="#fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany" title="Link to this definition">¶</a></dt>
+<dd><p>Offer only the portal roles in <code class="docutils literal notranslate"><span class="pre">groups</span></code> to anyone but a superuser.</p>
+<p>A portal’s own groups can hold any permission, so giving one is the
+superuser’s call.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.save_related">
+<span class="sig-name descname"><span class="pre">save_related</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formsets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">change</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save_related" href="#fairdm.contrib.contributors.admin.UserAdmin.save_related" title="Link to this definition">¶</a></dt>
+<dd><p>Put back the groups a non-superuser was not offered, so saving keeps them.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.has_import_permission">
 <span class="sig-name descname"><span class="pre">has_import_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_import_permission" href="#fairdm.contrib.contributors.admin.UserAdmin.has_import_permission" title="Link to this definition">¶</a></dt>
 <dd><p>Require the permission to add people, because an import creates them.</p>
@@ -1668,6 +1684,8 @@ new_owner: The person to become owner.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.formfield_for_manytomany"><code class="docutils literal notranslate"><span class="pre">UserAdmin.formfield_for_manytomany()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.save_related"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_related()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_import_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_import_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_export_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_export_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_actions()</span></code></a></li>

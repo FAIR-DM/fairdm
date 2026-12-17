@@ -319,7 +319,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The role holds no right to change a group, because a person who could edit groups could rewrite what every role, their own included, is allowed to do. A role is assigned on the person’s own page.</p>
+<p>The role holds no right to change a group, because a person who could edit groups could rewrite what every role, their own included, is allowed to do. A role is assigned on the person’s own page. The <strong>Groups</strong> field there offers the four roles and no group the portal made for itself, because such a group can hold any permission. A person’s other groups stay as they are when the page is saved, and only a superuser gives or removes them.</p>
+<p>The role cannot merge people or send invitations, although it can change people. A Portal Administrator who needs to do either is given the Community Manager role as well.</p>
 </section>
 <section id="data-curator">
 <h2>Data Curator<a class="headerlink" aria-label="Link to this heading: Data Curator" href="#data-curator" title="Link to this heading">¶</a></h2>
@@ -397,8 +398,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Edit the profile of any organization, and the profile of a person nobody can sign in as. See <a class="reference internal" href="#who-may-edit-a-profile">Who may edit a profile</a>.</p></li>
 </ul>
 <p>The role cannot delete a person, and it holds nothing over projects, datasets, samples or measurements.</p>
-<p>The Users list offers the action <strong>Merge selected Person into another</strong> to anyone who holds the permission to change people. That is both the Community Manager and the Portal Administrator role.</p>
-<p>Neither role may change the email address of a person somebody can sign in to, or merge such a person away. Both are left to a superuser, because a password reset goes to that address and a merge hands the discarded person’s access to the survivor. See <a class="reference internal" href="people.html#sections"><span class="std std-ref">People</span></a>.</p>
+<p>The Users list offers the actions <strong>Merge selected Person into another</strong> and <strong>Send an invitation to the selected people</strong> to a Community Manager and to a superuser, and to nobody else. Holding the permission to change people is not enough.</p>
+<p>Neither the Community Manager nor the Portal Administrator may change the email address of a person somebody can sign in to, and a Community Manager may not merge such a person away. Both are left to a superuser, because a password reset goes to that address and a merge hands the discarded person’s access to the survivor. See <a class="reference internal" href="people.html#sections"><span class="std std-ref">People</span></a>.</p>
 </section>
 <section id="developer">
 <h2>Developer<a class="headerlink" aria-label="Link to this heading: Developer" href="#developer" title="Link to this heading">¶</a></h2>

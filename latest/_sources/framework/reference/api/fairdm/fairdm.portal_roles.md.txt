@@ -157,6 +157,15 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````
 
+````{py:method} groups()
+:canonical: fairdm.portal_roles.PortalRoles.groups
+:classmethod:
+
+```{autodoc2-docstring} fairdm.portal_roles.PortalRoles.groups
+```
+
+````
+
 ````{py:method} is_held_by(user, role: fairdm.portal_roles.PortalRole) -> bool
 :canonical: fairdm.portal_roles.PortalRoles.is_held_by
 :classmethod:

@@ -103,6 +103,14 @@ Bases: {py:obj}`django.contrib.auth.admin.GroupAdmin`
 
 ````
 
+````{py:method} get_search_results(request, queryset, search_term)
+:canonical: fairdm.contrib.admin.admin.ShippedRoleGroupAdmin.get_search_results
+
+```{autodoc2-docstring} fairdm.contrib.admin.admin.ShippedRoleGroupAdmin.get_search_results
+```
+
+````
+
 ````{py:method} has_delete_permission(request, obj=None)
 :canonical: fairdm.contrib.admin.admin.ShippedRoleGroupAdmin.has_delete_permission
 
