@@ -63,11 +63,16 @@ You need:
    S3_ACCESS_KEY_ID=<access key>
    S3_SECRET_ACCESS_KEY=<secret key>
    S3_ENDPOINT_URL=<the provider's S3 address, left out for AWS>
+   EMAIL_HOST=<mail server>
+   EMAIL_PORT=587
+   EMAIL_HOST_USER=<mail server user>
+   EMAIL_HOST_PASSWORD=<mail server password>
+   DJANGO_DEFAULT_FROM_EMAIL=<the address people receive the portal's email from, noreply@ the site domain when left out>
    ```
 
    [Container images](../../../framework/reference/settings-and-deployment/container-images.md#variables-a-production-portal-needs) lists the variables the production checks require, and [Settings](../../../framework/reference/settings-and-deployment/settings.md#environment-variables) describes each one.
 
-   The portal refuses to start in production without `BACKUP_PUBLIC_KEY` or `S3_BUCKET_NAME`. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line.
+   The portal refuses to start in production without `BACKUP_PUBLIC_KEY`, `S3_BUCKET_NAME` or `EMAIL_HOST`. Sign-up, address confirmation and password reset all send email, so a portal that cannot send it lets nobody in. [How to back up a portal](back-up-a-portal.md#encrypt-the-backups) shows how to create the key pair and write it on one line.
 
 6. Start the portal.
 

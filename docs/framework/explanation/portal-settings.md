@@ -74,6 +74,7 @@ Whenever the settings in force are the production baseline, FairDM runs its [pro
 - The four portal roles present in the database.
 - No development accounts present.
 - A public key to encrypt backups to, and a named S3 bucket wherever files or backups are kept on S3.
+- Email verification set to mandatory, and a mail server the portal can send through. Signing up with the address of a profile nobody has claimed becomes that profile, so the address has to be proven, and sign-up, confirmation and password reset all need email to be sent.
 
 ### The gate is the baseline
 
