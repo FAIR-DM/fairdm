@@ -67,7 +67,7 @@ class Analysis(Plugin, FairDMTemplateView): ...
 | `name` | `str` or `None` | `None` | The plugin's identifier, unique for each record type. It forms the URL name | `None` uses the class name, slugified |
 | `url_path` | `str` or `None` | `""` | The path segment of the plugin's address | `""` uses the name. `None` mounts the plugin at the record's own address with no segment. Any other string is used as given and may hold a route converter, such as `<int:pk>/edit` |
 | `permission` | `str`, list of `str`, or `None` | `None` | The permission or permissions needed to open the page | A permission with its app label, such as `"sample.change_sample"`. With a list, every permission is needed. `None` asks for none |
-| `check` | `bool` or callable | `True` | Decides whether the page opens and the entry appears | A bool, or a function `check(request, obj)` returning a bool. Write it as a plain function, a lambda or a `staticmethod`. A `classmethod` is refused |
+| `check` | `bool` or callable | `True` | Decides, after [`record_is_visible`](#record_is_visible), whether the page opens and the entry appears | A bool, or a function `check(request, obj)` returning a bool. Write it as a plain function, a lambda or a `staticmethod`. A `classmethod` is refused |
 | `extra_views` | list of `Plugin` subclasses | `[]` | Further views that belong to this plugin | Plugin classes with a non-empty `url_path` that declare no `extra_views` of their own |
 | `page_title` | `str` | `""` | The page heading and the last entry of the breadcrumb trail | Any string |
 | `slug_field` | `str` | `"uuid"` | The model field Django's single-object views look the record up by | A field name |
@@ -92,7 +92,7 @@ An inner `Media` class, written as on a Django form, adds stylesheets and script
 | `get_extra_views` | `get_extra_views()` (class method) | A new list copied from `extra_views` |
 | `get_urls` | `get_urls(menu_class=None, model=None)` (class method) | The URL patterns of the plugin and its additional views |
 | `base_object` | Cached property | The core record the plugin hangs from, or `None` when it cannot be resolved. A record that does not exist raises a 404 |
-| `get_base_object` | `get_base_object()` | The record named by the address. Reads through the model's `all_objects` manager when it has one, so a private record is found and the plugin's own `check` or `permission` decides |
+| `get_base_object` | `get_base_object()` | The record named by the address. Reads through the model's `all_objects` manager when it has one, so a private record is found for a reader with a level on it. [`can_open`](#can_open) applies the record's visibility first |
 | `has_permission` | `has_permission()` | The result of [`can_open`](#can_open) for this class, the request and the record |
 | `get_breadcrumbs` | `get_breadcrumbs()` | The trail: the plural name of the record's own type linked to its list page, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and is left out when neither has one. A project, dataset, sample or measurement entry carries the `class` from `record_crumb_class()`, which marks it with its record type's colour |
 | `get_finished_breadcrumbs` | `get_finished_breadcrumbs()` | `get_breadcrumbs()` passed through [`finish_trail`](#finish_trail). This is the trail the page header and the `breadcrumbs` context key both draw |
@@ -207,13 +207,21 @@ holds_level(request, level, obj)
 
 Returns `True` when the viewer holds `level` on a project, dataset, sample or measurement. `level` is `"view"`, `"edit"` or `"manage"`, standing for the `view_<model>`, `change_<model>` and `delete_<model>` permissions. Returns `False` when `obj` is `None` or is not one of those four, and for a visitor who is not signed in. Raises `ValueError` for any other level. The template tag of the same name is in [Template tags](../site-pages-and-appearance/template-tags.md). The levels are described in [Contribution levels and record access](../roles-and-permissions/contribution-levels-and-record-access.md).
 
+### `record_is_visible`
+
+```python
+record_is_visible(request, obj)
+```
+
+Returns whether the request's user may see `obj`, by the rule of the record's own page. A project or dataset is visible when it is public, or to someone who holds `view_project` or `view_dataset` on it. A sample or measurement is visible when its `visible_to(user)` includes it. Any other record, and `None`, passes. Every plugin page applies it before its own `check` and `permission`, and the answer is kept on the request, so a page with many tabs asks once. Import it from `fairdm.plugins`.
+
 ### `can_open`
 
 ```python
 can_open(view_class, request, obj=None)
 ```
 
-Returns `True` when the view's `check` passes and every permission in its `permission` is held. Both the navigation entry and the page itself ask this one function. It reads only the `check` and `permission` of the class it is given. An additional view takes nothing from its plugin.
+Returns `True` when the reader may see the record ([`record_is_visible`](#record_is_visible)), the view's `check` passes and every permission in its `permission` is held. A plugin that refuses because the reader may not see the record answers 404, so the address confirms nothing. Both the navigation entry and the page itself ask this one function. It reads only the `check` and `permission` of the class it is given. An additional view takes nothing from its plugin.
 
 ### `reverse`
 

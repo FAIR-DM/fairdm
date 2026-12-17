@@ -184,8 +184,8 @@ class Plugin(PermissionRequiredMixin, View):
                 )
                 raise ValueError(msg)
 
-        # `all_objects` skips the privacy-first default manager, which would 404 a private record before
-        # `can_open` runs. A plugin on restricted records must declare `check` or `permission`.
+        # `all_objects` skips the privacy-first default manager, so a reader with a
+        # level on a private record reaches it. `can_open` applies visibility first.
         manager = getattr(self.registered_model, "all_objects", self.registered_model)
         return get_object_or_404(manager, **filters)
 
@@ -198,6 +198,24 @@ class Plugin(PermissionRequiredMixin, View):
         if manager is not None:
             return manager.all()
         return super().get_queryset()  # type: ignore[misc]
+
+    def handle_no_permission(self):
+        """Answer 404 to a reader who may not see the record.
+
+        The address then confirms nothing about the record.
+
+        Raises:
+            Http404: The reader may not see the record.
+        """
+        from django.http import Http404
+
+        from .access import record_is_visible
+
+        obj = self.base_object
+        if obj is not None and not record_is_visible(self.request, obj):
+            kind = obj._meta.concrete_model._meta.verbose_name
+            raise Http404(f"No {kind} matches the given query.")
+        return super().handle_no_permission()
 
     def has_permission(self) -> bool:
         """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the navigation entry does."""

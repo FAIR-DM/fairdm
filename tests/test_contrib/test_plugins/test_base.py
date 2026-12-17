@@ -281,8 +281,7 @@ class TestReachingTheRecord:
         )
         assert response.status_code == 404
 
-    def test_a_view_keeps_its_own_object(self, rf, plain_user):
-        sample = RockSampleFactory()
+    def test_a_view_keeps_its_own_object(self, rf, plain_user, sample):
 
         seen = {}
 
@@ -303,7 +302,7 @@ class TestReachingTheRecord:
         assert seen["object"] == sample
         assert seen["base_object"] == sample
 
-    def test_a_stock_update_view_keeps_its_form_class(self, rf, plain_user):
+    def test_a_stock_update_view_keeps_its_form_class(self, rf, plain_user, sample):
         from fairdm.core.sample.models import Sample as SampleModel
 
         class Editor(Plugin, UpdateView):
@@ -313,7 +312,6 @@ class TestReachingTheRecord:
             slug_field = "uuid"
             slug_url_kwarg = "uuid"
 
-        sample = RockSampleFactory()
         request = rf.get("/")
         request.user = plain_user
         response = Editor.as_view(registered_model=SampleModel)(
