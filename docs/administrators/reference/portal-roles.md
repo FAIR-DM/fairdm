@@ -27,7 +27,9 @@ A person can hold more than one role and has everything the roles hold together.
 | Change identity | Edit the portal's name, branding and metadata |
 | View and change authority | Open and edit the governing authority linked from the portal identity page |
 
-The role holds no right to change a group, because a person who could edit groups could rewrite what every role, their own included, is allowed to do. A role is assigned on the person's own page.
+The role holds no right to change a group, because a person who could edit groups could rewrite what every role, their own included, is allowed to do. A role is assigned on the person's own page. The **Groups** field there offers the four roles and no group the portal made for itself, because such a group can hold any permission. A person's other groups stay as they are when the page is saved, and only a superuser gives or removes them.
+
+The role cannot merge people or send invitations, although it can change people. A Portal Administrator who needs to do either is given the Community Manager role as well.
 
 ## Data Curator
 
@@ -66,9 +68,9 @@ The role can also:
 
 The role cannot delete a person, and it holds nothing over projects, datasets, samples or measurements.
 
-The Users list offers the action **Merge selected Person into another** to anyone who holds the permission to change people. That is both the Community Manager and the Portal Administrator role.
+The Users list offers the actions **Merge selected Person into another** and **Send an invitation to the selected people** to a Community Manager and to a superuser, and to nobody else. Holding the permission to change people is not enough.
 
-Neither role may change the email address of a person somebody can sign in to, or merge such a person away. Both are left to a superuser, because a password reset goes to that address and a merge hands the discarded person's access to the survivor. See [People](people.md#sections).
+Neither the Community Manager nor the Portal Administrator may change the email address of a person somebody can sign in to, and a Community Manager may not merge such a person away. Both are left to a superuser, because a password reset goes to that address and a merge hands the discarded person's access to the survivor. See [People](people.md#sections).
 
 ## Developer
 

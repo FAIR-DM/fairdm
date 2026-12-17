@@ -1194,10 +1194,11 @@ class TestPeopleCareRolesCannotChangeTheEmailOfAnAccount:
 
 @pytest.mark.django_db
 class TestPeopleCareRolesCannotMergeAwayAnAccount:
-    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    # The Portal Administrator cannot open the merge page at all
+    # (TestOnlyTheCommunityManagerMergesAndInvites).
     @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
-    def test_the_merge_page_refuses_to_discard_an_account(self, client, role, kind):
-        holder = role_holder(role, "people-care@example.com")
+    def test_the_merge_page_refuses_to_discard_an_account(self, client, kind):
+        holder = role_holder("Community Manager", "people-care@example.com")
         account = account_of_kind(kind)
         client.force_login(holder)
 
@@ -1253,3 +1254,156 @@ class TestPeopleCareRolesCannotMergeAwayAnAccount:
 
         assert response.status_code == 302
         assert not Person.objects.filter(pk=account.pk).exists()
+
+
+@pytest.mark.django_db
+class TestOnlyTheCommunityManagerMergesAndInvites:
+    """Merging and inviting need the Community Manager role, or a superuser."""
+
+    @staticmethod
+    def offered_actions(client, person):
+        client.force_login(person)
+        page = client.get(reverse("admin:contributors_person_changelist"))
+        content = page.content.decode()
+        return {
+            action
+            for action in ("merge_person_action", "send_invitation_action")
+            if action in content
+        }
+
+    def test_a_portal_administrator_is_offered_neither_action(self, client):
+        holder = role_holder("Portal Administrator", "portal-admin@example.com")
+
+        assert self.offered_actions(client, holder) == set()
+
+    def test_a_portal_administrator_is_refused_the_merge_page(self, client):
+        holder = role_holder("Portal Administrator", "portal-admin@example.com")
+        profile = Person.objects.create_unclaimed(first_name="Ana", last_name="Silva")
+        client.force_login(holder)
+
+        response = client.get(
+            reverse("admin:contributors_person_merge", args=[profile.pk])
+        )
+
+        assert response.status_code == 403
+
+    def test_staff_holding_change_person_directly_is_refused_the_merge_page(
+        self, client
+    ):
+        staff = PersonFactory(email="staff@example.com", is_staff=True, is_active=True)
+        _grant(staff, Person, "view_person")
+        _grant(staff, Person, "change_person")
+        profile = Person.objects.create_unclaimed(first_name="Ana", last_name="Silva")
+        client.force_login(staff)
+
+        response = client.get(
+            reverse("admin:contributors_person_merge", args=[profile.pk])
+        )
+
+        assert response.status_code == 403
+
+    def test_a_portal_administrator_who_is_also_community_manager_is_offered_both(
+        self, client
+    ):
+        from django.contrib.auth.models import Group
+
+        holder = role_holder("Portal Administrator", "portal-admin@example.com")
+        holder.groups.add(Group.objects.get(name="Community Manager"))
+
+        assert self.offered_actions(client, holder) == {
+            "merge_person_action",
+            "send_invitation_action",
+        }
+
+
+@pytest.mark.django_db
+class TestPortalAdministratorAssignsOnlyPortalRoles:
+    """A Portal Administrator gives people the four portal roles and no other group."""
+
+    @pytest.fixture
+    def portal_admin(self):
+        return role_holder("Portal Administrator", "portal-admin@example.com")
+
+    @pytest.fixture
+    def portal_made_group(self):
+        from django.contrib.auth.models import Group
+
+        return Group.objects.create(name="Can change permissions")
+
+    def test_the_groups_offered_are_the_four_roles(
+        self, portal_admin, portal_made_group
+    ):
+        from fairdm.portal_roles import PortalRoles
+
+        request = RequestFactory().get("/")
+        request.user = portal_admin
+        form_class = admin.site._registry[Person].get_form(request, portal_admin)
+
+        offered = set(
+            form_class.base_fields["groups"].queryset.values_list("name", flat=True)
+        )
+
+        assert offered == set(PortalRoles.shipped_names())
+
+    def test_posting_another_group_is_refused(
+        self, client, portal_admin, portal_made_group
+    ):
+        person = PersonFactory(email="someone@example.com", is_active=True)
+        url = reverse("admin:contributors_person_change", args=[person.pk])
+        client.force_login(portal_admin)
+        data = unchanged_change_form_data(client.get(url))
+        data["groups"] = [portal_made_group.pk]
+
+        client.post(url, data)
+
+        assert portal_made_group not in person.groups.all()
+
+    def test_saving_a_person_keeps_groups_outside_the_roles(
+        self, client, portal_admin, portal_made_group
+    ):
+        from django.contrib.auth.models import Group
+
+        person = PersonFactory(email="someone@example.com", is_active=True)
+        person.groups.add(portal_made_group)
+        curator = Group.objects.get(name="Data Curator")
+        url = reverse("admin:contributors_person_change", args=[person.pk])
+        client.force_login(portal_admin)
+        data = unchanged_change_form_data(client.get(url))
+        # The selector shows only the groups it offers, so only those are sent back.
+        data["groups"] = [curator.pk]
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        assert set(person.groups.all()) == {portal_made_group, curator}
+
+    def test_the_group_search_offers_only_the_roles(
+        self, client, portal_admin, portal_made_group
+    ):
+        from fairdm.portal_roles import PortalRoles
+
+        client.force_login(portal_admin)
+
+        response = client.get(
+            reverse("admin:autocomplete"),
+            {
+                "app_label": "contributors",
+                "model_name": "person",
+                "field_name": "groups",
+                "term": "",
+            },
+        )
+
+        names = {item["text"] for item in response.json()["results"]}
+        assert names == set(PortalRoles.shipped_names())
+
+    def test_a_superuser_is_offered_every_group(self, superuser, portal_made_group):
+        from django.contrib.auth.models import Group
+
+        request = RequestFactory().get("/")
+        request.user = superuser
+        form_class = admin.site._registry[Person].get_form(request, superuser)
+
+        assert set(form_class.base_fields["groups"].queryset) == set(
+            Group.objects.all()
+        )

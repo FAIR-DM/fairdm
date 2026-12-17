@@ -43,6 +43,16 @@ class ShippedRoleGroupAdmin(DjangoGroupAdmin):
 
     form = ShippedRoleGroupForm
 
+    def get_search_results(self, request, queryset, search_term):
+        """Offer only the portal roles when a non-superuser picks a person's groups."""
+        if (
+            not request.user.is_superuser
+            and request.GET.get("model_name") == "person"
+            and request.GET.get("field_name") == "groups"
+        ):
+            queryset = queryset.filter(name__in=PortalRoles.shipped_names())
+        return super().get_search_results(request, queryset, search_term)
+
     def has_delete_permission(self, request, obj=None):
         """Withhold delete permission for a shipped role."""
         if obj is not None and obj.name in PortalRoles.shipped_names():

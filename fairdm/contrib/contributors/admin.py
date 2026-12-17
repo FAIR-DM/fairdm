@@ -15,6 +15,7 @@ from import_export.admin import ImportExportModelAdmin
 
 from fairdm.contrib.autocomplete.fields import PersonChoiceField
 from fairdm.core.vocabularies import ROR
+from fairdm.portal_roles import PortalRoles
 
 from .models import (
     Affiliation,
@@ -384,15 +385,41 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
     def _may_manage_persons(self, request):
         """Check whether the user may invite or merge profiles.
 
-        That needs ``contributors.change_person``.
+        Both belong to the Community Manager role. ``contributors.change_person``
+        is not enough: the Portal Administrator holds it to give people roles. A
+        superuser holds everything.
 
         Args:
             request: The current request.
 
         Returns:
-            True when the user holds the permission.
+            True for a superuser or an active holder of the Community Manager role.
         """
-        return request.user.has_perm("contributors.change_person")
+        user = request.user
+        return (user.is_active and user.is_superuser) or PortalRoles.is_held_by(
+            user, PortalRoles.COMMUNITY_MANAGER
+        )
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        """Offer only the portal roles in ``groups`` to anyone but a superuser.
+
+        A portal's own groups can hold any permission, so giving one is the
+        superuser's call.
+        """
+        if db_field.name == "groups" and not request.user.is_superuser:
+            kwargs["queryset"] = PortalRoles.groups()
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
+
+    def save_related(self, request, form, formsets, change):
+        """Put back the groups a non-superuser was not offered, so saving keeps them."""
+        kept = []
+        if change and "groups" in form.fields and not request.user.is_superuser:
+            kept = list(
+                form.instance.groups.exclude(name__in=PortalRoles.shipped_names())
+            )
+        super().save_related(request, form, formsets, change)
+        if kept:
+            form.instance.groups.add(*kept)
 
     def has_import_permission(self, request):
         """Require the permission to add people, because an import creates them."""
