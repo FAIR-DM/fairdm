@@ -262,7 +262,9 @@ NON_DELIVERING_EMAIL_BACKENDS = frozenset(
 SMTP_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
 
-@register(DeployTags.email, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(
+    DeployTags.email, DeployTags.deploy, DeployTags.production_critical, deploy=True
+)
 def check_email_backend_configured(app_configs, **kwargs):
     """Report fairdm.E801 when the email backend cannot deliver mail.
 
