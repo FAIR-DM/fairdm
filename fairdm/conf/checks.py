@@ -20,6 +20,7 @@ class DeployTags(Tags):
     """Custom tags for deployment-related checks."""
 
     deploy = "deploy"
+    email = "email"
     #: The subset `FairDMConfig.ready()` aggregates in production. It excludes the Celery
     #: checks, since a portal may run without a worker.
     production_critical = "production_critical"
@@ -225,6 +226,70 @@ def check_debug_false(app_configs, **kwargs):
         )
 
     return errors
+
+
+@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+def check_email_verification_mandatory(app_configs, **kwargs):
+    """Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not "mandatory".
+
+    A sign-up with the address of a profile nobody has claimed becomes that
+    profile, and only a confirmed address proves the person owns it.
+    """
+    value = getattr(settings, "ACCOUNT_EMAIL_VERIFICATION", None)
+    if value == "mandatory":
+        return []
+    return [
+        Error(
+            f"ACCOUNT_EMAIL_VERIFICATION is {value!r} - "
+            "production requires 'mandatory'.",
+            hint=(
+                "Remove the assignment from your settings, or set it to 'mandatory'. "
+                "Other values are for development only."
+            ),
+            id="fairdm.E800",
+        )
+    ]
+
+
+#: Django's email backends that never deliver a message to anyone.
+NON_DELIVERING_EMAIL_BACKENDS = frozenset(
+    {
+        "django.core.mail.backends.console.EmailBackend",
+        "django.core.mail.backends.dummy.EmailBackend",
+        "django.core.mail.backends.filebased.EmailBackend",
+        "django.core.mail.backends.locmem.EmailBackend",
+    }
+)
+SMTP_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+
+@register(
+    DeployTags.email, DeployTags.deploy, DeployTags.production_critical, deploy=True
+)
+def check_email_backend_configured(app_configs, **kwargs):
+    """Report fairdm.E801 when the email backend cannot deliver mail.
+
+    Sign-up, address confirmation, password reset and invitations all send
+    email, so a portal that cannot send any lets nobody in.
+    """
+    backend = getattr(settings, "EMAIL_BACKEND", "") or ""
+    if backend in NON_DELIVERING_EMAIL_BACKENDS:
+        reason = f"EMAIL_BACKEND is {backend!r}, which delivers no email."
+    elif backend == SMTP_EMAIL_BACKEND and not getattr(settings, "EMAIL_HOST", ""):
+        reason = "EMAIL_HOST is not set, so the portal cannot send email."
+    else:
+        return []
+    return [
+        Error(
+            reason,
+            hint=(
+                "Set EMAIL_HOST, and EMAIL_PORT, EMAIL_HOST_USER and "
+                "EMAIL_HOST_PASSWORD as your mail server needs, or set "
+                "EMAIL_BACKEND to a backend that delivers mail."
+            ),
+            id="fairdm.E801",
+        )
+    ]
 
 
 @register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)

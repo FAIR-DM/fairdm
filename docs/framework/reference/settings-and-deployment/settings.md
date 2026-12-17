@@ -860,13 +860,13 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `str`
 - **Default**: Production: `"django.core.mail.backends.smtp.EmailBackend"`, from the variable of that name. Development: `"django.core.mail.backends.console.EmailBackend"`, which prints email to the console.
 - **What it does**: The class that sends email.
-- **Accepts**: The dotted path of an email backend.
+- **Accepts**: The dotted path of an email backend. A production portal refuses to start on the console, dummy, file or in-memory backend (`fairdm.E801`).
 
 ### `EMAIL_HOST`
 
 - **Type**: `str`
 - **Default**: `""`, from the variable of that name
-- **What it does**: The SMTP server. A portal sends no email in production until this is set.
+- **What it does**: The SMTP server. A production portal using the SMTP backend refuses to start until this is set (`fairdm.E801`).
 - **Accepts**: A host name.
 
 ### `EMAIL_HOST_PASSWORD`
@@ -960,7 +960,7 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `str`
 - **Default**: Production: `"mandatory"`. Development: `"none"`.
 - **What it does**: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is `"mandatory"`. A person who signs up with an address no profile holds is claimed from the start under every value. A sign-up with the address of an unclaimed profile takes that profile over, and it is claimed when the address is confirmed.
-- **Accepts**: `"mandatory"`, `"optional"` or `"none"`. Only `"mandatory"` claims profiles by email.
+- **Accepts**: In production, `"mandatory"` only: any other value stops the portal at start-up (`fairdm.E800`). In development, `"optional"` and `"none"` are accepted too, and only `"mandatory"` claims profiles by email.
 
 ### `ACCOUNT_FORMS`
 

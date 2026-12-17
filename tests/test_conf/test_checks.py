@@ -551,6 +551,9 @@ class TestCheckCommandIntegration:
         CELERY_BROKER_URL="redis://localhost:6379/0",
         CELERY_TASK_ALWAYS_EAGER=False,
         BACKUP_PUBLIC_KEY=BACKUP_PUBLIC_KEY,
+        ACCOUNT_EMAIL_VERIFICATION="mandatory",
+        EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        EMAIL_HOST="smtp.example.com",
     )
     def test_check_deploy_passes_with_valid_config(self, monkeypatch, no_running_loop):
         # The test run sets DJANGO_ALLOW_ASYNC_UNSAFE for the browser tests, and
@@ -879,7 +882,81 @@ class TestApiProxyCountCheck:
         assert "fairdm.W601" in [message.id for message in found]
 
 
+class TestEmailVerificationCheck:
+    @pytest.mark.parametrize("value", ["none", "optional"])
+    def test_verification_other_than_mandatory_is_an_error(self, value):
+        from fairdm.conf.checks import check_email_verification_mandatory
+
+        with override_settings(ACCOUNT_EMAIL_VERIFICATION=value):
+            found = check_email_verification_mandatory(app_configs=None)
+
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E800")]
+        assert repr(value) in found[0].msg
+
+    def test_mandatory_verification_passes(self):
+        from fairdm.conf.checks import check_email_verification_mandatory
+
+        with override_settings(ACCOUNT_EMAIL_VERIFICATION="mandatory"):
+            assert check_email_verification_mandatory(app_configs=None) == []
+
+
+class TestEmailBackendCheck:
+    SMTP = "django.core.mail.backends.smtp.EmailBackend"
+
+    def test_smtp_without_a_host_is_an_error(self):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(EMAIL_BACKEND=self.SMTP, EMAIL_HOST=""):
+            found = check_email_backend_configured(app_configs=None)
+
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E801")]
+        assert "EMAIL_HOST" in found[0].msg
+
+    @pytest.mark.parametrize("kind", ["console", "dummy", "filebased", "locmem"])
+    def test_a_backend_that_delivers_nothing_is_an_error(self, kind):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        backend = f"django.core.mail.backends.{kind}.EmailBackend"
+        with override_settings(EMAIL_BACKEND=backend, EMAIL_HOST="smtp.example.com"):
+            found = check_email_backend_configured(app_configs=None)
+
+        assert [item.id for item in found] == ["fairdm.E801"]
+        assert backend in found[0].msg
+
+    def test_smtp_with_a_host_passes(self):
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(EMAIL_BACKEND=self.SMTP, EMAIL_HOST="smtp.example.com"):
+            assert check_email_backend_configured(app_configs=None) == []
+
+    def test_a_third_party_backend_passes_without_a_host(self):
+        # Delivery services such as django-anymail send through an API, not SMTP.
+        from fairdm.conf.checks import check_email_backend_configured
+
+        with override_settings(
+            EMAIL_BACKEND="anymail.backends.mailgun.EmailBackend", EMAIL_HOST=""
+        ):
+            assert check_email_backend_configured(app_configs=None) == []
+
+
 class TestProductionGate:
+    @override_settings(
+        DJANGO_ENV="production",
+        ACCOUNT_EMAIL_VERIFICATION="none",
+        EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        EMAIL_HOST="",
+    )
+    def test_unverified_sign_up_and_no_mail_server_stop_a_production_boot(self, db):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import DeployTags
+
+        gate = registry.run_checks(
+            tags=[DeployTags.production_critical], include_deployment_checks=True
+        )
+
+        assert {"fairdm.E800", "fairdm.E801"} <= {message.id for message in gate}
+
     @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY="not a key")
     def test_each_of_these_stops_a_production_boot(self, db):
         # A missing role, a development account and a backup key that cannot encrypt.

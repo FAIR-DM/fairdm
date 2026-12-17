@@ -28,7 +28,7 @@ The email address entered during an ORCID sign-up claims nothing, because only t
 
 ### Confirming an email address
 
-The portal claims an unclaimed profile when the email address the profile holds is confirmed, and only while email verification is mandatory, which is the default. If verification is set to any other value, nothing is claimed, because an unconfirmed address proves nothing about who owns it.
+The portal claims an unclaimed profile when the email address the profile holds is confirmed, and only while email verification is mandatory, which a production portal requires. On a development portal, where verification can be turned off, nothing is claimed, because an unconfirmed address proves nothing about who owns it.
 
 Signing up with that address reaches this route. The sign-up becomes the profile instead of creating a second account, and the portal emails a code to the address. The profile stays unclaimed, and its password is the one chosen at sign-up, but nobody can sign in to it until the code is entered. Entering the code confirms the address and claims the profile, and the claim is written to the audit log. Until the code is entered the sign-up changes nothing a visitor to the profile sees: the names stored on the profile stay as they are, and a name the profile lacks is filled from the form. The person corrects their name at the name step after entering the code. Someone who does not hold the address never receives the code, so the sign-up gives them nothing. The email an ORCID sign-up asks for never takes a profile over: the address is treated as taken.
 

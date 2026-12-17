@@ -54,6 +54,25 @@ DJANGO_ALLOWED_HOSTS=example.com,www.example.com
 
 Set `DJANGO_DEBUG=False`, or remove the variable, and remove any `DEBUG = True` in your settings.
 
+## The message names fairdm.E800, or says email verification must be mandatory
+
+`ACCOUNT_EMAIL_VERIFICATION` is set to `"none"` or `"optional"` in your settings.
+
+Remove the assignment. FairDM's production default is `"mandatory"`, and a production portal accepts no other value. To let people in while the mail server is not ready, fix the mail server instead (fairdm.E801).
+
+## The message names fairdm.E801, or says the portal cannot send email
+
+`EMAIL_HOST` is empty, or `EMAIL_BACKEND` is a backend that delivers no email, such as the console backend.
+
+Set `EMAIL_HOST` to your mail server, with `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `EMAIL_USE_TLS` as the server needs, and remove any `EMAIL_BACKEND` that points at a development backend.
+
+```bash
+EMAIL_HOST=smtp.example.org
+EMAIL_PORT=587
+EMAIL_HOST_USER=portal@example.org
+EMAIL_HOST_PASSWORD=<password>
+```
+
 ## The message names fairdm.E200, or says the cache is not shared
 
 The `default` cache is a per-process backend, or `REDIS_URL` is unset.

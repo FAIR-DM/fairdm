@@ -457,6 +457,7 @@ class TestBundledPortalBoots:
             "REDIS_URL": "redis://localhost:6379/0",
             "BACKUP_PUBLIC_KEY": BACKUP_PUBLIC_KEY,
             "S3_BUCKET_NAME": "portal-files",
+            "EMAIL_HOST": "smtp.example.com",
         }
         result = subprocess.run(
             [sys.executable, "-c", "import django; django.setup()"],

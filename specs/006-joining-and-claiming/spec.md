@@ -10,13 +10,13 @@ People are credited on a portal's records before most of them have an account, s
 
 Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
-The developer turns self-service sign-up on or off with the `allow_signup` switch, closes it to everyone but invited people with `FAIRDM_INVITATION_ONLY_SIGNUP`, and keeps `ACCOUNT_EMAIL_VERIFICATION = "mandatory"`, which every way of claiming a profile by email relies on.
+The developer turns self-service sign-up on or off with the `allow_signup` switch, closes it to everyone but invited people with `FAIRDM_INVITATION_ONLY_SIGNUP`. Every way of claiming a profile by email relies on `ACCOUNT_EMAIL_VERIFICATION = "mandatory"`, so a production portal refuses to start with any other value or with no mail server to send the codes through (FS-001 US-3). Only a development portal runs with verification off.
 
 **Acceptance scenarios**
 
 1. **Given** the `allow_signup` switch is off, **When** anyone opens the sign-up page or signs in with ORCID for the first time, **Then** sign-up is closed.
 2. **Given** the switch is on and `FAIRDM_INVITATION_ONLY_SIGNUP = True`, **When** a visitor opens the sign-up page, **Then** sign-up is closed, **and** a visitor who comes from an invitation's "This is me" can still sign up.
-3. **Given** `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** an address an unclaimed profile holds is confirmed, **Then** nothing is claimed, no error is shown and sign-up goes on as normal.
+3. **Given** a development portal whose `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** an address an unclaimed profile holds is confirmed, **Then** nothing is claimed, no error is shown and sign-up goes on as normal.
 4. **Given** a portal's own code holding a signed claim token, **When** it calls `claim_via_token` for a signed-in person, **Then** the profile the token names is joined to that person, and a token that is tampered with, older than `CLAIM_TOKEN_MAX_AGE` or for a claimed profile is refused with `ClaimingError`.
 
 ### US-2 — A user joins a portal — **delivered**
@@ -246,7 +246,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 - **A sign-up with a credited address becomes that profile**, rather than a second account later merged. The profile stays unclaimed, and unchanged to visitors, until the code proves the address.
-- **Email claiming needs mandatory verification**, or anyone who knows a credited address could take over a researcher's record. When it is not mandatory, the guard is silent.
+- **Email claiming needs mandatory verification**, or anyone who knows a credited address could take over a researcher's record. Production refuses to start without it and without a mail server, because an operator whose mail does not work is otherwise pushed to turn verification off. In development, where it can be off, the guard is silent.
 - **Names suggest, never claim.** A name match is a suggestion for a person to decide, because names are not unique identifiers.
 - **The invitation replaced the one-time claim link.** The portal emails the person itself, the page shows only what anyone can see, and the answer is recorded.
 - **A signed-in person linking ORCID never claims another profile.** The unclaimed holder of the iD is left for "Is this you?".
