@@ -17,7 +17,9 @@ def make_measurement(*, public=True):
 
 @pytest.mark.django_db
 class TestFormerAddressRedirect:
-    def test_the_former_address_redirects_to_the_measurements_own_address(self, client):
+    def test_the_former_address_redirects_to_the_measurements_own_address(
+        self, client
+    ):
         xrf = make_measurement()
 
         response = client.get(f"/measurement/{xrf.uuid}/?from=citation")
