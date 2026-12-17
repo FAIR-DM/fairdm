@@ -343,10 +343,15 @@ S3_BUCKET_NAME=&lt;bucket name&gt;
 S3_ACCESS_KEY_ID=&lt;access key&gt;
 S3_SECRET_ACCESS_KEY=&lt;secret key&gt;
 S3_ENDPOINT_URL=&lt;the provider's S3 address, left out for AWS&gt;
+EMAIL_HOST=&lt;mail server&gt;
+EMAIL_PORT=587
+EMAIL_HOST_USER=&lt;mail server user&gt;
+EMAIL_HOST_PASSWORD=&lt;mail server password&gt;
+DJANGO_DEFAULT_FROM_EMAIL=&lt;the address people receive the portal's email from, noreply@ the site domain when left out&gt;
 </pre></div>
 </div>
 <p><a class="reference internal" href="../../../framework/reference/settings-and-deployment/container-images.html#variables-a-production-portal-needs"><span class="std std-ref">Container images</span></a> lists the variables the production checks require, and <a class="reference internal" href="../../../framework/reference/settings-and-deployment/settings.html#environment-variables"><span class="std std-ref">Settings</span></a> describes each one.</p>
-<p>The portal refuses to start in production without <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> or <code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code>. <a class="reference internal" href="back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">How to back up a portal</span></a> shows how to create the key pair and write it on one line.</p>
+<p>The portal refuses to start in production without <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>. Sign-up, address confirmation and password reset all send email, so a portal that cannot send it lets nobody in. <a class="reference internal" href="back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">How to back up a portal</span></a> shows how to create the key pair and write it on one line.</p>
 </li>
 <li><p>Start the portal.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--publish<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal

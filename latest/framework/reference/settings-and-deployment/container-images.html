@@ -699,6 +699,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Yes</p></td>
 <td><p>The public key backups are encrypted to</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="settings.html#email-host"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code></span></a></p></td>
+<td><p>Yes, unless <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> sends without one</p></td>
+<td><p>The mail server. <a class="reference internal" href="settings.html#email-port"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code></span></a> defaults to <code class="docutils literal notranslate"><span class="pre">587</span></code> and <a class="reference internal" href="settings.html#email-use-tls"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code></span></a> to <code class="docutils literal notranslate"><span class="pre">True</span></code>; set <a class="reference internal" href="settings.html#email-host-user"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code></span></a> and <a class="reference internal" href="settings.html#email-host-password"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code></span></a> as the server needs</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="settings.html#django-default-from-email"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_DEFAULT_FROM_EMAIL</span></code></span></a></p></td>
+<td><p>No</p></td>
+<td><p>The sender address of the portal’s email; <code class="docutils literal notranslate"><span class="pre">noreply&#64;</span></code> the site domain when unset</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="settings.html#s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code></span></a></p></td>
 <td><p>Yes</p></td>
 <td><p>The bucket that holds uploaded files and backups</p></td>

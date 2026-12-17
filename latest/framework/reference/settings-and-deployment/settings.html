@@ -1888,7 +1888,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">&quot;django.core.mail.backends.smtp.EmailBackend&quot;</span></code>, from the variable of that name. Development: <code class="docutils literal notranslate"><span class="pre">&quot;django.core.mail.backends.console.EmailBackend&quot;</span></code>, which prints email to the console.</p></li>
 <li><p><strong>What it does</strong>: The class that sends email.</p></li>
-<li><p><strong>Accepts</strong>: The dotted path of an email backend.</p></li>
+<li><p><strong>Accepts</strong>: The dotted path of an email backend. A production portal refuses to start on the console, dummy, file or in-memory backend (<code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code>).</p></li>
 </ul>
 </section>
 <section id="email-host">
@@ -1896,7 +1896,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, from the variable of that name</p></li>
-<li><p><strong>What it does</strong>: The SMTP server. A portal sends no email in production until this is set.</p></li>
+<li><p><strong>What it does</strong>: The SMTP server. A production portal using the SMTP backend refuses to start until this is set (<code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code>).</p></li>
 <li><p><strong>Accepts</strong>: A host name.</p></li>
 </ul>
 </section>
@@ -2017,7 +2017,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. Development: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Whether a person must confirm their email address before signing in. FairDM claims an unclaimed profile when its email is confirmed, and only while this is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A person who signs up with an address no profile holds is claimed from the start under every value. A sign-up with the address of an unclaimed profile takes that profile over, and it is claimed when the address is confirmed.</p></li>
-<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;optional&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>. Only <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code> claims profiles by email.</p></li>
+<li><p><strong>Accepts</strong>: In production, <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code> only: any other value stops the portal at start-up (<code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code>). In development, <code class="docutils literal notranslate"><span class="pre">&quot;optional&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> are accepted too, and only <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code> claims profiles by email.</p></li>
 </ul>
 </section>
 <section id="account-forms">

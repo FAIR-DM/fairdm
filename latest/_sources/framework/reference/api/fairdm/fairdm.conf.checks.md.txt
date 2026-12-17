@@ -59,6 +59,14 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.check_debug_false
     :summary:
     ```
+* - {py:obj}`check_email_verification_mandatory <fairdm.conf.checks.check_email_verification_mandatory>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_email_verification_mandatory
+    :summary:
+    ```
+* - {py:obj}`check_email_backend_configured <fairdm.conf.checks.check_email_backend_configured>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_email_backend_configured
+    :summary:
+    ```
 * - {py:obj}`check_backup_key_present <fairdm.conf.checks.check_backup_key_present>`
   - ```{autodoc2-docstring} fairdm.conf.checks.check_backup_key_present
     :summary:
@@ -147,6 +155,14 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH
     :summary:
     ```
+* - {py:obj}`NON_DELIVERING_EMAIL_BACKENDS <fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS
+    :summary:
+    ```
+* - {py:obj}`SMTP_EMAIL_BACKEND <fairdm.conf.checks.SMTP_EMAIL_BACKEND>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.SMTP_EMAIL_BACKEND
+    :summary:
+    ```
 * - {py:obj}`FILE_STORAGE_ALIASES <fairdm.conf.checks.FILE_STORAGE_ALIASES>`
   - ```{autodoc2-docstring} fairdm.conf.checks.FILE_STORAGE_ALIASES
     :summary:
@@ -199,6 +215,16 @@ Bases: {py:obj}`django.core.checks.Tags`
    'deploy'
 
 ```{autodoc2-docstring} fairdm.conf.checks.DeployTags.deploy
+```
+
+````
+
+````{py:attribute} email
+:canonical: fairdm.conf.checks.DeployTags.email
+:value: >
+   'email'
+
+```{autodoc2-docstring} fairdm.conf.checks.DeployTags.email
 ```
 
 ````
@@ -318,6 +344,40 @@ Bases: {py:obj}`django.core.checks.Tags`
 :canonical: fairdm.conf.checks.check_debug_false
 
 ```{autodoc2-docstring} fairdm.conf.checks.check_debug_false
+```
+````
+
+````{py:function} check_email_verification_mandatory(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_email_verification_mandatory
+
+```{autodoc2-docstring} fairdm.conf.checks.check_email_verification_mandatory
+```
+````
+
+````{py:data} NON_DELIVERING_EMAIL_BACKENDS
+:canonical: fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS
+```
+
+````
+
+````{py:data} SMTP_EMAIL_BACKEND
+:canonical: fairdm.conf.checks.SMTP_EMAIL_BACKEND
+:value: >
+   'django.core.mail.backends.smtp.EmailBackend'
+
+```{autodoc2-docstring} fairdm.conf.checks.SMTP_EMAIL_BACKEND
+```
+
+````
+
+````{py:function} check_email_backend_configured(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_email_backend_configured
+
+```{autodoc2-docstring} fairdm.conf.checks.check_email_backend_configured
 ```
 ````
 

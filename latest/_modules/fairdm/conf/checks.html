@@ -565,6 +565,7 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Custom tags for deployment-related checks."""</span>
 
     <span class="n">deploy</span> <span class="o">=</span> <span class="s2">"deploy"</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="s2">"email"</span>
     <span class="c1">#: The subset `FairDMConfig.ready()` aggregates in production. It excludes the Celery</span>
     <span class="c1">#: checks, since a portal may run without a worker.</span>
     <span class="n">production_critical</span> <span class="o">=</span> <span class="s2">"production_critical"</span></div>
@@ -794,6 +795,76 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">errors</span></div>
+
+
+
+<div class="viewcode-block" id="check_email_verification_mandatory">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_email_verification_mandatory">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_email_verification_mandatory</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not "mandatory".</span>
+
+<span class="sd">    A sign-up with the address of a profile nobody has claimed becomes that</span>
+<span class="sd">    profile, and only a confirmed address proves the person owns it.</span>
+<span class="sd">    """</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"ACCOUNT_EMAIL_VERIFICATION"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="s2">"mandatory"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">Error</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"ACCOUNT_EMAIL_VERIFICATION is </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> - "</span>
+            <span class="s2">"production requires 'mandatory'."</span><span class="p">,</span>
+            <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">"Remove the assignment from your settings, or set it to 'mandatory'. "</span>
+                <span class="s2">"Other values are for development only."</span>
+            <span class="p">),</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E800"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span></div>
+
+
+
+<span class="c1">#: Django's email backends that never deliver a message to anyone.</span>
+<span class="n">NON_DELIVERING_EMAIL_BACKENDS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"django.core.mail.backends.console.EmailBackend"</span><span class="p">,</span>
+        <span class="s2">"django.core.mail.backends.dummy.EmailBackend"</span><span class="p">,</span>
+        <span class="s2">"django.core.mail.backends.filebased.EmailBackend"</span><span class="p">,</span>
+        <span class="s2">"django.core.mail.backends.locmem.EmailBackend"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">SMTP_EMAIL_BACKEND</span> <span class="o">=</span> <span class="s2">"django.core.mail.backends.smtp.EmailBackend"</span>
+
+
+<div class="viewcode-block" id="check_email_backend_configured">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_email_backend_configured">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span>
+    <span class="n">DeployTags</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_email_backend_configured</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E801 when the email backend cannot deliver mail.</span>
+
+<span class="sd">    Sign-up, address confirmation, password reset and invitations all send</span>
+<span class="sd">    email, so a portal that cannot send any lets nobody in.</span>
+<span class="sd">    """</span>
+    <span class="n">backend</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"EMAIL_BACKEND"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">backend</span> <span class="ow">in</span> <span class="n">NON_DELIVERING_EMAIL_BACKENDS</span><span class="p">:</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"EMAIL_BACKEND is </span><span class="si">{</span><span class="n">backend</span><span class="si">!r}</span><span class="s2">, which delivers no email."</span>
+    <span class="k">elif</span> <span class="n">backend</span> <span class="o">==</span> <span class="n">SMTP_EMAIL_BACKEND</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"EMAIL_HOST"</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="s2">"EMAIL_HOST is not set, so the portal cannot send email."</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">Error</span><span class="p">(</span>
+            <span class="n">reason</span><span class="p">,</span>
+            <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">"Set EMAIL_HOST, and EMAIL_PORT, EMAIL_HOST_USER and "</span>
+                <span class="s2">"EMAIL_HOST_PASSWORD as your mail server needs, or set "</span>
+                <span class="s2">"EMAIL_BACKEND to a backend that delivers mail."</span>
+            <span class="p">),</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E801"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span></div>
 
 
 

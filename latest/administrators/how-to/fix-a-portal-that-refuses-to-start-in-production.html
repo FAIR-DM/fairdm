@@ -248,6 +248,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e100-e101-or-e102-or-says-the-database-has-no-name">The message names fairdm.E100, E101 or E102, or says the database has no name</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e003-or-fairdm-e004-or-says-the-allowed-hosts-list-is-empty-or-has-a-wildcard">The message names fairdm.E003 or fairdm.E004, or says the allowed hosts list is empty or has a wildcard</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e005-or-says-debug-is-on">The message names fairdm.E005, or says debug is on</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e800-or-says-email-verification-must-be-mandatory">The message names fairdm.E800, or says email verification must be mandatory</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e801-or-says-the-portal-cannot-send-email">The message names fairdm.E801, or says the portal cannot send email</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>
@@ -302,6 +304,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The message names fairdm.E005, or says debug is on<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E005, or says debug is on" href="#the-message-names-fairdm-e005-or-says-debug-is-on" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
 <p>Set <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG=False</span></code>, or remove the variable, and remove any <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> in your settings.</p>
+</section>
+<section id="the-message-names-fairdm-e800-or-says-email-verification-must-be-mandatory">
+<h2>The message names fairdm.E800, or says email verification must be mandatory<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E800, or says email verification must be mandatory" href="#the-message-names-fairdm-e800-or-says-email-verification-must-be-mandatory" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is set to <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;optional&quot;</span></code> in your settings.</p>
+<p>Remove the assignment. FairDM’s production default is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>, and a production portal accepts no other value. To let people in while the mail server is not ready, fix the mail server instead (fairdm.E801).</p>
+</section>
+<section id="the-message-names-fairdm-e801-or-says-the-portal-cannot-send-email">
+<h2>The message names fairdm.E801, or says the portal cannot send email<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E801, or says the portal cannot send email" href="#the-message-names-fairdm-e801-or-says-the-portal-cannot-send-email" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> is empty, or <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> is a backend that delivers no email, such as the console backend.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> to your mail server, with <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> as the server needs, and remove any <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> that points at a development backend.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">EMAIL_HOST</span><span class="o">=</span>smtp.example.org
+<span class="nv">EMAIL_PORT</span><span class="o">=</span><span class="m">587</span>
+<span class="nv">EMAIL_HOST_USER</span><span class="o">=</span>portal@example.org
+<span class="nv">EMAIL_HOST_PASSWORD</span><span class="o">=</span>&lt;password&gt;
+</pre></div>
+</div>
 </section>
 <section id="the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">
 <h2>The message names fairdm.E200, or says the cache is not shared<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E200, or says the cache is not shared" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared" title="Link to this heading">¶</a></h2>
@@ -374,6 +392,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e100-e101-or-e102-or-says-the-database-has-no-name">The message names fairdm.E100, E101 or E102, or says the database has no name</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e003-or-fairdm-e004-or-says-the-allowed-hosts-list-is-empty-or-has-a-wildcard">The message names fairdm.E003 or fairdm.E004, or says the allowed hosts list is empty or has a wildcard</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e005-or-says-debug-is-on">The message names fairdm.E005, or says debug is on</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e800-or-says-email-verification-must-be-mandatory">The message names fairdm.E800, or says email verification must be mandatory</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e801-or-says-the-portal-cannot-send-email">The message names fairdm.E801, or says the portal cannot send email</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e200-or-says-the-cache-is-not-shared">The message names fairdm.E200, or says the cache is not shared</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e500-or-says-a-role-is-missing-from-the-database">The message names fairdm.E500, or says a role is missing from the database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-message-names-fairdm-e501-or-says-development-accounts-are-present">The message names fairdm.E501, or says development accounts are present</a></li>

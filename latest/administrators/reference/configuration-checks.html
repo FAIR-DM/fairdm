@@ -264,6 +264,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e800-email-verification-is-not-mandatory">fairdm.E800: email verification is not mandatory</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e801-the-portal-cannot-send-email">fairdm.E801: the portal cannot send email</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
 </ul>
 </nav>
@@ -300,10 +302,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">models</span></code></p></td>
 <td><p>The portal’s registered sample and measurement types.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">email</span></code></p></td>
+<td><p>The email settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
 <td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
 <td><p>A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting.</p></td>
 </tr>
 </tbody>
@@ -411,6 +416,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Warning</p></td>
 <td><p>No</p></td>
 <td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></p></td>
 <td><p>Error</p></td>
@@ -652,6 +667,34 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Fix</strong>: Remove the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>, so backups go to the S3 bucket under <code class="docutils literal notranslate"><span class="pre">backups/</span></code>, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> to <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>.</p></li>
 </ul>
 </section>
+<section id="fairdm-e800-email-verification-is-not-mandatory">
+<h2>fairdm.E800: email verification is not mandatory<a class="headerlink" aria-label="Link to this heading: fairdm.E800: email verification is not mandatory" href="#fairdm-e800-email-verification-is-not-mandatory" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is anything other than <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A person who signs up with the address of a profile nobody has claimed becomes that profile, and only a confirmed address proves the address is theirs. The development settings set <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, so a development portal never sees this check unless you run <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Remove the assignment from your settings. FairDM’s production default is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>.</p></li>
+</ul>
+</section>
+<section id="fairdm-e801-the-portal-cannot-send-email">
+<h2>fairdm.E801: the portal cannot send email<a class="headerlink" aria-label="Link to this heading: fairdm.E801: the portal cannot send email" href="#fairdm-e801-the-portal-cannot-send-email" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">email</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: One of two conditions. Sign-up, address confirmation, password reset and invitations all send email, so a portal that cannot send it lets nobody in.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> is the SMTP backend, the default, and <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> is empty.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> is one of Django’s backends that deliver nothing: the console, dummy, file or in-memory backend.</p></li>
+</ul>
+</li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> to your mail server, with <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> as the server needs. A backend that sends through a delivery service’s API, such as one from django-anymail, needs no host and passes.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">EMAIL_HOST</span><span class="o">=</span>smtp.example.org
+<span class="nv">EMAIL_HOST_USER</span><span class="o">=</span>portal@example.org
+<span class="nv">EMAIL_HOST_PASSWORD</span><span class="o">=</span>&lt;password&gt;
+</pre></div>
+</div>
+</section>
 <section id="what-you-can-do-with-the-checks">
 <h2>What you can do with the checks<a class="headerlink" aria-label="Link to this heading: What you can do with the checks" href="#what-you-can-do-with-the-checks" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -704,6 +747,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e800-email-verification-is-not-mandatory">fairdm.E800: email verification is not mandatory</a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e801-the-portal-cannot-send-email">fairdm.E801: the portal cannot send email</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
 </ul>
 

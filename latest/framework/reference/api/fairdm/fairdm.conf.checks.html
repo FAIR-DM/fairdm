@@ -487,6 +487,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags"><code class="docutils literal notranslate"><span class="pre">DeployTags</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.deploy"><code class="docutils literal notranslate"><span class="pre">DeployTags.deploy</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.email"><code class="docutils literal notranslate"><span class="pre">DeployTags.email</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.production_critical"><code class="docutils literal notranslate"><span class="pre">DeployTags.production_critical</span></code></a></li>
 </ul>
 </li>
@@ -503,6 +504,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_configured"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_secure"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_secure()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_debug_false"><code class="docutils literal notranslate"><span class="pre">check_debug_false()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory"><code class="docutils literal notranslate"><span class="pre">check_email_verification_mandatory()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS"><code class="docutils literal notranslate"><span class="pre">NON_DELIVERING_EMAIL_BACKENDS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.SMTP_EMAIL_BACKEND"><code class="docutils literal notranslate"><span class="pre">SMTP_EMAIL_BACKEND</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_backend_configured"><code class="docutils literal notranslate"><span class="pre">check_email_backend_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_backup_key_present"><code class="docutils literal notranslate"><span class="pre">check_backup_key_present()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_backup_key_usable"><code class="docutils literal notranslate"><span class="pre">check_backup_key_usable()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.FILE_STORAGE_ALIASES"><code class="docutils literal notranslate"><span class="pre">FILE_STORAGE_ALIASES</span></code></a></li>
@@ -576,6 +581,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_debug_false" title="fairdm.conf.checks.check_debug_false"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_debug_false</span></code></a></p></td>
 <td><p>Report fairdm.E005 when DEBUG is True.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory" title="fairdm.conf.checks.check_email_verification_mandatory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_verification_mandatory</span></code></a></p></td>
+<td><p>Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not “mandatory”.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_backend_configured" title="fairdm.conf.checks.check_email_backend_configured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_backend_configured</span></code></a></p></td>
+<td><p>Report fairdm.E801 when the email backend cannot deliver mail.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_key_present" title="fairdm.conf.checks.check_backup_key_present"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_key_present</span></code></a></p></td>
 <td><p>Report fairdm.E700 when BACKUP_PUBLIC_KEY is not set.</p></td>
 </tr>
@@ -644,6 +655,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH" title="fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MINIMUM_SECRET_KEY_LENGTH</span></code></a></p></td>
 <td></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS" title="fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NON_DELIVERING_EMAIL_BACKENDS</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.SMTP_EMAIL_BACKEND" title="fairdm.conf.checks.SMTP_EMAIL_BACKEND"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SMTP_EMAIL_BACKEND</span></code></a></p></td>
+<td></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.FILE_STORAGE_ALIASES" title="fairdm.conf.checks.FILE_STORAGE_ALIASES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FILE_STORAGE_ALIASES</span></code></a></p></td>
 <td></td>
 </tr>
@@ -683,6 +700,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.conf.checks.DeployTags.deploy">
 <span class="sig-name descname"><span class="pre">deploy</span></span><a class="headerlink" aria-label="Link to this definition: deploy" href="#fairdm.conf.checks.DeployTags.deploy" title="Link to this definition">¶</a></dt>
 <dd><p>‘deploy’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.conf.checks.DeployTags.email">
+<span class="sig-name descname"><span class="pre">email</span></span><a class="headerlink" aria-label="Link to this definition: email" href="#fairdm.conf.checks.DeployTags.email" title="Link to this definition">¶</a></dt>
+<dd><p>‘email’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -769,6 +792,34 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.conf.checks.check_debug_false">
 <span class="sig-name descname"><span class="pre">check_debug_false</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_debug_false"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_debug_false" href="#fairdm.conf.checks.check_debug_false" title="Link to this definition">¶</a></dt>
 <dd><p>Report fairdm.E005 when DEBUG is True.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.conf.checks.check_email_verification_mandatory">
+<span class="sig-name descname"><span class="pre">check_email_verification_mandatory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_email_verification_mandatory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_email_verification_mandatory" href="#fairdm.conf.checks.check_email_verification_mandatory" title="Link to this definition">¶</a></dt>
+<dd><p>Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not “mandatory”.</p>
+<p>A sign-up with the address of a profile nobody has claimed becomes that
+profile, and only a confirmed address proves the person owns it.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS">
+<span class="sig-name descname"><span class="pre">NON_DELIVERING_EMAIL_BACKENDS</span></span><a class="headerlink" aria-label="Link to this definition: NON_DELIVERING_EMAIL_BACKENDS" href="#fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS" title="Link to this definition">¶</a></dt>
+<dd><p>‘frozenset(…)’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.conf.checks.SMTP_EMAIL_BACKEND">
+<span class="sig-name descname"><span class="pre">SMTP_EMAIL_BACKEND</span></span><a class="headerlink" aria-label="Link to this definition: SMTP_EMAIL_BACKEND" href="#fairdm.conf.checks.SMTP_EMAIL_BACKEND" title="Link to this definition">¶</a></dt>
+<dd><p>‘django.core.mail.backends.smtp.EmailBackend’</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.conf.checks.check_email_backend_configured">
+<span class="sig-name descname"><span class="pre">check_email_backend_configured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_email_backend_configured"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_email_backend_configured" href="#fairdm.conf.checks.check_email_backend_configured" title="Link to this definition">¶</a></dt>
+<dd><p>Report fairdm.E801 when the email backend cannot deliver mail.</p>
+<p>Sign-up, address confirmation, password reset and invitations all send
+email, so a portal that cannot send any lets nobody in.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -958,6 +1009,7 @@ baseline.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags"><code class="docutils literal notranslate"><span class="pre">DeployTags</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.deploy"><code class="docutils literal notranslate"><span class="pre">DeployTags.deploy</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.email"><code class="docutils literal notranslate"><span class="pre">DeployTags.email</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.DeployTags.production_critical"><code class="docutils literal notranslate"><span class="pre">DeployTags.production_critical</span></code></a></li>
 </ul>
 </li>
@@ -974,6 +1026,10 @@ baseline.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_configured"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_secure"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_secure()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_debug_false"><code class="docutils literal notranslate"><span class="pre">check_debug_false()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory"><code class="docutils literal notranslate"><span class="pre">check_email_verification_mandatory()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS"><code class="docutils literal notranslate"><span class="pre">NON_DELIVERING_EMAIL_BACKENDS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.SMTP_EMAIL_BACKEND"><code class="docutils literal notranslate"><span class="pre">SMTP_EMAIL_BACKEND</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_backend_configured"><code class="docutils literal notranslate"><span class="pre">check_email_backend_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_backup_key_present"><code class="docutils literal notranslate"><span class="pre">check_backup_key_present()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_backup_key_usable"><code class="docutils literal notranslate"><span class="pre">check_backup_key_usable()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.FILE_STORAGE_ALIASES"><code class="docutils literal notranslate"><span class="pre">FILE_STORAGE_ALIASES</span></code></a></li>
