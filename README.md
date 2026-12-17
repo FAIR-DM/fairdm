@@ -74,7 +74,7 @@ Where the framework is headed is a separate question from what it is. That lives
 ## Requirements
 
 - Python 3.13 or later.
-- Django 6.0.
+- Django 6.0.11 or later.
 
 ## 🚀 Quick Start
 
