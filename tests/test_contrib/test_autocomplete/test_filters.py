@@ -115,6 +115,24 @@ class TestRecordMultipleFilter:
         assert [sample.name for sample in filterset.qs] == ["Sample of first"]
         assert first.name in str(filterset.form["dataset"])
 
+    def test_a_redrawn_list_starts_its_filter_with_the_choice_in_place(
+        self, client, datasets
+    ):
+        # The list redraws its filters with htmx after each change, after the page has
+        # loaded, so a control that waits for the page to load would start empty.
+        first = datasets["first"]
+
+        response = client.get(
+            reverse("customsample-list"),
+            {"dataset": [first.pk]},
+            headers={"HX-Request": "true"},
+        )
+
+        drawn = str(response.context["filter"].form["dataset"])
+        assert first.name in drawn
+        assert "window.djangoTomSelect.initialize(element, config);" in drawn
+        assert "DOMContentLoaded" not in drawn
+
     def test_a_filter_set_built_with_a_request_needs_no_current_one(self, datasets):
         from django.test import RequestFactory
 
