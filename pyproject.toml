@@ -418,6 +418,7 @@ postgis = "17-3.5"
 non-mirror-paths = [
     "tests/test_templates/",
     "tests/test_docker/",
+    "tests/test_github/",
     "tests/test_browser/",
     "tests/test_field_labels.py",
 ]
