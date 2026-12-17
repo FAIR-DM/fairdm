@@ -30,7 +30,7 @@ The Portal Administrator opens a person in the administration interface and adds
 
 **Acceptance scenarios**
 
-1. **Given** a Portal Administrator, **When** they open a person in the administration interface, **Then** they can add the person to any role or remove them from it.
+1. **Given** a Portal Administrator, **When** they open a person in the administration interface, **Then** they can add the person to any role or remove them from it, the **Groups** field offers the four roles and no group the portal made for itself, and a group of the portal's own that the person already belongs to stays when the page is saved. **Given** a superuser, **Then** every group is offered.
 2. **Given** a Portal Administrator, **When** they open the portal identity and the authority, **Then** they can change them.
 3. **Given** a Portal Administrator, **When** they open a group, **Then** they can view it and cannot change its permissions.
 4. **Given** a person given only the Developer role, **When** they try to reach the administration interface, **Then** they are refused, and they hold the rights of any signed-in person.
@@ -62,7 +62,7 @@ The Community Manager looks after accounts, unclaimed and duplicate profiles, or
 **Acceptance scenarios**
 
 1. **Given** a Community Manager, **When** they open the administration interface, **Then** they can view and change people, organisations, affiliations and contributions.
-2. **Given** a Community Manager, **When** they select a person in the **Users** list, **Then** they are offered the merge and invitation actions and can carry them out. No other role, and no superuser or staff member without the Community Manager role, is offered them.
+2. **Given** a Community Manager, **When** they select a person in the **Users** list, **Then** they are offered the merge and invitation actions and can carry them out. No other role, and no staff member without the Community Manager role, is offered them, whatever permissions they hold. A superuser is offered them.
 3. **Given** a Community Manager, **When** they change a person, **Then** they can deactivate or reactivate the account with **Active**, and they cannot see or set `is_superuser`, `is_staff`, `password` or the person's groups.
 4. **Given** a Community Manager, **When** they try to change a project, dataset, sample or measurement, or to delete a person, **Then** they are refused.
 
@@ -109,7 +109,7 @@ Declared once in `fairdm/portal_roles.py` as `PortalRole` tuples (`name`, `label
 | Community Manager | View and change on people, organisations, affiliations and contributions | Yes |
 | Developer | None | No |
 
-Merging people and sending invitations belong to the Community Manager alone. The actions are offered, and the merge page opens, only to an active holder of the Community Manager role (`PortalRoles.is_held_by`), whatever other roles or permissions a person holds. The Portal Administrator holds `contributors.change_person` so that it can edit a person's roles, and that permission does not open merging or invitations. A Portal Administrator who needs to merge people or send invitations is given the Community Manager role as well.
+Merging people and sending invitations belong to the Community Manager alone. The actions are offered, and the merge page opens, only to an active holder of the Community Manager role (`PortalRoles.is_held_by`), whatever other roles or permissions a person holds, and to a superuser, who holds everything. The Portal Administrator holds `contributors.change_person` so that it can edit a person's roles, and that permission does not open merging or invitations. A Portal Administrator who needs to merge people or send invitations is given the Community Manager role as well.
 
 The Portal Administrator holds no right to change a group, so no role can rewrite what a role may do. The Community Manager holds no right to delete a person record and nothing over the four core records. A superuser holds everything and is not a role: it is the deployer's account, and the documentation says not to hand it out in place of the Portal Administrator role.
 
@@ -121,11 +121,11 @@ The Portal Administrator holds no right to change a group, so no role can rewrit
 
 `PortalRolePermissionBackend` (`fairdm/permissions.py`) answers object-level questions through `PortalRoles.reaches_every_record()`: yes for an active superuser, and for a permission held through one of the four shipped roles. A permission granted straight to a person or through a portal's own group gives no right on any record. `contributors.manage_organization` is never answered here, because it comes only from a current owner affiliation (FS-005). The record lists and choice lists read the same rule, so nobody is listed a record whose page refuses them. No per-record permission row is written.
 
-Code that needs a person's role reads it with `PortalRoles.is_held_by(user, role)`, which looks at an active person's group membership, or `PortalRoles.rights_carrying()`. Nothing else matches a group name. Pages that belong to one role ask for the role, not for a permission it happens to hold: who may edit a profile in the portal (FS-004, FS-005, ADR 0024), the requests-to-review page (FS-006) and its menu entry.
+Code that needs a person's role reads it with `PortalRoles.is_held_by(user, role)`, which looks at an active person's group membership, or `PortalRoles.rights_carrying()` or `PortalRoles.groups()`. Nothing else matches a group name. Pages that belong to one role ask for the role, not for a permission it happens to hold: who may edit a profile in the portal (FS-004, FS-005, ADR 0024), the requests-to-review page (FS-006) and its menu entry, and the merge and invitation actions.
 
 ### The administration interface
 
-`CustomAdminSite.has_permission()` and its sign-in form admit an active person who is marked as staff or holds a role in `PortalRoles.rights_carrying()`. What they see inside depends on each section's view permission. The Person form drops `is_superuser`, `is_staff` and `password` for anyone but a superuser, and `groups` for anyone without `auth.view_group`. On a person somebody holds as an account (`Person.holds_an_account()`: a superuser or staff member, claimed, signed in once, with a password or a connected sign-in, active or not) it shows `email` and the email address list read-only to anyone but a superuser. The merge and invitation actions, and the merge view, require `contributors.change_person`, and the merge view discards such a person only for a superuser (FS-006).
+`CustomAdminSite.has_permission()` and its sign-in form admit an active person who is marked as staff or holds a role in `PortalRoles.rights_carrying()`. What they see inside depends on each section's view permission. The Person form drops `is_superuser`, `is_staff` and `password` for anyone but a superuser, and `groups` for anyone without `auth.view_group`. On a person somebody holds as an account (`Person.holds_an_account()`: a superuser or staff member, claimed, signed in once, with a password or a connected sign-in, active or not) it shows `email` and the email address list read-only to anyone but a superuser. The merge and invitation actions, and the merge view, require an active superuser or the Community Manager role (`UserAdmin._may_manage_persons`), and the merge view discards such a person only for a superuser (FS-006). The **Groups** field, for anyone but a superuser, offers the shipped roles alone (`PortalRoles.groups()`, applied in `UserAdmin.formfield_for_manytomany` and in the group autocomplete of `ShippedRoleGroupAdmin.get_search_results`), and `UserAdmin.save_related` puts back the person's other groups after the form is saved.
 
 ### Protection
 
@@ -147,7 +147,8 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Rights are restored on every update; membership never is.** A portal wanting a different split makes its own group. This replaces the opt-out in docs/adr/0021-claims-and-merges-belong-to-a-named-role.md.
 - **A missing role is answered four ways:** refuse the deletion, restore on `migrate`, refuse to start in production, report on demand in development, and never block `migrate` (docs/adr/0020-a-missing-role-is-answered-four-ways.md).
 - **Claims and merges belong to the Community Manager, not to superusers.** A role given deliberately to a named person is not the staff flag the old rule guarded against (ADR 0021).
-- **Only the Community Manager merges people and sends invitations** (ruled 2026-12-16). Holding `contributors.change_person` is not enough. A Portal Administrator who needs to do this is given the Community Manager role too, since a person can hold several roles. The code still checks the permission: https://github.com/FAIR-DM/fairdm/issues/878.
+- **Only the Community Manager merges people and sends invitations** (ruled 2026-12-16). Holding `contributors.change_person` is not enough. A Portal Administrator who needs to do this is given the Community Manager role too, since a person can hold several roles. A superuser keeps both, because merging away an account somebody signs in to is theirs alone (FS-006).
+- **A Portal Administrator gives people the four roles and no other group.** A group a portal makes for itself can hold any permission, `auth.change_permission` included, so giving one is a superuser's decision.
 - **The Portal Administrator assigns roles on the person's record**, holding `auth.view_group` and no right to change a group.
 - **The Person form is narrowed**, so the right to change a person is not a route to superuser or into another role.
 - **Curator edits are not marked.** The curator acts on the team's behalf.
