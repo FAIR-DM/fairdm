@@ -18,6 +18,7 @@ The developer writes a compose file that runs FairDM's development image beside 
 2. **Given** a portal on which `migrate` has run, **When** `create_dev_accounts` runs in development (US-4), **Then** each account is given its role, because `migrate` installed the four portal roles (FS-003).
 3. **Given** a portal on which `migrate` has run and `sync_vocabularies` has not, **When** a sample is saved, **Then** it is refused, because the vocabulary of sample statuses is not loaded (FS-007). Neither `migrate` nor the start of the portal loads the vocabularies.
 4. **Given** a portal on which `seed_licenses` has run, **When** it runs again, **Then** the three recommended licences exist once each and a licence the portal edited is left as it is.
+5. **Given** a new portal with no Celery module of its own, running in development with no `REDIS_URL`, **When** a background task is started, such as checking a file uploaded to import, **Then** it runs at once in the same process, as the development settings say.
 
 ### US-2 — A developer runs their portal on the development image — **delivered**
 
@@ -115,6 +116,7 @@ A contributor working on a page of the demo portal runs one seed command and can
 
 - Every portal has a required setup flow. The developer tutorial (`docs/portal-developers/tutorial/1-set-up-the-portal.md`) runs it on the development image: `uv sync` installs the locked dependencies, `migrate` creates the tables and installs the four portal roles, `sync_vocabularies` loads every vocabulary a concept field names (FS-007), and `seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0` where they are missing (FS-012). `createsuperuser` makes the first administrator later in the tutorial.
 - Each step is a command of its own. Neither `migrate`, the runtime image's start sequence (`docker/entrypoint.sh`, FS-023) nor FairDM's compose stack runs `sync_vocabularies` or `seed_licenses`, so for now getting a portal running takes several commands. A portal runs both again on a deployment to take a new vocabulary release or new licences.
+- `FairDMConfig.ready()` imports `fairdm.conf.celery`, whose `Celery("fairdm")` becomes Celery's current application, configured from the `CELERY_` settings, so every `shared_task` in FairDM and the portal runs on it and a portal needs no `config/__init__.py` to load it. With no `REDIS_URL` the development settings set `CELERY_TASK_ALWAYS_EAGER`, so tasks run in the calling process. A worker started outside Django still names the application (`CELERY_APP`, FS-023).
 - `[tool.fairdm.platform]` in FairDM's `pyproject.toml` names the image version (`image`) and the PostGIS tag (`postgis`) that FairDM is tested on. A portal reads it at the FairDM release or commit it pins.
 
 ### The development image
@@ -214,7 +216,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 ## Code
 
 - `fairdm/management/commands/create_dev_accounts.py` (`DEV_ACCOUNTS`, `DEV_ACCOUNT_PASSWORD`, `DEV_ACCOUNT_EMAILS`, `EXAMPLE_ACCOUNTS`, `PROFILE_ACCOUNTS`, `EXAMPLE_ACCOUNT_EMAILS`); `fairdm/conf/checks.py` (`check_dev_accounts_absent`, `fairdm.E501`); `fairdm/conf/environment.py` (`NON_PRODUCTION_ENVIRONMENTS`)
-- `fairdm/management/commands/generate_fake_data.py`; `fairdm/management/commands/seed_licenses.py`
+- `fairdm/management/commands/generate_fake_data.py`; `fairdm/management/commands/seed_licenses.py`; `fairdm/apps.py` (`FairDMConfig.load_celery_app`), `fairdm/conf/celery.py`
 - `fairdm/factories/` (`__init__.py`, `core.py`, `contributors.py`, `onboarding.py`, `utils.py` with `FairDMProvider`)
 - `docker/Dockerfile` (the `development` target); `docker-compose.yml`; `.github/workflows/test-suite.yml`; `pyproject.toml` (`[tool.fairdm.platform]`)
 - `demo/management/commands/seed_*.py`; `demo/seed/` (`common.py`, `projects.py`, `samples.py`, `measurements.py` and the other seeds)

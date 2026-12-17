@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update fairdm-docs to 0.0.3 and sphinx-daisyui to 0.4.0.
 - **Pages load FairDM's own Tailwind build, `css/fairdm-tailwind.css`, in place of django-mvp's prebuilt stylesheet.** django-mvp-tables 0.4 and django-literature 0.5 ship no stylesheet and add their rules to a project's build instead, so without it every table lost its layout. The build holds every class django-mvp's prebuilt stylesheet has, so a portal's own templates keep their look. A portal that overrides the `styles` block of `base.html`, `mvp/error_base.html` or `mvp_accounts/entrance/base.html` and calls `{{ block.super }}` gets the new stylesheet with no change.
 
+### Fixed
+
+- **A portal runs its background tasks on FairDM's Celery application without a module of its own to load it.** FairDM now loads the application when Django starts. A portal built from the tutorial ran every task on Celery's unconfigured default, so in development, where tasks should run at once, an uploaded import answered with a server error and stayed at "checking".
+
 ## [v0.10.0] - 2026-12-14
 
 ### Changed

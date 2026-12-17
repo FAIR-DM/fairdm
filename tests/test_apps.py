@@ -117,6 +117,48 @@ class TestUnrecognisedEnvironmentBoot:
 
 
 @pytest.mark.slow
+class TestCeleryApp:
+    """A portal built as the tutorial builds it runs FairDM's Celery app."""
+
+    def test_a_portal_with_no_celery_module_of_its_own_runs_fairdms_app(
+        self, tmp_path
+    ):
+        # The tutorial's portal: settings calling setup(), and an empty config package.
+        settings_dir = tmp_path / "config"
+        settings_dir.mkdir()
+        (settings_dir / "__init__.py").write_text("")
+        (settings_dir / "settings.py").write_text("import fairdm\n\nfairdm.setup()\n")
+        env = {
+            key: value
+            for key, value in os.environ.items()
+            if not key.startswith(("DJANGO_", "REDIS_", "CELERY_"))
+        }
+        env |= {
+            "DJANGO_ENV": "development",
+            "DJANGO_SETTINGS_MODULE": "config.settings",
+            "PYTHONPATH": f"{tmp_path}{os.pathsep}{REPO_ROOT}",
+        }
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import django; django.setup(); from celery import current_app; "
+                "print(current_app.main, current_app.conf.task_always_eager)",
+            ],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+
+        assert result.returncode == 0, result.stderr
+        # Without REDIS_URL the development settings run every task synchronously.
+        assert result.stdout.split() == ["fairdm", "True"], result.stdout
+
+
+@pytest.mark.slow
 class TestParlerLanguagesCheck:
     # parler validates PARLER_LANGUAGES while models import, before ready() runs, so setup() applies
     # the rule as well.
