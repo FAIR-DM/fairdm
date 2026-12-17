@@ -95,6 +95,16 @@ A person holds the email address of a development account, and those accounts sh
 
 Delete the accounts the message names. Only a superuser can delete a person. If the portal really is a development portal, set `DJANGO_ENV=development` instead.
 
+## The message names fairdm.E601, or says the number of proxies is not set
+
+The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.
+
+Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md) explains how to count them.
+
+```bash
+NUM_PROXIES=1
+```
+
 ## The message names fairdm.E702, or says no bucket is named
 
 A production portal keeps its uploaded files and its backups in S3, and no bucket is set for them.

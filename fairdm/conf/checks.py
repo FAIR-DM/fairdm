@@ -446,25 +446,28 @@ def check_secure_cookie_prefixes_match_secure_flag(app_configs, **kwargs):
     return errors
 
 
-@register(Tags.security, DeployTags.deploy, deploy=True)
+@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
 def check_api_proxy_count(app_configs, **kwargs):
-    """Report fairdm.W601 when REST_FRAMEWORK has no NUM_PROXIES.
+    """Report fairdm.E601 when no count of the proxies in front of the portal is set.
 
-    Without it, the API takes a caller's address from the ``X-Forwarded-For`` header, which the
-    caller writes, so the request limits can be avoided. Any value an operator sets, ``0`` and
-    ``None`` included, is a decision and is left alone.
+    Without a count, the API and the search boxes take a caller's address from
+    the ``X-Forwarded-For`` header, which the caller writes, so their limits can
+    be avoided. ``None`` is Django REST framework's default and reads the whole
+    header, so it is refused too.
     """
-    if "NUM_PROXIES" in getattr(settings, "REST_FRAMEWORK", {}):
+    proxies = getattr(settings, "REST_FRAMEWORK", {}).get("NUM_PROXIES")
+    if type(proxies) is int and proxies >= 0:
         return []
     return [
-        CheckWarning(
-            "REST_FRAMEWORK has no NUM_PROXIES, so the API limits count callers by a header "
-            "the caller controls.",
+        Error(
+            f"REST_FRAMEWORK['NUM_PROXIES'] is {proxies!r} - the request limits "
+            "would count callers by a header the caller controls.",
             hint=(
-                "Set REST_FRAMEWORK['NUM_PROXIES'] to the number of proxies in front of the "
-                "portal. See docs/portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md."
+                "Set NUM_PROXIES to the number of proxies in front of the portal, "
+                "0 for none. See docs/portal-developers/how-to/"
+                "settings-and-deployment/count-api-callers-behind-a-proxy.md."
             ),
-            id="fairdm.W601",
+            id="fairdm.E601",
         )
     ]
 

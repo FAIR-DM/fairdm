@@ -106,6 +106,7 @@ class TestTemplateAndStaticPrecedence:
             "BACKUP_PUBLIC_KEY": BACKUP_PUBLIC_KEY,
             "S3_BUCKET_NAME": "portal-files",
             "EMAIL_HOST": "smtp.example.com",
+            "NUM_PROXIES": "1",
         }
         result = subprocess.run(
             [
