@@ -385,9 +385,9 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
     def _may_manage_persons(self, request):
         """Check whether the user may invite or merge profiles.
 
-        Both belong to the Community Manager role. ``contributors.change_person`` is not
-        enough: the Portal Administrator holds it to give people roles. A superuser holds
-        everything.
+        Both belong to the Community Manager role. ``contributors.change_person``
+        is not enough: the Portal Administrator holds it to give people roles. A
+        superuser holds everything.
 
         Args:
             request: The current request.
@@ -403,14 +403,15 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
     def formfield_for_manytomany(self, db_field, request, **kwargs):
         """Offer only the portal roles in ``groups`` to anyone but a superuser.
 
-        A portal's own groups can hold any permission, so giving one is the superuser's call.
+        A portal's own groups can hold any permission, so giving one is the
+        superuser's call.
         """
         if db_field.name == "groups" and not request.user.is_superuser:
             kwargs["queryset"] = PortalRoles.groups()
         return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     def save_related(self, request, form, formsets, change):
-        """Keep the groups outside the portal roles that a non-superuser was not offered."""
+        """Keep the groups a non-superuser was not offered, which the form leaves out."""
         kept = []
         if change and "groups" in form.fields and not request.user.is_superuser:
             kept = list(
