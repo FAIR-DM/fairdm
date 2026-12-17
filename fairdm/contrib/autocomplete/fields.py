@@ -114,10 +114,14 @@ class RecordFieldMixin:
         count_text: The plural word shown beside the number of records chosen.
         given_request: A request set on the field, for a field whose form carries none, such as
             a filter's.
+        search_in_list: Whether the open list carries a search box of its own. A field drawn
+            where the control itself is the search, such as a filter in a toolbar dropdown,
+            turns it off so the person types into one box.
     """
 
     view_class = None
     given_request = None
+    search_in_list = True
     kind = ""
     scopes = SCOPES
     default_scope = "view"
@@ -180,10 +184,9 @@ class RecordFieldMixin:
         Returns:
             The django-tomselect configuration of the field's widget.
         """
-        plugins = {
-            "plugin_dropdown_input": PluginDropdownInput(),
-            "plugin_clear_button": PluginClearButton(),
-        }
+        plugins = {"plugin_clear_button": PluginClearButton()}
+        if self.search_in_list:
+            plugins["plugin_dropdown_input"] = PluginDropdownInput()
         attrs = {}
         if self.multiple:
             plugins["plugin_checkbox_options"] = PluginCheckboxOptions()
