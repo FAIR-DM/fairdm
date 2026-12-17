@@ -245,6 +245,14 @@ Bases: {py:obj}`django.contrib.auth.mixins.PermissionRequiredMixin`, {py:obj}`dj
 
 ````
 
+````{py:method} handle_no_permission()
+:canonical: fairdm.contrib.plugins.base.Plugin.handle_no_permission
+
+```{autodoc2-docstring} fairdm.contrib.plugins.base.Plugin.handle_no_permission
+```
+
+````
+
 ````{py:method} has_permission() -> bool
 :canonical: fairdm.contrib.plugins.base.Plugin.has_permission
 

@@ -556,6 +556,53 @@ window.runMermaid = runMermaid;</script>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 <span class="n">_MEMO_ATTR</span> <span class="o">=</span> <span class="s2">"_fairdm_plugin_perm_cache"</span>
+<span class="n">VISIBLE_MEMO_ATTR</span> <span class="o">=</span> <span class="s2">"_fairdm_plugin_visible_cache"</span>
+
+
+<div class="viewcode-block" id="record_is_visible">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.access.html#fairdm.contrib.plugins.access.record_is_visible">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">record_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">Model</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Say whether the request's user may see a project, dataset, sample or measurement.</span>
+
+<span class="sd">    The rule the record's own page applies. Every plugin page of such a record</span>
+<span class="sd">    applies it before its own ``check`` and ``permission``, so a page that states</span>
+<span class="sd">    no rule, or ``check = True``, never opens a private record for someone who</span>
+<span class="sd">    cannot see it. Any other record, such as a person, and no record at all,</span>
+<span class="sd">    pass. The answer is memoised on the request, so a page with many tabs asks</span>
+<span class="sd">    once.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        request: The current request.</span>
+<span class="sd">        obj: The record, or ``None``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True when the user may see the record.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataset_is_visible</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">project_is_visible</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+
+    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="n">Project</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">Sample</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">memo</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">VISIBLE_MEMO_ATTR</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">memo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">memo</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="nb">setattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">VISIBLE_MEMO_ATTR</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">concrete_model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">memo</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Project</span><span class="p">):</span>
+            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">project_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">):</span>
+            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataset_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">Sample</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Sample</span><span class="p">)</span> <span class="k">else</span> <span class="n">Measurement</span>
+            <span class="n">visible</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">visible</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">obj</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></div>
+
 
 
 <div class="viewcode-block" id="is_instance_of">
@@ -701,9 +748,11 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Decide whether the user may open this view for this record.</span>
 
-<span class="sd">    A view answers for itself: only its own ``check`` and ``permission`` are read. An</span>
-<span class="sd">    additional view listed in a plugin's ``extra_views`` takes nothing from that plugin, so</span>
-<span class="sd">    it states its own rule or stays open while the plugin is refused.</span>
+<span class="sd">    The record's visibility comes first (:func:`record_is_visible`): no page</span>
+<span class="sd">    opens a record its reader may not see. Then the view answers for itself:</span>
+<span class="sd">    only its own ``check`` and ``permission`` are read. An additional view listed</span>
+<span class="sd">    in a plugin's ``extra_views`` takes nothing from that plugin, so it states its</span>
+<span class="sd">    own rule.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        view_class: The plugin or additional view class.</span>
@@ -713,6 +762,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Returns:</span>
 <span class="sd">        True when the predicate and every required permission pass.</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">record_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
     <span class="n">owner</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">view_class</span><span class="p">,</span> <span class="s2">"plugin_class"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">view_class</span>
     <span class="n">check</span> <span class="o">=</span> <span class="n">resolve_check</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
 

@@ -41,12 +41,17 @@ You need an installed app of your portal. This guide uses an app called `myapp` 
 
    Fill `page.content`. If you fill the outer `content` block instead, you replace the whole page, heading and layout included.
 
-4. To add data of your own, override `get_context_data`.
+4. To add data of your own, override `get_context_data`. Read related records through `visible_to(self.request.user)`, so the page shows only what the reader may see. A sample's measurements can sit in another dataset, a private one included, and a plain `filter` would show them to everyone.
 
    ```python
+   from fairdm.core.measurement.models import Measurement
+
+
    def get_context_data(self, **kwargs):
        context = super().get_context_data(**kwargs)
-       context["summary"] = summarise(self.base_object)
+       context["measurements"] = Measurement.objects.filter(
+           sample=self.base_object
+       ).visible_to(self.request.user)
        return context
    ```
 
@@ -64,6 +69,6 @@ reverse(sample, "analysis")
 
 The address segment is the class name, slugified. Set `url_path` to choose your own, as listed in [Plugins](../../reference/plugins-and-addons/plugins.md).
 
-Everyone who can reach a sample can open the page, because the plugin states no rule. To restrict it, see [How to restrict a plugin to some users](restrict-a-plugin-to-some-users.md). To give the plugin more pages, see [How to add pages to a plugin](add-pages-to-a-plugin.md).
+Everyone who may see the sample can open the page, because the plugin states no rule of its own. A page of a project, dataset, sample or measurement never opens for someone who may not see the record, whatever rule it states, and answers them that it was not found. To restrict it, see [How to restrict a plugin to some users](restrict-a-plugin-to-some-users.md). To give the plugin more pages, see [How to add pages to a plugin](add-pages-to-a-plugin.md).
 
 A plugin can be registered against a project, dataset, sample, measurement or contributor. To register it against several, give `register` each model.

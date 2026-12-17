@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/how-to/extending-pages/restrict-a-plugin-to-some-users.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A plugin’s tab and its page are open to everyone who can reach the record until you give it a rule. You restrict one when only some people should see the tab or open the page. Before you start: You..." />
-<meta name="description" content="A plugin’s tab and its page are open to everyone who can reach the record until you give it a rule. You restrict one when only some people should see the tab or open the page. Before you start: You..." />
+<meta property="og:description" content="A plugin’s tab and its page are open to everyone who may see the record until you give it a rule. You restrict one when only some people should see the tab or open the page. Before you start: You n..." />
+<meta name="description" content="A plugin’s tab and its page are open to everyone who may see the record until you give it a rule. You restrict one when only some people should see the tab or open the page. Before you start: You n..." />
 
     <title>Restrict a plugin to some users &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -444,6 +444,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -485,7 +486,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="restrict-a-plugin-to-some-users">
 <h1>Restrict a plugin to some users<a class="headerlink" aria-label="Link to this heading: Restrict a plugin to some users" href="#restrict-a-plugin-to-some-users" title="Link to this heading">¶</a></h1>
-<p>A plugin’s tab and its page are open to everyone who can reach the record until you give it a rule. You restrict one when only some people should see the tab or open the page.</p>
+<p>A plugin’s tab and its page are open to everyone who may see the record until you give it a rule. You restrict one when only some people should see the tab or open the page.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You need a plugin. See <a class="reference internal" href="create-a-plugin.html"><span class="std std-doc">How to create a plugin</span></a>.</p>
@@ -521,30 +522,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>A permission counts when the user holds it on this record, which a model-wide permission does only through a shipped portal role. Give a list to require all of them.</p>
 </li>
-<li><p>If the record can be private, write its visibility rule yourself. A plugin reads its record through the model’s <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> manager when the model has one, which skips the filtering of the default manager. A private record therefore reaches the plugin, and the plugin must refuse it. This is the rule FairDM’s project pages use:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_perm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">project_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A public project always, a private one only with project.view_project."""</span>
-    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">True</span>
-    <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">visibility</span> <span class="o">==</span> <span class="n">Visibility</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">True</span>
-    <span class="k">return</span> <span class="n">has_perm</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"project.view_project"</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Set it as <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">=</span> <span class="pre">staticmethod(project_is_visible)</span></code> on every plugin registered against projects.</p>
-</li>
-<li><p>To answer 404 for a private record instead of a sign-in redirect or a permission error, list <code class="docutils literal notranslate"><span class="pre">PrivateRecordNotFoundMixin</span></code> before <code class="docutils literal notranslate"><span class="pre">Plugin</span></code>.</p>
+<li><p>You do not write the record’s visibility rule. On a project, dataset, sample or measurement, FairDM asks <a class="reference internal" href="../../reference/plugins-and-addons/plugins.html#record-is-visible"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code></span></a> before your <code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">permission</span></code>, so a private record never opens for someone who may not see it, and the page answers them that it was not found. Your rule can only narrow who gets in. The <code class="docutils literal notranslate"><span class="pre">is_instance_of</span></code> rule in step 1 therefore shows the tab on private samples of that type only to the people who may see them.</p></li>
+<li><p>To answer 404 when your own rule refuses a record that is not public, instead of a sign-in redirect or a permission error, list <code class="docutils literal notranslate"><span class="pre">PrivateRecordNotFoundMixin</span></code> before <code class="docutils literal notranslate"><span class="pre">Plugin</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.plugins.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrivateRecordNotFoundMixin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
 
 
 <span class="nd">@plugins</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Project</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Review"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Review</span><span class="p">(</span><span class="n">PrivateRecordNotFoundMixin</span><span class="p">,</span> <span class="n">Plugin</span><span class="p">,</span> <span class="n">FairDMTemplateView</span><span class="p">):</span>
-    <span class="n">check</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">project_is_visible</span><span class="p">)</span>
+    <span class="n">permission</span> <span class="o">=</span> <span class="s2">"project.change_project"</span>
 </pre></div>
 </div>
 <p>A 403 or a redirect would tell whoever typed the address that something exists there. A refusal on a public record is the usual one, so the person is told why. The mixin reads <code class="docutils literal notranslate"><span class="pre">visibility</span></code> from the record, so it suits projects and datasets.</p>
@@ -553,7 +539,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
-<p>A person who fails the rule does not see the tab. If they type the address, they get the refusal: a sign-in redirect when they are signed out, a permission error when they are signed in, or a 404 with the mixin on a private record.</p>
+<p>A person who fails the rule does not see the tab. If they type the address, they get the refusal: a 404 when they may not see the record, otherwise a sign-in redirect when they are signed out, a permission error when they are signed in, or a 404 with the mixin on a record that is not public.</p>
 <p>Each page states its own rule. An additional view in <code class="docutils literal notranslate"><span class="pre">extra_views</span></code> takes nothing from its plugin, so give each one its own <code class="docutils literal notranslate"><span class="pre">check</span></code> or <code class="docutils literal notranslate"><span class="pre">permission</span></code>. See <a class="reference internal" href="add-pages-to-a-plugin.html"><span class="std std-doc">How to add pages to a plugin</span></a>. The reason is recorded in <a class="reference internal" href="../../../adr/0012-every-page-states-its-own-access-rules.html"><span class="std std-doc">Every page states its own access rules</span></a>.</p>
 <p>How a person comes to hold a permission on a record is explained in <a class="reference internal" href="../../../users/explanation/record-access.html"><span class="std std-doc">Record access</span></a>.</p>
 </section>

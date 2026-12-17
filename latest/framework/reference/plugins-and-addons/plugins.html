@@ -444,6 +444,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -497,6 +498,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#is-instance-of"><code class="docutils literal notranslate"><span class="pre">is_instance_of</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="docutils literal notranslate"><span class="pre">has_perm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-level"><code class="docutils literal notranslate"><span class="pre">holds_level</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-is-visible"><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-open"><code class="docutils literal notranslate"><span class="pre">can_open</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reverse"><code class="docutils literal notranslate"><span class="pre">reverse</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#slugify"><code class="docutils literal notranslate"><span class="pre">slugify</span></code></a></li>
@@ -665,7 +667,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code> or callable</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>Decides whether the page opens and the entry appears</p></td>
+<td><p>Decides, after <a class="reference internal" href="#record-is-visible"><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code></a>, whether the page opens and the entry appears</p></td>
 <td><p>A bool, or a function <code class="docutils literal notranslate"><span class="pre">check(request,</span> <span class="pre">obj)</span></code> returning a bool. Write it as a plain function, a lambda or a <code class="docutils literal notranslate"><span class="pre">staticmethod</span></code>. A <code class="docutils literal notranslate"><span class="pre">classmethod</span></code> is refused</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extra_views</span></code></p></td>
@@ -751,7 +753,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_base_object</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_base_object()</span></code></p></td>
-<td><p>The record named by the address. Reads through the model’s <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> manager when it has one, so a private record is found and the plugin’s own <code class="docutils literal notranslate"><span class="pre">check</span></code> or <code class="docutils literal notranslate"><span class="pre">permission</span></code> decides</p></td>
+<td><p>The record named by the address. Reads through the model’s <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> manager when it has one, so a private record is found for a reader with a level on it. <a class="reference internal" href="#can-open"><code class="docutils literal notranslate"><span class="pre">can_open</span></code></a> applies the record’s visibility first</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_permission</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">has_permission()</span></code></p></td>
@@ -927,12 +929,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when the viewer holds <code class="docutils literal notranslate"><span class="pre">level</span></code> on a project, dataset, sample or measurement. <code class="docutils literal notranslate"><span class="pre">level</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;view&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;edit&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;manage&quot;</span></code>, standing for the <code class="docutils literal notranslate"><span class="pre">view_&lt;model&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">change_&lt;model&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">delete_&lt;model&gt;</span></code> permissions. Returns <code class="docutils literal notranslate"><span class="pre">False</span></code> when <code class="docutils literal notranslate"><span class="pre">obj</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> or is not one of those four, and for a visitor who is not signed in. Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for any other level. The template tag of the same name is in <a class="reference internal" href="../site-pages-and-appearance/template-tags.html"><span class="std std-doc">Template tags</span></a>. The levels are described in <a class="reference internal" href="../roles-and-permissions/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 </section>
+<section id="record-is-visible">
+<h3><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code><a class="headerlink" aria-label="Link to this heading: record_is_visible" href="#record-is-visible" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">record_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns whether the request’s user may see <code class="docutils literal notranslate"><span class="pre">obj</span></code>, by the rule of the record’s own page. A project or dataset is visible when it is public, or to someone who holds <code class="docutils literal notranslate"><span class="pre">view_project</span></code> or <code class="docutils literal notranslate"><span class="pre">view_dataset</span></code> on it. A sample or measurement is visible when its <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code> includes it. Any other record, and <code class="docutils literal notranslate"><span class="pre">None</span></code>, passes. Every plugin page applies it before its own <code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">permission</span></code>, and the answer is kept on the request, so a page with many tabs asks once. Import it from <code class="docutils literal notranslate"><span class="pre">fairdm.plugins</span></code>.</p>
+</section>
 <section id="can-open">
 <h3><code class="docutils literal notranslate"><span class="pre">can_open</span></code><a class="headerlink" aria-label="Link to this heading: can_open" href="#can-open" title="Link to this heading">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">can_open</span><span class="p">(</span><span class="n">view_class</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when the view’s <code class="docutils literal notranslate"><span class="pre">check</span></code> passes and every permission in its <code class="docutils literal notranslate"><span class="pre">permission</span></code> is held. Both the navigation entry and the page itself ask this one function. It reads only the <code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">permission</span></code> of the class it is given. An additional view takes nothing from its plugin.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when the reader may see the record (<a class="reference internal" href="#record-is-visible"><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code></a>), the view’s <code class="docutils literal notranslate"><span class="pre">check</span></code> passes and every permission in its <code class="docutils literal notranslate"><span class="pre">permission</span></code> is held. A plugin that refuses because the reader may not see the record answers 404, so the address confirms nothing. Both the navigation entry and the page itself ask this one function. It reads only the <code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">permission</span></code> of the class it is given. An additional view takes nothing from its plugin.</p>
 </section>
 <section id="reverse">
 <h3><code class="docutils literal notranslate"><span class="pre">reverse</span></code><a class="headerlink" aria-label="Link to this heading: reverse" href="#reverse" title="Link to this heading">¶</a></h3>
@@ -1259,6 +1268,7 @@ members the page answers 200 and its empty state says that nobody is affiliated.
 <li><a class="daisy-toc-link reference internal" href="#is-instance-of"><code class="docutils literal notranslate"><span class="pre">is_instance_of</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="docutils literal notranslate"><span class="pre">has_perm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-level"><code class="docutils literal notranslate"><span class="pre">holds_level</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-is-visible"><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-open"><code class="docutils literal notranslate"><span class="pre">can_open</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reverse"><code class="docutils literal notranslate"><span class="pre">reverse</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#slugify"><code class="docutils literal notranslate"><span class="pre">slugify</span></code></a></li>

@@ -61,4 +61,5 @@ do not restate earlier ones, only build past them.
 0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder
 0053-a-production-portal-keeps-its-files-and-backups-on-s3
 0054-every-metadata-format-is-defined-once-in-the-format-list
+0055-no-page-opens-a-record-its-reader-may-not-see
 ```

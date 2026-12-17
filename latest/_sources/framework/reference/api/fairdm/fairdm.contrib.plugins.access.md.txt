@@ -15,6 +15,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`record_is_visible <fairdm.contrib.plugins.access.record_is_visible>`
+  - ```{autodoc2-docstring} fairdm.contrib.plugins.access.record_is_visible
+    :summary:
+    ```
 * - {py:obj}`is_instance_of <fairdm.contrib.plugins.access.is_instance_of>`
   - ```{autodoc2-docstring} fairdm.contrib.plugins.access.is_instance_of
     :summary:
@@ -55,6 +59,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.plugins.access.logger
     :summary:
     ```
+* - {py:obj}`VISIBLE_MEMO_ATTR <fairdm.contrib.plugins.access.VISIBLE_MEMO_ATTR>`
+  - ```{autodoc2-docstring} fairdm.contrib.plugins.access.VISIBLE_MEMO_ATTR
+    :summary:
+    ```
 * - {py:obj}`LEVEL_ACTIONS <fairdm.contrib.plugins.access.LEVEL_ACTIONS>`
   - ```{autodoc2-docstring} fairdm.contrib.plugins.access.LEVEL_ACTIONS
     :summary:
@@ -71,6 +79,23 @@
 ```{autodoc2-docstring} fairdm.contrib.plugins.access.logger
 ```
 
+````
+
+````{py:data} VISIBLE_MEMO_ATTR
+:canonical: fairdm.contrib.plugins.access.VISIBLE_MEMO_ATTR
+:value: >
+   '_fairdm_plugin_visible_cache'
+
+```{autodoc2-docstring} fairdm.contrib.plugins.access.VISIBLE_MEMO_ATTR
+```
+
+````
+
+````{py:function} record_is_visible(request: django.http.HttpRequest, obj: django.db.models.Model | None) -> bool
+:canonical: fairdm.contrib.plugins.access.record_is_visible
+
+```{autodoc2-docstring} fairdm.contrib.plugins.access.record_is_visible
+```
 ````
 
 ````{py:function} is_instance_of(*model_classes: type[django.db.models.Model]) -> collections.abc.Callable[..., bool]

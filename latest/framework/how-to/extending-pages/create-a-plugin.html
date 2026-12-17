@@ -444,6 +444,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -521,10 +522,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>Fill <code class="docutils literal notranslate"><span class="pre">page.content</span></code>. If you fill the outer <code class="docutils literal notranslate"><span class="pre">content</span></code> block instead, you replace the whole page, heading and layout included.</p>
 </li>
-<li><p>To add data of your own, override <code class="docutils literal notranslate"><span class="pre">get_context_data</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<li><p>To add data of your own, override <code class="docutils literal notranslate"><span class="pre">get_context_data</span></code>. Read related records through <code class="docutils literal notranslate"><span class="pre">visible_to(self.request.user)</span></code>, so the page shows only what the reader may see. A sample’s measurements can sit in another dataset, a private one included, and a plain <code class="docutils literal notranslate"><span class="pre">filter</span></code> would show them to everyone.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">context</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_context_data</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">context</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">]</span> <span class="o">=</span> <span class="n">summarise</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_object</span><span class="p">)</span>
+    <span class="n">context</span><span class="p">[</span><span class="s2">"measurements"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="n">sample</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_object</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">context</span>
 </pre></div>
 </div>
@@ -541,7 +547,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 <p>The address segment is the class name, slugified. Set <code class="docutils literal notranslate"><span class="pre">url_path</span></code> to choose your own, as listed in <a class="reference internal" href="../../reference/plugins-and-addons/plugins.html"><span class="std std-doc">Plugins</span></a>.</p>
-<p>Everyone who can reach a sample can open the page, because the plugin states no rule. To restrict it, see <a class="reference internal" href="restrict-a-plugin-to-some-users.html"><span class="std std-doc">How to restrict a plugin to some users</span></a>. To give the plugin more pages, see <a class="reference internal" href="add-pages-to-a-plugin.html"><span class="std std-doc">How to add pages to a plugin</span></a>.</p>
+<p>Everyone who may see the sample can open the page, because the plugin states no rule of its own. A page of a project, dataset, sample or measurement never opens for someone who may not see the record, whatever rule it states, and answers them that it was not found. To restrict it, see <a class="reference internal" href="restrict-a-plugin-to-some-users.html"><span class="std std-doc">How to restrict a plugin to some users</span></a>. To give the plugin more pages, see <a class="reference internal" href="add-pages-to-a-plugin.html"><span class="std std-doc">How to add pages to a plugin</span></a>.</p>
 <p>A plugin can be registered against a project, dataset, sample, measurement or contributor. To register it against several, give <code class="docutils literal notranslate"><span class="pre">register</span></code> each model.</p>
 </section>
 </section>

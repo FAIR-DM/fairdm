@@ -444,6 +444,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -494,6 +495,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><code class="docutils literal notranslate"><span class="pre">can_open</span></code> / <code class="docutils literal notranslate"><span class="pre">has_perm</span></code> — the access decision and its memoised permission check</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">holds_level</span></code> — whether the viewer holds a level on a record</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">is_instance_of</span></code> — narrows a plugin to one subtype of a polymorphic record</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">record_is_visible</span></code> — whether the viewer may see a record, which every page applies</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reverse</span></code> — resolves a plugin address for a record</p></li>
 </ul>
 <p>Attributes are resolved on first access because Django imports this package during

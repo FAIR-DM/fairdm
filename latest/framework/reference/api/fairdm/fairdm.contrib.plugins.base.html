@@ -444,6 +444,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -503,6 +504,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.base_object"><code class="docutils literal notranslate"><span class="pre">Plugin.base_object()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_base_object"><code class="docutils literal notranslate"><span class="pre">Plugin.get_base_object()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_queryset"><code class="docutils literal notranslate"><span class="pre">Plugin.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.handle_no_permission"><code class="docutils literal notranslate"><span class="pre">Plugin.handle_no_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.has_permission"><code class="docutils literal notranslate"><span class="pre">Plugin.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_context_data"><code class="docutils literal notranslate"><span class="pre">Plugin.get_context_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_page_context"><code class="docutils literal notranslate"><span class="pre">Plugin.get_page_context()</span></code></a></li>
@@ -715,6 +717,15 @@ ValueError: The mount has no model, or none of the model’s lookup kwargs are i
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.base.Plugin.handle_no_permission">
+<span class="sig-name descname"><span class="pre">handle_no_permission</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: handle_no_permission" href="#fairdm.contrib.plugins.base.Plugin.handle_no_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Answer 404 to a reader who may not see the record.</p>
+<p>The address then confirms nothing about the record.</p>
+<p>Raises:
+Http404: The reader may not see the record.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.plugins.base.Plugin.has_permission">
 <span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: has_permission" href="#fairdm.contrib.plugins.base.Plugin.has_permission" title="Link to this definition">¶</a></dt>
 <dd><p>Decide with :func:<code class="docutils literal notranslate"><span class="pre">~fairdm.contrib.plugins.access.can_open</span></code>, as the navigation entry does.</p>
@@ -831,6 +842,7 @@ registered type, and an empty string for anything else.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.base_object"><code class="docutils literal notranslate"><span class="pre">Plugin.base_object()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_base_object"><code class="docutils literal notranslate"><span class="pre">Plugin.get_base_object()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_queryset"><code class="docutils literal notranslate"><span class="pre">Plugin.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.handle_no_permission"><code class="docutils literal notranslate"><span class="pre">Plugin.handle_no_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.has_permission"><code class="docutils literal notranslate"><span class="pre">Plugin.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_context_data"><code class="docutils literal notranslate"><span class="pre">Plugin.get_context_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.base.Plugin.get_page_context"><code class="docutils literal notranslate"><span class="pre">Plugin.get_page_context()</span></code></a></li>
