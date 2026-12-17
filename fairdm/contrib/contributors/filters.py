@@ -5,15 +5,37 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from django_countries import countries
 from mvp.filters import SearchFilter
+from mvp_forms.countries import CountrySelect
 
-from .models import Contributor, Person
+from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
+from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+
+from .models import Contributor, Organization, Person
+
+
+def country_filter(**kwargs):
+    """Return a filter on a country, drawn as a searchable list with each country's flag.
+
+    Args:
+        **kwargs: Passed to the filter, such as ``field_name``.
+
+    Returns:
+        A ``ChoiceFilter`` over django-countries' list, drawn with ``CountrySelect``.
+    """
+    return df.ChoiceFilter(
+        label=_("Country"),
+        choices=countries,
+        empty_label="",
+        widget=CountrySelect(placeholder=_("Search countries"), open_list=True),
+        **kwargs,
+    )
 
 
 class PersonFilter(df.FilterSet):
-    """Filter people by name, and by the city, country and name of an organisation they belong to.
+    """Filter people by name, and by the city, country and organisation they belong to.
 
-    A public list, so nothing here narrows by account state: who is staff or deactivated
-    is for the administration interface.
+    A public list, so nothing here narrows by account state: who is staff or
+    deactivated is for the administration interface.
     """
 
     q = SearchFilter(fields=["name"], label=_("Contributor Name"))
@@ -23,39 +45,30 @@ class PersonFilter(df.FilterSet):
         lookup_expr="icontains",
         distinct=True,
     )
-    country = df.ChoiceFilter(
-        label=_("Country"),
-        field_name="affiliations__organization__country",
-        choices=countries,
-        distinct=True,
+    country = country_filter(
+        field_name="affiliations__organization__country", distinct=True
     )
-    affiliation = df.CharFilter(
+    affiliation = RecordMultipleFilter(
+        OrganizationMultipleChoiceField,
         label=_("Affiliation"),
-        field_name="affiliations__organization__name",
-        lookup_expr="icontains",
+        field_name="affiliations__organization",
+        distinct=True,
     )
 
     class Meta:
         model = Person
-        fields = ["city", "country"]
+        fields = ["city", "country", "affiliation"]
 
 
 class OrganizationFilter(df.FilterSet):
     """Filter organisations by name, city and country."""
 
     q = SearchFilter(fields=["name"], label=_("Name"))
-
-    city = df.CharFilter(
-        lookup_expr="icontains",
-        label=_("City"),
-    )
-    country = df.CharFilter(
-        lookup_expr="icontains",
-        label=_("Country"),
-    )
+    city = df.CharFilter(lookup_expr="icontains", label=_("City"))
+    country = country_filter()
 
     class Meta:
-        model = Contributor
+        model = Organization
         fields = ["city", "country"]
 
 
