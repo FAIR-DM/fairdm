@@ -350,3 +350,196 @@ class TestMergeRefusesToDiscardAnAccountForPeopleCare:
         merge_persons(keep_person, discard_person, initiated_by=community_manager)
 
         assert not Person.objects.filter(pk=discard_person.pk).exists()
+
+
+class TestMergeLeavesTheAccountStateAlone:
+    def test_two_profiles_nobody_holds_stay_unclaimed(self, db, discard_person):
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        survivor = Person.objects.create_unclaimed(first_name="Ghost", last_name="Two")
+
+        merge_persons(survivor, discard_person)
+
+        survivor.refresh_from_db()
+        assert survivor.is_claimed is False
+        assert survivor.can_sign_in() is False
+
+    def test_a_deactivated_survivor_stays_deactivated(self, db, discard_person):
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import PersonFactory
+
+        survivor = PersonFactory(is_claimed=True, is_active=False, password="x")
+
+        merge_persons(survivor, discard_person)
+
+        survivor.refresh_from_db()
+        assert survivor.is_active is False
+
+
+class TestMergeKeepsWhatBothHeld:
+    def test_the_roles_of_both_are_kept_on_a_shared_record(
+        self, db, keep_person, discard_person
+    ):
+        from controlled_vocabularies.models import Record
+
+        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
+        from fairdm.factories import ContributionFactory, ProjectFactory
+
+        project = ProjectFactory()
+        first, second = Record.objects.filter(scheme__uri=CONTRIBUTOR_ROLES).order_by(
+            "pk"
+        )[:2]
+        kept = ContributionFactory(content_object=project, contributor=keep_person)
+        kept.roles.set([first])
+        discarded = ContributionFactory(
+            content_object=project, contributor=discard_person
+        )
+        discarded.roles.set([second])
+
+        merge_persons(keep_person, discard_person)
+
+        entry = Contribution.objects.get(
+            object_id=str(project.pk), contributor=keep_person
+        )
+        assert set(entry.roles.all()) == {first, second}
+
+    def test_a_shared_record_names_the_survivor_when_either_was_named(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import ContributionFactory, ProjectFactory
+
+        project = ProjectFactory()
+        ContributionFactory(
+            content_object=project, contributor=keep_person, in_citation=False
+        )
+        ContributionFactory(
+            content_object=project, contributor=discard_person, in_citation=True
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        entry = Contribution.objects.get(
+            object_id=str(project.pk), contributor=keep_person
+        )
+        assert entry.in_citation is True
+
+    def test_the_owner_of_an_organisation_both_belong_to_stays_its_owner(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import AffiliationFactory, OrganizationFactory
+
+        org = OrganizationFactory()
+        AffiliationFactory(
+            person=keep_person, organization=org, type=Affiliation.MembershipType.MEMBER
+        )
+        AffiliationFactory(
+            person=discard_person,
+            organization=org,
+            type=Affiliation.MembershipType.OWNER,
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        assert org.owner() == keep_person
+        assert Affiliation.objects.filter(organization=org).count() == 1
+
+    def test_the_survivors_primary_affiliation_stays_primary(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import AffiliationFactory, OrganizationFactory
+
+        own = AffiliationFactory(
+            person=keep_person, organization=OrganizationFactory(), is_primary=True
+        )
+        AffiliationFactory(
+            person=discard_person, organization=OrganizationFactory(), is_primary=True
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        primaries = Affiliation.objects.filter(person=keep_person, is_primary=True)
+        assert list(primaries) == [own]
+        assert Affiliation.objects.filter(person=keep_person).count() == 2
+
+    def test_the_survivor_keeps_one_primary_email_address(
+        self, db, keep_person, discard_person
+    ):
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        EmailAddress.objects.create(
+            user=keep_person, email="keep@example.org", primary=True, verified=True
+        )
+        EmailAddress.objects.create(
+            user=discard_person, email="discard@example.org", primary=True, verified=True
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        addresses = EmailAddress.objects.filter(user=keep_person)
+        assert {(a.email, a.primary) for a in addresses} == {
+            ("keep@example.org", True),
+            ("discard@example.org", False),
+        }
+
+    def test_the_discarded_persons_email_becomes_an_unconfirmed_address_of_the_survivor(
+        self, db, keep_person
+    ):
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import PersonFactory
+
+        discard = PersonFactory(email="credited@example.org")
+
+        merge_persons(keep_person, discard)
+
+        address = EmailAddress.objects.get(email="credited@example.org")
+        assert (address.user_id, address.primary, address.verified) == (
+            keep_person.pk,
+            False,
+            False,
+        )
+
+
+class TestMergeRefusesWhatWouldBeLost:
+    def test_a_discarded_person_holding_a_portal_role_is_refused(
+        self, db, keep_person, discard_person, superuser
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.contrib.contributors.exceptions import ClaimingError
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        discard_person.groups.add(Group.objects.create(name="A portal role"))
+
+        with pytest.raises(ClaimingError):
+            merge_persons(keep_person, discard_person, initiated_by=superuser)
+
+        assert Person.objects.filter(pk=discard_person.pk).exists()
+
+    def test_a_discarded_person_with_a_waiting_organisation_request_is_refused(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.contributors.exceptions import ClaimingError
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.contrib.contributors.services.merge import merge_persons
+        from fairdm.factories import OrganizationRequestFactory
+
+        OrganizationRequestFactory(person=discard_person)
+
+        with pytest.raises(ClaimingError):
+            merge_persons(keep_person, discard_person)
+
+        assert Person.objects.filter(pk=discard_person.pk).exists()
