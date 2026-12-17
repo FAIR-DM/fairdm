@@ -1,6 +1,6 @@
 # Move a portal's files and backups to S3
 
-A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one ([`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdm-e702-a-file-storage-on-s3-names-no-bucket)). You follow this guide once, when a portal that kept its files on a volume moves to the FairDM release that made S3 the production storage.
+A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one ([`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)). You follow this guide once, when a portal that kept its files on a volume moves to the FairDM release that made S3 the production storage.
 
 ## Before you start
 
