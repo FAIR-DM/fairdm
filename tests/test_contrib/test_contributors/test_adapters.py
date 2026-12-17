@@ -59,6 +59,7 @@ def _make_sociallogin(uid: str, request=None) -> MagicMock:
     sl = MagicMock()
     sl.account.uid = uid
     sl.account.provider = "orcid"
+    sl.is_existing = False
     sl.request = request
     return sl
 
@@ -346,8 +347,33 @@ class TestSigningUpAsACreditedProfile:
         self.sign_up(client)
 
         assert Person.objects.count() == people_before
+
+    def test_the_profile_gets_the_password_only_once_the_code_is_confirmed(
+        self, client, db
+    ):
+        invited = PersonFactory(email=self.address, is_claimed=False)
+
+        response = self.sign_up(client)
         invited.refresh_from_db()
-        assert invited.has_usable_password()
+        assert not invited.has_usable_password()
+
+        client.post(response.url, {"code": mailed_code()})
+
+        invited.refresh_from_db()
+        assert invited.check_password("a-new-Passw0rd!")
+
+    @pytest.mark.parametrize("verification", ["optional", "none"])
+    def test_without_mandatory_verification_the_profile_is_not_taken_over(
+        self, client, db, settings, verification
+    ):
+        settings.ACCOUNT_EMAIL_VERIFICATION = verification
+        invited = PersonFactory(email=self.address, is_claimed=False)
+
+        self.sign_up(client)
+
+        invited.refresh_from_db()
+        assert not invited.has_usable_password()
+        assert client.session.get("_auth_user_id") != str(invited.pk)
 
     def test_the_profile_is_claimed_only_once_the_code_is_confirmed(self, client, db):
         invited = PersonFactory(email=self.address, is_claimed=False)
@@ -703,3 +729,16 @@ class TestSigningInWithOrcid:
         assert unclaimed_person_with_orcid.is_claimed is True
         assert linked_user_ids(ORCID_UID) == [unclaimed_person_with_orcid.pk]
         assert orcid_holders(ORCID_UID) == [unclaimed_person_with_orcid.pk]
+
+    def test_an_orcid_account_connected_to_someone_stays_with_them(
+        self, orcid_app, signed_in, unclaimed_person_with_orcid
+    ):
+        SocialAccount.objects.create(provider="orcid", uid=ORCID_UID, user=signed_in)
+        request = orcid_request(AnonymousUser())
+
+        run_login(request, orcid_login(ORCID_UID, process="login", next_url=None))
+
+        unclaimed_person_with_orcid.refresh_from_db()
+        assert unclaimed_person_with_orcid.is_claimed is False
+        assert linked_user_ids(ORCID_UID) == [signed_in.pk]
+        assert request.user == signed_in
