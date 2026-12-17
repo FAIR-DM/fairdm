@@ -481,7 +481,10 @@ class TestMergeKeepsWhatBothHeld:
             user=keep_person, email="keep@example.org", primary=True, verified=True
         )
         EmailAddress.objects.create(
-            user=discard_person, email="discard@example.org", primary=True, verified=True
+            user=discard_person,
+            email="discard@example.org",
+            primary=True,
+            verified=True,
         )
 
         merge_persons(keep_person, discard_person)

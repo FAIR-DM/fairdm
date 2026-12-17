@@ -28,7 +28,6 @@ from fairdm.contrib.identity.models import Identity
 from .joining import credits_of
 from .models import Invitation, ProfileClaim
 
-
 OWN_CLAIM_REFUSAL = gettext_lazy(
     "This is your own claim, so another Community Manager decides it."
 )
@@ -162,8 +161,8 @@ class Reviewing:
         Raises:
             ReviewRefused: The claim is decided already, is the manager's own, its
                 profile is gone, or the join refuses it, for instance because the
-                profile was claimed or has signed in since. The claim stays as it was, and a refused join keeps
-                its entry in the claiming log.
+                profile was claimed or has signed in since. The claim stays as it
+                was, and a refused join keeps its entry in the claiming log.
         """
         refusal = ""
         with transaction.atomic():

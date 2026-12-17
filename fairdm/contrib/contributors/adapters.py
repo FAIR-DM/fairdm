@@ -56,8 +56,9 @@ def credited_profile(email):
     ).first()
 
 
-PENDING_PASSWORD = "fairdm_pending_password"
-"""The session key holding a taken-over profile's new password until its address is confirmed."""
+PENDING_SIGN_UP = "fairdm_pending_sign_up"
+"""The session key holding a taken-over profile's new password until its address
+is confirmed."""
 
 
 def profile_to_take_over(request, email):
@@ -87,7 +88,7 @@ def profile_to_take_over(request, email):
 
 
 def apply_pending_password(request, person, email):
-    """Give a taken-over profile the password chosen at sign-up, now its address is confirmed.
+    """Give a taken-over profile its sign-up password once its address is confirmed.
 
     Does nothing unless this session signed up as ``person`` with ``email``.
 
@@ -97,12 +98,12 @@ def apply_pending_password(request, person, email):
         email: The confirmed address.
     """
     session = getattr(request, "session", None)
-    pending = session.get(PENDING_PASSWORD) if session is not None else None
+    pending = session.get(PENDING_SIGN_UP) if session is not None else None
     if not pending:
         return
     if pending["pk"] != person.pk or pending["email"].lower() != (email or "").lower():
         return
-    del session[PENDING_PASSWORD]
+    del session[PENDING_SIGN_UP]
     person.password = pending["password"]
     person.save(update_fields=["password"])
 
@@ -172,8 +173,8 @@ class AccountAdapter(DefaultAccountAdapter):
         for field, value in stored.items():
             setattr(user, field, value)
         if user.pk and not request.session.get("account_verified_email"):
-            # The profile gets the password once the address is confirmed, in this session.
-            request.session[PENDING_PASSWORD] = {
+            # The profile gets the password once this session confirms the address.
+            request.session[PENDING_SIGN_UP] = {
                 "pk": user.pk,
                 "email": user.email,
                 "password": user.password,
