@@ -40,8 +40,8 @@ class FileReader:
         MAX_UNCOMPRESSED: The largest a workbook may be once every part of it is
             unpacked.
         MAX_UNCOMPRESSED_ODS: The largest an OpenDocument spreadsheet may be once
-            every part of it is unpacked. odfpy builds the whole document in memory at about
-            twenty times the size of the XML, so this is far below
+            every part of it is unpacked. odfpy builds the whole document in memory
+            at about twenty times the size of the XML, so this is far below
             ``MAX_UNCOMPRESSED``.
         MAX_REPEAT: The most empty cells one repeated cell of an OpenDocument row
             is expanded to.
