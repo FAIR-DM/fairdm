@@ -13,8 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contrib.formats.writers.datacite
 fairdm.contrib.formats.writers.jsonld
+fairdm.contrib.formats.writers.datacite
 fairdm.contrib.formats.writers.citation
 ```
 

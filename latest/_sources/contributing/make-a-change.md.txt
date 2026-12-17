@@ -41,4 +41,4 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
 
 ## The result
 
-The pull request runs four required checks: `call-build / Code Quality`, `call-build / Security Scan`, `call-build / Build Package` and `call-tests / Test Python 3.13, Django 6.0`. A maintainer reviews it once they pass, and merges it.
+The pull request runs four required checks: `call-build / Code Quality`, `call-build / Security Scan`, `call-build / Build Package` and `call-tests / Test Python 3.13, Django 6.0`. `call-build / Security Scan` fails when a locked dependency has a known vulnerability with a published fix; upgrade the dependency in `pyproject.toml` and `uv.lock` to pass it. The job summary lists every known vulnerability, those with no fix yet included, and every bandit finding, neither of which fails the check. A maintainer reviews the pull request once the checks pass, and merges it.

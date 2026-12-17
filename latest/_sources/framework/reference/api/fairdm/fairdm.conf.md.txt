@@ -22,13 +22,13 @@ fairdm.conf.settings
 :titlesonly:
 :maxdepth: 1
 
-fairdm.conf.development
 fairdm.conf.urls
-fairdm.conf.addons
-fairdm.conf.setup
-fairdm.conf.environment
+fairdm.conf.development
 fairdm.conf.checks
 fairdm.conf.celery
+fairdm.conf.setup
+fairdm.conf.environment
+fairdm.conf.addons
 ```
 
 ## Package Contents
