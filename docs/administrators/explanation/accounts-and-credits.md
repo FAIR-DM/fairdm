@@ -78,7 +78,7 @@ The portal refuses to remove the last person who can manage a record. How that w
 
 ### Merging two profiles keeps one credit
 
-When two profiles are merged and both are credited on the same record, one credit remains, at the higher of the two levels. A person who was credited where the other was not keeps that credit and its level. Details are in [Profile claims](../../users/explanation/profile-claims.md).
+When two profiles are merged and both are credited on the same record, one credit remains, at the higher of the two levels, with the roles of both. A person who was credited where the other was not keeps that credit and its level. Details are in [Profile claims](../../users/explanation/profile-claims.md).
 
 ## Why a superuser account and a person account stay apart
 

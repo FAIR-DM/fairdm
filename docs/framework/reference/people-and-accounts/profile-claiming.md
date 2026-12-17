@@ -38,13 +38,15 @@ The adapter and the signal handlers call `claim_via_orcid` and `claim_via_email`
 | Member | What it does |
 |---|---|
 | `SocialAccountAdapter.get_db_user_by_orcid(orcid_id)` | Returns the contributor that holds the ORCID iD in a `ContributorIdentifier`, or `None` |
-| `SocialAccountAdapter.pre_social_login(request, sociallogin)` | For an ORCID sign-in, finds the profile that holds the iD. When that profile is unclaimed, it calls `claim_via_orcid` and raises allauth's `ImmediateHttpResponse` with a redirect to the sign-up step. When that profile is deactivated, `claim_via_orcid` refuses it and the response is allauth's authentication error page instead, so no sign-up follows. A claimed profile is left to allauth's normal flow, because an identifier row can be written by an administrator or an import and does not prove identity |
+| `SocialAccountAdapter.pre_social_login(request, sociallogin)` | For an ORCID sign-in, finds the profile that holds the iD. When that profile is unclaimed, it calls `claim_via_orcid` and raises allauth's `ImmediateHttpResponse` with a redirect to the sign-up step. When that profile is deactivated, `claim_via_orcid` refuses it and the response is allauth's authentication error page instead, so no sign-up follows. A claimed profile is left to allauth's normal flow, because an identifier row can be written by an administrator or an import and does not prove identity. An ORCID account already connected to a person (`sociallogin.is_existing`) signs that person in and is never moved to the profile |
 | `SocialAccountAdapter.save_user(request, sociallogin, form=None)` | For an ORCID sign-up, adopts the unclaimed, active profile that holds the iD. A deactivated profile is never adopted, and its email is never replaced. When no profile holds it, creates the user and attaches the iD |
 | `SocialAccountAdapter.populate_user(request, sociallogin, data)` | Fills the user from the ORCID record with `ORCIDTransform` |
 | `SocialAccountAdapter.is_open_for_signup(request, sociallogin)` | True when the `allow_signup` waffle switch is active and allauth agrees |
-| `AccountAdapter.new_user(request)` | Returns the profile `credited_profile` finds for the email posted, which the sign-up then becomes and which stays unclaimed until its email is confirmed. Otherwise builds the person a sign-up creates, marked claimed. A profile adopted during an ORCID sign-up already exists, so it does not pass through here and stays as it was |
+| `AccountAdapter.new_user(request)` | Returns the profile `profile_to_take_over` finds for the email posted, which the sign-up then becomes and which stays unclaimed until its email is confirmed. Otherwise builds the person a sign-up creates, marked claimed. A profile adopted during an ORCID sign-up already exists, so it does not pass through here and stays as it was |
 | `AccountAdapter.get_signup_redirect_url(request)` | The address of the name step, `onboarding:name`, which is where a new account goes first |
-| `profile_to_take_over(request, email)` | In `fairdm.contrib.contributors.adapters`. `credited_profile(email)` unless the session holds a verified address (`account_verified_email`) that differs from `email`, then None. It stops a visitor changing the sign-up form's email after an invitation to take over another profile. `new_user` and the sign-up form use it |
+| `profile_to_take_over(request, email)` | In `fairdm.contrib.contributors.adapters`. When the session holds a verified address (`account_verified_email`), `credited_profile(email)` if `email` is that address and None otherwise, which stops a visitor changing the sign-up form's email after an invitation to take over another profile. Without one, `credited_profile(email)` only while `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, and None otherwise. `new_user` and the sign-up form use it |
+| `AccountAdapter.save_user(request, user, form, commit=True)` | For a profile being taken over without a verified address in the session, keeps the chosen password's hash in the session under `PENDING_PASSWORD` and leaves the profile with an unusable password |
+| `apply_pending_password(request, person, email)` | In `fairdm.contrib.contributors.adapters`. Gives the person the password kept under `PENDING_PASSWORD` when this session signed up as them with `email`. The `email_confirmed` receiver calls it before it claims the profile |
 | `credited_profile(email)` | In `fairdm.contrib.contributors.adapters`. The profile that was credited under the email before anyone joined with it, matched without regard to case, or None. A deactivated profile, a claimed one and one that has signed in are never returned |
 | `SignupForm.validate_unique_email(value)` | In `fairdm.contrib.contributors.forms.account`. Accepts an email `credited_profile` finds, which allauth would refuse as taken |
 | `AccountAdapter.is_open_for_signup(request)` | False when the `allow_signup` switch is off. True when the session holds a verified email address (`account_verified_email`). Otherwise true unless `FAIRDM_INVITATION_ONLY_SIGNUP` is set |
@@ -89,21 +91,23 @@ The page offers three answers. **This is me: set up my account** puts the invite
 
 `merge_persons(person_keep, person_discard, method=None, initiated_by=None)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person, when either has its name withheld, so the kept details are not deleted, and when `initiated_by` may not discard `person_discard`.
 
+`merge_persons` raises `ClaimingError` when the discarded person holds a portal role (any group) or has an `OrganizationRequest` waiting, because the merge would lose them. `ROLE_MERGE_REFUSAL` and `REQUEST_MERGE_REFUSAL` are the messages.
+
 `may_merge_away(person, by)` says whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`), because the survivor takes its credits, levels, organization ownership, email addresses and sign-ins. With `by` as `None`, as from a shell, it answers yes. The administration's merge page asks it before it shows the form and passes the signed-in user as `initiated_by`. `ACCOUNT_MERGE_REFUSAL` is the message a refusal gives, with `%(person)s` for the person.
 
 What moves from the discarded person to the kept person:
 
 | Data | Rule |
 |---|---|
-| Contributions | A record both people are credited on keeps the kept person's credit, with its organization as it is, at the higher of the two levels. The discarded person's credit there is deleted. A credit only the discarded person held moves, with its level |
+| Contributions | A record both people are credited on keeps the kept person's credit, with its organization as it is, at the higher of the two levels, with the roles of both, and with `in_citation` true when either was. The discarded person's credit there is deleted. A credit only the discarded person held moves, with its level |
 | `ContributorIdentifier` rows | Moved unless the value exists elsewhere or the kept person already holds an identifier of that type. Those are deleted |
-| `Affiliation` rows | Moved unless the kept person already has an affiliation with that organization. Those are deleted |
-| allauth `EmailAddress` rows | Moved unless the kept person already has the address (ignoring case). Those are deleted |
+| `Affiliation` rows | Moved. Where the kept person already has an affiliation with that organization, it takes the higher `type` and the discarded row is deleted. A moved row stays primary only when the kept person has no primary affiliation |
+| allauth `EmailAddress` rows | Moved unless the kept person already has the address (ignoring case). Those are deleted. A moved row stays primary only when the kept person has no primary address. The discarded person's `email`, when nobody holds it as an `EmailAddress`, is added as an unverified, non-primary address of the kept person |
 | allauth `SocialAccount` rows | All moved |
 | django-guardian `UserObjectPermission` rows | Copied for objects that are not projects, datasets, samples or measurements. A stored row grants nothing on those four, so none is copied for them |
 | `profile` and `image` | Copied when the kept person's field is empty |
 
-The kept person is marked claimed and active, the sessions of the discarded person are ended, an audit entry with the method `admin_merge` is written, and the discarded person is deleted.
+The kept person's `is_claimed` and `is_active` are left as they were, the sessions of the discarded person are ended, an audit entry with the method `admin_merge` is written, and the discarded person is deleted.
 
 ## Duplicate finder
 
