@@ -647,8 +647,8 @@ class ContributorAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelVie
         return queryset.order_by(*ordering)
 
     def get_value_fields(self):
-        """Return the fields the results are built from."""
-        return ["id", "name", "group_rank"]
+        """Return the fields the results are built from, the view's own ``value_fields`` last."""
+        return ["id", "name", "group_rank", *self.value_fields]
 
     def loaded(self, ids):
         """Load the contributors of a page with what their rows show.
