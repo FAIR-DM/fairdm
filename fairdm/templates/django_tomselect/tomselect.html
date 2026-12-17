@@ -1,9 +1,9 @@
 {% extends "django_tomselect/tomselect.html" %}
 {% comment %}
-Two things django-tomselect and django-mvp-forms do not do yet for a model-backed control:
-show a count in place of the chosen values, and fetch the first page when the control opens
-while still asking for two characters before searching. Tracked in #554, which asks for both
-upstream so that this template can go.
+Three things django-tomselect and django-mvp-forms do not do yet for a model-backed control:
+show a count in place of the chosen values, fetch the first page when the control opens while
+still asking for two characters before searching, and pass hide_placeholder on to Tom Select.
+The first two are tracked in #554, which asks for them upstream so that this template can go.
 {% endcomment %}
 {% block tomselect_url_setup %}
   {{ block.super }}
@@ -35,6 +35,11 @@ upstream so that this template can go.
       ["noneText", "countText"].forEach(function (name) {
         if (name in select.dataset) control.control.dataset[name] = select.dataset[name];
       });
+      {% if widget.hide_placeholder %}
+      // django-tomselect takes hide_placeholder but does not hand it to Tom Select.
+      control.settings.hidePlaceholder = true;
+      control.inputState();
+      {% endif %}
       {% if widget.prefer %}
       var name = "{{ widget.name|escapejs }}";
       var source = document.getElementById(

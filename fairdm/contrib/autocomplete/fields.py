@@ -116,7 +116,8 @@ class RecordFieldMixin:
             a filter's.
         search_in_list: Whether the open list carries a search box of its own. A field drawn
             where the control itself is the search, such as a filter in a toolbar dropdown,
-            turns it off so the person types into one box.
+            turns it off so the person types into one box. The box then shows the chosen
+            records by name, where it would otherwise count them.
     """
 
     view_class = None
@@ -190,10 +191,13 @@ class RecordFieldMixin:
         attrs = {}
         if self.multiple:
             plugins["plugin_checkbox_options"] = PluginCheckboxOptions()
-            attrs = {
-                "data-none-text": str(self.placeholder),
-                "data-count-text": str(self.count_text),
-            }
+            # A count stands in for the chosen records only where the search sits in the
+            # open list. Where the person types into the box itself, the box shows them.
+            if self.search_in_list:
+                attrs = {
+                    "data-none-text": str(self.placeholder),
+                    "data-count-text": str(self.count_text),
+                }
         return TomSelectConfig(
             url=f"autocomplete:{self.kind}-{self.scope}",
             value_field="id",
@@ -204,6 +208,7 @@ class RecordFieldMixin:
             load_throttle=300,
             hide_selected=False,
             close_after_select=not self.multiple,
+            hide_placeholder=not self.search_in_list,
             highlight=True,
             loading_class="ts-loading",
             attrs=attrs,
