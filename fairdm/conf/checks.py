@@ -232,15 +232,16 @@ def check_debug_false(app_configs, **kwargs):
 def check_email_verification_mandatory(app_configs, **kwargs):
     """Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not "mandatory".
 
-    A sign-up with the address of a profile nobody has claimed becomes that profile, and only a
-    confirmed address proves the person owns it.
+    A sign-up with the address of a profile nobody has claimed becomes that
+    profile, and only a confirmed address proves the person owns it.
     """
     value = getattr(settings, "ACCOUNT_EMAIL_VERIFICATION", None)
     if value == "mandatory":
         return []
     return [
         Error(
-            f"ACCOUNT_EMAIL_VERIFICATION is {value!r} - production requires 'mandatory'.",
+            f"ACCOUNT_EMAIL_VERIFICATION is {value!r} - "
+            "production requires 'mandatory'.",
             hint=(
                 "Remove the assignment from your settings, or set it to 'mandatory'. "
                 "Other values are for development only."
@@ -268,8 +269,8 @@ SMTP_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 def check_email_backend_configured(app_configs, **kwargs):
     """Report fairdm.E801 when the email backend cannot deliver mail.
 
-    Sign-up, address confirmation, password reset and invitations all send email, so a portal
-    that cannot send any lets nobody in.
+    Sign-up, address confirmation, password reset and invitations all send
+    email, so a portal that cannot send any lets nobody in.
     """
     backend = getattr(settings, "EMAIL_BACKEND", "") or ""
     if backend in NON_DELIVERING_EMAIL_BACKENDS:
@@ -282,8 +283,9 @@ def check_email_backend_configured(app_configs, **kwargs):
         Error(
             reason,
             hint=(
-                "Set EMAIL_HOST, and EMAIL_PORT, EMAIL_HOST_USER and EMAIL_HOST_PASSWORD as "
-                "your mail server needs, or set EMAIL_BACKEND to a backend that delivers mail."
+                "Set EMAIL_HOST, and EMAIL_PORT, EMAIL_HOST_USER and "
+                "EMAIL_HOST_PASSWORD as your mail server needs, or set "
+                "EMAIL_BACKEND to a backend that delivers mail."
             ),
             id="fairdm.E801",
         )

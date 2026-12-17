@@ -930,7 +930,7 @@ class TestEmailBackendCheck:
             assert check_email_backend_configured(app_configs=None) == []
 
     def test_a_third_party_backend_passes_without_a_host(self):
-        # Delivery services such as django-anymail send through an API, not an SMTP host.
+        # Delivery services such as django-anymail send through an API, not SMTP.
         from fairdm.conf.checks import check_email_backend_configured
 
         with override_settings(
@@ -956,6 +956,7 @@ class TestProductionGate:
         )
 
         assert {"fairdm.E800", "fairdm.E801"} <= {message.id for message in gate}
+
     @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY="not a key")
     def test_each_of_these_stops_a_production_boot(self, db):
         # A missing role, a development account and a backup key that cannot encrypt.
