@@ -87,6 +87,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.admin.bind_affiliation_form_user
     :summary:
     ```
+* - {py:obj}`may_change_email_of <fairdm.contrib.contributors.admin.may_change_email_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.admin.may_change_email_of
+    :summary:
+    ```
 ````
 
 ### API
@@ -202,6 +206,13 @@ Bases: {py:obj}`django.contrib.admin.SimpleListFilter`
 
 `````
 
+````{py:function} may_change_email_of(request, person) -> bool
+:canonical: fairdm.contrib.contributors.admin.may_change_email_of
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.may_change_email_of
+```
+````
+
 `````{py:class} AccountEmailInline(parent_model, admin_site)
 :canonical: fairdm.contrib.contributors.admin.AccountEmailInline
 
@@ -242,6 +253,30 @@ Bases: {py:obj}`django.contrib.admin.TabularInline`
    0
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.AccountEmailInline.extra
+```
+
+````
+
+````{py:method} has_add_permission(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission
+```
+
+````
+
+````{py:method} has_change_permission(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission
+```
+
+````
+
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission
 ```
 
 ````
@@ -788,6 +823,14 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 :canonical: fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets
+```
+
+````
+
+````{py:method} get_readonly_fields(request, obj=None)
+:canonical: fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields
+
+```{autodoc2-docstring} fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields
 ```
 
 ````

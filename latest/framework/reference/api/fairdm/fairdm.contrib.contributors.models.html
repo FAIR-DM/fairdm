@@ -566,6 +566,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.save"><code class="docutils literal notranslate"><span class="pre">Person.save()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.is_editable_by"><code class="docutils literal notranslate"><span class="pre">Person.is_editable_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.can_sign_in"><code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.holds_an_account"><code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.can_reset_password"><code class="docutils literal notranslate"><span class="pre">Person.can_reset_password()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.account_state"><code class="docutils literal notranslate"><span class="pre">Person.account_state</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.clean"><code class="docutils literal notranslate"><span class="pre">Person.clean()</span></code></a></li>
@@ -1500,6 +1501,19 @@ manager and the person has no active account.</p>
 is active and in use without being marked claimed.</p>
 <p>Returns:
 True when the account is active and the person has claimed it or has signed in.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Person.holds_an_account">
+<span class="sig-name descname"><span class="pre">holds_an_account</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: holds_an_account" href="#fairdm.contrib.contributors.models.Person.holds_an_account" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether somebody holds this person as an account, active or not.</p>
+<p>True for a superuser or staff member, a claimed person, one who has signed in,
+one with a password and one with a connected sign-in such as ORCID. Deactivation
+does not change the answer, so deactivating an account and reactivating it later
+never opens it to the people-care roles. A profile made for credit alone, or
+invited and not yet claimed, holds no account.</p>
+<p>Returns:
+True when somebody can sign in to this person, or could once reactivated.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2979,6 +2993,7 @@ details: Extra structured details.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.save"><code class="docutils literal notranslate"><span class="pre">Person.save()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.is_editable_by"><code class="docutils literal notranslate"><span class="pre">Person.is_editable_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.can_sign_in"><code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.holds_an_account"><code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.can_reset_password"><code class="docutils literal notranslate"><span class="pre">Person.can_reset_password()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.account_state"><code class="docutils literal notranslate"><span class="pre">Person.account_state</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.models.Person.clean"><code class="docutils literal notranslate"><span class="pre">Person.clean()</span></code></a></li>

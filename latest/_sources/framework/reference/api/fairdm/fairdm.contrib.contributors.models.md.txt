@@ -793,6 +793,14 @@ Bases: {py:obj}`django.contrib.auth.models.AbstractUser.Meta`
 
 ````
 
+````{py:method} holds_an_account() -> bool
+:canonical: fairdm.contrib.contributors.models.Person.holds_an_account
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Person.holds_an_account
+```
+
+````
+
 ````{py:method} can_reset_password() -> bool
 :canonical: fairdm.contrib.contributors.models.Person.can_reset_password
 

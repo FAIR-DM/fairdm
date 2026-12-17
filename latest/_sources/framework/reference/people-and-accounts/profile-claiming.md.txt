@@ -5,7 +5,7 @@ This page lists the functions, exceptions, adapters and models that take an uncl
 | Module | Holds |
 |---|---|
 | `fairdm.contrib.contributors.services.claiming` | `claim_via_orcid`, `claim_via_email`, `claim_via_token`, `join_profile` |
-| `fairdm.contrib.contributors.services.merge` | `merge_persons` |
+| `fairdm.contrib.contributors.services.merge` | `merge_persons`, `may_merge_away`, `ACCOUNT_MERGE_REFUSAL` |
 | `fairdm.contrib.contributors.services.matching` | `find_duplicate_candidates`, `candidates_for`, `Candidate`, `name_match`, `fold`, `name_parts`, `names_of`, `main_organization`, `organizations_of` |
 | `fairdm.contrib.onboarding.invitations` | `invite`, `answer`, `masked`, `InvitationRefused` |
 | `fairdm.contrib.onboarding.joining` | `credits_of`, `join`, `ask` |
@@ -87,7 +87,9 @@ The page offers three answers. **This is me: set up my account** puts the invite
 
 ## Merge service
 
-`merge_persons(person_keep, person_discard)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person, or when either has its name withheld, so the kept details are not deleted.
+`merge_persons(person_keep, person_discard, method=None, initiated_by=None)` merges `person_discard` into `person_keep` in one transaction and returns `person_keep`. Any error rolls the whole merge back. It raises `ClaimingError` when both arguments are the same person, when either has its name withheld, so the kept details are not deleted, and when `initiated_by` may not discard `person_discard`.
+
+`may_merge_away(person, by)` says whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`), because the survivor takes its credits, levels, organization ownership, email addresses and sign-ins. With `by` as `None`, as from a shell, it answers yes. The administration's merge page asks it before it shows the form and passes the signed-in user as `initiated_by`. `ACCOUNT_MERGE_REFUSAL` is the message a refusal gives, with `%(person)s` for the person.
 
 What moves from the discarded person to the kept person:
 

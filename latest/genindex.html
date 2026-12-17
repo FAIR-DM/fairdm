@@ -680,6 +680,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.conf.settings.auth.html#fairdm.conf.settings.auth.ACCOUNT_MAX_EMAIL_ADDRESSES">ACCOUNT_MAX_EMAIL_ADDRESSES (in module fairdm.conf.settings.auth)</a>
 </li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.merge.html#fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL">ACCOUNT_MERGE_REFUSAL (in module fairdm.contrib.contributors.services.merge)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.conf.settings.auth.html#fairdm.conf.settings.auth.ACCOUNT_SIGNUP_FIELDS">ACCOUNT_SIGNUP_FIELDS (in module fairdm.conf.settings.auth)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.conf.settings.auth.html#fairdm.conf.settings.auth.ACCOUNT_SIGNUP_FORM_CLASS">ACCOUNT_SIGNUP_FORM_CLASS (in module fairdm.conf.settings.auth)</a>
@@ -850,10 +852,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation.Meta">Affiliation.Meta (class in fairdm.contrib.contributors.models)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices">affiliation_choices() (in module fairdm.contrib.contributors.plugins.tab_base)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices">affiliation_choices() (in module fairdm.contrib.contributors.plugins.tab_base)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.AddPersonStep.affiliation_flow">affiliation_flow() (AddPersonStep method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.CreditAffiliationSerializer.affiliation_identifier">affiliation_identifier (CreditAffiliationSerializer attribute)</a>
@@ -6829,14 +6831,14 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.get_initials">(Person method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditIdentifiers.get_inlines">get_inlines() (EditIdentifiers method)</a>
 
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditKeyDates.get_inlines">(EditKeyDates method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.resources.html#fairdm.contrib.contributors.resources.PersonResource.get_instance">get_instance() (PersonResource method)</a>
 
       <ul>
@@ -7124,7 +7126,11 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.overview.html#fairdm.contrib.contributors.plugins.overview.Overview.get_readiness">get_readiness() (Overview method)</a>, <a href="framework/reference/api/fairdm/fairdm.core.dataset.plugins.html#fairdm.core.dataset.plugins.Overview.get_readiness">[1]</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.plugins.html#fairdm.core.project.plugins.Overview.get_readiness">[2]</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.OrganizationAdmin.get_readonly_fields">get_readonly_fields() (OrganizationAdmin method)</a>
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields">(UserAdmin method)</a>
 </li>
+      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.get_recent_contributions">get_recent_contributions() (Contributor method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.overview.html#fairdm.contrib.contributors.plugins.overview.Overview.get_record_card">get_record_card() (Overview method)</a>
@@ -7469,9 +7475,11 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.ProjectAdmin.has_abstract">(ProjectAdmin method)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.identity.admin.html#fairdm.contrib.identity.admin.AuthorityAdmin.has_add_permission">has_add_permission() (AuthorityAdmin method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission">has_add_permission() (AccountEmailInline method)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.identity.admin.html#fairdm.contrib.identity.admin.AuthorityAdmin.has_add_permission">(AuthorityAdmin method)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin.has_add_permission">(ClaimingAuditLogAdmin method)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.identity.admin.html#fairdm.contrib.identity.admin.IdentityAdmin.has_add_permission">(IdentityAdmin method)</a>
@@ -7483,9 +7491,11 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.WithheldProfileAdmin.has_add_permission">(WithheldProfileAdmin method)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationAdmin.has_change_permission">has_change_permission() (AffiliationAdmin method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission">has_change_permission() (AccountEmailInline method)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationAdmin.has_change_permission">(AffiliationAdmin method)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin.has_change_permission">(ClaimingAuditLogAdmin method)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.admin.html#fairdm.contrib.onboarding.admin.InvitationAdmin.has_change_permission">(InvitationAdmin method)</a>
@@ -7503,9 +7513,11 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.has_data">has_data() (Dataset method)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationAdmin.has_delete_permission">has_delete_permission() (AffiliationAdmin method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission">has_delete_permission() (AccountEmailInline method)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationAdmin.has_delete_permission">(AffiliationAdmin method)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.identity.admin.html#fairdm.contrib.identity.admin.AuthorityAdmin.has_delete_permission">(AuthorityAdmin method)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ClaimingAuditLogAdmin.has_delete_permission">(ClaimingAuditLogAdmin method)</a>
@@ -7646,6 +7658,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.holder_of">holder_of() (Identifying static method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.holds">holds() (Managing method)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.holds_an_account">holds_an_account() (Person method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.plugins.access.html#fairdm.contrib.plugins.access.holds_level">holds_level() (in module fairdm.contrib.plugins.access)</a>
 
@@ -9014,6 +9028,10 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.schema.html#fairdm.contrib.import_export.schema.Column.maximum">maximum (Column attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.may_be_used_by">may_be_used_by() (RecordEditingPage class method)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.may_change_email_of">may_change_email_of() (in module fairdm.contrib.contributors.admin)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.merge.html#fairdm.contrib.contributors.services.merge.may_merge_away">may_merge_away() (in module fairdm.contrib.contributors.services.merge)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.undo.html#fairdm.contrib.import_export.undo.ImportUndo.measured">measured() (ImportUndo method)</a>
 </li>

@@ -548,6 +548,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
 
@@ -555,6 +556,32 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">ACCOUNT_MERGE_REFUSAL</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span>
+    <span class="s2">"Someone can sign in to </span><span class="si">%(person)s</span><span class="s2">, so only a superuser may merge it into "</span>
+    <span class="s2">"another person."</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="may_merge_away">
+<a class="viewcode-back" href="../../../../../framework/reference/api/fairdm/fairdm.contrib.contributors.services.merge.html#fairdm.contrib.contributors.services.merge.may_merge_away">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">may_merge_away</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Say whether ``by`` may merge ``person`` away, deleting it.</span>
+
+<span class="sd">    Only a superuser may discard a person somebody holds as an account</span>
+<span class="sd">    (:meth:`~fairdm.contrib.contributors.models.Person.holds_an_account`), because the</span>
+<span class="sd">    survivor takes its credits, levels, organisation ownership, email addresses and</span>
+<span class="sd">    sign-ins. Anyone allowed to merge may discard a profile nobody holds.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        person: The person who would be deleted.</span>
+<span class="sd">        by: The person asking, or None for code that runs without one, such as a shell.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True when the merge may discard ``person``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">by</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">by</span><span class="o">.</span><span class="n">is_superuser</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">holds_an_account</span><span class="p">()</span></div>
+
 
 
 <div class="viewcode-block" id="merge_persons">
@@ -578,14 +605,16 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        person_discard: The person that is deleted.</span>
 <span class="sd">        method: The ``ClaimMethod`` written to the claiming log. Defaults to an</span>
 <span class="sd">            administrator's merge.</span>
-<span class="sd">        initiated_by: The person who asked for the merge, for the claiming log.</span>
+<span class="sd">        initiated_by: The person who asked for the merge, for the claiming log and for</span>
+<span class="sd">            :func:`may_merge_away`.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The updated ``person_keep``.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        ClaimingError: Both arguments are the same person, or either has its name</span>
-<span class="sd">            withheld.</span>
+<span class="sd">        ClaimingError: Both arguments are the same person, either has its name</span>
+<span class="sd">            withheld, or ``initiated_by`` may not discard ``person_discard``</span>
+<span class="sd">            (:func:`may_merge_away`).</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">WithheldProfile</span>
 
@@ -597,6 +626,8 @@ window.runMermaid = runMermaid;</script>
         <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span>
             <span class="s2">"A profile with its name withheld cannot be merged, so its details stay."</span>
         <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">may_merge_away</span><span class="p">(</span><span class="n">person_discard</span><span class="p">,</span> <span class="n">initiated_by</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">ACCOUNT_MERGE_REFUSAL</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">person_discard</span><span class="p">})</span>
 
     <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
         <span class="n">_reassign_contributions</span><span class="p">(</span><span class="n">person_keep</span><span class="p">,</span> <span class="n">person_discard</span><span class="p">)</span>

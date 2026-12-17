@@ -500,10 +500,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.ClaimedStatusFilter.queryset"><code class="docutils literal notranslate"><span class="pre">ClaimedStatusFilter.queryset()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.may_change_email_of"><code class="docutils literal notranslate"><span class="pre">may_change_email_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.model"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.fields"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.extra"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.extra</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.ContributionInline"><code class="docutils literal notranslate"><span class="pre">ContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -569,6 +573,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.ordering"><code class="docutils literal notranslate"><span class="pre">UserAdmin.ordering</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.actions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_import_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_import_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_export_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_export_permission()</span></code></a></li>
@@ -659,7 +664,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Filter people by claimed or unclaimed status.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline" title="fairdm.contrib.contributors.admin.AccountEmailInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AccountEmailInline</span></code></a></p></td>
-<td><p>Inline for a person’s email addresses.</p></td>
+<td><p>Inline for a person’s email addresses, read-only where the address is guarded.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.ContributionInline" title="fairdm.contrib.contributors.admin.ContributionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionInline</span></code></a></p></td>
 <td><p>Inline for contributions.</p></td>
@@ -707,6 +712,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.bind_affiliation_form_user" title="fairdm.contrib.contributors.admin.bind_affiliation_form_user"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bind_affiliation_form_user</span></code></a></p></td>
 <td><p>Return a subclass of <code class="docutils literal notranslate"><span class="pre">form_class</span></code> with <code class="docutils literal notranslate"><span class="pre">user</span></code> bound as its default.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.admin.may_change_email_of" title="fairdm.contrib.contributors.admin.may_change_email_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">may_change_email_of</span></code></a></p></td>
+<td><p>Say whether the user may change the email addresses of <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -799,11 +807,21 @@ has not claimed. A deactivated account no longer counts as claimed.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.may_change_email_of">
+<span class="sig-name descname"><span class="pre">may_change_email_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">person</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: may_change_email_of" href="#fairdm.contrib.contributors.admin.may_change_email_of" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the user may change the email addresses of <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p>
+<p>A password reset goes to a person’s address, so only a superuser changes the
+address of a person somebody holds as an account (<code class="docutils literal notranslate"><span class="pre">Person.holds_an_account</span></code>).
+A profile nobody holds stays editable, so it can be given the address an
+invitation is sent to.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AccountEmailInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: AccountEmailInline" href="#fairdm.contrib.contributors.admin.AccountEmailInline" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
-<p>Inline for a person’s email addresses.</p>
+<p>Inline for a person’s email addresses, read-only where the address is guarded.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline.model">
@@ -821,6 +839,24 @@ has not claimed. A deactivated account no longer counts as claimed.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline.extra">
 <span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.contrib.contributors.admin.AccountEmailInline.extra" title="Link to this definition">¶</a></dt>
 <dd><p>0</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission">
+<span class="sig-name descname"><span class="pre">has_add_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_add_permission" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a new address where the user may not change the addresses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission">
+<span class="sig-name descname"><span class="pre">has_change_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_change_permission" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a changed address where the user may not change the addresses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission">
+<span class="sig-name descname"><span class="pre">has_delete_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_delete_permission" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a removed address where the user may not change the addresses.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1146,6 +1182,12 @@ membership grants a role’s rights.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields">
+<span class="sig-name descname"><span class="pre">get_readonly_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_readonly_fields" href="#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields" title="Link to this definition">¶</a></dt>
+<dd><p>Show <code class="docutils literal notranslate"><span class="pre">email</span></code> read-only to a user who may not change the address.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.admin.UserAdmin.get_form">
 <span class="sig-name descname"><span class="pre">get_form</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_form" href="#fairdm.contrib.contributors.admin.UserAdmin.get_form" title="Link to this definition">¶</a></dt>
 <dd><p>Drop <code class="docutils literal notranslate"><span class="pre">password</span></code> from the built form for a non-superuser.</p>
@@ -1219,7 +1261,9 @@ A redirect to the person’s change page.</p>
 <span class="sig-name descname"><span class="pre">merge_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: merge_view" href="#fairdm.contrib.contributors.admin.UserAdmin.merge_view" title="Link to this definition">¶</a></dt>
 <dd><p>Render the merge page for a person and merge them into the chosen person on POST.</p>
 <p>Merging deletes the discarded person and moves their affiliations, permissions, emails
-and social account, so the permission check comes first.</p>
+and social account, so the permission check comes first. A non-superuser may
+not discard a person somebody holds as an account (<code class="docutils literal notranslate"><span class="pre">may_merge_away</span></code>), and is
+sent back to that person’s page.</p>
 <p>Args:
 request: The current request.
 pk: The primary key of the person to discard.</p>
@@ -1548,10 +1592,14 @@ new_owner: The person to become owner.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.ClaimedStatusFilter.queryset"><code class="docutils literal notranslate"><span class="pre">ClaimedStatusFilter.queryset()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.may_change_email_of"><code class="docutils literal notranslate"><span class="pre">may_change_email_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.model"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.fields"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.extra"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.extra</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_add_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_add_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_change_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.AccountEmailInline.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">AccountEmailInline.has_delete_permission()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.ContributionInline"><code class="docutils literal notranslate"><span class="pre">ContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -1617,6 +1665,7 @@ new_owner: The person to become owner.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.ordering"><code class="docutils literal notranslate"><span class="pre">UserAdmin.ordering</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.actions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_import_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_import_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.admin.UserAdmin.has_export_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_export_permission()</span></code></a></li>

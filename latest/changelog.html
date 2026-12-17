@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="changelog.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: Update fai..." />
-<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Changed: Update fai..." />
+<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Security: Only a su..." />
+<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Security: Only a su..." />
 
     <title>Changelog &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -191,6 +191,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#unreleased">[Unreleased]</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#security">Security</a></li>
 <li><a class="daisy-toc-link reference internal" href="#changed">Changed</a></li>
 </ul>
 </li>
@@ -349,6 +350,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <section id="unreleased">
 <h2>[Unreleased]<a class="headerlink" aria-label="Link to this heading: [Unreleased]" href="#unreleased" title="Link to this heading">¶</a></h2>
+<section id="security">
+<h3>Security<a class="headerlink" aria-label="Link to this heading: Security" href="#security" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Only a superuser changes the email address of, or merges away, a person somebody can sign in to.</strong> A Community Manager or Portal Administrator sees the email address and the email address list read-only on such a person in the administration, and anything they post to them is ignored. The merge page refuses to discard such a person for anyone but a superuser and returns to the person’s page with a message, and <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> raises <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code> when <code class="docutils literal notranslate"><span class="pre">initiated_by</span></code> may not discard the person. A person counts as somebody’s account when they are a superuser or staff member, are claimed, have signed in, have a password or have a connected sign-in such as ORCID, whether or not the account is active now (<code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code>). Profiles nobody can sign in to are edited and merged as before. Until now these roles could change the address of, and merge away, any account, superusers’ included.</p></li>
+</ul>
+</section>
 <section id="changed">
 <h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -3422,6 +3429,7 @@ whose contents this feature does not define; existing data is cleared in the mig
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#unreleased">[Unreleased]</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#security">Security</a></li>
 <li><a class="daisy-toc-link reference internal" href="#changed">Changed</a></li>
 </ul>
 </li>
