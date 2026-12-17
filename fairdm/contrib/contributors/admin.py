@@ -411,7 +411,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     def save_related(self, request, form, formsets, change):
-        """Keep the groups a non-superuser was not offered, which the form leaves out."""
+        """Put back the groups a non-superuser was not offered, so saving keeps them."""
         kept = []
         if change and "groups" in form.fields and not request.user.is_superuser:
             kept = list(
