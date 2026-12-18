@@ -53,6 +53,8 @@ class FairDMConfig(AppConfig):
         autodiscover_modules("config")
         autodiscover_modules("plugins")
 
+        self.load_celery_app()
+
         from django_filters import compat
 
         # Stops django-filter rendering through crispy forms.
@@ -69,6 +71,15 @@ class FairDMConfig(AppConfig):
         register_kinds()
 
         return super().ready()
+
+    @staticmethod
+    def load_celery_app() -> None:
+        """Make FairDM's Celery application the one every task runs on.
+
+        Creating it sets it as Celery's current application, which is the one each
+        ``shared_task`` binds to, so a portal needs no module of its own to load it.
+        """
+        import fairdm.conf.celery  # noqa: F401
 
     def _install_quantity_formatter(self) -> None:
         """Install the framework's quantity formatter on the shared pint unit registry."""

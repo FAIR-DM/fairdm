@@ -741,7 +741,7 @@ The Celery settings use the `CELERY_` prefix, which FairDM's Celery application 
 
 - **Type**: `bool`
 - **Default**: Production: `False`. Development with `REDIS_URL` unset: `True`.
-- **What it does**: Runs tasks in the calling process, with no worker. `check --deploy` reports `True` as `fairdm.E301`.
+- **What it does**: Runs tasks in the calling process, with no worker. `check --deploy` reports `True` as `fairdm.E301`. It is read by FairDM's Celery application, `fairdm.conf.celery.app`, which FairDM loads when Django starts, so a portal needs no Celery module of its own for its tasks to follow it.
 - **Accepts**: `True` or `False`.
 
 ### `CELERY_TASK_EAGER_PROPAGATES`
