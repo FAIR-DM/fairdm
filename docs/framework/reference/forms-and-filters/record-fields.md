@@ -156,6 +156,13 @@ Both filters are in `fairdm.contrib.autocomplete.filters`.
 
 Choosing several records or tags keeps the rows that point at any of them. A filter set must be built with the request, or the filter offers and accepts nothing. A `RecordMultipleFilter`'s control starts as soon as it is drawn, so a list that redraws its filters in place keeps the records chosen in them. The list filters FairDM ships use these: the dataset list's project filter, the sample list's dataset filter, the measurement list's dataset and sample filters, and the project list's owner, contributor and tag filters. A filter generated for a registered type's relation to a project, dataset, sample or measurement is a `RecordMultipleFilter`.
 
+The contributor lists' filters, in `fairdm.contrib.contributors.filters`, add two pieces that the People and Organizations lists use:
+
+| Name | What it is | Use |
+|---|---|---|
+| `OrganizationByUuidField` | An `OrganizationMultipleChoiceField` whose values are each organization's `uuid`, with `search_in_list = False` | Give it to a `RecordMultipleFilter` whose `field_name` ends in `__uuid`, so a list's address names organizations the way their pages do, never by database id. The People list's Affiliation filter is built this way. |
+| `country_filter(**kwargs)` | A function returning a django-filter `ChoiceFilter` over django-countries' list, drawn with django-mvp-forms' `CountrySelect`: a searchable list with each country's flag | Pass `field_name` and any other `ChoiceFilter` argument. The People and Organizations lists' Country filters are built this way. |
+
 ## Results
 
 Each address answers with a page of results. A result carries these keys.
