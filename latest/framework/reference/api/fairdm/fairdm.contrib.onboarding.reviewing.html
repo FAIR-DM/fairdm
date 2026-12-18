@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.onboarding.reviewing.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A community manager’s decisions on what people ask the portal for. Module Contents: Classes:,, Reviewing, Decide the requests that wait for a community manager.,,,, API:" />
-<meta name="description" content="A community manager’s decisions on what people ask the portal for. Module Contents: Classes:,, Reviewing, Decide the requests that wait for a community manager.,,,, API:" />
+<meta property="og:description" content="A community manager’s decisions on what people ask the portal for. Module Contents: Classes:,, Reviewing, Decide the requests that wait for a community manager.,,,, Data:,, OWN_CLAIM_REFUSAL,,,,, API:" />
+<meta name="description" content="A community manager’s decisions on what people ask the portal for. Module Contents: Classes:,, Reviewing, Decide the requests that wait for a community manager.,,,, Data:,, OWN_CLAIM_REFUSAL,,,,, API:" />
 
     <title>fairdm.contrib.onboarding.reviewing &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -482,7 +482,9 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL"><code class="docutils literal notranslate"><span class="pre">OWN_CLAIM_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.ReviewRefused"><code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing"><code class="docutils literal notranslate"><span class="pre">Reviewing</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.side"><code class="docutils literal notranslate"><span class="pre">Reviewing.side()</span></code></a></li>
@@ -524,8 +526,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL" title="fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OWN_CLAIM_REFUSAL</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL">
+<span class="sig-name descname"><span class="pre">OWN_CLAIM_REFUSAL</span></span><a class="headerlink" aria-label="Link to this definition: OWN_CLAIM_REFUSAL" href="#fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL" title="Link to this definition">¶</a></dt>
+<dd><p>‘gettext_lazy(…)’</p>
+</dd></dl>
+
 <dl class="py exception">
 <dt class="sig sig-object py" id="fairdm.contrib.onboarding.reviewing.ReviewRefused">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReviewRefused</span></span><a class="headerlink" aria-label="Link to this definition: ReviewRefused" href="#fairdm.contrib.onboarding.reviewing.ReviewRefused" title="Link to this definition">¶</a></dt>
@@ -607,10 +626,10 @@ logged and does not undo it.</p>
 <p>Args:
 claim: The <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> to approve.</p>
 <p>Raises:
-ReviewRefused: The claim is decided already, its profile is gone, or the
-join refuses it, for instance because the profile was claimed or has
-signed in since. The claim stays as it was, and a refused join keeps
-its entry in the claiming log.</p>
+ReviewRefused: The claim is decided already, is the manager’s own, its
+profile is gone, or the join refuses it, for instance because the
+profile was claimed or has signed in since. The claim stays as it
+was, and a refused join keeps its entry in the claiming log.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -623,7 +642,8 @@ one was given. A mail failure is logged and does not undo the decision.</p>
 claim: The <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> to decline.
 reason: What the manager tells the claimant, empty for nothing.</p>
 <p>Raises:
-ReviewRefused: The claim is decided already. Nothing is changed.</p>
+ReviewRefused: The claim is decided already or is the manager’s own.
+Nothing is changed.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -739,7 +759,9 @@ reason: What the manager said, empty for nothing.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL"><code class="docutils literal notranslate"><span class="pre">OWN_CLAIM_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.ReviewRefused"><code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing"><code class="docutils literal notranslate"><span class="pre">Reviewing</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.side"><code class="docutils literal notranslate"><span class="pre">Reviewing.side()</span></code></a></li>

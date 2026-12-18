@@ -561,6 +561,13 @@ window.runMermaid = runMermaid;</script>
     <span class="s2">"Someone can sign in to </span><span class="si">%(person)s</span><span class="s2">, so only a superuser may merge it into "</span>
     <span class="s2">"another person."</span>
 <span class="p">)</span>
+<span class="n">ROLE_MERGE_REFUSAL</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span>
+    <span class="s2">"</span><span class="si">%(person)s</span><span class="s2"> holds a portal role. Take the role away before merging, so it is not "</span>
+    <span class="s2">"lost or given to someone else by the merge."</span>
+<span class="p">)</span>
+<span class="n">REQUEST_MERGE_REFUSAL</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span>
+    <span class="s2">"</span><span class="si">%(person)s</span><span class="s2"> has an organisation request waiting. Decide it before merging."</span>
+<span class="p">)</span>
 
 
 <div class="viewcode-block" id="may_merge_away">
@@ -594,11 +601,15 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Merge ``person_discard`` into ``person_keep`` in one atomic transaction.</span>
 
-<span class="sd">    The kept person receives the discarded person's unique contributions, identifiers,</span>
-<span class="sd">    affiliations, email addresses and stored permissions on other objects, is marked claimed</span>
-<span class="sd">    and active, and the discarded person is deleted. Stored permissions on projects, datasets,</span>
-<span class="sd">    samples and measurements are not copied, because levels move with the contributions. Any</span>
-<span class="sd">    error rolls the whole merge back.</span>
+<span class="sd">    The kept person receives the discarded person's contributions, identifiers,</span>
+<span class="sd">    affiliations, email addresses and stored permissions on other objects, and the</span>
+<span class="sd">    discarded person is deleted. Where both are credited on one record, the kept credit</span>
+<span class="sd">    holds the roles of both, the higher level, and is named in the citation when either</span>
+<span class="sd">    was. Where both belong to one organisation, the kept affiliation takes the higher</span>
+<span class="sd">    membership type. The kept person's account state, claimed and active or not, is left</span>
+<span class="sd">    as it was, and so is their primary affiliation and primary email address. Stored</span>
+<span class="sd">    permissions on projects, datasets, samples and measurements are not copied, because</span>
+<span class="sd">    levels move with the contributions. Any error rolls the whole merge back.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        person_keep: The person that survives.</span>
@@ -613,10 +624,11 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ClaimingError: Both arguments are the same person, either has its name</span>
-<span class="sd">            withheld, or ``initiated_by`` may not discard ``person_discard``</span>
-<span class="sd">            (:func:`may_merge_away`).</span>
+<span class="sd">            withheld, ``initiated_by`` may not discard ``person_discard``</span>
+<span class="sd">            (:func:`may_merge_away`), or ``person_discard`` holds a portal role or has</span>
+<span class="sd">            an organisation request waiting, which the merge would lose.</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">WithheldProfile</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span><span class="p">,</span> <span class="n">WithheldProfile</span>
 
     <span class="k">if</span> <span class="n">person_keep</span><span class="o">.</span><span class="n">pk</span> <span class="o">==</span> <span class="n">person_discard</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"Cannot merge a Person with itself."</span><span class="p">)</span>
@@ -628,6 +640,12 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">may_merge_away</span><span class="p">(</span><span class="n">person_discard</span><span class="p">,</span> <span class="n">initiated_by</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">ACCOUNT_MERGE_REFUSAL</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">person_discard</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">person_discard</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">ROLE_MERGE_REFUSAL</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">person_discard</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">OrganizationRequest</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="n">person</span><span class="o">=</span><span class="n">person_discard</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">OrganizationRequest</span><span class="o">.</span><span class="n">Status</span><span class="o">.</span><span class="n">PENDING</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">REQUEST_MERGE_REFUSAL</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">person_discard</span><span class="p">})</span>
 
     <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
         <span class="n">_reassign_contributions</span><span class="p">(</span><span class="n">person_keep</span><span class="p">,</span> <span class="n">person_discard</span><span class="p">)</span>
@@ -653,10 +671,6 @@ window.runMermaid = runMermaid;</script>
             <span class="p">},</span>
         <span class="p">)</span>
 
-        <span class="n">person_keep</span><span class="o">.</span><span class="n">is_claimed</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">person_keep</span><span class="o">.</span><span class="n">is_active</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">person_keep</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">,</span> <span class="s2">"is_active"</span><span class="p">])</span>
-
         <span class="n">person_discard</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">person_keep</span></div>
@@ -664,10 +678,12 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_reassign_contributions</span><span class="p">(</span><span class="n">keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Move Contributions from discard to keep, keeping the higher level where both are listed.</span>
+<span class="w">    </span><span class="sd">"""Move Contributions from discard to keep, joining the two where both are credited.</span>
 
-<span class="sd">    A record both people are listed on keeps the kept person's entry, with its organization as</span>
-<span class="sd">    it is, at the higher of the two levels. The discarded person's entry there is dropped.</span>
+<span class="sd">    A record both people are credited on keeps the kept person's entry, with its</span>
+<span class="sd">    organization as it is. It takes the higher of the two levels, the roles of both, and</span>
+<span class="sd">    is named in the citation when either was. The discarded person's entry there is</span>
+<span class="sd">    dropped.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contribution</span>
 
@@ -685,7 +701,9 @@ window.runMermaid = runMermaid;</script>
             <span class="n">kept</span><span class="o">.</span><span class="n">level</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">contrib</span><span class="o">.</span><span class="n">level</span> <span class="o">&gt;</span> <span class="n">kept</span><span class="o">.</span><span class="n">level</span>
         <span class="p">):</span>
             <span class="n">kept</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="n">contrib</span><span class="o">.</span><span class="n">level</span>
-            <span class="n">kept</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">])</span>
+        <span class="n">kept</span><span class="o">.</span><span class="n">in_citation</span> <span class="o">=</span> <span class="n">kept</span><span class="o">.</span><span class="n">in_citation</span> <span class="ow">or</span> <span class="n">contrib</span><span class="o">.</span><span class="n">in_citation</span>
+        <span class="n">kept</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"in_citation"</span><span class="p">])</span>
+        <span class="n">kept</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="o">*</span><span class="n">contrib</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
         <span class="n">contrib</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
 
 
@@ -714,35 +732,60 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_reassign_affiliations</span><span class="p">(</span><span class="n">keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Move Affiliations from discard to keep, skipping exact duplicates."""</span>
+<span class="w">    </span><span class="sd">"""Move Affiliations from discard to keep, joining the two where both belong.</span>
+
+<span class="sd">    Where both belong to one organisation, the kept affiliation takes the higher</span>
+<span class="sd">    membership type, so an owner stays its owner. A moved affiliation is primary only</span>
+<span class="sd">    when the kept person has no primary affiliation of their own.</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
+    <span class="n">keep_has_primary</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span> <span class="n">is_primary</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">affil</span> <span class="ow">in</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">discard</span><span class="p">):</span>
-        <span class="n">already_exists</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-            <span class="n">person</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span>
-            <span class="n">organization</span><span class="o">=</span><span class="n">affil</span><span class="o">.</span><span class="n">organization</span><span class="p">,</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">already_exists</span><span class="p">:</span>
-            <span class="n">affil</span><span class="o">.</span><span class="n">person</span> <span class="o">=</span> <span class="n">keep</span>
-            <span class="n">affil</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"person"</span><span class="p">])</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">affil</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+            <span class="n">person</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span> <span class="n">organization</span><span class="o">=</span><span class="n">affil</span><span class="o">.</span><span class="n">organization</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">kept</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># `update()` skips `Affiliation.save`, which would demote the kept primary.</span>
+            <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">affil</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="n">person</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span> <span class="n">is_primary</span><span class="o">=</span><span class="n">affil</span><span class="o">.</span><span class="n">is_primary</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">keep_has_primary</span>
+            <span class="p">)</span>
+            <span class="n">keep_has_primary</span> <span class="o">=</span> <span class="n">keep_has_primary</span> <span class="ow">or</span> <span class="n">affil</span><span class="o">.</span><span class="n">is_primary</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">affil</span><span class="o">.</span><span class="n">type</span> <span class="o">&gt;</span> <span class="n">kept</span><span class="o">.</span><span class="n">type</span><span class="p">:</span>
+            <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">kept</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">affil</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+        <span class="n">affil</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_reassign_allauth_records</span><span class="p">(</span><span class="n">keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Transfer allauth EmailAddress and SocialAccount records to person_keep."""</span>
+<span class="w">    </span><span class="sd">"""Transfer allauth EmailAddress and SocialAccount records to person_keep.</span>
+
+<span class="sd">    The kept person's primary address stays their only primary one. The address the</span>
+<span class="sd">    discarded person was credited under becomes an unconfirmed address of the kept</span>
+<span class="sd">    person, unless somebody already has it.</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.account.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmailAddress</span>
 
+    <span class="n">keep_has_primary</span> <span class="o">=</span> <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">email_addr</span> <span class="ow">in</span> <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">discard</span><span class="p">):</span>
         <span class="n">already_exists</span> <span class="o">=</span> <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
             <span class="n">user</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span>
             <span class="n">email__iexact</span><span class="o">=</span><span class="n">email_addr</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
         <span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">already_exists</span><span class="p">:</span>
-            <span class="n">email_addr</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="n">keep</span>
-            <span class="n">email_addr</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"user"</span><span class="p">])</span>
-        <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">already_exists</span><span class="p">:</span>
             <span class="n">email_addr</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+            <span class="k">continue</span>
+        <span class="n">email_addr</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="n">keep</span>
+        <span class="n">email_addr</span><span class="o">.</span><span class="n">primary</span> <span class="o">=</span> <span class="n">email_addr</span><span class="o">.</span><span class="n">primary</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">keep_has_primary</span>
+        <span class="n">keep_has_primary</span> <span class="o">=</span> <span class="n">keep_has_primary</span> <span class="ow">or</span> <span class="n">email_addr</span><span class="o">.</span><span class="n">primary</span>
+        <span class="n">email_addr</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"primary"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">discard</span><span class="o">.</span><span class="n">email</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">email__iexact</span><span class="o">=</span><span class="n">discard</span><span class="o">.</span><span class="n">email</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="p">):</span>
+        <span class="n">EmailAddress</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">user</span><span class="o">=</span><span class="n">keep</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">discard</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verified</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.socialaccount.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SocialAccount</span>

@@ -19,6 +19,8 @@ Each item has two buttons.
 - **Join the profiles** moves the profile's credits, identifiers and affiliations to the claimant's account and removes the profile. Joining cannot be undone from this screen. If the profile was claimed or signed in to since, the portal refuses and says why, and the claim stays waiting.
 - **Decline** opens a box for a reason. **Decline and send** declines the claim and leaves the profile as it is. The reason is optional.
 
+A claim you made yourself is decided by another community manager: the portal refuses your own decision on it.
+
 The person who made the claim is emailed once, with the outcome and the reason if you gave one. Nobody else is emailed about a claim.
 
 ## Organisations nobody manages yet

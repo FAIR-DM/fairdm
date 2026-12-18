@@ -21,7 +21,29 @@
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OWN_CLAIM_REFUSAL <fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} OWN_CLAIM_REFUSAL
+:canonical: fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.OWN_CLAIM_REFUSAL
+```
+
+````
 
 ````{py:exception} ReviewRefused()
 :canonical: fairdm.contrib.onboarding.reviewing.ReviewRefused

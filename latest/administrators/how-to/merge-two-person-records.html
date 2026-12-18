@@ -259,7 +259,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
-<p>Decide which record survives. Keep the one the person signs in with, because the survivor is marked claimed and active when the merge finishes. Merging into an invited or ghost profile marks it claimed even though nobody has signed in to it.</p>
+<p>Decide which record survives. Keep the one the person signs in with. A merge leaves the survivor’s account as it was: merging two profiles nobody has claimed leaves the survivor unclaimed, and merging into a deactivated account leaves it deactivated.</p>
+<p>The merge is refused while the record to merge away holds a portal role, or has a request to manage an organisation waiting. Take the role away, or decide the request, first.</p>
 </section>
 <section id="steps">
 <h2>Steps<a class="headerlink" aria-label="Link to this heading: Steps" href="#steps" title="Link to this heading">¶</a></h2>
@@ -277,10 +278,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
 <p>The administration interface opens the surviving record and confirms the merge. The surviving record has taken over:</p>
 <ul class="simple">
-<li><p>The contributions of the discarded record. Where both people are credited on the same record, one credit remains, at the higher of the two levels, with the survivor’s own organization.</p></li>
+<li><p>The contributions of the discarded record. Where both people are credited on the same record, one credit remains, with the survivor’s own organization, the higher of the two levels, the roles of both, and named in the citation when either was.</p></li>
 <li><p>The identifiers, unless the survivor already holds one of the same type or the same value is held elsewhere. Those are dropped.</p></li>
-<li><p>The affiliations, unless the survivor already has an affiliation with that organization.</p></li>
-<li><p>The confirmed email addresses and the linked sign-in accounts, such as ORCID.</p></li>
+<li><p>The affiliations. Where both belong to the same organization, one affiliation remains, with the higher membership, so an owner stays the owner. The survivor’s primary affiliation stays primary.</p></li>
+<li><p>The email addresses and the linked sign-in accounts, such as ORCID. The survivor’s primary address stays primary. The address the discarded record was credited under becomes an unconfirmed address of the survivor.</p></li>
 <li><p>The permissions stored on objects other than projects, datasets, samples and measurements.</p></li>
 <li><p>The profile text and the photo, only where the survivor has none.</p></li>
 </ul>

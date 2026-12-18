@@ -30,13 +30,13 @@ The email address entered during an ORCID sign-up claims nothing, because only t
 
 The portal claims an unclaimed profile when the email address the profile holds is confirmed, and only while email verification is mandatory, which a production portal requires. On a development portal, where verification can be turned off, nothing is claimed, because an unconfirmed address proves nothing about who owns it.
 
-Signing up with that address reaches this route. The sign-up becomes the profile instead of creating a second account, and the portal emails a code to the address. The profile stays unclaimed, and its password is the one chosen at sign-up, but nobody can sign in to it until the code is entered. Entering the code confirms the address and claims the profile, and the claim is written to the audit log. Until the code is entered the sign-up changes nothing a visitor to the profile sees: the names stored on the profile stay as they are, and a name the profile lacks is filled from the form. The person corrects their name at the name step after entering the code. Someone who does not hold the address never receives the code, so the sign-up gives them nothing. The email an ORCID sign-up asks for never takes a profile over: the address is treated as taken.
+Signing up with that address reaches this route. The sign-up becomes the profile instead of creating a second account, and the portal emails a code to the address. The profile stays unclaimed and gets no password until the code is entered, so nobody can sign in to it before then. Entering the code confirms the address, gives the profile the password chosen at sign-up and claims the profile, and the claim is written to the audit log. Until the code is entered the sign-up changes nothing a visitor to the profile sees: the names stored on the profile stay as they are, and a name the profile lacks is filled from the form. The person corrects their name at the name step after entering the code. Someone who does not hold the address never receives the code, so the sign-up gives them nothing. The email an ORCID sign-up asks for never takes a profile over: the address is treated as taken.
 
 Only a profile that is active, unclaimed and has never been signed in to is taken over this way. For any other profile the portal treats the address as taken, as for any account, and a person in that position asks an administrator to merge the records, as described below.
 
 ### Saying which profiles are yours while setting up
 
-The "Is this you?" step lists the profiles that may be yours: those that hold your ORCID iD, those that hold an email address you confirmed, and those whose name matches yours. A profile found by your ORCID iD or a confirmed email is proof enough, so choosing it joins it to your account at once with the merge service, and your account ends up holding its credits. The account is the record that survives, because it holds the login. A profile found only by name is not proof, because two people can share a name, so choosing it files a claim with your comment for a community manager to decide. Profiles you do not choose record nothing.
+The "Is this you?" step lists the profiles that may be yours: those that hold your ORCID iD, those that hold an email address you confirmed, and those whose name matches yours. A profile found by your ORCID iD or a confirmed email is proof enough, so choosing it joins it to your account at once with the merge service, and your account ends up holding its credits. The account is the record that survives, because it holds the login. A profile found only by name is not proof, because two people can share a name, so choosing it files a claim with your comment for a community manager to decide. A community manager never decides their own claim: another one does. Profiles you do not choose record nothing.
 
 ### Answering an invitation
 
@@ -44,14 +44,14 @@ Someone who credits a person by email can have the portal send that person an in
 
 ### Merging into an existing account
 
-Sometimes a person has already registered by the time anyone notices the imported profile, or the same researcher appears twice in the portal. An administrator who holds the right to change people merges the two records. They choose the record to discard and the one to keep. The kept record is marked claimed and active, and the discarded record is deleted.
+Sometimes a person has already registered by the time anyone notices the imported profile, or the same researcher appears twice in the portal. An administrator who holds the right to change people merges the two records. They choose the record to discard and the one to keep. The kept record's account stays as it was, claimed or not and active or not, and the discarded record is deleted. A record that holds a portal role, or has a request to manage an organisation waiting, cannot be discarded until the role is taken away or the request decided.
 
 A merge moves everything the discarded record held onto the kept one:
 
-- Its credits on records. Where both people are credited on the same record, one credit remains, at the higher of the two levels.
+- Its credits on records. Where both people are credited on the same record, one credit remains, at the higher of the two levels, with the roles of both, and named in the citation when either was.
 - Its external identifiers, unless the kept person already holds one of that type.
-- Its affiliations, unless the kept person already has an affiliation with that organization.
-- Its confirmed email addresses and its linked social accounts.
+- Its affiliations. Where both belong to the same organization, one affiliation remains, with the higher membership.
+- Its email addresses and its linked social accounts. The address the discarded record was credited under becomes an unconfirmed address of the kept one.
 - Its permissions stored on objects other than projects, datasets, samples and measurements, which gain their rights from credits instead.
 - Its profile text and image, when the kept profile has none.
 

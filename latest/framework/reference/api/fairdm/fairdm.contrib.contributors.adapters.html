@@ -483,10 +483,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.is_provider"><code class="docutils literal notranslate"><span class="pre">is_provider()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.credited_profile"><code class="docutils literal notranslate"><span class="pre">credited_profile()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.PENDING_SIGN_UP"><code class="docutils literal notranslate"><span class="pre">PENDING_SIGN_UP</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="docutils literal notranslate"><span class="pre">profile_to_take_over()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.apply_pending_password"><code class="docutils literal notranslate"><span class="pre">apply_pending_password()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter"><code class="docutils literal notranslate"><span class="pre">AccountAdapter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.new_user"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.new_user()</span></code></a></li>
@@ -547,6 +550,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over" title="fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_to_take_over</span></code></a></p></td>
 <td><p>Find the profile a sign-up with this email takes over.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.adapters.apply_pending_password" title="fairdm.contrib.contributors.adapters.apply_pending_password"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_pending_password</span></code></a></p></td>
+<td><p>Give a taken-over profile its sign-up password once its address is confirmed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.adapters.PENDING_SIGN_UP" title="fairdm.contrib.contributors.adapters.PENDING_SIGN_UP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PENDING_SIGN_UP</span></code></a></p></td>
+<td><p>The session key holding a taken-over profile’s new password until its address
+is confirmed.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -576,18 +594,39 @@ email: The address entered on the sign-up form.</p>
 The profile, or None.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.PENDING_SIGN_UP">
+<span class="sig-name descname"><span class="pre">PENDING_SIGN_UP</span></span><a class="headerlink" aria-label="Link to this definition: PENDING_SIGN_UP" href="#fairdm.contrib.contributors.adapters.PENDING_SIGN_UP" title="Link to this definition">¶</a></dt>
+<dd><p>‘fairdm_pending_sign_up’</p>
+<p>The session key holding a taken-over profile’s new password until its address
+is confirmed.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.profile_to_take_over">
 <span class="sig-name descname"><span class="pre">profile_to_take_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: profile_to_take_over" href="#fairdm.contrib.contributors.adapters.profile_to_take_over" title="Link to this definition">¶</a></dt>
 <dd><p>Find the profile a sign-up with this email takes over.</p>
 <p>When the session already holds a verified address, as it does after an invitation,
 only that address takes a profile over, so a visitor cannot change the form’s email
-to take over another profile.</p>
+to take over another profile. Otherwise a profile is taken over only when
+<code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is <code class="docutils literal notranslate"><span class="pre">mandatory</span></code>, so nobody is signed in as it before
+they have proved they hold the address.</p>
 <p>Args:
 request: The sign-up request.
 email: The address entered on the sign-up form.</p>
 <p>Returns:
 The profile, or None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.adapters.apply_pending_password">
+<span class="sig-name descname"><span class="pre">apply_pending_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">person</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: apply_pending_password" href="#fairdm.contrib.contributors.adapters.apply_pending_password" title="Link to this definition">¶</a></dt>
+<dd><p>Give a taken-over profile its sign-up password once its address is confirmed.</p>
+<p>Does nothing unless this session signed up as <code class="docutils literal notranslate"><span class="pre">person</span></code> with <code class="docutils literal notranslate"><span class="pre">email</span></code>.</p>
+<p>Args:
+request: The confirming request, or None.
+person: The person whose address was confirmed.
+email: The confirmed address.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -622,8 +661,9 @@ The profile being taken over, or an unsaved new person.</p>
 <span class="sig-name descname"><span class="pre">save_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save_user" href="#fairdm.contrib.contributors.adapters.AccountAdapter.save_user" title="Link to this definition">¶</a></dt>
 <dd><p>Save a sign-up, leaving a taken-over profile’s stored names as they are.</p>
 <p>Nobody has proved they hold the address until the code is entered, so what a
-visitor to the profile sees must not change. A name the profile lacks is
-filled from the form.</p>
+visitor to the profile sees must not change, and the password chosen is kept
+in the session until then (:func:<code class="docutils literal notranslate"><span class="pre">apply_pending_password</span></code>). A name the profile
+lacks is filled from the form.</p>
 <p>Args:
 request: The sign-up request.
 user: The new person, or the profile being taken over.
@@ -714,7 +754,8 @@ ImmediateHttpResponse: When the connect is refused.</p>
 <span class="sig-name descname"><span class="pre">pre_social_login</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sociallogin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: pre_social_login" href="#fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login" title="Link to this definition">¶</a></dt>
 <dd><p>Claim an unclaimed profile that already holds the signing-in ORCID iD.</p>
 <p>A signed-in person connecting ORCID claims nothing: the connect is guarded and
-allauth links the account to them.</p>
+allauth links the account to them. An ORCID account already connected to a
+person signs that person in and is never moved to another profile.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -758,10 +799,13 @@ allauth links the account to them.</p>
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.is_provider"><code class="docutils literal notranslate"><span class="pre">is_provider()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.credited_profile"><code class="docutils literal notranslate"><span class="pre">credited_profile()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.PENDING_SIGN_UP"><code class="docutils literal notranslate"><span class="pre">PENDING_SIGN_UP</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.profile_to_take_over"><code class="docutils literal notranslate"><span class="pre">profile_to_take_over()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.apply_pending_password"><code class="docutils literal notranslate"><span class="pre">apply_pending_password()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter"><code class="docutils literal notranslate"><span class="pre">AccountAdapter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.is_open_for_signup"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.is_open_for_signup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.adapters.AccountAdapter.new_user"><code class="docutils literal notranslate"><span class="pre">AccountAdapter.new_user()</span></code></a></li>

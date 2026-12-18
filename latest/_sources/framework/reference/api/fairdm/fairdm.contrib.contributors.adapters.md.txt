@@ -43,6 +43,22 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.profile_to_take_over
     :summary:
     ```
+* - {py:obj}`apply_pending_password <fairdm.contrib.contributors.adapters.apply_pending_password>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.apply_pending_password
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PENDING_SIGN_UP <fairdm.contrib.contributors.adapters.PENDING_SIGN_UP>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.PENDING_SIGN_UP
+    :summary:
+    ```
 ````
 
 ### API
@@ -61,10 +77,27 @@
 ```
 ````
 
+````{py:data} PENDING_SIGN_UP
+:canonical: fairdm.contrib.contributors.adapters.PENDING_SIGN_UP
+:value: >
+   'fairdm_pending_sign_up'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.PENDING_SIGN_UP
+```
+
+````
+
 ````{py:function} profile_to_take_over(request, email)
 :canonical: fairdm.contrib.contributors.adapters.profile_to_take_over
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.adapters.profile_to_take_over
+```
+````
+
+````{py:function} apply_pending_password(request, person, email)
+:canonical: fairdm.contrib.contributors.adapters.apply_pending_password
+
+```{autodoc2-docstring} fairdm.contrib.contributors.adapters.apply_pending_password
 ```
 ````
 

@@ -39,6 +39,14 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
     :summary:
     ```
+* - {py:obj}`ROLE_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+    :summary:
+    ```
+* - {py:obj}`REQUEST_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
+    :summary:
+    ```
 ````
 
 ### API
@@ -59,6 +67,26 @@
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+```
+
+````
+
+````{py:data} ROLE_MERGE_REFUSAL
+:canonical: fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+```
+
+````
+
+````{py:data} REQUEST_MERGE_REFUSAL
+:canonical: fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
 ```
 
 ````
