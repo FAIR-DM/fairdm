@@ -236,7 +236,7 @@ A reader wants to see what an organisation's members have produced over time, an
 
 | Address | Name | What |
 |---|---|---|
-| `community/organizations/` | `organization-list` | The organisations list, filtered by country |
+| `community/organizations/` | `organization-list` | The organisations list, filtered by city and country in toolbar dropdowns. Each card counts current members (`get_current_memberships`) and credits on records anyone may see (`get_credit_totals`, the visitor's rule of `get_visible_contributions`) |
 | `contributor/<uuid>/` | `contributor:overview` | The organisation's page |
 | `contributor/<uuid>/members/` | `OrganizationMembers` plugin | The Members tab, organisations only |
 | `contributor/<uuid>/update/` | `contributor:overview-update` | Editing; the form is `FAIRDM_PROFILE_FORMS["organization"]` |

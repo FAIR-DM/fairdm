@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The People list no longer offers Active and Staff filters, and its City and Country filters work.** Anyone could list staff or deactivated accounts with them. City and Country looked for fields an affiliation does not have, and answered a server error. They now match the city and country of the organisation a person is affiliated with. Every filter is a toolbar dropdown: City, Country (a searchable list with flags) and Affiliation (an organisation search). Affiliation carries the organisation's public `uuid` in the address. The Organizations list gets City and Country dropdowns the same way.
+- **An organisation's card counts only credits on records anyone may see, and only its current members.** Private records no longer show up in the counts, and people whose membership has ended or is pending are no longer counted as members. `Contributor.get_credit_totals()` now counts public records only.
+- **A list's record filter keeps its choice after the list redraws, and shows the chosen record by name.** Record fields take `search_in_list = False` for a control that is its own search box, and a field whose `to_field_name` is not the primary key now draws the records chosen in it.
 - **A missing or broken image is logged.** FairDM's templates draw thumbnails with a new `thumbnail_url` filter in the `fairdm` library. Where the image file is missing or cannot be read, it leaves the image out, as before, and now logs a warning naming the file, and so does the avatar resolver. In development, where `THUMBNAIL_DEBUG` is on, the page still stops with the error. `fairdm.contrib.contributors.utils.get_contributor_avatar`, which nothing called and which raised on a missing file, is removed.
 
 ### Security
