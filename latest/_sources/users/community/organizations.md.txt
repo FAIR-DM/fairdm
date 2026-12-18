@@ -10,14 +10,12 @@ Along the top of the list are:
 
 - the heading **Organizations**, with a count such as `8 organizations`
 - a search box headed **Name**, with a **Search** button
-- a **Country** text box
-- a **Filters** button
+- a **City** button, which opens a box where you type part of a city's name
+- a **Country** button, which opens a list of countries with their flags that you can search
+
+A button shows a dot while its filter is set. Each panel has an **Apply** button, and a **Clear** button once its filter is set. Closing a panel after changing it applies it too.
 
 Below the toolbar, each search or filter you have applied shows as a button. Selecting one removes it. When you have applied more than one, **Clear all** removes them together. Once a search or filter is applied, the count reads `n results` or **No results**.
-
-## The filters panel
-
-The **Filters** button opens a panel beside the list with one text box, **City**. The panel has an **Apply** button, and a **Clear** button once a filter in it is set.
 
 ## The cards
 
@@ -27,8 +25,8 @@ Each organization is a card. Cards are laid out two across on a medium screen an
 - its name, linked to its page, followed by a ROR icon when it has a ROR identifier
 - a badge for its type, such as **Education** or **Funder**, when it has one
 - its city and country, when it has them
-- a badge with its number of members, such as `3 members`
-- a badge for each kind of record it is credited on, with a count
+- a badge with its number of current members, such as `3 members`. People whose membership has ended or is waiting for approval are not counted.
+- a badge for each kind of record it is credited on, with a count. Only records anyone may see are counted, so private projects, datasets, samples and measurements never show here.
 - the line **No members or credits yet** when it has neither
 
 The list shows 25 organizations to a page. When there are more, the foot of the screen shows `Showing` a range `of` the total, with page numbers. On a narrow screen it shows two buttons and the page count instead.

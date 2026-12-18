@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="changelog.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Fixed: A missing or..." />
-<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Fixed: A missing or..." />
+<meta property="og:description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Fixed: The People l..." />
+<meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]: Fixed: The People l..." />
 
     <title>Changelog &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -355,6 +355,9 @@ and this project adheres to <a class="reference external" href="https://semver.o
 <section id="fixed">
 <h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#fixed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>The People list no longer offers Active and Staff filters, and its City and Country filters work.</strong> Anyone could list staff or deactivated accounts with them. City and Country looked for fields an affiliation does not have, and answered a server error. They now match the city and country of the organisation a person is affiliated with. Every filter is a toolbar dropdown: City, Country (a searchable list with flags) and Affiliation (an organisation search). Affiliation carries the organisation’s public <code class="docutils literal notranslate"><span class="pre">uuid</span></code> in the address. The Organizations list gets City and Country dropdowns the same way.</p></li>
+<li><p><strong>An organisation’s card counts only credits on records anyone may see, and only its current members.</strong> Private records no longer show up in the counts, and people whose membership has ended or is pending are no longer counted as members. <code class="docutils literal notranslate"><span class="pre">Contributor.get_credit_totals()</span></code> now counts public records only.</p></li>
+<li><p><strong>A list’s record filter keeps its choice after the list redraws, and shows the chosen record by name.</strong> Record fields take <code class="docutils literal notranslate"><span class="pre">search_in_list</span> <span class="pre">=</span> <span class="pre">False</span></code> for a control that is its own search box, and a field whose <code class="docutils literal notranslate"><span class="pre">to_field_name</span></code> is not the primary key now draws the records chosen in it.</p></li>
 <li><p><strong>A missing or broken image is logged.</strong> FairDM’s templates draw thumbnails with a new <code class="docutils literal notranslate"><span class="pre">thumbnail_url</span></code> filter in the <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> library. Where the image file is missing or cannot be read, it leaves the image out, as before, and now logs a warning naming the file, and so does the avatar resolver. In development, where <code class="docutils literal notranslate"><span class="pre">THUMBNAIL_DEBUG</span></code> is on, the page still stops with the error. <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.utils.get_contributor_avatar</span></code>, which nothing called and which raised on a missing file, is removed.</p></li>
 </ul>
 </section>

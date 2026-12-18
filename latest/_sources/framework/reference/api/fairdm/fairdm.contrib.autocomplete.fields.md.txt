@@ -169,6 +169,16 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.fields.RecordSelectMixin`, {py:obj}`
 
 ````
 
+````{py:attribute} search_in_list
+:canonical: fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list
+```
+
+````
+
 ````{py:attribute} kind
 :canonical: fairdm.contrib.autocomplete.fields.RecordFieldMixin.kind
 :value: <Multiline-String>

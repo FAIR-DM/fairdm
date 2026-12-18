@@ -15,6 +15,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`OrganizationByUuidField <fairdm.contrib.contributors.filters.OrganizationByUuidField>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationByUuidField
+    :summary:
+    ```
 * - {py:obj}`PersonFilter <fairdm.contrib.contributors.filters.PersonFilter>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter
     :summary:
@@ -29,7 +33,60 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`country_filter <fairdm.contrib.contributors.filters.country_filter>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.filters.country_filter
+    :summary:
+    ```
+````
+
 ### API
+
+`````{py:class} OrganizationByUuidField(*args, **kwargs)
+:canonical: fairdm.contrib.contributors.filters.OrganizationByUuidField
+
+Bases: {py:obj}`fairdm.contrib.autocomplete.fields.OrganizationMultipleChoiceField`
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationByUuidField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationByUuidField.__init__
+```
+
+````{py:attribute} search_in_list
+:canonical: fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list
+```
+
+````
+
+````{py:method} build_config()
+:canonical: fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config
+```
+
+````
+
+`````
+
+````{py:function} country_filter(**kwargs)
+:canonical: fairdm.contrib.contributors.filters.country_filter
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.country_filter
+```
+````
 
 ``````{py:class} PersonFilter(data=None, queryset=None, *, request=None, prefix=None)
 :canonical: fairdm.contrib.contributors.filters.PersonFilter
@@ -44,26 +101,6 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.__init__
 ```
-
-````{py:attribute} is_active
-:canonical: fairdm.contrib.contributors.filters.PersonFilter.is_active
-:value: >
-   'BooleanFilter(...)'
-
-```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.is_active
-```
-
-````
-
-````{py:attribute} is_staff
-:canonical: fairdm.contrib.contributors.filters.PersonFilter.is_staff
-:value: >
-   'BooleanFilter(...)'
-
-```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.is_staff
-```
-
-````
 
 ````{py:attribute} q
 :canonical: fairdm.contrib.contributors.filters.PersonFilter.q
@@ -88,7 +125,7 @@ Bases: {py:obj}`django_filters.FilterSet`
 ````{py:attribute} country
 :canonical: fairdm.contrib.contributors.filters.PersonFilter.country
 :value: >
-   'CharFilter(...)'
+   'country_filter(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.country
 ```
@@ -98,7 +135,7 @@ Bases: {py:obj}`django_filters.FilterSet`
 ````{py:attribute} affiliation
 :canonical: fairdm.contrib.contributors.filters.PersonFilter.affiliation
 :value: >
-   'CharFilter(...)'
+   'RecordMultipleFilter(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.affiliation
 ```
@@ -124,7 +161,7 @@ Bases: {py:obj}`django_filters.FilterSet`
 ````{py:attribute} fields
 :canonical: fairdm.contrib.contributors.filters.PersonFilter.Meta.fields
 :value: >
-   ['is_active', 'is_staff', 'city', 'country']
+   ['city', 'country', 'affiliation']
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.Meta.fields
 ```
@@ -172,7 +209,7 @@ Bases: {py:obj}`django_filters.FilterSet`
 ````{py:attribute} country
 :canonical: fairdm.contrib.contributors.filters.OrganizationFilter.country
 :value: >
-   'CharFilter(...)'
+   'country_filter(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationFilter.country
 ```

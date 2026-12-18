@@ -541,7 +541,9 @@ field’s view decides what is offered.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="fairdm.contrib.autocomplete.filters.RecordMultipleFilter.field">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">field</span></span><a class="headerlink" aria-label="Link to this definition: field" href="#fairdm.contrib.autocomplete.filters.RecordMultipleFilter.field" title="Link to this definition">¶</a></dt>
-<dd><p>Build the field and hand it the filter set’s request.</p>
+<dd><p>Build the field, give it the request, and start it as soon as it is drawn.</p>
+<p>A list redraws its filters in place after each change, and a control that
+waits for the page to load would then start with none of the records chosen.</p>
 </dd></dl>
 
 <dl class="py method">

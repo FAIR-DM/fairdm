@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.contributors.filters.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Filter sets for the contributor listings. Module Contents: Classes:,, PersonFilter, Filter people by status, name, city, country and affiliation.,, OrganizationFilter, Filter organisations by name,..." />
-<meta name="description" content="Filter sets for the contributor listings. Module Contents: Classes:,, PersonFilter, Filter people by status, name, city, country and affiliation.,, OrganizationFilter, Filter organisations by name,..." />
+<meta property="og:description" content="Filter sets for the contributor listings. Module Contents: Classes:,, OrganizationByUuidField, Choose organizations by searching, carried in the address by their uuid.,, PersonFilter, Filter people..." />
+<meta name="description" content="Filter sets for the contributor listings. Module Contents: Classes:,, OrganizationByUuidField, Choose organizations by searching, carried in the address by their uuid.,, PersonFilter, Filter people..." />
 
     <title>fairdm.contrib.contributors.filters &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -482,10 +482,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField.search_in_list</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField.build_config()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.country_filter"><code class="docutils literal notranslate"><span class="pre">country_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter"><code class="docutils literal notranslate"><span class="pre">PersonFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.is_active"><code class="docutils literal notranslate"><span class="pre">PersonFilter.is_active</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.is_staff"><code class="docutils literal notranslate"><span class="pre">PersonFilter.is_staff</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.q"><code class="docutils literal notranslate"><span class="pre">PersonFilter.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.city"><code class="docutils literal notranslate"><span class="pre">PersonFilter.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.country"><code class="docutils literal notranslate"><span class="pre">PersonFilter.country</span></code></a></li>
@@ -536,14 +541,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter" title="fairdm.contrib.contributors.filters.PersonFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonFilter</span></code></a></p></td>
-<td><p>Filter people by status, name, city, country and affiliation.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField" title="fairdm.contrib.contributors.filters.OrganizationByUuidField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></a></p></td>
+<td><p>Choose organizations by searching, carried in the address by their <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.OrganizationFilter" title="fairdm.contrib.contributors.filters.OrganizationFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationFilter</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter" title="fairdm.contrib.contributors.filters.PersonFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonFilter</span></code></a></p></td>
+<td><p>Filter people by name, and by the city, country and organisation they belong to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.OrganizationFilter" title="fairdm.contrib.contributors.filters.OrganizationFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationFilter</span></code></a></p></td>
 <td><p>Filter organisations by name, city and country.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.ContributorFilter" title="fairdm.contrib.contributors.filters.ContributorFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorFilter</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.ContributorFilter" title="fairdm.contrib.contributors.filters.ContributorFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorFilter</span></code></a></p></td>
 <td><p>Filter contributors by name and by type.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.contributors.filters.country_filter" title="fairdm.contrib.contributors.filters.country_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">country_filter</span></code></a></p></td>
+<td><p>Return a filter on a country, drawn as a searchable list with flags.</p></td>
 </tr>
 </tbody>
 </table>
@@ -552,23 +571,49 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.OrganizationByUuidField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrganizationByUuidField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OrganizationByUuidField" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.fields.OrganizationMultipleChoiceField</span></code></p>
+<p>Choose organizations by searching, carried in the address by their <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p>
+<p>A filter’s choice is part of a public address, which names an organization the
+way its page does, never by its sequential database id. The control itself is
+the search, so the open list carries no second search box.</p>
+<p class="rubric">Initialization</p>
+<p>Initialize a TomSelect model field with optional configuration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list">
+<span class="sig-name descname"><span class="pre">search_in_list</span></span><a class="headerlink" aria-label="Link to this definition: search_in_list" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list" title="Link to this definition">¶</a></dt>
+<dd><p>False</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config">
+<span class="sig-name descname"><span class="pre">build_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: build_config" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config" title="Link to this definition">¶</a></dt>
+<dd><p>Return the shared configuration, with the <code class="docutils literal notranslate"><span class="pre">uuid</span></code> as each option’s value.</p>
+<p>Returns:
+The django-tomselect configuration of the field’s widget.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.country_filter">
+<span class="sig-name descname"><span class="pre">country_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: country_filter" href="#fairdm.contrib.contributors.filters.country_filter" title="Link to this definition">¶</a></dt>
+<dd><p>Return a filter on a country, drawn as a searchable list with flags.</p>
+<p>Args:
+**kwargs: Passed to the filter, such as <code class="docutils literal notranslate"><span class="pre">field_name</span></code>.</p>
+<p>Returns:
+A <code class="docutils literal notranslate"><span class="pre">ChoiceFilter</span></code> over django-countries’ list, drawn with <code class="docutils literal notranslate"><span class="pre">CountrySelect</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PersonFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PersonFilter" href="#fairdm.contrib.contributors.filters.PersonFilter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code></p>
-<p>Filter people by status, name, city, country and affiliation.</p>
+<p>Filter people by name, and by the city, country and organisation they belong to.</p>
+<p>A public list, so nothing here narrows by account state: who is staff or
+deactivated is for the administration interface.</p>
 <p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.is_active">
-<span class="sig-name descname"><span class="pre">is_active</span></span><a class="headerlink" aria-label="Link to this definition: is_active" href="#fairdm.contrib.contributors.filters.PersonFilter.is_active" title="Link to this definition">¶</a></dt>
-<dd><p>‘BooleanFilter(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.is_staff">
-<span class="sig-name descname"><span class="pre">is_staff</span></span><a class="headerlink" aria-label="Link to this definition: is_staff" href="#fairdm.contrib.contributors.filters.PersonFilter.is_staff" title="Link to this definition">¶</a></dt>
-<dd><p>‘BooleanFilter(…)’</p>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.q">
 <span class="sig-name descname"><span class="pre">q</span></span><a class="headerlink" aria-label="Link to this definition: q" href="#fairdm.contrib.contributors.filters.PersonFilter.q" title="Link to this definition">¶</a></dt>
@@ -584,13 +629,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.country">
 <span class="sig-name descname"><span class="pre">country</span></span><a class="headerlink" aria-label="Link to this definition: country" href="#fairdm.contrib.contributors.filters.PersonFilter.country" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharFilter(…)’</p>
+<dd><p>‘country_filter(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.affiliation">
 <span class="sig-name descname"><span class="pre">affiliation</span></span><a class="headerlink" aria-label="Link to this definition: affiliation" href="#fairdm.contrib.contributors.filters.PersonFilter.affiliation" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharFilter(…)’</p>
+<dd><p>‘RecordMultipleFilter(…)’</p>
 </dd></dl>
 
 <dl class="py class">
@@ -605,7 +650,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.PersonFilter.Meta.fields">
 <span class="sig-name descname"><span class="pre">fields</span></span><a class="headerlink" aria-label="Link to this definition: fields" href="#fairdm.contrib.contributors.filters.PersonFilter.Meta.fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘is_active’, ‘is_staff’, ‘city’, ‘country’]</p>
+<dd><p>[‘city’, ‘country’, ‘affiliation’]</p>
 </dd></dl>
 
 </dd></dl>
@@ -633,7 +678,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.filters.OrganizationFilter.country">
 <span class="sig-name descname"><span class="pre">country</span></span><a class="headerlink" aria-label="Link to this definition: country" href="#fairdm.contrib.contributors.filters.OrganizationFilter.country" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharFilter(…)’</p>
+<dd><p>‘country_filter(…)’</p>
 </dd></dl>
 
 <dl class="py class">
@@ -730,10 +775,15 @@ The narrowed queryset, or the original for any other value.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.search_in_list"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField.search_in_list</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.OrganizationByUuidField.build_config"><code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField.build_config()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.country_filter"><code class="docutils literal notranslate"><span class="pre">country_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter"><code class="docutils literal notranslate"><span class="pre">PersonFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.is_active"><code class="docutils literal notranslate"><span class="pre">PersonFilter.is_active</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.is_staff"><code class="docutils literal notranslate"><span class="pre">PersonFilter.is_staff</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.q"><code class="docutils literal notranslate"><span class="pre">PersonFilter.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.city"><code class="docutils literal notranslate"><span class="pre">PersonFilter.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.contributors.filters.PersonFilter.country"><code class="docutils literal notranslate"><span class="pre">PersonFilter.country</span></code></a></li>

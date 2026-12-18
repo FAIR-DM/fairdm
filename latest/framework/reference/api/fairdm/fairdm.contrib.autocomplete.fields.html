@@ -495,6 +495,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.view_class"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.view_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.given_request"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.given_request</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.search_in_list</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.kind"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.kind</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.scopes"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.scopes</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.default_scope"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.default_scope</span></code></a></li>
@@ -688,7 +689,11 @@ label: The field’s label when none is given.
 placeholder: The text shown before anything is chosen.
 count_text: The plural word shown beside the number of records chosen.
 given_request: A request set on the field, for a field whose form carries none, such as
-a filter’s.</p>
+a filter’s.
+search_in_list: Whether the open list carries a search box of its own. A
+field drawn where the control itself is the search, such as a filter in a
+toolbar dropdown, turns it off so the person types into one box. The box
+then shows the chosen records by name, where it would otherwise count them.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.autocomplete.fields.RecordFieldMixin.view_class">
@@ -700,6 +705,12 @@ a filter’s.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.autocomplete.fields.RecordFieldMixin.given_request">
 <span class="sig-name descname"><span class="pre">given_request</span></span><a class="headerlink" aria-label="Link to this definition: given_request" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.given_request" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list">
+<span class="sig-name descname"><span class="pre">search_in_list</span></span><a class="headerlink" aria-label="Link to this definition: search_in_list" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list" title="Link to this definition">¶</a></dt>
+<dd><p>True</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -824,7 +835,8 @@ what the form assigned to its <code class="docutils literal notranslate"><span c
 <p>A record the person may not see is labelled as private and never named. A value that is
 neither offered nor stored is not shown at all.</p>
 <p>Args:
-value: The chosen primary key, or the list of them.</p>
+value: The chosen value, or the list of them: a primary key, or the field’s
+<code class="docutils literal notranslate"><span class="pre">to_field_name</span></code> where it names another field.</p>
 <p>Returns:
 A list of <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;,</span> <span class="pre">&quot;label&quot;}</span></code> dicts.</p>
 </dd></dl>
@@ -1049,6 +1061,7 @@ and never asks the registry, so a form saves while ROR does not answer.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.view_class"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.view_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.given_request"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.given_request</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.search_in_list"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.search_in_list</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.kind"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.kind</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.scopes"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.scopes</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.fields.RecordFieldMixin.default_scope"><code class="docutils literal notranslate"><span class="pre">RecordFieldMixin.default_scope</span></code></a></li>

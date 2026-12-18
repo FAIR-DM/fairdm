@@ -1247,9 +1247,13 @@ The records, as a queryset.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.contributors.models.Contributor.get_credit_totals">
 <span class="sig-name descname"><span class="pre">get_credit_totals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_credit_totals" href="#fairdm.contrib.contributors.models.Contributor.get_credit_totals" title="Link to this definition">¶</a></dt>
-<dd><p>Count this contributor’s credits for each kind of research output.</p>
+<dd><p>Count this contributor’s credits on records anyone may see, by kind.</p>
+<p>A private record, and a record a private project hides, is left out, so a public
+page never reveals that private work exists. The rule is
+:meth:<code class="docutils literal notranslate"><span class="pre">get_visible_contributions</span></code> for a visitor.</p>
 <p>Returns:
-One dict per credited model, with its <code class="docutils literal notranslate"><span class="pre">singular</span></code> and <code class="docutils literal notranslate"><span class="pre">plural</span></code> verbose
+One dict per kind of record with at least one credit, in the order project,
+dataset, sample, measurement, with its <code class="docutils literal notranslate"><span class="pre">singular</span></code> and <code class="docutils literal notranslate"><span class="pre">plural</span></code> verbose
 names and its <code class="docutils literal notranslate"><span class="pre">count</span></code>.</p>
 </dd></dl>
 

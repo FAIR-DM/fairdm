@@ -306,7 +306,6 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-toolbar">The toolbar</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-filters-panel">The filters panel</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-cards">The cards</a></li>
 <li><a class="daisy-toc-link reference internal" href="#when-it-is-empty">When it is empty</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-here">What you can do here</a></li>
@@ -327,14 +326,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p>the heading <strong>Organizations</strong>, with a count such as <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">organizations</span></code></p></li>
 <li><p>a search box headed <strong>Name</strong>, with a <strong>Search</strong> button</p></li>
-<li><p>a <strong>Country</strong> text box</p></li>
-<li><p>a <strong>Filters</strong> button</p></li>
+<li><p>a <strong>City</strong> button, which opens a box where you type part of a city’s name</p></li>
+<li><p>a <strong>Country</strong> button, which opens a list of countries with their flags that you can search</p></li>
 </ul>
+<p>A button shows a dot while its filter is set. Each panel has an <strong>Apply</strong> button, and a <strong>Clear</strong> button once its filter is set. Closing a panel after changing it applies it too.</p>
 <p>Below the toolbar, each search or filter you have applied shows as a button. Selecting one removes it. When you have applied more than one, <strong>Clear all</strong> removes them together. Once a search or filter is applied, the count reads <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">results</span></code> or <strong>No results</strong>.</p>
-</section>
-<section id="the-filters-panel">
-<h2>The filters panel<a class="headerlink" aria-label="Link to this heading: The filters panel" href="#the-filters-panel" title="Link to this heading">¶</a></h2>
-<p>The <strong>Filters</strong> button opens a panel beside the list with one text box, <strong>City</strong>. The panel has an <strong>Apply</strong> button, and a <strong>Clear</strong> button once a filter in it is set.</p>
 </section>
 <section id="the-cards">
 <h2>The cards<a class="headerlink" aria-label="Link to this heading: The cards" href="#the-cards" title="Link to this heading">¶</a></h2>
@@ -344,8 +340,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>its name, linked to its page, followed by a ROR icon when it has a ROR identifier</p></li>
 <li><p>a badge for its type, such as <strong>Education</strong> or <strong>Funder</strong>, when it has one</p></li>
 <li><p>its city and country, when it has them</p></li>
-<li><p>a badge with its number of members, such as <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">members</span></code></p></li>
-<li><p>a badge for each kind of record it is credited on, with a count</p></li>
+<li><p>a badge with its number of current members, such as <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">members</span></code>. People whose membership has ended or is waiting for approval are not counted.</p></li>
+<li><p>a badge for each kind of record it is credited on, with a count. Only records anyone may see are counted, so private projects, datasets, samples and measurements never show here.</p></li>
 <li><p>the line <strong>No members or credits yet</strong> when it has neither</p></li>
 </ul>
 <p>The list shows 25 organizations to a page. When there are more, the foot of the screen shows <code class="docutils literal notranslate"><span class="pre">Showing</span></code> a range <code class="docutils literal notranslate"><span class="pre">of</span></code> the total, with page numbers. On a narrow screen it shows two buttons and the page count instead.</p>
@@ -431,7 +427,6 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-toolbar">The toolbar</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-filters-panel">The filters panel</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-cards">The cards</a></li>
 <li><a class="daisy-toc-link reference internal" href="#when-it-is-empty">When it is empty</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-you-can-do-here">What you can do here</a></li>
