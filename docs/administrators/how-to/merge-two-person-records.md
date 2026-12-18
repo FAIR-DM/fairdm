@@ -10,7 +10,9 @@ A merge cannot be undone. The record you merge away is deleted, and so are the s
 
 ## Before you start
 
-Decide which record survives. Keep the one the person signs in with, because the survivor is marked claimed and active when the merge finishes. Merging into an invited or ghost profile marks it claimed even though nobody has signed in to it.
+Decide which record survives. Keep the one the person signs in with. A merge leaves the survivor's account as it was: merging two profiles nobody has claimed leaves the survivor unclaimed, and merging into a deactivated account leaves it deactivated.
+
+The merge is refused while the record to merge away holds a portal role, or has a request to manage an organisation waiting. Take the role away, or decide the request, first.
 
 ## Steps
 
@@ -32,10 +34,10 @@ To start from a likely duplicate instead, open the person's change form and look
 
 The administration interface opens the surviving record and confirms the merge. The surviving record has taken over:
 
-- The contributions of the discarded record. Where both people are credited on the same record, one credit remains, at the higher of the two levels, with the survivor's own organization.
+- The contributions of the discarded record. Where both people are credited on the same record, one credit remains, with the survivor's own organization, the higher of the two levels, the roles of both, and named in the citation when either was.
 - The identifiers, unless the survivor already holds one of the same type or the same value is held elsewhere. Those are dropped.
-- The affiliations, unless the survivor already has an affiliation with that organization.
-- The confirmed email addresses and the linked sign-in accounts, such as ORCID.
+- The affiliations. Where both belong to the same organization, one affiliation remains, with the higher membership, so an owner stays the owner. The survivor's primary affiliation stays primary.
+- The email addresses and the linked sign-in accounts, such as ORCID. The survivor's primary address stays primary. The address the discarded record was credited under becomes an unconfirmed address of the survivor.
 - The permissions stored on objects other than projects, datasets, samples and measurements.
 - The profile text and the photo, only where the survivor has none.
 

@@ -44,6 +44,10 @@ def handle_email_confirmed(sender, request=None, email_address=None, **kwargs):
     except Person.DoesNotExist:
         return
 
+    from fairdm.contrib.contributors.adapters import apply_pending_password
+
+    apply_pending_password(request, person, email)
+
     try:
         claim_via_email(person)
     except Exception:

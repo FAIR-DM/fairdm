@@ -30,7 +30,7 @@ A person signs up with their email address, a password and their name, or with O
 1. **Given** an address no profile holds, **When** a person signs up with it, **Then** a new person is created and is claimed from the start, under every `ACCOUNT_EMAIL_VERIFICATION` value, and confirming the address claims nothing else.
 2. **Given** a new account, **When** the person enters the code emailed to their address, **Then** the address is confirmed and they arrive on the name step. **Given** the code has not been entered, **Then** the account cannot be used.
 3. **Given** a person who signs up, **When** the sign-up completes, **Then** how they joined (email or ORCID) is recorded on their setting-up record.
-4. **Given** an ORCID sign-up whose iD an unclaimed, active profile holds, **When** it completes, **Then** that profile is the person's account, claimed, with every credit it had, and no second person is created. **Given** the iD is held by a deactivated profile, **Then** the sign-in stops on the authentication error page and the profile is left as it was.
+4. **Given** an ORCID sign-up whose iD an unclaimed, active profile holds, **When** it completes, **Then** that profile is the person's account, claimed, with every credit it had, and no second person is created. **Given** the iD is held by a deactivated profile, **Then** the sign-in stops on the authentication error page and the profile is left as it was. **Given** the ORCID account is already connected to a person, **When** they sign in with it, **Then** they are signed in as that person, and a profile that also holds the iD is left unclaimed.
 5. **Given** an ORCID sign-up that gives an address an existing account holds, or that a credited profile holds, **When** the form is sent, **Then** the address is treated as taken and nothing is claimed.
 6. **Given** the portal has published a legal document that must be agreed to, **When** a newly signed-in person opens any page, **Then** they are sent to agree to it first, and the documents themselves and signing out stay open.
 
@@ -42,10 +42,11 @@ A researcher credited under their email address signs up with that address, and 
 
 **Acceptance scenarios**
 
-1. **Given** an unclaimed, active profile that has never signed in holds an email address, **When** someone signs up with that address, **Then** no second person is created, the sign-up's password is set on that profile and the profile stays unclaimed.
-2. **Given** that sign-up, **When** the code emailed to the address is entered, **Then** the profile is claimed and the claim is written to the claiming log with the method `email`. **Given** the code has not been entered, **Then** nobody can sign in to the profile.
+1. **Given** an unclaimed, active profile that has never signed in holds an email address, **When** someone signs up with that address, **Then** no second person is created, the profile stays unclaimed and gets no password.
+2. **Given** that sign-up, **When** the code emailed to the address is entered, **Then** the profile gets the sign-up's password, is claimed, and the claim is written to the claiming log with the method `email`. **Given** the code has not been entered, **Then** nobody can sign in to the profile.
 3. **Given** that sign-up gave names that differ from the profile's, **When** the code has not been entered, **Then** the profile's stored names and everything else a visitor sees are unchanged, and only a name the profile lacks is filled from the form.
 4. **Given** the address is held by a profile that is deactivated, claimed, has signed in before or has its name withheld, **When** someone signs up with it, **Then** the address is treated as taken and the profile is left as it was.
+5. **Given** a development portal whose `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`, **When** someone signs up with an address an unclaimed profile holds, **Then** the profile is not taken over and is left as it was.
 
 ### US-4 — A community manager invites a person who was credited before joining — **delivered**
 
@@ -158,11 +159,12 @@ A community manager who finds that two people in the portal are the same person 
 **Acceptance scenarios**
 
 1. **Given** an unclaimed person's administration page, **When** a community manager opens it, **Then** it lists people with a similar name, each with a similarity score, which can be dismissed for the session or merged. A suggestion never claims anything.
-2. **Given** one person selected and "Merge selected Person into another", **When** the community manager chooses the person to keep and confirms, **Then** the kept person gains the other's credits, identifiers, affiliations, email addresses, social accounts and stored permissions on anything but projects, datasets, samples and measurements, is claimed, and the other is deleted with its sessions ended.
-3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels.
+2. **Given** one person selected and "Merge selected Person into another", **When** the community manager chooses the person to keep and confirms, **Then** the kept person gains the other's credits, identifiers, affiliations, email addresses, social accounts and stored permissions on anything but projects, datasets, samples and measurements, keeps its own account state (claimed or not, active or not), and the other is deleted with its sessions ended. The address the other was credited under becomes an unconfirmed address of the kept person, whose primary address and primary affiliation stay primary.
+3. **Given** both people are credited on the same record, **When** they are merged, **Then** one credit remains, at the higher of the two access levels, with the roles of both, and named in the citation when either was. **Given** both belong to the same organisation, **Then** one affiliation remains, with the higher membership, so an owner stays the owner.
 4. **Given** any failure part-way, **When** the merge stops, **Then** nothing is merged. A person whose name is withheld cannot be merged.
 5. **Given** a Portal Administrator or a staff member who does not hold the Community Manager role, **When** they open the people list or the merge page, **Then** neither the merge nor the invitation action is offered and the merge page refuses them. **Given** a superuser, **Then** both are offered.
 6. **Given** a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **When** anyone but a superuser opens their merge page or confirms a merge that would discard them, **Then** nothing is merged and they are returned to the person's page with the reason. The person can still be the one kept.
+7. **Given** the person to discard holds a portal role or has a request to manage an organisation waiting, **When** anyone confirms the merge, **Then** nothing is merged and the reason is given.
 
 ### US-12 — A community manager decides a profile claimed by name only — **delivered**
 
@@ -178,6 +180,7 @@ A community manager opens "Requests to review" and decides each claim that nothi
 4. **Given** a claim just decided, **When** the decision commits, **Then** the claimant is emailed the outcome, with the reason for a decline when one was given. A mail failure does not undo the decision.
 5. **Given** a claim whose profile has since been claimed, deactivated, withheld or removed, **When** the community manager tries to join it, **Then** nothing is joined, they are told why, and the claim can only be declined. A removed profile shows the name it had when claimed.
 6. **Given** the page's three parts (claims, organisation requests, invitation answers), **When** it opens, **Then** each shows how many it holds, and one with nothing waiting says so.
+7. **Given** a claim filed by the community manager who opens the page, **When** they try to join or decline it, **Then** it is refused, the claim stays waiting, and another community manager decides it.
 
 ### US-13 — A community manager decides who manages an organisation nobody manages — **delivered**
 

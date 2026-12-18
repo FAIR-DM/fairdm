@@ -56,12 +56,19 @@ def credited_profile(email):
     ).first()
 
 
+PENDING_SIGN_UP = "fairdm_pending_sign_up"
+"""The session key holding a taken-over profile's new password until its address
+is confirmed."""
+
+
 def profile_to_take_over(request, email):
     """Find the profile a sign-up with this email takes over.
 
     When the session already holds a verified address, as it does after an invitation,
     only that address takes a profile over, so a visitor cannot change the form's email
-    to take over another profile.
+    to take over another profile. Otherwise a profile is taken over only when
+    ``ACCOUNT_EMAIL_VERIFICATION`` is ``mandatory``, so nobody is signed in as it before
+    they have proved they hold the address.
 
     Args:
         request: The sign-up request.
@@ -71,9 +78,34 @@ def profile_to_take_over(request, email):
         The profile, or None.
     """
     verified = request.session.get("account_verified_email")
-    if verified and (email or "").strip().lower() != verified.lower():
+    if verified:
+        if (email or "").strip().lower() != verified.lower():
+            return None
+        return credited_profile(email)
+    if getattr(settings, "ACCOUNT_EMAIL_VERIFICATION", None) != "mandatory":
         return None
     return credited_profile(email)
+
+
+def apply_pending_password(request, person, email):
+    """Give a taken-over profile its sign-up password once its address is confirmed.
+
+    Does nothing unless this session signed up as ``person`` with ``email``.
+
+    Args:
+        request: The confirming request, or None.
+        person: The person whose address was confirmed.
+        email: The confirmed address.
+    """
+    session = getattr(request, "session", None)
+    pending = session.get(PENDING_SIGN_UP) if session is not None else None
+    if not pending:
+        return
+    if pending["pk"] != person.pk or pending["email"].lower() != (email or "").lower():
+        return
+    del session[PENDING_SIGN_UP]
+    person.password = pending["password"]
+    person.save(update_fields=["password"])
 
 
 class AccountAdapter(DefaultAccountAdapter):
@@ -115,8 +147,9 @@ class AccountAdapter(DefaultAccountAdapter):
         """Save a sign-up, leaving a taken-over profile's stored names as they are.
 
         Nobody has proved they hold the address until the code is entered, so what a
-        visitor to the profile sees must not change. A name the profile lacks is
-        filled from the form.
+        visitor to the profile sees must not change, and the password chosen is kept
+        in the session until then (:func:`apply_pending_password`). A name the profile
+        lacks is filled from the form.
 
         Args:
             request: The sign-up request.
@@ -139,6 +172,14 @@ class AccountAdapter(DefaultAccountAdapter):
         user = super().save_user(request, user, form, commit=False)
         for field, value in stored.items():
             setattr(user, field, value)
+        if user.pk and not request.session.get("account_verified_email"):
+            # The profile gets the password once this session confirms the address.
+            request.session[PENDING_SIGN_UP] = {
+                "pk": user.pk,
+                "email": user.email,
+                "password": user.password,
+            }
+            user.set_unusable_password()
         if commit:
             user.save()
         return user
@@ -257,7 +298,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         """Claim an unclaimed profile that already holds the signing-in ORCID iD.
 
         A signed-in person connecting ORCID claims nothing: the connect is guarded and
-        allauth links the account to them.
+        allauth links the account to them. An ORCID account already connected to a
+        person signs that person in and is never moved to another profile.
         """
         if (
             is_provider("orcid", sociallogin)
@@ -265,6 +307,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
             and request.user.is_authenticated
         ):
             self.guard_connect(request, sociallogin)
+            return
+        if sociallogin.is_existing:
             return
         if is_provider("orcid", sociallogin):
             orcid_id = sociallogin.account.uid

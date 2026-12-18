@@ -19,6 +19,13 @@ ACCOUNT_MERGE_REFUSAL = _(
     "Someone can sign in to %(person)s, so only a superuser may merge it into "
     "another person."
 )
+ROLE_MERGE_REFUSAL = _(
+    "%(person)s holds a portal role. Take the role away before merging, so it is not "
+    "lost or given to someone else by the merge."
+)
+REQUEST_MERGE_REFUSAL = _(
+    "%(person)s has an organisation request waiting. Decide it before merging."
+)
 
 
 def may_merge_away(person: Person, by: Person | None) -> bool:
@@ -47,11 +54,15 @@ def merge_persons(
 ) -> Person:
     """Merge ``person_discard`` into ``person_keep`` in one atomic transaction.
 
-    The kept person receives the discarded person's unique contributions, identifiers,
-    affiliations, email addresses and stored permissions on other objects, is marked claimed
-    and active, and the discarded person is deleted. Stored permissions on projects, datasets,
-    samples and measurements are not copied, because levels move with the contributions. Any
-    error rolls the whole merge back.
+    The kept person receives the discarded person's contributions, identifiers,
+    affiliations, email addresses and stored permissions on other objects, and the
+    discarded person is deleted. Where both are credited on one record, the kept credit
+    holds the roles of both, the higher level, and is named in the citation when either
+    was. Where both belong to one organisation, the kept affiliation takes the higher
+    membership type. The kept person's account state, claimed and active or not, is left
+    as it was, and so is their primary affiliation and primary email address. Stored
+    permissions on projects, datasets, samples and measurements are not copied, because
+    levels move with the contributions. Any error rolls the whole merge back.
 
     Args:
         person_keep: The person that survives.
@@ -66,10 +77,11 @@ def merge_persons(
 
     Raises:
         ClaimingError: Both arguments are the same person, either has its name
-            withheld, or ``initiated_by`` may not discard ``person_discard``
-            (:func:`may_merge_away`).
+            withheld, ``initiated_by`` may not discard ``person_discard``
+            (:func:`may_merge_away`), or ``person_discard`` holds a portal role or has
+            an organisation request waiting, which the merge would lose.
     """
-    from fairdm.contrib.contributors.models import WithheldProfile
+    from fairdm.contrib.contributors.models import OrganizationRequest, WithheldProfile
 
     if person_keep.pk == person_discard.pk:
         raise ClaimingError("Cannot merge a Person with itself.")
@@ -81,6 +93,12 @@ def merge_persons(
         )
     if not may_merge_away(person_discard, initiated_by):
         raise ClaimingError(ACCOUNT_MERGE_REFUSAL % {"person": person_discard})
+    if person_discard.groups.exists():
+        raise ClaimingError(ROLE_MERGE_REFUSAL % {"person": person_discard})
+    if OrganizationRequest.objects.filter(
+        person=person_discard, status=OrganizationRequest.Status.PENDING
+    ).exists():
+        raise ClaimingError(REQUEST_MERGE_REFUSAL % {"person": person_discard})
 
     with transaction.atomic():
         _reassign_contributions(person_keep, person_discard)
@@ -106,20 +124,18 @@ def merge_persons(
             },
         )
 
-        person_keep.is_claimed = True
-        person_keep.is_active = True
-        person_keep.save(update_fields=["is_claimed", "is_active"])
-
         person_discard.delete()
 
     return person_keep
 
 
 def _reassign_contributions(keep: Person, discard: Person) -> None:
-    """Move Contributions from discard to keep, keeping the higher level where both are listed.
+    """Move Contributions from discard to keep, joining the two where both are credited.
 
-    A record both people are listed on keeps the kept person's entry, with its organization as
-    it is, at the higher of the two levels. The discarded person's entry there is dropped.
+    A record both people are credited on keeps the kept person's entry, with its
+    organization as it is. It takes the higher of the two levels, the roles of both, and
+    is named in the citation when either was. The discarded person's entry there is
+    dropped.
     """
     from fairdm.contrib.contributors.models import Contribution
 
@@ -137,7 +153,9 @@ def _reassign_contributions(keep: Person, discard: Person) -> None:
             kept.level is None or contrib.level > kept.level
         ):
             kept.level = contrib.level
-            kept.save(update_fields=["level"])
+        kept.in_citation = kept.in_citation or contrib.in_citation
+        kept.save(update_fields=["level", "in_citation"])
+        kept.roles.add(*contrib.roles.all())
         contrib.delete()
 
 
@@ -166,35 +184,60 @@ def _reassign_identifiers(keep: Person, discard: Person) -> None:
 
 
 def _reassign_affiliations(keep: Person, discard: Person) -> None:
-    """Move Affiliations from discard to keep, skipping exact duplicates."""
+    """Move Affiliations from discard to keep, joining the two where both belong.
+
+    Where both belong to one organisation, the kept affiliation takes the higher
+    membership type, so an owner stays its owner. A moved affiliation is primary only
+    when the kept person has no primary affiliation of their own.
+    """
     from fairdm.contrib.contributors.models import Affiliation
 
+    keep_has_primary = Affiliation.objects.filter(person=keep, is_primary=True).exists()
     for affil in Affiliation.objects.filter(person=discard):
-        already_exists = Affiliation.objects.filter(
-            person=keep,
-            organization=affil.organization,
-        ).exists()
-        if not already_exists:
-            affil.person = keep
-            affil.save(update_fields=["person"])
-        else:
-            affil.delete()
+        kept = Affiliation.objects.filter(
+            person=keep, organization=affil.organization
+        ).first()
+        if kept is None:
+            # `update()` skips `Affiliation.save`, which would demote the kept primary.
+            Affiliation.objects.filter(pk=affil.pk).update(
+                person=keep, is_primary=affil.is_primary and not keep_has_primary
+            )
+            keep_has_primary = keep_has_primary or affil.is_primary
+            continue
+        if affil.type > kept.type:
+            Affiliation.objects.filter(pk=kept.pk).update(type=affil.type)
+        affil.delete()
 
 
 def _reassign_allauth_records(keep: Person, discard: Person) -> None:
-    """Transfer allauth EmailAddress and SocialAccount records to person_keep."""
+    """Transfer allauth EmailAddress and SocialAccount records to person_keep.
+
+    The kept person's primary address stays their only primary one. The address the
+    discarded person was credited under becomes an unconfirmed address of the kept
+    person, unless somebody already has it.
+    """
     from allauth.account.models import EmailAddress
 
+    keep_has_primary = EmailAddress.objects.filter(user=keep, primary=True).exists()
     for email_addr in EmailAddress.objects.filter(user=discard):
         already_exists = EmailAddress.objects.filter(
             user=keep,
             email__iexact=email_addr.email,
         ).exists()
-        if not already_exists:
-            email_addr.user = keep
-            email_addr.save(update_fields=["user"])
-        else:
+        if already_exists:
             email_addr.delete()
+            continue
+        email_addr.user = keep
+        email_addr.primary = email_addr.primary and not keep_has_primary
+        keep_has_primary = keep_has_primary or email_addr.primary
+        email_addr.save(update_fields=["user", "primary"])
+    if (
+        discard.email
+        and not EmailAddress.objects.filter(email__iexact=discard.email).exists()
+    ):
+        EmailAddress.objects.create(
+            user=keep, email=discard.email, primary=False, verified=False
+        )
 
     try:
         from allauth.socialaccount.models import SocialAccount
