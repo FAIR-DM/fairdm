@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`get_contributor_avatar <fairdm.contrib.contributors.utils.helpers.get_contributor_avatar>`
-  - ```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.get_contributor_avatar
-    :summary:
-    ```
 * - {py:obj}`avatar_url <fairdm.contrib.contributors.utils.helpers.avatar_url>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.avatar_url
     :summary:
@@ -34,13 +30,6 @@
 ````
 
 ### API
-
-````{py:function} get_contributor_avatar(contributor)
-:canonical: fairdm.contrib.contributors.utils.helpers.get_contributor_avatar
-
-```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.get_contributor_avatar
-```
-````
 
 ````{py:function} avatar_url(contributor, size=None)
 :canonical: fairdm.contrib.contributors.utils.helpers.avatar_url

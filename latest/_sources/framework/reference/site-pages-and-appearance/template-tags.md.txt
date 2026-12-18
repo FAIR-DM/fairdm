@@ -136,6 +136,20 @@ A tag written `{% name ... %}` returns its value into the page. Add `as variable
 
 To draw a contributor's picture, use the [`c-contributor.avatar`](components.md) component, which picks the right size and falls back to initials.
 
+### `thumbnail_url`
+
+```django
+{% load fairdm %}
+<img src="{{ project.image|thumbnail_url:'core_small' }}" alt="">
+```
+
+- **Arguments**: an image field's file, and the name of a thumbnail size in `THUMBNAIL_ALIASES`.
+- **Returns**: the address of the thumbnail, or an empty string when there is no image or the image cannot be read.
+- **Logs**: a warning naming the file when its thumbnail cannot be made, so a portal learns that a media file is missing or broken.
+- **Raises**: the underlying error instead, when [`THUMBNAIL_DEBUG`](../settings-and-deployment/settings.md#thumbnail_debug) is on, as it is in development.
+
+It replaces easy-thumbnails' filter of the same name, which leaves a missing image out without a word. Load `fairdm` after `thumbnail` in a template that loads both, or load only `fairdm`.
+
 ### `plugin_url` in `fairdm`
 
 The `fairdm` library holds a copy of [`plugin_url`](#plugin_url) from `plugin_tags`, and it behaves the same. Load it from `plugin_tags`.

@@ -67,6 +67,10 @@
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.avatar_url
     :summary:
     ```
+* - {py:obj}`thumbnail_url <fairdm.templatetags.fairdm.thumbnail_url>`
+  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.thumbnail_url
+    :summary:
+    ```
 * - {py:obj}`plugin_url <fairdm.templatetags.fairdm.plugin_url>`
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.plugin_url
     :summary:
@@ -111,6 +115,10 @@
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.register
     :summary:
     ```
+* - {py:obj}`logger <fairdm.templatetags.fairdm.logger>`
+  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.logger
+    :summary:
+    ```
 * - {py:obj}`ureg <fairdm.templatetags.fairdm.ureg>`
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.ureg
     :summary:
@@ -125,6 +133,16 @@
    'Library(...)'
 
 ```{autodoc2-docstring} fairdm.templatetags.fairdm.register
+```
+
+````
+
+````{py:data} logger
+:canonical: fairdm.templatetags.fairdm.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.templatetags.fairdm.logger
 ```
 
 ````
@@ -248,6 +266,13 @@ Bases: {py:obj}`pint.delegates.formatter.plain.PrettyFormatter`
 :canonical: fairdm.templatetags.fairdm.avatar_url
 
 ```{autodoc2-docstring} fairdm.templatetags.fairdm.avatar_url
+```
+````
+
+````{py:function} thumbnail_url(source, alias)
+:canonical: fairdm.templatetags.fairdm.thumbnail_url
+
+```{autodoc2-docstring} fairdm.templatetags.fairdm.thumbnail_url
 ```
 ````
 

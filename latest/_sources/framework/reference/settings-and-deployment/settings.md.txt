@@ -646,7 +646,7 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 - **Type**: `bool`
 - **Default**: Production: `False`. Development: `True`.
-- **What it does**: When on, easy-thumbnails raises an error for a missing source file and the page returns a 500. When off, it shows a blank image.
+- **What it does**: When on, a missing or broken image raises an error and the page returns a 500, so a developer sees it at once. When off, the image is left out of the page and FairDM's `thumbnail_url` filter and its avatar resolver log a warning naming the file.
 - **Accepts**: `True` or `False`.
 
 ### `THUMBNAIL_PROCESSORS`
