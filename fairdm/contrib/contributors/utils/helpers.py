@@ -1,25 +1,11 @@
 """Helpers for contributor avatars, role checks and contributions."""
 
+import logging
+
 from controlled_vocabularies.models import Record
-from django.templatetags.static import static
 from easy_thumbnails.files import get_thumbnailer
 
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
-
-
-def get_contributor_avatar(contributor):
-    """Return the URL of a contributor's avatar thumbnail.
-
-    Args:
-        contributor: The contributor.
-
-    Returns:
-        The thumbnail URL, or the default user icon when there is no image.
-    """
-    if not contributor.image:
-        return static("icons/user.svg")
-
-    return get_thumbnailer(contributor.image)["thumb"].url
 
 
 def avatar_url(contributor, size=None):
@@ -42,6 +28,12 @@ def avatar_url(contributor, size=None):
     try:
         return get_thumbnailer(image)[alias].url
     except Exception:  # A missing file draws the placeholder, never a server error.
+        logging.getLogger(__name__).warning(
+            "No %r avatar for %r: the image is missing or cannot be read.",
+            alias,
+            image.name,
+            exc_info=True,
+        )
         return None
 
 

@@ -2,6 +2,7 @@
 
 import pytest
 from bs4 import BeautifulSoup
+from easy_thumbnails.exceptions import InvalidImageFormatError
 from django.contrib.auth.models import AnonymousUser
 from django.template import Context, Template
 from django.urls import resolve, reverse
@@ -140,3 +141,62 @@ class TestDockTags:
 
         assert on_menu_page({"request": request}, "home", self.PROJECTS)
         assert not on_own_profile({"request": request})
+
+
+@pytest.mark.django_db
+class TestThumbnailUrl:
+    """A thumbnail whose file is missing or broken renders no image, and is logged."""
+
+    @staticmethod
+    def render(person):
+        return Template(
+            "{% load fairdm %}[{{ person.image|thumbnail_url:'thumb' }}]"
+        ).render(Context({"person": person}))
+
+    def test_a_good_image_gives_its_thumbnail(self):
+        person = PersonFactory(with_image=True)
+
+        assert "thumb" in self.render(person)
+
+    def test_no_image_gives_nothing(self):
+        assert self.render(PersonFactory()) == "[]"
+
+    def test_a_missing_file_gives_nothing_and_is_logged(self, caplog, settings):
+        settings.THUMBNAIL_DEBUG = False
+        person = PersonFactory()
+        person.image.name = "missing/nowhere.png"
+
+        with caplog.at_level("WARNING", logger="fairdm.templatetags.fairdm"):
+            assert self.render(person) == "[]"
+
+        assert "missing/nowhere.png" in caplog.text
+
+    def test_a_missing_file_raises_when_thumbnail_debug_is_on(self, settings):
+        settings.THUMBNAIL_DEBUG = True
+        person = PersonFactory()
+        person.image.name = "missing/nowhere.png"
+
+        with pytest.raises(InvalidImageFormatError):
+            self.render(person)
+
+
+@pytest.mark.django_db
+class TestAMissingImageOnAPage:
+    def test_the_project_list_renders_and_logs_a_member_whose_image_is_gone(
+        self, client, caplog, settings
+    ):
+        from fairdm.factories import ContributionFactory
+        from fairdm.utils.choices import Visibility
+
+        settings.THUMBNAIL_DEBUG = False
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+        person = PersonFactory()
+        person.image.name = "missing/portrait.jpg"
+        person.save(update_fields=["image"])
+        ContributionFactory(content_object=project, contributor=person)
+
+        with caplog.at_level("WARNING", logger="fairdm.templatetags.fairdm"):
+            response = client.get(reverse("project-list"))
+
+        assert response.status_code == 200
+        assert "missing/portrait.jpg" in caplog.text

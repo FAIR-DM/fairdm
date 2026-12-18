@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A missing or broken image is logged.** FairDM's templates draw thumbnails with a new `thumbnail_url` filter in the `fairdm` library. Where the image file is missing or cannot be read, it leaves the image out, as before, and now logs a warning naming the file, and so does the avatar resolver. In development, where `THUMBNAIL_DEBUG` is on, the page still stops with the error. `fairdm.contrib.contributors.utils.get_contributor_avatar`, which nothing called and which raised on a missing file, is removed.
+
 ### Security
 
 - **The Security Scan check fails when a locked dependency has a known vulnerability with a published fix.** It is a required check on every pull request, release pull requests included, so a release cannot merge while the lock carries one. Vulnerabilities with no fix yet, and bandit's findings, are listed in the job summary and do not fail it. Until now neither scanner could fail the check.

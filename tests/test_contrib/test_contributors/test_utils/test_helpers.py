@@ -24,8 +24,13 @@ class TestAvatarUrl:
 
         assert "600x600" in avatar_url(organization, "xl")
 
-    def test_an_image_whose_file_is_missing_has_no_avatar_url(self):
+    def test_an_image_whose_file_is_missing_has_no_avatar_url(self, caplog):
         person = PersonFactory()
         person.image.name = "missing/nowhere.png"
 
-        assert avatar_url(person, "md") is None
+        with caplog.at_level(
+            "WARNING", logger="fairdm.contrib.contributors.utils.helpers"
+        ):
+            assert avatar_url(person, "md") is None
+
+        assert "missing/nowhere.png" in caplog.text

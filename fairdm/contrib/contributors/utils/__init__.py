@@ -2,7 +2,6 @@
 
 from .helpers import (
     current_user_has_role,
-    get_contributor_avatar,
     update_or_create_contribution,
 )
 from .transforms import (
@@ -81,7 +80,6 @@ __all__ = [
     "current_user_has_role",
     "fetch_orcid_data_from_api",
     "fetch_ror_data_from_api",
-    "get_contributor_avatar",
     "get_or_create_from_orcid",
     "get_or_create_from_ror",
     "update_or_create_contribution",
