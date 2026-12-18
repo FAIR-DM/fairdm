@@ -12,21 +12,15 @@ Along the top of the list are:
 
 - the heading **People**, with a count such as `12 users`
 - a search box headed **Contributor Name**, with a **Search** button
-- an **Active** switch, which limits the list to people whose account is active
-- a **Staff** switch, which limits the list to staff accounts
-- a **Filters** button
+- a **City** button, which opens a box where you type part of a city's name
+- a **Country** button, which opens a list of countries with their flags that you can search
+- an **Affiliation** button, which opens a box where you type part of an organization's name and choose one or more from the list
+
+Each filter keeps the people affiliated with an organization in that city, in that country, or among the organizations you chose. A button shows a dot while its filter is set. Each panel has an **Apply** button, and a **Clear** button once its filter is set. Closing a panel after changing it applies it too.
 
 Below the toolbar, each search or filter you have applied shows as a button. Selecting one removes it. When you have applied more than one, **Clear all** removes them together. Once a search or filter is applied, the count reads `n results` or **No results**.
 
-## The filters panel
-
-The **Filters** button opens a panel beside the list with three text boxes:
-
-- **City**
-- **Country**
-- **Affiliation**
-
-**Affiliation** matches part of the name of an organization a person is affiliated with, ignoring capitals. The panel has an **Apply** button, and a **Clear** button once a filter in it is set.
+The list cannot be narrowed by whether an account is active or belongs to staff. That is for the administration interface.
 
 ## The cards
 

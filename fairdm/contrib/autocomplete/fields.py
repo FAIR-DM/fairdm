@@ -114,10 +114,15 @@ class RecordFieldMixin:
         count_text: The plural word shown beside the number of records chosen.
         given_request: A request set on the field, for a field whose form carries none, such as
             a filter's.
+        search_in_list: Whether the open list carries a search box of its own. A
+            field drawn where the control itself is the search, such as a filter in a
+            toolbar dropdown, turns it off so the person types into one box. The box
+            then shows the chosen records by name, where it would otherwise count them.
     """
 
     view_class = None
     given_request = None
+    search_in_list = True
     kind = ""
     scopes = SCOPES
     default_scope = "view"
@@ -180,17 +185,19 @@ class RecordFieldMixin:
         Returns:
             The django-tomselect configuration of the field's widget.
         """
-        plugins = {
-            "plugin_dropdown_input": PluginDropdownInput(),
-            "plugin_clear_button": PluginClearButton(),
-        }
+        plugins = {"plugin_clear_button": PluginClearButton()}
+        if self.search_in_list:
+            plugins["plugin_dropdown_input"] = PluginDropdownInput()
         attrs = {}
         if self.multiple:
             plugins["plugin_checkbox_options"] = PluginCheckboxOptions()
-            attrs = {
-                "data-none-text": str(self.placeholder),
-                "data-count-text": str(self.count_text),
-            }
+            # A count stands in for the chosen records only where the search sits in the
+            # open list. Where the person types into the box itself, the box shows them.
+            if self.search_in_list:
+                attrs = {
+                    "data-none-text": str(self.placeholder),
+                    "data-count-text": str(self.count_text),
+                }
         return TomSelectConfig(
             url=f"autocomplete:{self.kind}-{self.scope}",
             value_field="id",
@@ -201,6 +208,7 @@ class RecordFieldMixin:
             load_throttle=300,
             hide_selected=False,
             close_after_select=not self.multiple,
+            hide_placeholder=not self.search_in_list,
             highlight=True,
             loading_class="ts-loading",
             attrs=attrs,
@@ -323,7 +331,8 @@ class RecordFieldMixin:
         neither offered nor stored is not shown at all.
 
         Args:
-            value: The chosen primary key, or the list of them.
+            value: The chosen value, or the list of them: a primary key, or the field's
+                ``to_field_name`` where it names another field.
 
         Returns:
             A list of ``{"value", "label"}`` dicts.
@@ -332,9 +341,10 @@ class RecordFieldMixin:
         values = [v for v in values if v not in (None, "")]
         if not values:
             return []
+        key = self.to_field_name or "pk"
         try:
-            chosen = list(self.allowed().filter(pk__in=values))
-        except (TypeError, ValueError):
+            chosen = list(self.allowed().filter(**{f"{key}__in": values}))
+        except (TypeError, ValueError, ValidationError):
             return []
         offered = set(
             self.offered()
@@ -343,7 +353,7 @@ class RecordFieldMixin:
         )
         return [
             {
-                "value": str(record.pk),
+                "value": str(getattr(record, key)),
                 "label": record.name
                 if record.pk in offered
                 else str(_("Private record")),

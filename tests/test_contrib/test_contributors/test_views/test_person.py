@@ -61,7 +61,7 @@ class TestPersonListViewQueryCount:
 
 @pytest.mark.django_db
 class TestPersonListToolbar:
-    def test_the_search_and_the_active_and_staff_switches_are_in_the_toolbar(
+    def test_every_filter_is_in_the_toolbar_and_nothing_names_account_state(
         self, client, filter_placement
     ):
         from fairdm.factories import PersonFactory
@@ -70,5 +70,64 @@ class TestPersonListToolbar:
 
         toolbar, panel = filter_placement(client.get(reverse("people-list")))
 
-        assert {"q", "is_active", "is_staff"} <= toolbar
-        assert {"city", "country"} <= panel
+        assert {"q", "city", "country", "affiliation"} <= toolbar
+        assert panel == set()
+        assert not {"is_active", "is_staff"} & toolbar
+
+    def test_the_affiliation_control_is_its_own_search(self, client):
+        from fairdm.factories import PersonFactory
+
+        PersonFactory()
+
+        response = client.get(reverse("people-list"))
+        drawn = str(response.context["filter"].form["affiliation"])
+
+        assert "valueField: 'uuid'" in drawn
+        assert "data-count-text" not in drawn
+        assert "dropdown_input" not in drawn
+
+
+@pytest.mark.django_db
+class TestPersonListFilters:
+    @pytest.fixture
+    def people(self):
+        from fairdm.factories import (
+            AffiliationFactory,
+            OrganizationFactory,
+            PersonFactory,
+        )
+
+        berlin = OrganizationFactory(name="Berlin Lab", city="Berlin", country="DE")
+        oslo = OrganizationFactory(name="Oslo Lab", city="Oslo", country="NO")
+        anna = PersonFactory(name="Anna")
+        AffiliationFactory(person=anna, organization=berlin)
+        ola = PersonFactory(name="Ola")
+        AffiliationFactory(person=ola, organization=oslo)
+        staff = PersonFactory(name="Staffer", is_staff=True)
+        AffiliationFactory(person=staff, organization=oslo)
+        return {"berlin": berlin, "oslo": oslo}
+
+    @staticmethod
+    def names(client, **params):
+        response = client.get(reverse("people-list"), params)
+        assert response.status_code == 200
+        return {person.name for person in response.context["filter"].qs}
+
+    def test_city_keeps_the_people_of_organisations_there(self, client, people):
+        assert self.names(client, city="berl") == {"Anna"}
+
+    def test_country_keeps_the_people_of_organisations_there(self, client, people):
+        assert self.names(client, country="NO") == {"Ola", "Staffer"}
+
+    def test_affiliation_is_given_by_the_organisations_uuid(self, client, people):
+        assert self.names(client, affiliation=people["berlin"].uuid) == {"Anna"}
+
+    def test_affiliation_refuses_the_internal_number(self, client, people):
+        response = client.get(
+            reverse("people-list"), {"affiliation": people["berlin"].pk}
+        )
+
+        assert "affiliation" in response.context["filter"].errors
+
+    def test_account_state_in_the_address_narrows_nothing(self, client, people):
+        assert self.names(client, is_staff="true") == {"Anna", "Ola", "Staffer"}

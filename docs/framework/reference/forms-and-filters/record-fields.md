@@ -48,6 +48,7 @@ A record field takes the arguments of Django's `ModelChoiceField` or `ModelMulti
 | `type` | model class | — | Offers and accepts that type only. | A subclass of the kind's model, for samples and measurements. |
 | `depends_on` | `str` | — | Offers only the records that belong to the value chosen in the named field of the same form. | `"dataset"` or `"polymorphic_ctype"`, for samples and measurements. |
 | `prefer` | `str` | — | Lists the records that belong to the value chosen in the named field first, in a group of their own, and offers the rest after them. It narrows nothing. | The same names as `depends_on`. |
+| `search_in_list` | `bool`, a class attribute | `True` | Puts a search box in the open list. A subclass sets `False` for a control that is its own search box, such as a filter in a toolbar dropdown. The box then shows the chosen records by name rather than counting them. | `True` or `False` |
 
 A field raises `ValueError` when it is created if:
 
@@ -153,7 +154,14 @@ Both filters are in `fairdm.contrib.autocomplete.filters`.
 | `RecordMultipleFilter` | The multiple field class, `scope`, and the arguments of django-filter's `ModelMultipleChoiceFilter` except `queryset` | The multiple field of one kind in a filter set | `"public"` |
 | `TagFilter` | `scope`, and the arguments of django-filter's `Filter`. `field_name` names the tag's name, such as `"tags__name"`. | `TagsField` with no way to add a tag | `"public"` |
 
-Choosing several records or tags keeps the rows that point at any of them. A filter set must be built with the request, or the filter offers and accepts nothing. The list filters FairDM ships use these: the dataset list's project filter, the sample list's dataset filter, the measurement list's dataset and sample filters, and the project list's owner, contributor and tag filters. A filter generated for a registered type's relation to a project, dataset, sample or measurement is a `RecordMultipleFilter`.
+Choosing several records or tags keeps the rows that point at any of them. A filter set must be built with the request, or the filter offers and accepts nothing. A `RecordMultipleFilter`'s control starts as soon as it is drawn, so a list that redraws its filters in place keeps the records chosen in them. The list filters FairDM ships use these: the dataset list's project filter, the sample list's dataset filter, the measurement list's dataset and sample filters, and the project list's owner, contributor and tag filters. A filter generated for a registered type's relation to a project, dataset, sample or measurement is a `RecordMultipleFilter`.
+
+The contributor lists' filters, in `fairdm.contrib.contributors.filters`, add two pieces that the People and Organizations lists use:
+
+| Name | What it is | Use |
+|---|---|---|
+| `OrganizationByUuidField` | An `OrganizationMultipleChoiceField` whose values are each organization's `uuid`, with `search_in_list = False` | Give it to a `RecordMultipleFilter` whose `field_name` ends in `__uuid`, so a list's address names organizations the way their pages do, never by database id. The People list's Affiliation filter is built this way. |
+| `country_filter(**kwargs)` | A function returning a django-filter `ChoiceFilter` over django-countries' list, drawn with django-mvp-forms' `CountrySelect`: a searchable list with each country's flag | Pass `field_name` and any other `ChoiceFilter` argument. The People and Organizations lists' Country filters are built this way. |
 
 ## Results
 

@@ -647,8 +647,8 @@ class ContributorAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelVie
         return queryset.order_by(*ordering)
 
     def get_value_fields(self):
-        """Return the fields the results are built from."""
-        return ["id", "name", "group_rank"]
+        """Return the fields the results are built from, the view's own last."""
+        return ["id", "name", "group_rank", *self.value_fields]
 
     def loaded(self, ids):
         """Load the contributors of a page with what their rows show.
@@ -788,7 +788,7 @@ class OrganizationAutocompleteView(ContributorAutocompleteView):
     model = Organization
     identifier_type = ROR
     search_lookups = ["name__icontains", "alternative_names__icontains"]
-    value_fields = []
+    value_fields = ["uuid"]
     near_heading = _("Your organizations")
     far_heading = _("Other organizations")
 

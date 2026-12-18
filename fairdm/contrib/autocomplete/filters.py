@@ -31,9 +31,14 @@ class RecordMultipleFilter(django_filters.ModelMultipleChoiceFilter):
 
     @property
     def field(self):
-        """Build the field and hand it the filter set's request."""
+        """Build the field, give it the request, and start it as soon as it is drawn.
+
+        A list redraws its filters in place after each change, and a control that
+        waits for the page to load would then start with none of the records chosen.
+        """
         field = super().field
         field.given_request = self.get_request()
+        field.widget.use_htmx = True
         return field
 
     def for_api(self):

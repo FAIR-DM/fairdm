@@ -638,18 +638,23 @@ class TestContributorCredits:
         assert measurement in person.measurements
 
     @pytest.mark.django_db
-    def test_reports_counts_by_kind(self, person):
+    def test_reports_counts_by_kind_of_public_records_only(self, person):
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.project.models import Project
+        from fairdm.utils.choices import Visibility
 
-        person.add_to(ProjectFactory())
-        person.add_to(DatasetFactory())
-        person.add_to(DatasetFactory())
+        person.add_to(ProjectFactory(visibility=Visibility.PUBLIC))
+        person.add_to(ProjectFactory(visibility=Visibility.PRIVATE))
+        person.add_to(DatasetFactory(project=None, visibility=Visibility.PUBLIC))
+        person.add_to(DatasetFactory(project=None, visibility=Visibility.PUBLIC))
+        person.add_to(DatasetFactory(project=None, visibility=Visibility.PRIVATE))
 
         counts = person.get_credit_counts()
 
-        assert counts[Project._meta.verbose_name_plural] == 1
-        assert counts[Dataset._meta.verbose_name_plural] == 2
+        assert counts == {
+            Project._meta.verbose_name_plural: 1,
+            Dataset._meta.verbose_name_plural: 2,
+        }
 
     @pytest.mark.django_db
     def test_counts_by_kind_cost_the_same_queries_for_one_credit_or_three(self, person):
@@ -1142,6 +1147,30 @@ def _records(contributions):
 
 
 @pytest.mark.django_db
+@pytest.mark.django_db
+class TestOrganizationCardCounts:
+    def test_the_card_counts_current_members_and_public_credits(self, client):
+        from django.urls import reverse
+
+        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.factories import AffiliationFactory, OrganizationFactory
+        from fairdm.utils.choices import Visibility
+
+        lab = OrganizationFactory(name="Counted Lab")
+        AffiliationFactory(organization=lab)
+        AffiliationFactory(organization=lab, end_date="2019")
+        AffiliationFactory(organization=lab, type=Affiliation.MembershipType.PENDING)
+        lab.add_to(ProjectFactory(visibility=Visibility.PUBLIC))
+        lab.add_to(ProjectFactory(visibility=Visibility.PRIVATE))
+
+        response = client.get(reverse("organization-list"))
+        card = response.content.decode()
+
+        assert "1 member<" in card
+        assert "1 project<" in card
+        assert "2 projects" not in card
+
+
 class TestGetVisibleContributions:
     def test_a_visitor_gets_the_public_records_only(self, credited_world):
         world = credited_world

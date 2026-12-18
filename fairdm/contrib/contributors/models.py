@@ -473,26 +473,38 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         return Measurement.objects.filter(pk__in=self.credited_object_ids(Measurement))
 
     def get_credit_totals(self):
-        """Count this contributor's credits for each kind of research output.
+        """Count this contributor's credits on records anyone may see, by kind.
+
+        A private record, and a record a private project hides, is left out, so a public
+        page never reveals that private work exists. The rule is
+        :meth:`get_visible_contributions` for a visitor.
 
         Returns:
-            One dict per credited model, with its ``singular`` and ``plural`` verbose
+            One dict per kind of record with at least one credit, in the order project,
+            dataset, sample, measurement, with its ``singular`` and ``plural`` verbose
             names and its ``count``.
         """
-        counts_by_type = self.contributions.values("content_type").annotate(
-            total=Count("id")
+        from django.contrib.auth.models import AnonymousUser
+
+        counts = Counter(
+            contribution.kind
+            for contribution in self.get_visible_contributions(AnonymousUser())
         )
+        labels = {
+            "project": "project.Project",
+            "dataset": "dataset.Dataset",
+            "sample": "sample.Sample",
+            "measurement": "measurement.Measurement",
+        }
         totals = []
-        for entry in counts_by_type:
-            model_class = ContentType.objects.get_for_id(
-                entry["content_type"]
-            ).model_class()
-            if model_class is not None:
+        for kind, label in labels.items():
+            if counts[kind]:
+                meta = apps.get_model(label)._meta
                 totals.append(
                     {
-                        "singular": model_class._meta.verbose_name,
-                        "plural": model_class._meta.verbose_name_plural,
-                        "count": entry["total"],
+                        "singular": meta.verbose_name,
+                        "plural": meta.verbose_name_plural,
+                        "count": counts[kind],
                     }
                 )
         return totals
