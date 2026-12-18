@@ -479,6 +479,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#addresses">Addresses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records">Records</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
+<li><a class="daisy-toc-link reference internal" href="#quantities">Quantities</a></li>
 <li><a class="daisy-toc-link reference internal" href="#references">References</a></li>
 <li><a class="daisy-toc-link reference internal" href="#credits">Credits</a></li>
 </ul>
@@ -758,6 +759,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>An organization’s <code class="docutils literal notranslate"><span class="pre">location</span></code> is a point without an elevation or an uncertainty. A person has no <code class="docutils literal notranslate"><span class="pre">location</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code> are read-only. A value sent for one is ignored.</p></li>
 </ul>
+</section>
+<section id="quantities">
+<h3>Quantities<a class="headerlink" aria-label="Link to this heading: Quantities" href="#quantities" title="Link to this heading">¶</a></h3>
+<p>A field declared with one of the <a class="reference internal" href="data-model/model-fields.html#quantity-fields"><span class="std std-ref">quantity fields</span></a> is an object holding the value and its unit, so a reader needs nothing else to interpret it.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">35.14</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"m"</span><span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The value is in the field’s base units and the unit is spelled as the field declares it. The value is always a JSON number, a <code class="docutils literal notranslate"><span class="pre">DecimalQuantityField</span></code>’s included.</p></li>
+<li><p>An empty quantity is <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p></li>
+<li><p>A quantity is sent in the same shape, in any unit the field lists in <code class="docutils literal notranslate"><span class="pre">unit_choices</span></code>. It is converted to the base units when it is stored, so <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">1.5,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;km&quot;}</span></code> sent to a field in metres is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">1500.0,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;m&quot;}</span></code>.</p></li>
+<li><p>A bare number, an object without both <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">unit</span></code>, or a unit the field does not list is refused with <code class="docutils literal notranslate"><span class="pre">400</span></code>. The field’s limits and validators apply to the value in the base units.</p></li>
+<li><p>The schema describes each quantity field with the units it accepts, and the base unit it returns.</p></li>
+</ul>
+<p>The field is <code class="docutils literal notranslate"><span class="pre">fairdm.api.serializers.QuantityValueField</span></code>. <code class="docutils literal notranslate"><span class="pre">RecordSerializer</span></code> gives it to every quantity field, so a serializer of your own built on <code class="docutils literal notranslate"><span class="pre">BaseSampleSerializer</span></code> or <code class="docutils literal notranslate"><span class="pre">BaseMeasurementSerializer</span></code> returns quantities the same way. <code class="docutils literal notranslate"><span class="pre">fairdm.api.schema.QuantityValueFieldExtension</span></code> describes it in the schema.</p>
 </section>
 <section id="references">
 <h3>References<a class="headerlink" aria-label="Link to this heading: References" href="#references" title="Link to this heading">¶</a></h3>
@@ -1528,6 +1544,7 @@ Content-Type: application/json
 <li><a class="daisy-toc-link reference internal" href="#addresses">Addresses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records">Records</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#location">Location</a></li>
+<li><a class="daisy-toc-link reference internal" href="#quantities">Quantities</a></li>
 <li><a class="daisy-toc-link reference internal" href="#references">References</a></li>
 <li><a class="daisy-toc-link reference internal" href="#credits">Credits</a></li>
 </ul>

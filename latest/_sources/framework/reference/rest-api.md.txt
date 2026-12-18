@@ -114,6 +114,22 @@ Which of a type's own fields the API returns is chosen in the type's registratio
 - An organization's `location` is a point without an elevation or an uncertainty. A person has no `location`.
 - `location`, `location_elevation` and `location_uncertainty` are read-only. A value sent for one is ignored.
 
+### Quantities
+
+A field declared with one of the [quantity fields](data-model/model-fields.md#quantity-fields) is an object holding the value and its unit, so a reader needs nothing else to interpret it.
+
+```json
+"depth": {"value": 35.14, "unit": "m"}
+```
+
+- The value is in the field's base units and the unit is spelled as the field declares it. The value is always a JSON number, a `DecimalQuantityField`'s included.
+- An empty quantity is `null`.
+- A quantity is sent in the same shape, in any unit the field lists in `unit_choices`. It is converted to the base units when it is stored, so `{"value": 1.5, "unit": "km"}` sent to a field in metres is returned as `{"value": 1500.0, "unit": "m"}`.
+- A bare number, an object without both `value` and `unit`, or a unit the field does not list is refused with `400`. The field's limits and validators apply to the value in the base units.
+- The schema describes each quantity field with the units it accepts, and the base unit it returns.
+
+The field is `fairdm.api.serializers.QuantityValueField`. `RecordSerializer` gives it to every quantity field, so a serializer of your own built on `BaseSampleSerializer` or `BaseMeasurementSerializer` returns quantities the same way. `fairdm.api.schema.QuantityValueFieldExtension` describes it in the schema.
+
 ### References
 
 A record names another by its short identifier and its address in the API, and never by a database number. No response contains an `id` or a `pk`, and no request is accepted that carries one. [ADR 0027](../../adr/0027-records-refer-to-each-other-by-short-identifier.md) records why.

@@ -520,6 +520,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>A value read from the database is a quantity in the base units. A value you have only assigned to an unsaved instance stays as you assigned it until the record is read back.</p></li>
 <li><p>Validators run against the number, not the quantity. <code class="docutils literal notranslate"><span class="pre">MinValueValidator(0)</span></code> works.</p></li>
 <li><p>The form field is a number box with a unit list beside it. A value entered in any listed unit is converted to the base units.</p></li>
+<li><p>The REST API returns a quantity as <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">…,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">…}</span></code> in the base units and accepts it in any listed unit. See <a class="reference internal" href="../rest-api.html#quantities"><span class="std std-ref">Quantities</span></a>.</p></li>
 </ul>
 <section id="quantityfield">
 <h3>QuantityField<a class="headerlink" aria-label="Link to this heading: QuantityField" href="#quantityfield" title="Link to this heading">¶</a></h3>

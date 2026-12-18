@@ -35,6 +35,10 @@
   - ```{autodoc2-docstring} fairdm.api.schema.TokenSchemeExtension
     :summary:
     ```
+* - {py:obj}`QuantityValueFieldExtension <fairdm.api.schema.QuantityValueFieldExtension>`
+  - ```{autodoc2-docstring} fairdm.api.schema.QuantityValueFieldExtension
+    :summary:
+    ```
 ````
 
 ### Functions
@@ -371,6 +375,40 @@ Bases: {py:obj}`drf_spectacular.contrib.knox_auth_token.KnoxTokenScheme`
 :canonical: fairdm.api.schema.TokenSchemeExtension.get_security_definition
 
 ```{autodoc2-docstring} fairdm.api.schema.TokenSchemeExtension.get_security_definition
+```
+
+````
+
+`````
+
+`````{py:class} QuantityValueFieldExtension(target)
+:canonical: fairdm.api.schema.QuantityValueFieldExtension
+
+Bases: {py:obj}`drf_spectacular.extensions.OpenApiSerializerFieldExtension`
+
+```{autodoc2-docstring} fairdm.api.schema.QuantityValueFieldExtension
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.api.schema.QuantityValueFieldExtension.__init__
+```
+
+````{py:attribute} target_class
+:canonical: fairdm.api.schema.QuantityValueFieldExtension.target_class
+:value: >
+   'fairdm.api.serializers.QuantityValueField'
+
+```{autodoc2-docstring} fairdm.api.schema.QuantityValueFieldExtension.target_class
+```
+
+````
+
+````{py:method} map_serializer_field(auto_schema, direction)
+:canonical: fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field
+
+```{autodoc2-docstring} fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field
 ```
 
 ````

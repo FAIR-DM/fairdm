@@ -35,6 +35,10 @@
   - ```{autodoc2-docstring} fairdm.api.serializers.GeoJSONPointField
     :summary:
     ```
+* - {py:obj}`QuantityValueField <fairdm.api.serializers.QuantityValueField>`
+  - ```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField
+    :summary:
+    ```
 * - {py:obj}`RecordListSerializer <fairdm.api.serializers.RecordListSerializer>`
   - ```{autodoc2-docstring} fairdm.api.serializers.RecordListSerializer
     :summary:
@@ -354,6 +358,58 @@ Bases: {py:obj}`rest_framework.serializers.Field`
 :canonical: fairdm.api.serializers.GeoJSONPointField.to_representation
 
 ```{autodoc2-docstring} fairdm.api.serializers.GeoJSONPointField.to_representation
+```
+
+````
+
+`````
+
+`````{py:class} QuantityValueField(*, model_field, **kwargs)
+:canonical: fairdm.api.serializers.QuantityValueField
+
+Bases: {py:obj}`rest_framework.serializers.Field`
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField.__init__
+```
+
+````{py:attribute} default_error_messages
+:canonical: fairdm.api.serializers.QuantityValueField.default_error_messages
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField.default_error_messages
+```
+
+````
+
+````{py:attribute} number_kwargs
+:canonical: fairdm.api.serializers.QuantityValueField.number_kwargs
+:value: >
+   ('max_digits', 'decimal_places', 'max_value', 'min_value', 'validators')
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField.number_kwargs
+```
+
+````
+
+````{py:method} to_representation(value) -> dict
+:canonical: fairdm.api.serializers.QuantityValueField.to_representation
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField.to_representation
+```
+
+````
+
+````{py:method} to_internal_value(data) -> pint.Quantity
+:canonical: fairdm.api.serializers.QuantityValueField.to_internal_value
+
+```{autodoc2-docstring} fairdm.api.serializers.QuantityValueField.to_internal_value
 ```
 
 ````
@@ -1162,6 +1218,14 @@ Bases: {py:obj}`fairdm.api.serializers.CreatorCreditMixin`, {py:obj}`rest_framew
 ````
 
 `````
+
+````{py:method} build_standard_field(field_name, model_field)
+:canonical: fairdm.api.serializers.RecordSerializer.build_standard_field
+
+```{autodoc2-docstring} fairdm.api.serializers.RecordSerializer.build_standard_field
+```
+
+````
 
 ````{py:method} load_related(queryset)
 :canonical: fairdm.api.serializers.RecordSerializer.load_related

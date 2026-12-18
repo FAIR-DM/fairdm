@@ -560,6 +560,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.contrib.django_filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">DjangoFilterExtension</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.contrib.knox_auth_token</span><span class="w"> </span><span class="kn">import</span> <span class="n">KnoxTokenScheme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenApiSerializerFieldExtension</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">api_settings</span>
 
 <span class="c1">#: The headings of the core lists in the generated documentation, by the prefix the router</span>
@@ -964,6 +965,51 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"`Authorization: Token &lt;token&gt;`."</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">definition</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="QuantityValueFieldExtension">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.QuantityValueFieldExtension">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QuantityValueFieldExtension</span><span class="p">(</span><span class="n">OpenApiSerializerFieldExtension</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Describe a quantity as its value and unit, with the units each direction carries.</span>
+
+<span class="sd">    A quantity is returned in its base unit and accepted in any unit the field allows.</span>
+<span class="sd">    """</span>
+
+    <span class="n">target_class</span> <span class="o">=</span> <span class="s2">"fairdm.api.serializers.QuantityValueField"</span>
+
+<div class="viewcode-block" id="QuantityValueFieldExtension.map_serializer_field">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map_serializer_field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">auto_schema</span><span class="p">,</span> <span class="n">direction</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Describe the field's object.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            auto_schema: The schema generator's view of the operation.</span>
+<span class="sd">            direction: ``request`` or ``response``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The field as an OpenAPI schema object.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerField</span>
+
+        <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">unit_choices</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"request"</span> <span class="k">else</span> <span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">base_units</span><span class="p">]</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="s2">"integer"</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">number</span><span class="p">,</span> <span class="n">IntegerField</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"number"</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span>
+                <span class="n">_</span><span class="p">(</span>
+                    <span class="s2">"A quantity: its value, and the unit the value is in. It is "</span>
+                    <span class="s2">"returned in </span><span class="si">{unit}</span><span class="s2"> and accepted in any unit listed."</span>
+                <span class="p">)</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="n">field</span><span class="o">.</span><span class="n">base_units</span><span class="p">),</span>
+            <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"value"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">number</span><span class="p">},</span>
+                <span class="s2">"unit"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="n">units</span><span class="p">},</span>
+            <span class="p">},</span>
+            <span class="s2">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">],</span>
+        <span class="p">}</span></div>
 </div>
 
 </pre></div>

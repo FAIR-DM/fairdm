@@ -29,6 +29,7 @@ All five fields share these rules:
 - A value read from the database is a quantity in the base units. A value you have only assigned to an unsaved instance stays as you assigned it until the record is read back.
 - Validators run against the number, not the quantity. `MinValueValidator(0)` works.
 - The form field is a number box with a unit list beside it. A value entered in any listed unit is converted to the base units.
+- The REST API returns a quantity as `{"value": …, "unit": …}` in the base units and accepts it in any listed unit. See [Quantities](../rest-api.md#quantities).
 
 ### QuantityField
 

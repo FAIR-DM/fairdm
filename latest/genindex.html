@@ -1264,10 +1264,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.BaseMeasurementSerializer">BaseMeasurementSerializer (class in fairdm.api.serializers)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.BaseMeasurementSerializer.Meta">BaseMeasurementSerializer.Meta (class in fairdm.api.serializers)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.forms.base.html#fairdm.forms.base.BaseMetaClass">BaseMetaClass (class in fairdm.forms.base)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.BaseModel">BaseModel (class in fairdm.core.abstract)</a>
@@ -1341,6 +1341,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.utils.html#fairdm.contrib.import_export.utils.DataPackage.build_package">build_package() (DataPackage method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.resources.html#fairdm.contrib.import_export.resources.build_resource">build_resource() (in module fairdm.contrib.import_export.resources)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.build_standard_field">build_standard_field() (RecordSerializer method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.schema.html#fairdm.contrib.import_export.schema.build_table_schema">build_table_schema() (in module fairdm.contrib.import_export.schema)</a>
 </li>
@@ -2626,15 +2628,17 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.plugins.apps.html#fairdm.contrib.plugins.apps.PluginsConfig.default_auto_field">default_auto_field (PluginsConfig attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused.default_code">default_code (DeleteRefused attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused.default_detail">default_detail (DeleteRefused attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.LinesField.default_error_messages">default_error_messages (LinesField attribute)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.QuantityValueField.default_error_messages">(QuantityValueField attribute)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.RorChoiceField.default_error_messages">(RorChoiceField attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.TagsField.default_error_messages">(TagsField attribute)</a>
@@ -8985,6 +8989,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.plugins.html#fairdm.core.plugins.RecordOverviewPlugin.map_counts_datasets">(RecordOverviewPlugin attribute)</a>
 </li>
       </ul></li>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field">map_serializer_field() (QuantityValueFieldExtension method)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.models.html#fairdm.contrib.onboarding.models.Onboarding.mark">mark() (Onboarding method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.runner.html#fairdm.contrib.import_export.runner.ImportRun.mark_duplicates">mark_duplicates() (ImportRun method)</a>
@@ -10518,6 +10524,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.schema.html#fairdm.contrib.import_export.schema.number_example">number_example() (in module fairdm.contrib.import_export.schema)</a>
 </li>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.QuantityValueField.number_kwargs">number_kwargs (QuantityValueField attribute)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.widgets.html#fairdm.contrib.import_export.widgets.NumberCellWidget">NumberCellWidget (class in fairdm.contrib.import_export.widgets)</a>
 </li>
   </ul></td>
@@ -11892,11 +11900,15 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.db.fields.html#fairdm.db.fields.QuantityField">QuantityField (class in fairdm.db.fields)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormField">QuantityFormField (class in fairdm.forms.fields)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.forms.fields.html#fairdm.forms.fields.QuantityFormFieldMixin">QuantityFormFieldMixin (class in fairdm.forms.fields)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.QuantityValueField">QuantityValueField (class in fairdm.api.serializers)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.QuantityValueFieldExtension">QuantityValueFieldExtension (class in fairdm.api.schema)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Orcid.queries_for">queries_for() (Orcid method)</a>
 </li>
@@ -13537,7 +13549,11 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.SampleRelation.target">target (SampleRelation attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.FairDMFilterExtension.target_class">target_class (FairDMFilterExtension attribute)</a>
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.QuantityValueFieldExtension.target_class">(QuantityValueFieldExtension attribute)</a>
 </li>
+      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.ClaimingAuditLog.target_person">target_person (ClaimingAuditLog attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.steps.html#fairdm.contrib.onboarding.steps.Step.task">task (Step attribute)</a>
@@ -13710,8 +13726,12 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.project.transforms.html#fairdm.core.project.transforms.to_datacite">(in module fairdm.core.project.transforms)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordReferenceField.to_internal_value">to_internal_value() (RecordReferenceField method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.QuantityValueField.to_internal_value">to_internal_value() (QuantityValueField method)</a>
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordReferenceField.to_internal_value">(RecordReferenceField method)</a>
 </li>
+      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite.to_json">to_json() (DataCite method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.db.fields.html#fairdm.db.fields.BigIntegerQuantityField.to_number_type">to_number_type (BigIntegerQuantityField attribute)</a>
@@ -13744,6 +13764,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.GeoJSONPointField.to_representation">(GeoJSONPointField method)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.PortalPageField.to_representation">(PortalPageField method)</a>
+</li>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.QuantityValueField.to_representation">(QuantityValueField method)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordListSerializer.to_representation">(RecordListSerializer method)</a>
 </li>

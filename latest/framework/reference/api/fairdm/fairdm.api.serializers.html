@@ -513,6 +513,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.GeoJSONPointField.to_representation"><code class="docutils literal notranslate"><span class="pre">GeoJSONPointField.to_representation()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField"><code class="docutils literal notranslate"><span class="pre">QuantityValueField</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.default_error_messages"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.default_error_messages</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.number_kwargs"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.number_kwargs</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.to_representation"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.to_representation()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.to_internal_value"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.to_internal_value()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordListSerializer"><code class="docutils literal notranslate"><span class="pre">RecordListSerializer</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordListSerializer.to_representation"><code class="docutils literal notranslate"><span class="pre">RecordListSerializer.to_representation()</span></code></a></li>
 </ul>
@@ -617,6 +624,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.Meta.list_serializer_class"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.Meta.list_serializer_class</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.build_standard_field"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.build_standard_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.load_related"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.load_related()</span></code></a></li>
 </ul>
 </li>
@@ -808,91 +816,94 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.GeoJSONPointField" title="fairdm.api.serializers.GeoJSONPointField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoJSONPointField</span></code></a></p></td>
 <td><p>A record’s location as a GeoJSON Point, longitude first, in WGS 84.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.RecordListSerializer" title="fairdm.api.serializers.RecordListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordListSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.QuantityValueField" title="fairdm.api.serializers.QuantityValueField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantityValueField</span></code></a></p></td>
+<td><p>A quantity field’s value with its unit: <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">35.14,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;m&quot;}</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.RecordListSerializer" title="fairdm.api.serializers.RecordListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordListSerializer</span></code></a></p></td>
 <td><p>List serializer that checks every reference on a page of records at once.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.DescriptionSerializer" title="fairdm.api.serializers.DescriptionSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DescriptionSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.DescriptionSerializer" title="fairdm.api.serializers.DescriptionSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DescriptionSerializer</span></code></a></p></td>
 <td><p>A typed description of a record, its type given by the concept’s address.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.DateSerializer" title="fairdm.api.serializers.DateSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DateSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.DateSerializer" title="fairdm.api.serializers.DateSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DateSerializer</span></code></a></p></td>
 <td><p>A typed key date of a record, as a year, a month or a day, its type given by address.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.IdentifierSerializer" title="fairdm.api.serializers.IdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifierSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.IdentifierSerializer" title="fairdm.api.serializers.IdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifierSerializer</span></code></a></p></td>
 <td><p>A typed external identifier of a record, its type given by the concept’s address.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ConceptSerializer" title="fairdm.api.serializers.ConceptSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConceptSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ConceptSerializer" title="fairdm.api.serializers.ConceptSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConceptSerializer</span></code></a></p></td>
 <td><p>A concept: its address, its notation and its name in the reading language.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.KeywordSerializer" title="fairdm.api.serializers.KeywordSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeywordSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.KeywordSerializer" title="fairdm.api.serializers.KeywordSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeywordSerializer</span></code></a></p></td>
 <td><p>A controlled keyword of a record and the address of the vocabulary it comes from.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.RoleSerializer" title="fairdm.api.serializers.RoleSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RoleSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.RoleSerializer" title="fairdm.api.serializers.RoleSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RoleSerializer</span></code></a></p></td>
 <td><p>A role a contributor holds on a record.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.NameIdentifierSerializer" title="fairdm.api.serializers.NameIdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NameIdentifierSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.NameIdentifierSerializer" title="fairdm.api.serializers.NameIdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NameIdentifierSerializer</span></code></a></p></td>
 <td><p>An identifier of a credited contributor, as DataCite gives a name identifier.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationReferenceSerializer" title="fairdm.api.serializers.OrganizationReferenceSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationReferenceSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationReferenceSerializer" title="fairdm.api.serializers.OrganizationReferenceSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationReferenceSerializer</span></code></a></p></td>
 <td><p>An organization named by its short identifier, its address in the API and its name.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.CreditAffiliationSerializer" title="fairdm.api.serializers.CreditAffiliationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CreditAffiliationSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.CreditAffiliationSerializer" title="fairdm.api.serializers.CreditAffiliationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CreditAffiliationSerializer</span></code></a></p></td>
 <td><p>The organization a contributor is credited from, as DataCite gives an affiliation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributionListSerializer" title="fairdm.api.serializers.ContributionListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionListSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributionListSerializer" title="fairdm.api.serializers.ContributionListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionListSerializer</span></code></a></p></td>
 <td><p>The credits of a record: those that still name a contributor, each with its names.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributionSerializer" title="fairdm.api.serializers.ContributionSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributionSerializer" title="fairdm.api.serializers.ContributionSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionSerializer</span></code></a></p></td>
 <td><p>A credit on a record, with what DataCite asks of a creator or contributor.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.LicenseSerializer" title="fairdm.api.serializers.LicenseSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LicenseSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.LicenseSerializer" title="fairdm.api.serializers.LicenseSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LicenseSerializer</span></code></a></p></td>
 <td><p>The licence a dataset is published under.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.RecordSerializer" title="fairdm.api.serializers.RecordSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.RecordSerializer" title="fairdm.api.serializers.RecordSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordSerializer</span></code></a></p></td>
 <td><p>Serializer for a project, dataset, sample or measurement.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ProjectSerializer" title="fairdm.api.serializers.ProjectSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ProjectSerializer" title="fairdm.api.serializers.ProjectSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectSerializer</span></code></a></p></td>
 <td><p>A project with its owner and its metadata.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.DatasetSerializer" title="fairdm.api.serializers.DatasetSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.DatasetSerializer" title="fairdm.api.serializers.DatasetSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetSerializer</span></code></a></p></td>
 <td><p>A dataset with its project, its licence and its metadata.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseSampleSerializer" title="fairdm.api.serializers.BaseSampleSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseSampleSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseSampleSerializer" title="fairdm.api.serializers.BaseSampleSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseSampleSerializer</span></code></a></p></td>
 <td><p>Base DRF serializer for all Sample subtypes.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseMeasurementSerializer" title="fairdm.api.serializers.BaseMeasurementSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseMeasurementSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseMeasurementSerializer" title="fairdm.api.serializers.BaseMeasurementSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseMeasurementSerializer</span></code></a></p></td>
 <td><p>Base DRF serializer for all Measurement subtypes.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributorIdentifierSerializer" title="fairdm.api.serializers.ContributorIdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorIdentifierSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributorIdentifierSerializer" title="fairdm.api.serializers.ContributorIdentifierSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorIdentifierSerializer</span></code></a></p></td>
 <td><p>An identifier of a contributor, such as an ORCID iD, its type’s address and its own.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributorRecordsMixin" title="fairdm.api.serializers.ContributorRecordsMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorRecordsMixin</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.ContributorRecordsMixin" title="fairdm.api.serializers.ContributorRecordsMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorRecordsMixin</span></code></a></p></td>
 <td><p>Gives a contributor the addresses of the project and dataset lists narrowed to them.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonListSerializer" title="fairdm.api.serializers.PersonListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonListSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonListSerializer" title="fairdm.api.serializers.PersonListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonListSerializer</span></code></a></p></td>
 <td><p>A person as the people list shows them: who they are and where they mainly belong.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.AffiliationTypeField" title="fairdm.api.serializers.AffiliationTypeField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationTypeField</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.AffiliationTypeField" title="fairdm.api.serializers.AffiliationTypeField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationTypeField</span></code></a></p></td>
 <td><p>The level of an affiliation, given as the lower-case name of its membership type.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.AffiliationSerializer" title="fairdm.api.serializers.AffiliationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.AffiliationSerializer" title="fairdm.api.serializers.AffiliationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AffiliationSerializer</span></code></a></p></td>
 <td><p>A verified affiliation of a person: the organization, the kind, and the dates.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonSerializer" title="fairdm.api.serializers.PersonSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonSerializer" title="fairdm.api.serializers.PersonSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonSerializer</span></code></a></p></td>
 <td><p>A single person, as far as their public profile page shows.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationListSerializer" title="fairdm.api.serializers.OrganizationListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationListSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationListSerializer" title="fairdm.api.serializers.OrganizationListSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationListSerializer</span></code></a></p></td>
 <td><p>An organization as the organizations list shows it.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonReferenceSerializer" title="fairdm.api.serializers.PersonReferenceSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonReferenceSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.PersonReferenceSerializer" title="fairdm.api.serializers.PersonReferenceSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonReferenceSerializer</span></code></a></p></td>
 <td><p>A person named by their short identifier, their address in the API and their name.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.MemberSerializer" title="fairdm.api.serializers.MemberSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MemberSerializer</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.MemberSerializer" title="fairdm.api.serializers.MemberSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MemberSerializer</span></code></a></p></td>
 <td><p>A person who belongs to an organization, and the kind of affiliation they hold.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationSerializer" title="fairdm.api.serializers.OrganizationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationSerializer</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationSerializer" title="fairdm.api.serializers.OrganizationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationSerializer</span></code></a></p></td>
 <td><p>A single organization, as far as its public profile page shows.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseSerializerMixin" title="fairdm.api.serializers.BaseSerializerMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseSerializerMixin</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseSerializerMixin" title="fairdm.api.serializers.BaseSerializerMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseSerializerMixin</span></code></a></p></td>
 <td><p>Mixin that adds a <code class="docutils literal notranslate"><span class="pre">url</span></code> hyperlinked field to a serializer that sets its <code class="docutils literal notranslate"><span class="pre">view_name</span></code>.</p></td>
 </tr>
 </tbody>
@@ -1113,6 +1124,53 @@ location gives <code class="docutils literal notranslate"><span class="pre">None
 value: The sample, measurement or organization.</p>
 <p>Returns:
 The geometry, or None when the record has no location.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.api.serializers.QuantityValueField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QuantityValueField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_field</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: QuantityValueField" href="#fairdm.api.serializers.QuantityValueField" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.serializers.Field</span></code></p>
+<p>A quantity field’s value with its unit: <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">35.14,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;m&quot;}</span></code>.</p>
+<p>A quantity is given in the field’s base unit, spelled as the field declares it, so
+a reader needs nothing else to interpret it. A quantity sent is accepted in any unit
+the field allows and stored in the base unit. The value is always a JSON number.</p>
+<p class="rubric">Initialization</p>
+<p>Take the units from the model field, the rules from its number type.</p>
+<p>Args:
+model_field: The quantity field this serializes.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">Field</span></code>, less the ones that describe the value.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.serializers.QuantityValueField.default_error_messages">
+<span class="sig-name descname"><span class="pre">default_error_messages</span></span><a class="headerlink" aria-label="Link to this definition: default_error_messages" href="#fairdm.api.serializers.QuantityValueField.default_error_messages" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.serializers.QuantityValueField.number_kwargs">
+<span class="sig-name descname"><span class="pre">number_kwargs</span></span><a class="headerlink" aria-label="Link to this definition: number_kwargs" href="#fairdm.api.serializers.QuantityValueField.number_kwargs" title="Link to this definition">¶</a></dt>
+<dd><p>(‘max_digits’, ‘decimal_places’, ‘max_value’, ‘min_value’, ‘validators’)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.api.serializers.QuantityValueField.to_representation">
+<span class="sig-name descname"><span class="pre">to_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" aria-label="Link to this definition: to_representation" href="#fairdm.api.serializers.QuantityValueField.to_representation" title="Link to this definition">¶</a></dt>
+<dd><p>Give the quantity’s value in the base unit, and the unit.</p>
+<p>Args:
+value: A pint quantity, or a number already in the base unit.</p>
+<p>Returns:
+The value and the unit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.api.serializers.QuantityValueField.to_internal_value">
+<span class="sig-name descname"><span class="pre">to_internal_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pint.Quantity</span></span></span><a class="headerlink" aria-label="Link to this definition: to_internal_value" href="#fairdm.api.serializers.QuantityValueField.to_internal_value" title="Link to this definition">¶</a></dt>
+<dd><p>Read a value in one of the allowed units as a quantity in the base unit.</p>
+<p>Args:
+data: The object sent, with <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">unit</span></code>.</p>
+<p>Returns:
+The quantity in the base unit.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1612,6 +1670,17 @@ parents: The relations to load with the record, so a list costs no query per rec
 <dd><p>None</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.api.serializers.RecordSerializer.build_standard_field">
+<span class="sig-name descname"><span class="pre">build_standard_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_field</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: build_standard_field" href="#fairdm.api.serializers.RecordSerializer.build_standard_field" title="Link to this definition">¶</a></dt>
+<dd><p>Give a quantity field as its value and unit, and any other field as DRF does.</p>
+<p>Args:
+field_name: The field’s name on the serializer.
+model_field: The model field it reads.</p>
+<p>Returns:
+The serializer field class and its keyword arguments.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2414,6 +2483,13 @@ anonymous account are left out, as the people list leaves them out.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.GeoJSONPointField.to_representation"><code class="docutils literal notranslate"><span class="pre">GeoJSONPointField.to_representation()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField"><code class="docutils literal notranslate"><span class="pre">QuantityValueField</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.default_error_messages"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.default_error_messages</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.number_kwargs"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.number_kwargs</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.to_representation"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.to_representation()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.QuantityValueField.to_internal_value"><code class="docutils literal notranslate"><span class="pre">QuantityValueField.to_internal_value()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordListSerializer"><code class="docutils literal notranslate"><span class="pre">RecordListSerializer</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordListSerializer.to_representation"><code class="docutils literal notranslate"><span class="pre">RecordListSerializer.to_representation()</span></code></a></li>
 </ul>
@@ -2518,6 +2594,7 @@ anonymous account are left out, as the people list leaves them out.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.Meta.list_serializer_class"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.Meta.list_serializer_class</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.build_standard_field"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.build_standard_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.RecordSerializer.load_related"><code class="docutils literal notranslate"><span class="pre">RecordSerializer.load_related()</span></code></a></li>
 </ul>
 </li>

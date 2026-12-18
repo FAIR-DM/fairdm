@@ -526,6 +526,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.TokenSchemeExtension.get_security_definition"><code class="docutils literal notranslate"><span class="pre">TokenSchemeExtension.get_security_definition()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension.target_class"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension.target_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension.map_serializer_field()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -563,6 +568,9 @@ registered type’s record the description its registration holds.</p>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.schema.TokenSchemeExtension" title="fairdm.api.schema.TokenSchemeExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenSchemeExtension</span></code></a></p></td>
 <td><p>Describe the token header under a name a reader of the documentation understands.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension" title="fairdm.api.schema.QuantityValueFieldExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantityValueFieldExtension</span></code></a></p></td>
+<td><p>Describe a quantity as its value and unit, with the units each direction carries.</p></td>
 </tr>
 </tbody>
 </table>
@@ -854,6 +862,32 @@ The scheme as an OpenAPI security scheme object.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.api.schema.QuantityValueFieldExtension">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QuantityValueFieldExtension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/api/schema.html#QuantityValueFieldExtension"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: QuantityValueFieldExtension" href="#fairdm.api.schema.QuantityValueFieldExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">drf_spectacular.extensions.OpenApiSerializerFieldExtension</span></code></p>
+<p>Describe a quantity as its value and unit, with the units each direction carries.</p>
+<p>A quantity is returned in its base unit and accepted in any unit the field allows.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.schema.QuantityValueFieldExtension.target_class">
+<span class="sig-name descname"><span class="pre">target_class</span></span><a class="headerlink" aria-label="Link to this definition: target_class" href="#fairdm.api.schema.QuantityValueFieldExtension.target_class" title="Link to this definition">¶</a></dt>
+<dd><p>‘fairdm.api.serializers.QuantityValueField’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field">
+<span class="sig-name descname"><span class="pre">map_serializer_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auto_schema</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/api/schema.html#QuantityValueFieldExtension.map_serializer_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: map_serializer_field" href="#fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field" title="Link to this definition">¶</a></dt>
+<dd><p>Describe the field’s object.</p>
+<p>Args:
+auto_schema: The schema generator’s view of the operation.
+direction: <code class="docutils literal notranslate"><span class="pre">request</span></code> or <code class="docutils literal notranslate"><span class="pre">response</span></code>.</p>
+<p>Returns:
+The field as an OpenAPI schema object.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -923,6 +957,11 @@ The scheme as an OpenAPI security scheme object.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.TokenSchemeExtension.priority"><code class="docutils literal notranslate"><span class="pre">TokenSchemeExtension.priority</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.TokenSchemeExtension.name"><code class="docutils literal notranslate"><span class="pre">TokenSchemeExtension.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.TokenSchemeExtension.get_security_definition"><code class="docutils literal notranslate"><span class="pre">TokenSchemeExtension.get_security_definition()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension.target_class"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension.target_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.schema.QuantityValueFieldExtension.map_serializer_field"><code class="docutils literal notranslate"><span class="pre">QuantityValueFieldExtension.map_serializer_field()</span></code></a></li>
 </ul>
 </li>
 </ul>
