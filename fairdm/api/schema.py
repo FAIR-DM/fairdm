@@ -18,6 +18,7 @@ from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.contrib.django_filters import DjangoFilterExtension
 from drf_spectacular.contrib.knox_auth_token import KnoxTokenScheme
+from drf_spectacular.extensions import OpenApiSerializerFieldExtension
 from rest_framework.settings import api_settings
 
 #: The headings of the core lists in the generated documentation, by the prefix the router
@@ -364,3 +365,42 @@ class TokenSchemeExtension(KnoxTokenScheme):
             "`Authorization: Token <token>`."
         )
         return definition
+
+
+class QuantityValueFieldExtension(OpenApiSerializerFieldExtension):
+    """Describe a quantity as its value and unit, with the units each direction carries.
+
+    A quantity is returned in its base unit and accepted in any unit the field allows.
+    """
+
+    target_class = "fairdm.api.serializers.QuantityValueField"
+
+    def map_serializer_field(self, auto_schema, direction):
+        """Describe the field's object.
+
+        Args:
+            auto_schema: The schema generator's view of the operation.
+            direction: ``request`` or ``response``.
+
+        Returns:
+            The field as an OpenAPI schema object.
+        """
+        from rest_framework.fields import IntegerField
+
+        field = self.target
+        units = field.unit_choices if direction == "request" else [field.base_units]
+        number = "integer" if isinstance(field.number, IntegerField) else "number"
+        return {
+            "type": "object",
+            "description": str(
+                _(
+                    "A quantity: its value, and the unit the value is in. It is "
+                    "returned in {unit} and accepted in any unit listed."
+                )
+            ).format(unit=field.base_units),
+            "properties": {
+                "value": {"type": number},
+                "unit": {"type": "string", "enum": units},
+            },
+            "required": ["value", "unit"],
+        }

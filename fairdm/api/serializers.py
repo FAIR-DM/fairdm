@@ -1,6 +1,7 @@
 """Serializer base classes for projects, datasets, samples, measurements and contributors."""
 
 import copy
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlencode
@@ -14,10 +15,13 @@ from django.db.models.manager import BaseManager
 from django.urls import NoReverseMatch
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema_field
+from pint import Quantity
+from quantityfield.fields import QuantityFieldMixin
 from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.fields import get_error_detail
 from rest_framework.reverse import reverse
+from rest_framework.utils.field_mapping import ClassLookupDict
 
 from fairdm.api.filters import FairDMVisibilityFilter, get_public_filter
 from fairdm.contrib.contributors.access import RecordAccess
@@ -438,6 +442,95 @@ class GeoJSONPointField(serializers.Field):
         return {"type": "Point", "coordinates": coordinates}
 
 
+class QuantityValueField(serializers.Field):
+    """A quantity field's value with its unit: ``{"value": 35.14, "unit": "m"}``.
+
+    A quantity is given in the field's base unit, spelled as the field declares it, so
+    a reader needs nothing else to interpret it. A quantity sent is accepted in any unit
+    the field allows and stored in the base unit. The value is always a JSON number.
+    """
+
+    default_error_messages = {
+        "invalid": _('Send an object with a "value" and a "unit".'),
+        "unit": _("The unit must be one of: {units}."),
+    }
+
+    #: The keyword arguments DRF builds for a number field, which go to the value.
+    number_kwargs = (
+        "max_digits",
+        "decimal_places",
+        "max_value",
+        "min_value",
+        "validators",
+    )
+
+    def __init__(self, *, model_field, **kwargs):
+        """Take the units from the model field, the rules from its number type.
+
+        Args:
+            model_field: The quantity field this serializes.
+            **kwargs: Passed to ``Field``, less the ones that describe the value.
+        """
+        self.base_units = model_field.base_units
+        self.unit_choices = list(model_field.unit_choices)
+        self.ureg = model_field.ureg
+        number_class = ClassLookupDict(
+            serializers.ModelSerializer.serializer_field_mapping
+        )[model_field]
+        self.number = number_class(
+            **{key: kwargs.pop(key) for key in self.number_kwargs if key in kwargs}
+        )
+        super().__init__(**kwargs)
+
+    def to_representation(self, value) -> dict:
+        """Give the quantity's value in the base unit, and the unit.
+
+        Args:
+            value: A pint quantity, or a number already in the base unit.
+
+        Returns:
+            The value and the unit.
+        """
+        magnitude = value
+        if isinstance(value, Quantity):
+            base = self.ureg.Quantity(1, self.base_units).units
+            magnitude = value.magnitude if value.units == base else value.m_as(base)
+        if isinstance(magnitude, Decimal):
+            magnitude = float(magnitude)
+        else:
+            magnitude = self.number.to_representation(magnitude)
+        return {"value": magnitude, "unit": self.base_units}
+
+    def to_internal_value(self, data) -> Quantity:
+        """Read a value in one of the allowed units as a quantity in the base unit.
+
+        Args:
+            data: The object sent, with ``value`` and ``unit``.
+
+        Returns:
+            The quantity in the base unit.
+        """
+        if not isinstance(data, dict) or not {"value", "unit"} <= data.keys():
+            self.fail("invalid")
+        unit = data["unit"]
+        if unit not in self.unit_choices:
+            self.fail("unit", units=", ".join(self.unit_choices))
+        # The value's rules and the model's validators apply in the base unit.
+        value = self.number.to_internal_value(data["value"])
+        if unit != self.base_units:
+            exact = isinstance(value, Decimal)
+            value = (
+                self.ureg.Quantity(float(value) if exact else value, unit)
+                .to(self.base_units)
+                .magnitude
+            )
+            if exact:
+                value = self.number.quantize(Decimal(str(value)))
+        value = self.number.run_validation(value)
+        quantity: Quantity = self.ureg.Quantity(value, self.base_units)
+        return quantity
+
+
 class RecordListSerializer(serializers.ListSerializer):
     """List serializer that checks every reference on a page of records at once."""
 
@@ -720,6 +813,23 @@ class RecordSerializer(CreatorCreditMixin, serializers.ModelSerializer):
 
     class Meta:
         list_serializer_class = RecordListSerializer
+
+    def build_standard_field(self, field_name, model_field):
+        """Give a quantity field as its value and unit, and any other field as DRF does.
+
+        Args:
+            field_name: The field's name on the serializer.
+            model_field: The model field it reads.
+
+        Returns:
+            The serializer field class and its keyword arguments.
+        """
+        field_class, field_kwargs = super().build_standard_field(
+            field_name, model_field
+        )
+        if isinstance(model_field, QuantityFieldMixin):
+            return QuantityValueField, {**field_kwargs, "model_field": model_field}
+        return field_class, field_kwargs
 
     @classmethod
     def load_related(cls, queryset):
