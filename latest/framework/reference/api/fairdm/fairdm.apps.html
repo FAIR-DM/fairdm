@@ -486,6 +486,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.resolved_environment"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.resolved_environment()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.import_models"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.import_models()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.ready"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.ready()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.load_celery_app"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.load_celery_app()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -546,6 +547,14 @@ The value of the <code class="docutils literal notranslate"><span class="pre">DJ
 <dd><p>Discover portal config and plugin modules and install FairDM’s startup hooks.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.apps.FairDMConfig.load_celery_app">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_celery_app</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/apps.html#FairDMConfig.load_celery_app"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: load_celery_app" href="#fairdm.apps.FairDMConfig.load_celery_app" title="Link to this definition">¶</a></dt>
+<dd><p>Make FairDM’s Celery application the one every task runs on.</p>
+<p>Creating it sets it as Celery’s current application, which is the one each
+<code class="docutils literal notranslate"><span class="pre">shared_task</span></code> binds to, so a portal needs no module of its own to load it.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -580,6 +589,7 @@ The value of the <code class="docutils literal notranslate"><span class="pre">DJ
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.resolved_environment"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.resolved_environment()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.import_models"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.import_models()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.ready"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.ready()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.apps.FairDMConfig.load_celery_app"><code class="docutils literal notranslate"><span class="pre">FairDMConfig.load_celery_app()</span></code></a></li>
 </ul>
 </li>
 </ul>

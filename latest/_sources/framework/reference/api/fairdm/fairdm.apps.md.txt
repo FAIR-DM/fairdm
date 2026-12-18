@@ -71,4 +71,13 @@ Bases: {py:obj}`django.apps.AppConfig`
 
 ````
 
+````{py:method} load_celery_app() -> None
+:canonical: fairdm.apps.FairDMConfig.load_celery_app
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.apps.FairDMConfig.load_celery_app
+```
+
+````
+
 `````

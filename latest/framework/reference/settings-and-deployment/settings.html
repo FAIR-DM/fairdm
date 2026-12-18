@@ -1736,7 +1736,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></li>
 <li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">False</span></code>. Development with <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> unset: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Runs tasks in the calling process, with no worker. <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports <code class="docutils literal notranslate"><span class="pre">True</span></code> as <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Runs tasks in the calling process, with no worker. <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports <code class="docutils literal notranslate"><span class="pre">True</span></code> as <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code>. It is read by FairDM’s Celery application, <code class="docutils literal notranslate"><span class="pre">fairdm.conf.celery.app</span></code>, which FairDM loads when Django starts, so a portal needs no Celery module of its own for its tasks to follow it.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 </section>

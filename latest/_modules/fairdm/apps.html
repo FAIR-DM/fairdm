@@ -605,6 +605,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">autodiscover_modules</span><span class="p">(</span><span class="s2">"config"</span><span class="p">)</span>
         <span class="n">autodiscover_modules</span><span class="p">(</span><span class="s2">"plugins"</span><span class="p">)</span>
 
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_celery_app</span><span class="p">()</span>
+
         <span class="kn">from</span><span class="w"> </span><span class="nn">django_filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">compat</span>
 
         <span class="c1"># Stops django-filter rendering through crispy forms.</span>
@@ -621,6 +623,18 @@ window.runMermaid = runMermaid;</script>
         <span class="n">register_kinds</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">ready</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="FairDMConfig.load_celery_app">
+<a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.apps.html#fairdm.apps.FairDMConfig.load_celery_app">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_celery_app</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Make FairDM's Celery application the one every task runs on.</span>
+
+<span class="sd">        Creating it sets it as Celery's current application, which is the one each</span>
+<span class="sd">        ``shared_task`` binds to, so a portal needs no module of its own to load it.</span>
+<span class="sd">        """</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">fairdm.conf.celery</span>  <span class="c1"># noqa: F401</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_install_quantity_formatter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
