@@ -18,9 +18,9 @@ from .models import Contributor, Organization, Person
 class OrganizationByUuidField(OrganizationMultipleChoiceField):
     """Choose organizations by searching, carried in the address by their ``uuid``.
 
-    A filter's choice is part of a public address, which names an organization the way its
-    page does, never by its sequential database id. The control itself is the search, so the
-    open list carries no second search box.
+    A filter's choice is part of a public address, which names an organization the
+    way its page does, never by its sequential database id. The control itself is
+    the search, so the open list carries no second search box.
     """
 
     search_in_list = False
@@ -39,7 +39,7 @@ class OrganizationByUuidField(OrganizationMultipleChoiceField):
 
 
 def country_filter(**kwargs):
-    """Return a filter on a country, drawn as a searchable list with each country's flag.
+    """Return a filter on a country, drawn as a searchable list with flags.
 
     Args:
         **kwargs: Passed to the filter, such as ``field_name``.

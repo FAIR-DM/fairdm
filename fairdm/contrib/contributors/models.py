@@ -473,7 +473,7 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         return Measurement.objects.filter(pk__in=self.credited_object_ids(Measurement))
 
     def get_credit_totals(self):
-        """Count this contributor's credits on records anyone may see, per kind of record.
+        """Count this contributor's credits on records anyone may see, by kind.
 
         A private record, and a record a private project hides, is left out, so a public
         page never reveals that private work exists. The rule is

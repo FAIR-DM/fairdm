@@ -114,10 +114,10 @@ class RecordFieldMixin:
         count_text: The plural word shown beside the number of records chosen.
         given_request: A request set on the field, for a field whose form carries none, such as
             a filter's.
-        search_in_list: Whether the open list carries a search box of its own. A field drawn
-            where the control itself is the search, such as a filter in a toolbar dropdown,
-            turns it off so the person types into one box. The box then shows the chosen
-            records by name, where it would otherwise count them.
+        search_in_list: Whether the open list carries a search box of its own. A
+            field drawn where the control itself is the search, such as a filter in a
+            toolbar dropdown, turns it off so the person types into one box. The box
+            then shows the chosen records by name, where it would otherwise count them.
     """
 
     view_class = None
