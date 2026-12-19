@@ -77,6 +77,7 @@ The developer runs `generate_fake_data` and gets people, organisations, projects
 4. **Given** a listed factory that cannot be imported, or whose model is not a sample or measurement type, **When** the command runs, **Then** it warns and goes on without it.
 5. **Given** `--clear`, **When** the command runs, **Then** every measurement, sample, dataset, project, credit, person and organisation in the database is deleted before new records are created.
 6. **Given** the records the command created, **When** the developer opens them, **Then** each project and dataset is private, and a project is owned by one of the organisations credited on it when it has one.
+7. **Given** a portal whose environment is not `development`, **When** somebody runs the command, with `--clear` or without, **Then** it fails, says why, and creates and deletes nothing.
 
 ### US-6 — A developer builds the records a test needs with FairDM's factories — **delivered**
 
@@ -160,7 +161,8 @@ A contributor working on a page of the demo portal runs one seed command and can
 | `--organizations` | 5 |
 | `--clear` | off |
 
-- `--clear` deletes every measurement, sample, dataset (private ones included), project, credit, person and organisation in the database first. The command does not check the environment, and runs wherever it is run.
+- `--clear` deletes every measurement, sample, dataset (private ones included), project, credit, person and organisation in the database first.
+- The command runs only when the resolved environment is in `NON_PRODUCTION_ENVIRONMENTS`. Anywhere else it raises a `CommandError` before it creates or deletes anything, as `create_dev_accounts` and the demo's seed commands do.
 
 ### Factories
 

@@ -314,9 +314,9 @@ and returns at once.
 From the maintainer's rulings of 2026-12-16, made on the pull request that wrote this specification.
 
 - **`generate_fake_data` refuses to run outside development** (ruled by the maintainer on
-  2026-12-16), as the other commands that create development data do. Today it runs in any
-  environment, and its `--clear` option deletes every person and organisation in the database.
-  Filed as https://github.com/FAIR-DM/fairdm/issues/893.
+  2026-12-16), as the other commands that create development data do, because its `--clear`
+  option deletes every person and organisation in the database. Issue
+  https://github.com/FAIR-DM/fairdm/issues/893.
 - **`DJANGO_SUPERUSER_EMAIL` has no default** (ruled by the maintainer on 2026-12-16). Today it
   defaults to `super.user@example.com` (`fairdm/conf/environment.py`), one of the development
   addresses `fairdm.E501` looks for, so a production portal whose first administrator kept the
