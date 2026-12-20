@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.management.commands.generate_fake_data.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Management command that generates fake data for development. This command creates a complete hierarchy of fake data including projects, datasets, samples, and measurements. It uses polymorphic Samp..." />
-<meta name="description" content="Management command that generates fake data for development. This command creates a complete hierarchy of fake data including projects, datasets, samples, and measurements. It uses polymorphic Samp..." />
+<meta property="og:description" content="Management command that generates fake data for development. It refuses to run outside development, because--clear deletes every person and organization in the database. This command creates a comp..." />
+<meta name="description" content="Management command that generates fake data for development. It refuses to run outside development, because--clear deletes every person and organization in the database. This command creates a comp..." />
 
     <title>fairdm.management.commands.generate_fake_data &#8212; fairdm 0.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
@@ -500,6 +500,8 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="module-fairdm.management.commands.generate_fake_data">
 <span id="fairdm-management-commands-generate-fake-data"></span><h1><a class="reference internal" href="#module-fairdm.management.commands.generate_fake_data" title="fairdm.management.commands.generate_fake_data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.generate_fake_data</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.management.commands.generate_fake_data" href="#module-fairdm.management.commands.generate_fake_data" title="Link to this heading">¶</a></h1>
 <p>Management command that generates fake data for development.</p>
+<p>It refuses to run outside development, because <code class="docutils literal notranslate"><span class="pre">--clear</span></code> deletes every person and
+organization in the database.</p>
 <p>This command creates a complete hierarchy of fake data including projects, datasets,
 samples, and measurements. It uses polymorphic Sample and Measurement subclasses
 configured via the FAIRDM_FACTORIES setting.</p>
@@ -544,7 +546,7 @@ uv run python manage.py generate_fake_data –clear</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.management.commands.generate_fake_data.Command.help">
 <span class="sig-name descname"><span class="pre">help</span></span><a class="headerlink" aria-label="Link to this definition: help" href="#fairdm.management.commands.generate_fake_data.Command.help" title="Link to this definition">¶</a></dt>
-<dd><p>‘Generate fake data for development purposes’</p>
+<dd><p>‘Generate fake data for development. Refuses outside development.’</p>
 </dd></dl>
 
 <dl class="py method">
@@ -557,6 +559,8 @@ uv run python manage.py generate_fake_data –clear</p>
 <dt class="sig sig-object py" id="fairdm.management.commands.generate_fake_data.Command.handle">
 <span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: handle" href="#fairdm.management.commands.generate_fake_data.Command.handle" title="Link to this definition">¶</a></dt>
 <dd><p>Generate the requested data, clearing existing records first when asked.</p>
+<p>Raises:
+CommandError: The resolved environment is not a development one.</p>
 </dd></dl>
 
 </dd></dl>

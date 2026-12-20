@@ -40,7 +40,7 @@ Bases: {py:obj}`django.core.management.base.BaseCommand`
 ````{py:attribute} help
 :canonical: fairdm.management.commands.generate_fake_data.Command.help
 :value: >
-   'Generate fake data for development purposes'
+   'Generate fake data for development. Refuses outside development.'
 
 ```{autodoc2-docstring} fairdm.management.commands.generate_fake_data.Command.help
 ```

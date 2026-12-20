@@ -82,10 +82,10 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 - When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base `Sample` or `Measurement`, which cannot be created.
 - A measurement is made on one of the samples created for its dataset.
 - Each project is owned by one of its credited organizations when it has one.
-- It does not check the environment. It runs wherever you run it.
+- It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a `CommandError` and creates and deletes nothing. The rule is the one the development accounts follow, described under [Environment rule](../development-and-testing/development-accounts.md#environment-rule).
 
 ```{danger}
-`--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a portal that holds real data.
+`--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
 ```
 
 ### seed_licenses
