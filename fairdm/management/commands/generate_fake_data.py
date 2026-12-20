@@ -1,5 +1,8 @@
 """Management command that generates fake data for development.
 
+It refuses to run outside development, because ``--clear`` deletes every person and
+organization in the database.
+
 This command creates a complete hierarchy of fake data including projects, datasets,
 samples, and measurements. It uses polymorphic Sample and Measurement subclasses
 configured via the FAIRDM_FACTORIES setting.
@@ -26,10 +29,12 @@ Usage:
 import random
 from importlib import import_module
 
+from django.apps import apps
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS
 from fairdm.contrib.contributors.models import Contribution, Organization, Person
 from fairdm.core.dataset.models import DatasetDate, DatasetDescription
 from fairdm.core.measurement.models import MeasurementDate, MeasurementDescription
@@ -48,7 +53,7 @@ from fairdm.factories import (
 class Command(BaseCommand):
     """Generate a hierarchy of fake projects, datasets, samples and measurements."""
 
-    help = "Generate fake data for development purposes"
+    help = "Generate fake data for development. Refuses outside development."
 
     def add_arguments(self, parser):
         """Add the options that size the generated data."""
@@ -177,7 +182,19 @@ class Command(BaseCommand):
         }
 
     def handle(self, *args, **options):
-        """Generate the requested data, clearing existing records first when asked."""
+        """Generate the requested data, clearing existing records first when asked.
+
+        Raises:
+            CommandError: The resolved environment is not a development one.
+        """
+        environment = apps.get_app_config("fairdm").resolved_environment()
+        if environment not in NON_PRODUCTION_ENVIRONMENTS:
+            raise CommandError(
+                f"Refusing to generate fake data: the resolved environment "
+                f"{environment!r} is not a development one. With --clear this "
+                "command deletes every person and organization in the database."
+            )
+
         num_projects = options["projects"]
         min_datasets = options["min_datasets"]
         max_datasets = options["max_datasets"]

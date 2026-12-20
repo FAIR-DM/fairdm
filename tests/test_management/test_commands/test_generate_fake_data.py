@@ -1,8 +1,14 @@
 """Tests for ``fairdm/management/commands/generate_fake_data.py``."""
 
-import pytest
+from io import StringIO
 
-from fairdm.contrib.contributors.models import Contribution
+import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import override_settings
+
+from fairdm.contrib.contributors.models import Contribution, Person
+from fairdm.core.models import Project
 from fairdm.factories import PersonFactory, ProjectFactory
 from fairdm.management.commands.generate_fake_data import Command
 
@@ -29,3 +35,36 @@ class TestAddContributors:
         credits = Contribution.objects.filter(object_id=project.pk, contributor=person)
         assert credits.count() == 1
         assert credits.get().roles.exists()
+
+
+@pytest.mark.django_db
+class TestEnvironmentGate:
+    @override_settings(DJANGO_ENV="production")
+    def test_clear_outside_development_refuses_and_deletes_nothing(self):
+        person = PersonFactory()
+        project = ProjectFactory()
+
+        with pytest.raises(CommandError, match="production"):
+            call_command("generate_fake_data", "--clear", "--projects", "0")
+
+        assert Person.objects.filter(pk=person.pk).exists()
+        assert Project.objects.filter(pk=project.pk).exists()
+        assert Project.objects.count() == 1
+
+    def test_clear_in_development_replaces_existing_people(self):
+        existing = PersonFactory()
+
+        call_command(
+            "generate_fake_data",
+            "--clear",
+            "--projects",
+            "0",
+            "--people",
+            "1",
+            "--organizations",
+            "0",
+            stdout=StringIO(),
+        )
+
+        assert not Person.objects.filter(pk=existing.pk).exists()
+        assert Person.objects.count() == 1
