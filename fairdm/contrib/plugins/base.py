@@ -138,10 +138,11 @@ class Plugin(PermissionRequiredMixin, View):
 
     @cached_property
     def base_object(self) -> Model | None:
-        """The core record this plugin hangs from, or None for a page mounted on no model.
+        """The core record this plugin hangs from, or None on a page with no model.
 
-        Distinct from ``self.object``, which the view class manages for itself. An error
-        raised while looking the record up propagates, so the page never opens without it.
+        Distinct from ``self.object``, which the view class manages for itself. An
+        error raised while looking the record up propagates, so the page never opens
+        without its record.
         """
         if not self.registered_model:
             return None
@@ -215,7 +216,7 @@ class Plugin(PermissionRequiredMixin, View):
         return super().handle_no_permission()
 
     def has_permission(self) -> bool:
-        """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the navigation entry does.
+        """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the tab does.
 
         Raises:
             Http404: The page is mounted on a model and its record was not found.
