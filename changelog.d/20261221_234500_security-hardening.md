@@ -1,10 +1,17 @@
 ### Changed
 
 - `ALLOWED_HTML_ATTRIBUTES` is a dictionary from a tag to the attributes kept on it, rather than a list.
+- `SECURE_HSTS_PRELOAD` is off by default, because an entry on the browsers' preload list takes months to undo. Set `DJANGO_SECURE_HSTS_PRELOAD=True` to turn it on.
 
 ### Removed
 
 - `fairdm.core.forms.BaseForm`, a form base class nothing used. Forms build on `fairdm.forms.ModelForm`.
+- `SECURE_BROWSER_XSS_FILTER`, which Django no longer reads.
+
+### Fixed
+
+- `DJANGO_SECURE_HSTS_SECONDS` sets `SECURE_HSTS_SECONDS`. It was declared and never read, so the HSTS lifetime stayed at 60 seconds.
+- An `ALLOWED_HOSTS` entry with a leading dot, such as `.example.org`, adds `https://*.example.org` to `CSRF_TRUSTED_ORIGINS` instead of the invalid `https://.example.org`.
 
 ### Security
 
