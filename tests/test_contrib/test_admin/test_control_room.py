@@ -210,6 +210,13 @@ class TestControlRoomAdminIndex:
         for link in self.links_on_admin_index(client):
             assert not any(f"/{label}/" in link for label in APP_LABELS)
 
+    def test_a_staff_account_that_is_not_a_superuser_is_offered_no_link(
+        self, client, staff_user
+    ):
+        client.force_login(staff_user)
+
+        self.assert_no_control_room_link(client)
+
     def test_a_role_holder_is_offered_no_link(self, client, role_name):
         client.force_login(role_holder(role_name))
 
