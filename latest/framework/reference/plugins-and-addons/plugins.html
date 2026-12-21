@@ -749,7 +749,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_object</span></code></p></td>
 <td><p>Cached property</p></td>
-<td><p>The core record the plugin hangs from, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it cannot be resolved. A record that does not exist raises a 404</p></td>
+<td><p>The core record the plugin hangs from, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a page mounted on no model. A record that does not exist raises a 404, and any other error raised while looking the record up propagates</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_base_object</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_base_object()</span></code></p></td>
@@ -757,7 +757,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_permission</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">has_permission()</span></code></p></td>
-<td><p>The result of <a class="reference internal" href="#can-open"><code class="docutils literal notranslate"><span class="pre">can_open</span></code></a> for this class, the request and the record</p></td>
+<td><p>The result of <a class="reference internal" href="#can-open"><code class="docutils literal notranslate"><span class="pre">can_open</span></code></a> for this class, the request and the record. A page mounted on a model whose <code class="docutils literal notranslate"><span class="pre">get_base_object()</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> answers 404</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_breadcrumbs</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_breadcrumbs()</span></code></p></td>
