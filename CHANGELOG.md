@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Update fairdm-docs to 0.0.3 and sphinx-daisyui to 0.4.0.
 - **Pages load FairDM's own Tailwind build, `css/fairdm-tailwind.css`, in place of django-mvp's prebuilt stylesheet.** django-mvp-tables 0.4 and django-literature 0.5 ship no stylesheet and add their rules to a project's build instead, so without it every table lost its layout. The build holds every class django-mvp's prebuilt stylesheet has, so a portal's own templates keep their look. A portal that overrides the `styles` block of `base.html`, `mvp/error_base.html` or `mvp_accounts/entrance/base.html` and calls `{{ block.super }}` gets the new stylesheet with no change.
+- **Requires django-literature 0.6**, up from 0.5. The requirement is now `>=0.6.0,<0.7.0`. The lock file moves to django-literature 0.6.0, django-mvp 0.52.1, django-cotton 2.10.0 and django-mvp-accounts 0.6.4
 
 ### Fixed
 
