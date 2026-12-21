@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.11.0] - 2026-12-21
+
 ### Fixed
 
 - **The People list no longer offers Active and Staff filters, and its City and Country filters work.** Anyone could list staff or deactivated accounts with them. City and Country looked for fields an affiliation does not have, and answered a server error. They now match the city and country of the organisation a person is affiliated with. Every filter is a toolbar dropdown: City, Country (a searchable list with flags) and Affiliation (an organisation search). Affiliation carries the organisation's public `uuid` in the address. The Organizations list gets City and Country dropdowns the same way.
