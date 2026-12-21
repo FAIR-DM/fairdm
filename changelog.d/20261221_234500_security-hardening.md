@@ -2,6 +2,7 @@
 
 - `ALLOWED_HTML_ATTRIBUTES` is a dictionary from a tag to the attributes kept on it, rather than a list.
 - `SECURE_HSTS_PRELOAD` is off by default, because an entry on the browsers' preload list takes months to undo. Set `DJANGO_SECURE_HSTS_PRELOAD=True` to turn it on.
+- `base.html` loads django-tomselect's script with `defer`, so it no longer holds up every page while it downloads. An autocomplete control drawn with a list's filters waits for it.
 
 ### Removed
 
