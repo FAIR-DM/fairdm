@@ -30,5 +30,5 @@ permissions:
 
 jobs:
   call-build:
+    # build-checks.yml reads no secrets, so none are passed.
     uses: ./.github/workflows/build-checks.yml
-    secrets: inherit
