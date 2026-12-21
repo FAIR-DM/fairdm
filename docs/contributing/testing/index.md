@@ -67,9 +67,15 @@ even when every test passes. It publishes nothing.
 
 ## Releasing the images
 
-The images have a version of their own, separate from FairDM's, and are released only when the
+The images have a version of their own, separate from FairDM's, and are released when the
 image changes: a new Python, new system libraries, a new uv, or a change to the start sequence. A
 release that only picks up security updates from the base system is a patch release.
+
+Every Monday a scheduled run of **Image Release** makes that patch release by itself. It
+rebuilds both images from the newest base images without the layer cache, so the base
+system's security updates reach portals without waiting for a change here. The `Image`
+workflow scans the runtime image, and a CRITICAL or HIGH vulnerability that has a fixed
+package fails it, so no release is published with one.
 
 To release, open the repository's *Actions* tab, choose **Image Release**, and run it on `main`
 with a bump: `patch`, `minor`, `major`, or an explicit version such as `1.0.0`. The run works out

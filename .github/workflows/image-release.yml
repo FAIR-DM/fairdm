@@ -1,9 +1,11 @@
 name: Image Release
 
-# Releases a new version of the base images. Start it from the Actions tab with "Run workflow" on
-# main, choosing a bump. The images have a version of their own, separate from FairDM's, and are
-# released only when the image changes: a new Python, new system libraries, a new uv, or a change
-# to the start sequence.
+# Releases a new version of the base images. Start it from the Actions tab with "Run
+# workflow" on main, choosing a bump. The images have a version of their own, separate
+# from FairDM's, and are released when the image changes: a new Python, new system
+# libraries, a new uv, or a change to the start sequence. Every Monday a scheduled run
+# also rebuilds them from the newest base images, without the layer cache, and releases
+# them as a patch, so portals get operating-system fixes.
 #
 # The run works out the next version from the image-v<version> tags, builds and checks both images
 # with the Image workflow, then publishes them as ghcr.io/fair-dm/fairdm:<version> and
@@ -19,6 +21,8 @@ on:
         type: string
         required: true
         default: 'patch'
+  schedule:
+    - cron: '41 5 * * 1'
 
 permissions:
   contents: read
@@ -50,7 +54,7 @@ jobs:
       - name: Work out the next version
         id: next
         env:
-          BUMP: ${{ inputs.bump }}
+          BUMP: ${{ inputs.bump || 'patch' }}
         run: |
           version=$(docker/next-version.sh "$BUMP")
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -61,6 +65,7 @@ jobs:
     uses: ./.github/workflows/image.yml
     with:
       version: ${{ needs.Version.outputs.version }}
+      fresh: ${{ github.event_name == 'schedule' }}
 
   # The only job that can write packages or create a release. It rebuilds the two images from the
   # cache the check filled, publishes whichever tag the registry does not have yet, then tags the
