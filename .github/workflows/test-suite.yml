@@ -4,7 +4,8 @@ name: Test suite
 # shared test workflow does not provide, so FairDM keeps its own. The libraries come from the
 # development image, built from the branch, so a change to the image is tested by the suite
 # that depends on it. It is called from tests.yml as a reusable workflow so the check keeps its
-# required name, "call-tests / Test Python 3.13, Django 6.0".
+# required name, "call-tests / Test Python 3.13, Django 6.0". The Python 3.14 job is not
+# required, and its failure does not fail the run.
 
 on:
   workflow_call:
@@ -180,11 +181,13 @@ jobs:
     runs-on: ubuntu-latest
     name: Test Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }}
     timeout-minutes: 30
+    continue-on-error: ${{ matrix.python-version != '3.13' }}
     strategy:
       matrix:
-        # The Django version is the one the django constraint in pyproject.toml allows. The
-        # Python version is the image's.
-        python-version: ["3.13"]
+        # Django is the version uv.lock pins, which is what a portal installs. The
+        # run checks that it matches django-version, which only names the job. Python
+        # 3.13 is the image's, and uv downloads any other version into the same image.
+        python-version: ["3.13", "3.14"]
         django-version: ["6.0"]
       fail-fast: false
 
@@ -238,9 +241,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/uv
-          key: uv-${{ runner.os }}-${{ matrix.django-version }}-${{ hashFiles('uv.lock') }}
+          key: >-
+            uv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('uv.lock') }}
           restore-keys: |
-            uv-${{ runner.os }}-${{ matrix.django-version }}-
+            uv-${{ runner.os }}-${{ matrix.python-version }}-
 
       # The browser tests need Chromium, at the revision the locked Playwright release asks
       # for. It is downloaded inside the container once the lock file is synced, because the
@@ -255,8 +259,9 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('uv.lock') }}
 
       # Root inside the container lets it write coverage.xml into the runner's checkout. The
-      # host network reaches the PostGIS service on the runner's localhost. `uv run` is not
-      # used, because it would re-sync to uv.lock and undo the Django version pinned here.
+      # host network reaches the PostGIS service on the runner's localhost. The
+      # environment is synced once, from uv.lock, for the job's Python, so the commands
+      # below run without `uv run`.
       # `-n logical` overrides the `-n=auto` default: a runner has four processors on two
       # physical cores, and auto counts the cores. Locally auto stays, because a worker per
       # processor is far more memory than a workstation has to spare.
@@ -264,6 +269,7 @@ jobs:
         if: ${{ needs.scope.outputs.run-tests == 'true' }}
         env:
           DJANGO_VERSION: ${{ matrix.django-version }}
+          PYTHON_VERSION: ${{ matrix.python-version }}
           POSTGRES_HOST: localhost
           POSTGRES_PORT: "5432"
           POSTGRES_USER: postgres
@@ -277,19 +283,20 @@ jobs:
             -v "$HOME/.cache/ms-playwright:/root/.cache/ms-playwright" \
             -e CI \
             -e POSTGRES_HOST -e POSTGRES_PORT -e POSTGRES_USER -e POSTGRES_PASSWORD -e POSTGRES_DB \
-            -e DJANGO_VERSION \
+            -e DJANGO_VERSION -e PYTHON_VERSION -e UV_PYTHON_DOWNLOADS=automatic \
             fairdm-dev:ci \
             sh -c '
               set -e
-              uv sync --locked
+              uv sync --locked --python "$PYTHON_VERSION"
               playwright install --with-deps chromium
-              uv pip install --python /opt/venv/bin/python "django~=${DJANGO_VERSION}.0"
               python -c "import django, os, sys; want = os.environ[\"DJANGO_VERSION\"]; got = \".\".join(map(str, django.VERSION[:2])); print(f\"Django {django.__version__}\"); sys.exit(0 if got == want else f\"expected Django {want}, got {got}\")"
               pytest -n logical --cov=fairdm --cov-report=xml
             '
 
       - name: Upload coverage to Codecov
-        if: ${{ needs.scope.outputs.run-tests == 'true' }}
+        if: >-
+          ${{ needs.scope.outputs.run-tests == 'true'
+          && matrix.python-version == '3.13' }}
         uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
