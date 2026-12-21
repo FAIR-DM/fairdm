@@ -84,20 +84,22 @@ def notation_filter(concept):
 
 @register.filter
 def unit(unit):
-    """Render the HTML of a unit.
+    """Write a unit in symbols, with powers as superscript digits, such as ``m/s²``.
+
+    The result is plain text, so the template escapes it like any other value.
 
     Args:
         unit: A unit, or a unit string such as ``"m"`` or ``"m/s"``.
 
     Returns:
-        The unit formatted as HTML with symbols.
+        The unit as text.
     """
     if isinstance(unit, str):
         u = ureg.Unit(unit)
     elif isinstance(unit, ureg.Unit):
         u = unit
 
-    return f"{u:~H}"
+    return f"{u:~P}"
 
 
 @register.simple_tag
