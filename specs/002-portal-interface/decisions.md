@@ -100,8 +100,9 @@ The preferences middleware sits below locale and authentication: it replaces the
 ### Markdown is cleaned at each render, by one function
 
 Markdown can carry raw HTML, so FairDM never sends the HTML a Markdown library produces straight
-to a page. `fairdm.utils.markdown.markdownify` renders it and then cleans it with nh3's default
-rules, and only the cleaned HTML reaches a visitor. The stored text is the Markdown the author
+to a page. `fairdm.utils.markdown.markdownify` renders it and then cleans it with nh3,
+keeping only the tags, attributes and link schemes the portal's settings allow, and only
+the cleaned HTML reaches a visitor. The stored text is the Markdown the author
 wrote, unchanged, so a change to the cleaning rules applies to old text without a migration and
 the original is never lost. An extension cannot widen what is allowed, because cleaning runs
 after the extensions. Anything else that turns a portal's Markdown into HTML, such as the live

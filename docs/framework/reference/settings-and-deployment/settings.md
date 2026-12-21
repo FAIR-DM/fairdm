@@ -1136,24 +1136,24 @@ These settings configure the Django Control Room dashboard in the administration
 
 ### `ALLOWED_HTML_ATTRIBUTES`
 
-- **Type**: `list`
-- **Default**: `[]`
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it and sanitises with the default rules of nh3. See [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md).
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Type**: `dict[str, list[str]]`
+- **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
+- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. See [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md).
+- **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
 
 ### `ALLOWED_HTML_TAGS`
 
 - **Type**: `list[str]`
-- **Default**: A list of tags: `abbr`, `b`, `blockquote`, `br`, `dd`, `dl`, `dt`, `em`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Default**: `a`, `abbr`, `b`, `blockquote`, `br`, `code`, `dd`, `del`, `dl`, `dt`, `em`, `h1` to `h6`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
+- **What it does**: The tags markdown rendering keeps. Any other tag is removed and its text kept, except `script` and `style`, which are removed with their content. `img` is left out, so a description cannot load an image from another server.
+- **Accepts**: A list of tag names. To allow images, add `img` here and its attributes to [`ALLOWED_HTML_ATTRIBUTES`](#allowed_html_attributes).
 
 ### `ALLOWED_URL_SCHEMES`
 
 - **Type**: `list[str]`
-- **Default**: `["https"]`
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Default**: `["https", "mailto"]`
+- **What it does**: The schemes a link in rendered markdown may use. A link with any other scheme, plain `http` included, loses its address and keeps its text. Relative links are kept.
+- **Accepts**: A list of URL schemes, without the colon.
 
 ### `EXPORT_FORMATS`
 

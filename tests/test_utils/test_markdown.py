@@ -50,3 +50,67 @@ class TestOrdinaryMarkdownRenders:
         html = markdownify("See https://fairdm.org for details")
 
         assert '<a href="https://fairdm.org"' in html
+
+    def test_heading(self):
+        html = markdownify("## Methods")
+
+        assert "<h2>Methods</h2>" in html
+
+    def test_inline_code(self):
+        html = markdownify("Run `make check` first")
+
+        assert "<code>make check</code>" in html
+
+    def test_link_title(self):
+        html = markdownify('[FairDM](https://fairdm.org "The project site")')
+
+        assert 'title="The project site"' in html
+
+
+class TestDefaultAllowList:
+    def test_remote_image_is_removed(self):
+        html = markdownify("![map](https://example.org/map.png)")
+
+        assert "<img" not in html
+        assert "example.org/map.png" not in html
+
+    def test_plain_http_link_loses_its_address(self):
+        html = markdownify("[site](http://example.org)")
+
+        assert "http://example.org" not in html
+        assert "site" in html
+
+    def test_mailto_link_is_kept(self):
+        html = markdownify("[write to us](mailto:team@example.org)")
+
+        assert 'href="mailto:team@example.org"' in html
+
+
+class TestPortalSettings:
+    def test_a_portal_can_allow_a_tag_and_its_attributes(self, settings):
+        settings.ALLOWED_HTML_TAGS = [*settings.ALLOWED_HTML_TAGS, "img"]
+        settings.ALLOWED_HTML_ATTRIBUTES = {
+            **settings.ALLOWED_HTML_ATTRIBUTES,
+            "img": ["src", "alt"],
+        }
+
+        html = markdownify("![map](https://example.org/map.png)")
+
+        assert 'src="https://example.org/map.png"' in html
+
+    def test_a_portal_can_take_a_tag_away(self, settings):
+        settings.ALLOWED_HTML_TAGS = [
+            tag for tag in settings.ALLOWED_HTML_TAGS if tag != "strong"
+        ]
+
+        html = markdownify("**bold text**")
+
+        assert "<strong>" not in html
+        assert "bold text" in html
+
+    def test_a_portal_can_allow_a_scheme(self, settings):
+        settings.ALLOWED_URL_SCHEMES = [*settings.ALLOWED_URL_SCHEMES, "http"]
+
+        html = markdownify("[site](http://example.org)")
+
+        assert 'href="http://example.org"' in html
