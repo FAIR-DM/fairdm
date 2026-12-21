@@ -82,7 +82,7 @@ to extend it or work on it.
 Everything that doesn't depend on your science is already built, so your effort goes into what
 makes your data yours.
 
-::::{grid} 1 2 2 3
+::::{grid} 1 2 2 2
 :gutter: 3
 
 :::{grid-item-card} {octicon}`database;1.5em` A data model that fits your science
