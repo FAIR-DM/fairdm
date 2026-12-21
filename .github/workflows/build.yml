@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - 'fairdm/**'
-      - 'fairdm_demo/**'
+      - 'demo/**'
+      - 'config/**'
+      - 'docker/**'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.pre-commit-config.yaml'
