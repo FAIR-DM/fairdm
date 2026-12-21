@@ -427,3 +427,11 @@ non-mirror-paths = [
 # The settings modules are configuration, read into a portal's settings by fairdm.setup().
 # Each setting they define is documented in docs/developers/reference/settings.md.
 exempt-paths = ["fairdm/conf/settings/"]
+
+[tool.scriv]
+format = "md"
+fragment_directory = "changelog.d"
+categories = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"]
+md_header_level = "2"
+md_html_anchors = false
+entry_title_template = "[v{{ version }}] - {{ date.strftime('%Y-%m-%d') }}"

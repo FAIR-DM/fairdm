@@ -39,6 +39,10 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
 
 8. Open a pull request against `main` on [FAIR-DM/fairdm](https://github.com/FAIR-DM/fairdm). Its description names the issue it closes, such as `Closes #123`.
 
+## Record a change in the changelog
+
+Record every change that a user or a developer would notice as a file in `changelog.d/`, not as a line in `CHANGELOG.md`. Run `uvx scriv create` to make the file, then write one entry under the category it asks for (Added, Changed, Deprecated, Removed, Fixed or Security). The release collects the files into `CHANGELOG.md`.
+
 ## The result
 
 The pull request runs four required checks: `call-build / Code Quality`, `call-build / Security Scan`, `call-build / Build Package` and `call-tests / Test Python 3.13, Django 6.0`. `call-build / Security Scan` fails when a locked dependency has a known vulnerability with a published fix; upgrade the dependency in `pyproject.toml` and `uv.lock` to pass it. The job summary lists every known vulnerability, those with no fix yet included, and every bandit finding, neither of which fails the check. A maintainer reviews the pull request once the checks pass, and merges it.
