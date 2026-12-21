@@ -78,7 +78,7 @@ The footer also shows the copyright line with the name of the organization that 
 
 The dashboard is for signed-in users. It is titled **Dashboard** in the navigation and in the browser's title bar, and it shows your own work: what you hold, what you may do with it and where to start something new.
 
-### Welcome
+### Greeting
 
 The page heading greets you by your first name, or by your full name when you have no first name, or by your email address when you have neither. It reads `Welcome,` and the name for a person who holds no dataset or project yet, and `Welcome back,` and the name for a person who holds at least one. The **Your public profile** button next to the heading opens your own profile as other people see it.
 

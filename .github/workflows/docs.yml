@@ -10,8 +10,14 @@ name: Documentation
 #
 # To publish a release that is already out, run this workflow by hand and give
 # it the tag.
+#
+# A pull request builds the documentation without publishing it, so a warning
+# fails the pull request before it reaches main. A draft is built once it is
+# marked ready for review.
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches:
       - main
@@ -33,7 +39,8 @@ jobs:
     # Other releases in this repository, such as image-v1.0.0, have no
     # documentation of their own.
     if: >-
-      github.event_name != 'release' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft) ||
+      (github.event_name != 'pull_request' && github.event_name != 'release') ||
       (startsWith(github.event.release.tag_name, 'v') && !github.event.release.prerelease)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -46,7 +53,11 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          if [[ -z "$TAG" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            # An empty ref checks out the pull request.
+            echo "folder=latest" >> "$GITHUB_OUTPUT"
+            echo "ref=" >> "$GITHUB_OUTPUT"
+          elif [[ -z "$TAG" ]]; then
             echo "folder=latest" >> "$GITHUB_OUTPUT"
             echo "ref=main" >> "$GITHUB_OUTPUT"
           elif [[ "$TAG" =~ ^v([0-9]+\.[0-9]+)\.[0-9]+$ ]]; then
@@ -80,6 +91,7 @@ jobs:
         run: uv run --no-sync sphinx-build -W --keep-going -b html -d docs/_build/doctrees docs docs/_build/html
 
       - name: Upload site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: site
@@ -88,6 +100,7 @@ jobs:
   publish:
     name: Publish to gh-pages
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

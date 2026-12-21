@@ -11,7 +11,8 @@ uv run sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
 `-W` turns each warning into an error and `--keep-going` reports all of them in one run. The build
-passes when its exit code is 0.
+passes when its exit code is 0. The **Documentation** workflow runs the same build on every pull
+request, so a warning fails the pull request.
 
 | Report | Cause | Fix |
 |---|---|---|

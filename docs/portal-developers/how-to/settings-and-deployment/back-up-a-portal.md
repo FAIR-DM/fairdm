@@ -18,7 +18,7 @@ Migrating the portal creates two periodic tasks. You see them in the admin under
 
 Each runs on Sunday at 03:00 in the portal's [`TIME_ZONE`](../../../framework/reference/settings-and-deployment/settings.md#time_zone). In production the backups go to the media bucket, [`S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#s3_bucket_name), under `backups/`, or to the bucket in [`BACKUP_S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#backup_s3_bucket_name) when you set it. In development they go to the directory in [`BACKUP_DIR`](../../../framework/reference/settings-and-deployment/settings.md#backup_dir). After each backup the oldest beyond [`BACKUP_KEEP`](../../../framework/reference/settings-and-deployment/settings.md#backup_keep) are removed, four of each kind by default.
 
-A production portal whose own settings point `STORAGES["dbbackup"]` at its local disk reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server.
+A production portal whose own settings point `STORAGES["dbbackup"]` at its local disk reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server.
 
 When the media and the backups share a bucket, the media archive leaves out everything under `backups/`, so a backup never contains the earlier ones. A worker builds the media archive on its local disk before it uploads it, so it needs free disk of about twice the size of the media.
 
@@ -44,7 +44,7 @@ FairDM creates a task only when it is missing. A schedule you change, or a task 
 
 ## Encrypt the backups
 
-A production portal encrypts every backup to a public key, and refuses to start without one (see [`fairdm.E700`](../../../administrators/reference/configuration-checks.md#fairdm-e700-no-backup-public-key-is-set) and [`fairdm.E701`](../../../administrators/reference/configuration-checks.md#fairdm-e701-the-backup-public-key-cannot-be-used)). The portal holds only the public key, so a stolen backup is unreadable and the server cannot decrypt its own backups. A development portal with no key writes unencrypted backups.
+A production portal encrypts every backup to a public key, and refuses to start without one (see [`fairdm.E700`](../../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set) and [`fairdm.E701`](../../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used)). The portal holds only the public key, so a stolen backup is unreadable and the server cannot decrypt its own backups. A development portal with no key writes unencrypted backups.
 
 1. Create a key pair on your own computer, not on the portal's server.
 

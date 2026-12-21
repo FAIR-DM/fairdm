@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The documentation is built on every pull request, and a warning fails the build.** Until now it was built only on `main` and for releases, and its warnings were never shown: the test settings it loads turn logging off, which silenced Sphinx too. The build now turns logging back on, and the broken links, missing anchors and duplicate headings it then reported are fixed. A builtin class in a signature, such as `type[Model]`, is no longer linked to an unrelated `type` field elsewhere in the API reference.
 - Update fairdm-docs to 0.0.3 and sphinx-daisyui to 0.4.0.
 - **Pages load FairDM's own Tailwind build, `css/fairdm-tailwind.css`, in place of django-mvp's prebuilt stylesheet.** django-mvp-tables 0.4 and django-literature 0.5 ship no stylesheet and add their rules to a project's build instead, so without it every table lost its layout. The build holds every class django-mvp's prebuilt stylesheet has, so a portal's own templates keep their look. A portal that overrides the `styles` block of `base.html`, `mvp/error_base.html` or `mvp_accounts/entrance/base.html` and calls `{{ block.super }}` gets the new stylesheet with no change.
 - **Requires django-literature 0.6**, up from 0.5. The requirement is now `>=0.6.0,<0.7.0`. The lock file moves to django-literature 0.6.0, django-mvp 0.52.1, django-cotton 2.10.0 and django-mvp-accounts 0.6.4
@@ -851,7 +852,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   seeds a walkthrough in development, and `--large` adds 100,000 samples. See
   [How to add a record field to a form](docs/framework/how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.md),
   [Record fields](docs/framework/reference/forms-and-filters/record-fields.md) and
-  [Limits on the API](docs/portal-administration/api-limits.md#limits-on-the-search-fields).
+  [How API callers are limited](docs/framework/explanation/how-api-callers-are-limited.md#search-boxes-have-limits-too).
 
 ### Changed
 
@@ -1357,7 +1358,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it. They now store it against the record's real type.
 - **ORCID and ROR answers are kept for five minutes.** Repeating a search or opening a record
   just searched for sends no second request to the registry. The period is fixed. See
-  [Looking up contributors](docs/portal-administration/looking-up-contributors.md).
+  [How the ORCID and ROR lookup works](docs/administrators/explanation/how-the-orcid-and-ror-lookup-works.md).
 - **A person's card and list row no longer name an organization from a pending or ended primary
   affiliation.** `Person.primary_affiliation()` and `Person.primary_organization` now give `None`
   unless the primary affiliation is verified (member or above) and has no end date, the rule the
@@ -1473,7 +1474,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   starts PostGIS, Redis, a Celery worker and the development server, and the test suite runs
   against PostGIS locally and in CI. See
   [Technology stack](docs/about/technology.md) and
-  [Configuration checks](docs/portal-administration/configuration-checks.md).
+  [Configuration checks](docs/administrators/reference/configuration-checks.md).
 - **The sign-in, sign-up and other entrance pages are laid out in two halves.** The form takes one
   half of the window. The other names the portal, gives its description and says who runs it, on
   a background in the theme's colours. Below 1024 pixels the form has the page. These pages drew
@@ -1504,7 +1505,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the four apps gains one migration that creates it, so run `migrate` when upgrading (#466).
 - **The REST API is complete, and a portal with API clients or serializers of its own has changes
   to make.** See [The REST API](docs/framework/reference/rest-api.md) and
-  [Limits on the API](docs/portal-administration/api-limits.md). What to change:
+  [How API callers are limited](docs/framework/explanation/how-api-callers-are-limited.md). What to change:
   - **Records refer to each other by short identifier, and no response carries a database number.**
     The `id` field is gone from every record. `project`, `dataset` and `sample` are
     `{"uuid", "url"}` objects, or `null` when the caller may not see the record, where they were
@@ -1711,7 +1712,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A model-level permission held through one of the four portal roles below now applies to
   every instance of that model**, not only the record it was granted for. A permission granted
   any other way — directly to a person, or through a group the portal made up itself — is
-  unchanged from before. See [Portal roles](docs/portal-administration/roles.md).
+  unchanged from before. See [Portal roles](docs/administrators/reference/portal-roles.md).
 - **The `has_permission` template tag no longer treats membership in a group named directly
   in a template as authorization on its own.** It now asks Django's ordinary permission check
   for each permission string passed to it, so a template using the bare codename spelling its
@@ -1788,7 +1789,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Every change to a record's contributors first locks the record's row, so two changes to one
   record cannot overlap. Merging two profiles that are listed on the same record keeps the higher
   level, and no stored permission row is copied for these four kinds of record. See
-  [Crediting a record](docs/user-guide/crediting-a-record.md).
+  [Contributor credit](docs/users/explanation/contributor-credit.md).
 - A person credited with `Contribution.add_to()`, `Contributor.add_to()` or `add_contributor()`
   for the first time starts at the view level.
 - `ManagerOnlyFieldsMixin` in `fairdm.core.forms`, and `CreatorCreditMixin` in
@@ -1804,8 +1805,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   made. A registry that cannot be reached leaves the other two ways working.
   `Orcid` and `Ror` in `fairdm.contrib.contributors.services.registries` search, fetch and make
   the profiles, and raise `RegistryUnavailable`. The portal's server needs to reach
-  `pub.orcid.org` and `api.ror.org`. See [Crediting a record](docs/user-guide/crediting-a-record.md)
-  and [Looking up contributors in ORCID and ROR](docs/portal-administration/looking-up-contributors.md).
+  `pub.orcid.org` and `api.ror.org`. See [Contributor credit](docs/users/explanation/contributor-credit.md)
+  and [How the ORCID and ROR lookup works](docs/administrators/explanation/how-the-orcid-and-ror-lookup-works.md).
 - The organization a person is credited from on a record is chosen when the person is added and on
   the edit page: one of their affiliations with the primary one selected, another organization by
   name, or none. It is kept with the record, listed among the record's organizations once, and
@@ -1813,7 +1814,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   anyone on it is credited from it, and the refusal names them. `Crediting.add()` and
   `Crediting.update()` take an `organization`, `Crediting.credited_from()` reports who is credited
   from each organization, and `Crediting.remove()` raises `ValidationError` with code
-  `credited_from`. See [Crediting a record](docs/user-guide/crediting-a-record.md).
+  `credited_from`. See [Contributor credit](docs/users/explanation/contributor-credit.md).
 - Projects, datasets, samples and measurements have a **Contributors** tab, including every sample
   and measurement type a portal registers. It lists a record's people and organizations separately,
   and people who manage the record add a person or an organization already in the portal, set a
@@ -1828,13 +1829,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   one. `Person.can_sign_in()` is the rule that decides whether an account is in use, which
   `Person.is_editable_by()` now asks. See
   [The Contributors tab](docs/framework/reference/people-and-accounts/crediting.md) and
-  [Crediting a record](docs/user-guide/crediting-a-record.md).
+  [Contributor credit](docs/users/explanation/contributor-credit.md).
 - **A Data Curator can step in on any record.** Holding the Data Curator role, a person opens any
   project, dataset, sample or measurement and manages its contributors without being listed on it,
   and is refused what anyone is refused: removing or lowering the last person who counts as able to
   manage it, and removing an organization people are credited from. The other roles gain nothing
   here, and no role holds a permission it did not hold before. See
-  [Portal roles](docs/portal-administration/roles.md#stepping-in-on-a-record).
+  [Portal roles](docs/administrators/reference/portal-roles.md#data-curator).
 - `manage.py seed_contributors` loads every state of the Contributors tab, including a private
   dataset the seeded Data Curator account (`data.curator@fairdm.org`) is not listed on and whose
   only manager cannot sign in. `--keep-records` adds what a newer version needs to an earlier run's
@@ -1981,7 +1982,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Data Curator, Community Manager and Developer, each declared with an exact, named permission
   set and installed into every portal automatically, every time its database is brought up to
   date. Editing a role's permissions by hand no longer sticks — the next update restores the
-  declared set. See [Portal roles](docs/portal-administration/roles.md).
+  declared set. See [Portal roles](docs/administrators/reference/portal-roles.md).
 
 #### Portal configuration via `fairdm.setup()` (Feature 001)
 
@@ -2530,7 +2531,7 @@ poetry run python manage.py check
   - `python manage.py check --deploy` command for explicit production validation
   - Tag-based filtering (--tag security, --tag database, --tag caches, --tag deploy)
   - CI/CD friendly with proper exit codes and clear error messages
-  - Comprehensive documentation in `docs/portal-administration/configuration-checks.md`
+  - Comprehensive documentation in `docs/administrators/reference/configuration-checks.md`
   - **Note**: Removed duplicate checks that Django already provides:
     - SECRET_KEY 'insecure' check (use Django's security.W009)
     - SECRET_KEY length check (use Django's security.W009)
@@ -2555,7 +2556,7 @@ poetry run python manage.py check
   - Function still exists but emits DeprecationWarning
   - Will be removed in a future version
   - Use `python manage.py check --deploy` instead
-  - See migration guide in `docs/portal-administration/configuration-checks.md`
+  - See migration guide in `docs/administrators/reference/configuration-checks.md`
 
 #### Core Dataset Models & CRUD Operations (Spec 006)
 

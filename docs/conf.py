@@ -1,3 +1,4 @@
+import logging
 import os
 import sys
 from pathlib import Path
@@ -10,6 +11,15 @@ os.environ.setdefault(
 )
 
 sys.path.append(str(BASE_DIR / "tests"))
+
+# The API reference imports fairdm, which loads the settings, and the test settings
+# turn logging off. That would silence Sphinx's own warnings for the rest of the
+# build, so a broken reference would pass -W. Load the settings now and turn logging
+# back on.
+from django.conf import settings  # noqa: E402
+
+settings.INSTALLED_APPS  # noqa: B018 - loads the settings module
+logging.disable(logging.NOTSET)
 
 
 from fairdm_docs.conf import *  # type: ignore  # noqa: F403, E402
@@ -54,7 +64,12 @@ html_theme_options.update(
 )
 
 exclude_patterns = [*exclude_patterns, "agents/**"]
-extensions = [*extensions, "sphinxcontrib.mermaid", "sphinxcontrib.bibtex"]
+extensions = [
+    *extensions,
+    "sphinxcontrib.mermaid",
+    "sphinxcontrib.bibtex",
+    "builtin_annotations",
+]
 
 # The About pages cite their sources author-year in round brackets, as a paper does, and share
 # one reference list on about/references.md.
@@ -74,7 +89,7 @@ else:
     extensions = [*extensions, "autodoc2"]
 
 # The Python API reference is generated from FairDM's docstrings into
-# developers/reference/api/ on every build, so it is never edited by hand.
+# framework/reference/api/ on every build, so it is never edited by hand.
 autodoc2_packages = [
     {
         "path": "../fairdm",
@@ -82,6 +97,8 @@ autodoc2_packages = [
     }
 ]
 autodoc2_output_dir = "framework/reference/api"
+# The Python API page lists the modules itself, so autodoc2 writes no index page.
+autodoc2_index_template = None
 autodoc2_render_plugin = "myst"
 autodoc2_hidden_objects = ["private", "dunder", "inherited"]
 
