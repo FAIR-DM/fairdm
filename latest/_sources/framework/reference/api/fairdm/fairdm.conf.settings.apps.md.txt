@@ -208,7 +208,7 @@
 ````{py:data} ADMINS
 :canonical: fairdm.conf.settings.apps.ADMINS
 :value: >
-   [('Super User',)]
+   None
 
 ```{autodoc2-docstring} fairdm.conf.settings.apps.ADMINS
 ```

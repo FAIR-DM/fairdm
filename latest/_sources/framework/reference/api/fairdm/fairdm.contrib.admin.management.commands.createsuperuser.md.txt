@@ -1,0 +1,48 @@
+# {py:mod}`fairdm.contrib.admin.management.commands.createsuperuser`
+
+```{py:module} fairdm.contrib.admin.management.commands.createsuperuser
+```
+
+```{autodoc2-docstring} fairdm.contrib.admin.management.commands.createsuperuser
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Command <fairdm.contrib.admin.management.commands.createsuperuser.Command>`
+  - ```{autodoc2-docstring} fairdm.contrib.admin.management.commands.createsuperuser.Command
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Command(*args, **kwargs)
+:canonical: fairdm.contrib.admin.management.commands.createsuperuser.Command
+
+Bases: {py:obj}`django.contrib.auth.management.commands.createsuperuser.Command`
+
+```{autodoc2-docstring} fairdm.contrib.admin.management.commands.createsuperuser.Command
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.admin.management.commands.createsuperuser.Command.__init__
+```
+
+````{py:method} get_input_data(field, message, default=None)
+:canonical: fairdm.contrib.admin.management.commands.createsuperuser.Command.get_input_data
+
+```{autodoc2-docstring} fairdm.contrib.admin.management.commands.createsuperuser.Command.get_input_data
+```
+
+````
+
+`````

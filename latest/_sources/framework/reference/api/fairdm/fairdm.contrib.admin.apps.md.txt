@@ -87,4 +87,12 @@ Bases: {py:obj}`django.contrib.admin.apps.AdminConfig`
 
 ````
 
+````{py:method} ready()
+:canonical: fairdm.contrib.admin.apps.FairDMAdminSite.ready
+
+```{autodoc2-docstring} fairdm.contrib.admin.apps.FairDMAdminSite.ready
+```
+
+````
+
 `````

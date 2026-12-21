@@ -1,0 +1,17 @@
+# {py:mod}`fairdm.contrib.admin.management.commands`
+
+```{py:module} fairdm.contrib.admin.management.commands
+```
+
+```{autodoc2-docstring} fairdm.contrib.admin.management.commands
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.admin.management.commands.createsuperuser
+```

@@ -543,6 +543,7 @@ window.runMermaid = runMermaid;</script>
 <span></span><span class="sd">"""App configuration for the portal admin."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">apps</span> <span class="k">as</span> <span class="n">django_apps</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">apps</span>
 
 
@@ -561,7 +562,25 @@ window.runMermaid = runMermaid;</script>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMAdminSite</span><span class="p">(</span><span class="n">apps</span><span class="o">.</span><span class="n">AdminConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Admin config that swaps in the portal's custom admin site."""</span>
 
-    <span class="n">default_site</span> <span class="o">=</span> <span class="s2">"fairdm.contrib.admin.sites.CustomAdminSite"</span></div>
+    <span class="n">default_site</span> <span class="o">=</span> <span class="s2">"fairdm.contrib.admin.sites.CustomAdminSite"</span>
+
+<div class="viewcode-block" id="FairDMAdminSite.ready">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.apps.html#fairdm.contrib.admin.apps.FairDMAdminSite.ready">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Discover the admin modules, then hide the dashboard from non-superusers.</span>
+
+<span class="sd">        Django Control Room registers its dashboard's admin entry without the settings</span>
+<span class="sd">        its panels carry, so the entry falls back to ``is_staff`` and every staff</span>
+<span class="sd">        account is offered a link it is refused at. Giving the entry the hub's own</span>
+<span class="sd">        settings makes it honour ``REQUIRE_SUPERUSER`` like the panels do.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">ready</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">django_apps</span><span class="o">.</span><span class="n">is_installed</span><span class="p">(</span><span class="s2">"dj_control_room"</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">dj_control_room</span><span class="w"> </span><span class="kn">import</span> <span class="n">conf</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">dj_control_room.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">DjControlRoomDashboardAdmin</span>
+
+            <span class="n">DjControlRoomDashboardAdmin</span><span class="o">.</span><span class="n">panel_config</span> <span class="o">=</span> <span class="n">conf</span><span class="o">.</span><span class="n">panel_config</span></div>
+</div>
 
 </pre></div>
         </article>
