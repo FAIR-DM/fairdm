@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.contrib.formats.viewer`
+
+```{py:module} fairdm.contrib.formats.viewer
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.viewer
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`viewer_tabs <fairdm.contrib.formats.viewer.viewer_tabs>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.viewer.viewer_tabs
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} viewer_tabs(record, request) -> list[dict]
+:canonical: fairdm.contrib.formats.viewer.viewer_tabs
+
+```{autodoc2-docstring} fairdm.contrib.formats.viewer.viewer_tabs
+```
+````

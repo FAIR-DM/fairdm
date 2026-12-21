@@ -1,0 +1,86 @@
+# {py:mod}`fairdm.contrib.onboarding.joining`
+
+```{py:module} fairdm.contrib.onboarding.joining
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`credits_of <fairdm.contrib.onboarding.joining.credits_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.joining.credits_of
+    :summary:
+    ```
+* - {py:obj}`summary_of <fairdm.contrib.onboarding.joining.summary_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.joining.summary_of
+    :summary:
+    ```
+* - {py:obj}`join <fairdm.contrib.onboarding.joining.join>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.joining.join
+    :summary:
+    ```
+* - {py:obj}`ask <fairdm.contrib.onboarding.joining.ask>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.joining.ask
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`METHODS <fairdm.contrib.onboarding.joining.METHODS>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.joining.METHODS
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} METHODS
+:canonical: fairdm.contrib.onboarding.joining.METHODS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining.METHODS
+```
+
+````
+
+````{py:function} credits_of(profile)
+:canonical: fairdm.contrib.onboarding.joining.credits_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining.credits_of
+```
+````
+
+````{py:function} summary_of(profile)
+:canonical: fairdm.contrib.onboarding.joining.summary_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining.summary_of
+```
+````
+
+````{py:function} join(person, candidate)
+:canonical: fairdm.contrib.onboarding.joining.join
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining.join
+```
+````
+
+````{py:function} ask(person, candidate, note)
+:canonical: fairdm.contrib.onboarding.joining.ask
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.joining.ask
+```
+````

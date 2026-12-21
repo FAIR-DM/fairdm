@@ -1,0 +1,106 @@
+# {py:mod}`fairdm.contrib.contributors.services.merge`
+
+```{py:module} fairdm.contrib.contributors.services.merge
+```
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`may_merge_away <fairdm.contrib.contributors.services.merge.may_merge_away>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.may_merge_away
+    :summary:
+    ```
+* - {py:obj}`merge_persons <fairdm.contrib.contributors.services.merge.merge_persons>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.merge_persons
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`logger <fairdm.contrib.contributors.services.merge.logger>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.logger
+    :summary:
+    ```
+* - {py:obj}`ACCOUNT_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+    :summary:
+    ```
+* - {py:obj}`ROLE_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+    :summary:
+    ```
+* - {py:obj}`REQUEST_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} logger
+:canonical: fairdm.contrib.contributors.services.merge.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.logger
+```
+
+````
+
+````{py:data} ACCOUNT_MERGE_REFUSAL
+:canonical: fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+```
+
+````
+
+````{py:data} ROLE_MERGE_REFUSAL
+:canonical: fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ROLE_MERGE_REFUSAL
+```
+
+````
+
+````{py:data} REQUEST_MERGE_REFUSAL
+:canonical: fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.REQUEST_MERGE_REFUSAL
+```
+
+````
+
+````{py:function} may_merge_away(person: fairdm.contrib.contributors.models.Person, by: fairdm.contrib.contributors.models.Person | None) -> bool
+:canonical: fairdm.contrib.contributors.services.merge.may_merge_away
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.may_merge_away
+```
+````
+
+````{py:function} merge_persons(person_keep: fairdm.contrib.contributors.models.Person, person_discard: fairdm.contrib.contributors.models.Person, method: str | None = None, initiated_by: fairdm.contrib.contributors.models.Person | None = None) -> fairdm.contrib.contributors.models.Person
+:canonical: fairdm.contrib.contributors.services.merge.merge_persons
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.merge_persons
+```
+````

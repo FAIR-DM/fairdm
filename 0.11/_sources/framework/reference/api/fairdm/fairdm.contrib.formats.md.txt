@@ -1,0 +1,32 @@
+# {py:mod}`fairdm.contrib.formats`
+
+```{py:module} fairdm.contrib.formats
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats
+:allowtitles:
+```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.contrib.formats.writers
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.formats.viewer
+fairdm.contrib.formats.addresses
+fairdm.contrib.formats.apps
+fairdm.contrib.formats.rendering
+fairdm.contrib.formats.negotiation
+fairdm.contrib.formats.shipped
+fairdm.contrib.formats.registry
+```

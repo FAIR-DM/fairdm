@@ -1,0 +1,8 @@
+# {py:mod}`fairdm.contrib.onboarding.menus`
+
+```{py:module} fairdm.contrib.onboarding.menus
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.menus
+:allowtitles:
+```
