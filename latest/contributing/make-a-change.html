@@ -479,6 +479,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-a-change-in-the-changelog">Record a change in the changelog</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
@@ -518,6 +519,10 @@ git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </sp
 <li><p>Open a pull request against <code class="docutils literal notranslate"><span class="pre">main</span></code> on <a class="reference external" href="https://github.com/FAIR-DM/fairdm">FAIR-DM/fairdm</a>. Its description names the issue it closes, such as <code class="docutils literal notranslate"><span class="pre">Closes</span> <span class="pre">#123</span></code>.</p></li>
 </ol>
 </section>
+<section id="record-a-change-in-the-changelog">
+<h2>Record a change in the changelog<a class="headerlink" aria-label="Link to this heading: Record a change in the changelog" href="#record-a-change-in-the-changelog" title="Link to this heading">¶</a></h2>
+<p>Record every change that a user or a developer would notice as a file in <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code>, not as a line in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>. Run <code class="docutils literal notranslate"><span class="pre">uvx</span> <span class="pre">scriv</span> <span class="pre">create</span></code> to make the file, then write one entry under the category it asks for (Added, Changed, Deprecated, Removed, Fixed or Security). The release collects the files into <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>.</p>
+</section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
 <p>The pull request runs four required checks: <code class="docutils literal notranslate"><span class="pre">call-build</span> <span class="pre">/</span> <span class="pre">Code</span> <span class="pre">Quality</span></code>, <code class="docutils literal notranslate"><span class="pre">call-build</span> <span class="pre">/</span> <span class="pre">Security</span> <span class="pre">Scan</span></code>, <code class="docutils literal notranslate"><span class="pre">call-build</span> <span class="pre">/</span> <span class="pre">Build</span> <span class="pre">Package</span></code> and <code class="docutils literal notranslate"><span class="pre">call-tests</span> <span class="pre">/</span> <span class="pre">Test</span> <span class="pre">Python</span> <span class="pre">3.13,</span> <span class="pre">Django</span> <span class="pre">6.0</span></code>. <code class="docutils literal notranslate"><span class="pre">call-build</span> <span class="pre">/</span> <span class="pre">Security</span> <span class="pre">Scan</span></code> fails when a locked dependency has a known vulnerability with a published fix; upgrade the dependency in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> to pass it. The job summary lists every known vulnerability, those with no fix yet included, and every bandit finding, neither of which fails the check. A maintainer reviews the pull request once the checks pass, and merges it.</p>
@@ -546,6 +551,7 @@ git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </sp
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-a-change-in-the-changelog">Record a change in the changelog</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
