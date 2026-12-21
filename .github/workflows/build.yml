@@ -18,6 +18,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+  # A daily run of the security scan alone, so an advisory published against an
+  # unchanged main fails a run instead of waiting for the next push or pull request.
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: read
