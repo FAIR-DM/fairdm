@@ -41,7 +41,7 @@ The groups are:
 ### `ADMINS`
 
 - **Type**: `list[tuple[str, str]]`
-- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`
+- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`, or `[]` when `DJANGO_SUPERUSER_EMAIL` is unset
 - **What it does**: The people Django emails when a request ends in a server error and `DEBUG` is off.
 - **Accepts**: A list of `(name, email address)` pairs.
 
@@ -1637,7 +1637,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 ### `DJANGO_SUPERUSER_EMAIL`
 
 - **Type**: `str`
-- **Default**: `"super.user@example.com"`
+- **Default**: `""`. Give an address: with none, `ADMINS` is empty and no one is emailed about server errors.
 - **What it does**: The email address of the first administrator account, and the address in [`ADMINS`](#admins).
 - **Accepts**: An email address.
 
