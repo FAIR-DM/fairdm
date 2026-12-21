@@ -69,6 +69,31 @@ class TestUniqueness:
 
         assert OnDataset.get_name() == OnSample.get_name()
 
+    def test_the_same_plugin_twice_on_one_record_is_refused(self):
+        class Twice(Plugin, TemplateView):
+            name = "twice"
+
+        plugins.register(Sample)(Twice)
+
+        with pytest.raises(
+            PluginRegistrationError,
+            match=r"Twice registered against Sample: another plugin already uses the name 'twice'",
+        ):
+            plugins.register(Sample)(Twice)
+
+    def test_the_same_plugin_on_two_records_is_allowed(self):
+        class OnBoth(Plugin, TemplateView):
+            name = "on-both"
+
+        plugins.register(Sample)(OnBoth)
+        plugins.register(Dataset)(OnBoth)
+
+        for model in (Sample, Dataset):
+            registered = [
+                plugin for plugin, _ in plugins.registry.get_plugins_for_model(model)
+            ]
+            assert registered.count(OnBoth) == 1
+
     def test_duplicate_segment_on_one_record_is_refused(self):
         @plugins.register(Sample)
         class FirstSegment(Plugin, TemplateView):
