@@ -12,21 +12,25 @@ PASSWORD = "a-long-unguessable-password"
 
 
 class TTY(StringIO):
-    """An input stream that reports itself as a terminal, as the interactive prompts need."""
+    """An input stream that reports itself as a terminal, as the prompts need."""
 
     def isatty(self):
         return True
 
 
 def run_interactively(answers):
-    """Run createsuperuser, answering its email prompts in turn; return what it wrote."""
+    """Run createsuperuser, answering its email prompts in turn; return its output."""
     stdout, stderr = StringIO(), StringIO()
     with (
         mock.patch("builtins.input", side_effect=answers),
         mock.patch("getpass.getpass", return_value=PASSWORD),
     ):
         call_command(
-            "createsuperuser", interactive=True, stdin=TTY(), stdout=stdout, stderr=stderr
+            "createsuperuser",
+            interactive=True,
+            stdin=TTY(),
+            stdout=stdout,
+            stderr=stderr,
         )
     return stdout.getvalue(), stderr.getvalue()
 

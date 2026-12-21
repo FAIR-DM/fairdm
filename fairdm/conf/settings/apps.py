@@ -180,7 +180,8 @@ SITE_DOMAIN = env("DJANGO_SITE_DOMAIN")
 SITE_NAME = META_SITE_NAME = env("DJANGO_SITE_NAME")
 
 ADMIN_URL = f"{env('DJANGO_ADMIN_URL')}"
-# Empty until an address is given, so server-error email goes nowhere rather than to a placeholder.
+# Empty until an address is given, so server-error email goes nowhere rather than to a
+# placeholder.
 ADMINS = (
     [("Super User", env("DJANGO_SUPERUSER_EMAIL"))]
     if env("DJANGO_SUPERUSER_EMAIL")

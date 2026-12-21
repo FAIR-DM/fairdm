@@ -77,7 +77,10 @@ class TestUniqueness:
 
         with pytest.raises(
             PluginRegistrationError,
-            match=r"Twice registered against Sample: another plugin already uses the name 'twice'",
+            match=(
+                r"Twice registered against Sample: "
+                r"another plugin already uses the name 'twice'"
+            ),
         ):
             plugins.register(Sample)(Twice)
 

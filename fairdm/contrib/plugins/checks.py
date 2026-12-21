@@ -165,8 +165,8 @@ def validate_against_existing(
 ) -> None:
     """Require names, segments and generated URL names to be unique for one record type.
 
-    A clash raises ``PluginRegistrationError``, and so does registering the same plugin class
-    twice against one record type, which clashes on its own name.
+    A clash raises ``PluginRegistrationError``, and so does registering the same plugin
+    class twice against one record type, which clashes on its own name.
 
     Args:
         plugin_class: The plugin being registered.
@@ -179,7 +179,7 @@ def validate_against_existing(
     new_url_names = set(url_names_for(plugin_class))
 
     for other, _ in existing:
-        # The same class again clashes with itself here, which refuses a second registration.
+        # The same class again clashes with itself here, refusing a second registration.
         if other.get_name() == name:
             _fail(plugin_class, model, f"another plugin already uses the name {name!r}")
         if segment is not None and other.get_url_path() == segment:

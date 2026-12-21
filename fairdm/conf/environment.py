@@ -12,7 +12,8 @@ NON_PRODUCTION_ENVIRONMENTS = frozenset({"development"})
 env = Env(
     FAIRDM_ALLOW_PUBLIC_REGISTRATION=(bool, True),
     DJANGO_ADMIN_URL=(str, "admin/"),
-    # No default: the first administrator's address is given, never a development account's.
+    # No default: the first administrator's address is given, never a development
+    # account's.
     DJANGO_SUPERUSER_EMAIL=(str, ""),
     # No working default: an unset admin password resolves to an empty string. The
     # production-critical checks, not this read, refuse a boot.

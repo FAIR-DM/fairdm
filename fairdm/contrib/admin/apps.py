@@ -18,12 +18,12 @@ class FairDMAdminSite(apps.AdminConfig):
     default_site = "fairdm.contrib.admin.sites.CustomAdminSite"
 
     def ready(self):
-        """Discover the admin modules, then hide the operations dashboard from non-superusers.
+        """Discover the admin modules, then hide the dashboard from non-superusers.
 
-        Django Control Room registers its dashboard's admin entry without the settings its
-        panels carry, so the entry falls back to ``is_staff`` and every staff account is
-        offered a link it is refused at. Giving the entry the hub's own settings makes it
-        honour ``REQUIRE_SUPERUSER`` like the panels do.
+        Django Control Room registers its dashboard's admin entry without the settings
+        its panels carry, so the entry falls back to ``is_staff`` and every staff
+        account is offered a link it is refused at. Giving the entry the hub's own
+        settings makes it honour ``REQUIRE_SUPERUSER`` like the panels do.
         """
         super().ready()
         if django_apps.is_installed("dj_control_room"):
