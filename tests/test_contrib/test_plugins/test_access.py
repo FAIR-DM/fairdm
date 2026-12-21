@@ -534,6 +534,36 @@ class TestEveryPageFollowsItsRecord:
 
         assert response.status_code == 200
 
+    def test_a_lookup_that_fails_does_not_open_the_page(self, private_dataset):
+        def failing_lookup(self):
+            raise RuntimeError("lookup failed")
+
+        plugin = self.page(get_base_object=failing_lookup)
+
+        with pytest.raises(RuntimeError):
+            self.open_page(plugin, private_dataset, None)
+
+    def test_a_page_of_a_record_type_without_its_record_is_not_found(
+        self, private_dataset
+    ):
+        from django.http import Http404
+
+        plugin = self.page(get_base_object=lambda self: None)
+
+        with pytest.raises(Http404):
+            self.open_page(plugin, private_dataset, None)
+
+    def test_a_page_of_no_record_type_opens_without_a_record(self):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+
+        response = self.page().as_view()(request)
+
+        assert response.status_code == 200
+
     def test_the_tab_is_hidden_too(self, private_dataset):
         from django.contrib.auth.models import AnonymousUser
         from django.test import RequestFactory

@@ -2257,7 +2257,7 @@ dev = [
     { name = "fairdm-discussions", git = "https://github.com/FAIR-DM/fairdm-discussions" },
     { name = "frictionless", specifier = ">=5,<6" },
     { name = "jsonschema", specifier = ">=4,<5" },
-    { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.7.0" },
+    { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.8.0" },
     { name = "pytest-mock", specifier = ">=3.15.1,<4.0" },
     { name = "xmlschema", specifier = ">=4,<5" },
 ]
@@ -2985,8 +2985,8 @@ wheels = [
 
 [[package]]
 name = "mvp-shared"
-version = "0.7.0"
-source = { git = "https://github.com/django-mvp/shared.git?tag=v0.7.0#9b55ba4d6c387eece72d817381f6f561578f4c92" }
+version = "0.8.0"
+source = { git = "https://github.com/django-mvp/shared.git?tag=v0.8.0#212109a53f9cc55c6cfbb4c8ea07ece9b05fabe3" }
 
 [package.optional-dependencies]
 dev = [

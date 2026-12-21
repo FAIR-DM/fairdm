@@ -19,10 +19,10 @@ from fairdm.utils.choices import Visibility
 pytestmark = pytest.mark.django_db
 
 
-def mounted(plugin_class, user=None, **kwargs):
+def mounted(plugin_class, user=None, model=Sample, **kwargs):
     """Return an instance of ``plugin_class`` set up as a request leaves it."""
     plugin = plugin_class()
-    plugin.registered_model = Sample
+    plugin.registered_model = model
     plugin.kwargs = kwargs
     plugin.request = RequestFactory().get("/")
     plugin.request.user = user if user is not None else UserFactory()
@@ -125,7 +125,7 @@ class TestPluginDispatch:
 
 class TestPluginGetContextData:
     def test_get_context_data_uses_self_object(self, sample):
-        plugin = mounted(type("P", (Plugin, TemplateView), {}))
+        plugin = mounted(type("P", (Plugin, TemplateView), {}), pk=sample.pk)
         plugin.object = sample
 
         assert plugin.get_context_data()["object"] == sample
@@ -135,8 +135,8 @@ class TestPluginGetContextData:
 
         assert plugin.get_context_data()["object"] == sample
 
-    def test_get_context_data_handles_fetch_failure(self):
-        plugin = mounted(type("P", (Plugin, TemplateView), {}))
+    def test_a_page_of_no_record_type_has_no_object(self):
+        plugin = mounted(type("P", (Plugin, TemplateView), {}), model=None)
 
         assert plugin.get_context_data()["object"] is None
 
@@ -149,7 +149,7 @@ class TestPluginGetContextData:
         assert plugin.get_context_data()["plugin_menu"] == {"label": "Test Tab"}
 
     def test_get_context_data_without_media(self):
-        plugin = mounted(type("P", (Plugin, TemplateView), {}))
+        plugin = mounted(type("P", (Plugin, TemplateView), {}), model=None)
 
         assert plugin.get_context_data()["plugin_media"] is None
 
@@ -197,12 +197,12 @@ class TestPluginGetBreadcrumbs:
         assert breadcrumbs
         assert all(isinstance(crumb, dict) and crumb["text"] for crumb in breadcrumbs)
 
-    def test_a_missing_record_still_leaves_the_current_page(self):
+    def test_a_page_without_a_record_still_ends_at_the_current_page(self):
         class TestPlugin(Plugin, TemplateView):
             page_title = "Page"
             menu = {"label": "Page"}
 
-        breadcrumbs = mounted(TestPlugin).get_breadcrumbs()
+        breadcrumbs = mounted(TestPlugin, model=None).get_breadcrumbs()
 
         assert breadcrumbs[-1]["text"] == "Page"
 

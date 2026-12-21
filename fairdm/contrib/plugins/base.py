@@ -11,6 +11,7 @@ from django.db.models import Model
 from django.forms.widgets import Media
 from django.urls import URLPattern, path
 from django.utils.text import capfirst
+from django.utils.translation import gettext as _
 from django.views.generic.base import View
 
 from .access import can_open
@@ -137,18 +138,15 @@ class Plugin(PermissionRequiredMixin, View):
 
     @cached_property
     def base_object(self) -> Model | None:
-        """The core record this plugin hangs from, or None when it cannot be resolved.
+        """The core record this plugin hangs from, or None on a page with no model.
 
-        Distinct from ``self.object``, which the view class manages for itself.
+        Distinct from ``self.object``, which the view class manages for itself. An
+        error raised while looking the record up propagates, so the page never opens
+        without its record.
         """
-        from django.http import Http404
-
-        try:
-            return self.get_base_object()
-        except Http404:
-            raise
-        except Exception:
+        if not self.registered_model:
             return None
+        return self.get_base_object()
 
     def get_base_object(self) -> Model:
         """Fetch the core record named by the address, using the model's declared addressing.
@@ -218,8 +216,17 @@ class Plugin(PermissionRequiredMixin, View):
         return super().handle_no_permission()
 
     def has_permission(self) -> bool:
-        """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the navigation entry does."""
-        return can_open(self.__class__, self.request, self.base_object)
+        """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the tab does.
+
+        Raises:
+            Http404: The page is mounted on a model and its record was not found.
+        """
+        from django.http import Http404
+
+        obj = self.base_object
+        if obj is None and self.registered_model:
+            raise Http404(_("No record matches the given query."))
+        return can_open(self.__class__, self.request, obj)
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         """Add the core record, breadcrumbs, the plugin menu and the plugin's media."""
