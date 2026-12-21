@@ -91,9 +91,9 @@ An inner `Media` class, written as on a Django form, adds stylesheets and script
 | `get_url_path` | `get_url_path()` (class method) | The segment, or `None` when `url_path` is `None` |
 | `get_extra_views` | `get_extra_views()` (class method) | A new list copied from `extra_views` |
 | `get_urls` | `get_urls(menu_class=None, model=None)` (class method) | The URL patterns of the plugin and its additional views |
-| `base_object` | Cached property | The core record the plugin hangs from, or `None` when it cannot be resolved. A record that does not exist raises a 404 |
+| `base_object` | Cached property | The core record the plugin hangs from, or `None` for a page mounted on no model. A record that does not exist raises a 404, and any other error raised while looking the record up propagates |
 | `get_base_object` | `get_base_object()` | The record named by the address. Reads through the model's `all_objects` manager when it has one, so a private record is found for a reader with a level on it. [`can_open`](#can_open) applies the record's visibility first |
-| `has_permission` | `has_permission()` | The result of [`can_open`](#can_open) for this class, the request and the record |
+| `has_permission` | `has_permission()` | The result of [`can_open`](#can_open) for this class, the request and the record. A page mounted on a model whose `get_base_object()` returns `None` answers 404 |
 | `get_breadcrumbs` | `get_breadcrumbs()` | The trail: the plural name of the record's own type linked to its list page, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and is left out when neither has one. A project, dataset, sample or measurement entry carries the `class` from `record_crumb_class()`, which marks it with its record type's colour |
 | `get_finished_breadcrumbs` | `get_finished_breadcrumbs()` | `get_breadcrumbs()` passed through [`finish_trail`](#finish_trail). This is the trail the page header and the `breadcrumbs` context key both draw |
 
