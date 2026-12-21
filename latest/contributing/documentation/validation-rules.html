@@ -12,7 +12,7 @@
 <meta name="description" content="This page covers the two checks run on the documentation and how to fix what they report. The documentation standard requires the build to treat warnings as errors, so a page left out of the conten..." />
 
     <title>Validation rules &#8212; fairdm 0.11.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=cef821ea" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
@@ -496,7 +496,8 @@ errors, so a page left out of the contents or a broken cross-reference fails it.
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">-W</span></code> turns each warning into an error and <code class="docutils literal notranslate"><span class="pre">--keep-going</span></code> reports all of them in one run. The build
-passes when its exit code is 0.</p>
+passes when its exit code is 0. The <strong>Documentation</strong> workflow runs the same build on every pull
+request, so a warning fails the pull request.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Report</p></th>
@@ -582,7 +583,7 @@ listed in <code class="docutils literal notranslate"><span class="pre">linkcheck
       <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
         <div class="flex flex-col gap-1"></div>
-        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.4.0.</p></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
       </div>
     </footer>
   </div>

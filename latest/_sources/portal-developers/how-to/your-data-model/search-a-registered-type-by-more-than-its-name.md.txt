@@ -55,4 +55,4 @@ A path that names no field, or ends in a field that is not a `CharField` or a `T
 
 The framework indexes `name` and no other field, so a search by local ID or UUID, like one by a field you add, scans the rows the other conditions leave. A field you add to `search_fields` is yours to index, and on a large table a search over it scans every row. See [ADR 0016](../../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md).
 
-The option is described on [Model configuration](../../../framework/reference/registering-types/model-configuration.md#search-fields). To add search and sort to a list view of your own, see [How to add search and sort to a list view](../../../framework/how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.md).
+The option is described on [Model configuration](../../../framework/reference/registering-types/model-configuration.md#search_fields). To add search and sort to a list view of your own, see [How to add search and sort to a list view](../../../framework/how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.md).

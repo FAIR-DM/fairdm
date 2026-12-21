@@ -12,7 +12,7 @@
 <meta name="description" content="All notable changes to the FairDM project will be documented in this file. The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.[Unreleased]:[v0.11.0] - 2026-12-..." />
 
     <title>Changelog &#8212; fairdm 0.11.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=cef821ea" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/landing.css?v=7aa4e8fc" />
@@ -387,6 +387,7 @@ and this project adheres to <a class="reference external" href="https://semver.o
 <section id="changed">
 <h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#changed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>The documentation is built on every pull request, and a warning fails the build.</strong> Until now it was built only on <code class="docutils literal notranslate"><span class="pre">main</span></code> and for releases, and its warnings were never shown: the test settings it loads turn logging off, which silenced Sphinx too. The build now turns logging back on, and the broken links, missing anchors and duplicate headings it then reported are fixed. A builtin class in a signature, such as <code class="docutils literal notranslate"><span class="pre">type[Model]</span></code>, is no longer linked to an unrelated <code class="docutils literal notranslate"><span class="pre">type</span></code> field elsewhere in the API reference.</p></li>
 <li><p>Update fairdm-docs to 0.0.3 and sphinx-daisyui to 0.4.0.</p></li>
 <li><p><strong>Pages load FairDM’s own Tailwind build, <code class="docutils literal notranslate"><span class="pre">css/fairdm-tailwind.css</span></code>, in place of django-mvp’s prebuilt stylesheet.</strong> django-mvp-tables 0.4 and django-literature 0.5 ship no stylesheet and add their rules to a project’s build instead, so without it every table lost its layout. The build holds every class django-mvp’s prebuilt stylesheet has, so a portal’s own templates keep their look. A portal that overrides the <code class="docutils literal notranslate"><span class="pre">styles</span></code> block of <code class="docutils literal notranslate"><span class="pre">base.html</span></code>, <code class="docutils literal notranslate"><span class="pre">mvp/error_base.html</span></code> or <code class="docutils literal notranslate"><span class="pre">mvp_accounts/entrance/base.html</span></code> and calls <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> gets the new stylesheet with no change.</p></li>
 <li><p><strong>Requires django-literature 0.6</strong>, up from 0.5. The requirement is now <code class="docutils literal notranslate"><span class="pre">&gt;=0.6.0,&lt;0.7.0</span></code>. The lock file moves to django-literature 0.6.0, django-mvp 0.52.1, django-cotton 2.10.0 and django-mvp-accounts 0.6.4</p></li>
@@ -1268,7 +1269,7 @@ four new request limits, <code class="docutils literal notranslate"><span class=
 seeds a walkthrough in development, and <code class="docutils literal notranslate"><span class="pre">--large</span></code> adds 100,000 samples. See
 <a class="reference internal" href="framework/how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.html"><span class="std std-doc">How to add a record field to a form</span></a>,
 <a class="reference internal" href="framework/reference/forms-and-filters/record-fields.html"><span class="std std-doc">Record fields</span></a> and
-<a class="reference internal" href="#portal-administration/api-limits.md#limits-on-the-search-fields"><span class="xref myst">Limits on the API</span></a>.</p></li>
+<a class="reference internal" href="framework/explanation/how-api-callers-are-limited.html#search-boxes-have-limits-too"><span class="std std-ref">How API callers are limited</span></a>.</p></li>
 </ul>
 </section>
 <section id="id32">
@@ -1788,7 +1789,7 @@ credit against the base type when handed a record from <code class="docutils lit
 it. They now store it against the record’s real type.</p></li>
 <li><p><strong>ORCID and ROR answers are kept for five minutes.</strong> Repeating a search or opening a record
 just searched for sends no second request to the registry. The period is fixed. See
-<a class="reference internal" href="#portal-administration/looking-up-contributors.md"><span class="xref myst">Looking up contributors</span></a>.</p></li>
+<a class="reference internal" href="administrators/explanation/how-the-orcid-and-ror-lookup-works.html"><span class="std std-doc">How the ORCID and ROR lookup works</span></a>.</p></li>
 <li><p><strong>A person’s card and list row no longer name an organization from a pending or ended primary
 affiliation.</strong> <code class="docutils literal notranslate"><span class="pre">Person.primary_affiliation()</span></code> and <code class="docutils literal notranslate"><span class="pre">Person.primary_organization</span></code> now give <code class="docutils literal notranslate"><span class="pre">None</span></code>
 unless the primary affiliation is verified (member or above) and has no end date, the rule the
@@ -1901,7 +1902,7 @@ now refuses any engine other than PostGIS, where it refused SQLite before. <code
 starts PostGIS, Redis, a Celery worker and the development server, and the test suite runs
 against PostGIS locally and in CI. See
 <a class="reference internal" href="about/technology.html"><span class="std std-doc">Technology stack</span></a> and
-<a class="reference internal" href="#portal-administration/configuration-checks.md"><span class="xref myst">Configuration checks</span></a>.</p></li>
+<a class="reference internal" href="administrators/reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>.</p></li>
 <li><p><strong>The sign-in, sign-up and other entrance pages are laid out in two halves.</strong> The form takes one
 half of the window. The other names the portal, gives its description and says who runs it, on
 a background in the theme’s colours. Below 1024 pixels the form has the page. These pages drew
@@ -1935,7 +1936,7 @@ where they scanned the whole table before. Contributors already had the index. E
 the four apps gains one migration that creates it, so run <code class="docutils literal notranslate"><span class="pre">migrate</span></code> when upgrading (#466).</p></li>
 <li><p><strong>The REST API is complete, and a portal with API clients or serializers of its own has changes
 to make.</strong> See <a class="reference internal" href="framework/reference/rest-api.html"><span class="std std-doc">The REST API</span></a> and
-<a class="reference internal" href="#portal-administration/api-limits.md"><span class="xref myst">Limits on the API</span></a>. What to change:</p>
+<a class="reference internal" href="framework/explanation/how-api-callers-are-limited.html"><span class="std std-doc">How API callers are limited</span></a>. What to change:</p>
 <ul class="simple">
 <li><p><strong>Records refer to each other by short identifier, and no response carries a database number.</strong>
 The <code class="docutils literal notranslate"><span class="pre">id</span></code> field is gone from every record. <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code> and <code class="docutils literal notranslate"><span class="pre">sample</span></code> are
@@ -2148,7 +2149,7 @@ rather than two. The behaviour is unchanged for every path that already worked.<
 <li><p><strong>A model-level permission held through one of the four portal roles below now applies to
 every instance of that model</strong>, not only the record it was granted for. A permission granted
 any other way — directly to a person, or through a group the portal made up itself — is
-unchanged from before. See <a class="reference internal" href="#portal-administration/roles.md"><span class="xref myst">Portal roles</span></a>.</p></li>
+unchanged from before. See <a class="reference internal" href="administrators/reference/portal-roles.html"><span class="std std-doc">Portal roles</span></a>.</p></li>
 <li><p><strong>The <code class="docutils literal notranslate"><span class="pre">has_permission</span></code> template tag no longer treats membership in a group named directly
 in a template as authorization on its own.</strong> It now asks Django’s ordinary permission check
 for each permission string passed to it, so a template using the bare codename spelling its
@@ -2230,7 +2231,7 @@ dataset that would leave it without a manager: <code class="docutils literal not
 Every change to a record’s contributors first locks the record’s row, so two changes to one
 record cannot overlap. Merging two profiles that are listed on the same record keeps the higher
 level, and no stored permission row is copied for these four kinds of record. See
-<a class="reference internal" href="#user-guide/crediting-a-record.md"><span class="xref myst">Crediting a record</span></a>.</p></li>
+<a class="reference internal" href="users/explanation/contributor-credit.html"><span class="std std-doc">Contributor credit</span></a>.</p></li>
 <li><p>A person credited with <code class="docutils literal notranslate"><span class="pre">Contribution.add_to()</span></code>, <code class="docutils literal notranslate"><span class="pre">Contributor.add_to()</span></code> or <code class="docutils literal notranslate"><span class="pre">add_contributor()</span></code>
 for the first time starts at the view level.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ManagerOnlyFieldsMixin</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.forms</span></code>, and <code class="docutils literal notranslate"><span class="pre">CreatorCreditMixin</span></code> in
@@ -2245,8 +2246,8 @@ email address is asked for or kept. A name the portal already has is offered bef
 made. A registry that cannot be reached leaves the other two ways working.
 <code class="docutils literal notranslate"><span class="pre">Orcid</span></code> and <code class="docutils literal notranslate"><span class="pre">Ror</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.registries</span></code> search, fetch and make
 the profiles, and raise <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>. The portal’s server needs to reach
-<code class="docutils literal notranslate"><span class="pre">pub.orcid.org</span></code> and <code class="docutils literal notranslate"><span class="pre">api.ror.org</span></code>. See <a class="reference internal" href="#user-guide/crediting-a-record.md"><span class="xref myst">Crediting a record</span></a>
-and <a class="reference internal" href="#portal-administration/looking-up-contributors.md"><span class="xref myst">Looking up contributors in ORCID and ROR</span></a>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">pub.orcid.org</span></code> and <code class="docutils literal notranslate"><span class="pre">api.ror.org</span></code>. See <a class="reference internal" href="users/explanation/contributor-credit.html"><span class="std std-doc">Contributor credit</span></a>
+and <a class="reference internal" href="administrators/explanation/how-the-orcid-and-ror-lookup-works.html"><span class="std std-doc">How the ORCID and ROR lookup works</span></a>.</p></li>
 <li><p>The organization a person is credited from on a record is chosen when the person is added and on
 the edit page: one of their affiliations with the primary one selected, another organization by
 name, or none. It is kept with the record, listed among the record’s organizations once, and
@@ -2254,7 +2255,7 @@ does not follow the person’s profile. An organization cannot be removed from a
 anyone on it is credited from it, and the refusal names them. <code class="docutils literal notranslate"><span class="pre">Crediting.add()</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Crediting.update()</span></code> take an <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">Crediting.credited_from()</span></code> reports who is credited
 from each organization, and <code class="docutils literal notranslate"><span class="pre">Crediting.remove()</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with code
-<code class="docutils literal notranslate"><span class="pre">credited_from</span></code>. See <a class="reference internal" href="#user-guide/crediting-a-record.md"><span class="xref myst">Crediting a record</span></a>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">credited_from</span></code>. See <a class="reference internal" href="users/explanation/contributor-credit.html"><span class="std std-doc">Contributor credit</span></a>.</p></li>
 <li><p>Projects, datasets, samples and measurements have a <strong>Contributors</strong> tab, including every sample
 and measurement type a portal registers. It lists a record’s people and organizations separately,
 and people who manage the record add a person or an organization already in the portal, set a
@@ -2269,13 +2270,13 @@ The migration adds an empty column; existing contributions hold no level until a
 one. <code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code> is the rule that decides whether an account is in use, which
 <code class="docutils literal notranslate"><span class="pre">Person.is_editable_by()</span></code> now asks. See
 <a class="reference internal" href="framework/reference/people-and-accounts/crediting.html"><span class="std std-doc">The Contributors tab</span></a> and
-<a class="reference internal" href="#user-guide/crediting-a-record.md"><span class="xref myst">Crediting a record</span></a>.</p></li>
+<a class="reference internal" href="users/explanation/contributor-credit.html"><span class="std std-doc">Contributor credit</span></a>.</p></li>
 <li><p><strong>A Data Curator can step in on any record.</strong> Holding the Data Curator role, a person opens any
 project, dataset, sample or measurement and manages its contributors without being listed on it,
 and is refused what anyone is refused: removing or lowering the last person who counts as able to
 manage it, and removing an organization people are credited from. The other roles gain nothing
 here, and no role holds a permission it did not hold before. See
-<a class="reference internal" href="#portal-administration/roles.md#stepping-in-on-a-record"><span class="xref myst">Portal roles</span></a>.</p></li>
+<a class="reference internal" href="administrators/reference/portal-roles.html#data-curator"><span class="std std-ref">Portal roles</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">seed_contributors</span></code> loads every state of the Contributors tab, including a private
 dataset the seeded Data Curator account (<code class="docutils literal notranslate"><span class="pre">data.curator&#64;fairdm.org</span></code>) is not listed on and whose
 only manager cannot sign in. <code class="docutils literal notranslate"><span class="pre">--keep-records</span></code> adds what a newer version needs to an earlier run’s
@@ -2422,7 +2423,7 @@ a description field.</p></li>
 Data Curator, Community Manager and Developer, each declared with an exact, named permission
 set and installed into every portal automatically, every time its database is brought up to
 date. Editing a role’s permissions by hand no longer sticks — the next update restores the
-declared set. See <a class="reference internal" href="#portal-administration/roles.md"><span class="xref myst">Portal roles</span></a>.</p></li>
+declared set. See <a class="reference internal" href="administrators/reference/portal-roles.html"><span class="std std-doc">Portal roles</span></a>.</p></li>
 </ul>
 </section>
 <section id="portal-configuration-via-fairdm-setup-feature-001">
@@ -3044,7 +3045,7 @@ whose contents this feature does not define; existing data is cleared in the mig
 <li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code> command for explicit production validation</p></li>
 <li><p>Tag-based filtering (–tag security, –tag database, –tag caches, –tag deploy)</p></li>
 <li><p>CI/CD friendly with proper exit codes and clear error messages</p></li>
-<li><p>Comprehensive documentation in <code class="docutils literal notranslate"><span class="pre">docs/portal-administration/configuration-checks.md</span></code></p></li>
+<li><p>Comprehensive documentation in <code class="docutils literal notranslate"><span class="pre">docs/administrators/reference/configuration-checks.md</span></code></p></li>
 <li><p><strong>Note</strong>: Removed duplicate checks that Django already provides:</p>
 <ul>
 <li><p>SECRET_KEY ‘insecure’ check (use Django’s security.W009)</p></li>
@@ -3084,7 +3085,7 @@ whose contents this feature does not define; existing data is cleared in the mig
 <li><p>Function still exists but emits DeprecationWarning</p></li>
 <li><p>Will be removed in a future version</p></li>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code> instead</p></li>
-<li><p>See migration guide in <code class="docutils literal notranslate"><span class="pre">docs/portal-administration/configuration-checks.md</span></code></p></li>
+<li><p>See migration guide in <code class="docutils literal notranslate"><span class="pre">docs/administrators/reference/configuration-checks.md</span></code></p></li>
 </ul>
 </li>
 </ul>
@@ -3626,7 +3627,7 @@ whose contents this feature does not define; existing data is cleared in the mig
       <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
         <div class="flex flex-col gap-1"></div>
-        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.4.0.</p></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
       </div>
     </footer>
   </div>

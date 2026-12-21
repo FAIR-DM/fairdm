@@ -435,7 +435,7 @@ The groups are:
 
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
-- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../../administrators/reference/configuration-checks.md#fairdm-e700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../../administrators/reference/configuration-checks.md#fairdm-e701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
+- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
 - **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [How to back up a portal](../../../portal-developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
 
 ### `DATABASES`
@@ -626,7 +626,7 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 - **Type**: `dict`
 - **Default**: Production: `default` is `storages.backends.s3boto3.S3Boto3Storage` in the bucket `S3_BUCKET_NAME`, `dbbackup` is `S3Boto3Storage` in the same bucket under the location `backups`, or in `BACKUP_S3_BUCKET_NAME` when that is set, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`. Development: `default` and `staticfiles` are Django's plain file storage, and `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. Development uses no S3, whatever the `S3_*` variables say.
 - **What it does**: The storage for uploaded files (`default`), collected static files (`staticfiles`) and backups (`dbbackup`). In production, `collectstatic` writes each static file under a name that carries a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, with a compressed copy beside it, and `{% static %}` gives that name. A changed file gets a new address on every deploy, so browsers never keep a stale stylesheet or script, and WhiteNoise lets them cache each file for good. The names come from the manifest `collectstatic` writes, so `{% static %}` and `static()` must name a file that exists, and must not run as a module is imported. A path to a missing file stops the page with an error, and a `static()` call at import time stops `collectstatic`. A stylesheet whose `url()` points at a missing file stops `collectstatic` too. Development uses plain storage, so a test needs no collected files.
-- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdm-e702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdm-w700-backups-are-kept-on-the-local-disk) for them.
+- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk) for them.
 
 ### `THUMBNAIL_ALIASES`
 
@@ -1218,6 +1218,8 @@ These settings configure the Django Control Room dashboard in the administration
 - **What it does**: The formats FairDM accepts for import. Only formats that can import are offered.
 - **Accepts**: A list of django-import-export format classes.
 
+## REST API
+
 ### `CORS_ALLOW_ALL_ORIGINS`
 
 - **Type**: `bool`
@@ -1713,7 +1715,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdm-e702-a-file-storage-on-s3-names-no-bucket)).
+- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)).
 - **Accepts**: A bucket name.
 
 ### `S3_ENDPOINT_URL`
