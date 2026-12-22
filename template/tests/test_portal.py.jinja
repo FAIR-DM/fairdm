@@ -1,0 +1,18 @@
+"""The portal starts with its sample and measurement types registered."""
+
+import pytest
+from fairdm.registry import registry
+
+from {{ package_name }}.models import DensityMeasurement, RockSample
+
+
+def test_the_sample_and_measurement_types_are_registered():
+    assert RockSample in registry.samples
+    assert DensityMeasurement in registry.measurements
+
+
+@pytest.mark.django_db
+def test_the_home_page_answers(client):
+    response = client.get("/")
+
+    assert response.status_code == 200

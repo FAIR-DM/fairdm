@@ -1,0 +1,12 @@
+"""Settings for {{ portal_name }}.
+
+`fairdm.setup()` gives the portal its whole configuration, and reads the environment
+to choose between development and production. Assign a setting after the call to
+override FairDM's value.
+"""
+
+import fairdm
+
+fairdm.setup(
+    apps=["{{ package_name }}"],
+)

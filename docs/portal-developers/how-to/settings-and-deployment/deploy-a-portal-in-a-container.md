@@ -1,6 +1,6 @@
 # Deploy a portal in a container
 
-A portal runs in a container built on the base images FairDM publishes. You follow this guide to build your portal's production image, start it against a PostGIS database and a Redis server, and check the configuration before you put it in front of people.
+A portal runs in a container built on the base images FairDM publishes. You follow this guide to build your portal's production image, start it against a PostGIS database and a Redis server, and check the configuration before you put it in front of people. A portal generated from the [portal template](create-a-portal-from-the-portal-template.md) has this Dockerfile already, and a production stack that runs all of it: [How to deploy a portal with the production stack](deploy-a-portal-with-the-production-stack.md).
 
 ## Before you start
 
@@ -24,9 +24,9 @@ You need:
 
    Use the image version in the next steps, and run your database from the `postgis/postgis` image with that tag. When you move your portal to a newer FairDM, move the image and the database in the same change.
 
-2. Copy this Dockerfile to the root of your portal's repository. It installs your locked dependencies on the development image, which has a compiler and git, then copies them and your code onto the runtime image.
+2. Copy this Dockerfile, the one in the portal template, to the root of your portal's repository. It installs your locked dependencies on the development image, which has a compiler and git, then copies them and your code onto the runtime image. Set the default of `FAIRDM_IMAGE_VERSION` to the image version from step 1.
 
-   ```{literalinclude} ../../../../docker/portal.Dockerfile
+   ```{literalinclude} ../../../../template/Dockerfile
    :language: dockerfile
    ```
 
@@ -42,10 +42,10 @@ You need:
    media/
    ```
 
-4. Build the image with the version from step 1.
+4. Build the image.
 
    ```bash
-   docker build --build-arg FAIRDM_IMAGE_VERSION=1.0.0 -t my-portal .
+   docker build -t my-portal .
    ```
 
 5. Write the portal's configuration to a file outside the repository, such as `/etc/my-portal/portal.env`, with one variable on each line.
@@ -83,7 +83,15 @@ You need:
 
 7. Point your proxy at port 8000 of the container. The portal redirects plain HTTP to HTTPS and trusts `X-Forwarded-Proto` for the original scheme. A request that reaches the container without the header gets a redirect and not a page.
 
-8. Run the deployment checks against the same configuration.
+8. Set the portal up, once for a new database: load the controlled vocabularies, add the licences a dataset can carry and create the first administrator. Run `sync_vocabularies` and `seed_licenses` again after each update of FairDM; both are safe to repeat. The container runs `migrate` itself on every start.
+
+   ```bash
+   docker run --rm --env-file /etc/my-portal/portal.env my-portal python manage.py sync_vocabularies
+   docker run --rm --env-file /etc/my-portal/portal.env my-portal python manage.py seed_licenses
+   docker run --rm -it --env-file /etc/my-portal/portal.env my-portal python manage.py createsuperuser
+   ```
+
+9. Run the deployment checks against the same configuration.
 
    ```bash
    docker run --rm --env-file /etc/my-portal/portal.env my-portal python manage.py check --deploy

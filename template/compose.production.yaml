@@ -1,0 +1,150 @@
+# The production stack. It runs the portal's published image, which the portal's own CI builds,
+# behind Traefik, which gets the certificate from Let's Encrypt and sends plain HTTP to HTTPS.
+# Every value comes from .env beside this file, written from .env.example; .env names this file
+# in COMPOSE_FILE, so `docker compose up -d` starts the stack.
+#
+# Uploaded files and backups go to the S3 bucket the S3_* variables name. With no S3 provider,
+# add `seaweedfs` to COMPOSE_PROFILES and the bundled SeaweedFS service is that bucket.
+#
+# The PostGIS tag is the one the portal's FairDM declares in [tool.fairdm.platform];
+# `copier update` moves it with FairDM.
+
+services:
+  traefik:
+    image: traefik:v3.8
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      # Only this stack's containers, whatever else runs on the server.
+      - --providers.docker.constraints=Label(`com.docker.compose.project`,`${COMPOSE_PROJECT_NAME}`)
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.tlschallenge=true
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:-}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    # The portal reaches the bundled SeaweedFS at its public address, S3_DOMAIN. Inside the stack
+    # that name is Traefik's, so the request never leaves the server.
+    networks:
+      default:
+        aliases:
+          - ${S3_DOMAIN:-files.invalid}
+    restart: unless-stopped
+
+  django: &portal
+    image: ${PORTAL_IMAGE:?set PORTAL_IMAGE in .env}:${PORTAL_IMAGE_TAG:-main}
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-portal}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # Traefik routes only to a healthy container. The first start migrates the database before the
+    # server answers, which the start period allows for.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request as r; r.urlopen(r.Request('http://localhost:' + os.environ.get('PORT', '8000') + '/', headers={'Host': os.environ['DJANGO_SITE_DOMAIN'], 'X-Forwarded-Proto': 'https'}), timeout=10)"
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 300s
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.portal.rule=Host(`${DJANGO_SITE_DOMAIN:?set DJANGO_SITE_DOMAIN in .env}`)
+      - traefik.http.routers.portal.entrypoints=websecure
+      - traefik.http.routers.portal.tls.certresolver=letsencrypt
+      - traefik.http.services.portal.loadbalancer.server.port=8000
+    restart: unless-stopped
+
+  # The worker and beat wait for django, which migrates the database before it is healthy.
+  worker:
+    <<: *portal
+    command: worker --loglevel INFO
+    depends_on:
+      django:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    labels: []
+
+  # Exactly one beat runs per portal: a second would send every scheduled task twice.
+  beat:
+    <<: *portal
+    command: beat --loglevel INFO
+    depends_on:
+      django:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    labels: []
+
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-portal}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: valkey/valkey:8
+    volumes:
+      - redis:/data
+    restart: unless-stopped
+
+  # The bucket, for a group with no S3 provider. Off unless COMPOSE_PROFILES names it. It creates
+  # the bucket on the first upload, takes the portal's S3 keys as its own, and is served at
+  # S3_DOMAIN, because a visitor's browser fetches each uploaded file from the bucket's address.
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    profiles: [seaweedfs]
+    # Without both keys SeaweedFS would let anyone read and write the bucket, so it refuses to start.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        if [ -z "$${AWS_ACCESS_KEY_ID}" ] || [ -z "$${AWS_SECRET_ACCESS_KEY}" ]; then
+        echo "Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY in .env." >&2; exit 1; fi;
+        exec /entrypoint.sh "$$@"
+      - seaweedfs
+    command: server -s3 -dir=/data
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - seaweedfs:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.files.rule=Host(`${S3_DOMAIN:-}`)
+      - traefik.http.routers.files.entrypoints=websecure
+      - traefik.http.routers.files.tls.certresolver=letsencrypt
+      - traefik.http.services.files.loadbalancer.server.port=8333
+    restart: unless-stopped
+
+volumes:
+  letsencrypt: {}
+  postgres: {}
+  redis: {}
+  seaweedfs: {}

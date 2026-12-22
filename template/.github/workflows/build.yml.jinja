@@ -1,0 +1,21 @@
+name: Build
+
+# Lint and format checks through pre-commit, a security scan and a package build, from the shared
+# workflows FairDM's own checks use, at the tag pyproject.toml pins mvp-shared to.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  call-build:
+    uses: django-mvp/shared/.github/workflows/build.yml@v0.8.0
+    with:
+      source-dir: {{ package_name }}

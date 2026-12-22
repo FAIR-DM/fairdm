@@ -599,6 +599,39 @@ From the maintainer's ruling of 2026-12-16, made while the specifications were c
   whether a configured setup pipeline should run when a container starts, is still open; the
   pipeline it named was removed in #610.
 
+## The portal template and the production stack
+
+Ruled by the maintainer on 2026-12-22, on https://github.com/FAIR-DM/fairdm/issues/840, after
+storage was settled in ADR 0053.
+
+- **Copier, with the template in FairDM's repository.** `copier.yml` at the root and the files
+  in `template/`, so the template's versions are FairDM's `v*` tags and a portal moves FairDM and
+  the template together with `copier update --vcs-ref v<version>`. Cookiecutter was rejected: it
+  cannot update a generated project.
+- **Four questions**: the portal's name, the Python package, the domain and the GitHub owner.
+  Python 3.13 is fixed. A random secret key goes to the local `.env` only.
+- **The template's Dockerfile replaces `docker/portal.Dockerfile`**, so there is one copy, and the
+  guides include the template's Dockerfile and compose files. To be included as they are, those
+  files carry no template syntax; a test holds their image version and PostGIS tag equal to
+  `[tool.fairdm.platform]`.
+- **The production stack**: Traefik with the routing as labels on `django`, Let's Encrypt, HTTP
+  sent to HTTPS and the Docker socket mounted read-only; `django`, `worker` and exactly one `beat`
+  from the image the portal's CI publishes to `ghcr.io/<owner>/<package>`, which the server pulls
+  and never builds; PostGIS and Valkey; SeaweedFS as an optional profile for groups with no S3
+  provider. Production is S3 only, with one set of `S3_*` settings. Email and Sentry are
+  environment variables only. Advanced setups are the developer's own settings overrides.
+- **Decided while building it.** Traefik is constrained to its own Compose project, because on a
+  server running other labelled containers the Docker provider otherwise routes and requests
+  certificates for all of them. SeaweedFS takes the portal's S3 keys as its admin keys and refuses
+  to start without them, because with no keys it lets anyone read and write. It is served at
+  `S3_DOMAIN`, because an uploaded file's address is a signed link to the bucket that the
+  visitor's browser follows. The stack reads `COMPOSE_FILE` and `COMPOSE_PROFILES` from `.env`,
+  so a server's own Traefik is a second compose file there rather than an edit `copier update`
+  would conflict with. The image is tagged `main` and `sha-<commit>` from the default branch and
+  `<version>` from a `v<version>` tag; `PORTAL_IMAGE_TAG` chooses one, default `main`.
+- **The check on every pull request** generates a portal from the branch with the branch's FairDM
+  installed as a wheel, so a change to the template and to FairDM together is checked together.
+
 ## Rulings during the review of this specification
 
 From the maintainer's rulings of 2026-12-16, made on the pull request that wrote this specification.

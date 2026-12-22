@@ -1,0 +1,11 @@
+"""App configuration for {{ portal_name }}'s sample and measurement types."""
+
+from django.apps import AppConfig
+
+
+class PortalConfig(AppConfig):
+    """The portal's own app. FairDM reads `config.py` in it when the portal starts."""
+
+    name = "{{ package_name }}"
+    verbose_name = "{{ portal_name }}"
+    default_auto_field = "django.db.models.BigAutoField"

@@ -132,7 +132,7 @@ because it has to run the definition on the branch, not a published one (FR-011)
 
 #### R6. The example portal Dockerfile is a real file, built in CI
 
-`docker/portal.Dockerfile` is the complete production Dockerfile the guide shows, included into
+`template/Dockerfile`, the portal template's, is the complete production Dockerfile the guide shows, included into
 the page with `literalinclude` so the guide cannot drift from it. It takes the image name and
 version as build arguments with published defaults. CI builds FairDM's own demo portal with it,
 on the images just built from the branch, and runs the checks in R8 against that container. This
@@ -196,7 +196,7 @@ the check has reported on `main`.
 | Building and pushing images in CI | `docker/setup-buildx-action`, `docker/build-push-action`, `docker/login-action` |
 | Image smoke checks | new code: `docker/smoke-test.sh` |
 | Entrypoint tests | new code: `tests/test_docker/test_entrypoint.py` |
-| Example portal Dockerfile | new file: `docker/portal.Dockerfile`, which is also the guide's example |
+| Example portal Dockerfile | `template/Dockerfile`, the portal template's, which is also the guide's example |
 | Image workflow | new file: `.github/workflows/image.yml` |
 | Publishing without moving a tag | new code: `docker/publish.sh`, using `docker buildx imagetools` |
 

@@ -119,12 +119,12 @@ The `worker`, `beat` and any other command run no start steps. [How to add a sta
 
 ## Portal image build arguments
 
-`docker/portal.Dockerfile` builds a portal's production image on the base images. A portal copies the file into its own repository.
+The `Dockerfile` of the [portal template](../../../portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
 
 | Build argument | Default | What it does |
 | --- | --- | --- |
 | `FAIRDM_IMAGE` | `ghcr.io/fair-dm/fairdm` | The registry name of the base images |
-| `FAIRDM_IMAGE_VERSION` | None | The image version to build on. The build fails without it. |
+| `FAIRDM_IMAGE_VERSION` | The `image` version in `[tool.fairdm.platform]` of the FairDM release the template came from | The image version to build on. `copier update` moves it with FairDM. |
 
 The build installs the locked dependencies with `uv sync --locked --no-dev` on the development image, then copies the environment and the portal's code onto the runtime image. It needs a `pyproject.toml`, a `uv.lock` and a `README.md` in the portal's root.
 
