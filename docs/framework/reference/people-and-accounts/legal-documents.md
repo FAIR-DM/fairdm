@@ -89,6 +89,6 @@ The checks run only when `AgreementMiddleware` is in `MIDDLEWARE`.
 ## Related pages
 
 - [Settings](../settings-and-deployment/settings.md) for every `MVP_COMPLIANCE_*` setting
-- [How to link to a legal document](../../../portal-developers/how-to/look-and-content/link-to-a-legal-document.md)
+- [Links to legal documents](../../../portal-developers/guides/home-page-and-look.md#links-to-legal-documents)
 - [How to configure the agreement check](../../how-to/people-and-accounts/configure-the-agreement-check.md)
 - [How to write and publish a legal document](../../../administrators/how-to/write-and-publish-a-legal-document.md), for the person who writes the text

@@ -20,19 +20,13 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Registering a type](guides/registering-a-type.md)
 - [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
 - [The API](guides/the-api.md)
+- [The home page and the portal's look](guides/home-page-and-look.md)
 
 ## How to
 
 
 
-**Look and content**
 
-- [Change the portal theme](how-to/look-and-content/change-the-portal-theme.md)
-- [Add a section to the home page](how-to/look-and-content/add-a-section-to-the-home-page.md)
-- [Change what a home page section shows](how-to/look-and-content/change-what-a-home-page-section-shows.md)
-- [Change the entrance layout](how-to/look-and-content/change-the-entrance-layout.md)
-- [Change the entrance pane](how-to/look-and-content/change-the-entrance-pane.md)
-- [Link to a legal document](how-to/look-and-content/link-to-a-legal-document.md)
 
 **Settings and deployment**
 
@@ -79,13 +73,13 @@ guides/fields
 guides/registering-a-type
 guides/forms-tables-filters-and-the-admin
 guides/the-api
+guides/home-page-and-look
 ```
 
 ```{toctree}
 :hidden:
 :caption: How to
 
-how-to/look-and-content/index
 how-to/settings-and-deployment/index
 how-to/development-and-testing/index
 ```

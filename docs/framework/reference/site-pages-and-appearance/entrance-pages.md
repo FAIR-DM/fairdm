@@ -1,6 +1,6 @@
 # Entrance pages
 
-The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [How to change the entrance layout](../../../portal-developers/how-to/look-and-content/change-the-entrance-layout.md) covers.
+The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages) covers.
 
 ## The layout
 
@@ -36,5 +36,5 @@ The layouts daisy-cotton-ext ships, with the attributes and slots of each, are l
 
 ## Tasks
 
-- [How to change the entrance pane](../../../portal-developers/how-to/look-and-content/change-the-entrance-pane.md)
-- [How to change the entrance layout](../../../portal-developers/how-to/look-and-content/change-the-entrance-layout.md)
+- [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages)
+- [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages)

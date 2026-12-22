@@ -70,5 +70,5 @@ The view also adds `people_count` (the number of people the portal lists) and `a
 ## Tasks
 
 - [How to add a panel to the dashboard](../../how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [How to add a section to the home page](../../../portal-developers/how-to/look-and-content/add-a-section-to-the-home-page.md)
-- [How to change what a home page section shows](../../../portal-developers/how-to/look-and-content/change-what-a-home-page-section-shows.md)
+- [A section of your own](../../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)
+- [What a section shows](../../../portal-developers/guides/home-page-and-look.md#what-a-section-shows)

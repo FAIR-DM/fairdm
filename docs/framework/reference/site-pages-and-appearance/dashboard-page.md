@@ -95,4 +95,4 @@ Write each attribute with a leading colon, as in `<c-dashboard.tools :tools="das
 ## Tasks
 
 - [How to add a panel to the dashboard](../../how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [How to add a section to the home page](../../../portal-developers/how-to/look-and-content/add-a-section-to-the-home-page.md)
+- [A section of your own](../../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)

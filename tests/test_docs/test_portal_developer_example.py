@@ -78,6 +78,19 @@ assert reverse("api:measurements-grain-size-measurements-list") == (
 assert formats.get("dataset-summary").kinds == ("dataset",)
 call_command("check")
 
+from django.template import engines
+
+from sediments.views import HomeView
+
+import portal.urls
+
+assert HomeView.latest_limit == 6
+assert portal.urls.urlpatterns[0].callback.view_class is HomeView
+for name in ("fairdm/landing.html", "cotton/entrance/aside.html"):
+    path = f"docs/portal-developers/example/sediments/templates/{name}"
+    with open(path, encoding="utf-8") as template:
+        engines["django"].from_string(template.read())
+
 measurement = GrainSizeMeasurement(
     name="Run 1",
     value=ureg.Quantity(Decimal("48.25"), "micrometer"),
@@ -134,6 +147,9 @@ settings = runpy.run_path("docs/portal-developers/example/portal/settings.py")
 assert "sediments" in settings["INSTALLED_APPS"]
 source = settings["CONTROLLED_VOCABULARIES"]["sediment-texture"]["source"]
 assert source.is_file(), source
+assert settings["MVP_CONFIG"]["theme"] == {"default": "corporate", "dark": "business"}
+assert settings["MVP_CONFIG"]["site_name"]
+assert settings["ROOT_URLCONF"] == "portal.urls"
 print("ok")
 """
 
