@@ -21,7 +21,7 @@ Each factory is a `DjangoModelFactory`. It takes any field of its model as a key
 | `dates` | `int` | That many key dates on the record |
 | `dates__types` | `list[str]` | The addresses of the types the dates take, in order |
 
-- Without `descriptions__types` or `dates__types`, the types are taken in order from the record kind's collection, so `descriptions=2` on a project creates an abstract and an introduction. The vocabularies must be loaded, as the test suite does once per session with `sync_vocabularies`.
+- Without `descriptions__types` or `dates__types`, the types are taken in order from the record kind's collection, so `descriptions=2` on a project creates an abstract and an introduction. The vocabularies must be loaded, as the test suite does once per session with `sync_vocabularies`. A portal's tests load them in a `conftest.py`, as the [developing and testing guide](../guides/developing-and-testing.md#tests) shows.
 - A value that is not an `int` raises `TypeError`.
 - A type that is not in the record kind's collection raises `ValueError` listing the valid types.
 - More descriptions or dates than there are types raises `ValueError`. Pass `descriptions__types` or `dates__types` with at least that many.
@@ -39,6 +39,13 @@ The valid types for each record kind, by identifier, are:
 
 A type's address is its vocabulary's address, a slash and the identifier, as in `f"{DESCRIPTION_TYPES}/introduction"` with `DESCRIPTION_TYPES` from `fairdm.core.vocabularies`. `ProjectDescription.get_type_concepts()` and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a `type`, and `SampleFactory` for `status`, takes the concept's address as well as the concept.
 
+```python
+from fairdm.core.vocabularies import ABSTRACT, DESCRIPTION_TYPES
+
+ProjectFactory(descriptions=2, descriptions__types=[ABSTRACT, f"{DESCRIPTION_TYPES}/objectives"])
+SedimentSampleFactory(dates=1)  # one date, of the first sample date type
+```
+
 ## Images
 
 `ProjectFactory`, `DatasetFactory`, `ContributorFactory`, `PersonFactory` and `OrganizationFactory` write no image unless you ask.
@@ -47,6 +54,11 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 |---|---|
 | `with_image=True` | Generates a placeholder image. 800 by 600 pixels for a project or dataset, 400 by 400 for a contributor |
 | `image=<file>` | Uses that file |
+
+```python
+ProjectFactory(with_image=True)
+PersonFactory(with_image=True)  # 400 by 400 pixels
+```
 
 ## Core records
 
@@ -59,7 +71,13 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 
 `SampleFactory` and `MeasurementFactory` are abstract. `Sample` and `Measurement` cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. See [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type).
 
-`MeasurementFactory` gives `sample` no default. Pass a concrete sample, or declare a `sample` in your subclass.
+`MeasurementFactory` gives `sample` no default. Pass a concrete sample, or declare a `sample` in your subclass, as the sediment portal's factories do:
+
+```{literalinclude} ../example/sediments/factories.py
+:language: python
+:caption: sediments/factories.py
+:start-at: class SedimentSampleFactory
+```
 
 `FAIRDM_DEFAULT_LICENSE` is described in [Settings](settings.md).
 
@@ -85,6 +103,13 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 - `ContributorIdentifierFactory` generates a unique `value` because an identifier's value is unique across every record that carries one, not only across contributors.
 - `ContributionFactory` sets no `level`. Pass one when a test depends on what the person may do. The levels are `ContributionLevel.VIEW`, `EDIT` and `MANAGE`, from `fairdm.contrib.contributors.choices`.
 
+```python
+from fairdm.contrib.contributors.choices import ContributionLevel
+
+person = PersonFactory(is_active=True, is_claimed=True)
+ContributionFactory(content_object=dataset, contributor=person, level=ContributionLevel.EDIT)
+```
+
 ## Metadata and relations
 
 These factories each create one row of a record's metadata. None picks the record for you, so pass `related`, or the fields named below.
@@ -106,6 +131,13 @@ These factories each create one row of a record's metadata. None picks the recor
 | `MeasurementIdentifierFactory` | `MeasurementIdentifier` | `DOI` | `value` (a unique sequence) | `related` |
 | `LiteratureItemFactory` | `literature.Item` | `article-journal` | `citation_key` (a unique sequence), `title`. Also takes `doi`, `year` (the issued year) and `authors` (`(family, given)` pairs), and no other field | Nothing |
 | `DatasetLiteratureRelationFactory` | `DatasetLiteratureRelation` | | `dataset` (a new dataset), `literature_item` (a new item), `relationship_type` (`IsCitedBy`) | Nothing |
+
+```python
+from fairdm.factories import SampleDescriptionFactory, SampleRelationFactory
+
+SampleDescriptionFactory(related=sample)
+SampleRelationFactory(source=slice_, target=core)
+```
 
 ## Faker provider
 

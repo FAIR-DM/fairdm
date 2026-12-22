@@ -15,11 +15,11 @@ fairdm.setup(
 
 A portal's settings module calls it once. It fills the calling module with a complete Django configuration and returns nothing.
 
-```python
-# config/settings.py
-import fairdm
-
-fairdm.setup()
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: import fairdm
+:end-at: fairdm.setup(
 ```
 
 | Argument | Type | Default | What it does | What it accepts |
@@ -61,6 +61,13 @@ FairDM ships one override module, for `development`. Every other name composes t
 | 5. Portal assignments | Assignments in the portal's settings module after the call | Always applied |
 
 A layer chosen by existence is skipped without error when its file is missing. If the settings module has no file on disk, FairDM skips layer 4 and logs a warning.
+
+```{literalinclude} ../example/config/production.py
+:language: python
+:caption: config/production.py
+:start-at: LANGUAGES
+:end-before: PARLER_LANGUAGES
+```
 
 If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [A setting for one environment](../guides/settings.md#a-setting-for-one-environment) shows how to add one.
 
@@ -111,6 +118,11 @@ Before FairDM applies any layer, it reads environment files with django-environ.
 
 A variable already set in the process environment therefore beats the first two files. Only the explicit `env_file` overwrites it, and it also overwrites variables the two earlier files set. Each file holds one `NAME=value` per line. [Settings](settings.md#environment-variables) lists the variables.
 
+```text
+# stack.env, beside the settings module's folder
+REDIS_URL=redis://localhost:6379/0
+```
+
 ## `show_config`
 
 ```bash
@@ -123,6 +135,16 @@ python manage.py show_config [SETTING]
 | `show_config SETTING` | `SETTING = <value> (<layer>)`, where the layer is the last of those four that changed the setting, or `unattributed` when none did. A secret value is cleansed first. |
 
 The command reports layers 1 to 4. An assignment in the portal's settings module after the `setup()` call is not a layer it records, so for a setting you assign there it names the layer that set the value before your assignment, or `unattributed`.
+
+```console
+$ DJANGO_ENV=production python manage.py show_config
+baseline: found
+fairdm override: absent
+addons: absent
+portal override: found
+$ DJANGO_ENV=production python manage.py show_config PARLER_DEFAULT_LANGUAGE_CODE
+PARLER_DEFAULT_LANGUAGE_CODE = en (baseline)
+```
 
 ## Boot checks
 

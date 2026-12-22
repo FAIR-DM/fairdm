@@ -8,7 +8,13 @@
 from fairdm.core.sample.models import Sample
 ```
 
-The base model cannot be saved. Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error.
+Every attribute and method is also in the {py:class}`generated API reference <fairdm.core.sample.models.Sample>`. The examples on this page use the `SedimentSample` type from the [sample types guide](../guides/sample-types.md).
+
+:::{admonition} The base model can't be saved
+:class: warning
+
+Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean()` on one reports the same error. Every sample is a record of a registered type.
+:::
 
 ## Fields
 
@@ -28,12 +34,36 @@ A sample has the fields of [every record](../../framework/reference/data-model/i
 
 Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](../../framework/reference/data-model/location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
+```python
+from django.contrib.gis.geos import Point
+
+from sediments.models import SedimentSample
+
+sample = SedimentSample.objects.create(
+    name="C-14, 0.30 m",
+    dataset=dataset,
+    local_id="C-14/030",
+    core_number="C-14",
+    depth=0.3,
+    location=Point(8.4115, 49.0094, srid=4326),
+)
+sample.uuid  # a short identifier beginning with "s"
+dataset.samples.all()  # every sample of the dataset, each as its own type
+```
+
 ### Names a type cannot reuse
 
 A field on a sample type that has one of these names clashes with an inherited field or a reverse accessor.
 
 - Fields: `id`, `polymorphic_ctype`, `added`, `modified`, `image`, `name`, `keywords`, `tags`, `options`, `dataset`, `uuid`, `local_id`, `status`, `location`, `location_elevation`, `location_uncertainty`, `contributors`, `related`.
 - Reverse accessors: `descriptions`, `dates`, `identifiers`, `measurements`, `related_samples`, `related_to`, `related_from`.
+
+Django refuses the model when the portal starts:
+
+```text
+django.core.exceptions.FieldError: Local field 'name' in class 'SedimentSample' clashes with field
+of the same name from base class 'Sample'.
+```
 
 ## Status
 
@@ -47,6 +77,14 @@ A field on a sample type that has one of these names clashes with an inherited f
 | `destroyed` | Destroyed | Consumed, destroyed or otherwise no longer physically available. |
 | `unknown` | Unknown | The custody state is not known. |
 
+```python
+from fairdm.core.vocabularies import SAMPLE_STATUS
+
+sample.status_id = f"{SAMPLE_STATUS}/stored"
+sample.save()
+sample.get_status_label()  # "Stored"
+```
+
 ## Class attributes
 
 | Name | Value |
@@ -55,6 +93,10 @@ A field on a sample type that has one of these names clashes with an inherited f
 | `DATE_TYPES` | The address of the sample collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the sample collection of the description types. |
 | `type_of` | `Sample`. A class property that polymorphic queries use. |
+
+```python
+SedimentSample.DESCRIPTION_TYPES  # "https://w3id.org/fairdm/vocabularies/description-types/sample"
+```
 
 ## Descriptions, dates and identifiers
 
@@ -70,6 +112,26 @@ When an identifier is validated, a common display prefix is removed first: `http
 
 The roles a person or organization can hold on a sample, by identifier, are `collection`, `preparation`, `storage`, `destruction` and `restoration`.
 
+```python
+from fairdm.core.sample.models import SampleDescription
+from fairdm.core.vocabularies import DESCRIPTION_TYPES
+
+description = SampleDescription(
+    related=sample,
+    type_id=f"{DESCRIPTION_TYPES}/sample-collection",
+    value="Cut from the core with a wire saw.",
+)
+description.full_clean()
+description.save()
+sample.descriptions.count()  # 1
+```
+
+:::{admonition} `create()` skips the type check
+:class: warning
+
+`full_clean()` refuses a `type` outside the sample collection, but `objects.create()` doesn't call it. Validate a row before saving it, as above, wherever its type comes from outside your code.
+:::
+
 ## SampleRelation
 
 `SampleRelation` records that one sample came from another. It has no timestamps.
@@ -80,7 +142,13 @@ The roles a person or organization can hold on a sample, by identifier, are `col
 | `source` | `ForeignKey` to `Sample` | None | The child. Related name `related_samples`. | A sample. |
 | `target` | `ForeignKey` to `Sample` | None | The parent. Related name `related_to`. | A sample. |
 
-The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. For the steps, see [How to record sample relationships](../../framework/how-to/data-in-code/record-sample-relationships.md).
+The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. [Recording sample relationships](../../framework/how-to/data-in-code/record-sample-relationships.md) covers the steps.
+
+```python
+from fairdm.core.sample.models import SampleRelation
+
+SampleRelation.objects.create(source=slice_, target=core, type="child_of")
+```
 
 ## Methods
 
@@ -93,6 +161,12 @@ The combination of source, target and type is unique. Both `clean()` and `save()
 | `get_descendants(depth=None)` | The descendants, to a depth. `None` means unlimited and `1` means direct children only. |
 | `get_ancestors(depth=None)` | The ancestors, to a depth. |
 | `get_absolute_url()` | The address of the sample's overview page. |
+
+```python
+core.get_children()  # the slices cut from the core
+core.get_descendants(depth=1)  # the same, as direct children only
+slice_.get_ancestors()  # the core, and any sample it came from
+```
 
 `clean()` also refuses to move a sample to a dataset when that would leave nobody able to manage it.
 
@@ -118,6 +192,13 @@ The combination of source, target and type is unique. Both `clean()` and `save()
 | `accessible_to(user, level)` | The samples the user may act on at a level. |
 | `instance_of(*types)` and `not_instance_of(*types)` | Samples that are, or are not, of the given types. These come from [django-polymorphic](https://django-polymorphic.readthedocs.io/). |
 
+```python
+from fairdm.core.sample.models import Sample
+
+Sample.objects.instance_of(SedimentSample).visible_to(request.user).with_related()
+SedimentSample.objects.published().outside_private_projects()
+```
+
 `inside`, `within_distance` and `nearest` are described on [Location fields](../../framework/reference/data-model/location.md). The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Meta
@@ -136,4 +217,11 @@ The combination of source, target and type is unique. Both `clean()` and `save()
 |---|---|
 | `fields` | `name`, `dataset`, `local_id`, `status`, `location`, `image` |
 
-It sets no per-component field list, so a subclass that sets `fields` changes every component at once. See [Model configuration](model-configuration.md).
+It sets no per-component field list, so a subclass that sets `fields` changes every component at once. The [model configuration reference](model-configuration.md) lists every other option.
+
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:caption: sediments/config.py
+:pyobject: SedimentSampleConfig
+:end-before: search_fields
+```

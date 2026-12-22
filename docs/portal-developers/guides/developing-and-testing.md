@@ -126,10 +126,16 @@ The factories for FairDM's own records, `ProjectFactory`, `DatasetFactory`, `Per
 
 ### Metadata when asked
 
-A factory makes the record and its parents and stops. It creates descriptions and dates only when the test asks, with `descriptions=2` or `dates=1`, and `descriptions__types` chooses their types:
+A factory makes the record and its parents and stops. It creates descriptions and dates only when the test asks, with `descriptions=2` or `dates=1`, and `descriptions__types` chooses their types by their addresses:
 
 ```python
-project = ProjectFactory(descriptions=2, descriptions__types=["Abstract", "Objectives"], dates=1)
+from fairdm.core.vocabularies import ABSTRACT, DESCRIPTION_TYPES
+
+project = ProjectFactory(
+    descriptions=2,
+    descriptions__types=[ABSTRACT, f"{DESCRIPTION_TYPES}/objectives"],
+    dates=1,
+)
 ```
 
 A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. The [factories reference](../reference/factories.md) lists every factory and argument.

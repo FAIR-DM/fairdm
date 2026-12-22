@@ -19,6 +19,10 @@ Run a command with `uv run python manage.py <command>`.
 
 ## create_dev_accounts
 
+```bash
+DJANGO_ENV=development python manage.py create_dev_accounts
+```
+
 | First name | Last name | Email | Role |
 |---|---|---|---|
 | Portal | Administrator | `portal.administrator@example.com` | Portal Administrator |
@@ -39,6 +43,10 @@ The accounts are declared in `fairdm.management.commands.create_dev_accounts` as
 
 ## seed_overviews
 
+```bash
+DJANGO_ENV=development python manage.py seed_overviews
+```
+
 | Email | Rights |
 |---|---|
 | `regular.user@example.com` | None. It is on the team of no seeded record, so it sees what any visitor sees once signed in |
@@ -48,6 +56,10 @@ The accounts are declared in `fairdm.management.commands.create_dev_accounts` as
 The command creates an account only when its address is missing. An existing account keeps its password, names and rights. Running the command again replaces only the projects and datasets it created before, which are the ones that carry a seeded name and were created by `super.user`.
 
 ## seed_profiles
+
+```bash
+DJANGO_ENV=development python manage.py seed_profiles
+```
 
 The command adds five accounts, each with the password `password`, around the organization `regular.user` owns:
 
@@ -63,6 +75,10 @@ The command runs `seed_overviews` first when the showcase project is missing. Ru
 
 ## seed_contributors
 
+```bash
+DJANGO_ENV=development python manage.py seed_contributors --keep-records
+```
+
 The command loads a project, datasets, a sample and a measurement that reach every state a record's Contributors tab answers for. It signs them in through the three accounts of `seed_overviews`. It prints the address of each record's tab.
 
 One dataset is private, belongs to no project, and has no manager who can sign in. The person managing it has no account. The command creates `data.curator@example.com` when it is missing, with the Data Curator role and the password `password`, and does not list it on the dataset. It creates only that account of the five in `create_dev_accounts`.
@@ -77,9 +93,11 @@ Every command above runs only in an environment for which FairDM ships a non-pro
 
 On any other environment, including a misspelled one and the empty string, the command raises a `CommandError` and creates nothing.
 
-```{warning}
+:::{admonition} The password is published
+:class: warning
+
 These accounts share a password that is published in this documentation. The refusal above and the check below are their whole safety. Do not create them on a portal that holds real data.
-```
+:::
 
 ## fairdm.E501
 
@@ -89,4 +107,11 @@ These accounts share a password that is published in this documentation. The ref
 - the three addresses of `seed_overviews`
 - the five addresses of `seed_profiles`
 
-It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start. See [Configuration checks](../../administrators/reference/configuration-checks.md).
+It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start:
+
+```text
+?: (fairdm.E501) Development account(s) present on a portal outside development: data.curator@example.com.
+    HINT: These accounts share a password published in the documentation. Remove them, or confirm
+    this portal really is in development.
+```
+ See [Configuration checks](../../administrators/reference/configuration-checks.md).

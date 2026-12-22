@@ -22,24 +22,22 @@ from fairdm.core.sample.config import BaseSampleConfiguration
 
 A configuration is a subclass that sets class attributes, the way `Meta` and `ModelAdmin` are written. The `register` decorator builds one instance of it.
 
-```python
-from fairdm.registry import ModelConfiguration, register
-
-from .models import PlantSample
-
-
-@register
-class PlantSampleConfig(ModelConfiguration):
-    model = PlantSample
-    fields = ["name", "dataset", "species", "collected_on"]
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:caption: sediments/config.py
+:pyobject: SedimentSampleConfig
+:end-before: search_fields
 ```
 
-`PlantSample` is a sample type with the fields `species` and `collected_on`.
+The examples on this page are the registrations of the sediment portal's types, from the [registering guide](../guides/registering-a-type.md). Every method is also in the {py:class}`generated API reference <fairdm.registry.config.ModelConfiguration>`.
 
-An instance is built from this signature, which the decorator calls without arguments.
+An instance is built from this signature, which the decorator calls without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares:
 
 ```python
 ModelConfiguration(model=None, **overrides)
+
+config = SedimentSampleConfig(table_fields=["name", "depth"])
+config.resolve_fields("table")  # ["name", "depth"]
 ```
 
 `model` is the model, and each keyword in `overrides` sets an option on that instance. The options that can be set this way are `metadata`, `fields`, `exclude`, `search_fields`, the field lists of the five components and of the import and export columns (`resource_fields`), the five component classes, `display_name` and `description`. Any other keyword raises `TypeError`. An instance gets its own copy of `fields` and `exclude`, so changing one instance's list never changes another's.
@@ -52,7 +50,11 @@ Type: `type[Model]`. Default: none, the option is required.
 
 The model the configuration describes.
 
-Accepts a concrete subclass of `Sample` or of `Measurement`. A configuration built without a model raises `ConfigurationError`. The registry refuses any other model when it registers the configuration. See [Refused configurations](#refused-configurations).
+Accepts a concrete subclass of `Sample` or of `Measurement`. A configuration built without a model raises `ConfigurationError`. The registry refuses any other model when it registers the configuration, as [refused configurations](#refused-configurations) lists.
+
+```python
+model = SedimentSample
+```
 
 ### `metadata`
 
@@ -61,6 +63,13 @@ Type: `ModelMetadata | None`. Default: `None`, which becomes an empty `ModelMeta
 Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. See [ModelMetadata](#modelmetadata).
 
 Accepts a `ModelMetadata` instance.
+
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:start-at: metadata = ModelMetadata
+:end-before: form_class
+:dedent: 4
+```
 
 ### `fields`
 
@@ -72,6 +81,10 @@ The generated form leaves out a field with `editable=False` that it inherits fro
 
 Accepts field names of the model. A name may be a double-underscore path, such as `dataset__name`. The registry checks each segment and refuses the configuration when one does not resolve. A tuple groups names for layout and gives the same fields as writing them one by one.
 
+```python
+fields = [*BaseSampleConfiguration.fields, "core_number", ("depth", "collected_on"), "texture"]
+```
+
 ### `exclude`
 
 Type: `list[str]`. Default: `[]`.
@@ -79,6 +92,10 @@ Type: `list[str]`. Default: `[]`.
 Names that are left out of every component, including the lists you declared.
 
 Accepts any names. The registry does not check them, and a name that is not in a list has no effect.
+
+```python
+exclude = ["image"]  # no part of the type offers the image
+```
 
 ### `search_fields`
 
@@ -88,6 +105,13 @@ The paths that the listing's search box matches besides the ones every record of
 
 Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. See [Searching more fields](../guides/registering-a-type.md#searching-more-fields).
 
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:start-at: search_fields =
+:end-at: search_fields =
+:dedent: 4
+```
+
 ### `display_name`
 
 Type: `str`. Default: `""`, which becomes the model's `verbose_name` in title case when the instance is built.
@@ -96,6 +120,10 @@ A human-readable name for the type. `get_display_name()` returns it. The portal'
 
 Accepts any string.
 
+```python
+display_name = "Sediment sample"
+```
+
 ### `description`
 
 Type: `str`. Default: `""`.
@@ -103,6 +131,10 @@ Type: `str`. Default: `""`.
 A sentence about the type. The portal shows it where it describes the type, unless `metadata.description` is set, which takes its place. `get_description()` returns `metadata.description` first, then this option, then `Configuration for <ModelName>`.
 
 Accepts any string.
+
+```python
+description = "A slice of a sediment core, cut at a recorded depth."
+```
 
 ## Component field lists
 
@@ -117,6 +149,13 @@ Each of these gives one component a field list of its own. Each has the type `li
 | `resource_fields` | import and export | The columns of the type's import and export file. |
 | `admin_list_display` | admin | The fields the administration changelist draws its columns, search and filters from. The add and change forms show every field of the model. |
 
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:start-at: table_fields = [
+:end-at: table_fields = [
+:dedent: 4
+```
+
 ## Component classes
 
 Each of these replaces one generated component. Each has the type `type | str | None` and the default `None`, which means the registry generates the component.
@@ -130,6 +169,14 @@ Each of these replaces one generated component. Each has the type `type | str | 
 | `admin_class` | admin | `django.contrib.admin.ModelAdmin`, and `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind |
 
 A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. See [How to customise a generated component](../../framework/how-to/extending-pages/customise-a-generated-component.md).
+
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:caption: sediments/config.py
+:pyobject: GrainSizeMeasurementConfig
+:start-at: form_fields
+:dedent: 4
+```
 
 ## Components
 

@@ -38,9 +38,11 @@ uv run python manage.py cleanup_permissions
 
 Takes no arguments. Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.
 
-```{warning}
+:::{admonition} Deleting a permission takes it from everyone
+:class: warning
+
 Deleting a permission also removes it from every group and person that held it. Read the list the command prints before you run it on a portal with data you care about.
-```
+:::
 
 ### create_dev_accounts
 

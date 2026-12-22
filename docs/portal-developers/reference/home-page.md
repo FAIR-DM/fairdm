@@ -30,7 +30,21 @@ Two more blocks complete the template:
 
 `hero` has the keys `eyebrow`, `title`, `lead`, `image` and `logo`. `about` has `name`, `description`, `keywords`, `authority` and `authority_url`.
 
-`landing.footer` fills the shell's `app.footer` block, and `landing.header` fills its `app.header` block.
+`landing.footer` fills the shell's `app.footer` block, and `landing.header` fills its `app.header` block. A portal fills a block from its own `fairdm/landing.html`, as the [home page guide](../guides/home-page-and-look.md#a-section-of-your-own) does:
+
+```{literalinclude} ../example/sediments/templates/fairdm/landing.html
+:language: django
+:caption: sediments/templates/fairdm/landing.html
+```
+
+The hero's words come from `HOME_PAGE_CONFIG`, and the about section's from `PORTAL_DESCRIPTION`:
+
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: PORTAL_DESCRIPTION
+:end-before: MVP_CONFIG
+```
 
 ## What a section may show
 
@@ -50,6 +64,12 @@ Every method that feeds a section returns only what a visitor who has not signed
 | `landing_template_name` | `fairdm/landing.html` | The template a visitor gets. |
 | `dashboard_template_name` | `fairdm/dashboard.html` | The template a signed-in user gets. |
 
+```{literalinclude} ../example/sediments/views.py
+:language: python
+:caption: sediments/views.py
+:pyobject: HomeView
+```
+
 ### Methods
 
 | Method | Returns | Feeds |
@@ -67,8 +87,11 @@ Every method that feeds a section returns only what a visitor who has not signed
 
 The view also adds `people_count` (the number of people the portal lists) and `allow_registration` (the `ACCOUNT_ALLOW_REGISTRATION` setting).
 
-## Tasks
+The view is routed at `/` ahead of FairDM's addresses:
 
-- [How to add a panel to the dashboard](../../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [A section of your own](../guides/home-page-and-look.md#a-section-of-your-own)
-- [What a section shows](../guides/home-page-and-look.md#what-a-section-shows)
+```{literalinclude} ../example/config/urls.py
+:language: python
+:caption: config/urls.py
+```
+
+A signed-in person's dashboard has places and panels of its own, which [adding a panel to the dashboard](../../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md) extends.

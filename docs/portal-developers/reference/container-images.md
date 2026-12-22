@@ -90,6 +90,11 @@ The first argument of `docker run` after the image name selects what the contain
 | `beat [arguments]` | `celery --app $CELERY_APP beat` with the arguments you give. It runs no migration and no start step. Run one beat for each portal. It sends the scheduled tasks, such as the weekly backups, to the workers. |
 | Anything else | The command as given, with no start sequence. `python manage.py shell` and a Compose `command:` line work without a wrapper. |
 
+```{literalinclude} ../example/compose.yaml
+:language: yaml
+:caption: compose.yaml
+```
+
 ## Start sequence
 
 The `web` command runs these steps in this order. It stops at the first one that fails and exits with that step's status, and gunicorn does not start.
@@ -117,6 +122,10 @@ A start step is a file in the start directory, `/docker-entrypoint.d` unless `FA
 
 The `worker`, `beat` and any other command run no start steps. [How to add a start step to a container](../how-to/settings-and-deployment/add-a-start-step-to-a-container.md) shows how to add one.
 
+```bash
+docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal
+```
+
 ## Portal image build arguments
 
 The `Dockerfile` of the [portal template](../../../portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
@@ -127,6 +136,10 @@ The `Dockerfile` of the [portal template](../../../portal-developers/how-to/sett
 | `FAIRDM_IMAGE_VERSION` | The `image` version in `[tool.fairdm.platform]` of the FairDM release the template came from | The image version to build on. `copier update` moves it with FairDM. |
 
 The build installs the locked dependencies with `uv sync --locked --no-dev` on the development image, then copies the environment and the portal's code onto the runtime image. It needs a `pyproject.toml`, a `uv.lock` and a `README.md` in the portal's root.
+
+```bash
+docker build --build-arg FAIRDM_IMAGE_VERSION=1.0.0 -t sediment-portal .
+```
 
 ## `[tool.fairdm.platform]`
 

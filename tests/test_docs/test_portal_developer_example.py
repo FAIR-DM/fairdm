@@ -80,6 +80,13 @@ call_command("check")
 
 from django.template import engines
 
+from sediments.config import SedimentSampleConfig
+
+assert SedimentSampleConfig(table_fields=["name", "depth"]).resolve_fields("table") == [
+    "name",
+    "depth",
+]
+
 from sediments.views import HomeView
 
 import runpy
@@ -92,7 +99,11 @@ package = runpy.run_path("docs/portal-developers/example/config/__init__.py")
 assert package["celery_app"].main
 wsgi = runpy.run_path("docs/portal-developers/example/config/wsgi.py")
 assert callable(wsgi["application"])
-for name in ("fairdm/landing.html", "cotton/entrance/aside.html"):
+for name in (
+    "fairdm/landing.html",
+    "cotton/entrance/aside.html",
+    "mvp_accounts/entrance/base.html",
+):
     path = f"docs/portal-developers/example/sediments/templates/{name}"
     with open(path, encoding="utf-8") as template:
         engines["django"].from_string(template.read())

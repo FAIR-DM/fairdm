@@ -8,7 +8,13 @@
 from fairdm.core.measurement.models import Measurement
 ```
 
-Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one.
+Every attribute and method is also in the {py:class}`generated API reference <fairdm.core.measurement.models.Measurement>`. The examples on this page use the `GrainSizeMeasurement` type from the [measurement types guide](../guides/measurement-types.md).
+
+:::{admonition} The base model can't be saved
+:class: warning
+
+Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm` refuses to create one. Every measurement is a record of a registered type.
+:::
 
 ## Fields
 
@@ -25,7 +31,20 @@ A measurement has the fields of [every record](../../framework/reference/data-mo
 | `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies. | A number of zero or more. Needs a location. |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. | |
 
-The location fields are described on [Location fields](../../framework/reference/data-model/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. See [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md).
+The location fields are described on [Location fields](../../framework/reference/data-model/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records why.
+
+```python
+from sediments.models import GrainSizeMeasurement
+
+measurement = GrainSizeMeasurement.objects.create(
+    name="Run 1",
+    sample=sample,
+    dataset=sample.dataset,
+    method="laser diffraction",
+    value=48.25,
+)
+sample.measurements.all()  # every measurement made on the sample, each as its own type
+```
 
 ### The value fields
 
@@ -36,7 +55,15 @@ The location fields are described on [Location fields](../../framework/reference
 | `value` | The measurement type | The result. A quantity field, or a plain number. |
 | `uncertainty` | The measurement type | The uncertainty of `value`. Optional. |
 
-The rules are described in [How a measurement reports its value](../guides/measurement-types.md#how-a-result-is-shown).
+The rules are described in [How a result is shown](../guides/measurement-types.md#how-a-result-is-shown).
+
+```{literalinclude} ../example/sediments/models.py
+:language: python
+:caption: sediments/models.py
+:start-at: value = models.DecimalQuantityField
+:end-before: class Meta
+:dedent: 4
+```
 
 ### Names a type cannot reuse
 
@@ -44,6 +71,8 @@ A field on a measurement type that has one of these names clashes with an inheri
 
 - Fields: `id`, `polymorphic_ctype`, `added`, `modified`, `image`, `name`, `keywords`, `tags`, `options`, `dataset`, `uuid`, `sample`, `local_id`, `location`, `location_elevation`, `location_uncertainty`, `contributors`.
 - Reverse accessors: `descriptions`, `dates`, `identifiers`.
+
+As with samples, Django refuses a type that reuses one of them when the portal starts, with a `FieldError` that names the field.
 
 ## Class attributes
 
@@ -53,6 +82,10 @@ A field on a measurement type that has one of these names clashes with an inheri
 | `DATE_TYPES` | The address of the measurement collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the measurement collection of the description types. |
 | `type_of` | `Measurement`. A class property that polymorphic queries use. |
+
+```python
+GrainSizeMeasurement.DATE_TYPES  # "https://w3id.org/fairdm/vocabularies/date-types/measurement"
+```
 
 ## Descriptions, dates and identifiers
 
@@ -66,6 +99,14 @@ A field on a measurement type that has one of these names clashes with an inheri
 
 The roles a person or organization can hold on a measurement, by identifier, are `measurement-preparation`, `measurement-collection` and `support`.
 
+```python
+from fairdm.core.measurement.models import MeasurementDate
+from fairdm.core.vocabularies import DATE_TYPES
+
+MeasurementDate.objects.create(related=measurement, type_id=f"{DATE_TYPES}/setup", value="2025-06")
+measurement.dates.get().value  # a partial date, June 2025
+```
+
 ## Methods
 
 | Name | Returns |
@@ -77,6 +118,12 @@ The roles a person or organization can hold on a measurement, by identifier, are
 | `get_absolute_url()` | The address of the measurement's overview page. |
 
 `clean()` refuses to move a measurement to a dataset when that would leave nobody able to manage it.
+
+```python
+measurement.print_value()  # "48.25 ± 0.50 μm"
+located = measurement.effective_location_for(request.user)
+located.source if located else None  # "sample" when it has no location of its own
+```
 
 ### EffectiveLocation
 
@@ -108,6 +155,14 @@ The roles a person or organization can hold on a measurement, by identifier, are
 | `accessible_to(user, level)` | The measurements the user may act on at a level. |
 | `instance_of(*types)` and `not_instance_of(*types)` | Measurements that are, or are not, of the given types. These come from [django-polymorphic](https://django-polymorphic.readthedocs.io/). |
 
+```python
+from django.contrib.gis.geos import Point
+
+site = Point(8.4037, 49.0069, srid=4326)
+GrainSizeMeasurement.objects.within_distance(site, 5_000, user=request.user)
+GrainSizeMeasurement.objects.with_related().published()
+```
+
 A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Meta
@@ -132,6 +187,13 @@ A measurement follows its own dataset for access, not its sample's. The visibili
 | `description` | `Observation or calculation recorded from a sample` |
 
 For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. See [Model configuration](model-configuration.md).
+
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:caption: sediments/config.py
+:pyobject: GrainSizeMeasurementConfig
+:end-before: form_fields
+```
 
 ## Admin, form and filter bases
 

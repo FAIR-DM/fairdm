@@ -1,0 +1,26 @@
+{% extends "mvp_accounts/entrance/layout.html" %}
+{% load static %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/fairdm-tailwind.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/daisy-cotton-ext.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/fairdm-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/fairdm.css' %}" />
+{% endblock styles %}
+
+{% block layout %}
+  {% firstof identity.dataset.description config.portal_description as portal_description %}
+  <c-sign-in.split reverse surface="dce:bg-base-200 dce:text-base-content">
+    <c-slot name="background">
+      <c-background.aurora />
+      <c-background.grid />
+    </c-slot>
+    <c-slot name="aside">
+      <c-entrance.aside :name="page_config.brand.text"
+                        :description="portal_description"
+                        :authority="identity.authority.name"
+                        :authority_url="identity.authority.url" />
+    </c-slot>
+    {{ block.super }}
+  </c-sign-in.split>
+{% endblock layout %}

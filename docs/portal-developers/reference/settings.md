@@ -31,6 +31,11 @@ The groups are:
 
 ## Site and environment
 
+```text
+DJANGO_ENV=production
+DJANGO_ADMIN_URL=staff/
+```
+
 ### `ADMIN_URL`
 
 - **Type**: `str`
@@ -117,6 +122,15 @@ The groups are:
 
 ## Apps, middleware and templates
 
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: fairdm.setup(
+:end-at: fairdm.setup(
+```
+
+`apps` puts the portal's apps in `INSTALLED_APPS`, ahead of FairDM's own.
+
 ### `CRISPY_ALLOWED_TEMPLATE_PACKS`
 
 - **Type**: `list[str]`
@@ -161,6 +175,13 @@ The groups are:
 
 ## Page shell and branding
 
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: MVP_CONFIG
+:end-before: LOGGING
+```
+
 ### `EASY_ICONS`
 
 - **Type**: `dict`
@@ -198,6 +219,13 @@ The groups are:
 
 ## Home page
 
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: PORTAL_DESCRIPTION
+:end-before: MVP_CONFIG
+```
+
 ### `HOME_PAGE_CONFIG`
 
 - **Type**: `dict`
@@ -223,6 +251,12 @@ The groups are:
 - **Accepts**: Plain text.
 
 ## Language and time
+
+```{literalinclude} ../example/config/production.py
+:language: python
+:caption: config/production.py
+:start-at: LANGUAGES
+```
 
 ### `FIXTURE_DIRS`
 
@@ -295,6 +329,11 @@ The groups are:
 - **Accepts**: `True`. FairDM's models assume it.
 
 ## Security and hosts
+
+```text
+DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_ALLOWED_HOSTS=www.cores.example.org
+```
 
 ### `ALLOWED_HOSTS`
 
@@ -431,6 +470,10 @@ The groups are:
 
 ## Database
 
+```text
+DATABASE_URL=postgis://portal:secret@db:5432/sediments
+```
+
 ### `BACKUP_PUBLIC_KEY`
 
 - **Type**: `str`
@@ -487,9 +530,11 @@ The groups are:
 - **What it does**: The file name of a media backup.
 - **Accepts**: A template with the placeholders django-dbbackup defines.
 
-```{note}
+:::{admonition} The old backup storage settings are refused
+:class: note
+
 django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM no longer sets them. A portal that sets either moves its choice to `STORAGES["dbbackup"]`, described under [`STORAGES`](#storages).
-```
+:::
 
 ### `DEFAULT_AUTO_FIELD`
 
@@ -514,6 +559,10 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 ## Cache
 
+```text
+REDIS_URL=redis://redis:6379/0
+```
+
 ### `CACHES`
 
 - **Type**: `dict`
@@ -536,6 +585,13 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 - **Accepts**: A whole number.
 
 ## Static and media files
+
+```text
+S3_BUCKET_NAME=sediment-portal
+S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...
+S3_ENDPOINT_URL=https://s3.example.org
+```
 
 ### `AWS_ACCESS_KEY_ID`
 
@@ -680,6 +736,12 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 ## Background tasks
 
 The Celery settings use the `CELERY_` prefix, which FairDM's Celery application reads through `app.config_from_object("django.conf:settings", namespace="CELERY")`.
+
+```text
+REDIS_URL=redis://redis:6379/0
+```
+
+The broker, and so the result backend, follow `REDIS_URL`.
 
 ### `CELERY_ACCEPT_CONTENT`
 
@@ -848,6 +910,13 @@ These settings configure the Django Control Room dashboard in the administration
 
 ## Email
 
+```text
+EMAIL_HOST=smtp.example.org
+EMAIL_HOST_USER=portal
+EMAIL_HOST_PASSWORD=...
+DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
+```
+
 ### `DEFAULT_FROM_EMAIL`
 
 - **Type**: `str`
@@ -919,6 +988,10 @@ These settings configure the Django Control Room dashboard in the administration
 - **Accepts**: An address, or a name and address in the form `"Name <address>"`.
 
 ## Authentication and sign-in
+
+```python
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
+```
 
 ### `ACCOUNT_ADAPTER`
 
@@ -1111,6 +1184,10 @@ These settings configure the Django Control Room dashboard in the administration
 
 ## Profiles and claiming
 
+```python
+CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
+```
+
 ### `CLAIM_TOKEN_MAX_AGE`
 
 - **Type**: `int`
@@ -1219,6 +1296,10 @@ These settings configure the Django Control Room dashboard in the administration
 - **Accepts**: A list of django-import-export format classes.
 
 ## REST API
+
+```python
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
+```
 
 ### `CORS_ALLOW_ALL_ORIGINS`
 
@@ -1335,6 +1416,10 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../../framework/reference/people-and-accounts/legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
 
+```python
+MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [*MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS, "/status/"]
+```
+
 ### `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL`
 
 - **Type**: `int` or `float`
@@ -1371,6 +1456,13 @@ django-mvp-compliance reads these settings. FairDM sets one of them. [Legal docu
 - **Accepts**: `True` or `False`.
 
 ## Logging and monitoring
+
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: LOGGING
+:end-at: LOGGING
+```
 
 ### `LOGGING`
 
@@ -1486,6 +1578,13 @@ These settings configure packages that FairDM installs. A portal rarely changes 
 `fairdm.setup()` reads these variables through django-environ. A variable can be set in the process environment, in `stack.env`, in `stack.<environment>.env` or in the file named by `env_file`, in the order [Configuration](configuration.md#environment-files) gives. The [container images](container-images.md) set or read a few more variables of their own.
 
 Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are described above, because the variable and the setting share a name. The email variables `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_HOST_PASSWORD`, `EMAIL_HOST_USER`, `EMAIL_PORT` and `EMAIL_USE_TLS` are described under the [Email](#email) setting of the same name. `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` are described under [Database](#database) in the same way, and `NUM_PROXIES` under the [`REST_FRAMEWORK` key](#num_proxies) of the same name.
+
+```text
+DJANGO_SECRET_KEY=...
+DATABASE_URL=postgis://portal:secret@db:5432/sediments
+REDIS_URL=redis://redis:6379/0
+BACKUP_KEEP=8
+```
 
 ### `BACKUP_DIR`
 
