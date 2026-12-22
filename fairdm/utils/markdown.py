@@ -9,8 +9,10 @@ def markdownify(content):
     """Render markdown to HTML that is safe to insert into a page.
 
     Markdown authored by users may contain raw HTML, so the rendered output is sanitised before
-    it is returned: scripts, event-handler attributes and dangerous URL schemes are stripped, and
-    links gain ``rel="noopener noreferrer"``. The extensions applied come from
+    it is returned. Only the tags in ``settings.ALLOWED_HTML_TAGS``, the attributes in
+    ``settings.ALLOWED_HTML_ATTRIBUTES`` and the URL schemes in
+    ``settings.ALLOWED_URL_SCHEMES`` are kept, and links gain
+    ``rel="noopener noreferrer"``. The extensions applied come from
     ``settings.FAIRDM_MARKDOWN_EXTENSIONS``.
 
     Both the ``safe_markdown`` template filter and the editor's live preview render through this
@@ -29,4 +31,11 @@ def markdownify(content):
     html = markdown.markdown(
         content or "", extensions=settings.FAIRDM_MARKDOWN_EXTENSIONS
     )
-    return nh3.clean(html)
+    return nh3.clean(
+        html,
+        tags=set(settings.ALLOWED_HTML_TAGS),
+        attributes={
+            tag: set(names) for tag, names in settings.ALLOWED_HTML_ATTRIBUTES.items()
+        },
+        url_schemes=set(settings.ALLOWED_URL_SCHEMES),
+    )

@@ -32,6 +32,7 @@ env = Env(
     DJANGO_ROOT_URLCONF=(str, "config.urls"),
     DJANGO_SECURE=(bool, True),
     DJANGO_SECURE_HSTS_SECONDS=(int, 60),
+    DJANGO_SECURE_HSTS_PRELOAD=(bool, False),
     DATABASE_URL=(str, ""),
     POSTGRES_DB=(str, ""),
     POSTGRES_PASSWORD=(str, ""),

@@ -20,7 +20,7 @@
             {% if group_name %}<optgroup label="{{ group_name }}">{% endif %}
               {% for option in group_choices %}
                 <option value="{{ option.value|stringformat:'s' }}"
-                        {% include "django/forms/widgets/attrs.html" %}>{{ option.label|unit|safe }}</option>
+                        {% include "django/forms/widgets/attrs.html" %}>{{ option.label|unit }}</option>
               {% endfor %}
               {% if group_name %}</optgroup>{% endif %}
           {% endfor %}

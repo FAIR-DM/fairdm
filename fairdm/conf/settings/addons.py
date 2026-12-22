@@ -256,19 +256,31 @@ FAIRDM_MARKDOWN_EXTENSIONS = [
     "pymdownx.tilde",
 ]
 
+# No ``http``: a plain-http link sends a visitor off HTTPS.
 ALLOWED_URL_SCHEMES = [
     "https",
+    "mailto",
 ]
 
+# No ``img``: an image from another server tells that server who opened the page.
 ALLOWED_HTML_TAGS = [
+    "a",
     "abbr",
     "b",
     "blockquote",
     "br",
+    "code",
     "dd",
+    "del",
     "dl",
     "dt",
     "em",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
     "hr",
     "i",
     "li",
@@ -291,7 +303,10 @@ ALLOWED_HTML_TAGS = [
     "ul",
 ]
 
-ALLOWED_HTML_ATTRIBUTES = []
+ALLOWED_HTML_ATTRIBUTES = {
+    "a": ["href", "title"],
+    "abbr": ["title"],
+}
 
 META_SITE_PROTOCOL = "https"
 """"""
