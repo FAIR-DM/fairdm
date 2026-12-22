@@ -11,11 +11,11 @@ A sample type subclasses `Sample` and adds the fields your samples carry:
 ```{literalinclude} ../example/sediments/models.py
 :language: python
 :caption: sediments/models.py
-:start-at: from django
+:start-at: from controlled_vocabularies
 :end-before: class GrainSizeMeasurement
 ```
 
-Import fields from `fairdm.db.models` instead of `django.db.models`. It holds every field Django has, and adds [fields for quantities with units and for dates known only in part](../reference/model-fields.md). `depth` is stored in metres and comes back as a quantity, so the portal always shows it with its unit. `collected_on` takes a year, a year and month, or a full date, so a sample collected some time in 1987 is recorded as exactly that.
+Import fields from `fairdm.db.models` instead of `django.db.models`. It holds every field Django has, and adds [fields for quantities with units and for dates known only in part](../reference/model-fields.md). `depth` is stored in metres and comes back as a quantity, so the portal always shows it with its unit. `collected_on` takes a year, a year and month, or a full date, so a sample collected some time in 1987 is recorded as exactly that. `texture` takes one term from a published list, which the [fields guide](fields.md#terms-from-a-vocabulary) sets up.
 
 A sample type is an ordinary Django model, so it gets a migration like any other:
 

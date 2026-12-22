@@ -13,6 +13,7 @@ class SedimentSampleConfig(BaseSampleConfiguration):
         "core_number",
         "depth",
         "collected_on",
+        "texture",
     ]
 
 

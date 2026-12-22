@@ -1,8 +1,11 @@
+from controlled_vocabularies.fields import ConceptField
 from django.core.validators import MinValueValidator
 
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.db import models
+
+SEDIMENT_TEXTURE = "https://vocab.example.org/sediment-texture"
 
 
 class SedimentSample(Sample):
@@ -23,6 +26,13 @@ class SedimentSample(Sample):
         null=True,
         blank=True,
         help_text="A year, a year and month, or a full date.",
+    )
+    texture = ConceptField(
+        vocabulary=SEDIMENT_TEXTURE,
+        null=True,
+        blank=True,
+        related_name="+",
+        help_text="The dominant texture class.",
     )
 
     class Meta:

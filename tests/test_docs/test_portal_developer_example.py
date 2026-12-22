@@ -24,12 +24,16 @@ from django.template.loader import get_template
 
 from fairdm.registry import registry
 from fairdm.templatetags.fairdm import ureg
-from sediments.models import GrainSizeMeasurement
+from sediments.models import SEDIMENT_TEXTURE, GrainSizeMeasurement, SedimentSample
 
 assert registry.is_registered("sediments.sedimentsample")
 assert registry.is_registered("sediments.grainsizemeasurement")
 call_command("check", "sediments")
 get_template("sediments/sedimentsample_overview.html")
+
+texture = SedimentSample._meta.get_field("texture")
+assert texture.vocabulary_uris() == (SEDIMENT_TEXTURE,)
+assert hasattr(SedimentSample, "get_texture_label")
 
 measurement = GrainSizeMeasurement(
     name="Run 1",
@@ -58,3 +62,44 @@ def test_the_example_app_loads_registers_and_reports_its_value():
     assert result.returncode == 0, result.stderr
     # The value the guide quotes, and the name standing in for an empty value.
     assert result.stdout.splitlines()[-2:] == ["48.25 ± 0.50 μm", "Run 2"]
+
+
+EXAMPLE = REPO_ROOT / "docs" / "portal-developers" / "example"
+
+
+def test_the_example_vocabulary_holds_the_term_the_fields_guide_reads():
+    import rdflib
+    from rdflib.namespace import SKOS
+
+    graph = rdflib.Graph().parse(EXAMPLE / "vocabularies" / "sediment-texture.ttl")
+    scheme = rdflib.URIRef("https://vocab.example.org/sediment-texture")
+    clay = rdflib.URIRef("https://vocab.example.org/sediment-texture/clay")
+
+    assert (clay, SKOS.inScheme, scheme) in graph
+    assert str(graph.value(clay, SKOS.prefLabel)) == "Clay"
+
+
+SETTINGS_CHECKS = """
+import runpy
+
+settings = runpy.run_path("docs/portal-developers/example/portal/settings.py")
+assert "sediments" in settings["INSTALLED_APPS"]
+source = settings["CONTROLLED_VOCABULARIES"]["sediment-texture"]["source"]
+assert source.is_file(), source
+print("ok")
+"""
+
+
+@pytest.mark.slow
+def test_the_example_settings_install_the_app_and_find_the_vocabulary():
+    result = subprocess.run(  # noqa: S603 - runs this module's own constant script
+        [sys.executable, "-c", SETTINGS_CHECKS],
+        cwd=REPO_ROOT,
+        env={**os.environ, "DJANGO_ENV": "development"},
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[-1] == "ok"

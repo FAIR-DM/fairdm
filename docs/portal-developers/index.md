@@ -16,14 +16,13 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 
 - [Sample types](guides/sample-types.md)
 - [Measurement types](guides/measurement-types.md)
+- [Fields](guides/fields.md)
 
 ## How to
 
 **Your data model**
 
 - [Register a sample or measurement type](how-to/your-data-model/register-a-sample-or-measurement-type.md)
-- [Use a controlled vocabulary in a model](how-to/your-data-model/use-a-controlled-vocabulary-in-a-model.md)
-- [Give a sample or measurement a location](how-to/your-data-model/give-a-registered-type-a-location.md)
 - [Search a registered type by more than its name](how-to/your-data-model/search-a-registered-type-by-more-than-its-name.md)
 
 **Forms, filters and the API**
@@ -85,6 +84,7 @@ tutorial/index
 
 guides/sample-types
 guides/measurement-types
+guides/fields
 ```
 
 ```{toctree}
