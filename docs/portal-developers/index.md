@@ -23,6 +23,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [The home page and the portal's look](guides/home-page-and-look.md)
 - [Settings](guides/settings.md)
 - [Deployment](guides/deployment.md)
+- [Developing and testing](guides/developing-and-testing.md)
 
 ## How to
 
@@ -39,13 +40,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Move a portal's files and backups to S3](how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md)
 - [Count API callers behind a proxy](how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md)
 
-**Development and testing**
 
-- [Develop a portal on the development image](how-to/development-and-testing/develop-a-portal-on-the-development-image.md)
-- [Sign in as each portal role while developing](how-to/development-and-testing/sign-in-as-each-portal-role-while-developing.md)
-- [Load development data for the overview pages](how-to/development-and-testing/load-development-data-for-the-overview-pages.md)
-- [Add a factory for a portal model](how-to/development-and-testing/add-a-factory-for-a-portal-model.md)
-- [Test a portal with FairDM factories](how-to/development-and-testing/test-a-portal-with-fairdm-factories.md)
 
 ## Reference
 
@@ -75,6 +70,7 @@ guides/the-api
 guides/home-page-and-look
 guides/settings
 guides/deployment
+guides/developing-and-testing
 ```
 
 ```{toctree}
@@ -82,7 +78,6 @@ guides/deployment
 :caption: How to
 
 how-to/settings-and-deployment/index
-how-to/development-and-testing/index
 ```
 
 ```{toctree}

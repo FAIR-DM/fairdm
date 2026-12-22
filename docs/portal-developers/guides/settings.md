@@ -27,6 +27,7 @@ Assign a setting after the call. The sediment portal declares its vocabulary, de
 :language: python
 :caption: config/settings.py
 :start-at: CONTROLLED_VOCABULARIES
+:end-before: FAIRDM_FACTORIES
 ```
 
 For a list or a dictionary, change it in place so that the entries FairDM put there stay. `MVP_CONFIG["theme"] = ...` replaces one key and keeps the rest of `MVP_CONFIG`, which holds the site's name and the header's layout, and `LOGGING["loggers"]["sediments"]` adds a logger beside FairDM's. A whole new `MVP_CONFIG` or `LOGGING` would lose FairDM's entries. A list grows the same way, as in `AUTH_PASSWORD_VALIDATORS = AUTH_PASSWORD_VALIDATORS + [...]`.

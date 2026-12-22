@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sediments
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: valkey/valkey:8
+
+  django: &django
+    image: ghcr.io/fair-dm/fairdm:1.0.0-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: sediments
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - .:/app
+      - venv:/opt/venv
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: sh -c "uv sync --locked && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      timeout: 10s
+      retries: 240
+
+  celeryworker:
+    <<: *django
+    ports: []
+    healthcheck:
+      disable: true
+    depends_on:
+      django:
+        condition: service_healthy
+    command: sh -c "uv sync --locked && celery --app config worker --loglevel INFO"
+
+volumes:
+  postgres: {}
+  venv: {}

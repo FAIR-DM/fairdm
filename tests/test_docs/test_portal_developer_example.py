@@ -193,3 +193,44 @@ def test_the_example_compose_file_runs_web_worker_and_one_scheduler_from_one_ima
     assert [name for name, s in services.items() if "beat" in s.get("command", "")] == [
         "beat"
     ]
+
+
+def test_the_example_development_stack_runs_the_image_and_database_fairdm_names():
+    import tomllib
+
+    import yaml
+
+    platform = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    platform = platform["tool"]["fairdm"]["platform"]
+    compose = yaml.safe_load((EXAMPLE / "compose.dev.yaml").read_text(encoding="utf-8"))
+    services = compose["services"]
+
+    assert (
+        services["django"]["image"] == f"ghcr.io/fair-dm/fairdm:{platform['image']}-dev"
+    )
+    assert services["postgres"]["image"] == f"postgis/postgis:{platform['postgis']}"
+
+
+@pytest.mark.slow
+def test_the_example_portals_own_tests_pass():
+    result = subprocess.run(  # noqa: S603 - runs pytest on the example's own tests
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            str(EXAMPLE / "tests"),
+            "--ds=tests.test_docs.example_settings",
+            "--create-db",
+            "-n",
+            "0",
+            "-p",
+            "no:cacheprovider",
+            "-q",
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+
+    assert result.returncode == 0, result.stdout[-3000:]

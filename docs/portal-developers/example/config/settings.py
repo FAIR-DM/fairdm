@@ -28,3 +28,8 @@ MVP_CONFIG["theme"] = {
 }
 
 LOGGING["loggers"]["sediments"] = {"handlers": ["console"], "level": "INFO"}
+
+FAIRDM_FACTORIES = {
+    "sediments.SedimentSample": "sediments.factories.SedimentSampleFactory",
+    "sediments.GrainSizeMeasurement": "sediments.factories.GrainSizeMeasurementFactory",
+}

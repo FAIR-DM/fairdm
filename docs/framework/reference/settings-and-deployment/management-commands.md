@@ -55,7 +55,7 @@ Takes no arguments. Creates five accounts: one for each of the four portal roles
 - Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.
 - An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.
 
-The accounts, their roles and their password are in [Development accounts](../development-and-testing/development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. See [Configuration checks](../../../administrators/reference/configuration-checks.md). [How to sign in as each portal role while developing](../../../portal-developers/how-to/development-and-testing/sign-in-as-each-portal-role-while-developing.md) uses them.
+The accounts, their roles and their password are in [Development accounts](../development-and-testing/development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. See [Configuration checks](../../../administrators/reference/configuration-checks.md). [Signing in as each role](../../../portal-developers/guides/developing-and-testing.md#signing-in-as-each-role) uses them.
 
 ### generate_fake_data
 
@@ -78,7 +78,7 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 | `--organizations` | integer | 5 | The number of organizations created |
 | `--clear` | flag | off | Deletes existing records first |
 
-- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [How to add a factory for a portal model](../../../portal-developers/how-to/development-and-testing/add-a-factory-for-a-portal-model.md) writes one. `FAIRDM_FACTORIES` is described in [Settings](settings.md).
+- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../../../portal-developers/guides/developing-and-testing.md#a-factory-for-each-type) writes one. `FAIRDM_FACTORIES` is described in [Settings](settings.md).
 - When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base `Sample` or `Measurement`, which cannot be created.
 - A measurement is made on one of the samples created for its dataset.
 - Each project is owned by one of its credited organizations when it has one.

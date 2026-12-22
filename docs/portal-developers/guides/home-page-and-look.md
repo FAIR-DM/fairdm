@@ -65,6 +65,7 @@ Pages are styled with [daisyUI](https://daisyui.com/) themes. A portal starts on
 :language: python
 :caption: config/settings.py
 :start-at: MVP_CONFIG
+:end-before: LOGGING
 ```
 
 `default` is the theme for a visitor who has expressed no preference, and `dark` the one for a visitor who prefers dark pages. The button in the header steps through the two and automatic, which follows the visitor's device, and a visitor's choice is remembered in their browser. Any of daisyUI's themes can be named, such as `corporate`, `nord`, `emerald` or `dracula`, and so can a theme your own stylesheet defines. A name that matches no theme falls back to the default without an error, so check the pages after a change.

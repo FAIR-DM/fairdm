@@ -1,6 +1,6 @@
 # Test factories
 
-FairDM ships [factory_boy](https://factoryboy.readthedocs.io/) factories for its models, so a portal's tests do not have to build projects, datasets, people and credits by hand. This page lists each factory, what it fills in for you, and the arguments it takes. It does not show how to use them in a test, which [How to test a portal with FairDM factories](../../../portal-developers/how-to/development-and-testing/test-a-portal-with-fairdm-factories.md) does, and it does not explain why metadata is opt-in, which [Why factories create metadata only when asked](../../explanation/why-factories-create-metadata-only-when-asked.md) does.
+FairDM ships [factory_boy](https://factoryboy.readthedocs.io/) factories for its models, so a portal's tests do not have to build projects, datasets, people and credits by hand. This page lists each factory, what it fills in for you, and the arguments it takes. It does not show how to use them in a test, which [Developing and testing](../../../portal-developers/guides/developing-and-testing.md#tests) does, and it does not explain why metadata is opt-in, which [Metadata when asked](../../../portal-developers/guides/developing-and-testing.md#metadata-when-asked) does.
 
 Import every factory from `fairdm.factories`:
 
@@ -57,7 +57,7 @@ A type's address is its vocabulary's address, a slash and the identifier, as in 
 | `SampleFactory` | `Sample` | `name`, `local_id` (`SAMPLE-` and four digits), `status` (`unknown`), `dataset` (a new dataset), `location` (`None`) |
 | `MeasurementFactory` | `Measurement` | `name`, `dataset` (a new dataset) |
 
-`SampleFactory` and `MeasurementFactory` are abstract. `Sample` and `Measurement` cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. See [How to add a factory for a portal model](../../../portal-developers/how-to/development-and-testing/add-a-factory-for-a-portal-model.md).
+`SampleFactory` and `MeasurementFactory` are abstract. `Sample` and `Measurement` cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. See [A factory for each type](../../../portal-developers/guides/developing-and-testing.md#a-factory-for-each-type).
 
 `MeasurementFactory` gives `sample` no default. Pass a concrete sample, or declare a `sample` in your subclass.
 
