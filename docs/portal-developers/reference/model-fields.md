@@ -1,6 +1,6 @@
 # Model fields
 
-FairDM and the vocabulary package it installs add fields to Django's own for quantities with units, dates known only in part and terms from a controlled vocabulary. A sample or measurement type declares them like any other model field.
+FairDM and the vocabulary package it installs add fields to Django's own for quantities with units, dates known only in part and terms from a controlled vocabulary. A sample or measurement type declares them like any other model field, and the portal's forms, tables, filters and API know how to handle each one.
 
 ## Import
 
@@ -29,7 +29,26 @@ All five fields share these rules:
 - A value read from the database is a quantity in the base units. A value you have only assigned to an unsaved instance stays as you assigned it until the record is read back.
 - Validators run against the number, not the quantity. `MinValueValidator(0)` works.
 - The form field is a number box with a unit list beside it. A value entered in any listed unit is converted to the base units.
-- The REST API returns a quantity as `{"value": …, "unit": …}` in the base units and accepts it in any listed unit. See [Quantities](../rest-api.md#quantities).
+- The REST API returns a quantity as `{"value": …, "unit": …}` in the base units and accepts it in any listed unit, as [its quantities section](../../framework/reference/rest-api.md#quantities) describes.
+
+```python
+from quantityfield.units import ureg
+
+from fairdm.db import models
+
+depth = models.QuantityField("meter", unit_choices=["centimeter", "foot"])
+
+sample.depth = 120 * ureg.centimeter
+sample.save()
+sample.refresh_from_db()
+sample.depth  # 1.2 meter
+```
+
+:::{admonition} A value is converted when it is saved
+:class: note
+
+A quantity you assign stays in the units you gave it until the record is saved and read back. Compare quantities rather than their numbers if a value might not have been saved yet.
+:::
 
 ### QuantityField
 
@@ -53,6 +72,12 @@ All five fields share these rules:
 | Form field | `fairdm.forms.fields.DecimalQuantityFormField` |
 | Accepts | A pint quantity, or a number. `max_digits` and `decimal_places` must be integers, with `max_digits` at least 1 and `decimal_places` between 0 and `max_digits`. Otherwise the field raises `ValueError`. |
 
+```python
+value = models.DecimalQuantityField("micrometer", max_digits=10, decimal_places=2)
+```
+
+Use it where the number of decimals matters, such as a result reported to a fixed precision.
+
 ### IntegerQuantityField
 
 | | |
@@ -63,6 +88,10 @@ All five fields share these rules:
 | Stores | An integer, as an `IntegerField`. |
 | Form field | `fairdm.forms.fields.IntegerQuantityFormField` |
 | Accepts | A pint quantity, or a whole number. |
+
+```python
+storage_time = models.IntegerQuantityField("day")
+```
 
 ### BigIntegerQuantityField
 
@@ -75,6 +104,12 @@ All five fields share these rules:
 | Form field | `fairdm.forms.fields.IntegerQuantityFormField` |
 | Accepts | A pint quantity, or a whole number. |
 
+```python
+age = models.BigIntegerQuantityField("year")
+```
+
+Use it for whole numbers too large for `IntegerQuantityField`, which stops at 2,147,483,647.
+
 ### PositiveIntegerQuantityField
 
 | | |
@@ -85,6 +120,10 @@ All five fields share these rules:
 | Stores | A non-negative integer, as a `PositiveIntegerField`. |
 | Form field | `fairdm.forms.fields.IntegerQuantityFormField` |
 | Accepts | A pint quantity, or a whole number of zero or more. |
+
+```python
+grains_counted = models.PositiveIntegerQuantityField("dimensionless")
+```
 
 ## PartialDateField
 
@@ -97,6 +136,14 @@ All five fields share these rules:
 | Python value | A [`partial_dates.PartialDate`](https://django-partial-dates.fairdm.org/developer/values.html) with `year`, `month`, `day`, `precision`, `start` and `end`. A part nobody recorded is `None`. |
 | Form field | `fairdm.forms.fields.PartialDateField`, a text box with the mask `yyyy-mm-dd`. Hyphens at either end of the entry are removed. |
 | Accepts | `None`, a `PartialDate`, or a string in one of the forms `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Any other value, a `datetime.date` included, raises a `ValidationError`, and in a query a `ValueError`. |
+
+```python
+collected_on = models.PartialDateField(null=True, blank=True)
+
+sample.collected_on = "1987"       # a year
+sample.collected_on = "1987-06"    # a year and month
+sample.collected_on = "1987-06-14" # a full date
+```
 
 A year-only value is stored as the year alone and a year-and-month value as the year and the month, so nothing is stored that was not entered. You can filter with the same strings, such as `dates__value__gte="2020"`. [The querying guide](https://django-partial-dates.fairdm.org/developer/querying.html) says which dates each filter includes.
 
@@ -112,9 +159,22 @@ A year-only value is stored as the year alone and a year-and-month value as the 
 | Form field | A search box over the concepts the field admits. FairDM's own forms draw the description, date and identifier types and the sample status as a drop-down instead, through `fairdm.core.forms.ConceptSelectField`. |
 | Accepts | A `Record`, or an address assigned to `<field name>_id`. `full_clean()` refuses a concept the field does not admit. |
 
+```python
+from controlled_vocabularies.fields import ConceptField
+
+lithology = ConceptField(
+    vocabulary="http://resource.geosciml.org/classifier/cgi/lithology",
+    null=True,
+    blank=True,
+)
+
+sample.lithology.display_label()  # "Mudstone", in the reader's language
+sample.get_lithology_uri()        # the concept's address
+```
+
 `vocabulary` is the address of a concept scheme, several addresses, or a `Vocabulary(uri)` from the same module. A slug raises `TypeError` when the field is declared. `collection` is the address of one of the vocabulary's collections and limits the field to its members, and `branch` is the address of a concept and limits the field to it and every concept below it. Each needs exactly one vocabulary.
 
-The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `python manage.py sync_vocabularies` loads the vocabulary. The vocabularies FairDM uses are described in [Controlled vocabularies](../../../about/standards.md).
+The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `python manage.py sync_vocabularies` loads the vocabulary. The vocabularies FairDM uses are described in [Controlled vocabularies](../../about/standards.md).
 
 ## MultiConceptField
 
@@ -125,6 +185,18 @@ The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the mo
 | Stores | A set of concepts, in a table that links each row to each concept's address. A concept a row holds cannot be deleted. |
 | Python value | A related manager of `Record` rows. |
 | Accepts | `Record` rows, through `add()` and `set()`. A concept the field does not admit is refused with a `ValidationError` before anything is written. |
+
+```python
+from controlled_vocabularies.fields import MultiConceptField
+
+lithologies = MultiConceptField(
+    vocabulary="http://resource.geosciml.org/classifier/cgi/lithology",
+    blank=True,
+)
+
+sample.lithologies.add(mudstone, sandstone)
+sample.get_lithologies_labels()  # each concept's label, in the reader's language
+```
 
 The field adds `get_<field name>_labels()` and `get_<field name>_uris()` to the model. The `keywords` of every record and `Contribution.roles` are this field.
 

@@ -4,7 +4,7 @@ The registry generates a form and a filter set for each measurement type. You wr
 
 ## Before you start
 
-You need a registered measurement type. This guide uses `GrainSizeMeasurement` from [How to add a measurement type](../your-data-model/add-a-measurement-type.md).
+You need a registered measurement type. This guide uses `GrainSizeMeasurement` from [How to add a measurement type](../../guides/sample-and-measurement-types.md#a-measurement-type).
 
 ## Steps
 

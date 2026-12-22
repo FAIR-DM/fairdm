@@ -1,0 +1,18 @@
+{% extends "sample/sample_overview.html" %}
+{% load i18n %}
+
+{% block overview.badges %}
+  {{ block.super }}
+  <span class="badge badge-outline badge-sm">{% blocktranslate with number=sample.core_number %}Core {{ number }}{% endblocktranslate %}</span>
+{% endblock overview.badges %}
+
+{% block overview.properties %}
+  <c-card class="bg-base-100">
+    <c-card.header title="{% translate 'Core' %}" />
+    <c-card.body>
+      <c-mvp.data-field label="{% translate 'Core number' %}" value="{{ sample.core_number }}" />
+      <c-mvp.data-field label="{% translate 'Depth' %}" value="{{ sample.depth|default_if_none:'' }}" />
+      <c-mvp.data-field label="{% translate 'Collected' %}" value="{{ sample.collected_on|default_if_none:'' }}" />
+    </c-card.body>
+  </c-card>
+{% endblock overview.properties %}

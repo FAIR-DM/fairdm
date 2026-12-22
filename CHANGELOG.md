@@ -987,7 +987,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   number with a unit list, using django-pint's form fields, and an edit form shows the stored value
   in the field's base units with that unit selected. A value entered in another unit from
   `unit_choices` is stored converted to the base units. See
-  [Special fields](docs/framework/reference/data-model/model-fields.md).
+  [Special fields](docs/portal-developers/reference/model-fields.md).
 
 ## [v0.1.0] - 2026-10-16
 

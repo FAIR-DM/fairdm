@@ -139,6 +139,7 @@ dev = [
 ]
 docs = [
     "fairdm-docs",
+    "sphinx-reredirects>=1.1.0",
     "sphinxcontrib-mermaid>=2.1.1,<3.0",
 ]
 

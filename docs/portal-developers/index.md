@@ -2,23 +2,28 @@
 
 Build a research data portal for your community with some Python and no web development. You describe your samples and measurements, and FairDM builds the portal around them.
 
-This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. Start with the tutorial, which takes you from an empty folder to a running portal and shows what each part does. A portal you mean to run starts from the [portal template](how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md). The how-to guides then take you through one task each, from adding a type to putting the portal online. What a setting, field or command does is in the reference, in the [Framework](../framework/index.md) section, and the [About](../about/index.md) pages describe the data model every portal shares.
+This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. Every page builds the same example, a portal for sediment cores, so what you read in one place carries over to the next.
 
 ## Tutorial
 
+The tutorial takes you from an empty folder to a running portal, one numbered part at a time.
+
 - [Build your first portal](tutorial/index.md)
+
+## Guides
+
+Each guide covers one part of a portal from end to end: what it is, how to build it and what to watch for.
+
+- [Sample and measurement types](guides/sample-and-measurement-types.md)
 
 ## How to
 
 **Your data model**
 
-- [Add a sample type](how-to/your-data-model/add-a-sample-type.md)
-- [Add a measurement type](how-to/your-data-model/add-a-measurement-type.md)
 - [Register a sample or measurement type](how-to/your-data-model/register-a-sample-or-measurement-type.md)
 - [Use a controlled vocabulary in a model](how-to/your-data-model/use-a-controlled-vocabulary-in-a-model.md)
 - [Give a sample or measurement a location](how-to/your-data-model/give-a-registered-type-a-location.md)
 - [Search a registered type by more than its name](how-to/your-data-model/search-a-registered-type-by-more-than-its-name.md)
-- [Give a sample or measurement type its own overview page](how-to/your-data-model/give-a-sample-or-measurement-type-its-own-overview-page.md)
 
 **Forms, filters and the API**
 
@@ -40,9 +45,6 @@ This section is for you if you are setting up a portal for one research communit
 
 **Settings and deployment**
 
-- [Create a portal from the portal template](how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md)
-- [Deploy a portal with the production stack](how-to/settings-and-deployment/deploy-a-portal-with-the-production-stack.md)
-- [Update a portal to a newer FairDM](how-to/settings-and-deployment/update-a-portal-to-a-newer-fairdm.md)
 - [Override a FairDM setting](how-to/settings-and-deployment/override-a-fairdm-setting.md)
 - [Add an environment override module](how-to/settings-and-deployment/add-an-environment-override-module.md)
 - [Deploy a portal in a container](how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
@@ -61,23 +63,26 @@ This section is for you if you are setting up a portal for one research communit
 - [Add a factory for a portal model](how-to/development-and-testing/add-a-factory-for-a-portal-model.md)
 - [Test a portal with FairDM factories](how-to/development-and-testing/test-a-portal-with-fairdm-factories.md)
 
-## Reference you'll use
+## Reference
 
-These pages are in the Framework section with the rest of FairDM's reference.
+The reference lists every option of what you write, with an example for each.
 
-- [Data model](../framework/reference/data-model/index.md), with the [sample](../framework/reference/data-model/sample.md) and [measurement](../framework/reference/data-model/measurement.md) models your types extend
-- [Model fields](../framework/reference/data-model/model-fields.md) and [location fields](../framework/reference/data-model/location.md)
-- [Model configuration](../framework/reference/registering-types/model-configuration.md), every option of a registration
-- [Settings](../framework/reference/settings-and-deployment/settings.md) and [`fairdm.setup()`](../framework/reference/settings-and-deployment/configuration.md)
-- [Management commands](../framework/reference/settings-and-deployment/management-commands.md)
-- [Container images](../framework/reference/settings-and-deployment/container-images.md)
-- [Test factories](../framework/reference/development-and-testing/factories.md) and [development accounts](../framework/reference/development-and-testing/development-accounts.md)
+- [Model fields](reference/model-fields.md)
+
+The rest of the reference you'll use is in the Framework section for now: the [sample](../framework/reference/data-model/sample.md) and [measurement](../framework/reference/data-model/measurement.md) models, [model configuration](../framework/reference/registering-types/model-configuration.md), [settings](../framework/reference/settings-and-deployment/settings.md) and [`fairdm.setup()`](../framework/reference/settings-and-deployment/configuration.md), [management commands](../framework/reference/settings-and-deployment/management-commands.md), [container images](../framework/reference/settings-and-deployment/container-images.md), [test factories](../framework/reference/development-and-testing/factories.md) and [development accounts](../framework/reference/development-and-testing/development-accounts.md).
 
 ```{toctree}
 :hidden:
 :caption: Tutorial
 
 tutorial/index
+```
+
+```{toctree}
+:hidden:
+:caption: Guides
+
+guides/sample-and-measurement-types
 ```
 
 ```{toctree}
@@ -89,4 +94,11 @@ how-to/forms-filters-and-the-api/index
 how-to/look-and-content/index
 how-to/settings-and-deployment/index
 how-to/development-and-testing/index
+```
+
+```{toctree}
+:hidden:
+:caption: Reference
+
+reference/model-fields
 ```

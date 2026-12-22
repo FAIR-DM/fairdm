@@ -4,7 +4,7 @@ Registering a type tells FairDM to build the type's form, table, filter set, ser
 
 ## Before you start
 
-You need a portal app listed in `fairdm.setup(apps=[...])`, with the type's model defined and migrated. See [How to add a sample type](add-a-sample-type.md) or [How to add a measurement type](add-a-measurement-type.md). This guide uses an app named `fieldwork` with these two models:
+You need a portal app listed in `fairdm.setup(apps=[...])`, with the type's model defined and migrated. See [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type) or [How to add a measurement type](../../guides/sample-and-measurement-types.md#a-measurement-type). This guide uses an app named `fieldwork` with these two models:
 
 ```python
 # fieldwork/models.py

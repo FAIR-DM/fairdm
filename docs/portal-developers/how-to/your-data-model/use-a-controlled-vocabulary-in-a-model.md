@@ -4,7 +4,7 @@ A controlled vocabulary limits a field to a published list of defined terms. You
 
 ## Before you start
 
-You need a registered sample or measurement type. This guide adds a field to `SedimentSample` from [How to add a sample type](add-a-sample-type.md).
+You need a registered sample or measurement type. This guide adds a field to `SedimentSample` from [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type).
 
 You need the vocabulary as a SKOS file, in Turtle, RDF/XML or JSON-LD, and the address of its concept scheme. Use a vocabulary someone already publishes where one exists. If you write one yourself, give it an address you control.
 
@@ -41,7 +41,7 @@ You need the vocabulary as a SKOS file, in Turtle, RDF/XML or JSON-LD, and the a
        )
    ```
 
-   Leave out `null=True` and `blank=True` to make the field required. To offer only some of the terms, pass the address of one of the vocabulary's collections as `collection`. The field is described on [Model fields](../../../framework/reference/data-model/model-fields.md#conceptfield).
+   Leave out `null=True` and `blank=True` to make the field required. To offer only some of the terms, pass the address of one of the vocabulary's collections as `collection`. The field is described on [Model fields](../../reference/model-fields.md#conceptfield).
 
 3. Create the migration, apply it and load the vocabulary.
 

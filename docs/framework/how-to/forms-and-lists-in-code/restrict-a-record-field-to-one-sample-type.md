@@ -4,7 +4,7 @@ This guide keeps a sample field to the samples of one registered type. You would
 
 ## Before you start
 
-You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../../portal-developers/how-to/your-data-model/add-a-sample-type.md).
+You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../../portal-developers/guides/sample-and-measurement-types.md#a-sample-type).
 
 ## Steps
 

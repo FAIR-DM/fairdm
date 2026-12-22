@@ -4,7 +4,7 @@ This guide gives a kind of file of your own a name, so that it has its own colum
 
 ## Before you start
 
-You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../../portal-developers/how-to/your-data-model/add-a-sample-type.md). FairDM already builds a definition for every registered type, named after the model in lower case, so you need this guide only for an extra one. The definition and the table schema are described in [Table schema](../../reference/import-and-export/table-schema.md).
+You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../../portal-developers/guides/sample-and-measurement-types.md#a-sample-type). FairDM already builds a definition for every registered type, named after the model in lower case, so you need this guide only for an extra one. The definition and the table schema are described in [Table schema](../../reference/import-and-export/table-schema.md).
 
 ## Steps
 

@@ -4,7 +4,7 @@ FairDM's `SampleFactory` and `MeasurementFactory` are abstract, because the base
 
 ## Before you start
 
-- The type exists and is registered. See [How to add a sample type](../your-data-model/add-a-sample-type.md) or [How to add a measurement type](../your-data-model/add-a-measurement-type.md).
+- The type exists and is registered. See [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type) or [How to add a measurement type](../../guides/sample-and-measurement-types.md#a-measurement-type).
 - The examples use a sample type `PlantSample` with the fields `species`, `collected_on` and `dry_weight_g`, and a measurement type `ChlorophyllMeasurement` with a `reading` field. Both are in an app called `plants`. Use your own names.
 
 ## Steps

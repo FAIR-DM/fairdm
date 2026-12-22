@@ -76,7 +76,6 @@ This section is for experienced Django developers who want to understand FairDM,
 - [Sample](reference/data-model/sample.md)
 - [Measurement](reference/data-model/measurement.md)
 - [Location](reference/data-model/location.md)
-- [Model fields](reference/data-model/model-fields.md)
 
 **Registering types**
 
@@ -169,8 +168,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 - [Configuration over code](explanation/configuration-over-code.md)
 - [What registering a type produces](explanation/what-registering-a-type-produces.md)
-- [Sample and measurement storage](explanation/sample-and-measurement-storage.md)
-- [How a measurement reports its value](explanation/how-a-measurement-reports-its-value.md)
 - [Location records](explanation/location-records.md)
 - [Portal settings](explanation/portal-settings.md)
 - [How the container images are versioned](explanation/how-the-container-images-are-versioned.md)
@@ -223,8 +220,6 @@ reference/python-api
 
 explanation/configuration-over-code
 explanation/what-registering-a-type-produces
-explanation/sample-and-measurement-storage
-explanation/how-a-measurement-reports-its-value
 explanation/location-records
 explanation/portal-settings
 explanation/how-the-container-images-are-versioned

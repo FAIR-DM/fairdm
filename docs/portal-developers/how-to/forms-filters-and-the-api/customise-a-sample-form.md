@@ -4,7 +4,7 @@ This guide writes a form of your own for a sample type, with extra validation, a
 
 ## Before you start
 
-You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal with two fields of its own. To add one, see [How to add a sample type](../your-data-model/add-a-sample-type.md).
+You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal with two fields of its own. To add one, see [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type).
 
 ```python
 from fairdm.core.sample.models import Sample

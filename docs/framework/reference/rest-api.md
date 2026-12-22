@@ -116,7 +116,7 @@ Which of a type's own fields the API returns is chosen in the type's registratio
 
 ### Quantities
 
-A field declared with one of the [quantity fields](data-model/model-fields.md#quantity-fields) is an object holding the value and its unit, so a reader needs nothing else to interpret it.
+A field declared with one of the [quantity fields](../../portal-developers/reference/model-fields.md#quantity-fields) is an object holding the value and its unit, so a reader needs nothing else to interpret it.
 
 ```json
 "depth": {"value": 35.14, "unit": "m"}

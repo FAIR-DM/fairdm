@@ -2202,6 +2202,7 @@ dev = [
 ]
 docs = [
     { name = "fairdm-docs" },
+    { name = "sphinx-reredirects" },
     { name = "sphinxcontrib-mermaid" },
 ]
 
@@ -2301,6 +2302,7 @@ dev = [
 ]
 docs = [
     { name = "fairdm-docs", git = "https://github.com/FAIR-DM/fairdm-docs" },
+    { name = "sphinx-reredirects", specifier = ">=1.1.0" },
     { name = "sphinxcontrib-mermaid", specifier = ">=2.1.1,<3.0" },
 ]
 
@@ -4679,6 +4681,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/45/0d/a94b374aef31918bf88af058c10ebf556a199818e30a8fa0df6f952eabc7/sphinx_exec_code-0.16.tar.gz", hash = "sha256:51458982dc7a152802dfac9786af656c7fe35206203452d9f6322cac45534b32", size = 16274, upload-time = "2025-04-01T07:49:32.622Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8c/5c/a9d7d2407124512be434044e4504b2e62a7a1a0e5863ca384b37241c0ddf/sphinx_exec_code-0.16-py3-none-any.whl", hash = "sha256:b5cd4f8d2d4b929d522e14ccf30ac569f8864a9c241e91cb93fc8324abdd9c52", size = 16936, upload-time = "2025-04-01T07:49:31.312Z" },
+]
+
+[[package]]
+name = "sphinx-reredirects"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "sphinx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1b/8d/0e39fe2740d7d71417edf9a6424aa80ca2c27c17fc21282cdc39f90d5a40/sphinx_reredirects-1.1.0.tar.gz", hash = "sha256:fb9b195335ab14b43f8273287d0c7eeb637ba6c56c66581c11b47202f6718b29", size = 614624, upload-time = "2025-12-22T08:28:02.792Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/81/b5dd07067f3daac6d23687ec737b2d593740671ebcd145830c8f92d381c5/sphinx_reredirects-1.1.0-py3-none-any.whl", hash = "sha256:4b5692273c72cd2d4d917f4c6f87d5919e4d6114a752d4be033f7f5f6310efd9", size = 6351, upload-time = "2025-12-22T08:27:59.724Z" },
 ]
 
 [[package]]

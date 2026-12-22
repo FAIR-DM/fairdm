@@ -1,6 +1,6 @@
 # Measurement
 
-`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../../explanation/sample-and-measurement-storage.md).
+`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../../../portal-developers/guides/sample-and-measurement-types.md#how-types-are-stored).
 
 ## Base model
 
@@ -36,7 +36,7 @@ The location fields are described on [Location fields](location.md). A measureme
 | `value` | The measurement type | The result. A quantity field, or a plain number. |
 | `uncertainty` | The measurement type | The uncertainty of `value`. Optional. |
 
-The rules are described in [How a measurement reports its value](../../explanation/how-a-measurement-reports-its-value.md).
+The rules are described in [How a measurement reports its value](../../../portal-developers/guides/sample-and-measurement-types.md#how-a-result-is-shown).
 
 ### Names a type cannot reuse
 
@@ -61,7 +61,7 @@ A field on a measurement type that has one of these names clashes with an inheri
 | Rows | Types | `value` |
 |---|---|---|
 | `MeasurementDescription` | `measurement-conditions`, `measurement-setup`, `measurement-tear-down`, `other` | Text of at most 20,000 characters. |
-| `MeasurementDate` | `setup`, `tear-down` | A partial date. See [Model fields](model-fields.md). |
+| `MeasurementDate` | `setup`, `tear-down` | A partial date. See [Model fields](../../../portal-developers/reference/model-fields.md). |
 | `MeasurementIdentifier` | `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 The roles a person or organization can hold on a measurement, by identifier, are `measurement-preparation`, `measurement-collection` and `support`.
