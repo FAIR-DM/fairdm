@@ -85,7 +85,7 @@ A FairDM portal starts as a folder with four short files, and Docker runs it wit
 
    The folder now holds `manage.py` and a `config` folder.
 
-2. Open `config/settings.py` and replace everything in it with these lines. One call to `fairdm.setup()` gives the portal [its whole configuration](../../framework/explanation/portal-settings.md).
+2. Open `config/settings.py` and replace everything in it with these lines. One call to `fairdm.setup()` gives the portal [its whole configuration](../guides/settings.md).
 
    ```python
    """Settings for yourportal."""

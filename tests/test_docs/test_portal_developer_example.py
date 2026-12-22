@@ -150,20 +150,27 @@ assert source.is_file(), source
 assert settings["MVP_CONFIG"]["theme"] == {"default": "corporate", "dark": "business"}
 assert settings["MVP_CONFIG"]["site_name"]
 assert settings["ROOT_URLCONF"] == "portal.urls"
+print(" ".join(code for code, _ in settings.get("LANGUAGES", [("all", "")])))
 print("ok")
 """
 
 
 @pytest.mark.slow
-def test_the_example_settings_install_the_app_and_find_the_vocabulary():
+@pytest.mark.parametrize("environment", ["development", "production"])
+def test_the_example_settings_install_the_app_and_apply_their_override_module(
+    environment,
+):
     result = subprocess.run(  # noqa: S603 - runs this module's own constant script
         [sys.executable, "-c", SETTINGS_CHECKS],
         cwd=REPO_ROOT,
-        env={**os.environ, "DJANGO_ENV": "development"},
+        env={**os.environ, "DJANGO_ENV": environment},
         capture_output=True,
         text=True,
         timeout=180,
     )
 
     assert result.returncode == 0, result.stderr
-    assert result.stdout.splitlines()[-1] == "ok"
+    *_, languages, done = result.stdout.splitlines()
+    assert done == "ok"
+    # Only production has an override module, and it narrows the languages.
+    assert (languages == "en de") is (environment == "production")

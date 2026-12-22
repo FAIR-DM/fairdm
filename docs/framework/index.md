@@ -166,7 +166,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 ## Explanation
 
-- [Portal settings](explanation/portal-settings.md)
 - [How the container images are versioned](explanation/how-the-container-images-are-versioned.md)
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
 - [How markdown is sanitised](explanation/how-markdown-is-sanitised.md)
@@ -213,7 +212,6 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
-explanation/portal-settings
 explanation/how-the-container-images-are-versioned
 explanation/how-fairdm-views-are-layered
 explanation/how-markdown-is-sanitised

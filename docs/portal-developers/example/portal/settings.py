@@ -28,3 +28,5 @@ MVP_CONFIG["theme"] = {
     "default": "corporate",
     "dark": "business",
 }
+
+LOGGING["loggers"]["sediments"] = {"handlers": ["console"], "level": "INFO"}

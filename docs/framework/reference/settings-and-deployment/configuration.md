@@ -1,6 +1,6 @@
 # Configuration
 
-This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Portal settings](../../explanation/portal-settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../../administrators/reference/configuration-checks.md).
+This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Settings](../../../portal-developers/guides/settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../../administrators/reference/configuration-checks.md).
 
 ## `fairdm.setup()`
 
@@ -29,7 +29,7 @@ fairdm.setup()
 | `base_dir` | `Path` | The directory above the one holding the calling settings module | The directory FairDM looks in for the environment files, `templates/`, `assets/`, `fixtures/` and `project/locale/`, and where it puts `static/` and `media/`. It becomes the `BASE_DIR` setting. | A `Path` to a directory |
 | `env_file` | `str` | `None` | An environment file read last, which overwrites variables already set. A path that does not exist is ignored. | A file path |
 
-`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, as [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md) shows.
+`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, as [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting) shows.
 
 `setup()` raises `ImproperlyConfigured` when an addon's setup module cannot be found or fails while `DJANGO_ENV` is anything but `development`. It raises `SystemCheckError` when `PARLER_LANGUAGES` names a language that `LANGUAGES` does not include.
 
@@ -62,7 +62,7 @@ FairDM ships one override module, for `development`. Every other name composes t
 
 A layer chosen by existence is skipped without error when its file is missing. If the settings module has no file on disk, FairDM skips layer 4 and logs a warning.
 
-If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [How to add an environment override module](../../../portal-developers/how-to/settings-and-deployment/add-an-environment-override-module.md) shows how to add one.
+If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [A setting for one environment](../../../portal-developers/guides/settings.md#a-setting-for-one-environment) shows how to add one.
 
 ### Baseline modules
 

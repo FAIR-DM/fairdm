@@ -48,7 +48,7 @@ A person edits their own profile, an organization's owner and administrators edi
    }
    ```
 
-   To set the setting without replacing FairDM's other values, see [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md).
+   To set the setting without replacing FairDM's other values, see [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting).
 
 4. Open a person's editing page. `Contributor.get_update_url()` gives its address. Sign in as the person to see their own page.
 

@@ -21,6 +21,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
 - [The API](guides/the-api.md)
 - [The home page and the portal's look](guides/home-page-and-look.md)
+- [Settings](guides/settings.md)
 
 ## How to
 
@@ -30,8 +31,6 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 
 **Settings and deployment**
 
-- [Override a FairDM setting](how-to/settings-and-deployment/override-a-fairdm-setting.md)
-- [Add an environment override module](how-to/settings-and-deployment/add-an-environment-override-module.md)
 - [Deploy a portal in a container](how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
 - [Add a start step to a container](how-to/settings-and-deployment/add-a-start-step-to-a-container.md)
 - [Run a background worker in a container](how-to/settings-and-deployment/run-a-background-worker-in-a-container.md)
@@ -74,6 +73,7 @@ guides/registering-a-type
 guides/forms-tables-filters-and-the-admin
 guides/the-api
 guides/home-page-and-look
+guides/settings
 ```
 
 ```{toctree}

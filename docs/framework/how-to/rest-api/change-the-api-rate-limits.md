@@ -39,4 +39,4 @@ Change entries of the dictionary rather than replacing it. If you replace the wh
 
 The limits count callers by network address, so they protect a portal only once the portal knows how many proxies stand in front of it. See [How to count API callers behind a proxy](../../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md). To change how many records a page holds, see `PAGE_SIZE` and `FAIRDM_API_MAX_PAGE_SIZE` in [Settings](../../reference/settings-and-deployment/settings.md). Why there are two limits for each caller is explained in [How callers are limited](../../../portal-developers/guides/the-api.md#how-callers-are-limited).
 
-The general rule for overriding a FairDM setting is in [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md).
+The general rule for overriding a FairDM setting is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting).

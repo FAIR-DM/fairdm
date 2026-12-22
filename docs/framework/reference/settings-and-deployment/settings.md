@@ -1,6 +1,6 @@
 # Settings
 
-This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
+This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
 
 Where a default differs between environments, the entry gives one default for production and one for development. Production is the baseline `fairdm.setup()` builds. Development is the baseline with FairDM's `development` override applied, which happens when `DJANGO_ENV` is `development`.
 
@@ -243,7 +243,7 @@ The groups are:
 - **Type**: `list[tuple[str, str]]`
 - **Default**: Not set by FairDM, so Django's default list applies
 - **What it does**: The languages the portal offers. FairDM reads it to check that [`PARLER_LANGUAGES`](#parler_languages) names only languages in this list. A mismatch stops the portal with `fairdm.E400`.
-- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. See [How to add an environment override module](../../../portal-developers/how-to/settings-and-deployment/add-an-environment-override-module.md) for an example.
+- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. See [A setting for one environment](../../../portal-developers/guides/settings.md#a-setting-for-one-environment) for an example.
 
 ### `LOCALE_PATHS`
 
