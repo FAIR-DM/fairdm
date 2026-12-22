@@ -6,6 +6,7 @@ from .admin import GrainSizeMeasurementAdmin
 from .filters import GrainSizeMeasurementFilter
 from .forms import GrainSizeMeasurementForm, SedimentSampleForm
 from .models import GrainSizeMeasurement, SedimentSample
+from .serializers import GrainSizeMeasurementSerializer
 from .tables import GrainSizeMeasurementTable
 
 
@@ -27,6 +28,7 @@ class SedimentSampleConfig(BaseSampleConfiguration):
         keywords=["sediment", "core", "stratigraphy"],
     )
     form_class = SedimentSampleForm
+    serializer_fields = ["core_number", "depth", "collected_on", "texture"]
 
 
 @register
@@ -45,3 +47,4 @@ class GrainSizeMeasurementConfig(BaseMeasurementConfiguration):
     filterset_fields = None
     filterset_class = GrainSizeMeasurementFilter
     admin_class = GrainSizeMeasurementAdmin
+    serializer_class = GrainSizeMeasurementSerializer

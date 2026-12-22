@@ -27,7 +27,7 @@ Every address is under `/api/v1/`. A route name is in the `api` namespace, so it
 | `/api/v1/docs/` | GET | `api:api-docs` | Swagger UI, drawn from the schema |
 
 - `{uuid}` is the record's short identifier.
-- `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `plant-samples`. [How to change a type's API address](../../portal-developers/how-to/forms-filters-and-the-api/change-a-types-api-address.md) explains where the name comes from.
+- `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `plant-samples`. [The type's address](../../portal-developers/guides/the-api.md#the-types-address) explains where the name comes from.
 - Registering a sample or measurement type adds its two addresses. Nothing else is needed.
 - HEAD and OPTIONS are answered like GET.
 - A request body is JSON, form-encoded or multipart.
@@ -98,7 +98,7 @@ A sample of the example type:
 }
 ```
 
-Which of a type's own fields the API returns is chosen in the type's registration. See [How to choose the fields the API returns](../../portal-developers/how-to/forms-filters-and-the-api/choose-the-fields-the-api-returns.md).
+Which of a type's own fields the API returns is chosen in the type's registration. See [The fields a type returns](../../portal-developers/guides/the-api.md#the-fields-a-type-returns).
 
 ### Location
 
@@ -555,7 +555,7 @@ No request is answered with a server error because of what it contains.
 
 ## Limits and other origins
 
-- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](settings-and-deployment/settings.md). [How API callers are limited](../explanation/how-api-callers-are-limited.md) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
+- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](settings-and-deployment/settings.md). [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
 - Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/rest-api/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
 
 ## Interactive documentation

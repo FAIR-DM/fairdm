@@ -236,7 +236,7 @@ The `profile` address takes the owner's primary key in an `owner` query paramete
 
 ### Request rates
 
-Each address limits a caller with four throttles. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is set in `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` and described in [Settings](../settings-and-deployment/settings.md). A scope left out uses the default on its throttle class. For why there are two limits, see [How API callers are limited](../../explanation/how-api-callers-are-limited.md).
+Each address limits a caller with four throttles. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is set in `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` and described in [Settings](../settings-and-deployment/settings.md). A scope left out uses the default on its throttle class. For why there are two limits, see [How callers are limited](../../../portal-developers/guides/the-api.md#how-callers-are-limited).
 
 | Throttle class | Scope |
 |---|---|

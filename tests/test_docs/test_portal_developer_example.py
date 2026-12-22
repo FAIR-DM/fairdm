@@ -63,6 +63,21 @@ assert {"method", "finer_than", "coarser_than", "q", "dataset"} <= set(
 )
 assert {"method", "value", "latitude"} <= set(GrainSizeMeasurementTable.base_columns)
 
+from django.urls import reverse
+
+from fairdm.contrib.formats.registry import formats
+from sediments.serializers import GrainSizeMeasurementSerializer
+
+assert grain_size.get_serializer_class() is GrainSizeMeasurementSerializer
+assert "result" in GrainSizeMeasurementSerializer().fields
+assert config.resolve_fields("serializer") == ["core_number", "depth", "collected_on", "texture"]
+assert reverse("api:samples-sediment-samples-list") == "/api/v1/samples/sediment-samples/"
+assert reverse("api:measurements-grain-size-measurements-list") == (
+    "/api/v1/measurements/grain-size-measurements/"
+)
+assert formats.get("dataset-summary").kinds == ("dataset",)
+call_command("check")
+
 measurement = GrainSizeMeasurement(
     name="Run 1",
     value=ureg.Quantity(Decimal("48.25"), "micrometer"),

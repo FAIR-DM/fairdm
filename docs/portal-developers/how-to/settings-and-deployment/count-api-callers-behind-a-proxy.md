@@ -36,4 +36,4 @@ The API takes the caller's address from the entry of `X-Forwarded-For` that sits
 
 Use the exact count. A number larger than the real count reaches an entry further left, which the caller wrote and can change. A number smaller than the real count counts every visitor by the address of a proxy.
 
-The same count applies to the limits on the search boxes, which count callers the way the API does. The check is described in [Configuration checks](../../../administrators/reference/configuration-checks.md#fairdme601-the-number-of-proxies-in-front-of-the-api-is-not-set). The reason for counting by address is in [How API callers are limited](../../../framework/explanation/how-api-callers-are-limited.md).
+The same count applies to the limits on the search boxes, which count callers the way the API does. The check is described in [Configuration checks](../../../administrators/reference/configuration-checks.md#fairdme601-the-number-of-proxies-in-front-of-the-api-is-not-set). The reason for counting by address is in [How callers are limited](../../guides/the-api.md#how-callers-are-limited).

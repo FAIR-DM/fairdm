@@ -171,8 +171,6 @@ This section is for experienced Django developers who want to understand FairDM,
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
 - [How markdown is sanitised](explanation/how-markdown-is-sanitised.md)
 - [How record fields decide what to offer](explanation/how-record-fields-decide-what-to-offer.md)
-- [How API callers are limited](explanation/how-api-callers-are-limited.md)
-- [REST API](explanation/rest-api.md)
 - [File import and export](explanation/file-import-and-export.md)
 - [Why factories create metadata only when asked](explanation/why-factories-create-metadata-only-when-asked.md)
 
@@ -220,8 +218,6 @@ explanation/how-the-container-images-are-versioned
 explanation/how-fairdm-views-are-layered
 explanation/how-markdown-is-sanitised
 explanation/how-record-fields-decide-what-to-offer
-explanation/how-api-callers-are-limited
-explanation/rest-api
 explanation/file-import-and-export
 explanation/why-factories-create-metadata-only-when-asked
 ```

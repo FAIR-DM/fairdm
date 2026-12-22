@@ -106,7 +106,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Every record page offers its metadata in other formats.** A Metadata button in the header of a project, dataset, sample, measurement, person and organization page opens a viewer with a tab for each format the record has: JSON, JSON-LD, DataCite JSON, DataCite XML, and the citation as text, BibTeX and RIS. Each tab shows the text its own address serves, with its media type, a link to the format's specification, and Copy, Open and Download. A page address ending `#metadata-<key>` opens the viewer on that format, and `#cite` on the citation. A person and an organization have no DataCite XML or citation. See [How to read a record's metadata in another format](docs/users/read-a-records-metadata-in-another-format.md).
 - **A record's API address gives the record in any of its formats.** Add `?format=<key>` or send the format's media type in `Accept`, and the record's address answers with that format. The same address now exists for the samples and measurements of every registered type. A record's page redirects with `303 See Other` to the format's address when asked for one by `?format=` or `Accept`, and every page answers with a `Link` header naming the formats it has. See [How to read a record in another metadata format](docs/users/api/read-a-record-in-another-format.md).
-- **A portal adds a metadata format with `fairdm.contrib.formats.registry.formats.register`.** A `MetadataFormat` names the format's key, media type, family, the kinds of record that have it, a writer and, optionally, `spec_url`, the address of its specification. The format then appears in the viewer, on the record's API address and in the page's `Link` header. See [How to add a metadata format](docs/portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md).
+- **A portal adds a metadata format with `fairdm.contrib.formats.registry.formats.register`.** A `MetadataFormat` names the format's key, media type, family, the kinds of record that have it, a writer and, optionally, `spec_url`, the address of its specification. The format then appears in the viewer, on the record's API address and in the page's `Link` header. See [A format of the portal's own](docs/portal-developers/guides/the-api.md#a-format-of-the-portals-own).
 - **`S3_ENDPOINT_URL` points file storage at an S3-compatible provider other than AWS.** It sets
   `AWS_S3_ENDPOINT_URL`, so a hosted provider or a store such as SeaweedFS run beside the portal
   holds the media and the backups. See [Settings](docs/framework/reference/settings-and-deployment/settings.md#s3_endpoint_url).
@@ -852,7 +852,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   seeds a walkthrough in development, and `--large` adds 100,000 samples. See
   [How to add a record field to a form](docs/framework/how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.md),
   [Record fields](docs/framework/reference/forms-and-filters/record-fields.md) and
-  [How API callers are limited](docs/framework/explanation/how-api-callers-are-limited.md#search-boxes-have-limits-too).
+  [How callers are limited](docs/portal-developers/guides/the-api.md#how-callers-are-limited).
 
 ### Changed
 
@@ -1505,7 +1505,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the four apps gains one migration that creates it, so run `migrate` when upgrading (#466).
 - **The REST API is complete, and a portal with API clients or serializers of its own has changes
   to make.** See [The REST API](docs/framework/reference/rest-api.md) and
-  [How API callers are limited](docs/framework/explanation/how-api-callers-are-limited.md). What to change:
+  [How callers are limited](docs/portal-developers/guides/the-api.md#how-callers-are-limited). What to change:
   - **Records refer to each other by short identifier, and no response carries a database number.**
     The `id` field is gone from every record. `project`, `dataset` and `sample` are
     `{"uuid", "url"}` objects, or `null` when the caller may not see the record, where they were

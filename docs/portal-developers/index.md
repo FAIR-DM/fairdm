@@ -19,13 +19,11 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Fields](guides/fields.md)
 - [Registering a type](guides/registering-a-type.md)
 - [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
+- [The API](guides/the-api.md)
 
 ## How to
 
-**Forms, filters and the API**
 
-- [Choose the fields the API returns](how-to/forms-filters-and-the-api/choose-the-fields-the-api-returns.md)
-- [Change a type's API address](how-to/forms-filters-and-the-api/change-a-types-api-address.md)
 
 **Look and content**
 
@@ -80,13 +78,13 @@ guides/measurement-types
 guides/fields
 guides/registering-a-type
 guides/forms-tables-filters-and-the-admin
+guides/the-api
 ```
 
 ```{toctree}
 :hidden:
 :caption: How to
 
-how-to/forms-filters-and-the-api/index
 how-to/look-and-content/index
 how-to/settings-and-deployment/index
 how-to/development-and-testing/index

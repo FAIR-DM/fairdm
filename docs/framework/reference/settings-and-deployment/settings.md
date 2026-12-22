@@ -1240,7 +1240,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 - **Type**: `dict[str, str or None]`
 - **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
-- **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How API callers are limited](../../explanation/how-api-callers-are-limited.md) explains the design.
+- **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design.
 - **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. See [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md).
 
 ### `FAIRDM_API_DESCRIPTION`
