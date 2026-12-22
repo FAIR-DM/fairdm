@@ -1,6 +1,6 @@
 # REST API
 
-This page describes what the portal's HTTP API serves: its addresses, the shape of each record, the query parameters of a list, who may do what, and the status codes it answers with. It does not list the Python classes behind the API, which are in the [Python API](python-api.md). It does not describe the settings that shape the API, which are in [Settings](settings-and-deployment/settings.md), and it does not teach a script to call it, which the [users' API guides](../../users/api/get-an-api-token.md) do.
+This page describes what the portal's HTTP API serves: its addresses, the shape of each record, the query parameters of a list, who may do what, and the status codes it answers with. It does not list the Python classes behind the API, which are in the [Python API](python-api.md). It does not describe the settings that shape the API, which are in [Settings](../../portal-developers/reference/settings.md), and it does not teach a script to call it, which the [users' API guides](../../users/api/get-an-api-token.md) do.
 
 The examples use a sample type whose plural name is "plant samples" and which declares the fields `species` and `collected_on`. Your portal's types have their own names and fields.
 
@@ -335,7 +335,7 @@ Every list is paged. The response carries:
 | `next`, `previous` | The addresses of the pages either side, or `null` |
 | `results` | The records of this page |
 
-A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks. Both are read when a request is answered. Their values are in [Settings](settings-and-deployment/settings.md).
+A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks. Both are read when a request is answered. Their values are in [Settings](../../portal-developers/reference/settings.md).
 
 ### Ordering
 
@@ -433,7 +433,7 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 
 - A person creates a token on their account pages at `/account/tokens/`, which are described in [API tokens](../../users/account/api-tokens.md). The token is shown once, and only a digest of it is stored.
 - A token lasts 7 days, 30 days, 90 days, 1 year or until it is revoked, as its creator chose. A revoked, expired or unknown token is answered `401`.
-- The number of tokens a person holds and whether using a token extends it are settings. See [Settings](settings-and-deployment/settings.md).
+- The number of tokens a person holds and whether using a token extends it are settings. See [Settings](../../portal-developers/reference/settings.md).
 - A request with a token is treated as coming from the person who holds it, with the levels they hold when the request is made. Removing a level takes effect on their next request, and the token keeps working.
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.
 - No address of the API exchanges a password for a token, signs a caller out, resets or changes a password, or edits an account. [ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why.
@@ -555,7 +555,7 @@ No request is answered with a server error because of what it contains.
 
 ## Limits and other origins
 
-- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](settings-and-deployment/settings.md). [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
+- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](../../portal-developers/reference/settings.md). [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
 - Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/rest-api/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
 
 ## Interactive documentation

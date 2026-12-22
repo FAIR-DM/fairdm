@@ -106,4 +106,4 @@ Start each list from the base's, so the columns, filters and search every measur
 
 An `admin_class` must extend the child admin for its kind, or the portal refuses to start with a `ConfigurationError`. The registry registers the class with Django's admin. A model already registered with `@admin.register` is left alone, but naming the class in `admin_class` keeps every choice about the type in its configuration.
 
-The bases of each part, with every attribute they set, are listed in the [form and filter mixins reference](../../framework/reference/forms-and-filters/form-and-filter-mixins.md) and the [measurement model reference](../../framework/reference/data-model/measurement.md#admin-form-and-filter-bases).
+The bases of each part, with every attribute they set, are listed in the [form and filter mixins reference](../reference/form-and-filter-mixins.md) and the [measurement model reference](../reference/measurement.md#admin-form-and-filter-bases).

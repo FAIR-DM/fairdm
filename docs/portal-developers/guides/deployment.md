@@ -76,7 +76,7 @@ EMAIL_HOST_USER=<mail server user>
 EMAIL_HOST_PASSWORD=<mail server password>
 ```
 
-The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't forge, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/settings-and-deployment/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../../framework/reference/settings-and-deployment/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
+The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't forge, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/settings-and-deployment/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
 
 Start the container, and point the reverse proxy at its port 8000:
 
@@ -123,4 +123,4 @@ Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application
 Run a single `beat` service. A second one sends every scheduled task twice, so every backup runs twice.
 :::
 
-A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give it free disk of about twice the size of the files. To run work of the portal's own before the server starts, such as loading its vocabularies, [add a start step](../how-to/settings-and-deployment/add-a-start-step-to-a-container.md). The [container images reference](../../framework/reference/settings-and-deployment/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.
+A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give it free disk of about twice the size of the files. To run work of the portal's own before the server starts, such as loading its vocabularies, [add a start step](../how-to/settings-and-deployment/add-a-start-step-to-a-container.md). The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.

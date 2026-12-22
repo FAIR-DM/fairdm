@@ -189,7 +189,7 @@ REDIS_URL=redis://localhost:6379/1
 - **Severity**: Error.
 - **Tags**: `models`. This is not a deployment check.
 - **Reports**: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.
-- **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../framework/reference/registering-types/model-configuration.md).
+- **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../portal-developers/reference/model-configuration.md).
 
 ## fairdm.E601: the number of proxies in front of the API is not set
 
@@ -221,7 +221,7 @@ NUM_PROXIES=1
 - **Severity**: Error.
 - **Tags**: `files`, `deploy`, `production_critical`.
 - **Reports**: The media storage (`STORAGES["default"]`) or the backup storage (`STORAGES["dbbackup"]`) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.
-- **Fix**: Set [`S3_BUCKET_NAME`](../../framework/reference/settings-and-deployment/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../framework/reference/settings-and-deployment/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../framework/reference/settings-and-deployment/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../framework/reference/settings-and-deployment/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../framework/reference/settings-and-deployment/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
+- **Fix**: Set [`S3_BUCKET_NAME`](../../portal-developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../portal-developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../portal-developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../portal-developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../portal-developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
 
 ## fairdm.W700: backups are kept on the local disk
 

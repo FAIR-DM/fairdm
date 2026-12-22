@@ -73,4 +73,4 @@ You need at least one registered type. See [Registering a type](../../../portal-
 
 The lists come back in the order the types were registered, and each call builds a new list, so changing one changes nothing in the registry.
 
-To check one model without a loop, call `registry.is_registered(model)`, which returns `False` where `get_for_model` would raise. The registry's methods and properties are on [The registry](../../reference/registering-types/registry.md), and the configuration's methods are on [Model configuration](../../reference/registering-types/model-configuration.md#methods).
+To check one model without a loop, call `registry.is_registered(model)`, which returns `False` where `get_for_model` would raise. The registry's methods and properties are on [The registry](../../reference/registering-types/registry.md), and the configuration's methods are on [Model configuration](../../../portal-developers/reference/model-configuration.md#methods).

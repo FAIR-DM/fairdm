@@ -1,6 +1,6 @@
 # Sample
 
-`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../../../portal-developers/guides/sample-types.md#how-types-are-stored).
+`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored).
 
 ## Base model
 
@@ -12,7 +12,7 @@ The base model cannot be saved. Saving a bare `Sample` by any route raises a `Va
 
 ## Fields
 
-A sample has the fields of [every record](index.md#fields-every-record-has) and these.
+A sample has the fields of [every record](../../framework/reference/data-model/index.md#fields-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ A sample has the fields of [every record](index.md#fields-every-record-has) and 
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The sample's credits. | |
 | `related` | `ManyToManyField` to `Sample` through `SampleRelation` | Empty | The samples this one is related to. Not symmetrical. Related name `related_from`. | Samples. Optional. |
 
-Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../../adr/0032-a-location-is-a-value-on-each-record.md).
+Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](../../framework/reference/data-model/location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
 ### Names a type cannot reuse
 
@@ -63,7 +63,7 @@ A field on a sample type that has one of these names clashes with an inherited f
 | Rows | Types | `value` |
 |---|---|---|
 | `SampleDescription` | `sample-collection`, `sample-preparation`, `sample-storage`, `sample-destruction`, `other` | Text of at most 20,000 characters. |
-| `SampleDate` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` | A partial date. See [Model fields](../../../portal-developers/reference/model-fields.md). |
+| `SampleDate` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` | A partial date. See [Model fields](model-fields.md). |
 | `SampleIdentifier` | `igsn`, `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 When an identifier is validated, a common display prefix is removed first: `https://doi.org/`, `http://doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`. An IGSN must then be a DataCite DOI (`10.` followed by four to nine digits, a slash and a suffix) or a legacy handle beginning `10273/`. The match ignores case.
@@ -80,7 +80,7 @@ The roles a person or organization can hold on a sample, by identifier, are `col
 | `source` | `ForeignKey` to `Sample` | None | The child. Related name `related_samples`. | A sample. |
 | `target` | `ForeignKey` to `Sample` | None | The parent. Related name `related_to`. | A sample. |
 
-The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. For the steps, see [How to record sample relationships](../../how-to/data-in-code/record-sample-relationships.md).
+The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. For the steps, see [How to record sample relationships](../../framework/how-to/data-in-code/record-sample-relationships.md).
 
 ## Methods
 
@@ -118,7 +118,7 @@ The combination of source, target and type is unique. Both `clean()` and `save()
 | `accessible_to(user, level)` | The samples the user may act on at a level. |
 | `instance_of(*types)` and `not_instance_of(*types)` | Samples that are, or are not, of the given types. These come from [django-polymorphic](https://django-polymorphic.readthedocs.io/). |
 
-`inside`, `within_distance` and `nearest` are described on [Location fields](location.md). The visibility and level methods are described on [Contribution levels and record access](../roles-and-permissions/contribution-levels-and-record-access.md).
+`inside`, `within_distance` and `nearest` are described on [Location fields](../../framework/reference/data-model/location.md). The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Meta
 
@@ -136,4 +136,4 @@ The combination of source, target and type is unique. Both `clean()` and `save()
 |---|---|
 | `fields` | `name`, `dataset`, `local_id`, `status`, `location`, `image` |
 
-It sets no per-component field list, so a subclass that sets `fields` changes every component at once. See [Model configuration](../registering-types/model-configuration.md).
+It sets no per-component field list, so a subclass that sets `fields` changes every component at once. See [Model configuration](model-configuration.md).

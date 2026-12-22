@@ -71,7 +71,7 @@ The only email sent is the claimant's outcome of a claim. A request, an objectio
 
 ## Development data
 
-`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development and signs in as `community-manager.user@example.com` with the shared development password. Running it again replaces only what it made. See [Development accounts](../development-and-testing/development-accounts.md).
+`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development and signs in as `community-manager.user@example.com` with the shared development password. Running it again replaces only what it made. See [Development accounts](../../../portal-developers/reference/development-accounts.md).
 
 ## Claims on the page
 

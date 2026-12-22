@@ -51,4 +51,4 @@ To try a step without rebuilding the image, mount a directory of steps when you 
 docker run ... --volume "$PWD/docker-entrypoint.d:/docker-entrypoint.d:ro" my-portal
 ```
 
-The container runs as user id 1000, so the mounted directory and its files must be readable by that user. A directory it cannot read counts as empty, and no step runs. To read the steps from another directory, set `FAIRDM_START_DIR`. All the rules for steps are in [Container images](../../../framework/reference/settings-and-deployment/container-images.md#start-steps).
+The container runs as user id 1000, so the mounted directory and its files must be readable by that user. A directory it cannot read counts as empty, and no step runs. To read the steps from another directory, set `FAIRDM_START_DIR`. All the rules for steps are in [Container images](../../reference/container-images.md#start-steps).

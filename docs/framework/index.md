@@ -73,33 +73,20 @@ This section is for experienced Django developers who want to understand FairDM,
 - [Data model](reference/data-model/index.md)
 - [Project](reference/data-model/project.md)
 - [Dataset](reference/data-model/dataset.md)
-- [Sample](reference/data-model/sample.md)
-- [Measurement](reference/data-model/measurement.md)
 - [Location](reference/data-model/location.md)
 
 **Registering types**
 
-- [Model configuration](reference/registering-types/model-configuration.md)
 - [The registry](reference/registering-types/registry.md)
 
-**Settings and deployment**
 
-- [Configuration](reference/settings-and-deployment/configuration.md)
-- [Settings](reference/settings-and-deployment/settings.md)
-- [Management commands](reference/settings-and-deployment/management-commands.md)
-- [Container images](reference/settings-and-deployment/container-images.md)
 
-**Development and testing**
 
-- [Test factories](reference/development-and-testing/factories.md)
-- [Development accounts](reference/development-and-testing/development-accounts.md)
 
 **Site pages and appearance**
 
 - [Components](reference/site-pages-and-appearance/components.md)
 - [Template tags](reference/site-pages-and-appearance/template-tags.md)
-- [Home page](reference/site-pages-and-appearance/home-page.md)
-- [Entrance pages](reference/site-pages-and-appearance/entrance-pages.md)
 - [Dashboard page](reference/site-pages-and-appearance/dashboard-page.md)
 - [Site search](reference/site-pages-and-appearance/site-search.md)
 
@@ -113,7 +100,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 **Forms and filters**
 
-- [Form and filter mixins](reference/forms-and-filters/form-and-filter-mixins.md)
 - [Record fields](reference/forms-and-filters/record-fields.md)
 
 **Plugins and addons**
@@ -193,8 +179,6 @@ how-to/rest-api/index
 
 reference/data-model/index
 reference/registering-types/index
-reference/settings-and-deployment/index
-reference/development-and-testing/index
 reference/site-pages-and-appearance/index
 reference/record-pages/index
 reference/forms-and-filters/index

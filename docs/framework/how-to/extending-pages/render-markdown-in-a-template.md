@@ -29,7 +29,7 @@ Several FairDM fields hold markdown, such as a person's profile and the descript
 
 ## The result
 
-The page shows the formatted text. Scripts, event-handler attributes and unsafe URL schemes in the source are removed, and links gain `rel="noopener noreferrer"`. The filter and the function render with the extensions in `FAIRDM_MARKDOWN_EXTENSIONS`, which is described in [Settings](../../reference/settings-and-deployment/settings.md). Why the output is safe, and what the sanitiser leaves out, is explained in [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md).
+The page shows the formatted text. Scripts, event-handler attributes and unsafe URL schemes in the source are removed, and links gain `rel="noopener noreferrer"`. The filter and the function render with the extensions in `FAIRDM_MARKDOWN_EXTENSIONS`, which is described in [Settings](../../../portal-developers/reference/settings.md). Why the output is safe, and what the sanitiser leaves out, is explained in [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md).
 
 ## Show plain text instead
 

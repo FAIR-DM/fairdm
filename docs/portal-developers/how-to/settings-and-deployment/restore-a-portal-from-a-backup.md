@@ -59,7 +59,7 @@ A trial restore proves that a backup restores, with the key and the commands you
 
 1. Create a second deployment from the same image with its own PostgreSQL database, empty, on a server that has PostGIS. Give it its own environment file with the second database's `POSTGRES_*` values.
 
-2. Give it its own bucket in [`S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#s3_bucket_name), which holds its media and its backups. Never point it at the original portal's.
+2. Give it its own bucket in [`S3_BUCKET_NAME`](../../reference/settings.md#s3_bucket_name), which holds its media and its backups. Never point it at the original portal's.
 
    ```{warning}
    Retention counts every file in the backup location, so a trial deployment that shares the original's location deletes the original's oldest backups when it writes one. `mediarestore --replace` writes into the media storage, so a trial deployment that shares the original's media overwrites the original's files.

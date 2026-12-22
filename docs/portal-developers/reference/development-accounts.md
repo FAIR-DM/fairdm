@@ -1,6 +1,6 @@
 # Development accounts
 
-This page lists the accounts that FairDM's development commands create, their addresses, passwords and roles, the environment rule that restricts them, and the check that reports them outside development. It does not give the steps to use them, which are in [Signing in as each role](../../../portal-developers/guides/developing-and-testing.md#signing-in-as-each-role), or the reasons for the design, which are in [ADR 0022](../../../adr/0022-development-accounts-are-a-command-that-refuses.md).
+This page lists the accounts that FairDM's development commands create, their addresses, passwords and roles, the environment rule that restricts them, and the check that reports them outside development. It does not give the steps to use them, which are in [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role), or the reasons for the design, which are in [ADR 0022](../../adr/0022-development-accounts-are-a-command-that-refuses.md).
 
 Every account below uses the password `password`. Sign in at `/account-center/login/` with the address.
 
@@ -8,12 +8,12 @@ Every account below uses the password `password`. Sign in at `/account-center/lo
 
 | Command | Ships with | Accounts | For |
 |---|---|---|---|
-| `create_dev_accounts` | The `fairdm` package | Five at `example.com`, one for each portal role and one holding none | Seeing what each [portal role](../roles-and-permissions/portal-roles.md) can do |
+| `create_dev_accounts` | The `fairdm` package | Five at `example.com`, one for each portal role and one holding none | Seeing what each [portal role](../../framework/reference/roles-and-permissions/portal-roles.md) can do |
 | `seed_overviews` | The demo application only | Three at `example.com`: `regular.user`, `staff.user` and `super.user` | Opening the overview pages as a visitor, as a team member and as an administrator |
 | `seed_contributors` | The demo application only | The same three, and the Data Curator account of `create_dev_accounts` | Opening a record's Contributors tab in every state it has, and stepping in on a record as a data curator |
 | `seed_profiles` | The demo application only | Five more at `example.com` around the organization `regular.user` owns | Opening and saving an organization's editing page as each kind of person around it |
 
-`seed_record_search` also needs the development environment, but it creates records and no accounts. All four seed commands are listed on [Management commands](../settings-and-deployment/management-commands.md) as demo-only.
+`seed_record_search` also needs the development environment, but it creates records and no accounts. All four seed commands are listed on [Management commands](management-commands.md) as demo-only.
 
 Run a command with `uv run python manage.py <command>`.
 
@@ -73,7 +73,7 @@ One dataset is private, belongs to no project, and has no manager who can sign i
 
 ## Environment rule
 
-Every command above runs only in an environment for which FairDM ships a non-production override. The set is `fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. See [Configuration](../settings-and-deployment/configuration.md).
+Every command above runs only in an environment for which FairDM ships a non-production override. The set is `fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. See [Configuration](configuration.md).
 
 On any other environment, including a misspelled one and the empty string, the command raises a `CommandError` and creates nothing.
 
@@ -89,4 +89,4 @@ These accounts share a password that is published in this documentation. The ref
 - the three addresses of `seed_overviews`
 - the five addresses of `seed_profiles`
 
-It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start. See [Configuration checks](../../../administrators/reference/configuration-checks.md).
+It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start. See [Configuration checks](../../administrators/reference/configuration-checks.md).

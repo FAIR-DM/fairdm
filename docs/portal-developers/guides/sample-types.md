@@ -35,7 +35,7 @@ A type declares only what is particular to it, because it inherits everything sa
 - `location`, `location_elevation` and `location_uncertainty`
 - descriptions, dates, identifiers, contributors and links to related samples
 
-The [sample model reference](../../framework/reference/data-model/sample.md) lists each one with its options.
+The [sample model reference](../reference/sample.md) lists each one with its options.
 
 :::{admonition} Names a type can't reuse
 :class: warning

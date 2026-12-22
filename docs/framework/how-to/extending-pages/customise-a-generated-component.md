@@ -32,7 +32,7 @@ You need a registered type. See [Registering a type](../../../portal-developers/
 
 2. Restart the portal and open the type's listing.
 
-The table has the columns you listed, with the dataset icon, **Latitude** and **Longitude** that every sample table carries. The names of the lists are `form_fields`, `table_fields`, `filterset_fields`, `serializer_fields`, `resource_fields` and `admin_list_display`. To leave a field out of every component, add its name to `exclude` instead. See [Component field lists](../../reference/registering-types/model-configuration.md#component-field-lists).
+The table has the columns you listed, with the dataset icon, **Latitude** and **Longitude** that every sample table carries. The names of the lists are `form_fields`, `table_fields`, `filterset_fields`, `serializer_fields`, `resource_fields` and `admin_list_display`. To leave a field out of every component, add its name to `exclude` instead. See [Component field lists](../../../portal-developers/reference/model-configuration.md#component-field-lists).
 
 ## Replace a component with a class of your own
 
@@ -86,7 +86,7 @@ The table has the columns you listed, with the dataset icon, **Latitude** and **
 
 4. Restart the portal and open the type's listing.
 
-The table shows the species in capitals. A class option also accepts a dotted path such as `"fieldwork.tables.PlantSampleTable"`. Each component builds on its own base, which the reference lists under [Component classes](../../reference/registering-types/model-configuration.md#component-classes).
+The table shows the species in capitals. A class option also accepts a dotted path such as `"fieldwork.tables.PlantSampleTable"`. Each component builds on its own base, which the reference lists under [Component classes](../../../portal-developers/reference/model-configuration.md#component-classes).
 
 ### Load related records for a table
 
@@ -136,6 +136,6 @@ Use this when a declaration cannot say what you need, because the answer has to 
 
 2. Restart the portal and open the type's listing.
 
-The filter panel offers **Species** and **Collected on**. Every part of the framework reaches the filter set through `get_filterset_class()`, so the listing and the API both receive yours. The accessors are on [Methods](../../reference/registering-types/model-configuration.md#methods).
+The filter panel offers **Species** and **Collected on**. Every part of the framework reaches the filter set through `get_filterset_class()`, so the listing and the API both receive yours. The accessors are on [Methods](../../../portal-developers/reference/model-configuration.md#methods).
 
 To change the administration page of a measurement type, see [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#the-admin-page). To change a form or a filter set with the framework's mixins, see [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#a-form) and [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md).

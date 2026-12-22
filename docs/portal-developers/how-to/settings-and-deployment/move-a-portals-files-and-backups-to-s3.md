@@ -30,7 +30,7 @@ A production portal keeps its uploaded files and its backups in an S3 bucket, an
      amazon/aws-cli s3 sync /backups s3://my-portal-files/backups/
    ```
 
-   To keep the backups in a bucket of their own, copy them to that bucket's `backups/` instead and set [`BACKUP_S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#backup_s3_bucket_name) in the next step.
+   To keep the backups in a bucket of their own, copy them to that bucket's `backups/` instead and set [`BACKUP_S3_BUCKET_NAME`](../../reference/settings.md#backup_s3_bucket_name) in the next step.
 
 4. Add the bucket to the portal's environment file. Add `S3_ENDPOINT_URL` for a provider other than AWS, and `S3_REGION_NAME` when the provider asks for a region.
 
@@ -41,7 +41,7 @@ A production portal keeps its uploaded files and its backups in an S3 bucket, an
    S3_ENDPOINT_URL=<the provider's S3 address>
    ```
 
-   [Settings](../../../framework/reference/settings-and-deployment/settings.md#s3_bucket_name) describes each variable.
+   [Settings](../../reference/settings.md#s3_bucket_name) describes each variable.
 
 5. Remove the media and backup volumes from the web, worker and beat containers, and remove any rule in your proxy that served `/media/`. Start the containers again.
 

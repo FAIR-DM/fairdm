@@ -1,6 +1,6 @@
 # Legal documents
 
-This page lists what a FairDM portal has for legal documents: the pages, the URL names, the permissions, the models you can query and the system checks. It does not describe the settings, which are in [Settings](../settings-and-deployment/settings.md), or who is asked to agree, which is in [Legal agreements](../../../administrators/explanation/legal-agreements.md).
+This page lists what a FairDM portal has for legal documents: the pages, the URL names, the permissions, the models you can query and the system checks. It does not describe the settings, which are in [Settings](../../../portal-developers/reference/settings.md), or who is asked to agree, which is in [Legal agreements](../../../administrators/explanation/legal-agreements.md).
 
 FairDM installs [django-mvp-compliance](https://github.com/django-mvp/django-mvp-compliance), the `mvp_compliance` app, and wires it in for every portal that calls `fairdm.setup()`:
 
@@ -88,7 +88,7 @@ The checks run only when `AgreementMiddleware` is in `MIDDLEWARE`.
 
 ## Related pages
 
-- [Settings](../settings-and-deployment/settings.md) for every `MVP_COMPLIANCE_*` setting
+- [Settings](../../../portal-developers/reference/settings.md) for every `MVP_COMPLIANCE_*` setting
 - [Links to legal documents](../../../portal-developers/guides/home-page-and-look.md#links-to-legal-documents)
 - [How to configure the agreement check](../../how-to/people-and-accounts/configure-the-agreement-check.md)
 - [How to write and publish a legal document](../../../administrators/how-to/write-and-publish-a-legal-document.md), for the person who writes the text

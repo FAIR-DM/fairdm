@@ -1,6 +1,6 @@
 # Management commands
 
-This page lists the `manage.py` commands FairDM adds to a portal, with the arguments each takes, what it does and when it refuses to run. It does not cover the commands Django and other packages provide, and it does not say when to run a command. The [development accounts](../development-and-testing/development-accounts.md) the account commands create have a page of their own.
+This page lists the `manage.py` commands FairDM adds to a portal, with the arguments each takes, what it does and when it refuses to run. It does not cover the commands Django and other packages provide, and it does not say when to run a command. The [development accounts](development-accounts.md) the account commands create have a page of their own.
 
 FairDM adds seven commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
 
@@ -28,7 +28,7 @@ Writes the backups the scheduled tasks write, in the foreground, to the `dbbacku
 
 After each backup it removes the oldest of that kind beyond [`BACKUP_KEEP`](settings.md#backup_keep). Database backups and media archives are counted separately. A failed backup ends the command with an error and leaves the existing backups in place.
 
-The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it. [How to back up a portal](../../../portal-developers/how-to/settings-and-deployment/back-up-a-portal.md) shows the command in a running container.
+The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it. [How to back up a portal](../how-to/settings-and-deployment/back-up-a-portal.md) shows the command in a running container.
 
 ### cleanup_permissions
 
@@ -55,7 +55,7 @@ Takes no arguments. Creates five accounts: one for each of the four portal roles
 - Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.
 - An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.
 
-The accounts, their roles and their password are in [Development accounts](../development-and-testing/development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. See [Configuration checks](../../../administrators/reference/configuration-checks.md). [Signing in as each role](../../../portal-developers/guides/developing-and-testing.md#signing-in-as-each-role) uses them.
+The accounts, their roles and their password are in [Development accounts](development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. See [Configuration checks](../../administrators/reference/configuration-checks.md). [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) uses them.
 
 ### generate_fake_data
 
@@ -78,11 +78,11 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 | `--organizations` | integer | 5 | The number of organizations created |
 | `--clear` | flag | off | Deletes existing records first |
 
-- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../../../portal-developers/guides/developing-and-testing.md#a-factory-for-each-type) writes one. `FAIRDM_FACTORIES` is described in [Settings](settings.md).
+- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type) writes one. `FAIRDM_FACTORIES` is described in [Settings](settings.md).
 - When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base `Sample` or `Measurement`, which cannot be created.
 - A measurement is made on one of the samples created for its dataset.
 - Each project is owned by one of its credited organizations when it has one.
-- It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a `CommandError` and creates and deletes nothing. The rule is the one the development accounts follow, described under [Environment rule](../development-and-testing/development-accounts.md#environment-rule).
+- It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a `CommandError` and creates and deletes nothing. The rule is the one the development accounts follow, described under [Environment rule](development-accounts.md#environment-rule).
 
 ```{danger}
 `--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
@@ -113,7 +113,7 @@ Takes one optional argument, the name of a setting.
 - With a name it prints the setting's value and the layer that produced it, as `NAME = value (layer)`. A setting no layer produced is reported as `unattributed`.
 - The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
 
-[Settings](../../../portal-developers/guides/settings.md) explains the layers.
+[Settings](../guides/settings.md) explains the layers.
 
 ### upgrade_vocabularies
 
@@ -149,4 +149,4 @@ All five refuse to run, and create nothing, when the resolved environment is not
 
 - Running one again replaces only the records it created. `seed_record_search` adds only what is missing.
 - `seed_contributors --keep-records` adds what a newer seed needs to the records an earlier run made, without replacing them, so their addresses stay the same.
-- The accounts these commands create and their rights are in [Development accounts](../development-and-testing/development-accounts.md).
+- The accounts these commands create and their rights are in [Development accounts](development-accounts.md).

@@ -47,8 +47,18 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 The reference lists every option of what you write, with an example for each.
 
 - [Model fields](reference/model-fields.md)
-
-The rest of the reference you'll use is in the Framework section for now: the [sample](../framework/reference/data-model/sample.md) and [measurement](../framework/reference/data-model/measurement.md) models, [model configuration](../framework/reference/registering-types/model-configuration.md), [settings](../framework/reference/settings-and-deployment/settings.md) and [`fairdm.setup()`](../framework/reference/settings-and-deployment/configuration.md), [management commands](../framework/reference/settings-and-deployment/management-commands.md), [container images](../framework/reference/settings-and-deployment/container-images.md), [test factories](../framework/reference/development-and-testing/factories.md) and [development accounts](../framework/reference/development-and-testing/development-accounts.md).
+- [Sample](reference/sample.md)
+- [Measurement](reference/measurement.md)
+- [Model configuration](reference/model-configuration.md)
+- [Form and filter mixins](reference/form-and-filter-mixins.md)
+- [Home page](reference/home-page.md)
+- [Entrance pages](reference/entrance-pages.md)
+- [`fairdm.setup()`](reference/configuration.md)
+- [Settings](reference/settings.md)
+- [Management commands](reference/management-commands.md)
+- [Container images](reference/container-images.md)
+- [Test factories](reference/factories.md)
+- [Development accounts](reference/development-accounts.md)
 
 ```{toctree}
 :hidden:
@@ -85,4 +95,16 @@ how-to/settings-and-deployment/index
 :caption: Reference
 
 reference/model-fields
+reference/sample
+reference/measurement
+reference/model-configuration
+reference/form-and-filter-mixins
+reference/home-page
+reference/entrance-pages
+reference/configuration
+reference/settings
+reference/management-commands
+reference/container-images
+reference/factories
+reference/development-accounts
 ```

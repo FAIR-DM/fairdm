@@ -1,6 +1,6 @@
 # Settings
 
-This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
+This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [Changing a setting](../guides/settings.md#changing-a-setting), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
 
 Where a default differs between environments, the entry gives one default for production and one for development. Production is the baseline `fairdm.setup()` builds. Development is the baseline with FairDM's `development` override applied, which happens when `DJANGO_ENV` is `development`.
 
@@ -41,7 +41,7 @@ The groups are:
 ### `ADMINS`
 
 - **Type**: `list[tuple[str, str]]`
-- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`, or `[]` when `DJANGO_SUPERUSER_EMAIL` is unset
+- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`
 - **What it does**: The people Django emails when a request ends in a server error and `DEBUG` is off.
 - **Accepts**: A list of `(name, email address)` pairs.
 
@@ -202,7 +202,7 @@ The groups are:
 
 - **Type**: `dict`
 - **Default**: Not set. A key you leave out keeps the value in the table below, which comes from `FairDMHomeView.hero_defaults`.
-- **What it does**: The words and picture of the hero on the landing page that visitors who have not signed in see. [Home page](../site-pages-and-appearance/home-page.md) describes the page.
+- **What it does**: The words and picture of the hero on the landing page that visitors who have not signed in see. [Home page](home-page.md) describes the page.
 - **Accepts**: A dictionary with any of these keys.
 
 | Key | Default | What it does and what it accepts |
@@ -243,7 +243,7 @@ The groups are:
 - **Type**: `list[tuple[str, str]]`
 - **Default**: Not set by FairDM, so Django's default list applies
 - **What it does**: The languages the portal offers. FairDM reads it to check that [`PARLER_LANGUAGES`](#parler_languages) names only languages in this list. A mismatch stops the portal with `fairdm.E400`.
-- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. See [A setting for one environment](../../../portal-developers/guides/settings.md#a-setting-for-one-environment) for an example.
+- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. See [A setting for one environment](../guides/settings.md#a-setting-for-one-environment) for an example.
 
 ### `LOCALE_PATHS`
 
@@ -327,7 +327,7 @@ The groups are:
 ### `CSRF_TRUSTED_ORIGINS`
 
 - **Type**: `list[str]`
-- **Default**: `https://` followed by each entry of `ALLOWED_HOSTS`. An entry with a leading dot, such as `.example.org`, becomes `https://*.example.org`, which trusts every subdomain.
+- **Default**: `https://` followed by each entry of `ALLOWED_HOSTS`
 - **What it does**: The origins Django accepts for requests that carry a CSRF token from another origin.
 - **Accepts**: A list of origins with a scheme, such as `"https://portal.example.org"`. The list is built from `ALLOWED_HOSTS` when `fairdm.setup()` runs, so extend it if you add hosts afterwards.
 
@@ -352,6 +352,13 @@ The groups are:
 - **What it does**: The key Django signs sessions, tokens and cookies with. FairDM ships no working key for production. A production portal stops with `fairdm.E001` when the key is empty, starts with `django-insecure-` or is shorter than 50 characters.
 - **Accepts**: A private random string of 50 characters or more. Never commit it. Set `DJANGO_SECRET_KEY`.
 
+### `SECURE_BROWSER_XSS_FILTER`
+
+- **Type**: `bool`
+- **Default**: `True`
+- **What it does**: FairDM sets it. Django 6 does not read it.
+- **Accepts**: `True` or `False`, with no effect.
+
 ### `SECURE_CONTENT_TYPE_NOSNIFF`
 
 - **Type**: `bool`
@@ -369,15 +376,15 @@ The groups are:
 ### `SECURE_HSTS_PRELOAD`
 
 - **Type**: `bool`
-- **Default**: Production: `False`, from `DJANGO_SECURE_HSTS_PRELOAD`. Development: `False`.
-- **What it does**: Adds `preload` to the HSTS header, which lets browsers list the domain as HTTPS-only before their first visit. A domain on that list takes months to come off it, so turn it on only once HTTPS works on the domain and every subdomain.
+- **Default**: Production: `True`, from `DJANGO_SECURE_HSTS_PRELOAD`. Development: `False`.
+- **What it does**: Adds `preload` to the HSTS header.
 - **Accepts**: `True` or `False`.
 
 ### `SECURE_HSTS_SECONDS`
 
 - **Type**: `int`
-- **Default**: Production: `60`, from `DJANGO_SECURE_HSTS_SECONDS`. Development: `0`.
-- **What it does**: How long, in seconds, a browser remembers to use HTTPS only. The production value is low so that a mistake lasts a minute. Raise it with `DJANGO_SECURE_HSTS_SECONDS` once HTTPS works, for example to `31536000` for a year.
+- **Default**: Production: `60`. Development: `0`.
+- **What it does**: How long, in seconds, a browser remembers to use HTTPS only. The production value is low so that a mistake lasts a minute. Raise it once HTTPS works.
 - **Accepts**: A number of seconds. `0` turns HSTS off.
 
 ### `SECURE_PROXY_SSL_HEADER`
@@ -428,8 +435,8 @@ The groups are:
 
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
-- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
-- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [How to back up a portal](../../../portal-developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
+- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
+- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [How to back up a portal](../how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
 
 ### `DATABASES`
 
@@ -619,7 +626,7 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 - **Type**: `dict`
 - **Default**: Production: `default` is `storages.backends.s3boto3.S3Boto3Storage` in the bucket `S3_BUCKET_NAME`, `dbbackup` is `S3Boto3Storage` in the same bucket under the location `backups`, or in `BACKUP_S3_BUCKET_NAME` when that is set, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`. Development: `default` and `staticfiles` are Django's plain file storage, and `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. Development uses no S3, whatever the `S3_*` variables say.
 - **What it does**: The storage for uploaded files (`default`), collected static files (`staticfiles`) and backups (`dbbackup`). In production, `collectstatic` writes each static file under a name that carries a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, with a compressed copy beside it, and `{% static %}` gives that name. A changed file gets a new address on every deploy, so browsers never keep a stale stylesheet or script, and WhiteNoise lets them cache each file for good. The names come from the manifest `collectstatic` writes, so `{% static %}` and `static()` must name a file that exists, and must not run as a module is imported. A path to a missing file stops the page with an error, and a `static()` call at import time stops `collectstatic`. A stylesheet whose `url()` points at a missing file stops `collectstatic` too. Development uses plain storage, so a test needs no collected files.
-- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk) for them.
+- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk) for them.
 
 ### `THUMBNAIL_ALIASES`
 
@@ -788,7 +795,7 @@ The Celery settings use the `CELERY_` prefix, which FairDM's Celery application 
 
 ## Operations dashboard
 
-These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`. To change who can open the dashboard, see [How to change who can open the control room](../../how-to/roles-and-permissions/change-who-can-open-the-control-room.md).
+These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`. To change who can open the dashboard, see [How to change who can open the control room](../../framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md).
 
 ### `DJ_CACHE_PANEL_SETTINGS`
 
@@ -925,7 +932,7 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Whether the portal offers account creation. When `False`, the home page drops its create-account links and asks visitors to sign in. FairDM passes it to templates as `config.allow_registration`.
-- **Accepts**: `True` or `False`. To close self-service signup for good, see [FAIRDM_INVITATION_ONLY_SIGNUP](#fairdm_invitation_only_signup) and [How to close self-service signup](../../../administrators/how-to/close-self-service-signup.md).
+- **Accepts**: `True` or `False`. To close self-service signup for good, see [FAIRDM_INVITATION_ONLY_SIGNUP](#fairdm_invitation_only_signup) and [How to close self-service signup](../../administrators/how-to/close-self-service-signup.md).
 
 ### `ACCOUNT_CONFIRM_EMAIL_ON_GET`
 
@@ -1109,7 +1116,7 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `int`
 - **Default**: `604800`, which is seven days. FairDM reads it with `getattr`, so the setting is absent unless a portal sets it.
 - **What it does**: How long, in seconds, a claim token works when `claim_via_token` is given one. An older token is refused with "Claim token has expired."
-- **Accepts**: A number of seconds. See [Profile claiming](../people-and-accounts/profile-claiming.md).
+- **Accepts**: A number of seconds. See [Profile claiming](../../framework/reference/people-and-accounts/profile-claiming.md).
 
 ### `CLAIM_TOKEN_SALT`
 
@@ -1123,30 +1130,30 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `dict[str, str]`
 - **Default**: `{"person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"}`
 - **What it does**: The form each kind of profile is edited with.
-- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. See [How to customise the profile form](../../how-to/people-and-accounts/customise-the-profile-form.md).
+- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. See [How to customise the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md).
 
 ## Records and content
 
 ### `ALLOWED_HTML_ATTRIBUTES`
 
-- **Type**: `dict[str, list[str]]`
-- **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
-- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. See [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md).
-- **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
+- **Type**: `list`
+- **Default**: `[]`
+- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it and sanitises with the default rules of nh3. See [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md).
+- **Accepts**: A list, with no effect on FairDM's rendering.
 
 ### `ALLOWED_HTML_TAGS`
 
 - **Type**: `list[str]`
-- **Default**: `a`, `abbr`, `b`, `blockquote`, `br`, `code`, `dd`, `del`, `dl`, `dt`, `em`, `h1` to `h6`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
-- **What it does**: The tags markdown rendering keeps. Any other tag is removed and its text kept, except `script` and `style`, which are removed with their content. `img` is left out, so a description cannot load an image from another server.
-- **Accepts**: A list of tag names. To allow images, add `img` here and its attributes to [`ALLOWED_HTML_ATTRIBUTES`](#allowed_html_attributes).
+- **Default**: A list of tags: `abbr`, `b`, `blockquote`, `br`, `dd`, `dl`, `dt`, `em`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
+- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
+- **Accepts**: A list, with no effect on FairDM's rendering.
 
 ### `ALLOWED_URL_SCHEMES`
 
 - **Type**: `list[str]`
-- **Default**: `["https", "mailto"]`
-- **What it does**: The schemes a link in rendered markdown may use. A link with any other scheme, plain `http` included, loses its address and keeps its text. Relative links are kept.
-- **Accepts**: A list of URL schemes, without the colon.
+- **Default**: `["https"]`
+- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
+- **Accepts**: A list, with no effect on FairDM's rendering.
 
 ### `EXPORT_FORMATS`
 
@@ -1188,14 +1195,14 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `list[str]`
 - **Default**: `["markdown.extensions.extra", "markdown.extensions.nl2br", "markdown.extensions.smarty", "markdown.extensions.sane_lists", "pymdownx.magiclink", "pymdownx.tilde"]`
 - **What it does**: The Python-Markdown extensions applied when markdown is rendered. The `safe_markdown` filter and the editor's live preview both read it, so a change applies to both. Adding an extension does not widen what the sanitiser keeps.
-- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. See [How to render markdown in a template](../../how-to/extending-pages/render-markdown-in-a-template.md).
+- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. See [How to render markdown in a template](../../framework/how-to/extending-pages/render-markdown-in-a-template.md).
 
 ### `FAIRDM_PROJECT`
 
 - **Type**: `dict`
 - **Default**: `{"keywords": []}`
 - **What it does**: The `keywords` key lists the vocabularies that get a keyword filter on the project list. Each becomes a filter named `keywords_` followed by the last part of the vocabulary's address. Without any, the list offers one generic `keywords` filter across all vocabularies.
-- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. See [How to filter projects by vocabulary keywords](../../how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md).
+- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. See [How to filter projects by vocabulary keywords](../../framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md).
 
 ### `IMPORT_EXPORT_FORMATS`
 
@@ -1218,7 +1225,7 @@ These settings configure the Django Control Room dashboard in the administration
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Lets a page on any website call the API. Credentials stay off, so a browser never sends the portal's sign-in cookie from another site, and a caller must send a token.
-- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. See [How to allow only some sites to call the API](../../how-to/rest-api/allow-only-some-sites-to-call-the-api.md).
+- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. See [How to allow only some sites to call the API](../../framework/how-to/rest-api/allow-only-some-sites-to-call-the-api.md).
 
 ### `CORS_ALLOWED_ORIGINS`
 
@@ -1240,8 +1247,8 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 - **Type**: `dict[str, str or None]`
 - **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
-- **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design.
-- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. See [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md).
+- **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
+- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. See [How to change the API rate limits](../../framework/how-to/rest-api/change-the-api-rate-limits.md).
 
 ### `FAIRDM_API_DESCRIPTION`
 
@@ -1269,7 +1276,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `str` or `None`
 - **Default**: Not set, which lets every signed-in person hold API tokens.
 - **What it does**: Names a function that decides who may see and use the API tokens pages. The function takes the signed-in user and returns whether they may. A visitor who is not signed in may never use them, and the function is not asked.
-- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. See [How to restrict API tokens to some people](../../how-to/rest-api/restrict-api-tokens-to-some-people.md).
+- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. See [How to restrict API tokens to some people](../../framework/how-to/rest-api/restrict-api-tokens-to-some-people.md).
 
 ### `NUM_PROXIES`
 
@@ -1278,7 +1285,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `int`
 - **Default**: The value of the `NUM_PROXIES` environment variable. Not set when the variable is unset, and a production portal then refuses to start (`fairdm.E601`). A variable that is not a whole number stops the settings from loading.
 - **What it does**: How many proxies stand between a visitor and the portal. The API and the search boxes use it to read the caller's address from `X-Forwarded-For`, so their limits count the right caller.
-- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [How to count API callers behind a proxy](../../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
+- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [How to count API callers behind a proxy](../how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
 
 ### `PAGE_SIZE`
 
@@ -1322,11 +1329,11 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `dict`
 - **Default**: `TITLE` from `FAIRDM_API_TITLE`, `DESCRIPTION` from `FAIRDM_API_DESCRIPTION`, `VERSION` `"1.0.0"`, `SERVE_INCLUDE_SCHEMA` `False`, `SWAGGER_UI_DIST` and `SWAGGER_UI_FAVICON_HREF` `"SIDECAR"`, `SCHEMA_PATH_PREFIX` `r"/api/v[0-9]+"`, `SORT_OPERATIONS` `False`, `ENUM_NAME_OVERRIDES` naming the project status, organization type and affiliation type enums, and `POSTPROCESSING_HOOKS` holding `drf_spectacular.hooks.postprocess_schema_enums` and `fairdm.api.schema.describe_api`.
 - **What it does**: Configures the OpenAPI schema and the interactive documentation. The bundled Swagger assets let the documentation work without internet access. The `describe_api` hook writes the portal's authentication, limits and paging into the description from the live settings.
-- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. See [How to customise the API documentation](../../how-to/rest-api/customise-the-api-documentation.md).
+- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. See [How to customise the API documentation](../../framework/how-to/rest-api/customise-the-api-documentation.md).
 
 ## Legal documents
 
-django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../people-and-accounts/legal-documents.md) describes the pages, and [Legal agreements](../../../administrators/explanation/legal-agreements.md) explains the rules.
+django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../../framework/reference/people-and-accounts/legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
 
 ### `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL`
 
@@ -1581,16 +1588,9 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 ### `DJANGO_SECURE_HSTS_PRELOAD`
 
 - **Type**: `bool`
-- **Default**: `False`
+- **Default**: `True`
 - **What it does**: Sets [`SECURE_HSTS_PRELOAD`](#secure_hsts_preload) in production.
 - **Accepts**: `True` or `False`.
-
-### `DJANGO_SECURE_HSTS_SECONDS`
-
-- **Type**: `int`
-- **Default**: `60`
-- **What it does**: Sets [`SECURE_HSTS_SECONDS`](#secure_hsts_seconds) in production.
-- **Accepts**: A number of seconds. `0` turns HSTS off.
 
 ### `DJANGO_SECURE_SSL_REDIRECT`
 
@@ -1637,7 +1637,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 ### `DJANGO_SUPERUSER_EMAIL`
 
 - **Type**: `str`
-- **Default**: `""`. Give an address: with none, `ADMINS` is empty and no one is emailed about server errors.
+- **Default**: `"super.user@example.com"`
 - **What it does**: The email address of the first administrator account, and the address in [`ADMINS`](#admins).
 - **Accepts**: An email address.
 
@@ -1715,7 +1715,7 @@ Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are de
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)).
+- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)).
 - **Accepts**: A bucket name.
 
 ### `S3_ENDPOINT_URL`
@@ -1760,5 +1760,6 @@ FairDM declares these variables when it builds the environment reader, and no se
 - `DJANGO_CACHE`
 - `DJANGO_READ_DOT_ENV_FILE`
 - `DJANGO_SECURE`
+- `DJANGO_SECURE_HSTS_SECONDS`
 - `FAIRDM_ALLOW_PUBLIC_REGISTRATION`
 - `USE_DOCKER`

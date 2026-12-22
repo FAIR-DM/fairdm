@@ -1,6 +1,6 @@
 # Container images
 
-This page describes the two base images FairDM publishes for portals, the tags they are published under, what the images contain, the variables and commands they understand, the start sequence, and the record of the image and database versions that FairDM declares. It does not give the steps to build or run a portal, which are in [Deployment](../../../portal-developers/guides/deployment.md), or the reasons behind the versioning, which are in [Which image version to use](../../../portal-developers/guides/deployment.md#which-version-to-use).
+This page describes the two base images FairDM publishes for portals, the tags they are published under, what the images contain, the variables and commands they understand, the start sequence, and the record of the image and database versions that FairDM declares. It does not give the steps to build or run a portal, which are in [Deployment](../guides/deployment.md), or the reasons behind the versioning, which are in [Which image version to use](../guides/deployment.md#which-version-to-use).
 
 ## The images
 
@@ -61,7 +61,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 
 ## Variables a production portal needs
 
-The `web` command starts the portal on the production baseline, so [the production checks](../../../administrators/reference/configuration-checks.md) apply. These variables are the ones the checks require. Each is described in [Settings](settings.md#environment-variables).
+The `web` command starts the portal on the production baseline, so [the production checks](../../administrators/reference/configuration-checks.md) apply. These variables are the ones the checks require. Each is described in [Settings](settings.md#environment-variables).
 
 | Variable | Required | Notes |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ A start step is a file in the start directory, `/docker-entrypoint.d` unless `FA
 | User, directory and environment | The user `fairdm`, in `/app`, with the container's environment |
 | A directory the `fairdm` user cannot read | Treated as empty, so no step runs |
 
-The `worker`, `beat` and any other command run no start steps. [How to add a start step to a container](../../../portal-developers/how-to/settings-and-deployment/add-a-start-step-to-a-container.md) shows how to add one.
+The `worker`, `beat` and any other command run no start steps. [How to add a start step to a container](../how-to/settings-and-deployment/add-a-start-step-to-a-container.md) shows how to add one.
 
 ## Portal image build arguments
 

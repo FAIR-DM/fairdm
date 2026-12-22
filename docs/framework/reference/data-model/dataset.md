@@ -18,7 +18,7 @@ A dataset is the unit a portal cites and distributes. Samples and measurements h
 | `created_by` | `ForeignKey` to `contributors.Person` | `None` | The person who created the dataset. Related name `created_datasets`. | Not editable. |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The dataset's credits. | |
 
-`FAIRDM_DEFAULT_LICENSE` is described on [Settings](../settings-and-deployment/settings.md). The default is read when a dataset is created. If the portal has not loaded its licences yet, the default is empty.
+`FAIRDM_DEFAULT_LICENSE` is described on [Settings](../../../portal-developers/reference/settings.md). The default is read when a dataset is created. If the portal has not loaded its licences yet, the default is empty.
 
 `tracker` is a `FieldTracker` from django-model-utils, which tells which fields a save changed. It adds no column.
 

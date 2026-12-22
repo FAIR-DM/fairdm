@@ -1,6 +1,6 @@
 # Entrance pages
 
-The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages) covers.
+The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages) covers.
 
 ## The layout
 
@@ -10,7 +10,7 @@ The layout is the `c-sign-in.split` component from daisy-cotton-ext, which FairD
 
 ## The pane
 
-The pane is the [`c-entrance.aside`](components.md#c-entranceaside) component. It shows these lines:
+The pane is the [`c-entrance.aside`](../../framework/reference/site-pages-and-appearance/components.md#c-entranceaside) component. It shows these lines:
 
 | Line | Where it comes from |
 |---|---|
@@ -19,7 +19,7 @@ The pane is the [`c-entrance.aside`](components.md#c-entranceaside) component. I
 | Description | The description saved in the portal identity, else the `PORTAL_DESCRIPTION` setting. Left out when there is neither. |
 | Run by | The name of the `Authority` saved in the portal identity (`fairdm.contrib.identity`), linked when it has an address. Left out when it has no name. |
 
-The identity and the authority are edited in the administration interface. The settings are described in [Settings](../settings-and-deployment/settings.md).
+The identity and the authority are edited in the administration interface. The settings are described in [Settings](settings.md).
 
 Nothing in the pane is needed to sign in.
 
@@ -30,11 +30,11 @@ Nothing in the pane is needed to sign in.
 | `cotton/entrance/aside.html` | The pane's words, the `c-entrance.aside` component. | `name`, `description`, `authority` and `authority_url`. |
 | `mvp_accounts/entrance/base.html` | The whole layout. It extends `mvp_accounts/entrance/layout.html`, whose blocks are `logo`, `heading`, `providers`, `content` and `footer`, and wraps `{{ block.super }}` in a layout component. | The page's own context, with `identity`, `config` and `page_config` from FairDM's context processor. |
 
-A portal's templates are found before FairDM's because a portal's apps are listed ahead of FairDM's ([ADR 0004](../../../adr/0004-portal-apps-precede-framework-apps.md)).
+A portal's templates are found before FairDM's because a portal's apps are listed ahead of FairDM's ([ADR 0004](../../adr/0004-portal-apps-precede-framework-apps.md)).
 
 The layouts daisy-cotton-ext ships, with the attributes and slots of each, are listed in its own documentation. django-mvp-accounts documents the pieces `{{ block.super }}` hands to the layout.
 
 ## Tasks
 
-- [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages)
-- [The sign-in pages](../../../portal-developers/guides/home-page-and-look.md#the-sign-in-pages)
+- [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages)
+- [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages)

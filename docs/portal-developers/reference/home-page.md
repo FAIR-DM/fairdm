@@ -1,6 +1,6 @@
 # Home page
 
-The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../../users/home.md). The settings that change the page are described in [Settings](../settings-and-deployment/settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
+The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](../../framework/reference/site-pages-and-appearance/dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
 
 The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is `fairdm.views.generic.FairDMHomeView`, routed at `/` in `fairdm.conf.urls`.
 
@@ -10,16 +10,16 @@ The page has no navigation bar, so the hero starts at the top of the window. The
 
 | Section | Block | Component | Context entry | Left out when |
 |---|---|---|---|---|
-| Hero | `landing.hero` | [`c-landing.hero`](components.md#c-landinghero) | `hero`, `allow_registration` | never |
-| Figures | `landing.stats` | [`c-landing.stats`](components.md#c-landingstats) | `portal_counts` | every count is zero |
-| About | `landing.about` | [`c-landing.about`](components.md#c-landingabout) | `about` | never |
-| Latest datasets | `landing.datasets` | [`c-landing.datasets`](components.md#c-landingdatasets) | `latest_datasets` | there is no public dataset |
-| Samples and measurements | `landing.types` | [`c-landing.types`](components.md#c-landingtypes) | `sample_types`, `measurement_types` | no type is registered |
-| Community | `landing.community` | [`c-landing.community`](components.md#c-landingcommunity) | `people`, `people_count`, `organizations` | there are no people and no organizations |
-| New projects | `landing.projects` | [`c-landing.projects`](components.md#c-landingprojects) | `latest_projects` | there is no public project |
-| API | `landing.api` | [`c-landing.api`](components.md#c-landingapi) | none: the template builds the address of the dataset endpoint | never |
-| Invitation | `landing.join` | [`c-landing.join`](components.md#c-landingjoin) | `about`, `allow_registration` | never |
-| Footer | `landing.footer` | [`c-landing.footer`](components.md#c-landingfooter) | `about`, `allow_registration` | never |
+| Hero | `landing.hero` | [`c-landing.hero`](../../framework/reference/site-pages-and-appearance/components.md#c-landinghero) | `hero`, `allow_registration` | never |
+| Figures | `landing.stats` | [`c-landing.stats`](../../framework/reference/site-pages-and-appearance/components.md#c-landingstats) | `portal_counts` | every count is zero |
+| About | `landing.about` | [`c-landing.about`](../../framework/reference/site-pages-and-appearance/components.md#c-landingabout) | `about` | never |
+| Latest datasets | `landing.datasets` | [`c-landing.datasets`](../../framework/reference/site-pages-and-appearance/components.md#c-landingdatasets) | `latest_datasets` | there is no public dataset |
+| Samples and measurements | `landing.types` | [`c-landing.types`](../../framework/reference/site-pages-and-appearance/components.md#c-landingtypes) | `sample_types`, `measurement_types` | no type is registered |
+| Community | `landing.community` | [`c-landing.community`](../../framework/reference/site-pages-and-appearance/components.md#c-landingcommunity) | `people`, `people_count`, `organizations` | there are no people and no organizations |
+| New projects | `landing.projects` | [`c-landing.projects`](../../framework/reference/site-pages-and-appearance/components.md#c-landingprojects) | `latest_projects` | there is no public project |
+| API | `landing.api` | [`c-landing.api`](../../framework/reference/site-pages-and-appearance/components.md#c-landingapi) | none: the template builds the address of the dataset endpoint | never |
+| Invitation | `landing.join` | [`c-landing.join`](../../framework/reference/site-pages-and-appearance/components.md#c-landingjoin) | `about`, `allow_registration` | never |
+| Footer | `landing.footer` | [`c-landing.footer`](../../framework/reference/site-pages-and-appearance/components.md#c-landingfooter) | `about`, `allow_registration` | never |
 
 Two more blocks complete the template:
 
@@ -69,6 +69,6 @@ The view also adds `people_count` (the number of people the portal lists) and `a
 
 ## Tasks
 
-- [How to add a panel to the dashboard](../../how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [A section of your own](../../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)
-- [What a section shows](../../../portal-developers/guides/home-page-and-look.md#what-a-section-shows)
+- [How to add a panel to the dashboard](../../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md)
+- [A section of your own](../guides/home-page-and-look.md#a-section-of-your-own)
+- [What a section shows](../guides/home-page-and-look.md#what-a-section-shows)

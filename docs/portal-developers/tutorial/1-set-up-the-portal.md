@@ -53,7 +53,7 @@ A FairDM portal starts as a folder with four short files, and Docker runs it wit
      venv:
    ```
 
-   The `postgres` service runs the portal's database, and the `django` service runs the portal on FairDM's [development image](../../framework/reference/settings-and-deployment/container-images.md). `DJANGO_SITE_NAME` is the [name your portal shows](../../framework/reference/settings-and-deployment/settings.md#django_site_name).
+   The `postgres` service runs the portal's database, and the `django` service runs the portal on FairDM's [development image](../reference/container-images.md). `DJANGO_SITE_NAME` is the [name your portal shows](../reference/settings.md#django_site_name).
 
 ## Install FairDM
 

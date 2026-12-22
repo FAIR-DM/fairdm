@@ -25,7 +25,7 @@ python manage.py migrate
 
 Every measurement already has a `sample`, the sample it was made on, and a `dataset`, the dataset it is published in. The two can differ. A grain size run published in this year's dataset can be made on a sample collected for an older one. A measurement's `sample` can be a sample of any type, so a grain size measurement made on a water sample is as valid as one made on a sediment sample.
 
-A measurement also has a name, an image, a `local_id`, a location and the descriptions, dates, identifiers and contributors every record has. The [measurement model reference](../../framework/reference/data-model/measurement.md) lists each one with its options. As with samples, a type can't declare a field with the name of one it inherits.
+A measurement also has a name, an image, a `local_id`, a location and the descriptions, dates, identifiers and contributors every record has. The [measurement model reference](../reference/measurement.md) lists each one with its options. As with samples, a type can't declare a field with the name of one it inherits.
 
 ## How a result is shown
 

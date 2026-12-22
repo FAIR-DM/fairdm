@@ -1,6 +1,6 @@
 # Model configuration
 
-This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../../../portal-developers/guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](registry.md).
+This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](../../framework/reference/registering-types/registry.md).
 
 ## Import
 
@@ -86,7 +86,7 @@ Type: `list[str] | None`. Default: `None`, which adds nothing.
 
 The paths that the listing's search box matches besides the ones every record of the kind is searched by, through the `q` filter of the generated filter set. Every sample is searched by its name, local ID and UUID, and every measurement by its name and UUID. A path you list is searched as well, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in `admin_list_display`.
 
-Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. See [Searching more fields](../../../portal-developers/guides/registering-a-type.md#searching-more-fields).
+Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. See [Searching more fields](../guides/registering-a-type.md#searching-more-fields).
 
 ### `display_name`
 
@@ -129,7 +129,7 @@ Each of these replaces one generated component. Each has the type `type | str | 
 | `serializer_class` | serializer | `rest_framework.serializers.BaseSerializer`, and the base serializer of the type's kind when the API loads: `BaseSampleSerializer` or `BaseMeasurementSerializer` |
 | `admin_class` | admin | `django.contrib.admin.ModelAdmin`, and `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind |
 
-A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. See [How to customise a generated component](../../how-to/extending-pages/customise-a-generated-component.md).
+A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. See [How to customise a generated component](../../framework/how-to/extending-pages/customise-a-generated-component.md).
 
 ## Components
 
@@ -143,7 +143,7 @@ The five components are the rows of `fairdm.registry.config.COMPONENTS`. A facto
 | serializer | `serializer_fields` | `serializer_class` | `SerializerFactory` | `options`, `tags` |
 | admin | `admin_list_display` | `admin_class` | `AdminFactory` | |
 
-What each factory chooses is in [What registering a type produces](../../../portal-developers/guides/registering-a-type.md#what-it-produces).
+What each factory chooses is in [What registering a type produces](../guides/registering-a-type.md#what-it-produces).
 
 ## How a field list is resolved
 
@@ -157,7 +157,7 @@ It then flattens tuples and removes every name in `exclude`.
 
 The framework's own choice is every field of the model that can be edited, except the primary key, the polymorphic type columns, the inheritance pointers that end in `_ptr`, a field named `password`, fields that fill themselves in with `auto_now` or `auto_now_add`, and many-to-many fields that use an explicit through model. Reverse relations are not fields of the model and are never part of it. A portal that wants a field from this list to be absent says so in `exclude`, and one that wants it present says so in a list.
 
-The measurement base configuration changes the rule for three components. See [Measurement model](../data-model/measurement.md#base-configuration).
+The measurement base configuration changes the rule for three components. See [Measurement model](measurement.md#base-configuration).
 
 ## Methods
 
@@ -212,8 +212,8 @@ The API documentation shows `description`, `authority`, `citation` and `keywords
 
 | Class | Module | Described on |
 |---|---|---|
-| `BaseSampleConfiguration` | `fairdm.core.sample.config` | [Sample model](../data-model/sample.md#base-configuration) |
-| `BaseMeasurementConfiguration` | `fairdm.core.measurement.config` | [Measurement model](../data-model/measurement.md#base-configuration) |
+| `BaseSampleConfiguration` | `fairdm.core.sample.config` | [Sample model](sample.md#base-configuration) |
+| `BaseMeasurementConfiguration` | `fairdm.core.measurement.config` | [Measurement model](measurement.md#base-configuration) |
 
 ## Refused configurations
 

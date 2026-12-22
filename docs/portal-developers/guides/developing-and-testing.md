@@ -72,7 +72,7 @@ Each entry maps a model's label to the dotted path of its factory, and the comma
 python manage.py generate_fake_data --projects 3 --max-samples 10
 ```
 
-Like the accounts, the command runs only in development. The projects and datasets it makes are private. The [management commands reference](../../framework/reference/settings-and-deployment/management-commands.md#generate_fake_data) lists every option. The FairDM repository's own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under [development accounts](../../framework/reference/development-and-testing/development-accounts.md), and `demo/seed/` is a pattern for seeds of your own.
+Like the accounts, the command runs only in development. The projects and datasets it makes are private. The [management commands reference](../reference/management-commands.md#generate_fake_data) lists every option. The FairDM repository's own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under [development accounts](../reference/development-accounts.md), and `demo/seed/` is a pattern for seeds of your own.
 
 :::{admonition} --clear deletes every record
 :class: warning
@@ -132,7 +132,7 @@ A factory makes the record and its parents and stops. It creates descriptions an
 project = ProjectFactory(descriptions=2, descriptions__types=["Abstract", "Objectives"], dates=1)
 ```
 
-A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. The [factories reference](../../framework/reference/development-and-testing/factories.md) lists every factory and argument.
+A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. The [factories reference](../reference/factories.md) lists every factory and argument.
 
 :::{admonition} Factories are for tests
 :class: note

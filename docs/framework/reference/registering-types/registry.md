@@ -1,6 +1,6 @@
 # The registry
 
-This page describes the registry, the object that holds every registered sample and measurement type, with the `register` decorator, the lookups, the exceptions and the template tag that read it. It does not describe the options of a configuration, which are on [Model configuration](model-configuration.md), or show how to register or find types, which is in [Registering a type](../../../portal-developers/guides/registering-a-type.md) and [How to loop over the registered types](../../how-to/forms-and-lists-in-code/loop-over-the-registered-types.md).
+This page describes the registry, the object that holds every registered sample and measurement type, with the `register` decorator, the lookups, the exceptions and the template tag that read it. It does not describe the options of a configuration, which are on [Model configuration](../../../portal-developers/reference/model-configuration.md), or show how to register or find types, which is in [Registering a type](../../../portal-developers/guides/registering-a-type.md) and [How to loop over the registered types](../../how-to/forms-and-lists-in-code/loop-over-the-registered-types.md).
 
 ## Import
 
@@ -27,7 +27,7 @@ A class decorator. It builds one instance of `config_cls` with no arguments, reg
 | Raises | When |
 |---|---|
 | `ValueError` | `config_cls` has no `model` attribute, or it is empty. |
-| `ConfigurationError` | The configuration or the model is refused. See [Refused configurations](model-configuration.md#refused-configurations). |
+| `ConfigurationError` | The configuration or the model is refused. See [Refused configurations](../../../portal-developers/reference/model-configuration.md#refused-configurations). |
 | `DuplicateRegistrationError` | The model is already registered. |
 
 ## `registry.register`

@@ -27,7 +27,7 @@ This guide gives the project list one filter for each controlled vocabulary you 
    }
    ```
 
-   The general rule for overriding a FairDM setting is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting). The setting itself is described in [Settings](../../reference/settings-and-deployment/settings.md).
+   The general rule for overriding a FairDM setting is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting). The setting itself is described in [Settings](../../../portal-developers/reference/settings.md).
 
 3. Restart the portal.
 

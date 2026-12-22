@@ -4,7 +4,7 @@ The API documentation at `/api/v1/docs/` is generated from the routes the portal
 
 ## Before you start
 
-You need to edit the portal's settings module, the one that calls `fairdm.setup()`. The settings used here are described in [Settings](../../reference/settings-and-deployment/settings.md).
+You need to edit the portal's settings module, the one that calls `fairdm.setup()`. The settings used here are described in [Settings](../../../portal-developers/reference/settings.md).
 
 ## Steps
 

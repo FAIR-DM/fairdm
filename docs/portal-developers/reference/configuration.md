@@ -1,6 +1,6 @@
 # Configuration
 
-This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Settings](../../../portal-developers/guides/settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../../administrators/reference/configuration-checks.md).
+This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Settings](../guides/settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## `fairdm.setup()`
 
@@ -29,7 +29,7 @@ fairdm.setup()
 | `base_dir` | `Path` | The directory above the one holding the calling settings module | The directory FairDM looks in for the environment files, `templates/`, `assets/`, `fixtures/` and `project/locale/`, and where it puts `static/` and `media/`. It becomes the `BASE_DIR` setting. | A `Path` to a directory |
 | `env_file` | `str` | `None` | An environment file read last, which overwrites variables already set. A path that does not exist is ignored. | A file path |
 
-`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, as [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting) shows.
+`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, as [Changing a setting](../guides/settings.md#changing-a-setting) shows.
 
 `setup()` raises `ImproperlyConfigured` when an addon's setup module cannot be found or fails while `DJANGO_ENV` is anything but `development`. It raises `SystemCheckError` when `PARLER_LANGUAGES` names a language that `LANGUAGES` does not include.
 
@@ -62,7 +62,7 @@ FairDM ships one override module, for `development`. Every other name composes t
 
 A layer chosen by existence is skipped without error when its file is missing. If the settings module has no file on disk, FairDM skips layer 4 and logs a warning.
 
-If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [A setting for one environment](../../../portal-developers/guides/settings.md#a-setting-for-one-environment) shows how to add one.
+If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [A setting for one environment](../guides/settings.md#a-setting-for-one-environment) shows how to add one.
 
 ### Baseline modules
 
@@ -97,7 +97,7 @@ An addon is a package that contributes settings. FairDM imports each package nam
 
 `setup()` applies an addon's settings and nothing else. An addon adds its apps and middleware by assigning `INSTALLED_APPS` and `MIDDLEWARE` in its setup module, and FairDM includes a `urls` module in the addon's package at the site root in `fairdm.conf.urls`.
 
-[How to create an addon](../../how-to/extending-pages/create-an-addon.md) shows how to write one.
+[How to create an addon](../../framework/how-to/extending-pages/create-an-addon.md) shows how to write one.
 
 ## Environment files
 
@@ -126,4 +126,4 @@ The command reports layers 1 to 4. An assignment in the portal's settings module
 
 ## Boot checks
 
-When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../../administrators/reference/configuration-checks.md).
+When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).

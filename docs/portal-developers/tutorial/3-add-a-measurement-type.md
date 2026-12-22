@@ -32,7 +32,7 @@ A measurement type records the result of one kind of analysis made on a sample. 
            verbose_name_plural = "Density Measurements"
    ```
 
-   `DensityMeasurement` builds on FairDM's `Measurement`, so every density measurement already has a name, a sample, a dataset and the other fields of the [measurement model](../../framework/reference/data-model/measurement.md). FairDM shows a measurement's result from [the fields named `value` and `uncertainty`](../guides/measurement-types.md#how-a-result-is-shown).
+   `DensityMeasurement` builds on FairDM's `Measurement`, so every density measurement already has a name, a sample, a dataset and the other fields of the [measurement model](../reference/measurement.md). FairDM shows a measurement's result from [the fields named `value` and `uncertainty`](../guides/measurement-types.md#how-a-result-is-shown).
 
 2. Describe the new table in a migration.
 

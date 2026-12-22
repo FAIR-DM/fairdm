@@ -30,7 +30,7 @@ Each section is a template block named `landing.<section>`. To add one, add `fai
 
 `{{ block.super }}` draws the section FairDM puts in the block, so the funding section appears straight after the about section. A block filled without it replaces FairDM's section. The portal's template is found before FairDM's because [a portal's apps are listed ahead of FairDM's](../../adr/0004-portal-apps-precede-framework-apps.md).
 
-The page has no navigation bar, so the hero starts at the top of the window. To put one back, fill the empty `landing.header` block with `<c-app.header />`. The [home page reference](../../framework/reference/site-pages-and-appearance/home-page.md) lists every block in order, with the component that draws it.
+The page has no navigation bar, so the hero starts at the top of the window. To put one back, fill the empty `landing.header` block with `<c-app.header />`. The [home page reference](../reference/home-page.md) lists every block in order, with the component that draws it.
 
 ## What a section shows
 
@@ -106,7 +106,7 @@ The sign-in, sign-up and password pages show their form in one half of the windo
 
 The pane is a [Cotton](https://django-cotton.com/) component, and `<c-vars>` declares the four values it receives. The portal's name is a paragraph rather than a heading, because each entrance page already has one top-level heading, on its form. The pane is drawn only in windows wider than 1024 pixels.
 
-The layout itself, with the pane on the other side or another background, comes from `mvp_accounts/entrance/base.html`. The [entrance pages reference](../../framework/reference/site-pages-and-appearance/entrance-pages.md) describes the template and what to keep when replacing it.
+The layout itself, with the pane on the other side or another background, comes from `mvp_accounts/entrance/base.html`. The [entrance pages reference](../reference/entrance-pages.md) describes the template and what to keep when replacing it.
 
 ## Links to legal documents
 

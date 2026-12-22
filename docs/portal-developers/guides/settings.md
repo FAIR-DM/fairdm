@@ -32,7 +32,7 @@ Assign a setting after the call. The sediment portal declares its vocabulary, de
 
 For a list or a dictionary, change it in place so that the entries FairDM put there stay. `MVP_CONFIG["theme"] = ...` replaces one key and keeps the rest of `MVP_CONFIG`, which holds the site's name and the header's layout, and `LOGGING["loggers"]["sediments"]` adds a logger beside FairDM's. A whole new `MVP_CONFIG` or `LOGGING` would lose FairDM's entries. A list grows the same way, as in `AUTH_PASSWORD_VALIDATORS = AUTH_PASSWORD_VALIDATORS + [...]`.
 
-`REST_FRAMEWORK`, `SPECTACULAR_SETTINGS` and `THUMBNAIL_ALIASES` hold entries that FairDM's pages need, so change their keys rather than replacing them. The [settings reference](../../framework/reference/settings-and-deployment/settings.md) lists every setting with its type and default, and says which ones are safe to replace.
+`REST_FRAMEWORK`, `SPECTACULAR_SETTINGS` and `THUMBNAIL_ALIASES` hold entries that FairDM's pages need, so change their keys rather than replacing them. The [settings reference](../reference/settings.md) lists every setting with its type and default, and says which ones are safe to replace.
 
 To see the value Django uses:
 
@@ -101,4 +101,4 @@ To see which layers applied, run `show_config`:
 DJANGO_ENV=production python manage.py show_config
 ```
 
-It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config LANGUAGES` says which layer set it. It can't see assignments made after `setup()`, so it reports the layer before yours. The [configuration reference](../../framework/reference/settings-and-deployment/configuration.md) describes `setup()` and `show_config` in full.
+It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config LANGUAGES` says which layer set it. It can't see assignments made after `setup()`, so it reports the layer before yours. The [configuration reference](../reference/configuration.md) describes `setup()` and `show_config` in full.

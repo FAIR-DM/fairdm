@@ -23,7 +23,7 @@ You need a measurement type. This guide uses `GrainSizeMeasurement` from [How to
            return self.exclude(uncertainty__isnull=True)
    ```
 
-   Subclassing `MeasurementQuerySet`, not `QuerySet`, keeps `with_related()`, `with_metadata()`, the location lookups and the visibility methods. They are listed on [Measurement model](../../reference/data-model/measurement.md#queryset).
+   Subclassing `MeasurementQuerySet`, not `QuerySet`, keeps `with_related()`, `with_metadata()`, the location lookups and the visibility methods. They are listed on [Measurement model](../../../portal-developers/reference/measurement.md#queryset).
 
 2. Attach the queryset to the model as its manager. Define the queryset above the model.
 

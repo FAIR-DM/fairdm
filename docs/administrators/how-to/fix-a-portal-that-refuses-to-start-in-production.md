@@ -2,7 +2,7 @@
 
 A portal on the production configuration stops at start-up when a production-critical check fails, and it lists every failing check in one message. Each section below is headed by what you see, gives the cause in one sentence and then the fix.
 
-Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../framework/reference/settings-and-deployment/configuration.md).
+Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../portal-developers/reference/configuration.md).
 
 ## The portal stops with "FairDM production configuration is invalid"
 

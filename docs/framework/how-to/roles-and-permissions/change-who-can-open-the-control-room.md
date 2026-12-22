@@ -4,7 +4,7 @@ Every portal comes with the Django Control Room dashboard in its administration 
 
 By default only superusers can open it, the Redis panel is read-only, the agent interface is off, and nothing leaves the portal. A superuser whose staff flag is cleared is refused, because the panels require both. Every control-room panel package installed in the environment appears on the dashboard, including ones you add yourself.
 
-Each package reads its own settings dictionary. The names are in [Settings](../../reference/settings-and-deployment/settings.md#operations-dashboard). Assign a dictionary in your settings module after `fairdm.setup()`, as described in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting). Assigning a dictionary replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
+Each package reads its own settings dictionary. The names are in [Settings](../../../portal-developers/reference/settings.md#operations-dashboard). Assign a dictionary in your settings module after `fairdm.setup()`, as described in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting). Assigning a dictionary replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
 
 ## Let a group open one panel
 

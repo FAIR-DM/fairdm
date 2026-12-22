@@ -1,6 +1,6 @@
 # Dashboard page
 
-The address `/` shows two pages. A signed-in user gets the dashboard (`fairdm/dashboard.html`), which this page describes: its places, the template blocks that hold them and the view that feeds them. Everyone else gets the landing page, described in [Home page](home-page.md). What a signed-in person sees on the screen is described in [the home screen](../../../users/home.md).
+The address `/` shows two pages. A signed-in user gets the dashboard (`fairdm/dashboard.html`), which this page describes: its places, the template blocks that hold them and the view that feeds them. Everyone else gets the landing page, described in [Home page](../../../portal-developers/reference/home-page.md). What a signed-in person sees on the screen is described in [the home screen](../../../users/home.md).
 
 The dashboard is drawn by `fairdm.views.generic.FairDMHomeView`, the same view as the landing page, routed at `/` in `fairdm.conf.urls`. The page's heading greets the person and links to their public profile.
 

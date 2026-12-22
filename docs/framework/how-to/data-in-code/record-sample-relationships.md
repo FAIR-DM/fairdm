@@ -48,7 +48,7 @@ Both samples must already be saved. This guide uses `core` for the parent and `s
 
 ## The result
 
-The relationship is saved, and the sample's page lists its parents and subsamples. The methods are listed on [Sample model](../../reference/data-model/sample.md#methods).
+The relationship is saved, and the sample's page lists its parents and subsamples. The methods are listed on [Sample model](../../../portal-developers/reference/sample.md#methods).
 
 `SampleRelation` refuses three things, on `save()` as well as in a form:
 

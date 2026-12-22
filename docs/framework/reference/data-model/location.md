@@ -86,7 +86,7 @@ A mixin for a `ModelForm` of a model that has the three fields.
 | On clean, puts the point on `location` and the elevation and uncertainty on the instance | `location` is among the form's fields |
 | Clears all three when the coordinates are cleared | The coordinates are submitted empty |
 
-`SampleFormMixin` and `MeasurementFormMixin` include it. See [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md).
+`SampleFormMixin` and `MeasurementFormMixin` include it. See [Form and filter mixins](../../../portal-developers/reference/form-and-filter-mixins.md).
 
 ## Queryset lookups
 

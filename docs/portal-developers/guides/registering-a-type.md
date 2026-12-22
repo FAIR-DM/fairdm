@@ -103,7 +103,7 @@ A type can say what it is, who maintains it and how to cite its protocol. The po
 :dedent: 4
 ```
 
-`ModelMetadata` and `Authority` come from `fairdm.registry`, as does `Citation`, which takes a `text` and a `doi`. Every attribute is optional. `display_name` and `description` on the configuration are shorter alternatives when there is no more to say. The [model configuration reference](../../framework/reference/registering-types/model-configuration.md#modelmetadata) lists each attribute and where it is shown.
+`ModelMetadata` and `Authority` come from `fairdm.registry`, as does `Citation`, which takes a `text` and a `doi`. Every attribute is optional. `display_name` and `description` on the configuration are shorter alternatives when there is no more to say. The [model configuration reference](../reference/model-configuration.md#modelmetadata) lists each attribute and where it is shown.
 
 ## Taking over a part
 
@@ -119,4 +119,4 @@ config.get_table_class()  # the table the listing draws
 config.resolve_fields("table")  # ["name", "core_number", "depth", "texture", "dataset"]
 ```
 
-A part can't have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up. Every option, accessor and refused configuration is in the [model configuration reference](../../framework/reference/registering-types/model-configuration.md).
+A part can't have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up. Every option, accessor and refused configuration is in the [model configuration reference](../reference/model-configuration.md).

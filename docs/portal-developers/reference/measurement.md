@@ -1,6 +1,6 @@
 # Measurement
 
-`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../../../portal-developers/guides/sample-types.md#how-types-are-stored).
+`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored).
 
 ## Base model
 
@@ -12,7 +12,7 @@ Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm
 
 ## Fields
 
-A measurement has the fields of [every record](index.md#fields-every-record-has) and these.
+A measurement has the fields of [every record](../../framework/reference/data-model/index.md#fields-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ A measurement has the fields of [every record](index.md#fields-every-record-has)
 | `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies. | A number of zero or more. Needs a location. |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. | |
 
-The location fields are described on [Location fields](location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. See [ADR 0033](../../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md).
+The location fields are described on [Location fields](../../framework/reference/data-model/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. See [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md).
 
 ### The value fields
 
@@ -36,7 +36,7 @@ The location fields are described on [Location fields](location.md). A measureme
 | `value` | The measurement type | The result. A quantity field, or a plain number. |
 | `uncertainty` | The measurement type | The uncertainty of `value`. Optional. |
 
-The rules are described in [How a measurement reports its value](../../../portal-developers/guides/measurement-types.md#how-a-result-is-shown).
+The rules are described in [How a measurement reports its value](../guides/measurement-types.md#how-a-result-is-shown).
 
 ### Names a type cannot reuse
 
@@ -61,7 +61,7 @@ A field on a measurement type that has one of these names clashes with an inheri
 | Rows | Types | `value` |
 |---|---|---|
 | `MeasurementDescription` | `measurement-conditions`, `measurement-setup`, `measurement-tear-down`, `other` | Text of at most 20,000 characters. |
-| `MeasurementDate` | `setup`, `tear-down` | A partial date. See [Model fields](../../../portal-developers/reference/model-fields.md). |
+| `MeasurementDate` | `setup`, `tear-down` | A partial date. See [Model fields](model-fields.md). |
 | `MeasurementIdentifier` | `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 The roles a person or organization can hold on a measurement, by identifier, are `measurement-preparation`, `measurement-collection` and `support`.
@@ -91,7 +91,7 @@ The roles a person or organization can hold on a measurement, by identifier, are
 
 ## Queryset
 
-`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as in [How to add queryset methods to a measurement type](../../how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.md).
+`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as in [How to add queryset methods to a measurement type](../../framework/how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.md).
 
 | Method | Returns |
 |---|---|
@@ -108,7 +108,7 @@ The roles a person or organization can hold on a measurement, by identifier, are
 | `accessible_to(user, level)` | The measurements the user may act on at a level. |
 | `instance_of(*types)` and `not_instance_of(*types)` | Measurements that are, or are not, of the given types. These come from [django-polymorphic](https://django-polymorphic.readthedocs.io/). |
 
-A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../roles-and-permissions/contribution-levels-and-record-access.md).
+A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
 
 ## Meta
 
@@ -131,12 +131,12 @@ A measurement follows its own dataset for access, not its sample's. The visibili
 | `display_name` | `Measurement` |
 | `description` | `Observation or calculation recorded from a sample` |
 
-For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. See [Model configuration](../registering-types/model-configuration.md).
+For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. See [Model configuration](model-configuration.md).
 
 ## Admin, form and filter bases
 
 | Class | Module | Described on |
 |---|---|---|
-| `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#the-admin-page) |
-| `MeasurementFormMixin` | `fairdm.core.measurement.forms` | [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md) |
-| `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md) |
+| `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#the-admin-page) |
+| `MeasurementFormMixin` | `fairdm.core.measurement.forms` | [Form and filter mixins](form-and-filter-mixins.md) |
+| `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](form-and-filter-mixins.md) |

@@ -16,7 +16,7 @@ Migrating the portal creates two periodic tasks. You see them in the admin under
 | Back up the database (`fairdm.backups.tasks.backup_database`) | Writes a dump of the database in PostgreSQL's custom format |
 | Back up the media (`fairdm.backups.tasks.backup_media`) | Writes a compressed archive of the media files |
 
-Each runs on Sunday at 03:00 in the portal's [`TIME_ZONE`](../../../framework/reference/settings-and-deployment/settings.md#time_zone). In production the backups go to the media bucket, [`S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#s3_bucket_name), under `backups/`, or to the bucket in [`BACKUP_S3_BUCKET_NAME`](../../../framework/reference/settings-and-deployment/settings.md#backup_s3_bucket_name) when you set it. In development they go to the directory in [`BACKUP_DIR`](../../../framework/reference/settings-and-deployment/settings.md#backup_dir). After each backup the oldest beyond [`BACKUP_KEEP`](../../../framework/reference/settings-and-deployment/settings.md#backup_keep) are removed, four of each kind by default.
+Each runs on Sunday at 03:00 in the portal's [`TIME_ZONE`](../../reference/settings.md#time_zone). In production the backups go to the media bucket, [`S3_BUCKET_NAME`](../../reference/settings.md#s3_bucket_name), under `backups/`, or to the bucket in [`BACKUP_S3_BUCKET_NAME`](../../reference/settings.md#backup_s3_bucket_name) when you set it. In development they go to the directory in [`BACKUP_DIR`](../../reference/settings.md#backup_dir). After each backup the oldest beyond [`BACKUP_KEEP`](../../reference/settings.md#backup_keep) are removed, four of each kind by default.
 
 A production portal whose own settings point `STORAGES["dbbackup"]` at its local disk reports [`fairdm.W700`](../../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server.
 
@@ -38,7 +38,7 @@ FairDM creates a task only when it is missing. A schedule you change, or a task 
    docker exec my-portal-web python manage.py backup
    ```
 
-   Add `--database-only` or `--media-only` to write one of the two. See [`backup`](../../../framework/reference/settings-and-deployment/management-commands.md#backup).
+   Add `--database-only` or `--media-only` to write one of the two. See [`backup`](../../reference/management-commands.md#backup).
 
 5. Keep more or fewer backups. Set `BACKUP_KEEP` in the environment to the number of backups of each kind to keep.
 
