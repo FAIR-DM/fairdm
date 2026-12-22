@@ -65,21 +65,10 @@ html_theme_options.update(
 
 exclude_patterns = [*exclude_patterns, "agents/**", "portal-developers/example/**"]
 
-# Old addresses of pages that were merged into others. The published site and search results still
-# link to them, so each one forwards to the section that now holds its content.
-redirects = {
-    "portal-developers/how-to/your-data-model/add-a-sample-type": "../../guides/sample-and-measurement-types.html#a-sample-type",
-    "portal-developers/how-to/your-data-model/add-a-measurement-type": "../../guides/sample-and-measurement-types.html#a-measurement-type",
-    "portal-developers/how-to/your-data-model/give-a-sample-or-measurement-type-its-own-overview-page": "../../guides/sample-and-measurement-types.html#a-page-of-its-own",
-    "framework/explanation/sample-and-measurement-storage": "../../portal-developers/guides/sample-and-measurement-types.html#how-types-are-stored",
-    "framework/explanation/how-a-measurement-reports-its-value": "../../portal-developers/guides/sample-and-measurement-types.html#how-a-result-is-shown",
-    "framework/reference/data-model/model-fields": "../../../portal-developers/reference/model-fields.html",
-}
 extensions = [
     *extensions,
     "sphinxcontrib.mermaid",
     "sphinxcontrib.bibtex",
-    "sphinx_reredirects",
     "builtin_annotations",
 ]
 
