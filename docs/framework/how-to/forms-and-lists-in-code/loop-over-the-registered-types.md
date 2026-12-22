@@ -4,7 +4,7 @@ The registry knows every sample and measurement type in the portal, so code that
 
 ## Before you start
 
-You need at least one registered type. See [How to register a sample or measurement type](../../../portal-developers/how-to/your-data-model/register-a-sample-or-measurement-type.md).
+You need at least one registered type. See [Registering a type](../../../portal-developers/guides/registering-a-type.md).
 
 ## Steps
 

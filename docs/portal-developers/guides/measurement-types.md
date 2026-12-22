@@ -57,9 +57,10 @@ A measurement type is registered in the app's `config.py`, beside the app's samp
 :language: python
 :caption: sediments/config.py
 :pyobject: GrainSizeMeasurementConfig
+:end-before: form_fields
 ```
 
-`BaseMeasurementConfiguration` comes from `fairdm.core.measurement.config`. Starting from its `fields` keeps the name, sample and dataset that every measurement form, table and API response needs, and the [model configuration reference](../../framework/reference/registering-types/model-configuration.md) has every other option. The portal checks the registration when it starts, and `registry.is_registered('sediments.grainsizemeasurement')` returns `True` once it is read.
+`BaseMeasurementConfiguration` comes from `fairdm.core.measurement.config`. Starting from its `fields` keeps the name, sample and dataset that every measurement form, table and API response needs. The [registering guide](registering-a-type.md) has the other options. The portal checks the registration when it starts, and `registry.is_registered('sediments.grainsizemeasurement')` returns `True` once it is read.
 
 Measurements are stored as samples are, in a table for each type joined to one base table, as the [sample types guide explains](sample-types.md#how-types-are-stored). `Measurement.objects.all()` returns every measurement, each as its own type, and `GrainSizeMeasurement.objects.all()` only grain size measurements.
 

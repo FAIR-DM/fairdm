@@ -51,9 +51,10 @@ The portal builds nothing for a type until it is registered. Registration goes i
 :language: python
 :caption: sediments/config.py
 :pyobject: SedimentSampleConfig
+:end-before: search_fields
 ```
 
-`register` comes from `fairdm.registry`, and `BaseSampleConfiguration` from `fairdm.core.sample.config`. `fields` names the fields the type's form, table, filters, API and admin page use. Starting from `BaseSampleConfiguration.fields` keeps the fields every sample shares, and the [model configuration reference](../../framework/reference/registering-types/model-configuration.md) has every other option. A mistake in a registration, such as registering `Sample` itself, stops the portal at start-up with an error that says what is wrong.
+`register` comes from `fairdm.registry`, and `BaseSampleConfiguration` from `fairdm.core.sample.config`. `fields` names the fields the type's form, table, filters, API and admin page use. Starting from `BaseSampleConfiguration.fields` keeps the fields every sample shares. The [registering guide](registering-a-type.md) explains what a registration produces and the options it takes. A mistake in a registration, such as registering `Sample` itself, stops the portal at start-up with an error that says what is wrong.
 
 To check that the portal knows the type, ask the registry:
 

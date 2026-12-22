@@ -4,7 +4,7 @@ A sample or measurement type always returns the fields common to its kind and it
 
 ## Before you start
 
-- Register the type. See [How to register a sample or measurement type](../your-data-model/register-a-sample-or-measurement-type.md).
+- Register the type. See [Registering a type](../../guides/registering-a-type.md).
 - The examples use a sample type `PlantSample` with the fields `species`, `collected_on`, `dry_weight_g`, `lab_code` and `parent_plant`, a foreign key to another sample. Use your own type's names.
 
 ## Steps

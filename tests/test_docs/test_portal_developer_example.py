@@ -35,6 +35,11 @@ texture = SedimentSample._meta.get_field("texture")
 assert texture.vocabulary_uris() == (SEDIMENT_TEXTURE,)
 assert hasattr(SedimentSample, "get_texture_label")
 
+config = registry.get_for_model(SedimentSample)
+assert config.resolve_fields("table") == ["name", "core_number", "depth", "texture", "dataset"]
+assert config.get_search_fields() == ["name", "local_id", "uuid", "core_number"]
+assert config.get_table_class() is not None
+
 measurement = GrainSizeMeasurement(
     name="Run 1",
     value=ureg.Quantity(Decimal("48.25"), "micrometer"),

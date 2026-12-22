@@ -4,7 +4,7 @@ A registered type gets five generated components: a form, a table, a filter set,
 
 ## Before you start
 
-You need a registered type. See [How to register a sample or measurement type](../../../portal-developers/how-to/your-data-model/register-a-sample-or-measurement-type.md). This guide uses `PlantSample`, a sample type in an app named `fieldwork`, with the fields `species`, `collected_on` and `notes`. Use the first of the three sections below that does what you need.
+You need a registered type. See [Registering a type](../../../portal-developers/guides/registering-a-type.md). This guide uses `PlantSample`, a sample type in an app named `fieldwork`, with the fields `species`, `collected_on` and `notes`. Use the first of the three sections below that does what you need.
 
 ## Give one component its own fields
 

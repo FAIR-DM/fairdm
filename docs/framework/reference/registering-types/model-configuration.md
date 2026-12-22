@@ -1,6 +1,6 @@
 # Model configuration
 
-This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [How to register a sample or measurement type](../../../portal-developers/how-to/your-data-model/register-a-sample-or-measurement-type.md), or describe the registry that stores configurations, which is in [The registry](registry.md).
+This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../../../portal-developers/guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](registry.md).
 
 ## Import
 
@@ -86,7 +86,7 @@ Type: `list[str] | None`. Default: `None`, which adds nothing.
 
 The paths that the listing's search box matches besides the ones every record of the kind is searched by, through the `q` filter of the generated filter set. Every sample is searched by its name, local ID and UUID, and every measurement by its name and UUID. A path you list is searched as well, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in `admin_list_display`.
 
-Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. See [How to search a registered type by more than its name](../../../portal-developers/how-to/your-data-model/search-a-registered-type-by-more-than-its-name.md).
+Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. See [Searching more fields](../../../portal-developers/guides/registering-a-type.md#searching-more-fields).
 
 ### `display_name`
 
@@ -143,7 +143,7 @@ The five components are the rows of `fairdm.registry.config.COMPONENTS`. A facto
 | serializer | `serializer_fields` | `serializer_class` | `SerializerFactory` | `options`, `tags` |
 | admin | `admin_list_display` | `admin_class` | `AdminFactory` | |
 
-What each factory chooses is in [What registering a type produces](../../explanation/what-registering-a-type-produces.md).
+What each factory chooses is in [What registering a type produces](../../../portal-developers/guides/registering-a-type.md#what-it-produces).
 
 ## How a field list is resolved
 

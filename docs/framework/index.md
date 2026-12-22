@@ -166,8 +166,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 ## Explanation
 
-- [Configuration over code](explanation/configuration-over-code.md)
-- [What registering a type produces](explanation/what-registering-a-type-produces.md)
 - [Portal settings](explanation/portal-settings.md)
 - [How the container images are versioned](explanation/how-the-container-images-are-versioned.md)
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
@@ -217,8 +215,6 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
-explanation/configuration-over-code
-explanation/what-registering-a-type-produces
 explanation/portal-settings
 explanation/how-the-container-images-are-versioned
 explanation/how-fairdm-views-are-layered
