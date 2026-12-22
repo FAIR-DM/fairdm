@@ -3,13 +3,13 @@
 import pint
 import pytest
 from bs4 import BeautifulSoup
-from easy_thumbnails.exceptions import InvalidImageFormatError
 from django.contrib.auth.models import AnonymousUser
 from django.forms import MultiWidget, NumberInput, Select
 from django.forms.renderers import get_default_renderer
 from django.template import Context, Template
 from django.urls import resolve, reverse
 from django.utils import translation
+from easy_thumbnails.exceptions import InvalidImageFormatError
 
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.templatetags import fairdm as fairdm_tags
