@@ -78,6 +78,10 @@ assert reverse("api:measurements-grain-size-measurements-list") == (
 assert formats.get("dataset-summary").kinds == ("dataset",)
 call_command("check")
 
+from sediments.tasks import count_undated_samples
+
+assert count_undated_samples.name == "sediments.tasks.count_undated_samples"
+
 from django.template import engines
 
 from sediments.config import SedimentSampleConfig
@@ -245,3 +249,10 @@ def test_the_example_portals_own_tests_pass():
     )
 
     assert result.returncode == 0, result.stdout[-3000:]
+
+
+def test_the_example_start_step_is_an_executable_script():
+    step = EXAMPLE / "docker-entrypoint.d" / "10-sync-vocabularies"
+
+    assert step.read_text(encoding="utf-8").startswith("#!/bin/sh\n")
+    assert os.access(step, os.X_OK)

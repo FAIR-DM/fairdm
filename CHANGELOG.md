@@ -65,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `fairdm.E702`. Backups go to the media bucket under `backups/`, or to `BACKUP_S3_BUCKET_NAME`
   when it is set. A portal that kept its files on a volume copies them into the bucket and sets the
   `S3_*` variables; the database does not change. See
-  [How to move a portal's files and backups to S3](docs/portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
+  [How to move a portal's files and backups to S3](docs/portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md).
   A portal that needs other storage assigns `STORAGES` in its own settings. `fairdm.W700` now only
   reports a portal whose own settings keep production backups on the local disk. Development keeps
   media and backups on the local disk. See
@@ -681,13 +681,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   settings `BACKUP_DIR`, `BACKUP_KEEP` and `BACKUP_SERVER_NAME` choose the directory, the number of
   backups kept of each kind and the server name in the file names. The runtime image carries
   `postgresql-client-17` and the directory `/var/lib/fairdm/backups`. See
-  [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md).
+  [How to back up a portal](docs/portal-developers/how-to/back-up-a-portal.md).
 
 - **Backups are encrypted to a public key.** With `BACKUP_PUBLIC_KEY` set to an armoured OpenPGP
   public key, each database and media backup is written as a `.gpg` file only the private key
   opens. The deployment checks `fairdm.E700` (no key) and `fairdm.E701` (not a public key that can
   encrypt, a private key, or no `gpg`) report the setting. The runtime image carries `gnupg`. See
-  [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
+  [How to back up a portal](docs/portal-developers/how-to/back-up-a-portal.md#encrypt-the-backups).
 
 - **Backups follow the media to S3, and the scheduler runs in the images.** With the `S3_*`
   variables set, backups go to the media bucket under `backups/`, or to the bucket in the new
@@ -695,14 +695,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Retention only touches the backup location. The new warning `fairdm.W700` reports a production
   portal that keeps backups on its local disk. The images start Celery beat with the new `beat`
   command, and the development compose file gains a `celerybeat` service and a `backups` volume.
-  See [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md) and
+  See [How to back up a portal](docs/portal-developers/how-to/back-up-a-portal.md) and
   [Deployment](docs/portal-developers/guides/deployment.md).
 
 - **A portal restores from an encrypted backup with commands it already has.** `listbackups`,
   `dbrestore --decrypt` and `mediarestore --decrypt --uncompress --replace` of django-dbbackup read
   the backups in a one-off container whose gpg keyring holds the private key, and a key that does
   not match stops the restore before anything changes. See
-  [How to restore a portal from a backup](docs/portal-developers/how-to/settings-and-deployment/restore-a-portal-from-a-backup.md).
+  [How to restore a portal from a backup](docs/portal-developers/how-to/restore-a-portal-from-a-backup.md).
 
 ### Changed
 

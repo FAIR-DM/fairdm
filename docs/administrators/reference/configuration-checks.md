@@ -196,7 +196,7 @@ REDIS_URL=redis://localhost:6379/1
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
 - **Reports**: `REST_FRAMEWORK["NUM_PROXIES"]` is not a whole number of zero or more: the key is absent, or it is `None`, a negative number or not a number. The API and the search boxes then take a caller's address from the `X-Forwarded-For` header, which the caller writes, so a caller who changes the header on every request is never limited. `None` is Django REST framework's own default and reads the whole header, so it is refused as well.
-- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md).
+- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between the visitor and the portal, or `0` when there is none. See [How to count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md).
 
 ```bash
 NUM_PROXIES=1
@@ -207,7 +207,7 @@ NUM_PROXIES=1
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
 - **Reports**: `BACKUP_PUBLIC_KEY` is empty. A production portal does not write unencrypted backups, so it does not start.
-- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key. See [How to back up a portal](../../portal-developers/how-to/settings-and-deployment/back-up-a-portal.md#encrypt-the-backups).
+- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key. See [How to back up a portal](../../portal-developers/how-to/back-up-a-portal.md#encrypt-the-backups).
 
 ## fairdm.E701: the backup public key cannot be used
 
@@ -221,7 +221,7 @@ NUM_PROXIES=1
 - **Severity**: Error.
 - **Tags**: `files`, `deploy`, `production_critical`.
 - **Reports**: The media storage (`STORAGES["default"]`) or the backup storage (`STORAGES["dbbackup"]`) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.
-- **Fix**: Set [`S3_BUCKET_NAME`](../../portal-developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../portal-developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../portal-developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../portal-developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../portal-developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
+- **Fix**: Set [`S3_BUCKET_NAME`](../../portal-developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../portal-developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../portal-developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../portal-developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../portal-developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [How to move a portal's files and backups to S3](../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md).
 
 ## fairdm.W700: backups are kept on the local disk
 

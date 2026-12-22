@@ -27,20 +27,14 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 
 ## How to
 
+The how-to guides cover specialised tasks that a portal meets once it is running.
 
-
-
-
-**Settings and deployment**
-
-- [Add a start step to a container](how-to/settings-and-deployment/add-a-start-step-to-a-container.md)
-- [Run a background worker in a container](how-to/settings-and-deployment/run-a-background-worker-in-a-container.md)
-- [Back up a portal](how-to/settings-and-deployment/back-up-a-portal.md)
-- [Restore a portal from a backup](how-to/settings-and-deployment/restore-a-portal-from-a-backup.md)
-- [Move a portal's files and backups to S3](how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md)
-- [Count API callers behind a proxy](how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md)
-
-
+- [Back up a portal](how-to/back-up-a-portal.md)
+- [Restore a portal from a backup](how-to/restore-a-portal-from-a-backup.md)
+- [Move a portal's files and backups to S3](how-to/move-a-portals-files-and-backups-to-s3.md)
+- [Count API callers behind a proxy](how-to/count-api-callers-behind-a-proxy.md)
+- [Run a background worker in a container](how-to/run-a-background-worker-in-a-container.md)
+- [Add a start step to a container](how-to/add-a-start-step-to-a-container.md)
 
 ## Reference
 
@@ -87,7 +81,12 @@ guides/developing-and-testing
 :hidden:
 :caption: How to
 
-how-to/settings-and-deployment/index
+how-to/back-up-a-portal
+how-to/restore-a-portal-from-a-backup
+how-to/move-a-portals-files-and-backups-to-s3
+how-to/count-api-callers-behind-a-proxy
+how-to/run-a-background-worker-in-a-container
+how-to/add-a-start-step-to-a-container
 ```
 
 ```{toctree}

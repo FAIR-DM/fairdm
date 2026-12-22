@@ -102,7 +102,7 @@ The scopes are `anon_burst`, `anon_day`, `user_burst` and `user_day`. The counts
 :::{admonition} Behind a proxy, set the number of proxies
 :class: warning
 
-Behind a reverse proxy, every request arrives from the proxy. The portal can only find the caller's address in the `X-Forwarded-For` header if it knows how many proxies wrote to it. A production portal refuses to start until `NUM_PROXIES` is set (`fairdm.E601`). [Counting API callers behind a proxy](../how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md) sets it.
+Behind a reverse proxy, every request arrives from the proxy. The portal can only find the caller's address in the `X-Forwarded-For` header if it knows how many proxies wrote to it. A production portal refuses to start until `NUM_PROXIES` is set (`fairdm.E601`). [Counting API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md) sets it.
 :::
 
 The limits decide how often a caller may ask, never what it may see. Every endpoint is listed in the [REST API reference](../../framework/reference/rest-api.md).

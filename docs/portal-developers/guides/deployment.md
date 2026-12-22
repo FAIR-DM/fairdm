@@ -76,7 +76,7 @@ EMAIL_HOST_USER=<mail server user>
 EMAIL_HOST_PASSWORD=<mail server password>
 ```
 
-The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't forge, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/settings-and-deployment/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
+The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't forge, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
 
 Start the container, and point the reverse proxy at its port 8000:
 
@@ -94,7 +94,7 @@ The portal redirects plain HTTP to HTTPS, and trusts the `X-Forwarded-Proto` hea
 
 ### Files and static files
 
-The container serves its static files itself. Uploaded files and backups go to the S3 bucket, so replacing the container loses neither. Each uploaded file's address points at the bucket, and the visitor's browser fetches it from there, so a store that runs beside the portal, such as SeaweedFS, must be reachable from outside at its `S3_ENDPOINT_URL`. A portal that kept its files on a volume [moves them to S3](../how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md).
+The container serves its static files itself. Uploaded files and backups go to the S3 bucket, so replacing the container loses neither. Each uploaded file's address points at the bucket, and the visitor's browser fetches it from there, so a store that runs beside the portal, such as SeaweedFS, must be reachable from outside at its `S3_ENDPOINT_URL`. A portal that kept its files on a volume [moves them to S3](../how-to/move-a-portals-files-and-backups-to-s3.md).
 
 Collecting the static files fails if a stylesheet points at a file that isn't there, or if a module calls `static()` as it is imported, because each file is stored under a name with a hash of its contents.
 
@@ -115,7 +115,7 @@ The image's entrypoint takes `web`, the default, `worker` or `beat`, and passes 
 :start-at: from fairdm
 ```
 
-Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. [Running a background worker](../how-to/settings-and-deployment/run-a-background-worker-in-a-container.md) covers a worker for the portal's own tasks.
+Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. [Running a background worker](../how-to/run-a-background-worker-in-a-container.md) covers a worker for the portal's own tasks.
 
 :::{admonition} One scheduler for each portal
 :class: warning
@@ -123,4 +123,4 @@ Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application
 Run a single `beat` service. A second one sends every scheduled task twice, so every backup runs twice.
 :::
 
-A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give it free disk of about twice the size of the files. To run work of the portal's own before the server starts, such as loading its vocabularies, [add a start step](../how-to/settings-and-deployment/add-a-start-step-to-a-container.md). The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.
+A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give it free disk of about twice the size of the files. To run work of the portal's own before the server starts, such as loading its vocabularies, [add a start step](../how-to/add-a-start-step-to-a-container.md). The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.
