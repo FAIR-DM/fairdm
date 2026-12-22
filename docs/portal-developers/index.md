@@ -18,15 +18,12 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Measurement types](guides/measurement-types.md)
 - [Fields](guides/fields.md)
 - [Registering a type](guides/registering-a-type.md)
+- [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
 
 ## How to
 
 **Forms, filters and the API**
 
-- [Customise a sample form](how-to/forms-filters-and-the-api/customise-a-sample-form.md)
-- [Add a filter to a sample type](how-to/forms-filters-and-the-api/add-a-filter-to-a-sample-type.md)
-- [Write a custom form or filter for a measurement type](how-to/forms-filters-and-the-api/write-a-custom-form-or-filter-for-a-measurement-type.md)
-- [Customise the admin for a measurement type](how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md)
 - [Choose the fields the API returns](how-to/forms-filters-and-the-api/choose-the-fields-the-api-returns.md)
 - [Change a type's API address](how-to/forms-filters-and-the-api/change-a-types-api-address.md)
 
@@ -82,6 +79,7 @@ guides/sample-types
 guides/measurement-types
 guides/fields
 guides/registering-a-type
+guides/forms-tables-filters-and-the-admin
 ```
 
 ```{toctree}

@@ -2,7 +2,11 @@ from fairdm.core.measurement.config import BaseMeasurementConfiguration
 from fairdm.core.sample.config import BaseSampleConfiguration
 from fairdm.registry import Authority, ModelMetadata, register
 
+from .admin import GrainSizeMeasurementAdmin
+from .filters import GrainSizeMeasurementFilter
+from .forms import GrainSizeMeasurementForm, SedimentSampleForm
 from .models import GrainSizeMeasurement, SedimentSample
+from .tables import GrainSizeMeasurementTable
 
 
 @register
@@ -22,6 +26,7 @@ class SedimentSampleConfig(BaseSampleConfiguration):
         authority=Authority(name="Sediment Core Working Group"),
         keywords=["sediment", "core", "stratigraphy"],
     )
+    form_class = SedimentSampleForm
 
 
 @register
@@ -33,3 +38,10 @@ class GrainSizeMeasurementConfig(BaseMeasurementConfiguration):
         "value",
         "uncertainty",
     ]
+    form_fields = None
+    form_class = GrainSizeMeasurementForm
+    table_fields = None
+    table_class = GrainSizeMeasurementTable
+    filterset_fields = None
+    filterset_class = GrainSizeMeasurementFilter
+    admin_class = GrainSizeMeasurementAdmin

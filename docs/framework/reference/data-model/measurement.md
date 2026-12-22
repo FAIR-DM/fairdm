@@ -137,6 +137,6 @@ For the form, table and filter set, the component's own list above comes first a
 
 | Class | Module | Described on |
 |---|---|---|
-| `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [How to customise the admin for a measurement type](../../../portal-developers/how-to/forms-filters-and-the-api/customise-the-admin-for-a-measurement-type.md) |
+| `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#the-admin-page) |
 | `MeasurementFormMixin` | `fairdm.core.measurement.forms` | [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md) |
 | `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md) |

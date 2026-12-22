@@ -69,7 +69,7 @@ Each part looks at the fields it is given and picks what suits each one. The for
 
 The part lists are `form_fields`, `table_fields`, `filterset_fields`, `serializer_fields`, `resource_fields` for the import and export file, and `admin_list_display` for the admin changelist. An empty list is a list of no fields, while `None` means "use `fields`".
 
-`BaseMeasurementConfiguration` declares lists of its own for the form, table and filter set, and adds a type's own `fields` to each. That is why the grain size registration lists only `method`, `value` and `uncertainty` beside the base fields and still gets them in every part.
+`BaseMeasurementConfiguration` declares lists of its own for the form, table and filter set, and adds a type's own `fields` to each. That is why a measurement type lists only its own fields beside the base ones and still gets them in its form, table and filters.
 
 ## Searching more fields
 

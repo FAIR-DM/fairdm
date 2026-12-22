@@ -40,12 +40,36 @@ assert config.resolve_fields("table") == ["name", "core_number", "depth", "textu
 assert config.get_search_fields() == ["name", "local_id", "uuid", "core_number"]
 assert config.get_table_class() is not None
 
+from django.contrib import admin
+
+from sediments.admin import GrainSizeMeasurementAdmin
+from sediments.filters import GrainSizeMeasurementFilter
+from sediments.forms import GrainSizeMeasurementForm, SedimentSampleForm
+from sediments.tables import GrainSizeMeasurementTable
+
+assert config.get_form_class() is SedimentSampleForm
+grain_size = registry.get_for_model(GrainSizeMeasurement)
+assert grain_size.get_form_class() is GrainSizeMeasurementForm
+assert grain_size.get_table_class() is GrainSizeMeasurementTable
+assert grain_size.get_filterset_class() is GrainSizeMeasurementFilter
+assert isinstance(admin.site._registry[GrainSizeMeasurement], GrainSizeMeasurementAdmin)
+
+form = SedimentSampleForm()
+assert list(form.fields)[:4] == ["name", "dataset", "local_id", "core_number"]
+form.cleaned_data = {"core_number": " c-14 "}
+assert form.clean_core_number() == "C-14"
+assert {"method", "finer_than", "coarser_than", "q", "dataset"} <= set(
+    GrainSizeMeasurementFilter.base_filters
+)
+assert {"method", "value", "latitude"} <= set(GrainSizeMeasurementTable.base_columns)
+
 measurement = GrainSizeMeasurement(
     name="Run 1",
     value=ureg.Quantity(Decimal("48.25"), "micrometer"),
     uncertainty=ureg.Quantity(Decimal("0.5"), "micrometer"),
 )
 print(str(measurement))
+print(GrainSizeMeasurementTable([]).render_value(record=measurement))
 print(str(GrainSizeMeasurement(name="Run 2")))
 """
 
@@ -66,7 +90,11 @@ def test_the_example_app_loads_registers_and_reports_its_value():
 
     assert result.returncode == 0, result.stderr
     # The value the guide quotes, and the name standing in for an empty value.
-    assert result.stdout.splitlines()[-2:] == ["48.25 ± 0.50 μm", "Run 2"]
+    assert result.stdout.splitlines()[-3:] == [
+        "48.25 ± 0.50 μm",
+        "48.25 ± 0.50 μm",
+        "Run 2",
+    ]
 
 
 EXAMPLE = REPO_ROOT / "docs" / "portal-developers" / "example"
