@@ -32,7 +32,7 @@ A FairDM portal starts as a folder with four short files, and Docker runs it wit
          retries: 20
 
      django:
-       image: ghcr.io/fair-dm/fairdm:1.0.0-dev
+       image: ghcr.io/fair-dm/fairdm:1.1.0-dev
        depends_on:
          postgres:
            condition: service_healthy

@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: ghcr.io/fair-dm/fairdm:1.0.0-dev
+      image: ghcr.io/fair-dm/fairdm:1.1.0-dev
       # The checkout belongs to the runner's user, not the image's.
       options: --user root
     services:

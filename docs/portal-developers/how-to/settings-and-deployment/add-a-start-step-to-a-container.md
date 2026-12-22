@@ -29,7 +29,7 @@ You have a [production image for your portal](deploy-a-portal-in-a-container.md)
 4. Rebuild the image and start the container.
 
    ```bash
-   docker build --build-arg FAIRDM_IMAGE_VERSION=1.0.0 -t my-portal .
+   docker build --build-arg FAIRDM_IMAGE_VERSION=1.1.0 -t my-portal .
    docker run --rm --publish 8000:8000 --env-file /etc/my-portal/portal.env my-portal
    ```
 

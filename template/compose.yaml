@@ -26,7 +26,7 @@ services:
     image: valkey/valkey:8
 
   django: &django
-    image: ghcr.io/fair-dm/fairdm:1.0.0-dev
+    image: ghcr.io/fair-dm/fairdm:1.1.0-dev
     depends_on:
       postgres:
         condition: service_healthy

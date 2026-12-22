@@ -10,7 +10,7 @@ You need Docker with Compose 2.24 or later, and a portal repository with a `pypr
 
 1. Find the image version and the PostGIS tag your FairDM declares in the `[tool.fairdm.platform]` table. [Container images](../../../framework/reference/settings-and-deployment/container-images.md#toolfairdmplatform) describes where to read it.
 
-2. Save this as `compose.yaml` in your portal's repository. Write the image version in place of `1.0.0` and the PostGIS tag in place of `17-3.5` if yours differ. It is the portal template's development stack.
+2. Save this as `compose.yaml` in your portal's repository. Write the image version in place of `1.1.0` and the PostGIS tag in place of `17-3.5` if yours differ. It is the portal template's development stack.
 
    ```{literalinclude} ../../../../template/compose.yaml
    :language: yaml

@@ -6,7 +6,7 @@
 # default is the version the portal's FairDM declares in [tool.fairdm.platform], and
 # `copier update` moves it with FairDM.
 ARG FAIRDM_IMAGE=ghcr.io/fair-dm/fairdm
-ARG FAIRDM_IMAGE_VERSION=1.0.0
+ARG FAIRDM_IMAGE_VERSION=1.1.0
 
 # Install the locked dependencies on the development image, which has git and a compiler.
 FROM ${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}-dev AS build

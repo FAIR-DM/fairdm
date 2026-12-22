@@ -134,7 +134,7 @@ FairDM records the image and the database it is tested on in its `pyproject.toml
 
 ```toml
 [tool.fairdm.platform]
-image = "1.0.0"
+image = "1.1.0"
 postgis = "17-3.5"
 ```
 
