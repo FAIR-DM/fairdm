@@ -13,7 +13,7 @@ Every project, dataset, sample, measurement, person and organization opens on an
 | Person | `contributors/overview/person.html` |
 | Organization | `contributors/overview/organization.html` |
 
-A sample type or measurement type's own template is named `<app_label>/<model_name>_overview.html`. See [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-and-measurement-types.md#a-page-of-its-own).
+A sample type or measurement type's own template is named `<app_label>/<model_name>_overview.html`. See [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-types.md#a-page-of-its-own).
 
 ## Anatomy
 
@@ -109,7 +109,7 @@ The project page's datasets panel carries Add dataset beside "See all" for the t
 ## Tasks
 
 - [How to extend an overview page](../../how-to/extending-pages/extend-an-overview-page.md)
-- [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-and-measurement-types.md#a-page-of-its-own)
+- [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-types.md#a-page-of-its-own)
 - [How to add an action to an overview page](../../how-to/extending-pages/add-an-action-to-an-overview-page.md)
 
 The decision behind this design is [ADR 0023](../../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md).

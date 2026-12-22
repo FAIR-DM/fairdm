@@ -38,7 +38,7 @@ The database holds records that reach each state the pages describe:
 - samples: most of the full project's samples have a location near their dataset's site, and one in eight has none. There is also one with a full history, an identifier, a location, measurements and subsamples, one that has been destroyed, one with only a name, and one in an unpublished dataset
 - measurements: one with its procedure, a DOI and a location of its own, one recorded in another team's dataset, one with nothing else recorded, and one in an unpublished dataset
 
-Types with a template of their own show the extended page, and types without one show the shared page. See [How to give a sample or measurement type its own overview page](../../guides/sample-and-measurement-types.md#a-page-of-its-own).
+Types with a template of their own show the extended page, and types without one show the shared page. See [How to give a sample or measurement type its own overview page](../../guides/sample-types.md#a-page-of-its-own).
 
 ## Helpers for your own seeds
 

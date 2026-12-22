@@ -4,7 +4,7 @@ A record's overview page has no central editing menu. Each part of the record is
 
 ## Before you start
 
-You need the template of the page you are changing. For a sample or measurement type this is the type's own overview template, described in [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-and-measurement-types.md#a-page-of-its-own). The shared editing pages and the links to them are described in [Record editing pages](../../reference/record-pages/record-editing-pages.md#the-edit-links).
+You need the template of the page you are changing. For a sample or measurement type this is the type's own overview template, described in [How to give a sample or measurement type its own overview page](../../../portal-developers/guides/sample-types.md#a-page-of-its-own). The shared editing pages and the links to them are described in [Record editing pages](../../reference/record-pages/record-editing-pages.md#the-edit-links).
 
 ## An action on the whole record
 

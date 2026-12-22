@@ -77,7 +77,7 @@ class MeasurementChildAdmin(PolymorphicChildModelAdmin):
 
     Subclass it for each measurement type and set ``base_model``. Declare ``base_fieldsets``
     rather than ``fieldsets`` so the polymorphic admin can add the subclass's own fields. See
-    docs/portal-developers/guides/sample-and-measurement-types.md.
+    docs/portal-developers/guides/measurement-types.md.
     """
 
     list_display = [

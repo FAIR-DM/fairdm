@@ -4,7 +4,7 @@ This guide writes a filter set for a sample type, with a range filter, a date ra
 
 ## Before you start
 
-You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type).
+You need a registered sample type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../guides/sample-types.md).
 
 ```python
 from fairdm.core.sample.models import Sample

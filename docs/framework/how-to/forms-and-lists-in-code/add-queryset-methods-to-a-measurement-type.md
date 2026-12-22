@@ -4,7 +4,7 @@ A queryset method gives a query you repeat a name, such as "the laser diffractio
 
 ## Before you start
 
-You need a measurement type. This guide uses `GrainSizeMeasurement` from [How to add a measurement type](../../../portal-developers/guides/sample-and-measurement-types.md#a-measurement-type).
+You need a measurement type. This guide uses `GrainSizeMeasurement` from [How to add a measurement type](../../../portal-developers/guides/measurement-types.md).
 
 ## Steps
 

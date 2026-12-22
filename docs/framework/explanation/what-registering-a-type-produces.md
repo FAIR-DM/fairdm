@@ -45,7 +45,7 @@ Registration also changes the portal around the components. For each type the po
 - A page on each dataset for importing a file of the type, which only people allowed to import into the dataset can open.
 - A line on the page of each dataset that holds records of the type, with the labels of the fields in the type's table list.
 
-The page of each record is the same for every type, and [a type can have a template of its own](../../portal-developers/guides/sample-and-measurement-types.md#a-page-of-its-own).
+The page of each record is the same for every type, and [a type can have a template of its own](../../portal-developers/guides/sample-types.md#a-page-of-its-own).
 
 Renaming `verbose_name_plural` changes the type's API address, and nothing redirects from the old one. Anyone who reads the old address breaks, so [changing a type's API address](../../portal-developers/how-to/forms-filters-and-the-api/change-a-types-api-address.md) is a decision to make on purpose.
 
@@ -58,7 +58,7 @@ A portal that has registered a type and published no dataset has empty listings.
 ## What registration does not produce
 
 - **A screen for creating a record.** The portal has no screen that creates one sample or measurement at a time. Records arrive through the administration interface, through the API or in [a file imported into a dataset](../reference/import-and-export/records-import.md).
-- **A registrable base.** `Sample` and `Measurement` are never registered, only their types, because [the database stores each type in a table of its own](../../portal-developers/guides/sample-and-measurement-types.md#how-types-are-stored).
+- **A registrable base.** `Sample` and `Measurement` are never registered, only their types, because [the database stores each type in a table of its own](../../portal-developers/guides/sample-types.md#how-types-are-stored).
 
 ## Mistakes appear at start-up
 

@@ -4,7 +4,7 @@ A controlled vocabulary limits a field to a published list of defined terms. You
 
 ## Before you start
 
-You need a registered sample or measurement type. This guide adds a field to `SedimentSample` from [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type).
+You need a registered sample or measurement type. This guide adds a field to `SedimentSample` from [How to add a sample type](../../guides/sample-types.md).
 
 You need the vocabulary as a SKOS file, in Turtle, RDF/XML or JSON-LD, and the address of its concept scheme. Use a vocabulary someone already publishes where one exists. If you write one yourself, give it an address you control.
 

@@ -4,7 +4,7 @@ This guide adds the location input to the form of a sample type or a measurement
 
 ## Before you start
 
-You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type, and `GrainSizeMeasurement`, a measurement type. Both are types of your portal. To add them, see [How to add a sample type](../../guides/sample-and-measurement-types.md#a-sample-type) and [How to add a measurement type](../../guides/sample-and-measurement-types.md#a-measurement-type).
+You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type, and `GrainSizeMeasurement`, a measurement type. Both are types of your portal. To add them, see [How to add a sample type](../../guides/sample-types.md) and [How to add a measurement type](../../guides/measurement-types.md).
 
 Every sample and measurement already has the three location fields. You add no field to your model. For what the fields hold, see [Location fields](../../../framework/reference/data-model/location.md).
 

@@ -1,6 +1,6 @@
 # Sample
 
-`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../../../portal-developers/guides/sample-and-measurement-types.md#how-types-are-stored).
+`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../../../portal-developers/guides/sample-types.md#how-types-are-stored).
 
 ## Base model
 

@@ -14,7 +14,8 @@ The tutorial takes you from an empty folder to a running portal, one numbered pa
 
 Each guide covers one part of a portal from end to end: what it is, how to build it and what to watch for.
 
-- [Sample and measurement types](guides/sample-and-measurement-types.md)
+- [Sample types](guides/sample-types.md)
+- [Measurement types](guides/measurement-types.md)
 
 ## How to
 
@@ -82,7 +83,8 @@ tutorial/index
 :hidden:
 :caption: Guides
 
-guides/sample-and-measurement-types
+guides/sample-types
+guides/measurement-types
 ```
 
 ```{toctree}
