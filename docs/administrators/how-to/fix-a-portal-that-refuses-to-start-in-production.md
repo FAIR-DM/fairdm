@@ -99,7 +99,7 @@ Delete the accounts the message names. Only a superuser can delete a person. If 
 
 The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.
 
-Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [How to count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) explains how to count them.
+Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) explains how to count them.
 
 ```bash
 NUM_PROXIES=1
@@ -117,7 +117,7 @@ S3_ACCESS_KEY_ID=<access key>
 S3_SECRET_ACCESS_KEY=<secret key>
 ```
 
-A portal that kept its files on the server's disk until now copies them into the bucket first, as [How to move a portal's files and backups to S3](../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md) describes.
+A portal that kept its files on the server's disk until now copies them into the bucket first, as [Move a portal's files and backups to S3](../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md) describes.
 
 ## The message says "FairDM configuration is invalid" and names fairdm.E400
 

@@ -120,7 +120,7 @@ A start step is a file in the start directory, `/docker-entrypoint.d` unless `FA
 | User, directory and environment | The user `fairdm`, in `/app`, with the container's environment |
 | A directory the `fairdm` user cannot read | Treated as empty, so no step runs |
 
-The `worker`, `beat` and any other command run no start steps. [How to add a start step to a container](../how-to/add-a-start-step-to-a-container.md) shows how to add one.
+The `worker`, `beat` and any other command run no start steps. [Add a start step to a container](../how-to/add-a-start-step-to-a-container.md) shows how to add one.
 
 ```bash
 docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal

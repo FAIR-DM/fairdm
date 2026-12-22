@@ -4,7 +4,7 @@ This guide makes the import and export file of a type carry the location of its 
 
 ## Before you start
 
-You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [How to add a sample type](../../../portal-developers/guides/sample-types.md). The columns and the rules for reading them are in [Location fields](../../reference/data-model/location.md).
+You need a registered sample or measurement type. This guide uses `CoreSample`, a sample type of your portal. To add one, see [Sample types](../../../portal-developers/guides/sample-types.md). The columns and the rules for reading them are in [Location fields](../../reference/data-model/location.md).
 
 ## Steps
 

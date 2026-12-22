@@ -479,7 +479,7 @@ DATABASE_URL=postgis://portal:secret@db:5432/sediments
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
 - **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
-- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [How to back up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups).
+- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [Back up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups).
 
 ### `DATABASES`
 
@@ -1366,7 +1366,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `int`
 - **Default**: The value of the `NUM_PROXIES` environment variable. Not set when the variable is unset, and a production portal then refuses to start (`fairdm.E601`). A variable that is not a whole number stops the settings from loading.
 - **What it does**: How many proxies stand between a visitor and the portal. The API and the search boxes use it to read the caller's address from `X-Forwarded-For`, so their limits count the right caller.
-- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [How to count API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md).
+- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [Count API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md).
 
 ### `PAGE_SIZE`
 

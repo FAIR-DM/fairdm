@@ -28,7 +28,7 @@ Writes the backups the scheduled tasks write, in the foreground, to the `dbbacku
 
 After each backup it removes the oldest of that kind beyond [`BACKUP_KEEP`](settings.md#backup_keep). Database backups and media archives are counted separately. A failed backup ends the command with an error and leaves the existing backups in place.
 
-The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it. [How to back up a portal](../how-to/back-up-a-portal.md) shows the command in a running container.
+The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it. [Back up a portal](../how-to/back-up-a-portal.md) shows the command in a running container.
 
 ### cleanup_permissions
 
