@@ -55,7 +55,9 @@ The developer starts a Celery worker and Celery beat from the portal's own image
 4. **Given** a portal whose Celery application is not in its `config` package, **When** the developer sets `CELERY_APP`, **Then** the worker and beat run that application.
 5. **Given** a portal with no worker running, **When** the web container sends a task, **Then** it waits in the broker until a worker runs it.
 
-### US-4 — A developer sets up a new portal and keeps it set up on every deployment
+### US-4 — A developer sets up a new portal and keeps it set up on every deployment — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/889
 
@@ -209,7 +211,9 @@ A superuser exports chosen rows from a list in the administration interface as a
 3. **Given** a fixture that cannot be loaded, **When** a superuser uploads it, **Then** the error is shown as a message, and the temporary file is removed.
 4. **Given** an account that is not an active superuser, a holder of a portal role included, **When** it requests the fixture upload page, **Then** it is sent to sign in and nothing is loaded.
 
-### US-13 — A developer upgrades a portal and reads its logs as routine operations
+### US-13 — A developer upgrades a portal and reads its logs as routine operations — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/890
 
@@ -223,7 +227,9 @@ A developer moves a running portal to a newer FairDM, and finds out why a portal
 4. **Given** the developer changed files the template also generates, **When** they update, **Then** a change to lines the template left alone is kept, a file they deleted stays deleted, and lines both changed are left with conflict markers that the documentation shows how to find and resolve.
 5. **Given** the portal's local `.env`, **When** it updates, **Then** the file is left as it is.
 
-### US-14 — A developer deploys a portal with its production stack
+### US-14 — A developer deploys a portal with its production stack — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/840
 

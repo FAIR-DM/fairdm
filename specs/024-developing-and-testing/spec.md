@@ -6,7 +6,9 @@ A developer builds a portal on their own machine before anyone uses it, and test
 
 ## User stories
 
-### US-1 — A developer sets up a new portal on their own machine
+### US-1 — A developer sets up a new portal on their own machine — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/840
 
