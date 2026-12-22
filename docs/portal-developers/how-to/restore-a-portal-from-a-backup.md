@@ -51,7 +51,7 @@ Each line is a file name and its date. Database backups end in `.psql.bin.gpg` a
 
 `--noinput` skips the confirmation of either command, for a script.
 
-## Check a backup in a trial restore
+## A trial restore
 
 A trial restore proves that a backup restores, with the key and the commands you would use in an emergency, and leaves the portal alone.
 

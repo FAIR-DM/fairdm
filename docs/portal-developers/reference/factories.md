@@ -1,5 +1,7 @@
 # Test factories
 
+FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. This page lists each factory, what it fills in and the arguments it takes.
+
 FairDM ships [factory_boy](https://factoryboy.readthedocs.io/) factories for its models, so a portal's tests do not have to build projects, datasets, people and credits by hand. This page lists each factory, what it fills in for you, and the arguments it takes. It does not show how to use them in a test, which [Developing and testing](../guides/developing-and-testing.md#tests) does, and it does not explain why metadata is opt-in, which [Metadata when asked](../guides/developing-and-testing.md#metadata-when-asked) does.
 
 Import every factory from `fairdm.factories`:

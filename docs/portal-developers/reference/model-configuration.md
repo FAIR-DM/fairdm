@@ -1,5 +1,7 @@
 # Model configuration
 
+A registration is a `ModelConfiguration` subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses.
+
 This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](../../framework/reference/registering-types/registry.md).
 
 ## Import

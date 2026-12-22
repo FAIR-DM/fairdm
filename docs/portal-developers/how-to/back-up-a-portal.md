@@ -58,12 +58,12 @@ A production portal encrypts every backup to a public key, and refuses to start 
 :::{admonition} Lose the private key and you lose every backup
 :class: warning
 
-Nothing can decrypt a backup without the private key, the portal included. Keep at least two copies, in different places, and check one of them with a [trial restore](restore-a-portal-from-a-backup.md#check-a-backup-in-a-trial-restore).
+Nothing can decrypt a backup without the private key, the portal included. Keep at least two copies, in different places, and check one of them with a [trial restore](restore-a-portal-from-a-backup.md#a-trial-restore).
 :::
 
 FairDM's images carry `gpg`. An image built some other way needs the `gnupg` package. A development portal with no key writes unencrypted backups.
 
-## Backups on a disk of your own
+## Backups on your own disk
 
 A portal can send backups somewhere other than the bucket by assigning `STORAGES["dbbackup"]` after `fairdm.setup()`:
 

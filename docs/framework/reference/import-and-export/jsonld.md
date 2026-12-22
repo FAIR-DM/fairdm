@@ -1,6 +1,6 @@
 # JSON-LD writer
 
-`fairdm.contrib.formats.writers.jsonld` writes a project, dataset, sample, measurement, person or organization as schema.org JSON-LD. The `jsonld` format of the [metadata format list](../../../portal-developers/guides/the-api.md#a-format-of-the-portals-own) calls it, and so does the head of every record page: the page's `json_ld` entry is this writer's output, so the script in the page and the downloaded file are the same description.
+`fairdm.contrib.formats.writers.jsonld` writes a project, dataset, sample, measurement, person or organization as schema.org JSON-LD. The `jsonld` format of the [metadata format list](../../../portal-developers/guides/the-api.md#a-format-of-its-own) calls it, and so does the head of every record page: the page's `json_ld` entry is this writer's output, so the script in the page and the downloaded file are the same description.
 
 The `jsonld` format is served as `application/ld+json` with the profile `https://schema.org/`. The `json` format, `application/json`, is registered beside it and is the API's own serializer.
 

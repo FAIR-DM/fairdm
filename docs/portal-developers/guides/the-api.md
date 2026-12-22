@@ -76,7 +76,7 @@ Without a `Meta`, Django makes the plural from the class name, so `XRFMeasuremen
 Changing `verbose_name_plural` moves the type to a new address, and the old one answers `404`. Nothing redirects, so every script that reads the type breaks. Tell the people who use a published type's API before you rename it, and give the change a migration, since Django records `verbose_name` in one.
 :::
 
-## A format of the portal's own
+## A format of its own
 
 A record can be written in several metadata formats, such as JSON, DataCite XML or BibTeX. A portal adds one when its community reads a standard the shipped formats don't cover. The sediment portal registers a short JSON summary of a dataset from its app's `ready()`:
 

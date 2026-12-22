@@ -1,5 +1,7 @@
 # Home page
 
+The landing page at `/` is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view's attributes and methods.
+
 The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](../../framework/reference/site-pages-and-appearance/dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
 
 The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is `fairdm.views.generic.FairDMHomeView`, routed at `/` in `fairdm.conf.urls`.

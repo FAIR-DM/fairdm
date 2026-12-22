@@ -1,5 +1,7 @@
 # Entrance pages
 
+The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. This page describes the layout, the pane and the templates a portal replaces.
+
 The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages) covers.
 
 ## The layout

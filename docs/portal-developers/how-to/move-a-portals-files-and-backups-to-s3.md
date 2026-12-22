@@ -32,7 +32,7 @@ The database stores each upload as its path within the file storage, such as `pr
 
    To keep backups in a bucket of their own, copy them to that bucket's `backups/` and set [`BACKUP_S3_BUCKET_NAME`](../reference/settings.md#backup_s3_bucket_name) as well.
 
-## Point the portal at the bucket
+## Switch to the bucket
 
 1. Add the bucket to `/etc/sediment-portal/portal.env`, with `S3_ENDPOINT_URL` for a provider other than AWS and `S3_REGION_NAME` if the provider asks for a region:
 

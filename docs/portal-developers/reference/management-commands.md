@@ -1,5 +1,7 @@
 # Management commands
 
+FairDM adds management commands for backups, permissions, licences, vocabularies, development data and settings. This page lists each command with its options.
+
 This page lists the `manage.py` commands FairDM adds to a portal, with the arguments each takes, what it does and when it refuses to run. It does not cover the commands Django and other packages provide, and it does not say when to run a command. The [development accounts](development-accounts.md) the account commands create have a page of their own.
 
 FairDM adds seven commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.

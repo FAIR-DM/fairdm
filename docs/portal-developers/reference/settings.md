@@ -1,5 +1,7 @@
 # Settings
 
+A portal's settings are the ones `fairdm.setup()` builds, changed by assignments after it and by environment variables. This page lists every setting FairDM defines or reads, with its type, default and what it accepts.
+
 This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [Changing a setting](../guides/settings.md#changing-a-setting), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
 
 Where a default differs between environments, the entry gives one default for production and one for development. Production is the baseline `fairdm.setup()` builds. Development is the baseline with FairDM's `development` override applied, which happens when `DJANGO_ENV` is `development`.

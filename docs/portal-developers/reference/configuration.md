@@ -1,5 +1,7 @@
 # Configuration
 
+`fairdm.setup()` builds a portal's settings in five layers from one call in its settings module. This page lists its arguments, the layers, the environment files it reads and the command that shows what it did.
+
 This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Settings](../guides/settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## `fairdm.setup()`

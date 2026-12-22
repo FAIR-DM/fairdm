@@ -76,7 +76,7 @@ EMAIL_HOST_USER=<mail server user>
 EMAIL_HOST_PASSWORD=<mail server password>
 ```
 
-The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't forge, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
+The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
 
 Start the container, and point the reverse proxy at its port 8000:
 

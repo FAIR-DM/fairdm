@@ -1,5 +1,7 @@
 # Container images
 
+FairDM publishes a runtime image and a development image that every portal builds on. This page lists what each holds, the variables and commands the containers read, and the start sequence.
+
 This page describes the two base images FairDM publishes for portals, the tags they are published under, what the images contain, the variables and commands they understand, the start sequence, and the record of the image and database versions that FairDM declares. It does not give the steps to build or run a portal, which are in [Deployment](../guides/deployment.md), or the reasons behind the versioning, which are in [Which image version to use](../guides/deployment.md#which-version-to-use).
 
 ## The images

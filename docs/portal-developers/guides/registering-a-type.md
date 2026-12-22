@@ -55,7 +55,7 @@ The API address is built from `verbose_name_plural`, and nothing redirects from 
 
 Each part looks at the fields it is given and picks what suits each one. The form gives a date a date input and a long text a text area. The table leaves out text fields, `CharField`s longer than 200 characters and geometry, so one long value cannot push the other columns off the page, and it shows the latitude and longitude of every record. The filter set gives numbers and dates a range and text a match that ignores case. A relation to a project, dataset or sample becomes a search box over the records the viewer may see, in the form and the filters alike.
 
-## A field list for each part
+## Field lists for each part
 
 `fields` is the list every part uses unless the part has its own. The sediment sample's table shows a few columns, while its form, filters and API carry every field:
 

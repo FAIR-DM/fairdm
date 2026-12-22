@@ -1,5 +1,7 @@
 # Sample
 
+`Sample` is the base every sample type extends, and holds what all samples share. This page lists its fields, methods, queryset and base configuration.
+
 `Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored).
 
 ## Base model

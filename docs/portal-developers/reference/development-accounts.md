@@ -1,5 +1,7 @@
 # Development accounts
 
+FairDM's development commands create accounts with a published password, one for each portal role. This page lists the accounts, the rule that keeps them to development and the check that catches them anywhere else.
+
 This page lists the accounts that FairDM's development commands create, their addresses, passwords and roles, the environment rule that restricts them, and the check that reports them outside development. It does not give the steps to use them, which are in [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role), or the reasons for the design, which are in [ADR 0022](../../adr/0022-development-accounts-are-a-command-that-refuses.md).
 
 Every account below uses the password `password`. Sign in at `/account-center/login/` with the address.
