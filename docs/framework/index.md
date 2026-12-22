@@ -166,7 +166,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 ## Explanation
 
-- [How the container images are versioned](explanation/how-the-container-images-are-versioned.md)
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
 - [How markdown is sanitised](explanation/how-markdown-is-sanitised.md)
 - [How record fields decide what to offer](explanation/how-record-fields-decide-what-to-offer.md)
@@ -212,7 +211,6 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
-explanation/how-the-container-images-are-versioned
 explanation/how-fairdm-views-are-layered
 explanation/how-markdown-is-sanitised
 explanation/how-record-fields-decide-what-to-offer

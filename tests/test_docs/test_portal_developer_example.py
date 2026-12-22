@@ -87,6 +87,11 @@ import runpy
 urls = runpy.run_path("docs/portal-developers/example/config/urls.py")
 assert HomeView.latest_limit == 6
 assert urls["urlpatterns"][0].callback.view_class is HomeView
+
+package = runpy.run_path("docs/portal-developers/example/config/__init__.py")
+assert package["celery_app"].main
+wsgi = runpy.run_path("docs/portal-developers/example/config/wsgi.py")
+assert callable(wsgi["application"])
 for name in ("fairdm/landing.html", "cotton/entrance/aside.html"):
     path = f"docs/portal-developers/example/sediments/templates/{name}"
     with open(path, encoding="utf-8") as template:
@@ -175,3 +180,16 @@ def test_the_example_settings_install_the_app_and_apply_their_override_module(
     assert done == "ok"
     # Only production has an override module, and it narrows the languages.
     assert (languages == "en de") is (environment == "production")
+
+
+def test_the_example_compose_file_runs_web_worker_and_one_scheduler_from_one_image():
+    import yaml
+
+    compose = yaml.safe_load((EXAMPLE / "compose.yaml").read_text(encoding="utf-8"))
+    services = compose["services"]
+
+    assert {service["image"] for service in services.values()} == {"sediment-portal"}
+    assert services["worker"]["command"].split()[0] == "worker"
+    assert [name for name, s in services.items() if "beat" in s.get("command", "")] == [
+        "beat"
+    ]

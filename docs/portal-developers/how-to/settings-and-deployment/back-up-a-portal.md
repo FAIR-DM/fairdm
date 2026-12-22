@@ -4,7 +4,7 @@ A portal backs up its database and its media every week without any configuratio
 
 ## Before you start
 
-- The portal runs a Celery worker and Celery beat, the process that sends scheduled tasks. The compose file in the FairDM repository runs both. In a container, start beat with the `beat` command of the image, from the same image and environment as the worker; see [How to deploy a portal in a container](deploy-a-portal-in-a-container.md#run-the-worker-and-the-scheduler). Run one beat for each portal. Without beat, the tasks below exist but nothing sends them.
+- The portal runs a Celery worker and Celery beat, the process that sends scheduled tasks. The compose file in the FairDM repository runs both. In a container, start beat with the `beat` command of the image, from the same image and environment as the worker; see [Deployment](../../guides/deployment.md). Run one beat for each portal. Without beat, the tasks below exist but nothing sends them.
 - You can sign in to the admin as a superuser.
 
 ## What runs by default

@@ -5,7 +5,6 @@ A portal takes FairDM's settings, overrides what it needs and runs in containers
 ```{toctree}
 :maxdepth: 1
 
-deploy-a-portal-in-a-container
 add-a-start-step-to-a-container
 run-a-background-worker-in-a-container
 back-up-a-portal

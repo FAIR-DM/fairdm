@@ -69,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   A portal that needs other storage assigns `STORAGES` in its own settings. `fairdm.W700` now only
   reports a portal whose own settings keep production backups on the local disk. Development keeps
   media and backups on the local disk. See
-  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
+  [Deployment](docs/portal-developers/guides/deployment.md)
   and [ADR 0053](docs/adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.md).
 - **FairDM requires django-mvp 0.48, django-mvp-tables 0.2, django-mvp-accounts 0.6, django-mvp-charts 0.3.7, django-mvp-community 0.1.10, django-mvp-compliance 0.6.5 and django-literature 0.4.4.** Update them together. django-mvp-accounts 0.6 keeps the `api` extra.
 - **The Samples and Measurements tables fill the page under the app header.** The record tabs of a dataset, project, person and organization, and the portal's sample and measurement listings, draw the table edge to edge on a white ground, with no card around it. A template of your own that extends `collections/listing.html` or `record_lists/records.html` overrides the blocks of `table_view_fill.html`.
@@ -696,7 +696,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   portal that keeps backups on its local disk. The images start Celery beat with the new `beat`
   command, and the development compose file gains a `celerybeat` service and a `backups` volume.
   See [How to back up a portal](docs/portal-developers/how-to/settings-and-deployment/back-up-a-portal.md) and
-  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md#run-the-worker-and-the-scheduler).
+  [Deployment](docs/portal-developers/guides/deployment.md).
 
 - **A portal restores from an encrypted backup with commands it already has.** `listbackups`,
   `dbrestore --decrypt` and `mediarestore --decrypt --uncompress --replace` of django-dbbackup read
@@ -817,7 +817,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`postgis`) this FairDM is tested on. A portal uses the versions declared by the FairDM it pins,
   and moves its image and database when it moves FairDM. FairDM's own test and image workflows read
   the PostGIS tag from the same table. See
-  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
+  [Deployment](docs/portal-developers/guides/deployment.md)
   and [ADR 0036](docs/adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md).
 - **Base images for building a portal's production container.** `docker/Dockerfile` builds a
   runtime image (Python 3.13, uv, the PostgreSQL client library, GDAL, GEOS and PROJ, and a
@@ -832,7 +832,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The images have a version of their own: the Image Release workflow, run from the Actions tab,
   publishes `ghcr.io/fair-dm/fairdm:<version>` and `ghcr.io/fair-dm/fairdm:<version>-dev` and
   never moves a tag it has published. See
-  [How to deploy a portal in a container](docs/portal-developers/how-to/settings-and-deployment/deploy-a-portal-in-a-container.md).
+  [Deployment](docs/portal-developers/guides/deployment.md).
 - **The `docker-compose.yml` development stack works again.** It builds the development image,
   mounts the checkout, and starts PostGIS, Redis, the development server and a Celery worker with
   `docker compose up`. `compose/django/Dockerfile` is gone. The deployment guide shows a portal's

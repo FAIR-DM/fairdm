@@ -1,0 +1,14 @@
+services:
+  web:
+    image: sediment-portal
+    env_file: /etc/sediment-portal/portal.env
+    ports:
+      - "8000:8000"
+  worker:
+    image: sediment-portal
+    env_file: /etc/sediment-portal/portal.env
+    command: worker --loglevel INFO
+  beat:
+    image: sediment-portal
+    env_file: /etc/sediment-portal/portal.env
+    command: beat --loglevel INFO

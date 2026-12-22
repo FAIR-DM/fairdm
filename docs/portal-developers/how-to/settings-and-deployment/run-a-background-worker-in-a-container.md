@@ -4,7 +4,7 @@ Some of a portal's work runs in the background, outside the web request. You run
 
 ## Before you start
 
-You have a [production image for your portal](deploy-a-portal-in-a-container.md) and a Redis server. FairDM provides the Celery application as `fairdm.conf.celery.app` and loads it when Django starts, so the portal's tasks run on it with nothing more from you. The worker starts outside Django, so it has to be told where the application is. The image's `worker` command looks in your portal's `config` package, which exposes it like this:
+You have a [production image for your portal](../../guides/deployment.md) and a Redis server. FairDM provides the Celery application as `fairdm.conf.celery.app` and loads it when Django starts, so the portal's tasks run on it with nothing more from you. The worker starts outside Django, so it has to be told where the application is. The image's `worker` command looks in your portal's `config` package, which exposes it like this:
 
 ```python
 # config/__init__.py

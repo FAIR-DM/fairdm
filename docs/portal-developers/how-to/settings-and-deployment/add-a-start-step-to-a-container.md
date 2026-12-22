@@ -4,7 +4,7 @@ A portal often has work to do before its server starts, such as clearing expired
 
 ## Before you start
 
-You have a [production image for your portal](deploy-a-portal-in-a-container.md), built from the portal Dockerfile.
+You have a [production image for your portal](../../guides/deployment.md), built from the portal Dockerfile.
 
 ## Steps
 
