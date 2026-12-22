@@ -67,8 +67,14 @@ trap cleanup EXIT
 
 # --- Generate and build ---------------------------------------------------------------------
 
+# This checkout is usually not a release, and its nearest tag may be an image release
+# (image-v<version>), so the template is given the last FairDM release to pin. The pin is replaced
+# with this checkout's wheel below.
+last_release=$(git -C "$repository" describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null) \
+    || fail "no FairDM release tag in $repository; check it out with its tags"
 uvx --quiet --from "copier==$copier_version" copier copy --quiet --trust --skip-tasks --defaults \
     --vcs-ref HEAD \
+    --data fairdm_version="${last_release#v}" \
     --data portal_name="Template Check" \
     --data package_name=template_check \
     --data domain="$domain" \
