@@ -43,10 +43,6 @@
   - ```{autodoc2-docstring} fairdm.conf.settings.security.CSRF_COOKIE_HTTPONLY
     :summary:
     ```
-* - {py:obj}`SECURE_BROWSER_XSS_FILTER <fairdm.conf.settings.security.SECURE_BROWSER_XSS_FILTER>`
-  - ```{autodoc2-docstring} fairdm.conf.settings.security.SECURE_BROWSER_XSS_FILTER
-    :summary:
-    ```
 * - {py:obj}`X_FRAME_OPTIONS <fairdm.conf.settings.security.X_FRAME_OPTIONS>`
   - ```{autodoc2-docstring} fairdm.conf.settings.security.X_FRAME_OPTIONS
     :summary:
@@ -165,16 +161,6 @@
 
 ````
 
-````{py:data} SECURE_BROWSER_XSS_FILTER
-:canonical: fairdm.conf.settings.security.SECURE_BROWSER_XSS_FILTER
-:value: >
-   True
-
-```{autodoc2-docstring} fairdm.conf.settings.security.SECURE_BROWSER_XSS_FILTER
-```
-
-````
-
 ````{py:data} X_FRAME_OPTIONS
 :canonical: fairdm.conf.settings.security.X_FRAME_OPTIONS
 :value: >
@@ -248,7 +234,7 @@
 ````{py:data} SECURE_HSTS_PRELOAD
 :canonical: fairdm.conf.settings.security.SECURE_HSTS_PRELOAD
 :value: >
-   'bool(...)'
+   'env(...)'
 
 ```{autodoc2-docstring} fairdm.conf.settings.security.SECURE_HSTS_PRELOAD
 ```
@@ -258,7 +244,7 @@
 ````{py:data} SECURE_HSTS_SECONDS
 :canonical: fairdm.conf.settings.security.SECURE_HSTS_SECONDS
 :value: >
-   60
+   'env(...)'
 
 ```{autodoc2-docstring} fairdm.conf.settings.security.SECURE_HSTS_SECONDS
 ```

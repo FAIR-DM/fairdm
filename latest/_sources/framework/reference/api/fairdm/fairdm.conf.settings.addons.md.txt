@@ -282,7 +282,7 @@
 ````{py:data} ALLOWED_URL_SCHEMES
 :canonical: fairdm.conf.settings.addons.ALLOWED_URL_SCHEMES
 :value: >
-   ['https']
+   ['https', 'mailto']
 
 ```{autodoc2-docstring} fairdm.conf.settings.addons.ALLOWED_URL_SCHEMES
 ```
@@ -292,7 +292,7 @@
 ````{py:data} ALLOWED_HTML_TAGS
 :canonical: fairdm.conf.settings.addons.ALLOWED_HTML_TAGS
 :value: >
-   ['abbr', 'b', 'blockquote', 'br', 'dd', 'dl', 'dt', 'em', 'hr', 'i', 'li', 'ol', 'p', 'pre', 'small'...
+   ['a', 'abbr', 'b', 'blockquote', 'br', 'code', 'dd', 'del', 'dl', 'dt', 'em', 'h1', 'h2', 'h3', 'h4'...
 
 ```{autodoc2-docstring} fairdm.conf.settings.addons.ALLOWED_HTML_TAGS
 ```
@@ -302,7 +302,7 @@
 ````{py:data} ALLOWED_HTML_ATTRIBUTES
 :canonical: fairdm.conf.settings.addons.ALLOWED_HTML_ATTRIBUTES
 :value: >
-   []
+   None
 
 ```{autodoc2-docstring} fairdm.conf.settings.addons.ALLOWED_HTML_ATTRIBUTES
 ```

@@ -553,8 +553,10 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Render markdown to HTML that is safe to insert into a page.</span>
 
 <span class="sd">    Markdown authored by users may contain raw HTML, so the rendered output is sanitised before</span>
-<span class="sd">    it is returned: scripts, event-handler attributes and dangerous URL schemes are stripped, and</span>
-<span class="sd">    links gain ``rel="noopener noreferrer"``. The extensions applied come from</span>
+<span class="sd">    it is returned. Only the tags in ``settings.ALLOWED_HTML_TAGS``, the attributes in</span>
+<span class="sd">    ``settings.ALLOWED_HTML_ATTRIBUTES`` and the URL schemes in</span>
+<span class="sd">    ``settings.ALLOWED_URL_SCHEMES`` are kept, and links gain</span>
+<span class="sd">    ``rel="noopener noreferrer"``. The extensions applied come from</span>
 <span class="sd">    ``settings.FAIRDM_MARKDOWN_EXTENSIONS``.</span>
 
 <span class="sd">    Both the ``safe_markdown`` template filter and the editor's live preview render through this</span>
@@ -573,7 +575,14 @@ window.runMermaid = runMermaid;</script>
     <span class="n">html</span> <span class="o">=</span> <span class="n">markdown</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span>
         <span class="n">content</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_MARKDOWN_EXTENSIONS</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="n">nh3</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span><span class="n">html</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">nh3</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span>
+        <span class="n">html</span><span class="p">,</span>
+        <span class="n">tags</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ALLOWED_HTML_TAGS</span><span class="p">),</span>
+        <span class="n">attributes</span><span class="o">=</span><span class="p">{</span>
+            <span class="n">tag</span><span class="p">:</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">ALLOWED_HTML_ATTRIBUTES</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">},</span>
+        <span class="n">url_schemes</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ALLOWED_URL_SCHEMES</span><span class="p">),</span>
+    <span class="p">)</span></div>
 
 </pre></div>
         </article>

@@ -550,6 +550,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.admin.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">flatten</span><span class="p">,</span> <span class="n">flatten_fieldsets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.forms.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclarativeFieldsMetaclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.forms.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelFormMetaclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.html</span><span class="w"> </span><span class="kn">import</span> <span class="n">conditional_escape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">partial_dates</span><span class="w"> </span><span class="kn">import</span> <span class="n">PartialDateField</span> <span class="k">as</span> <span class="n">PartialDateModelField</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">fields_to_crispy_layout</span><span class="p">,</span> <span class="n">fieldsets_to_crispy_layout</span>
@@ -655,7 +656,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    - ``fieldsets``: grouped fields, used for the crispy layout and ``Meta.fields``.</span>
 <span class="sd">    - ``form_attrs``: HTML attributes for the ``&lt;form&gt;`` element.</span>
 <span class="sd">    - ``helper_attrs``: attributes set on the crispy ``FormHelper``.</span>
-<span class="sd">    - ``help_text``: HTML shown above the form fields.</span>
+<span class="sd">    - ``help_text``: text shown above the form fields. It is escaped, so pass it</span>
+<span class="sd">      through ``mark_safe`` to keep markup.</span>
 <span class="sd">    """</span>
 
     <span class="n">_custom_conf</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -738,11 +740,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        Override it to provide custom help text.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            A crispy element wrapping the configured ``help_text``, or ``None``</span>
-<span class="sd">            when none is configured.</span>
+<span class="sd">            A crispy element wrapping the configured ``help_text``, escaped unless</span>
+<span class="sd">            it was marked safe, or ``None`` when none is configured.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">help_text</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_custom_conf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"help_text"</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">Div</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">help_text</span><span class="p">),</span> <span class="n">css_class</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Div</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">conditional_escape</span><span class="p">(</span><span class="n">help_text</span><span class="p">)),</span> <span class="n">css_class</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 

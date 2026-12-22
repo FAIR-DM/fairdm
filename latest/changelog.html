@@ -364,7 +364,7 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </section>
 </section>
 <section id="v0-11-0-2026-12-21">
-<h2>[v0.11.0] - 2026-12-21<a class="headerlink" aria-label="Link to this heading: [v0.11.0] - 2026-12-21" href="#v0-11-0-2026-12-21" title="Link to this heading">¶</a></h2>
+<span id="v0110---2026-12-21"></span><h2>[v0.11.0] - 2026-12-21<a class="headerlink" aria-label="Link to this heading: [v0.11.0] - 2026-12-21" href="#v0-11-0-2026-12-21" title="Link to this heading">¶</a></h2>
 <section id="fixed">
 <h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#fixed" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -375,7 +375,7 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </ul>
 </section>
 <section id="id1">
-<h3>Security<a class="headerlink" aria-label="Link to this heading: Security" href="#id1" title="Link to this heading">¶</a></h3>
+<span id="security-1"></span><h3>Security<a class="headerlink" aria-label="Link to this heading: Security" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code> refuses to run outside development.</strong> On any environment but <code class="docutils literal notranslate"><span class="pre">development</span></code> it stops with an error before it creates or deletes anything. Until now it ran anywhere, and with <code class="docutils literal notranslate"><span class="pre">--clear</span></code> it deleted every person and organisation in the database, real accounts included.</p></li>
 <li><p><strong>The Security Scan check fails when a locked dependency has a known vulnerability with a published fix.</strong> It is a required check on every pull request, release pull requests included, so a release cannot merge while the lock carries one. Vulnerabilities with no fix yet, and bandit’s findings, are listed in the job summary and do not fail it. Until now neither scanner could fail the check.</p></li>
@@ -403,7 +403,7 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </ul>
 </section>
 <section id="id2">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id2" title="Link to this heading">¶</a></h3>
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A portal runs its background tasks on FairDM’s Celery application without a module of its own to load it.</strong> FairDM now loads the application when Django starts. A portal built from the tutorial ran every task on Celery’s unconfigured default, so in development, where tasks should run at once, an uploaded import answered with a server error and stayed at “checking”.</p></li>
 <li><p><strong>A merge leaves the survivor’s account as it was, and keeps what both people held.</strong> Merging two profiles nobody has claimed leaves the survivor unclaimed, and merging into a deactivated account leaves it deactivated. Where both people are credited on one record, the remaining credit holds the roles of both and is named in the citation when either was. Where both belong to one organisation, the remaining affiliation takes the higher membership, so an owner stays the owner. The survivor’s primary affiliation and primary email address stay primary, and the address the discarded person was credited under becomes an unconfirmed address of the survivor. <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> refuses to discard a person who holds a portal role or has an organisation request waiting. Until now the survivor was always marked claimed and active, which stranded merged ghost profiles and lifted deactivations, and the discarded person’s roles on shared records and organisation ownership were lost.</p></li>
@@ -412,9 +412,9 @@ and this project adheres to <a class="reference external" href="https://semver.o
 </section>
 </section>
 <section id="v0-10-0-2026-12-14">
-<h2>[v0.10.0] - 2026-12-14<a class="headerlink" aria-label="Link to this heading: [v0.10.0] - 2026-12-14" href="#v0-10-0-2026-12-14" title="Link to this heading">¶</a></h2>
+<span id="v0100---2026-12-14"></span><h2>[v0.10.0] - 2026-12-14<a class="headerlink" aria-label="Link to this heading: [v0.10.0] - 2026-12-14" href="#v0-10-0-2026-12-14" title="Link to this heading">¶</a></h2>
 <section id="id3">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id3" title="Link to this heading">¶</a></h3>
+<span id="changed-1"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>DataCite JSON gives a record’s page as <code class="docutils literal notranslate"><span class="pre">url</span></code>, a project’s JSON-LD gives its creators and publisher, and a measurement’s JSON-LD is a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>.</strong> The DataCite JSON of a project, dataset, sample and measurement carries its page address as <code class="docutils literal notranslate"><span class="pre">url</span></code>, beside the permalink related identifier. A project’s JSON-LD gives <code class="docutils literal notranslate"><span class="pre">creator</span></code> and <code class="docutils literal notranslate"><span class="pre">publisher</span></code> by the rules its citation uses, and everyone else credited as <code class="docutils literal notranslate"><span class="pre">contributor</span></code>. A measurement’s JSON-LD is a schema.org <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> with its measurement type as <code class="docutils literal notranslate"><span class="pre">measurementTechnique</span></code> where it was a <code class="docutils literal notranslate"><span class="pre">Thing</span></code> with <code class="docutils literal notranslate"><span class="pre">additionalType</span></code>; a sample stays a <code class="docutils literal notranslate"><span class="pre">Thing</span></code>.</p></li>
 <li><p><strong>A record’s JSON-LD and DataCite give its address, its people’s identifiers and the records around it.</strong> Every kind’s JSON-LD carries its page address as <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code>. A dataset’s, sample’s and measurement’s JSON-LD names its creators and other contributors with their ORCID iD or ROR ID and affiliation, its publisher, the project or dataset it belongs to as a node with an <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, and a sample’s or measurement’s location. A dataset’s DataCite names its project with <code class="docutils literal notranslate"><span class="pre">IsPartOf</span></code>, and a measurement’s names its sample with <code class="docutils literal notranslate"><span class="pre">IsDerivedFrom</span></code>, each only for a reader who may open it. <code class="docutils literal notranslate"><span class="pre">jsonld.project_data</span></code> and <code class="docutils literal notranslate"><span class="pre">jsonld.contributor_data</span></code> now take the request, and <code class="docutils literal notranslate"><span class="pre">jsonld.creators_of</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">jsonld.people_of</span></code>.</p></li>
@@ -480,7 +480,7 @@ holds the media and the backups. See <a class="reference internal" href="framewo
 </ul>
 </section>
 <section id="id4">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id4" title="Link to this heading">¶</a></h3>
+<span id="fixed-2"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A sample’s and a measurement’s DataCite JSON and XML give their location and their dataset.</strong> A sample or measurement with a location of its own has it as a <code class="docutils literal notranslate"><span class="pre">geoLocationPoint</span></code> in <code class="docutils literal notranslate"><span class="pre">geoLocations</span></code>, and a measurement with none gives none rather than its sample’s. Both name their dataset with a related identifier whose relation type is <code class="docutils literal notranslate"><span class="pre">IsPartOf</span></code>, by its DOI where it has one and else by its permalink.</p></li>
 <li><p><strong>Development writes backups to the directory in <code class="docutils literal notranslate"><span class="pre">BACKUP_DIR</span></code>.</strong> The development settings
@@ -504,9 +504,9 @@ and the publisher is the portal’s own name.</p></li>
 </section>
 </section>
 <section id="v0-9-0-2026-12-04">
-<h2>[v0.9.0] - 2026-12-04<a class="headerlink" aria-label="Link to this heading: [v0.9.0] - 2026-12-04" href="#v0-9-0-2026-12-04" title="Link to this heading">¶</a></h2>
+<span id="v090---2026-12-04"></span><h2>[v0.9.0] - 2026-12-04<a class="headerlink" aria-label="Link to this heading: [v0.9.0] - 2026-12-04" href="#v0-9-0-2026-12-04" title="Link to this heading">¶</a></h2>
 <section id="id5">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id5" title="Link to this heading">¶</a></h3>
+<span id="changed-2"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>FairDM requires django-controlled-vocabularies 0.4.1 or a later 0.4 release.</strong> The release lets one concept field take concepts from several vocabularies, keeps fetched vocabularies between <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs, and no longer marks a concept widget’s select <code class="docutils literal notranslate"><span class="pre">required</span></code> in the browser.</p></li>
 <li><p><strong>FairDM requires django-mvp-forms 0.11.3 or a later 0.11 release.</strong> The release renders a controlled vocabulary’s concept fields with the vocabulary package’s own form widgets and adds country controls.</p></li>
@@ -520,16 +520,16 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id6">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id6" title="Link to this heading">¶</a></h3>
+<span id="removed-1"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The dataset list’s Description Type and Date Type filters.</strong> <code class="docutils literal notranslate"><span class="pre">DatasetFilter</span></code> no longer has <code class="docutils literal notranslate"><span class="pre">description_type</span></code> or <code class="docutils literal notranslate"><span class="pre">date_type</span></code>. <code class="docutils literal notranslate"><span class="pre">ConceptTypeFilter</span></code> is still available for a filter set of your own.</p></li>
 </ul>
 </section>
 </section>
 <section id="v0-8-0-2026-12-03">
-<h2>[v0.8.0] - 2026-12-03<a class="headerlink" aria-label="Link to this heading: [v0.8.0] - 2026-12-03" href="#v0-8-0-2026-12-03" title="Link to this heading">¶</a></h2>
+<span id="v080---2026-12-03"></span><h2>[v0.8.0] - 2026-12-03<a class="headerlink" aria-label="Link to this heading: [v0.8.0] - 2026-12-03" href="#v0-8-0-2026-12-03" title="Link to this heading">¶</a></h2>
 <section id="id7">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id7" title="Link to this heading">¶</a></h3>
+<span id="added-1"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The review page keeps a readable width, and its answers part reads as designed.</strong> The three parts stop at 56rem on a wide screen through the new <code class="docutils literal notranslate"><span class="pre">ob-stack--page</span></code> class. An answer’s buttons read <strong>Withhold their name</strong>, <strong>Keep as it is</strong> and <strong>Dealt with</strong>, its answer in lower case, the day as <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">Dec</span></code> and the reason as <strong>Didn’t take part</strong>, <strong>Took part, wants no name shown</strong> or <strong>Something else</strong>. See <a class="reference internal" href="users/community/review-requests.html"><span class="std std-doc">Review requests</span></a>.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code> seeds every state of the review page, and a users’ guide page explains it.</strong> In development it gives <code class="docutils literal notranslate"><span class="pre">community-manager.user&#64;example.com</span></code> a claim by name where the claimant has a verified address at the domain of an organization the profile is credited at, one where the claimant has none, a request to manage an organization nobody manages, and two answers to an invitation, one asking not to be listed and one saying it isn’t them. Running it twice leaves the same data. <a class="reference internal" href="users/community/review-requests.html"><span class="std std-doc">Reviewing requests as a community manager</span></a> describes the page and each button. The setup steps reference now says a claim is decided on the review page and not in the administration. See <a class="reference internal" href="framework/reference/people-and-accounts/review-requests.html"><span class="std std-doc">Review requests</span></a> and <a class="reference internal" href="framework/reference/settings-and-deployment/management-commands.html"><span class="std std-doc">Management commands</span></a>.</p></li>
@@ -564,7 +564,7 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id8">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id8" title="Link to this heading">¶</a></h3>
+<span id="changed-3"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The name step and the is-this-you step read as the prototype shows them.</strong> The given and family names carry no asterisk, no help text under them and no full stop at the end of the family name’s error, and <code class="docutils literal notranslate"><span class="pre">NameForm</span></code> now asks for them in <code class="docutils literal notranslate"><span class="pre">clean</span></code> instead of declaring them required. The is-this-you intro and the empty-state line name the ORCID iD only when one is linked, and the empty-state line names the other names a person gave. Continuing says how many profiles joined, “1 profile joined to yours. Its credits are now yours.”, and a request to a community manager reads “that profile” or “these profiles”. The comment to a community manager keeps the form pack’s own label and help text.</p></li>
 <li><p><strong>The where you work step reads as designed.</strong> A found organization’s row in the picker names its place only, without its kind, and the department field has no help text.</p></li>
@@ -581,7 +581,7 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id9">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id9" title="Link to this heading">¶</a></h3>
+<span id="fixed-3"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The invitation page lists a public project a profile is credited on.</strong> The credits listed on the invitation, on the review page and in the invitation email counted a public project as one that is not public yet, because only datasets and samples answered <code class="docutils literal notranslate"><span class="pre">visible_to</span></code>. A project now answers through <code class="docutils literal notranslate"><span class="pre">get_visible</span></code>.</p></li>
 <li><p><strong>The thank-you page after an answer shows the full email address the reply goes to.</strong> The invitation page itself still hides all but the first letter.</p></li>
@@ -600,12 +600,12 @@ and the publisher is the portal’s own name.</p></li>
 </section>
 </section>
 <section id="v0-7-2-2026-11-28">
-<h2>[v0.7.2] - 2026-11-28<a class="headerlink" aria-label="Link to this heading: [v0.7.2] - 2026-11-28" href="#v0-7-2-2026-11-28" title="Link to this heading">¶</a></h2>
+<span id="v072---2026-11-28"></span><h2>[v0.7.2] - 2026-11-28<a class="headerlink" aria-label="Link to this heading: [v0.7.2] - 2026-11-28" href="#v0-7-2-2026-11-28" title="Link to this heading">¶</a></h2>
 </section>
 <section id="v0-7-1-2026-11-28">
-<h2>[v0.7.1] - 2026-11-28<a class="headerlink" aria-label="Link to this heading: [v0.7.1] - 2026-11-28" href="#v0-7-1-2026-11-28" title="Link to this heading">¶</a></h2>
+<span id="v071---2026-11-28"></span><h2>[v0.7.1] - 2026-11-28<a class="headerlink" aria-label="Link to this heading: [v0.7.1] - 2026-11-28" href="#v0-7-1-2026-11-28" title="Link to this heading">¶</a></h2>
 <section id="id10">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id10" title="Link to this heading">¶</a></h3>
+<span id="fixed-4"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A ROR export no longer doubles the address.</strong> <code class="docutils literal notranslate"><span class="pre">RORTransform.export</span></code> and the schema.org export of an organization or an affiliation wrote <code class="docutils literal notranslate"><span class="pre">https://ror.org/https://ror.org/...</span></code> for an organization whose stored ROR identifier is already the full address.</p></li>
 <li><p><strong>A migration reads the database it is migrating.</strong> <code class="docutils literal notranslate"><span class="pre">0023_levels_from_stored_permissions</span></code> of the contributors app queried the router’s default database for every row, so migrating another database read the wrong data.</p></li>
@@ -613,7 +613,7 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id11">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id11" title="Link to this heading">¶</a></h3>
+<span id="changed-4"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id11" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Every model field has a label and help text.</strong> The name, image and options of a project, dataset, sample and measurement, the value of a date, description or identifier, the <code class="docutils literal notranslate"><span class="pre">related</span></code> link of those rows, the <code class="docutils literal notranslate"><span class="pre">UUID</span></code> of projects, samples and measurements, the sample relations, the dataset literature links, the claiming audit log, the tag’s object ID and the portal identity and authority names now carry a translatable <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">help_text</span></code>. A migration per app records them and changes no column. A description’s value was labelled “value” and a <code class="docutils literal notranslate"><span class="pre">related</span></code> link “related” before. Fields that a dependency declares keep that dependency’s labels.</p></li>
 <li><p><strong>The date rule is shared.</strong> <code class="docutils literal notranslate"><span class="pre">AbstractDate</span></code> refuses an end date earlier than the start date for any record that names <code class="docutils literal notranslate"><span class="pre">START_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">END_TYPE</span></code> and <code class="docutils literal notranslate"><span class="pre">END_BEFORE_START_MESSAGE</span></code>, as the project and dataset dates do. The project and dataset overviews put the samples map in their context with <code class="docutils literal notranslate"><span class="pre">add_sample_map()</span></code>, and the three measurement inlines share <code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code>.</p></li>
@@ -621,9 +621,9 @@ and the publisher is the portal’s own name.</p></li>
 </section>
 </section>
 <section id="v0-7-0-2026-11-27">
-<h2>[v0.7.0] - 2026-11-27<a class="headerlink" aria-label="Link to this heading: [v0.7.0] - 2026-11-27" href="#v0-7-0-2026-11-27" title="Link to this heading">¶</a></h2>
+<span id="v070---2026-11-27"></span><h2>[v0.7.0] - 2026-11-27<a class="headerlink" aria-label="Link to this heading: [v0.7.0] - 2026-11-27" href="#v0-7-0-2026-11-27" title="Link to this heading">¶</a></h2>
 <section id="id12">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id12" title="Link to this heading">¶</a></h3>
+<span id="added-2"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A portal can be installed as an app.</strong> A visitor can add the portal to a phone’s home screen or a computer’s desktop, where it opens in its own window. <strong>Install the app</strong>, under a new <strong>Resources</strong> heading in the sidebar menu, opens a page with the steps for the visitor’s device and browser. The app is named after <code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code>, takes FairDM’s mark as its icon and the light header colour as its own. The same <code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code> now ends every page title, which read <code class="docutils literal notranslate"><span class="pre">example.com</span></code> on a portal that had not renamed its <code class="docutils literal notranslate"><span class="pre">Site</span></code>. Set <code class="docutils literal notranslate"><span class="pre">MVP_CONFIG[&quot;pwa&quot;]</span> <span class="pre">=</span> <span class="pre">False</span></code> to turn it off. See <a class="reference internal" href="portal-developers/how-to/look-and-content/change-the-portal-theme.html"><span class="std std-doc">How to change the portal theme</span></a> to give the app a portal’s own icons.</p></li>
 <li><p><strong>A page lists what each contributor role means.</strong> <a class="reference internal" href="users/reference/contributor-roles.html"><span class="std std-doc">Contributor roles</span></a> gives the meaning of every role a project, dataset, sample and measurement offers, and the roles field of the Contributors tab links to it.</p></li>
@@ -635,7 +635,7 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id13">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id13" title="Link to this heading">¶</a></h3>
+<span id="removed-2"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id13" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>The old Contributors tab views and forms are gone.</strong> <code class="docutils literal notranslate"><span class="pre">ContributionList</span></code>, <code class="docutils literal notranslate"><span class="pre">ContributionAddPerson</span></code>, <code class="docutils literal notranslate"><span class="pre">ContributionAddOrganization</span></code>, <code class="docutils literal notranslate"><span class="pre">ContributionEdit</span></code>, <code class="docutils literal notranslate"><span class="pre">ContributionRemove</span></code>, <code class="docutils literal notranslate"><span class="pre">ContributionMove</span></code>, <code class="docutils literal notranslate"><span class="pre">AffiliationChoice</span></code>, <code class="docutils literal notranslate"><span class="pre">NewPersonForm</span></code> and <code class="docutils literal notranslate"><span class="pre">NewOrganizationForm</span></code> are removed from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.shared</span></code>, with their templates and the <code class="docutils literal notranslate"><span class="pre">c-contribution.*</span></code> components. The plugin is <code class="docutils literal notranslate"><span class="pre">ContributionList</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.tab</span></code>, and its extra views are named <code class="docutils literal notranslate"><span class="pre">add-person</span></code>, <code class="docutils literal notranslate"><span class="pre">add-person-step</span></code>, <code class="docutils literal notranslate"><span class="pre">add-organization</span></code>, <code class="docutils literal notranslate"><span class="pre">edit</span></code>, <code class="docutils literal notranslate"><span class="pre">credit-organization</span></code>, <code class="docutils literal notranslate"><span class="pre">remove</span></code>, <code class="docutils literal notranslate"><span class="pre">undo</span></code> and <code class="docutils literal notranslate"><span class="pre">reorder</span></code>. A portal that reversed <code class="docutils literal notranslate"><span class="pre">contribution-list-contribution-add-person</span></code> and the like now reverses <code class="docutils literal notranslate"><span class="pre">contribution-list-add-person</span></code>. The tab’s search box, the per-organization move arrows and the page that asked for confirmation before a removal are gone too. <code class="docutils literal notranslate"><span class="pre">Crediting</span></code> is unchanged.</p></li>
 <li><p><strong>The header has no “Create new” button, and <code class="docutils literal notranslate"><span class="pre">&lt;c-actions.create-new&gt;</span></code> is gone.</strong> Start a project from the <strong>Add</strong> button on the Projects screen and a dataset from <strong>Add dataset</strong> on a project’s page. A portal that used the component in its own templates removes it.</p></li>
@@ -652,7 +652,7 @@ and the publisher is the portal’s own name.</p></li>
 </ul>
 </section>
 <section id="id14">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id14" title="Link to this heading">¶</a></h3>
+<span id="changed-5"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The Contributors tab is rebuilt as rows and sheets.</strong> People and organizations are lists of rows, and every change opens in a sheet over the tab: adding a person (search, who they are, their affiliation, their roles), adding an organization, editing, and putting people in order by dragging or with the arrow keys. A removal happens at once and the notice offers <strong>Undo</strong> for a few seconds. Everyone added to a project or a dataset, person or organization, holds Project Member, ticked and locked, and someone who holds it keeps it on edit. A manager sees the people who hold access from a record above in a short list below the people, and a person’s access is chosen in their Edit sheet as before.</p></li>
 <li><p><strong>Adding a person searches ORCID on the name fields and reads the person’s whole ORCID record.</strong> A name is searched as a phrase over the given and family names first, then word by word, and a name and an affiliation can narrow the matches. The affiliation step lists every organization on the person’s public ORCID record, current ones first. An organization that ORCID names by its Funder Registry, Ringgold or GRID ID is resolved to a ROR ID through ROR and matched in the portal by it, so one organization is not made twice. ROR holds Funder Registry and GRID IDs and has no Ringgold field, so a Ringgold ID resolves only when the ROR record carries it.</p></li>
@@ -671,9 +671,9 @@ and the publisher is the portal’s own name.</p></li>
 </section>
 </section>
 <section id="v0-6-0-2026-11-16">
-<h2>[v0.6.0] - 2026-11-16<a class="headerlink" aria-label="Link to this heading: [v0.6.0] - 2026-11-16" href="#v0-6-0-2026-11-16" title="Link to this heading">¶</a></h2>
+<span id="v060---2026-11-16"></span><h2>[v0.6.0] - 2026-11-16<a class="headerlink" aria-label="Link to this heading: [v0.6.0] - 2026-11-16" href="#v0-6-0-2026-11-16" title="Link to this heading">¶</a></h2>
 <section id="id15">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id15" title="Link to this heading">¶</a></h3>
+<span id="added-3"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id15" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Project and dataset pages show their recent activity.</strong> A “Recent activity” panel lists the newest 8 things that happened, grouped by day: the record or a dataset created, a dataset published, details edited, someone joining, and how many samples and measurements were added to each dataset that day. A project’s panel covers its datasets too, and shows nothing about a dataset the viewer may not open. <strong>See all</strong> leads to the record’s full list at its address followed by <code class="docutils literal notranslate"><span class="pre">activity/</span></code>. Publishing, edits and people joining are recorded from this version on with django-activity-stream, as actions no feed shows. Additions are worked out from when each record was added, so an upgraded portal shows its past additions straight away. The panel is <code class="docutils literal notranslate"><span class="pre">&lt;c-overview.activity&gt;</span></code> in the new <code class="docutils literal notranslate"><span class="pre">overview.activity</span></code> block. FairDM now depends on <code class="docutils literal notranslate"><span class="pre">django-mvp-community[activity]</span></code> and <code class="docutils literal notranslate"><span class="pre">django-activity-stream</span></code>, and installs <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity</span></code>, <code class="docutils literal notranslate"><span class="pre">mvp_community</span></code> and <code class="docutils literal notranslate"><span class="pre">actstream</span></code>. Run <code class="docutils literal notranslate"><span class="pre">migrate</span></code> to create django-activity-stream’s tables. Do not include <code class="docutils literal notranslate"><span class="pre">actstream.urls</span></code> in a portal’s URLs: some of its views show the hidden actions to anyone. See <a class="reference internal" href="framework/reference/site-pages-and-appearance/components.html#c-overview-activity"><span class="std std-ref">Components</span></a>.</p></li>
 <li><p><strong>Project and dataset pages map where their samples come from.</strong> A “Where the samples come
@@ -726,7 +726,7 @@ list.</p></li>
 </ul>
 </section>
 <section id="id16">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id16" title="Link to this heading">¶</a></h3>
+<span id="changed-6"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Production static files have hashed names.</strong> This changes production behaviour for every portal. <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code> now writes each file under a name carrying a hash of its content, such as <code class="docutils literal notranslate"><span class="pre">css/fairdm.3f2a91c0b7d4.css</span></code>, and <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">static</span> <span class="pre">%}</span></code> gives that name, so a deploy gives every changed stylesheet and script a new address and browsers no longer keep a stale one. WhiteNoise lets browsers cache these files for good. The static storage is <code class="docutils literal notranslate"><span class="pre">whitenoise.storage.CompressedManifestStaticFilesStorage</span></code>, with <code class="docutils literal notranslate"><span class="pre">WHITENOISE_MANIFEST_STRICT</span></code> still off, and S3 media does not change it. Development keeps plain storage. A portal must now reference only static files that exist: a <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">static</span> <span class="pre">%}</span></code> or <code class="docutils literal notranslate"><span class="pre">static()</span></code> path to a missing file stops the page with an error where it used to give a broken link, a <code class="docutils literal notranslate"><span class="pre">static()</span></code> call made as a module is imported stops <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code>, and so does a stylesheet whose <code class="docutils literal notranslate"><span class="pre">url()</span></code> names a missing file. In a container, a failed <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code> stops the start. See <a class="reference internal" href="framework/reference/settings-and-deployment/settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a>.</p></li>
 <li><p><strong>Every badge is a pill and every keyword a solid pill.</strong> Keywords on project and dataset cards, on the landing page and in a record type’s “About” dialog are pills in a light shade of the primary colour, where they were outlined or grey boxes. An outline badge takes a light fill of its own colour, and the record-type label on a record card and on a page is a pill edged in the record’s colour. The shape is set in <code class="docutils literal notranslate"><span class="pre">css/fairdm-theme.css</span></code> and holds on any theme. Put <code class="docutils literal notranslate"><span class="pre">badge-keyword</span></code> on a badge to show a keyword in a portal’s own templates. See <a class="reference internal" href="portal-developers/how-to/look-and-content/change-the-portal-theme.html#the-result"><span class="std std-ref">How to change the portal theme</span></a>.</p></li>
@@ -801,7 +801,7 @@ variable.</strong> <code class="docutils literal notranslate"><span class="pre">
 </ul>
 </section>
 <section id="id17">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id17" title="Link to this heading">¶</a></h3>
+<span id="fixed-5"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Two links to static files that FairDM no longer shipped are fixed.</strong> The project list gave <code class="docutils literal notranslate"><span class="pre">img/stock/project.jpg</span></code>, a removed file, as its sharing image, and now gives none of its own. <code class="docutils literal notranslate"><span class="pre">cotton/components/object_card.html</span></code> drew <code class="docutils literal notranslate"><span class="pre">fairdm/img/placeholder-3x2.png</span></code> for a record with no image, and that file had also been removed. It is back. Both links were broken, and with hashed static names the first would stop <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code> and the second would stop the page.</p></li>
 <li><p><strong>A record type’s About dialog opens.</strong> On a sample or measurement page, the type badge’s
@@ -818,7 +818,7 @@ dark version, is withdrawn from <code class="docutils literal notranslate"><span
 </ul>
 </section>
 <section id="id18">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id18" title="Link to this heading">¶</a></h3>
+<span id="removed-3"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>The Manage menu.</strong> <code class="docutils literal notranslate"><span class="pre">manage_menu()</span></code>, <code class="docutils literal notranslate"><span class="pre">MENU_PAGES</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;c-actions.manage&gt;</span></code> and the
 <code class="docutils literal notranslate"><span class="pre">menu_label</span></code> and <code class="docutils literal notranslate"><span class="pre">menu_icon</span></code> attributes of the editing pages are removed. A portal that filled
@@ -843,9 +843,9 @@ logo.</p></li>
 </section>
 </section>
 <section id="v0-5-0-2026-11-03">
-<h2>[v0.5.0] - 2026-11-03<a class="headerlink" aria-label="Link to this heading: [v0.5.0] - 2026-11-03" href="#v0-5-0-2026-11-03" title="Link to this heading">¶</a></h2>
+<span id="v050---2026-11-03"></span><h2>[v0.5.0] - 2026-11-03<a class="headerlink" aria-label="Link to this heading: [v0.5.0] - 2026-11-03" href="#v0-5-0-2026-11-03" title="Link to this heading">¶</a></h2>
 <section id="id19">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id19" title="Link to this heading">¶</a></h3>
+<span id="added-4"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id19" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Contributor profiles refresh from ORCID and ROR every week.</strong> Migrating the portal creates
 the periodic task “Refresh profiles from ORCID and ROR”, on Mondays at 03:00 in the portal’s
@@ -858,7 +858,7 @@ that worked. The fields come with migration <code class="docutils literal notran
 </ul>
 </section>
 <section id="id20">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id20" title="Link to this heading">¶</a></h3>
+<span id="changed-7"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id20" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">Organization.from_ror()</span></code> no longer takes <code class="docutils literal notranslate"><span class="pre">commit</span></code>.</strong> A new ROR identifier queues its own
 sync, so the argument had nothing left to decide. Drop it from calls.</p></li>
@@ -869,7 +869,7 @@ needs no change.</p></li>
 </ul>
 </section>
 <section id="id21">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id21" title="Link to this heading">¶</a></h3>
+<span id="removed-4"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">Sample.get_template_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement.get_template_name()</span></code>.</strong> They named card templates
 that no longer exist and nothing called them. Draw a sample with the <code class="docutils literal notranslate"><span class="pre">c-sample.card</span></code> component.</p></li>
@@ -878,7 +878,7 @@ longer exist.</p></li>
 </ul>
 </section>
 <section id="id22">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id22" title="Link to this heading">¶</a></h3>
+<span id="fixed-6"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id22" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Saving an ORCID or ROR identifier queues a sync, and so does correcting one.</strong> The hook
 that queues the sync never ran, because <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> named the lifecycle mixin
@@ -1005,9 +1005,9 @@ is added to <code class="docutils literal notranslate"><span class="pre">INSTALL
 </section>
 </section>
 <section id="v0-4-1-2026-11-02">
-<h2>[v0.4.1] - 2026-11-02<a class="headerlink" aria-label="Link to this heading: [v0.4.1] - 2026-11-02" href="#v0-4-1-2026-11-02" title="Link to this heading">¶</a></h2>
+<span id="v041---2026-11-02"></span><h2>[v0.4.1] - 2026-11-02<a class="headerlink" aria-label="Link to this heading: [v0.4.1] - 2026-11-02" href="#v0-4-1-2026-11-02" title="Link to this heading">¶</a></h2>
 <section id="id23">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id23" title="Link to this heading">¶</a></h3>
+<span id="fixed-7"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A <code class="docutils literal notranslate"><span class="pre">fairdm.forms.ModelForm</span></code> with a partial date field opens again.</strong> Building the form raised
 <code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">Field.__init__()</span> <span class="pre">got</span> <span class="pre">an</span> <span class="pre">unexpected</span> <span class="pre">keyword</span> <span class="pre">argument</span> <span class="pre">'form_class'</span></code> for any field
@@ -1016,9 +1016,9 @@ declared with <code class="docutils literal notranslate"><span class="pre">faird
 </section>
 </section>
 <section id="v0-4-0-2026-11-02">
-<h2>[v0.4.0] - 2026-11-02<a class="headerlink" aria-label="Link to this heading: [v0.4.0] - 2026-11-02" href="#v0-4-0-2026-11-02" title="Link to this heading">¶</a></h2>
+<span id="v040---2026-11-02"></span><h2>[v0.4.0] - 2026-11-02<a class="headerlink" aria-label="Link to this heading: [v0.4.0] - 2026-11-02" href="#v0-4-0-2026-11-02" title="Link to this heading">¶</a></h2>
 <section id="id24">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id24" title="Link to this heading">¶</a></h3>
+<span id="changed-8"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id24" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A portal now starts on FairDM’s own themes, <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm-dark</span></code>, with the FairDM fonts,
 logo and favicon.</strong> They sit in <code class="docutils literal notranslate"><span class="pre">css/fairdm-theme.css</span></code> and <code class="docutils literal notranslate"><span class="pre">MVP_CONFIG[&quot;theme&quot;]</span></code>. Set that key
@@ -1056,7 +1056,7 @@ there.</p></li>
 </ul>
 </section>
 <section id="id25">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id25" title="Link to this heading">¶</a></h3>
+<span id="removed-5"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id25" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">fairdm.core.dates.precedes</span></code>.</strong> Use <code class="docutils literal notranslate"><span class="pre">a.relation_to(b)</span> <span class="pre">is</span> <span class="pre">Relation.BEFORE</span></code>, with <code class="docutils literal notranslate"><span class="pre">Relation</span></code> from
 <code class="docutils literal notranslate"><span class="pre">partial_dates</span></code>.</p></li>
@@ -1067,9 +1067,9 @@ field django-partial-dates provides.</p></li>
 </section>
 </section>
 <section id="v0-3-1-2026-10-28">
-<h2>[v0.3.1] - 2026-10-28<a class="headerlink" aria-label="Link to this heading: [v0.3.1] - 2026-10-28" href="#v0-3-1-2026-10-28" title="Link to this heading">¶</a></h2>
+<span id="v031---2026-10-28"></span><h2>[v0.3.1] - 2026-10-28<a class="headerlink" aria-label="Link to this heading: [v0.3.1] - 2026-10-28" href="#v0-3-1-2026-10-28" title="Link to this heading">¶</a></h2>
 <section id="id26">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id26" title="Link to this heading">¶</a></h3>
+<span id="fixed-8"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id26" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A portal whose database predates the portal roles can run the upgrade commands before
 <code class="docutils literal notranslate"><span class="pre">migrate</span></code>.</strong> The start-up check <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code> refused every command except <code class="docutils literal notranslate"><span class="pre">migrate</span></code> while a
@@ -1088,9 +1088,9 @@ runs <code class="docutils literal notranslate"><span class="pre">migrate</span>
 </section>
 </section>
 <section id="v0-3-0-2026-10-28">
-<h2>[v0.3.0] - 2026-10-28<a class="headerlink" aria-label="Link to this heading: [v0.3.0] - 2026-10-28" href="#v0-3-0-2026-10-28" title="Link to this heading">¶</a></h2>
+<span id="v030---2026-10-28"></span><h2>[v0.3.0] - 2026-10-28<a class="headerlink" aria-label="Link to this heading: [v0.3.0] - 2026-10-28" href="#v0-3-0-2026-10-28" title="Link to this heading">¶</a></h2>
 <section id="id27">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id27" title="Link to this heading">¶</a></h3>
+<span id="added-5"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id27" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A portal backs up its database and media every week with no configuration.</strong> The new
 <code class="docutils literal notranslate"><span class="pre">fairdm.backups</span></code> app creates two periodic tasks, one for the database and one for the media, on
@@ -1121,7 +1121,7 @@ not match stops the restore before anything changes. See
 </ul>
 </section>
 <section id="id28">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id28" title="Link to this heading">¶</a></h3>
+<span id="changed-9"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id28" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>FairDM is published to PyPI.</strong> Publishing a release uploads the package to PyPI, so a portal
 depends on <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> from PyPI (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span> <span class="pre">fairdm</span></code>) rather than on a git source pinned to a release
@@ -1165,7 +1165,7 @@ as DataCite does. See
 </ul>
 </section>
 <section id="id29">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id29" title="Link to this heading">¶</a></h3>
+<span id="removed-6"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id29" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>django-research-vocabs is no longer installed, and the migrations no longer refer to it.</strong>
 <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies</span></code> holds the addresses of FairDM’s vocabularies in place of its
@@ -1187,9 +1187,9 @@ upgrading, drops it.</p></li>
 </section>
 </section>
 <section id="v0-2-1-2026-10-22">
-<h2>[v0.2.1] - 2026-10-22<a class="headerlink" aria-label="Link to this heading: [v0.2.1] - 2026-10-22" href="#v0-2-1-2026-10-22" title="Link to this heading">¶</a></h2>
+<span id="v021---2026-10-22"></span><h2>[v0.2.1] - 2026-10-22<a class="headerlink" aria-label="Link to this heading: [v0.2.1] - 2026-10-22" href="#v0-2-1-2026-10-22" title="Link to this heading">¶</a></h2>
 <section id="id30">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id30" title="Link to this heading">¶</a></h3>
+<span id="changed-10"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id30" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>FairDM requires django-mvp 0.31 and django-mvp-forms 0.8.</strong></p></li>
 <li><p><strong>The facts column on overview pages is a column of the page again.</strong> On project, dataset,
@@ -1201,7 +1201,7 @@ instead.</p></li>
 </ul>
 </section>
 <section id="id31">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id31" title="Link to this heading">¶</a></h3>
+<span id="removed-7"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id31" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.theme</span></code> is gone.</strong> It held nothing in use but the brand logo and icon, which
 now ship from <code class="docutils literal notranslate"><span class="pre">fairdm/static/img/brand/</span></code> at the same paths, so a portal that replaces
@@ -1234,9 +1234,9 @@ longer installs it.</p></li>
 </section>
 </section>
 <section id="v0-2-0-2026-10-21">
-<h2>[v0.2.0] - 2026-10-21<a class="headerlink" aria-label="Link to this heading: [v0.2.0] - 2026-10-21" href="#v0-2-0-2026-10-21" title="Link to this heading">¶</a></h2>
+<span id="v020---2026-10-21"></span><h2>[v0.2.0] - 2026-10-21<a class="headerlink" aria-label="Link to this heading: [v0.2.0] - 2026-10-21" href="#v0-2-0-2026-10-21" title="Link to this heading">¶</a></h2>
 <section id="id32">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id32" title="Link to this heading">¶</a></h3>
+<span id="added-6"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id32" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>FairDM declares the image and database a portal runs on.</strong> <code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code> in
 <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> records the base image version (<code class="docutils literal notranslate"><span class="pre">image</span></code>) and the <code class="docutils literal notranslate"><span class="pre">postgis/postgis</span></code> tag
@@ -1282,7 +1282,7 @@ seeds a walkthrough in development, and <code class="docutils literal notranslat
 </ul>
 </section>
 <section id="id33">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id33" title="Link to this heading">¶</a></h3>
+<span id="changed-11"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id33" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>FairDM requires django-mvp 0.30, django-mvp-forms 0.7, django-mvp-accounts 0.4 and
 django-mvp-compliance 0.3.</strong> List and table pages show the filters that are not in the toolbar
@@ -1346,7 +1346,7 @@ either class no longer shows a second search field in the Filter dialog.</p></li
 </ul>
 </section>
 <section id="id34">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id34" title="Link to this heading">¶</a></h3>
+<span id="removed-8"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id34" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>django-compressor and django-libsass are no longer dependencies.</strong> No template in FairDM used
 <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">compress</span> <span class="pre">%}</span></code>, so the <code class="docutils literal notranslate"><span class="pre">compress</span></code> step could only fail, and the container start sequence no
@@ -1413,7 +1413,7 @@ django-mvp depends on it, but FairDM no longer adds it to <code class="docutils 
 </ul>
 </section>
 <section id="id35">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id35" title="Link to this heading">¶</a></h3>
+<span id="fixed-9"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id35" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Quantity fields can be edited.</strong> A quantity field’s form field was a plain number input, which
 dropped the stored value (it carries its units), so every quantity box on an edit page was empty
@@ -1426,9 +1426,9 @@ in the field’s base units with that unit selected. A value entered in another 
 </section>
 </section>
 <section id="v0-1-0-2026-10-16">
-<h2>[v0.1.0] - 2026-10-16<a class="headerlink" aria-label="Link to this heading: [v0.1.0] - 2026-10-16" href="#v0-1-0-2026-10-16" title="Link to this heading">¶</a></h2>
+<span id="v010---2026-10-16"></span><h2>[v0.1.0] - 2026-10-16<a class="headerlink" aria-label="Link to this heading: [v0.1.0] - 2026-10-16" href="#v0-1-0-2026-10-16" title="Link to this heading">¶</a></h2>
 <section id="id36">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id36" title="Link to this heading">¶</a></h3>
+<span id="added-7"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id36" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>A location on every sample and measurement, typed as decimal degrees in WGS 84.</strong>
 A sample and a measurement have <code class="docutils literal notranslate"><span class="pre">location</span></code> (a point in WGS 84), <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> (metres
@@ -1566,7 +1566,7 @@ package’s addresses out. See <a class="reference internal" href="framework/ref
 </ul>
 </section>
 <section id="id37">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id37" title="Link to this heading">¶</a></h3>
+<span id="removed-9"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id37" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>The <code class="docutils literal notranslate"><span class="pre">c-description-section</span></code> component and the <code class="docutils literal notranslate"><span class="pre">core/date.html</span></code> template.</strong> Both used
 <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">partialdef</span> <span class="pre">%}</span></code>, a tag FairDM does not install, so neither could load, and nothing in FairDM
@@ -1718,7 +1718,7 @@ computed as before.</p></li>
 </ul>
 </section>
 <section id="id38">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id38" title="Link to this heading">¶</a></h3>
+<span id="fixed-10"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id38" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>A dataset’s DataCite metadata can be produced, and describes the area the dataset covers.</strong>
 <code class="docutils literal notranslate"><span class="pre">build_metadata()</span></code> raised <code class="docutils literal notranslate"><span class="pre">TemplateSyntaxError</span></code> for every dataset, because the DataCite
@@ -1893,7 +1893,7 @@ used to generate on its own, and <code class="docutils literal notranslate"><spa
 </ul>
 </section>
 <section id="id39">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id39" title="Link to this heading">¶</a></h3>
+<span id="changed-12"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id39" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><strong>FairDM is released on GitHub, and a portal pins it to a release tag.</strong> A merged release pull
 request creates the tag and the GitHub release. FairDM is not published to PyPI, because
@@ -2204,7 +2204,7 @@ overview pages draw their charts with them, so a portal installing FairDM gets b
 </ul>
 </section>
 <section id="id40">
-<h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id40" title="Link to this heading">¶</a></h3>
+<span id="added-8"></span><h3>Added<a class="headerlink" aria-label="Link to this heading: Added" href="#id40" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>A measurement can be edited through the portal.</strong> Its overview page gains a Manage menu, and the
 edit details and descriptions pages open at <code class="docutils literal notranslate"><span class="pre">/measurement/&lt;uuid&gt;/edit/</span></code> and <code class="docutils literal notranslate"><span class="pre">/descriptions/</span></code>.
@@ -2698,7 +2698,7 @@ with <code class="docutils literal notranslate"><span class="pre">export()</span
 </section>
 </section>
 <section id="id41">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id41" title="Link to this heading">¶</a></h3>
+<span id="changed-13"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id41" title="Link to this heading">¶</a></h3>
 <section id="core-samples-feature-005-breaking">
 <h4>Core samples (Feature 005) — breaking<a class="headerlink" aria-label="Link to this heading: Core samples (Feature 005) — breaking" href="#core-samples-feature-005-breaking" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -2852,7 +2852,7 @@ check (<code class="docutils literal notranslate"><span class="pre">auth.W004</s
 </section>
 </section>
 <section id="id44">
-<h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id44" title="Link to this heading">¶</a></h3>
+<span id="removed-10"></span><h3>Removed<a class="headerlink" aria-label="Link to this heading: Removed" href="#id44" title="Link to this heading">¶</a></h3>
 <section id="portal-configuration-feature-001">
 <h4>Portal configuration (Feature 001)<a class="headerlink" aria-label="Link to this heading: Portal configuration (Feature 001)" href="#portal-configuration-feature-001" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -3070,7 +3070,7 @@ whose contents this feature does not define; existing data is cleared in the mig
 </section>
 </section>
 <section id="id49">
-<h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id49" title="Link to this heading">¶</a></h3>
+<span id="changed-14"></span><h3>Changed<a class="headerlink" aria-label="Link to this heading: Changed" href="#id49" title="Link to this heading">¶</a></h3>
 <section id="configuration-validation-improvements-spec-003">
 <h4>Configuration Validation Improvements (Spec 003)<a class="headerlink" aria-label="Link to this heading: Configuration Validation Improvements (Spec 003)" href="#configuration-validation-improvements-spec-003" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -3365,7 +3365,7 @@ whose contents this feature does not define; existing data is cleared in the mig
 </section>
 </section>
 <section id="id50">
-<h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id50" title="Link to this heading">¶</a></h3>
+<span id="fixed-11"></span><h3>Fixed<a class="headerlink" aria-label="Link to this heading: Fixed" href="#id50" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Model Registration</strong>: Fixed dataclass field inheritance issue where class-level <code class="docutils literal notranslate"><span class="pre">model</span></code> attributes weren’t properly inherited by instances</p></li>
 <li><p><strong>Demo App Registration</strong>: Corrected <code class="docutils literal notranslate"><span class="pre">&#64;register</span></code> decorator usage in demo configuration files</p></li>
@@ -3421,7 +3421,7 @@ whose contents this feature does not define; existing data is cleared in the mig
 <p>None - All changes are backward compatible additions to the existing API.</p>
 </section>
 <section id="id51">
-<h3>Migration Guide<a class="headerlink" aria-label="Link to this heading: Migration Guide" href="#id51" title="Link to this heading">¶</a></h3>
+<span id="migration-guide-1"></span><h3>Migration Guide<a class="headerlink" aria-label="Link to this heading: Migration Guide" href="#id51" title="Link to this heading">¶</a></h3>
 <p>No migration required. New introspection properties are additive features that don’t affect existing code.</p>
 <section id="using-new-introspection-features">
 <h4>Using New Introspection Features<a class="headerlink" aria-label="Link to this heading: Using New Introspection Features" href="#using-new-introspection-features" title="Link to this heading">¶</a></h4>

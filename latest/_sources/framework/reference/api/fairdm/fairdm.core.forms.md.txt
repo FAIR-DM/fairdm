@@ -19,10 +19,6 @@
   - ```{autodoc2-docstring} fairdm.core.forms.ManagerOnlyFieldsMixin
     :summary:
     ```
-* - {py:obj}`BaseForm <fairdm.core.forms.BaseForm>`
-  - ```{autodoc2-docstring} fairdm.core.forms.BaseForm
-    :summary:
-    ```
 * - {py:obj}`KeywordForm <fairdm.core.forms.KeywordForm>`
   - ```{autodoc2-docstring} fairdm.core.forms.KeywordForm
     :summary:
@@ -65,22 +61,6 @@
 ````
 
 `````
-
-````{py:class} BaseForm(*args, **kwargs)
-:canonical: fairdm.core.forms.BaseForm
-
-Bases: {py:obj}`django.forms.ModelForm`
-
-```{autodoc2-docstring} fairdm.core.forms.BaseForm
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.forms.BaseForm.__init__
-```
-
-````
 
 ``````{py:class} KeywordForm(*args, **kwargs)
 :canonical: fairdm.core.forms.KeywordForm

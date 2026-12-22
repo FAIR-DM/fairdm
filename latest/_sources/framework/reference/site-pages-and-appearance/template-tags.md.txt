@@ -64,7 +64,7 @@ A tag written `{% name ... %}` returns its value into the page. Add `as variable
 ```
 
 - **Value**: a unit name that the unit library understands, such as `"m"` or `"g/cm**3"`, or a unit object.
-- **Returns**: the unit written as HTML with its symbols.
+- **Returns**: the unit as plain text in its symbols, with powers as superscript digits, such as `g/cm³`. The template escapes it like any other value.
 - **Raises**: `UndefinedUnitError` for a name the unit library does not know. Any value that is neither a string nor a unit makes the filter fail with `UnboundLocalError`.
 
 ### `get_registry_info`
