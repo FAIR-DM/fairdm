@@ -47,7 +47,7 @@ The reference lists every option of what you write, with an example for each.
 - [Form and filter mixins](reference/form-and-filter-mixins.md)
 - [Home page](reference/home-page.md)
 - [Entrance pages](reference/entrance-pages.md)
-- [`fairdm.setup()`](reference/configuration.md)
+- [Configuration](reference/configuration.md)
 - [Settings](reference/settings.md)
 - [Management commands](reference/management-commands.md)
 - [Container images](reference/container-images.md)

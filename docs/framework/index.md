@@ -1,8 +1,8 @@
 # Framework
 
-FairDM is a Django framework, and this section describes how it works: every model, setting, view and service, and the reasons behind its design.
+FairDM is a Django framework, and this section describes how it works: its models, views and services, and the reasons behind its design.
 
-This section is for experienced Django developers who want to understand FairDM, extend it with plugins and addons, or work on the framework itself. The how-to guides cover tasks that use FairDM's services, views and permission system. The reference describes all of FairDM, including the parts a [portal developer](../portal-developers/index.md) uses, and the explanation gives the reasoning behind the design, with the [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) behind it. The contributing guides set out how to work on FairDM's own code.
+This section is for experienced Django developers who want to understand FairDM, extend it with plugins and addons, or work on the framework itself. The how-to guides cover tasks that use FairDM's services, views and permission system. The reference describes FairDM's internals and the generated Python API. What a portal writes against, such as its types, settings and factories, is in the [portal developer reference](../portal-developers/index.md#reference). The explanation gives the reasoning behind the design, with the [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) behind it. The contributing guides set out how to work on FairDM's own code.
 
 ## How to
 
