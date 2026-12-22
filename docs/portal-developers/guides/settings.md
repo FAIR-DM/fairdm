@@ -2,17 +2,17 @@
 
 A portal's settings come from one call to `fairdm.setup()`, which fills the settings module with a complete Django configuration. Everything the portal changes comes after the call, as an ordinary assignment.
 
-A Django project usually starts from a long settings file that someone then has to keep current. A FairDM portal has a short one instead. This guide explains what `setup()` builds, how the sediment portal changes it in `portal/settings.py`, and how a setting can differ between production and a developer's machine.
+A Django project usually starts from a long settings file that someone then has to keep current. A FairDM portal has a short one instead. This guide explains what `setup()` builds, how the sediment portal changes it in `config/settings.py`, and how a setting can differ between production and a developer's machine.
 
 ## One call
 
 The sediment portal's settings start with the call that names its app:
 
-```{literalinclude} ../example/portal/settings.py
+```{literalinclude} ../example/config/settings.py
 :language: python
-:caption: portal/settings.py
+:caption: config/settings.py
 :start-at: import fairdm
-:end-at: ROOT_URLCONF
+:end-at: fairdm.setup(
 ```
 
 `apps` lists the portal's own apps and `addons` the FairDM addons it uses. The call also takes `base_dir`, which defaults to the folder that holds the settings module's folder, and `env_file`, a further environment file to read. It accepts no settings as arguments, and passing one raises `TypeError`, so there is only one way to change a setting.
@@ -23,9 +23,9 @@ The portal's apps are installed ahead of FairDM's own. Django finds a template o
 
 Assign a setting after the call. The sediment portal declares its vocabulary, describes itself, sets its theme and logs its own app:
 
-```{literalinclude} ../example/portal/settings.py
+```{literalinclude} ../example/config/settings.py
 :language: python
-:caption: portal/settings.py
+:caption: config/settings.py
 :start-at: CONTROLLED_VOCABULARIES
 ```
 
@@ -36,7 +36,7 @@ For a list or a dictionary, change it in place so that the entries FairDM put th
 To see the value Django uses:
 
 ```bash
-python manage.py shell -c "from django.conf import settings; print(settings.ROOT_URLCONF)"
+python manage.py shell -c "from django.conf import settings; print(settings.PORTAL_DESCRIPTION)"
 ```
 
 ### Values from the environment
@@ -74,13 +74,13 @@ FairDM ships no working default for anything whose absence would weaken a deploy
 
 Some settings should differ between environments, such as a language list that only the live portal narrows. Rather than an `if` on `DJANGO_ENV` in the settings module, put them in a module named after the environment, beside the settings module:
 
-```{literalinclude} ../example/portal/production.py
+```{literalinclude} ../example/config/production.py
 :language: python
-:caption: portal/production.py
+:caption: config/production.py
 :start-at: from django
 ```
 
-`setup()` looks for `portal/<environment>.py` and runs it inside the call when it exists, with every setting built so far in scope. It never calls `setup()` itself. The name is matched exactly, so `DJANGO_ENV=production` finds `production.py`, and `staging` finds `staging.py`. A name with no module is still valid, and gets the production settings unchanged. [ADR 0001](../../adr/0001-environment-overrides-are-found-by-existence.md) records why a module is chosen by whether it exists.
+`setup()` looks for `config/<environment>.py` and runs it inside the call when it exists, with every setting built so far in scope. It never calls `setup()` itself. The name is matched exactly, so `DJANGO_ENV=production` finds `production.py`, and `staging` finds `staging.py`. A name with no module is still valid, and gets the production settings unchanged. [ADR 0001](../../adr/0001-environment-overrides-are-found-by-existence.md) records why a module is chosen by whether it exists.
 
 The sediment portal narrows the languages in production only, so `PARLER_LANGUAGES` is narrowed beside it. django-parler, which translates FairDM's content, refuses a language that `LANGUAGES` doesn't list, so `setup()` stops with `fairdm.E400`, naming both settings, if the two disagree.
 
@@ -91,7 +91,7 @@ The sediment portal narrows the languages in production only, so `PARLER_LANGUAG
 1. FairDM's production settings, one module for each concern, such as the database, the cache and security.
 2. FairDM's own module for the environment. It has one, for `development`.
 3. The settings of the addons the portal names. An addon that fails partway leaves nothing behind, and stops a production portal.
-4. The portal's module for the environment, such as `portal/production.py`.
+4. The portal's module for the environment, such as `config/production.py`.
 5. Assignments after `setup()` in the settings module.
 
 To see which layers applied, run `show_config`:
@@ -100,4 +100,4 @@ To see which layers applied, run `show_config`:
 DJANGO_ENV=production python manage.py show_config
 ```
 
-It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config ROOT_URLCONF` says which layer set it. It can't see assignments made after `setup()`, so it reports the layer before yours. The [configuration reference](../../framework/reference/settings-and-deployment/configuration.md) describes `setup()` and `show_config` in full.
+It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config LANGUAGES` says which layer set it. It can't see assignments made after `setup()`, so it reports the layer before yours. The [configuration reference](../../framework/reference/settings-and-deployment/configuration.md) describes `setup()` and `show_config` in full.

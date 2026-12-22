@@ -1,6 +1,6 @@
 # The example portal
 
-`sediments` is the app the portal developer guides build, and `portal/settings.py` the settings of the
+`sediments` is the app the portal developer guides build, and `config/settings.py` the settings of the
 portal that installs it. `vocabularies/` holds the copy of the vocabulary the app's texture field uses.
 The guides include these files, so each example on those pages is code that runs.
 `tests/test_docs/test_portal_developer_example.py` loads them with the test settings and checks that they

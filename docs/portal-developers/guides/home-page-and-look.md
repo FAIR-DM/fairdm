@@ -2,15 +2,15 @@
 
 A portal looks like FairDM until you give it its own words, colours and logo. Settings change most of it, and a template or a view of your own changes the rest.
 
-Every FairDM portal shares one layout, so a visitor who knows one portal can find their way around another. What a portal makes its own is how it introduces itself: the name and words on its home page, its theme, its logo and the pane beside the sign-in form. This guide gives the sediment portal each of these, from its settings in `portal/settings.py` and its `sediments` app.
+Every FairDM portal shares one layout, so a visitor who knows one portal can find their way around another. What a portal makes its own is how it introduces itself: the name and words on its home page, its theme, its logo and the pane beside the sign-in form. This guide gives the sediment portal each of these, from its settings in `config/settings.py` and its `sediments` app.
 
 ## The home page's words
 
 A visitor who has not signed in lands on a page of sections: a hero, the portal's figures, an about section, the latest datasets, the registered types, the community, new projects, the API and an invitation to join. A signed-in person gets their dashboard instead. The words at the top come from two settings:
 
-```{literalinclude} ../example/portal/settings.py
+```{literalinclude} ../example/config/settings.py
 :language: python
-:caption: portal/settings.py
+:caption: config/settings.py
 :start-at: PORTAL_DESCRIPTION
 :end-before: MVP_CONFIG
 ```
@@ -44,12 +44,12 @@ Each section reads its records from one method of the home view. To show six dat
 
 `FairDMHomeView` comes from `fairdm.views.generic`. Its limits are `latest_limit`, `record_type_limit`, `people_limit` and `organization_limit`, and each section has a method, such as `get_latest_datasets()`, `get_latest_projects()` or `get_people()`. Route `/` to the view ahead of FairDM's own addresses, in the portal's URL module:
 
-```{literalinclude} ../example/portal/urls.py
+```{literalinclude} ../example/config/urls.py
 :language: python
-:caption: portal/urls.py
+:caption: config/urls.py
 ```
 
-The settings name the module with `ROOT_URLCONF = "portal.urls"`, after `fairdm.setup()`. The section draws a card for each dataset, so load the datasets with `with_list_data()`, as `get_latest_datasets()` does, or each card costs further queries. Projects need `with_list_data().with_contributors()`.
+FairDM routes from `config.urls` unless `DJANGO_ROOT_URLCONF` names another module. The section draws a card for each dataset, so load the datasets with `with_list_data()`, as `get_latest_datasets()` does, or each card costs further queries. Projects need `with_list_data().with_contributors()`.
 
 :::{admonition} A section may show only public records
 :class: warning
@@ -61,9 +61,9 @@ The landing page is open to everyone. A method you override must return only rec
 
 Pages are styled with [daisyUI](https://daisyui.com/) themes. A portal starts on FairDM's own pair, `fairdm` and `fairdm-dark`. To use other themes, set the `theme` key of `MVP_CONFIG` after `fairdm.setup()`:
 
-```{literalinclude} ../example/portal/settings.py
+```{literalinclude} ../example/config/settings.py
 :language: python
-:caption: portal/settings.py
+:caption: config/settings.py
 :start-at: MVP_CONFIG
 ```
 

@@ -68,9 +68,9 @@ The column stores the term's address, and a term that a sample holds can't be de
 
 The terms themselves live in the database. Keep a copy of the vocabulary with the portal, so a deploy never depends on another server, and declare it in the portal's settings by a name of your choosing:
 
-```{literalinclude} ../example/portal/settings.py
+```{literalinclude} ../example/config/settings.py
 :language: python
-:caption: portal/settings.py
+:caption: config/settings.py
 :start-at: CONTROLLED_VOCABULARIES
 ```
 

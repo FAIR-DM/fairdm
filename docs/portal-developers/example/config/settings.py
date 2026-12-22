@@ -7,8 +7,6 @@ import fairdm
 
 fairdm.setup(apps=["sediments"])
 
-ROOT_URLCONF = "portal.urls"
-
 CONTROLLED_VOCABULARIES = {
     "sediment-texture": {
         "source": BASE_DIR / "vocabularies" / "sediment-texture.ttl",

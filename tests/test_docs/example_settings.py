@@ -3,8 +3,8 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(
-    0,
+# Appended, so the example's `config` package never shadows the repository's own.
+sys.path.append(
     str(Path(__file__).resolve().parents[2] / "docs" / "portal-developers" / "example"),
 )
 

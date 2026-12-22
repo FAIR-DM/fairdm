@@ -82,10 +82,11 @@ from django.template import engines
 
 from sediments.views import HomeView
 
-import portal.urls
+import runpy
 
+urls = runpy.run_path("docs/portal-developers/example/config/urls.py")
 assert HomeView.latest_limit == 6
-assert portal.urls.urlpatterns[0].callback.view_class is HomeView
+assert urls["urlpatterns"][0].callback.view_class is HomeView
 for name in ("fairdm/landing.html", "cotton/entrance/aside.html"):
     path = f"docs/portal-developers/example/sediments/templates/{name}"
     with open(path, encoding="utf-8") as template:
@@ -143,13 +144,13 @@ def test_the_example_vocabulary_holds_the_term_the_fields_guide_reads():
 SETTINGS_CHECKS = """
 import runpy
 
-settings = runpy.run_path("docs/portal-developers/example/portal/settings.py")
+settings = runpy.run_path("docs/portal-developers/example/config/settings.py")
 assert "sediments" in settings["INSTALLED_APPS"]
 source = settings["CONTROLLED_VOCABULARIES"]["sediment-texture"]["source"]
 assert source.is_file(), source
 assert settings["MVP_CONFIG"]["theme"] == {"default": "corporate", "dark": "business"}
 assert settings["MVP_CONFIG"]["site_name"]
-assert settings["ROOT_URLCONF"] == "portal.urls"
+assert settings["ROOT_URLCONF"] == "config.urls"
 print(" ".join(code for code, _ in settings.get("LANGUAGES", [("all", "")])))
 print("ok")
 """
