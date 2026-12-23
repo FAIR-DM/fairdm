@@ -11,7 +11,7 @@ The database stores each upload as its path within the file storage, such as `pr
 1. Stop the web, worker and beat containers, so nothing is uploaded and no backup is written during the copy:
 
    ```bash
-   docker compose stop web worker beat
+   docker compose stop django worker beat
    ```
 
 2. Copy the uploaded files into the bucket, keeping their paths. The AWS command-line image works with any S3-compatible provider, given `--endpoint-url` with the provider's address and, if it asks for one, `--env AWS_DEFAULT_REGION=<region>`:
@@ -34,7 +34,7 @@ The database stores each upload as its path within the file storage, such as `pr
 
 ## Switch to the bucket
 
-1. Add the bucket to `/etc/sediment-portal/portal.env`, with `S3_ENDPOINT_URL` for a provider other than AWS and `S3_REGION_NAME` if the provider asks for a region:
+1. Add the bucket to the stack's `.env`, with `S3_ENDPOINT_URL` for a provider other than AWS and `S3_REGION_NAME` if the provider asks for a region:
 
    ```text
    S3_BUCKET_NAME=sediment-portal
@@ -43,12 +43,12 @@ The database stores each upload as its path within the file storage, such as `pr
    S3_ENDPOINT_URL=<the provider's S3 address>
    ```
 
-2. Remove the two volumes from the web, worker and beat services, and any rule in the proxy that served `/media/`. Start the containers again with `docker compose up -d`.
+2. Remove the two volumes from the `django`, `worker` and `beat` services, and any rule in the proxy that served `/media/`. Start the containers again with `docker compose up -d`.
 
 3. Run the deployment checks:
 
    ```bash
-   docker compose exec web python manage.py check --deploy
+   docker compose exec django python manage.py check --deploy
    ```
 
    They report neither [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket) nor [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk).

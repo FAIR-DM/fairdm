@@ -1,10 +1,180 @@
 # Deployment
 
-A portal goes into production as a container image built on the base images FairDM publishes. The image holds the portal's code and its locked dependencies, and its configuration arrives from the environment when it starts.
+A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal's configuration arrives from an environment file on that server.
 
-This guide builds on [settings](settings.md), which explains the production checks a live portal must pass. It builds the sediment portal's image, starts it with a worker and a scheduler beside it, and explains how the base images are versioned. The portal needs a PostGIS database, a Redis server, an S3 bucket and a reverse proxy that ends TLS, all of which it reaches over the network.
+This guide builds on [settings](settings.md), which explains the production checks a live portal must pass. A real portal starts from the [portal template](../how-to/create-a-portal-from-the-portal-template.md), which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package `sediments` and the domain `cores.example.org`. This guide puts it on a server, explains the images it runs on, and deploys new versions.
 
-## The base images
+## The production stack
+
+The stack is `compose.production.yaml`, at the root of every portal the template generates. Its first two services are the proxy and the portal:
+
+```{literalinclude} ../../../template/compose.production.yaml
+:language: yaml
+:caption: compose.production.yaml
+:start-at: "  traefik:"
+:end-before: "  # The worker and beat"
+```
+
+Traefik finds the `django` service through its labels, gets its certificate from Let's Encrypt and sends plain HTTP to HTTPS. It routes to `django` only once its health check passes, which the first start allows five minutes for while the database is migrated. `worker` and `beat` run the same image, and `postgres` and `redis` keep their data on volumes. The server pulls the image and never builds it.
+
+The portal's own repository builds the image. Every push to `main` publishes `ghcr.io/<owner>/sediments:main`, and a tag `v<version>` publishes `ghcr.io/<owner>/sediments:<version>`.
+
+## Putting it on a server
+
+The server needs Docker with Compose 2.24 or later, ports 80 and 443 open to the internet and a DNS record for `cores.example.org`. The portal also needs an S3 bucket with its keys, a mail server and a key to encrypt backups to, which [backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes.
+
+1. Make a folder for the portal on the server, copy `compose.production.yaml` and `.env.example` into it from the repository, and copy `.env.example` to `.env`:
+
+   ```bash
+   mkdir /srv/sediment-portal && cd /srv/sediment-portal
+   cp .env.example .env
+   ```
+
+2. Fill in every value in angle brackets in `.env`. The template has filled in the domain, the image and the rest from its answers:
+
+   ```text
+   COMPOSE_FILE=compose.production.yaml
+   PORTAL_IMAGE=ghcr.io/<owner>/sediments
+   PORTAL_IMAGE_TAG=main
+   DJANGO_SITE_DOMAIN=cores.example.org
+   DJANGO_SECRET_KEY=<at least 50 random characters>
+   NUM_PROXIES=1
+   POSTGRES_PASSWORD=<a long random password>
+   S3_BUCKET_NAME=sediments
+   S3_ACCESS_KEY_ID=<access key>
+   S3_SECRET_ACCESS_KEY=<secret key>
+   S3_ENDPOINT_URL=<the provider's S3 address, left empty for AWS>
+   BACKUP_PUBLIC_KEY=<the public key on one line, with \n for each line break>
+   EMAIL_HOST=<mail server>
+   EMAIL_HOST_USER=<mail server user>
+   EMAIL_HOST_PASSWORD=<mail server password>
+   ```
+
+   `openssl rand -hex 32` gives a secret key or a password of letters and digits. `COMPOSE_FILE` names the stack, so the commands below need no `-f`. `NUM_PROXIES` is `1` because Traefik is the one proxy in front of the portal, which is how the API counts callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited). Set `SENTRY_DSN` to send errors to Sentry. The [settings reference](../reference/settings.md#environment-variables) describes every variable.
+
+3. If the repository is private, so is its image, so sign the server in with a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) that can read packages:
+
+   ```bash
+   docker login ghcr.io --username <your GitHub user>
+   ```
+
+4. Start the stack, and wait for `docker compose ps` to show `django` healthy:
+
+   ```bash
+   docker compose up --detach
+   ```
+
+5. Set the portal up, once for a new database, and check it:
+
+   ```bash
+   docker compose exec django python manage.py sync_vocabularies
+   docker compose exec django python manage.py seed_licenses
+   docker compose exec django python manage.py createsuperuser
+   docker compose exec django python manage.py check --deploy
+   ```
+
+   `sync_vocabularies` loads the controlled vocabularies and `seed_licenses` adds the licences a dataset can carry. `check --deploy` exits with `0` when every [configuration check](../../administrators/reference/configuration-checks.md) passes.
+
+The portal now answers at `https://cores.example.org`, and plain HTTP is redirected there. A `django` container that refuses to start names what is missing in its log, such as a production check it fails.
+
+:::{admonition} A `$` in a value needs doubling
+:class: warning
+
+Compose reads `$` in `.env` as the start of a variable. Write `$$` for each `$` in a password or key, or choose values without one.
+:::
+
+### When each step runs
+
+| Step | When |
+| --- | --- |
+| `migrate` and `collectstatic` | On every start of the `django` container, by itself |
+| `sync_vocabularies` | On a new database, and after each update of FairDM, which may bring new vocabulary releases. Safe to repeat |
+| `seed_licenses` | On a new database, and after each update of FairDM. A licence you edited is left as it is |
+| `createsuperuser` | Once, for the first administrator |
+
+A step that should run on every start becomes a [start step](../how-to/add-a-start-step-to-a-container.md) instead.
+
+## Files and backups
+
+Uploaded files and backups go to the bucket, the backups under `backups/`, so a replaced container or a lost server loses neither. Each uploaded file's address points at the bucket, and the visitor's browser fetches it from there. A portal that kept its files on a volume [moves them to S3](../how-to/move-a-portals-files-and-backups-to-s3.md).
+
+A group with no S3 provider runs the bundled SeaweedFS as its bucket. It needs a second DNS record for the domain its files are served at, and these values in `.env`, with a bucket name and keys you choose:
+
+```text
+COMPOSE_PROFILES=seaweedfs
+S3_DOMAIN=files.cores.example.org
+S3_ENDPOINT_URL=https://files.cores.example.org
+S3_ACCESS_KEY_ID=<a random string>
+S3_SECRET_ACCESS_KEY=<a long random string>
+```
+
+SeaweedFS takes the keys as its own, creates the bucket on the first upload and refuses to start without both keys. Traefik serves it at `S3_DOMAIN` with a certificate of its own. Inside the stack that name is Traefik's, so the portal reaches the bucket at the same address without its requests leaving the server.
+
+The container serves its static files itself. Collecting them fails if a stylesheet points at a file that isn't there, or if a module calls `static()` as it is imported, because each file is stored under a name with a hash of its contents.
+
+## The worker and the scheduler
+
+Backups and other scheduled work run as Celery tasks, so the stack runs a worker and Celery beat, the process that sends tasks on their schedule:
+
+```{literalinclude} ../../../template/compose.production.yaml
+:language: yaml
+:caption: compose.production.yaml
+:start-at: "  # The worker and beat"
+:end-before: "  postgres:"
+```
+
+The image's entrypoint takes `web`, the default, `worker` or `beat`, and passes the rest of the command to Celery. Both wait for `django`, which migrates the database before it is healthy. They find the Celery app in the portal's `config` package, which exposes FairDM's:
+
+```{literalinclude} ../example/config/__init__.py
+:language: python
+:caption: config/__init__.py
+:start-at: from fairdm
+```
+
+Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. [Running a background worker](../how-to/run-a-background-worker-in-a-container.md) adds a task of the portal's own.
+
+:::{admonition} One scheduler for each portal
+:class: warning
+
+Run a single `beat` service. A second one sends every scheduled task twice, so every backup runs twice.
+:::
+
+## New versions
+
+Every push to `main` publishes a new image under the tag `main`. Pull it and recreate the containers that run it:
+
+```bash
+docker compose pull
+docker compose up --detach
+```
+
+To run a fixed release, push a tag `v<version>` in the repository and set `PORTAL_IMAGE_TAG=<version>` in `.env`. When the new version moves FairDM, run `sync_vocabularies` and `seed_licenses` again once it starts. [Updating a portal to a newer FairDM](../how-to/update-a-portal-to-a-newer-fairdm.md) covers the whole update.
+
+Each service keeps its own log, as in `docker compose logs --tail 200 django`, `worker` or `beat`, with `--follow` to watch new lines. `docker compose logs traefik` shows why a certificate wasn't issued, most often a DNS record that doesn't yet point at the server.
+
+## The image
+
+The template's `Dockerfile` builds the image on the base images FairDM publishes:
+
+```{literalinclude} ../../../template/Dockerfile
+:language: dockerfile
+:caption: Dockerfile
+:start-at: ARG FAIRDM_IMAGE=
+```
+
+It installs the locked dependencies on the development image, which has a compiler and git, then copies them and the portal's code onto the runtime image, which has neither. It copies `README.md` because the `hatchling` build backend reads it. To build the image on your own machine, run `docker build -t sediment-portal .`.
+
+The Dockerfile copies the whole repository, and anyone who can pull the image can read every file in it. The template's `.dockerignore` keeps environment files, the Git history, local uploads and backups out:
+
+```{literalinclude} ../../../template/.dockerignore
+:language: text
+:caption: .dockerignore
+:start-at: .env
+```
+
+The image carries no settings and no secrets. Static files are collected when the container starts, not when the image is built, so settings from the environment apply to them too.
+
+### The base images
 
 FairDM publishes two images, built from `docker/Dockerfile` in its repository:
 
@@ -15,7 +185,7 @@ FairDM publishes two images, built from `docker/Dockerfile` in its repository:
 | `DJANGO_ENV` | `production` | `development` |
 | For | Running a portal | Installing its dependencies, and developing |
 
-Neither holds FairDM or any portal code. A portal pins FairDM in its own lock file, often to a Git commit, and installs it into the image. The images hold what FairDM needs wherever Django starts, such as the GDAL, GEOS and PROJ libraries that [PostGIS support depends on](../../adr/0031-portals-run-on-postgis.md).
+Neither holds FairDM or any portal code. A portal pins FairDM in its own lock file and installs it into the image. The images hold what FairDM needs wherever Django starts, such as the GDAL, GEOS and PROJ libraries that [PostGIS support depends on](../../adr/0031-portals-run-on-postgis.md).
 
 ### Which version to use
 
@@ -27,100 +197,36 @@ The image version is not FairDM's version. The FairDM a portal installs names th
 :end-at: postgis =
 ```
 
-Read the table at the FairDM release or commit the portal pins, build on that image and run the database from `postgis/postgis` with that tag. When the portal moves to a newer FairDM, move the image and the database in the same change. [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md) records why FairDM names them.
+The template writes both into the portal: the image version as the Dockerfile's default `FAIRDM_IMAGE_VERSION`, and the PostGIS tag into both stacks. `copier update` moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with. [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md) records why FairDM names them.
 
-The images change far less often than FairDM does, a few times a year, when Python, a system library or the start sequence changes. A new major version changes something a portal may have to adapt to, such as the Python version or the start command. A minor version adds something, such as a system library, and a patch release changes nothing a portal relies on, such as a rebuild for security updates. There is no `latest` tag, and a published tag is never replaced, so a portal's image changes only when its own Dockerfile does.
+The images change far less often than FairDM does, when Python, a system library or the start sequence changes. A new major version changes something a portal may have to adapt to, such as the Python version or the start command. A minor version adds something, such as a system library. A patch release changes nothing a portal relies on, and every Monday a scheduled run makes one, rebuilding both images from the newest base images so that the base system's security fixes reach portals without waiting for a change to FairDM. No image is published while a scan finds a critical or high vulnerability that has a fixed package. There is no `latest` tag, and a published tag is never replaced.
 
-## Building the image
+## Another Traefik
 
-FairDM ships a Dockerfile for a portal. Copy it to the root of the portal's repository:
+On a server whose Traefik already serves other sites, keep the portal's labels, join that Traefik's network and leave the bundled one off. Write `compose.server.yaml` beside the stack, with the name of that network:
 
-```{literalinclude} ../../../docker/portal.Dockerfile
-:language: dockerfile
-:caption: Dockerfile
-:start-at: ARG FAIRDM_IMAGE=
+```yaml
+services:
+  traefik:
+    # Never started: no profile in COMPOSE_PROFILES names it.
+    profiles: [bundled-traefik]
+  django:
+    networks: [default, proxy]
+    labels:
+      - traefik.docker.network=proxy
+
+networks:
+  proxy:
+    external: true
+    name: <the network of the server's Traefik>
 ```
 
-It installs the locked dependencies on the development image, which has a compiler and git, then copies them and the portal's code onto the runtime image, which has neither. It copies `README.md` because the `hatchling` build backend reads it, so leave that out if your build backend doesn't. Build it with the image version from FairDM's table:
+Then name both files in `.env`, as `COMPOSE_FILE=compose.production.yaml:compose.server.yaml`, and start the stack again. The labels route to an entry point named `websecure` with a certificate resolver named `letsencrypt`. If the server's Traefik names them otherwise, set `traefik.http.routers.portal.entrypoints` and `traefik.http.routers.portal.tls.certresolver` in the same `labels` list. With the bundled SeaweedFS, give the `seaweedfs` service the same network and label. The file is yours, so `copier update` never touches it.
 
-```bash
-docker build --build-arg FAIRDM_IMAGE_VERSION=1.0.0 -t sediment-portal .
-```
-
-The Dockerfile copies the whole repository, and anyone who can pull the image can read every file in it. A `.dockerignore` beside it keeps environment files, the Git history and local uploads out:
-
-```{literalinclude} ../example/.dockerignore
-:language: text
-:caption: .dockerignore
-```
-
-The image carries no settings and no secrets. Static files are collected when the container starts, not when the image is built, so settings from the environment apply to them too.
-
-## Starting the portal
-
-The configuration goes in a file outside the repository, such as `/etc/sediment-portal/portal.env`, with one variable on each line:
-
-```text
-DJANGO_SECRET_KEY=<at least 50 random characters>
-DJANGO_SITE_DOMAIN=cores.example.org
-DATABASE_URL=postgis://<user>:<password>@<database host>:5432/<database>
-REDIS_URL=redis://<redis host>:6379/0
-NUM_PROXIES=1
-BACKUP_PUBLIC_KEY=<the armoured public key on one line, with \n for each line break>
-S3_BUCKET_NAME=<bucket>
-S3_ACCESS_KEY_ID=<access key>
-S3_SECRET_ACCESS_KEY=<secret key>
-S3_ENDPOINT_URL=<the provider's S3 address, left out for AWS>
-EMAIL_HOST=<mail server>
-EMAIL_HOST_USER=<mail server user>
-EMAIL_HOST_PASSWORD=<mail server password>
-```
-
-The portal refuses to start in production without these. It needs `NUM_PROXIES` to count API callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited), and email because sign-up, address confirmation and password reset all send it. [Backing up a portal](../how-to/back-up-a-portal.md) shows how to make the backup key. The [container images reference](../reference/container-images.md#variables-a-production-portal-needs) lists every variable the checks require.
-
-Start the container, and point the reverse proxy at its port 8000:
-
-```bash
-docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal
-```
-
-The container applies the migrations, collects the static files, runs any start steps and serves the portal with gunicorn. If a step fails, the container stops with that step's exit status and a line that names what is missing. To check the configuration without starting the server, run `python manage.py check --deploy` in the same image with the same file.
-
-:::{admonition} The proxy must say the request was secure
+:::{admonition} Any other proxy must say the request was secure
 :class: warning
 
-The portal redirects plain HTTP to HTTPS, and trusts the `X-Forwarded-Proto` header for the scheme the visitor used. A proxy that ends TLS must set that header, or every request is redirected and no page is ever served.
+The portal can also run from its image without the stack, as `docker run --publish 8000:8000 --env-file portal.env sediment-portal`, behind a proxy of your own. That proxy must end TLS and set the `X-Forwarded-Proto` header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. `NUM_PROXIES` is then the number of proxies in front of it, as [counting API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md) explains.
 :::
 
-### Files and static files
-
-The container serves its static files itself. Uploaded files and backups go to the S3 bucket, so replacing the container loses neither. Each uploaded file's address points at the bucket, and the visitor's browser fetches it from there, so a store that runs beside the portal, such as SeaweedFS, must be reachable from outside at its `S3_ENDPOINT_URL`. A portal that kept its files on a volume [moves them to S3](../how-to/move-a-portals-files-and-backups-to-s3.md).
-
-Collecting the static files fails if a stylesheet points at a file that isn't there, or if a module calls `static()` as it is imported, because each file is stored under a name with a hash of its contents.
-
-## The worker and the scheduler
-
-Backups and other scheduled work run as Celery tasks, so a live portal needs a worker and Celery beat, the process that sends tasks on their schedule. Both run from the same image and environment file as the web container:
-
-```{literalinclude} ../example/compose.yaml
-:language: yaml
-:caption: compose.yaml
-```
-
-The image's entrypoint takes `web`, the default, `worker` or `beat`, and passes the rest of the command to Celery. The worker finds the Celery app in the portal's `config` package, which exposes FairDM's:
-
-```{literalinclude} ../example/config/__init__.py
-:language: python
-:caption: config/__init__.py
-:start-at: from fairdm
-```
-
-Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. [Running a background worker](../how-to/run-a-background-worker-in-a-container.md) covers a worker for the portal's own tasks.
-
-:::{admonition} One scheduler for each portal
-:class: warning
-
-Run a single `beat` service. A second one sends every scheduled task twice, so every backup runs twice.
-:::
-
-A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give it free disk of about twice the size of the files. To run work of the portal's own before the server starts, such as loading its vocabularies, [add a start step](../how-to/add-a-start-step-to-a-container.md). The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.
+The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.

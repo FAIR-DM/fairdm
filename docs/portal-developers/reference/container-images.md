@@ -92,9 +92,13 @@ The first argument of `docker run` after the image name selects what the contain
 | `beat [arguments]` | `celery --app $CELERY_APP beat` with the arguments you give. It runs no migration and no start step. Run one beat for each portal. It sends the scheduled tasks, such as the weekly backups, to the workers. |
 | Anything else | The command as given, with no start sequence. `python manage.py shell` and a Compose `command:` line work without a wrapper. |
 
-```{literalinclude} ../example/compose.yaml
+The portal template's production stack runs the worker and the scheduler from the portal's own image:
+
+```{literalinclude} ../../../template/compose.production.yaml
 :language: yaml
-:caption: compose.yaml
+:caption: compose.production.yaml
+:start-at: "  worker:"
+:end-before: "  postgres:"
 ```
 
 ## Start sequence
@@ -130,7 +134,7 @@ docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env s
 
 ## Portal image build arguments
 
-The `Dockerfile` of the [portal template](../../../portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
+The `Dockerfile` of the [portal template](../how-to/create-a-portal-from-the-portal-template.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
 
 | Build argument | Default | What it does |
 | --- | --- | --- |
@@ -140,7 +144,8 @@ The `Dockerfile` of the [portal template](../../../portal-developers/how-to/sett
 The build installs the locked dependencies with `uv sync --locked --no-dev` on the development image, then copies the environment and the portal's code onto the runtime image. It needs a `pyproject.toml`, a `uv.lock` and a `README.md` in the portal's root.
 
 ```bash
-docker build --build-arg FAIRDM_IMAGE_VERSION=1.0.0 -t sediment-portal .
+docker build -t sediment-portal .
+docker build --build-arg FAIRDM_IMAGE_VERSION=1.1.0 -t sediment-portal .  # another image version
 ```
 
 ## `[tool.fairdm.platform]`

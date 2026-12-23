@@ -5,7 +5,7 @@
 # Copier takes the template from FairDM's newest release tag unless `--vcs-ref` names another, and
 # the portal it generates pins FairDM at that release. `copier update --vcs-ref vX.Y.Z` moves a
 # portal to the template of a later release. The files are under template/; the guide is
-# docs/portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md.
+# docs/portal-developers/how-to/create-a-portal-from-the-portal-template.md.
 #
 # `--trust` lets Copier run the one task below, which writes uv.lock.
 

@@ -207,7 +207,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### What is not built
 
 - No listing of a portal's public records for crawlers exists: `django.contrib.sitemaps` is installed and no sitemap is defined.
-- The documentation explains the formats to readers (`docs/users/read-a-records-metadata-in-another-format.md`), to programmers (`docs/users/api/read-a-record-in-another-format.md`) and to portal developers (`docs/portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md`), and has no page for administrators on what a portal exposes to machines.
+- The documentation explains the formats to readers (`docs/users/read-a-records-metadata-in-another-format.md`), to programmers (`docs/users/api/read-a-record-in-another-format.md`) and to portal developers (`docs/portal-developers/guides/the-api.md`), and has no page for administrators on what a portal exposes to machines.
 
 ## Decisions
 
@@ -240,4 +240,4 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/core/abstract.py` and `fairdm/contrib/contributors/models.py` (`get_api_url`), `fairdm/api/viewsets.py`, `fairdm/core/project/transforms.py` (`ProjectDataCiteTransform`, `to_datacite`), `fairdm/contrib/import_export/utils.py` (`build_metadata`)
 - `fairdm/templates/cotton/overview/formats.html`, `formats_dialog.html`, `fairdm/templates/overview/page.html`, `fairdm/static/js/record-formats.js`, `fairdm/static/js/overview.js`, `fairdm/static/css/fairdm.css`
 - Tests: `tests/test_contrib/test_formats/`, `tests/test_core/test_citation.py`, `tests/test_browser/test_record_formats.py`, and the `TestOverviewCitation…` classes of each record's `test_plugins.py`
-- Docs: `docs/users/read-a-records-metadata-in-another-format.md`, `docs/users/api/read-a-record-in-another-format.md`, `docs/portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md`, `CONTEXT.md` ("Metadata format"), and `docs/adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md`, `0042-a-records-permalink-is-its-portal-id-at-the-root.md`, `0054-every-metadata-format-is-defined-once-in-the-format-list.md`
+- Docs: `docs/users/read-a-records-metadata-in-another-format.md`, `docs/users/api/read-a-record-in-another-format.md`, `docs/portal-developers/guides/the-api.md`, `CONTEXT.md` ("Metadata format"), and `docs/adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md`, `0042-a-records-permalink-is-its-portal-id-at-the-root.md`, `0054-every-metadata-format-is-defined-once-in-the-format-list.md`

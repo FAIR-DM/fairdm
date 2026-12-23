@@ -1,5 +1,0 @@
-.env
-stack*.env
-.git
-.venv
-media/

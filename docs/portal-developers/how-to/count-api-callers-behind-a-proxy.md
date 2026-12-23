@@ -8,7 +8,7 @@ The [API guide](../guides/the-api.md#how-callers-are-limited) explains why an an
 
 1. Count the proxies between a visitor and the portal. A reverse proxy, a load balancer and a content delivery network each count as one, and each must add the address it received the request from to the end of the `X-Forwarded-For` header.
 
-2. Set `NUM_PROXIES` to that count in `/etc/sediment-portal/portal.env`, or `0` if nothing stands in front of the portal:
+2. Set `NUM_PROXIES` to that count in the stack's `.env`, or `0` if nothing stands in front of the portal:
 
    ```text
    NUM_PROXIES=1
@@ -19,8 +19,8 @@ The [API guide](../guides/the-api.md#how-callers-are-limited) explains why an an
 3. Restart the containers and run the deployment checks:
 
    ```bash
-   docker compose up -d
-   docker compose exec web python manage.py check --deploy
+   docker compose up --detach
+   docker compose exec django python manage.py check --deploy
    ```
 
    [`fairdm.E601`](../../administrators/reference/configuration-checks.md#fairdme601-the-number-of-proxies-in-front-of-the-api-is-not-set) no longer appears.

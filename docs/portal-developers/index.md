@@ -2,7 +2,7 @@
 
 Build a research data portal for your community with some Python and no web development. You describe your samples and measurements, and FairDM builds the portal around them.
 
-This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. Every page builds the same example, a portal for sediment cores, so what you read in one place carries over to the next.
+This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. A real portal starts from the [portal template](how-to/create-a-portal-from-the-portal-template.md), which generates a working portal to build on. Every page builds the same example, a portal for sediment cores, so what you read in one place carries over to the next.
 
 ## Tutorial
 
@@ -27,8 +27,10 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 
 ## How to
 
-The how-to guides cover specialised tasks that a portal meets once it is running.
+The how-to guides cover starting a portal from the portal template, and specialised tasks that a portal meets once it is running.
 
+- [Create a portal from the portal template](how-to/create-a-portal-from-the-portal-template.md)
+- [Update a portal to a newer FairDM](how-to/update-a-portal-to-a-newer-fairdm.md)
 - [Back up a portal](how-to/back-up-a-portal.md)
 - [Restore a portal from a backup](how-to/restore-a-portal-from-a-backup.md)
 - [Move a portal's files and backups to S3](how-to/move-a-portals-files-and-backups-to-s3.md)
@@ -81,6 +83,8 @@ guides/developing-and-testing
 :hidden:
 :caption: How to
 
+how-to/create-a-portal-from-the-portal-template
+how-to/update-a-portal-to-a-newer-fairdm
 how-to/back-up-a-portal
 how-to/restore-a-portal-from-a-backup
 how-to/move-a-portals-files-and-backups-to-s3

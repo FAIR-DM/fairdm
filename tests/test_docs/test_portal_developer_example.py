@@ -197,35 +197,6 @@ def test_the_example_settings_install_the_app_and_apply_their_override_module(
     assert (languages == "en de") is (environment == "production")
 
 
-def test_the_example_compose_file_runs_web_worker_and_one_scheduler_from_one_image():
-    import yaml
-
-    compose = yaml.safe_load((EXAMPLE / "compose.yaml").read_text(encoding="utf-8"))
-    services = compose["services"]
-
-    assert {service["image"] for service in services.values()} == {"sediment-portal"}
-    assert services["worker"]["command"].split()[0] == "worker"
-    assert [name for name, s in services.items() if "beat" in s.get("command", "")] == [
-        "beat"
-    ]
-
-
-def test_the_example_development_stack_runs_the_image_and_database_fairdm_names():
-    import tomllib
-
-    import yaml
-
-    platform = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    platform = platform["tool"]["fairdm"]["platform"]
-    compose = yaml.safe_load((EXAMPLE / "compose.dev.yaml").read_text(encoding="utf-8"))
-    services = compose["services"]
-
-    assert (
-        services["django"]["image"] == f"ghcr.io/fair-dm/fairdm:{platform['image']}-dev"
-    )
-    assert services["postgres"]["image"] == f"postgis/postgis:{platform['postgis']}"
-
-
 @pytest.mark.slow
 def test_the_example_portals_own_tests_pass():
     result = subprocess.run(  # noqa: S603 - runs pytest on the example's own tests

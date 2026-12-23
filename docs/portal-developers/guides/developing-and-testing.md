@@ -2,26 +2,28 @@
 
 A portal is developed on FairDM's development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each of its roles.
 
-This guide builds on the [deployment guide](deployment.md), whose base images it runs on. It starts the sediment portal on your own machine, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the `sediments` app working.
+This guide builds on the [deployment guide](deployment.md), whose base images it runs on. The sediment portal was generated from the [portal template](../how-to/create-a-portal-from-the-portal-template.md), which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the `sediments` app working.
 
 ## Running the portal
 
-The development image runs the portal from your checkout, with no Dockerfile of your own. A compose file beside the code starts it with a database, Redis and a worker:
+The development image runs the portal from your checkout, with no Dockerfile of your own. The template's `compose.yaml` starts it with PostGIS, Valkey, a Redis server, a worker and Celery beat:
 
-```{literalinclude} ../example/compose.dev.yaml
+```{literalinclude} ../../../template/compose.yaml
 :language: yaml
-:caption: compose.dev.yaml
+:caption: compose.yaml
+:start-at: "  django: &django"
+:end-before: "  worker:"
 ```
 
-The image version and the PostGIS tag are the ones the portal's FairDM names, as the deployment guide's [version table](deployment.md#which-version-to-use) describes. Start the stack:
+The image version and the PostGIS tag are the ones the portal's FairDM names, as the deployment guide's [version table](deployment.md#which-version-to-use) describes, and `copier update` moves them. Start the stack, which needs Docker with Compose 2.24 or later:
 
 ```bash
-docker compose -f compose.dev.yaml up
+docker compose up
 ```
 
-The first start installs the locked dependencies into the `venv` volume. The portal then answers on <http://localhost:8000>, and an edit to a Python file reloads the server. The worker waits for the web container to be healthy, so the two never install into the volume at once. On Linux, if your user id isn't 1000, add `user: "<your id>:<your group id>"` to the `django` service, so the container can write to your checkout.
+The first start installs the locked dependencies into the `venv` volume. The portal then answers on <http://localhost:8000>, and an edit to a Python file reloads the server. The worker and beat wait for `django` to be healthy, so they never install into the volume at once. Uploaded files are written to `media/` in the checkout and backups to the `backups` volume. On Linux, if your user id isn't 1000, add `user: "<your id>:<your group id>"` to the `django` service, so the container can write to your checkout.
 
-The development image sets `DJANGO_ENV=development`, so the portal runs on FairDM's development settings. Email is printed to the console, and errors show Django's debug pages.
+The stack reads `.env` beside it when there is one. The template writes it with a secret key generated for your machine, and Git leaves it out, so any other setting you put there reaches the containers and never the repository. The development image sets `DJANGO_ENV=development`, so the portal runs on FairDM's development settings. Email is printed to the console, and errors show Django's debug pages.
 
 :::{admonition} Debug pages are for your machine only
 :class: warning
@@ -34,11 +36,10 @@ The debug pages show settings and source code to anyone who can reach them. The 
 A portal role changes what a person sees, and you only notice once you sign in as that role. `create_dev_accounts` makes an account for each of the four roles and one that holds none:
 
 ```bash
-python manage.py migrate
-python manage.py create_dev_accounts
+docker compose exec django python manage.py create_dev_accounts
 ```
 
-`migrate` installs the roles, so run it first. Each account's password is `password`, and its email address is already confirmed:
+The `django` service migrates the database as it starts, which installs the roles. Each account's password is `password`, and its email address is already confirmed:
 
 | Email | Role |
 |---|---|
@@ -69,7 +70,7 @@ A portal with no records shows empty pages. `generate_fake_data` fills it with p
 Each entry maps a model's label to the dotted path of its factory, and the command picks one at random for each sample or measurement it makes. With no factories listed, it makes no samples or measurements at all, because the base models can't be saved.
 
 ```bash
-python manage.py generate_fake_data --projects 3 --max-samples 10
+docker compose exec django python manage.py generate_fake_data --projects 3 --max-samples 10
 ```
 
 Like the accounts, the command runs only in development. The projects and datasets it makes are private. The [management commands reference](../reference/management-commands.md#generate_fake_data) lists every option. The FairDM repository's own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under [development accounts](../reference/development-accounts.md), and `demo/seed/` is a pattern for seeds of your own.
@@ -112,7 +113,7 @@ FairDM ships factories for every core record, so a test builds only the records 
 :start-at: "@pytest.mark.django_db"
 ```
 
-The tests run with [pytest-django](https://pytest-django.readthedocs.io/), as `pytest`. Every sample refers to terms in FairDM's vocabularies, such as its status, so the test database needs the vocabularies before the first sample is saved. A `conftest.py` loads them once for the whole run:
+The tests run with [pytest-django](https://pytest-django.readthedocs.io/), as `docker compose exec django pytest`. Every sample refers to terms in FairDM's vocabularies, such as its status, so the test database needs the vocabularies before the first sample is saved. A `conftest.py` loads them once for the whole run:
 
 ```{literalinclude} ../example/tests/conftest.py
 :language: python

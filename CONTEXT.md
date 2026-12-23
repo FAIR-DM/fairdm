@@ -257,8 +257,9 @@ They are expected to know their way around a large Django codebase.
 Avoid "developer" alone, which says neither which of the two is meant nor matches the Developer
 portal role.
 
-Their documentation is `docs/framework/`, which also holds the reference and explanation for all of
-FairDM.
+Their documentation is `docs/framework/`, which also holds the generated API reference and the
+reference for FairDM's internals. The reference for what a portal developer writes is in
+`docs/portal-developers/reference/`.
 
 ## Roles
 

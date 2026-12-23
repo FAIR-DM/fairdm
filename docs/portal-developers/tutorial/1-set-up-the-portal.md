@@ -1,6 +1,6 @@
 # Set up the portal
 
-A FairDM portal starts as a folder with four short files, and Docker runs it with everything it needs. At the end of this page your portal's home page opens in your browser. This tutorial writes each file by hand so you see what it does. To start a portal you mean to run, generate it from the portal template instead, as [How to create a portal from the portal template](../how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md) shows.
+A FairDM portal starts as a folder with four short files, and Docker runs it with everything it needs. At the end of this page your portal's home page opens in your browser. This tutorial writes each file by hand so you see what it does. To start a portal you mean to run, generate it from the portal template instead, as [Create a portal from the portal template](../how-to/create-a-portal-from-the-portal-template.md) shows.
 
 `yourportal` is a placeholder for your portal's name. Keep it for this tutorial, so that every command works as written. Run every command from the `yourportal` folder you create in the first step.
 

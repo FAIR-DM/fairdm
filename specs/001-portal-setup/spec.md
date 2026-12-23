@@ -184,5 +184,5 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/conf/checks.py` (`DeployTags`, the `fairdm.E0xx`–`E2xx` and `E400` checks)
 - `fairdm/apps.py` (`FairDMConfig._check_production_configuration`, `import_models`)
 - `fairdm/management/commands/show_config.py`
-- Docs: `docs/framework/reference/settings-and-deployment/configuration.md`, `settings.md`, `management-commands.md`; `docs/portal-developers/how-to/settings-and-deployment/add-an-environment-override-module.md`, `override-a-fairdm-setting.md`; `docs/administrators/reference/configuration-checks.md`
+- Docs: `docs/portal-developers/reference/configuration.md`, `settings.md`, `management-commands.md`; `docs/portal-developers/guides/settings.md`; `docs/administrators/reference/configuration-checks.md`
 - ADRs 0001–0004

@@ -48,7 +48,7 @@ DJANGO_ADMIN_URL=staff/
 ### `ADMINS`
 
 - **Type**: `list[tuple[str, str]]`
-- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`
+- **Default**: `[("Super User", <DJANGO_SUPERUSER_EMAIL>)]`, or `[]` when `DJANGO_SUPERUSER_EMAIL` is unset
 - **What it does**: The people Django emails when a request ends in a server error and `DEBUG` is off.
 - **Accepts**: A list of `(name, email address)` pairs.
 
@@ -368,7 +368,7 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 ### `CSRF_TRUSTED_ORIGINS`
 
 - **Type**: `list[str]`
-- **Default**: `https://` followed by each entry of `ALLOWED_HOSTS`
+- **Default**: `https://` followed by each entry of `ALLOWED_HOSTS`. An entry with a leading dot, such as `.example.org`, becomes `https://*.example.org`, which trusts every subdomain.
 - **What it does**: The origins Django accepts for requests that carry a CSRF token from another origin.
 - **Accepts**: A list of origins with a scheme, such as `"https://portal.example.org"`. The list is built from `ALLOWED_HOSTS` when `fairdm.setup()` runs, so extend it if you add hosts afterwards.
 
@@ -393,13 +393,6 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 - **What it does**: The key Django signs sessions, tokens and cookies with. FairDM ships no working key for production. A production portal stops with `fairdm.E001` when the key is empty, starts with `django-insecure-` or is shorter than 50 characters.
 - **Accepts**: A private random string of 50 characters or more. Never commit it. Set `DJANGO_SECRET_KEY`.
 
-### `SECURE_BROWSER_XSS_FILTER`
-
-- **Type**: `bool`
-- **Default**: `True`
-- **What it does**: FairDM sets it. Django 6 does not read it.
-- **Accepts**: `True` or `False`, with no effect.
-
 ### `SECURE_CONTENT_TYPE_NOSNIFF`
 
 - **Type**: `bool`
@@ -417,15 +410,15 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 ### `SECURE_HSTS_PRELOAD`
 
 - **Type**: `bool`
-- **Default**: Production: `True`, from `DJANGO_SECURE_HSTS_PRELOAD`. Development: `False`.
-- **What it does**: Adds `preload` to the HSTS header.
+- **Default**: Production: `False`, from `DJANGO_SECURE_HSTS_PRELOAD`. Development: `False`.
+- **What it does**: Adds `preload` to the HSTS header, which lets browsers list the domain as HTTPS-only before their first visit. A domain on that list takes months to come off it, so turn it on only once HTTPS works on the domain and every subdomain.
 - **Accepts**: `True` or `False`.
 
 ### `SECURE_HSTS_SECONDS`
 
 - **Type**: `int`
-- **Default**: Production: `60`. Development: `0`.
-- **What it does**: How long, in seconds, a browser remembers to use HTTPS only. The production value is low so that a mistake lasts a minute. Raise it once HTTPS works.
+- **Default**: Production: `60`, from `DJANGO_SECURE_HSTS_SECONDS`. Development: `0`.
+- **What it does**: How long, in seconds, a browser remembers to use HTTPS only. The production value is low so that a mistake lasts a minute. Raise it with `DJANGO_SECURE_HSTS_SECONDS` once HTTPS works, for example to `31536000` for a year.
 - **Accepts**: A number of seconds. `0` turns HSTS off.
 
 ### `SECURE_PROXY_SSL_HEADER`
@@ -1213,26 +1206,32 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 
 ## Records and content
 
+```python
+# Let rendered markdown show images, from https addresses only.
+ALLOWED_HTML_TAGS = [*ALLOWED_HTML_TAGS, "img"]
+ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
+```
+
 ### `ALLOWED_HTML_ATTRIBUTES`
 
-- **Type**: `list`
-- **Default**: `[]`
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it and sanitises with the default rules of nh3. [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md) explains why.
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Type**: `dict[str, list[str]]`
+- **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
+- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md) explains the two steps.
+- **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
 
 ### `ALLOWED_HTML_TAGS`
 
 - **Type**: `list[str]`
-- **Default**: A list of tags: `abbr`, `b`, `blockquote`, `br`, `dd`, `dl`, `dt`, `em`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Default**: `a`, `abbr`, `b`, `blockquote`, `br`, `code`, `dd`, `del`, `dl`, `dt`, `em`, `h1` to `h6`, `hr`, `i`, `li`, `ol`, `p`, `pre`, `small`, `span`, `strong`, `sub`, `sup`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `u` and `ul`.
+- **What it does**: The tags markdown rendering keeps. Any other tag is removed and its text kept, except `script` and `style`, which are removed with their content. `img` is left out, so a description cannot load an image from another server.
+- **Accepts**: A list of tag names. To allow images, add `img` here and its attributes to [`ALLOWED_HTML_ATTRIBUTES`](#allowed_html_attributes).
 
 ### `ALLOWED_URL_SCHEMES`
 
 - **Type**: `list[str]`
-- **Default**: `["https"]`
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it.
-- **Accepts**: A list, with no effect on FairDM's rendering.
+- **Default**: `["https", "mailto"]`
+- **What it does**: The schemes a link in rendered markdown may use. A link with any other scheme, plain `http` included, loses its address and keeps its text. Relative links are kept.
+- **Accepts**: A list of URL schemes, without the colon.
 
 ### `EXPORT_FORMATS`
 
@@ -1689,9 +1688,16 @@ BACKUP_KEEP=8
 ### `DJANGO_SECURE_HSTS_PRELOAD`
 
 - **Type**: `bool`
-- **Default**: `True`
+- **Default**: `False`
 - **What it does**: Sets [`SECURE_HSTS_PRELOAD`](#secure_hsts_preload) in production.
 - **Accepts**: `True` or `False`.
+
+### `DJANGO_SECURE_HSTS_SECONDS`
+
+- **Type**: `int`
+- **Default**: `60`
+- **What it does**: Sets [`SECURE_HSTS_SECONDS`](#secure_hsts_seconds) in production.
+- **Accepts**: A number of seconds. `0` turns HSTS off.
 
 ### `DJANGO_SECURE_SSL_REDIRECT`
 
@@ -1738,7 +1744,7 @@ BACKUP_KEEP=8
 ### `DJANGO_SUPERUSER_EMAIL`
 
 - **Type**: `str`
-- **Default**: `"super.user@example.com"`
+- **Default**: `""`. Give an address: with none, `ADMINS` is empty and no one is emailed about server errors.
 - **What it does**: The email address of the first administrator account, and the address in [`ADMINS`](#admins).
 - **Accepts**: An email address.
 
@@ -1861,6 +1867,5 @@ FairDM declares these variables when it builds the environment reader, and no se
 - `DJANGO_CACHE`
 - `DJANGO_READ_DOT_ENV_FILE`
 - `DJANGO_SECURE`
-- `DJANGO_SECURE_HSTS_SECONDS`
 - `FAIRDM_ALLOW_PUBLIC_REGISTRATION`
 - `USE_DOCKER`
