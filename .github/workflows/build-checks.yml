@@ -4,6 +4,7 @@ name: Build checks
 # libraries: mypy's Django plugin sets Django up, and GeoDjango loads GDAL as it does. It is
 # called from build.yml as a reusable workflow so the checks keep their required names,
 # "call-build / Code Quality", "call-build / Security Scan" and "call-build / Build Package".
+# On build.yml's daily schedule only the Security Scan runs.
 
 on:
   workflow_call:
@@ -21,7 +22,9 @@ env:
 jobs:
   code-quality:
     name: Code Quality
-    if: ${{ github.event.pull_request.draft != true }}
+    if: >-
+      ${{ github.event.pull_request.draft != true
+      && github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - 'fairdm/**'
-      - 'fairdm_demo/**'
+      - 'demo/**'
+      - 'config/**'
+      - 'docker/**'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.pre-commit-config.yaml'
@@ -18,11 +20,15 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+  # A daily run of the security scan alone, so an advisory published against an
+  # unchanged main fails a run instead of waiting for the next push or pull request.
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: read
 
 jobs:
   call-build:
+    # build-checks.yml reads no secrets, so none are passed.
     uses: ./.github/workflows/build-checks.yml
-    secrets: inherit

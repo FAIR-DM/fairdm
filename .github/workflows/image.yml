@@ -20,6 +20,10 @@ on:
         description: The version the images are labelled with
         type: string
         required: true
+      fresh:
+        description: Build without the layer cache, from the newest base images
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -102,8 +106,22 @@ jobs:
           load: true
           push: false
           tags: fairdm-base:ci
+          pull: ${{ inputs.fresh || false }}
+          no-cache: ${{ inputs.fresh || false }}
           cache-from: type=gha,scope=runtime
           cache-to: type=gha,scope=runtime,mode=max
+
+      # The image portals deploy. A CRITICAL or HIGH vulnerability with a fixed package
+      # fails the check, and with it an image release. One with no fix yet is not
+      # listed. The action is pinned to the commit of its v0.36.0 release.
+      - name: Scan the runtime image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          image-ref: fairdm-base:ci
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
 
       - name: Build the development image
         uses: docker/build-push-action@v7
@@ -116,6 +134,8 @@ jobs:
           load: true
           push: false
           tags: fairdm-base:ci-dev
+          pull: ${{ inputs.fresh || false }}
+          no-cache: ${{ inputs.fresh || false }}
           cache-from: type=gha,scope=development
           cache-to: type=gha,scope=development,mode=max
 

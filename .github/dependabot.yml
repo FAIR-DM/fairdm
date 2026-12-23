@@ -1,20 +1,19 @@
-# Family Dependabot configuration — materialized into each repo at onboarding.
+# Dependabot configuration.
 #
-# The load-bearing choice is the grouping: one group per ecosystem matching "*",
-# so a cycle's updates arrive as a SINGLE pull request. That is what makes
-# auto-merge-dependabot.yml viable — one PR, one set of checks, merged when they
-# pass. Partial grouping (a "django*" group, a "dev tools" group, everything else
-# loose) opens a PR per package instead, and they accumulate faster than anyone
-# merges them. FAIR-DM/fairdm reached thirteen open before onboarding.
+# Each ecosystem's routine version updates arrive as one grouped pull request, so
+# auto-merge-dependabot.yml can merge a cycle's updates once one set of checks passes.
+# Smaller groups open a pull request per package, and they pile up faster than anyone
+# merges them.
 #
-# `reviewers:` is deliberately absent. GitHub removed that option on 2025-08-08
-# (announced 2025-04-29) because it overlapped with code owners; repos still
-# carrying it are being silently ignored. Use a CODEOWNERS file if review
-# assignment is wanted.
+# Security updates for Python dependencies have a group of their own. They open as soon
+# as an advisory is published, outside the weekly schedule, and a fix is never held
+# behind an unrelated version update whose checks fail.
 #
-# Add a `docker` ecosystem only where a Dockerfile exists. Dependabot's docker
-# ecosystem scans Dockerfiles and does NOT read docker-compose.yml, so a docker
-# block in a compose-only repo never produces anything.
+# `reviewers:` is absent because GitHub removed the option on 2025-08-08. Use a
+# CODEOWNERS file if review assignment is wanted.
+#
+# The docker ecosystem reads docker/Dockerfile, the base of the published images. It
+# does not read docker-compose.yml.
 version: 2
 updates:
   # Python dependencies (uv.lock)
@@ -39,6 +38,11 @@ updates:
       - dependency-name: "mvp-shared"
     groups:
       python-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      python-security:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -58,5 +62,23 @@ updates:
       include: "scope"
     groups:
       github-actions:
+        patterns:
+          - "*"
+
+  # The base images in docker/Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/docker"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      docker-images:
         patterns:
           - "*"

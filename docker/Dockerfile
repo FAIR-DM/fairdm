@@ -27,6 +27,10 @@ RUN groupadd --gid 1000 fairdm \
 
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /usr/local/bin/uv
 
+# uv installs everything, so pip is never used. Removing it also removes the old copies of
+# msgpack, urllib3 and setuptools bundled inside it, which have known vulnerabilities.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
+
 # The environment lives outside /app, so a source tree mounted at /app never hides it.
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \
