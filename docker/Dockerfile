@@ -4,7 +4,7 @@
 #   docker build -f docker/Dockerfile --target runtime     -t fairdm:runtime .
 #   docker build -f docker/Dockerfile --target development -t fairdm:development .
 
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ARG VERSION=dev
 
