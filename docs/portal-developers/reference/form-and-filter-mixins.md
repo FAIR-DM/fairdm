@@ -109,7 +109,7 @@ Module: `fairdm.core.sample.filters`. It declares every filter below, so a filte
 
 `Meta.fields` is `["status", "dataset", "polymorphic_ctype"]`. There is no filter for whether a sample has an image.
 
-`toolbar_filters` is `("q", "status", "dataset")`. A table of samples draws those filters in its toolbar and every other filter, including a type's own, in the filter panel. A filter set that does not set `toolbar_filters` has only its search in the toolbar. See [Base views](../../framework/reference/record-pages/base-views.md).
+`toolbar_filters` is `("q", "status", "dataset")`. A table of samples draws those filters in its toolbar and every other filter, including a type's own, in the filter panel. A filter set that does not set `toolbar_filters` has only its search in the toolbar. The [table views](../../framework/reference/record-pages/base-views.md) read `toolbar_filters` to place each filter.
 
 ### `SampleFilter`
 
@@ -174,8 +174,8 @@ collected_after = PartialDateFilter(field_name="collected_on", lookup_expr="gte"
 
 ### Dataset filters
 
-A `RecordMultipleFilter` at `public` scope offers the same public datasets to a visitor and to a signed-in researcher. A filter set that uses one must be built with the request, as `GrainSizeMeasurementFilter(request.GET, queryset=..., request=request)`. A filter set built without a request offers and accepts nothing. See [Record fields](../../framework/reference/forms-and-filters/record-fields.md).
+A `RecordMultipleFilter` at `public` scope offers the same public datasets to a visitor and to a signed-in researcher. A filter set that uses one must be built with the request, as `GrainSizeMeasurementFilter(request.GET, queryset=..., request=request)`. A filter set built without a request offers and accepts nothing. [Record fields](../../framework/reference/forms-and-filters/record-fields.md) decide what each one offers.
 
 ## Generated components
 
-The registry builds a form for a sample or measurement type on a class made from the matching form mixin and `ModelForm`, and a filter set on the matching filter set mixin. For a type that supplies neither, these are the forms and filter sets the portal gets. See [Model configuration](model-configuration.md) and [The registry](../../framework/reference/registering-types/registry.md).
+The registry builds a form for a sample or measurement type on a class made from the matching form mixin and `ModelForm`, and a filter set on the matching filter set mixin. For a type that supplies neither, these are the forms and filter sets the portal gets. A type's [field lists and component classes](model-configuration.md) change them, and [the registry](../../framework/reference/registering-types/registry.md) returns the result.

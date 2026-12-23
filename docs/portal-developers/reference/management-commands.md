@@ -59,7 +59,7 @@ Takes no arguments. Creates five accounts: one for each of the four portal roles
 - Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.
 - An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.
 
-The accounts, their roles and their password are in [Development accounts](development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. See [Configuration checks](../../administrators/reference/configuration-checks.md). [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) uses them.
+The accounts, their roles and their password are in [Development accounts](development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs at start-up. [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) uses them.
 
 ### generate_fake_data
 

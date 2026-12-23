@@ -91,7 +91,7 @@ One dataset is private, belongs to no project, and has no manager who can sign i
 
 ## Environment rule
 
-Every command above runs only in an environment for which FairDM ships a non-production override. The set is `fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. See [Configuration](configuration.md).
+Every command above runs only in an environment for which FairDM ships a non-production override. The set is `fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. [`fairdm.setup()` resolves it](configuration.md#the-resolved-environment) before any layer applies.
 
 On any other environment, including a misspelled one and the empty string, the command raises a `CommandError` and creates nothing.
 
@@ -116,4 +116,5 @@ It guards against a database copied down from production, a dump restored the wr
     HINT: These accounts share a password published in the documentation. Remove them, or confirm
     this portal really is in development.
 ```
- See [Configuration checks](../../administrators/reference/configuration-checks.md).
+
+The [configuration checks](../../administrators/reference/configuration-checks.md) list it with the other checks a production portal runs.

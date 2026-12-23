@@ -279,7 +279,7 @@ DJANGO_ADMIN_URL=staff/
 - **Type**: `list[tuple[str, str]]`
 - **Default**: Not set by FairDM, so Django's default list applies
 - **What it does**: The languages the portal offers. FairDM reads it to check that [`PARLER_LANGUAGES`](#parler_languages) names only languages in this list. A mismatch stops the portal with `fairdm.E400`.
-- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. See [A setting for one environment](../guides/settings.md#a-setting-for-one-environment) for an example.
+- **Accepts**: A list of `(code, name)` pairs. If you narrow it, narrow `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE` to match. The sediment portal does both in [an override module for production](../guides/settings.md#a-setting-for-one-environment).
 
 ### `LOCALE_PATHS`
 
@@ -481,7 +481,7 @@ DATABASE_URL=postgis://portal:secret@db:5432/sediments
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
 - **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
-- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. See [Back up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups).
+- **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. [Backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes the key pair and writes the key on one line.
 
 ### `DATABASES`
 
@@ -1195,7 +1195,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `int`
 - **Default**: `604800`, which is seven days. FairDM reads it with `getattr`, so the setting is absent unless a portal sets it.
 - **What it does**: How long, in seconds, a claim token works when `claim_via_token` is given one. An older token is refused with "Claim token has expired."
-- **Accepts**: A number of seconds. See [Profile claiming](../../framework/reference/people-and-accounts/profile-claiming.md).
+- **Accepts**: A number of seconds. [Profile claiming](../../framework/reference/people-and-accounts/profile-claiming.md) issues and checks the tokens.
 
 ### `CLAIM_TOKEN_SALT`
 
@@ -1209,7 +1209,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `dict[str, str]`
 - **Default**: `{"person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"}`
 - **What it does**: The form each kind of profile is edited with.
-- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. See [How to customise the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md).
+- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [Customising the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md) replaces one.
 
 ## Records and content
 
@@ -1217,7 +1217,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 
 - **Type**: `list`
 - **Default**: `[]`
-- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it and sanitises with the default rules of nh3. See [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md).
+- **What it does**: FairDM defines it. FairDM's markdown rendering does not read it and sanitises with the default rules of nh3. [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md) explains why.
 - **Accepts**: A list, with no effect on FairDM's rendering.
 
 ### `ALLOWED_HTML_TAGS`
@@ -1267,21 +1267,21 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `dict[str, str]`
 - **Default**: Not set. The demo portal sets `{}`. Read as `{}` when absent.
 - **What it does**: The factories that `python manage.py generate_fake_data` uses to create samples and measurements of your own types. Without entries the command skips samples and measurements.
-- **Accepts**: A dictionary of the model label to the dotted path of its factory, such as `{"myapp.RockSample": "myapp.factories.RockSampleFactory"}`. See [Management commands](management-commands.md).
+- **Accepts**: A dictionary of the model label to the dotted path of its factory, such as `{"myapp.RockSample": "myapp.factories.RockSampleFactory"}`. [`generate_fake_data`](management-commands.md#generate_fake_data) picks one of them for each sample or measurement it makes.
 
 ### `FAIRDM_MARKDOWN_EXTENSIONS`
 
 - **Type**: `list[str]`
 - **Default**: `["markdown.extensions.extra", "markdown.extensions.nl2br", "markdown.extensions.smarty", "markdown.extensions.sane_lists", "pymdownx.magiclink", "pymdownx.tilde"]`
 - **What it does**: The Python-Markdown extensions applied when markdown is rendered. The `safe_markdown` filter and the editor's live preview both read it, so a change applies to both. Adding an extension does not widen what the sanitiser keeps.
-- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. See [How to render markdown in a template](../../framework/how-to/extending-pages/render-markdown-in-a-template.md).
+- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. [Rendering markdown in a template](../../framework/how-to/extending-pages/render-markdown-in-a-template.md) uses the `safe_markdown` filter, which reads it.
 
 ### `FAIRDM_PROJECT`
 
 - **Type**: `dict`
 - **Default**: `{"keywords": []}`
 - **What it does**: The `keywords` key lists the vocabularies that get a keyword filter on the project list. Each becomes a filter named `keywords_` followed by the last part of the vocabulary's address. Without any, the list offers one generic `keywords` filter across all vocabularies.
-- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. See [How to filter projects by vocabulary keywords](../../framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md).
+- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. [Filtering projects by vocabulary keywords](../../framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md) fills the `keywords` list.
 
 ### `IMPORT_EXPORT_FORMATS`
 
@@ -1308,7 +1308,7 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Lets a page on any website call the API. Credentials stay off, so a browser never sends the portal's sign-in cookie from another site, and a caller must send a token.
-- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. See [How to allow only some sites to call the API](../../framework/how-to/rest-api/allow-only-some-sites-to-call-the-api.md).
+- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. [Allowing only some sites to call the API](../../framework/how-to/rest-api/allow-only-some-sites-to-call-the-api.md) sets both.
 
 ### `CORS_ALLOWED_ORIGINS`
 
@@ -1331,7 +1331,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `dict[str, str or None]`
 - **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
 - **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
-- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. See [How to change the API rate limits](../../framework/how-to/rest-api/change-the-api-rate-limits.md).
+- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. [Changing the API rate limits](../../framework/how-to/rest-api/change-the-api-rate-limits.md) changes one scope at a time.
 
 ### `FAIRDM_API_DESCRIPTION`
 
@@ -1345,7 +1345,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `int`
 - **Default**: `1000`
 - **What it does**: The most records a caller may ask for in one page with `?page_size=`. `FairDMPagination` reads it when it answers a request, so a change applies at once.
-- **Accepts**: A whole number. See [PAGE_SIZE](#page_size).
+- **Accepts**: A whole number. A caller who asks for no size gets [`PAGE_SIZE`](#page_size).
 
 ### `FAIRDM_API_TITLE`
 
@@ -1359,7 +1359,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `str` or `None`
 - **Default**: Not set, which lets every signed-in person hold API tokens.
 - **What it does**: Names a function that decides who may see and use the API tokens pages. The function takes the signed-in user and returns whether they may. A visitor who is not signed in may never use them, and the function is not asked.
-- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. See [How to restrict API tokens to some people](../../framework/how-to/rest-api/restrict-api-tokens-to-some-people.md).
+- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. [Restricting API tokens to some people](../../framework/how-to/rest-api/restrict-api-tokens-to-some-people.md) writes such a function.
 
 ### `NUM_PROXIES`
 
@@ -1368,7 +1368,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `int`
 - **Default**: The value of the `NUM_PROXIES` environment variable. Not set when the variable is unset, and a production portal then refuses to start (`fairdm.E601`). A variable that is not a whole number stops the settings from loading.
 - **What it does**: How many proxies stand between a visitor and the portal. The API and the search boxes use it to read the caller's address from `X-Forwarded-For`, so their limits count the right caller.
-- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. See [Count API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md).
+- **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. [Counting API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md) sets it.
 
 ### `PAGE_SIZE`
 
@@ -1394,7 +1394,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 | `DEFAULT_PAGINATION_CLASS` | `fairdm.api.pagination.FairDMPagination` |
 | `PAGE_SIZE` | `100` |
 | `DEFAULT_THROTTLE_CLASSES` | `fairdm.api.throttling.AnonBurstThrottle`, `AnonDailyThrottle`, `UserBurstThrottle` and `UserDailyThrottle` |
-| `DEFAULT_THROTTLE_RATES` | See [DEFAULT_THROTTLE_RATES](#default_throttle_rates) |
+| `DEFAULT_THROTTLE_RATES` | The four scopes under [`DEFAULT_THROTTLE_RATES`](#default_throttle_rates) |
 | `DEFAULT_FILTER_BACKENDS` | `fairdm.api.filters.FairDMVisibilityFilter`, `fairdm.api.filters.FairDMFilterBackend` and `rest_framework.filters.OrderingFilter` |
 
 - **What it does**: The Django REST framework configuration for the API. Token authentication comes first because the framework answers with 403 instead of 401 when the first authenticator is session authentication.
@@ -1412,7 +1412,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `dict`
 - **Default**: `TITLE` from `FAIRDM_API_TITLE`, `DESCRIPTION` from `FAIRDM_API_DESCRIPTION`, `VERSION` `"1.0.0"`, `SERVE_INCLUDE_SCHEMA` `False`, `SWAGGER_UI_DIST` and `SWAGGER_UI_FAVICON_HREF` `"SIDECAR"`, `SCHEMA_PATH_PREFIX` `r"/api/v[0-9]+"`, `SORT_OPERATIONS` `False`, `ENUM_NAME_OVERRIDES` naming the project status, organization type and affiliation type enums, and `POSTPROCESSING_HOOKS` holding `drf_spectacular.hooks.postprocess_schema_enums` and `fairdm.api.schema.describe_api`.
 - **What it does**: Configures the OpenAPI schema and the interactive documentation. The bundled Swagger assets let the documentation work without internet access. The `describe_api` hook writes the portal's authentication, limits and paging into the description from the live settings.
-- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. See [How to customise the API documentation](../../framework/how-to/rest-api/customise-the-api-documentation.md).
+- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. [Customising the API documentation](../../framework/how-to/rest-api/customise-the-api-documentation.md) changes the title and description this way.
 
 ## Legal documents
 

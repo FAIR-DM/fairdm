@@ -41,10 +41,10 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `DJANGO_ENV` | `production` in the runtime image, `development` in the development image | See [DJANGO_ENV](settings.md#django_env) |
+| `DJANGO_ENV` | `production` in the runtime image, `development` in the development image | Picks the settings, as [`DJANGO_ENV`](settings.md#django_env) describes |
 | `DJANGO_SETTINGS_MODULE` | `config.settings` | Set another value in a portal whose settings module is elsewhere |
 | `PORT` | `8000` | gunicorn listens on `0.0.0.0:$PORT` |
-| `BACKUP_DIR` | `/var/lib/fairdm/backups` | Where the development image writes its backups. A production portal writes them to the S3 bucket. See [BACKUP_DIR](settings.md#backup_dir) |
+| `BACKUP_DIR` | `/var/lib/fairdm/backups` | Where the development image writes its backups. A production portal writes them to the S3 bucket. The [`BACKUP_DIR` setting](settings.md#backup_dir) reads it. |
 | `UV_PROJECT_ENVIRONMENT` | `/opt/venv` | Keeps the environment outside `/app`, so a source tree mounted at `/app` never hides it |
 | `UV_LINK_MODE` | `copy` | |
 | `UV_PYTHON_DOWNLOADS` | `never` | uv uses the image's Python |

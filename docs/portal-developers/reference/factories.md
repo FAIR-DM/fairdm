@@ -71,7 +71,7 @@ PersonFactory(with_image=True)  # 400 by 400 pixels
 | `SampleFactory` | `Sample` | `name`, `local_id` (`SAMPLE-` and four digits), `status` (`unknown`), `dataset` (a new dataset), `location` (`None`) |
 | `MeasurementFactory` | `Measurement` | `name`, `dataset` (a new dataset) |
 
-`SampleFactory` and `MeasurementFactory` are abstract. `Sample` and `Measurement` cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. See [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type).
+`SampleFactory` and `MeasurementFactory` are abstract. `Sample` and `Measurement` cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. The [developing and testing guide](../guides/developing-and-testing.md#a-factory-for-each-type) writes one for each sediment type.
 
 `MeasurementFactory` gives `sample` no default. Pass a concrete sample, or declare a `sample` in your subclass, as the sediment portal's factories do:
 

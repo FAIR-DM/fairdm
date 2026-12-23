@@ -27,7 +27,7 @@ A portal's settings module calls it once. It fills the calling module with a com
 | Argument | Type | Default | What it does | What it accepts |
 | --- | --- | --- | --- | --- |
 | `apps` | `list[str]` | `None`, read as `[]` | The portal's own apps. FairDM places them in `INSTALLED_APPS` ahead of its own apps, after the Django contrib apps. They are also kept in the `FAIRDM_APPS` setting. | App module paths or app configuration paths |
-| `addons` | `list[str]` | `None`, read as `[]` | The addon packages whose settings FairDM applies as layer 3. | Importable package names. See [Addons](#addons). |
+| `addons` | `list[str]` | `None`, read as `[]` | The addon packages whose settings FairDM applies as layer 3. | Importable package names. Each one's layer is described under [addons](#addons). |
 | `base_dir` | `Path` | The directory above the one holding the calling settings module | The directory FairDM looks in for the environment files, `templates/`, `assets/`, `fixtures/` and `project/locale/`, and where it puts `static/` and `media/`. It becomes the `BASE_DIR` setting. | A `Path` to a directory |
 | `env_file` | `str` | `None` | An environment file read last, which overwrites variables already set. A path that does not exist is ignored. | A file path |
 

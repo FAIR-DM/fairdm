@@ -107,7 +107,7 @@ SedimentSample.DESCRIPTION_TYPES  # "https://w3id.org/fairdm/vocabularies/descri
 | Rows | Types | `value` |
 |---|---|---|
 | `SampleDescription` | `sample-collection`, `sample-preparation`, `sample-storage`, `sample-destruction`, `other` | Text of at most 20,000 characters. |
-| `SampleDate` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` | A partial date. See [Model fields](model-fields.md). |
+| `SampleDate` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` | A [partial date](model-fields.md#partialdatefield). |
 | `SampleIdentifier` | `igsn`, `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 When an identifier is validated, a common display prefix is removed first: `https://doi.org/`, `http://doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`. An IGSN must then be a DataCite DOI (`10.` followed by four to nine digits, a slash and a suffix) or a legacy handle beginning `10273/`. The match ignores case.

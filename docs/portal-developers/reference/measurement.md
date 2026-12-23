@@ -96,7 +96,7 @@ GrainSizeMeasurement.DATE_TYPES  # "https://w3id.org/fairdm/vocabularies/date-ty
 | Rows | Types | `value` |
 |---|---|---|
 | `MeasurementDescription` | `measurement-conditions`, `measurement-setup`, `measurement-tear-down`, `other` | Text of at most 20,000 characters. |
-| `MeasurementDate` | `setup`, `tear-down` | A partial date. See [Model fields](model-fields.md). |
+| `MeasurementDate` | `setup`, `tear-down` | A [partial date](model-fields.md#partialdatefield). |
 | `MeasurementIdentifier` | `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 The roles a person or organization can hold on a measurement, by identifier, are `measurement-preparation`, `measurement-collection` and `support`.
@@ -188,7 +188,7 @@ A measurement follows its own dataset for access, not its sample's. The visibili
 | `display_name` | `Measurement` |
 | `description` | `Observation or calculation recorded from a sample` |
 
-For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. See [Model configuration](model-configuration.md).
+For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. Without it, the registry refuses [a field list beside a class](model-configuration.md#refused-configurations).
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python
