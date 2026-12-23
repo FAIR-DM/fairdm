@@ -22,9 +22,9 @@ fairdm.contrib.admin.management
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contrib.admin.sites
-fairdm.contrib.admin.admin
 fairdm.contrib.admin.urls
+fairdm.contrib.admin.admin
 fairdm.contrib.admin.apps
 fairdm.contrib.admin.views
+fairdm.contrib.admin.sites
 ```

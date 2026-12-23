@@ -34,7 +34,9 @@ If a portal needs an image that cannot change even in the registry, it can write
 
 ## How a release is made
 
-A maintainer starts the Image Release workflow from the Actions tab on the main branch and chooses a patch, minor or major bump, or gives an explicit version above the newest one. The workflow works out the version from the existing `image-v<version>` tags, builds both images, builds a demo portal on them and starts it against an empty database. Nothing is published unless every check passes.
+A maintainer starts the Image Release workflow from the Actions tab on the main branch and chooses a patch, minor or major bump, or gives an explicit version above the newest one. The workflow works out the version from the existing `image-v<version>` tags, builds both images, builds a demo portal on them and starts it against an empty database. It scans the runtime image for vulnerabilities, and a critical or high one that has a fixed package fails the check. Nothing is published unless every check passes.
+
+Every Monday a scheduled run makes a patch release the same way, rebuilding both images from the newest base images without reusing earlier layers, so portals get the base system's security fixes without waiting for a change to FairDM.
 
 It then publishes the two tags and creates the `image-v<version>` tag and the GitHub release last. It leaves alone any tag the registry already has. A run that stopped part way works out the same version when run again, and pushes only the tags that are missing.
 
