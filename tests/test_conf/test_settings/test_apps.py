@@ -141,3 +141,24 @@ class TestPortalNamespace:
         )
 
         assert module._ is gettext_lazy
+
+
+class TestAdmins:
+    def test_no_one_is_emailed_until_an_address_is_given(
+        self, isolated_env, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+
+        module = settings_module()
+
+        assert module.ADMINS == []
+        assert module.MANAGERS == []
+
+    def test_the_given_address_is_emailed(self, isolated_env, settings_module):
+        os.environ["DJANGO_ENV"] = "qa"
+        os.environ["DJANGO_SUPERUSER_EMAIL"] = "operator@example.org"
+
+        module = settings_module()
+
+        assert module.ADMINS == [("Super User", "operator@example.org")]
+        assert module.MANAGERS == module.ADMINS

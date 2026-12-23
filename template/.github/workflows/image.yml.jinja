@@ -1,0 +1,70 @@
+name: Image
+
+# Builds the portal's production image from the Dockerfile. On a pull request it only builds, so a
+# broken image shows at review. On main and on a v* tag it publishes the image to
+# ghcr.io/{{ github_owner | lower }}/{{ package_name }}, which the production server pulls:
+# tagged main and sha-<commit> from main, and <version> from a tag v<version>.
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/{{ github_owner | lower }}/{{ package_name }}
+
+jobs:
+  image:
+    name: Image
+{%- raw %}
+    if: ${{ github.event.pull_request.draft != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Work out the tags
+        id: tags
+        run: |
+          tags="$IMAGE:sha-${GITHUB_SHA::7}"
+          case "$GITHUB_REF" in
+            refs/heads/main) tags="$tags,$IMAGE:main" ;;
+            refs/tags/v*) tags="$tags,$IMAGE:${GITHUB_REF#refs/tags/v}" ;;
+          esac
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Sign in to the GitHub container registry
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build, and publish outside a pull request
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.tags.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+{%- endraw %}

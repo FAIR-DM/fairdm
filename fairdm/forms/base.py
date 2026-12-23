@@ -8,6 +8,7 @@ from django import forms
 from django.contrib.admin.utils import flatten, flatten_fieldsets
 from django.forms.forms import DeclarativeFieldsMetaclass
 from django.forms.models import ModelFormMetaclass
+from django.utils.html import conditional_escape
 from partial_dates import PartialDateField as PartialDateModelField
 
 from fairdm.utils import fields_to_crispy_layout, fieldsets_to_crispy_layout
@@ -102,7 +103,8 @@ class FairDMFormMixin:
     - ``fieldsets``: grouped fields, used for the crispy layout and ``Meta.fields``.
     - ``form_attrs``: HTML attributes for the ``<form>`` element.
     - ``helper_attrs``: attributes set on the crispy ``FormHelper``.
-    - ``help_text``: HTML shown above the form fields.
+    - ``help_text``: text shown above the form fields. It is escaped, so pass it
+      through ``mark_safe`` to keep markup.
     """
 
     _custom_conf: dict[str, Any] = {}
@@ -180,11 +182,11 @@ class FairDMFormMixin:
         Override it to provide custom help text.
 
         Returns:
-            A crispy element wrapping the configured ``help_text``, or ``None``
-            when none is configured.
+            A crispy element wrapping the configured ``help_text``, escaped unless
+            it was marked safe, or ``None`` when none is configured.
         """
         if help_text := self._custom_conf.get("help_text"):
-            return Div(HTML(help_text), css_class="mb-3")
+            return Div(HTML(conditional_escape(help_text)), css_class="mb-3")
         return None
 
     def get_form_id(self):

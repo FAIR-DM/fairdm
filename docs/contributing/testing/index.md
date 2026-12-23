@@ -61,15 +61,37 @@ uv run pytest --cov --cov-report=html            # report in htmlcov/
 ## Checking the images
 
 Every pull request runs the `Image` workflow. It builds the runtime image, the development image and
-the demo portal on top of them, then runs `docker/smoke-test.sh` against all three. A change to
-`docker/`, to the system libraries FairDM needs, or to the code that starts the portal can fail it,
-even when every test passes. It publishes nothing.
+the demo portal on top of them, with the portal template's `template/Dockerfile`, then runs
+`docker/smoke-test.sh` against all three. A change to `docker/`, to the system libraries FairDM
+needs, or to the code that starts the portal can fail it, even when every test passes. It publishes
+nothing.
+
+Its `Portal template` job runs `docker/portal-template-test.sh`. The script generates a portal from
+the template in the checkout, installs the checkout's FairDM into it as a wheel, builds its
+production image and starts the template's production stack with the bundled SeaweedFS as its
+bucket. It then checks that the proxy serves the portal over HTTPS and redirects plain HTTP, that
+one worker and exactly one beat run, that `check --deploy` finds no error, and that an uploaded file
+and an encrypted backup land in the bucket. A change to `template/` or to what a new portal needs
+can fail it. To run it on your machine, where ports 80 and 443 are often taken:
+
+```bash
+HTTP_PORT=8080 HTTPS_PORT=8443 docker/portal-template-test.sh
+```
+
+It builds on the published base images of the version `[tool.fairdm.platform]` declares unless
+given two others, as the workflow gives it the images it has just built.
 
 ## Releasing the images
 
-The images have a version of their own, separate from FairDM's, and are released only when the
+The images have a version of their own, separate from FairDM's, and are released when the
 image changes: a new Python, new system libraries, a new uv, or a change to the start sequence. A
 release that only picks up security updates from the base system is a patch release.
+
+Every Monday a scheduled run of **Image Release** makes that patch release by itself. It
+rebuilds both images from the newest base images without the layer cache, so the base
+system's security updates reach portals without waiting for a change here. The `Image`
+workflow scans the runtime image, and a CRITICAL or HIGH vulnerability that has a fixed
+package fails it, so no release is published with one.
 
 To release, open the repository's *Actions* tab, choose **Image Release**, and run it on `main`
 with a bump: `patch`, `minor`, `major`, or an explicit version such as `1.0.0`. The run works out
@@ -105,7 +127,7 @@ of their own, and run the script on that network:
 ```bash
 docker build -f docker/Dockerfile --target runtime -t fairdm-base:local .
 docker build -f docker/Dockerfile --target development -t fairdm-base:local-dev .
-docker build -f docker/portal.Dockerfile --build-arg FAIRDM_IMAGE=fairdm-base \
+docker build -f template/Dockerfile --build-arg FAIRDM_IMAGE=fairdm-base \
     --build-arg FAIRDM_IMAGE_VERSION=local -t fairdm-demo:local .
 
 docker network create fairdm-smoke

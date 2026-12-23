@@ -1,0 +1,24 @@
+# Dependabot opens a pull request when FairDM releases. Move FairDM with `copier update` on that
+# branch rather than merging the bump alone: the template of the new release moves the image
+# version and the PostGIS tag with it. README.md says how.
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "fairdm"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

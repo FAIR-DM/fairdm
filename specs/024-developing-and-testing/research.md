@@ -180,6 +180,6 @@ which the runner's user owns, receive `coverage.xml`.
 | Building and pushing images in CI | `docker/setup-buildx-action`, `docker/build-push-action`, `docker/login-action` |
 | Image smoke checks | new code: `docker/smoke-test.sh` |
 | Entrypoint tests | new code: `tests/test_docker/test_entrypoint.py` |
-| Example portal Dockerfile | new file: `docker/portal.Dockerfile`, which is also the guide's example |
+| Example portal Dockerfile | `template/Dockerfile`, the portal template's, which is also the guide's example |
 | Image workflow | new file: `.github/workflows/image.yml` |
 | Publishing without moving a tag | new code: `docker/publish.sh`, using `docker buildx imagetools` |

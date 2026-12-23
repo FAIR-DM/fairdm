@@ -1,19 +1,24 @@
 """Tests for the ``safe_markdown`` filter in ``fairdm/templatetags/fairdm.py`` (#266)."""
 
+import pint
 import pytest
 from bs4 import BeautifulSoup
-from easy_thumbnails.exceptions import InvalidImageFormatError
 from django.contrib.auth.models import AnonymousUser
+from django.forms import MultiWidget, NumberInput, Select
+from django.forms.renderers import get_default_renderer
 from django.template import Context, Template
 from django.urls import resolve, reverse
 from django.utils import translation
+from easy_thumbnails.exceptions import InvalidImageFormatError
 
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
+from fairdm.templatetags import fairdm as fairdm_tags
 from fairdm.templatetags.fairdm import (
     has_permission,
     on_menu_page,
     on_own_profile,
     safe_markdown,
+    unit,
 )
 from fairdm.utils.choices import Visibility
 from fairdm.utils.markdown import markdownify
@@ -200,3 +205,27 @@ class TestAMissingImageOnAPage:
 
         assert response.status_code == 200
         assert "missing/portrait.jpg" in caplog.text
+
+
+class TestUnitFilter:
+    def test_powers_render_as_superscript_digits(self):
+        assert unit("kg*m**2/s**2") == "kg⋅m²/s²"
+
+    def test_a_unit_object_renders_like_its_string(self):
+        assert unit(fairdm_tags.ureg.Unit("m/s")) == unit("m/s")
+
+    def test_markup_in_a_unit_symbol_is_escaped_in_the_quantity_widget(
+        self, monkeypatch
+    ):
+        registry = pint.UnitRegistry()
+        registry.define("widget = 1 * m = w<b>")
+        monkeypatch.setattr(fairdm_tags, "ureg", registry)
+        widget = MultiWidget(widgets=[NumberInput(), Select(choices=[("w", "widget")])])
+
+        html = get_default_renderer().render(
+            "forms/widgets/quantity_field.html",
+            widget.get_context("value", [None, "w"], {}),
+        )
+
+        assert "w&lt;b&gt;</option>" in html
+        assert "<b>" not in html

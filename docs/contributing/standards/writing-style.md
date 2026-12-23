@@ -1,9 +1,10 @@
 # Writing style
 
-These rules cover the About pages and the developer documentation, in `portal-developers/` and
-`framework/`. The rules under **Every page** apply to both. The sections after it add rules that apply to one of them only. Where these rules
-differ from the general rules in [Documentation standards](documentation.md), they take
-precedence.
+These rules say how the documentation is written, sentence by sentence. Where pages live and what
+each type of page holds is in [Documentation standards](documentation.md). The rules under
+**Every page** apply to all the documentation. The sections after it add rules for the About
+pages and for the documentation of the people who write code with FairDM, in
+`portal-developers/` and `framework/`.
 
 ## Every page
 
@@ -57,9 +58,19 @@ opening paragraph, drop its heading rather than writing a new paragraph above it
   item can be found with one search and updated when it ships. Don't also say "planned" in the
   sentence, and never put the label in front of a sentence fragment.
 
+### Notes and warnings
+
+- A note or warning is a `{admonition}` with a title that says what it is about, such as "The
+  base models can't be saved", never a bare "Note". Use `:class: warning` for something that
+  breaks or loses data, and `:class: note` for something that surprises.
+- Use them sparingly, for what a reader would otherwise get wrong. Two or three on a long page
+  is plenty. Everything else belongs in the text.
+
 ### Words and layout
 
 - Plain, direct words. No semicolons, and no jargon the reader would have to look up.
+- Never call a task easy. Leave out "easily", "simply", "just", "merely" and "straightforward".
+  A reader who finds it hard is made to feel slow.
 - Write every sentence fresh. Never copy text from older projects or older versions of these
   pages.
 - Anything shaped like a card uses a sphinx-design `grid-item-card`. A grid of cards on a page
@@ -97,23 +108,31 @@ plainly.
 
 ## Developer documentation
 
-The developer documentation, under `docs/portal-developers/` and `docs/framework/`, is for the
-people who build portals and the people who work on FairDM. It reads like a manual, and a reader arrives at one page from search or a link, so each page stands on its own.
+The documentation for the people who write code with FairDM, in `docs/portal-developers/` and
+`docs/framework/`, reads like a good manual: a colleague showing you how the thing works, with the
+code in front of you.
 
-- **A how-to guide's title is the task alone**, starting with its verb: "Narrow a record field by
-  another field", never "How to narrow a record field by another field". The sidebar groups the
-  guides under the caption "How to", which reads as the start of every title below it. A link to
-  a guide uses the same words.
-- **A topic page's title is the topic**, such as "Forms and filters", and its lead says what the
-  pages in it have in common.
-- **A reference page skips the opening paragraph.** Its sections are parallel parts, so it goes
-  from its lead straight to the first heading.
-- **A reference page never restates a docstring.** A class or function is listed with one line
-  on what it is for, and its name links to its entry in the generated API reference with a
-  `{py:class}`, `{py:meth}` or `{py:func}` role. The page writes out only what no single docstring
-  holds, such as error codes gathered from several methods, a rule that spans a class, URL names
-  or the views behind a page.
-- **A reference page describes one module or one screen.** A second module gets a page of its own.
+- **Show, then explain.** A section opens with what the reader will write, or a sentence that
+  leads straight into it, and explains the code beneath it. Readers come for the example and stay
+  for the reasons.
+- **Every example is the running example.** Code comes from the example project and uses its
+  names, such as `SedimentSample` and the `sediments` app, never `MyModel` or `foo`. A reader
+  should be able to find any block's file in the example.
+- **Say what a page builds on**, in its first lines and in a sentence that links to it: "This guide
+  builds on the sample types guide, and adds to its sediment sample…".
+- **Name where things come from.** When a block shows a class without its imports, a sentence
+  says which module each name comes from.
+- **Quote what the reader will see.** Where code produces output, such as a value on a page or a
+  command's reply, show it in a block of its own, and make sure the example's test checks it.
+- **Guide titles are nouns, how-to titles are tasks.** "Fields" and "Deployment" for guides.
+  "Restore a portal from a backup" for a how-to guide, starting with its verb and without
+  "How to", because the sidebar groups them under the caption "How to". A link to a page uses the
+  same words as its title, or words that fit the sentence.
+- **A reference entry never restates a docstring.** It gives the facts a reader needs to choose
+  and use the option, an example, and a link to the generated API entry with a `{py:class}`,
+  `{py:meth}` or `{py:func}` role for the rest.
+- **A reference page may go straight from its lead to its first heading** when its sections are
+  parallel entries with nothing to introduce them.
 - **A run of short paragraphs can each open with a bold phrase** that names its point, such as
-  the reasons for a design. They read as a list with room for context, so each can be one or
-  two sentences.
+  the reasons for a design or the cases a rule covers. They read as a list with room for
+  context, so each can be one or two sentences.

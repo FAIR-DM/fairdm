@@ -1,9 +1,11 @@
 name: Image
 
-# Builds the runtime and development images and the demo portal on top of them, then runs
-# docker/smoke-test.sh against all three. The check fails on a pull request when a change to the
-# Dockerfile, the entrypoint or the code breaks what a portal builds on. It publishes nothing:
-# image-release.yml calls it before it publishes an image release.
+# Builds the runtime and development images and the demo portal on top of them, with the portal
+# template's Dockerfile, then runs docker/smoke-test.sh against all three. A second job generates
+# a portal from the portal template, builds it on the same images and starts the template's
+# production stack (docker/portal-template-test.sh). Either fails on a pull request when a change
+# to the Dockerfile, the entrypoint, the template or the code breaks what a portal builds on. It
+# publishes nothing: image-release.yml calls it before it publishes an image release.
 
 on:
   pull_request:
@@ -18,6 +20,10 @@ on:
         description: The version the images are labelled with
         type: string
         required: true
+      fresh:
+        description: Build without the layer cache, from the newest base images
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -100,8 +106,95 @@ jobs:
           load: true
           push: false
           tags: fairdm-base:ci
+          pull: ${{ inputs.fresh || false }}
+          no-cache: ${{ inputs.fresh || false }}
           cache-from: type=gha,scope=runtime
           cache-to: type=gha,scope=runtime,mode=max
+
+      # The image portals deploy. A CRITICAL or HIGH vulnerability with a fixed package
+      # fails the check, and with it an image release. One with no fix yet is not
+      # listed. The action is pinned to the commit of its v0.36.0 release.
+      - name: Scan the runtime image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          image-ref: fairdm-base:ci
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Build the development image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: development
+          platforms: linux/amd64
+          build-args: VERSION=${{ inputs.version || 'dev' }}
+          load: true
+          push: false
+          tags: fairdm-base:ci-dev
+          pull: ${{ inputs.fresh || false }}
+          no-cache: ${{ inputs.fresh || false }}
+          cache-from: type=gha,scope=development
+          cache-to: type=gha,scope=development,mode=max
+
+      # The portal builds FROM the two images above, which exist only in the Docker engine's own
+      # image store. The container builder Buildx set up cannot see that store, so this build
+      # uses the engine's builder.
+      - name: Build the demo portal
+        run: |
+          docker buildx build --builder default --load \
+            --file template/Dockerfile \
+            --build-arg FAIRDM_IMAGE=fairdm-base \
+            --build-arg FAIRDM_IMAGE_VERSION=ci \
+            --tag fairdm-demo:ci \
+            .
+
+      # PostGIS and Redis are service containers on the runner's localhost, which the script
+      # reaches by default.
+      - name: Smoke test
+        run: docker/smoke-test.sh fairdm-base:ci fairdm-base:ci-dev fairdm-demo:ci
+
+  # A portal generated from the template in this checkout, running this checkout's FairDM, on the
+  # production stack the template ships, with the bundled SeaweedFS as its bucket.
+  Portal-template:
+    name: Portal template
+    if: ${{ github.event.pull_request.draft != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+
+    steps:
+      # The full history, so the generated portal's answers name the release it came from.
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: '3.13'
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      # Read from the cache the Image job writes, so the images are not built twice.
+      - name: Build the runtime image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: runtime
+          platforms: linux/amd64
+          build-args: VERSION=${{ inputs.version || 'dev' }}
+          load: true
+          push: false
+          tags: fairdm-base:ci
+          cache-from: type=gha,scope=runtime
 
       - name: Build the development image
         uses: docker/build-push-action@v7
@@ -115,21 +208,6 @@ jobs:
           push: false
           tags: fairdm-base:ci-dev
           cache-from: type=gha,scope=development
-          cache-to: type=gha,scope=development,mode=max
 
-      # The portal builds FROM the two images above, which exist only in the Docker engine's own
-      # image store. The container builder Buildx set up cannot see that store, so this build
-      # uses the engine's builder.
-      - name: Build the demo portal
-        run: |
-          docker buildx build --builder default --load \
-            --file docker/portal.Dockerfile \
-            --build-arg FAIRDM_IMAGE=fairdm-base \
-            --build-arg FAIRDM_IMAGE_VERSION=ci \
-            --tag fairdm-demo:ci \
-            .
-
-      # PostGIS and Redis are service containers on the runner's localhost, which the script
-      # reaches by default.
-      - name: Smoke test
-        run: docker/smoke-test.sh fairdm-base:ci fairdm-base:ci-dev fairdm-demo:ci
+      - name: Generate a portal and start its production stack
+        run: docker/portal-template-test.sh fairdm-base:ci fairdm-base:ci-dev

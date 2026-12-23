@@ -1,0 +1,75 @@
+# The portal template: what `copier copy` generates a new portal from.
+#
+#   uvx copier copy --trust gh:FAIR-DM/fairdm my-portal
+#
+# Copier takes the template from FairDM's newest release tag unless `--vcs-ref` names another, and
+# the portal it generates pins FairDM at that release. `copier update --vcs-ref vX.Y.Z` moves a
+# portal to the template of a later release. The files are under template/; the guide is
+# docs/portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md.
+#
+# `--trust` lets Copier run the one task below, which writes uv.lock.
+
+_min_copier_version: "9.5.0"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+
+# The local environment file holds the secret key generated for this checkout. An update never
+# writes over it.
+_skip_if_exists:
+  - .env
+
+_tasks:
+  - command: uv lock
+    when: "{{ _copier_operation == 'copy' }}"
+
+portal_name:
+  type: str
+  help: The portal's name, as its pages show it
+  validator: >-
+    {% if not (portal_name | regex_search("^[A-Za-z0-9][A-Za-z0-9 '.-]*$")) %}A portal name is
+    letters, digits, spaces, hyphens, full stops and apostrophes.{% endif %}
+
+package_name:
+  type: str
+  help: The Python package that holds the portal's sample and measurement types
+  default: "{{ portal_name | lower | regex_replace('[^a-z0-9]+', '_') | regex_replace('^_+|_+$', '') | regex_replace('^([0-9])', 'portal_\\1') }}"
+  validator: >-
+    {% if not (package_name | regex_search('^[a-z][a-z0-9_]*$')) %}A package name is lower-case
+    letters, digits and underscores, and starts with a letter.{% elif package_name in ['config',
+    'fairdm', 'tests', 'django'] %}"{{ package_name }}" is taken by the portal or a package it
+    uses.{% endif %}
+
+domain:
+  type: str
+  help: The domain the portal is served at, such as portal.example.org
+  validator: >-
+    {% if not (domain | regex_search('^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'))
+    %}Give a domain name with no scheme or path, such as portal.example.org.{% endif %}
+
+github_owner:
+  type: str
+  help: The GitHub user or organisation the portal's repository belongs to
+  validator: >-
+    {% if not (github_owner | regex_search('^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$'))
+    %}A GitHub owner is letters, digits and hyphens.{% endif %}
+
+# Not asked. The FairDM release the template came from: the tag Copier checked out, without its
+# "v". Between releases it is the last release before the commit. A source with no release tag,
+# such as a shallow clone, is refused rather than pinning FairDM to a commit.
+fairdm_version:
+  type: str
+  help: The FairDM release to pin, as 1.2.3
+  # Asked only when the source has no release tag, so the validator below refuses a commit.
+  when: "{{ not (_copier_answers._commit | default('') | regex_search('^v[0-9]+[.][0-9]+[.][0-9]+')) }}"
+  default: "{{ _copier_answers._commit | default('') | regex_replace('^v', '') | regex_replace('-.*$', '') }}"
+  validator: >-
+    {% if not (fairdm_version | regex_search('^[0-9]+[.][0-9]+[.][0-9]+$')) %}The template has no
+    release tag to pin FairDM to. Generate from a release with --vcs-ref v<version>, or give the
+    FairDM release to pin as 1.2.3.{% endif %}
+
+# Not asked and never recorded in the answers file. Written only to the local .env.
+secret_key:
+  type: str
+  secret: true
+  when: false
+  default: "{{ 999999999999999999999999999999 | ans_random | hash('sha512') }}"

@@ -33,6 +33,32 @@ class TestSecurity:
             names, True
         )
 
+    def test_hsts_lifetime_comes_from_the_environment(
+        self, isolated_env, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+        os.environ["DJANGO_SECURE_HSTS_SECONDS"] = "31536000"
+
+        module = settings_module()
+
+        assert module.SECURE_HSTS_SECONDS == 31536000
+
+    def test_hsts_preload_is_off_with_nothing_set(self, isolated_env, settings_module):
+        # A preload-list entry is hard to undo, so a portal asks for it.
+        os.environ["DJANGO_ENV"] = "qa"
+
+        module = settings_module()
+
+        assert module.SECURE_HSTS_PRELOAD is False
+
+    def test_hsts_preload_can_be_turned_on(self, isolated_env, settings_module):
+        os.environ["DJANGO_ENV"] = "qa"
+        os.environ["DJANGO_SECURE_HSTS_PRELOAD"] = "True"
+
+        module = settings_module()
+
+        assert module.SECURE_HSTS_PRELOAD is True
+
 
 class TestAllowedHostsComposition:
     # Only truthy entries compose, so an unset domain gives [] rather than [""]. Otherwise the
@@ -67,4 +93,34 @@ class TestAllowedHostsComposition:
             "example.com",
             "www.example.com",
             "api.example.com",
+        ]
+
+
+class TestCsrfTrustedOrigins:
+    def test_each_allowed_host_is_trusted_over_https(
+        self, isolated_env, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+        os.environ["DJANGO_SITE_DOMAIN"] = "portal.example.org"
+        os.environ["DJANGO_ALLOWED_HOSTS"] = "www.example.com"
+
+        module = settings_module()
+
+        assert module.CSRF_TRUSTED_ORIGINS == [
+            "https://portal.example.org",
+            "https://www.example.com",
+        ]
+
+    def test_a_leading_dot_host_trusts_its_subdomains(
+        self, isolated_env, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+        os.environ["DJANGO_SITE_DOMAIN"] = "portal.example.org"
+        os.environ["DJANGO_ALLOWED_HOSTS"] = ".example.org"
+
+        module = settings_module()
+
+        assert module.CSRF_TRUSTED_ORIGINS == [
+            "https://portal.example.org",
+            "https://*.example.org",
         ]

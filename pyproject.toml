@@ -127,6 +127,7 @@ Changelog = "https://github.com/FAIR-DM/fairdm/blob/main/CHANGELOG.md"
 # pytest, pytest-django, coverage and django-stubs.
 dev = [
     "mvp-shared[dev,test]",
+    "copier>=9.5,<10",
     "fairdm-discussions",
     "pytest-mock>=3.15.1,<4.0",
     "django>=6.0.11,<7.0",
@@ -411,13 +412,14 @@ django = true                 # Enable Django integration (default: false)
 # the base images built from docker/Dockerfile (released as image-v<version>) and the tag of
 # the postgis/postgis image. FairDM's own workflows read the PostGIS tag from here, and so do
 # the workflows portals share.
-image = "1.0.0"
+image = "1.1.0"
 postgis = "17-3.5"
 
 [tool.forge.conformance]
 non-mirror-paths = [
     "tests/test_templates/",
     "tests/test_docker/",
+    "tests/test_portal_template/",
     "tests/test_github/",
     "tests/test_browser/",
     "tests/test_field_labels.py",

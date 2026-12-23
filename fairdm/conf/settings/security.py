@@ -20,7 +20,11 @@ ALLOWED_HOSTS = [
     host for host in [env("DJANGO_SITE_DOMAIN"), *env("DJANGO_ALLOWED_HOSTS")] if host
 ]
 
-CSRF_TRUSTED_ORIGINS = [f"https://{domain}" for domain in ALLOWED_HOSTS]
+# A leading-dot host matches every subdomain, which an origin writes as "*.".
+CSRF_TRUSTED_ORIGINS = [
+    f"https://*{host}" if host.startswith(".") else f"https://{host}"
+    for host in ALLOWED_HOSTS
+]
 
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 
@@ -28,8 +32,6 @@ SESSION_COOKIE_HTTPONLY = True
 
 # Scripts read the CSRF token for AJAX requests.
 CSRF_COOKIE_HTTPONLY = False
-
-SECURE_BROWSER_XSS_FILTER = True
 
 X_FRAME_OPTIONS = "DENY"
 
@@ -45,10 +47,11 @@ CSRF_COOKIE_SECURE = True
 
 CSRF_COOKIE_NAME = "__Secure-csrftoken"
 
-SECURE_HSTS_PRELOAD = env.bool("DJANGO_SECURE_HSTS_PRELOAD", default=True)
+# Off by default: a preload-list entry is hard to undo.
+SECURE_HSTS_PRELOAD = env("DJANGO_SECURE_HSTS_PRELOAD")
 
-# Raise to 518400 once 60 seconds is proven to work.
-SECURE_HSTS_SECONDS = 60
+# Low by default, so a mistake lasts a minute. Raise it once HTTPS works.
+SECURE_HSTS_SECONDS = env("DJANGO_SECURE_HSTS_SECONDS")
 
 SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool(
     "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS",

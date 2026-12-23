@@ -296,6 +296,25 @@ and returns at once.
 
 **ADR:** none — local to the development compose file
 
+### D14. A new portal starts from the portal template
+
+**Decision.** Setting up a new portal starts from FairDM's portal template, generated with Copier
+from `template/` at a FairDM release tag (ruled by the maintainer on 2026-12-22, on
+https://github.com/FAIR-DM/fairdm/issues/840). Its development stack, `compose.yaml`, is FairDM's
+own stack on the published development image: PostGIS at the declared tag, Valkey, the
+development server, a worker and a beat, media on disk. The services are named `django`, `worker`
+and `beat`, as in the production stack, so one command reads a service's log in either.
+
+**Why.** A developer who writes the compose file, the settings and the first app by hand makes
+the same choices every portal makes, and moves their image version and PostGIS tag by hand. The
+template makes those choices once, and `copier update` moves them with FairDM. The tutorial still
+builds a portal by hand, because it teaches what each part does.
+
+**Revisit if.** Command-line tooling for setting up a portal (below) takes over what the template
+generates.
+
+**ADR:** none — recorded in FS-023 and FS-024
+
 ## Planned future work
 
 - **Tooling to set up and redeploy a portal.** Ruled by the maintainer on 2026-12-16: `migrate`
@@ -304,10 +323,6 @@ and returns at once.
   another (FS-024 US-1). Command-line tooling to automate setting up and redeploying a portal is
   planned future work, and belongs to deploying and developing a portal (FS-023 and FS-024). It is
   not written as a story until it is planned.
-- **Stories this specification expects to gain.** Developing and testing a portal was kept as a
-  specification of its own when the specifications were regrouped on 2026-12-15, because it will
-  gain stories as their documentation is written, such as deploying a portal to a single server
-  and setting up its storage. None of them is written here yet.
 
 ## Rulings during the review of this specification
 

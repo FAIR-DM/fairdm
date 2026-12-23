@@ -44,28 +44,6 @@ class ManagerOnlyFieldsMixin:
             self.fields.pop(name, None)
 
 
-class BaseForm(ModelForm):
-    """Model form that accepts the request and drops declared fields missing from ``Meta.fields``.
-
-    Args:
-        *args: Positional arguments passed to ``ModelForm``.
-        **kwargs: Keyword arguments passed to ``ModelForm``. ``request`` is removed first and
-            sets ``self.request`` and ``self.user``.
-    """
-
-    def __init__(self, *args, **kwargs):
-        self.request = kwargs.pop("request", None)
-        self.user = None
-        if self.request:
-            self.user = self.request.user
-
-        super().__init__(*args, **kwargs)
-        allowed = set(self._meta.fields)
-        for name in list(self.fields):
-            if name not in allowed:
-                del self.fields[name]
-
-
 class KeywordForm(ModelForm):
     """Edit a record's free keywords: words a person types, with no vocabulary behind them.
 

@@ -1,0 +1,11 @@
+# The image copies the repository into /app, and anyone who can pull the image reads every file in
+# it, so nothing secret or local goes in.
+.env
+stack*.env
+.git
+.github
+.venv
+media/
+static/
+backups/
+**/__pycache__
