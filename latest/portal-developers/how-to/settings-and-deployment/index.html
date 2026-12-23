@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/settings-and-deployment/index.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal takes FairDM’s settings, overrides what it needs and runs in containers. Override a FairDM setting, Add an environment override module, Deploy a portal in a container, Add a start step to ..." />
-<meta name="description" content="A portal takes FairDM’s settings, overrides what it needs and runs in containers. Override a FairDM setting, Add an environment override module, Deploy a portal in a container, Add a start step to ..." />
+<meta property="og:description" content="A portal is generated from the portal template, takes FairDM’s settings, overrides what it needs and runs in containers. Create a portal from the portal template, Deploy a portal with the productio..." />
+<meta name="description" content="A portal is generated from the portal template, takes FairDM’s settings, overrides what it needs and runs in containers. Create a portal from the portal template, Deploy a portal with the productio..." />
 
     <title>Settings and deployment &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Override a FairDM setting" href="override-a-fairdm-setting.html" />
+    <link rel="next" title="Create a portal from the portal template" href="create-a-portal-from-the-portal-template.html" />
     <link rel="prev" title="Link to a legal document" href="../look-and-content/link-to-a-legal-document.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -212,6 +212,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item daisy-nav-branch"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Settings and deployment</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Settings and deployment"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-with-the-production-stack.html">Deploy a portal with the production stack</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="override-a-fairdm-setting.html">Override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-an-environment-override-module.html">Add an environment override module</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-in-a-container.html">Deploy a portal in a container</a></li>
@@ -257,9 +260,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="settings-and-deployment">
 <h1>Settings and deployment<a class="headerlink" aria-label="Link to this heading: Settings and deployment" href="#settings-and-deployment" title="Link to this heading">¶</a></h1>
-<p>A portal takes FairDM’s settings, overrides what it needs and runs in containers.</p>
+<p>A portal is generated from the portal template, takes FairDM’s settings, overrides what it needs and runs in containers.</p>
 <div class="toctree-wrapper compound">
 <ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-with-the-production-stack.html">Deploy a portal with the production stack</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="override-a-fairdm-setting.html">Override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-an-environment-override-module.html">Add an environment override module</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-in-a-container.html">Deploy a portal in a container</a></li>
@@ -280,8 +286,8 @@ commentsRunWhenDOMLoaded(addUtterances);
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Link to a legal document</span></span>
               </a>
-              <a href="override-a-fairdm-setting.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Override a FairDM setting</span></span>
+              <a href="create-a-portal-from-the-portal-template.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Create a portal from the portal template</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

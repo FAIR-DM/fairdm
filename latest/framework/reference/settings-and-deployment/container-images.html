@@ -802,7 +802,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="portal-image-build-arguments">
 <h2>Portal image build arguments<a class="headerlink" aria-label="Link to this heading: Portal image build arguments" href="#portal-image-build-arguments" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">docker/portal.Dockerfile</span></code> builds a portal’s production image on the base images. A portal copies the file into its own repository.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> of the <a class="reference internal" href="../../../portal-developers/how-to/settings-and-deployment/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a> builds a portal’s production image on the base images. Every portal generated from the template has it at its root.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Build argument</p></th>
@@ -816,8 +816,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The registry name of the base images</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FAIRDM_IMAGE_VERSION</span></code></p></td>
-<td><p>None</p></td>
-<td><p>The image version to build on. The build fails without it.</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">image</span></code> version in <code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code> of the FairDM release the template came from</p></td>
+<td><p>The image version to build on. <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> moves it with FairDM.</p></td>
 </tr>
 </tbody>
 </table>
@@ -828,7 +828,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="toolfairdmplatform"></span><h2><code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code><a class="headerlink" aria-label="Link to this heading: [tool.fairdm.platform]" href="#tool-fairdm-platform" title="Link to this heading">¶</a></h2>
 <p>FairDM records the image and the database it is tested on in its <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.fairdm.platform]</span>
-<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
 <span class="n">postgis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17-3.5"</span>
 </pre></div>
 </div>

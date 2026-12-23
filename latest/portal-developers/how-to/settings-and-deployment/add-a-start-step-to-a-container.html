@@ -212,6 +212,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Settings and deployment</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Settings and deployment"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-with-the-production-stack.html">Deploy a portal with the production stack</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="override-a-fairdm-setting.html">Override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-an-environment-override-module.html">Add an environment override module</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-in-a-container.html">Deploy a portal in a container</a></li>
@@ -290,7 +293,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>clearsessions
 <p><code class="docutils literal notranslate"><span class="pre">--chmod=755</span></code> makes the file executable.</p>
 </li>
 <li><p>Rebuild the image and start the container.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.0.0<span class="w"> </span>-t<span class="w"> </span>my-portal<span class="w"> </span>.
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.1.0<span class="w"> </span>-t<span class="w"> </span>my-portal<span class="w"> </span>.
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--publish<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal
 </pre></div>
 </div>

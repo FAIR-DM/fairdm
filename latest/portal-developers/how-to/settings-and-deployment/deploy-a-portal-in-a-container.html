@@ -212,6 +212,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Settings and deployment</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Settings and deployment"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deploy-a-portal-with-the-production-stack.html">Deploy a portal with the production stack</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="override-a-fairdm-setting.html">Override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-an-environment-override-module.html">Add an environment override module</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Deploy a portal in a container</a></li>
@@ -268,7 +271,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="deploy-a-portal-in-a-container">
 <h1>Deploy a portal in a container<a class="headerlink" aria-label="Link to this heading: Deploy a portal in a container" href="#deploy-a-portal-in-a-container" title="Link to this heading">¶</a></h1>
-<p>A portal runs in a container built on the base images FairDM publishes. You follow this guide to build your portal’s production image, start it against a PostGIS database and a Redis server, and check the configuration before you put it in front of people.</p>
+<p>A portal runs in a container built on the base images FairDM publishes. You follow this guide to build your portal’s production image, start it against a PostGIS database and a Redis server, and check the configuration before you put it in front of people. A portal generated from the <a class="reference internal" href="create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a> has this Dockerfile already, and a production stack that runs all of it: <a class="reference internal" href="deploy-a-portal-with-the-production-stack.html"><span class="std std-doc">How to deploy a portal with the production stack</span></a>.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You need:</p>
@@ -285,21 +288,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ol class="arabic">
 <li><p>Find the image version and the PostGIS tag your FairDM declares. Open <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> in the FairDM repository at the release or commit your portal pins and read the <code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code> table.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.fairdm.platform]</span>
-<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
 <span class="n">postgis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17-3.5"</span>
 </pre></div>
 </div>
 <p>Use the image version in the next steps, and run your database from the <code class="docutils literal notranslate"><span class="pre">postgis/postgis</span></code> image with that tag. When you move your portal to a newer FairDM, move the image and the database in the same change.</p>
 </li>
-<li><p>Copy this Dockerfile to the root of your portal’s repository. It installs your locked dependencies on the development image, which has a compiler and git, then copies them and your code onto the runtime image.</p>
-<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="c"># A portal's production image, built on the FairDM base images. Build from the portal's root:</span>
+<li><p>Copy this Dockerfile, the one in the portal template, to the root of your portal’s repository. It installs your locked dependencies on the development image, which has a compiler and git, then copies them and your code onto the runtime image. Set the default of <code class="docutils literal notranslate"><span class="pre">FAIRDM_IMAGE_VERSION</span></code> to the image version from step 1.</p>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="c"># The portal's production image, built on FairDM's base images. Build from the portal's root:</span>
 <span class="c">#</span>
-<span class="c">#   docker build -f Dockerfile --build-arg FAIRDM_IMAGE_VERSION=&lt;image version&gt; -t my-portal .</span>
+<span class="c">#   docker build -t my-portal .</span>
 <span class="c">#</span>
-<span class="c"># FAIRDM_IMAGE_VERSION is the version of the base images, which is not FairDM's version. It has no</span>
-<span class="c"># default.</span>
+<span class="c"># FAIRDM_IMAGE_VERSION is the version of the base images, which is not FairDM's version. Its</span>
+<span class="c"># default is the version the portal's FairDM declares in [tool.fairdm.platform], and</span>
+<span class="c"># `copier update` moves it with FairDM.</span>
 <span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE</span><span class="o">=</span>ghcr.io/fair-dm/fairdm
-<span class="k">ARG</span><span class="w"> </span>FAIRDM_IMAGE_VERSION
+<span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.1.0
 
 <span class="c"># Install the locked dependencies on the development image, which has git and a compiler.</span>
 <span class="k">FROM</span><span class="w"> </span><span class="s">${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}-dev</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">build</span>
@@ -325,8 +329,8 @@ media/
 </pre></div>
 </div>
 </li>
-<li><p>Build the image with the version from step 1.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.0.0<span class="w"> </span>-t<span class="w"> </span>my-portal<span class="w"> </span>.
+<li><p>Build the image.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>my-portal<span class="w"> </span>.
 </pre></div>
 </div>
 </li>
@@ -360,6 +364,13 @@ DJANGO_DEFAULT_FROM_EMAIL=&lt;the address people receive the portal's email from
 </div>
 </li>
 <li><p>Point your proxy at port 8000 of the container. The portal redirects plain HTTP to HTTPS and trusts <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> for the original scheme. A request that reaches the container without the header gets a redirect and not a page.</p></li>
+<li><p>Set the portal up, once for a new database: load the controlled vocabularies, add the licences a dataset can carry and create the first administrator. Run <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> and <code class="docutils literal notranslate"><span class="pre">seed_licenses</span></code> again after each update of FairDM; both are safe to repeat. The container runs <code class="docutils literal notranslate"><span class="pre">migrate</span></code> itself on every start.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_licenses
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+</pre></div>
+</div>
+</li>
 <li><p>Run the deployment checks against the same configuration.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--env-file<span class="w"> </span>/etc/my-portal/portal.env<span class="w"> </span>my-portal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
 </pre></div>

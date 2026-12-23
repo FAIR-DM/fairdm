@@ -542,9 +542,22 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
 <section id="checking-the-images">
 <h2>Checking the images<a class="headerlink" aria-label="Link to this heading: Checking the images" href="#checking-the-images" title="Link to this heading">¶</a></h2>
 <p>Every pull request runs the <code class="docutils literal notranslate"><span class="pre">Image</span></code> workflow. It builds the runtime image, the development image and
-the demo portal on top of them, then runs <code class="docutils literal notranslate"><span class="pre">docker/smoke-test.sh</span></code> against all three. A change to
-<code class="docutils literal notranslate"><span class="pre">docker/</span></code>, to the system libraries FairDM needs, or to the code that starts the portal can fail it,
-even when every test passes. It publishes nothing.</p>
+the demo portal on top of them, with the portal template’s <code class="docutils literal notranslate"><span class="pre">template/Dockerfile</span></code>, then runs
+<code class="docutils literal notranslate"><span class="pre">docker/smoke-test.sh</span></code> against all three. A change to <code class="docutils literal notranslate"><span class="pre">docker/</span></code>, to the system libraries FairDM
+needs, or to the code that starts the portal can fail it, even when every test passes. It publishes
+nothing.</p>
+<p>Its <code class="docutils literal notranslate"><span class="pre">Portal</span> <span class="pre">template</span></code> job runs <code class="docutils literal notranslate"><span class="pre">docker/portal-template-test.sh</span></code>. The script generates a portal from
+the template in the checkout, installs the checkout’s FairDM into it as a wheel, builds its
+production image and starts the template’s production stack with the bundled SeaweedFS as its
+bucket. It then checks that the proxy serves the portal over HTTPS and redirects plain HTTP, that
+one worker and exactly one beat run, that <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> finds no error, and that an uploaded file
+and an encrypted backup land in the bucket. A change to <code class="docutils literal notranslate"><span class="pre">template/</span></code> or to what a new portal needs
+can fail it. To run it on your machine, where ports 80 and 443 are often taken:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">HTTP_PORT</span><span class="o">=</span><span class="m">8080</span><span class="w"> </span><span class="nv">HTTPS_PORT</span><span class="o">=</span><span class="m">8443</span><span class="w"> </span>docker/portal-template-test.sh
+</pre></div>
+</div>
+<p>It builds on the published base images of the version <code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code> declares unless
+given two others, as the workflow gives it the images it has just built.</p>
 </section>
 <section id="releasing-the-images">
 <h2>Releasing the images<a class="headerlink" aria-label="Link to this heading: Releasing the images" href="#releasing-the-images" title="Link to this heading">¶</a></h2>
@@ -592,7 +605,7 @@ registry, and nothing is released.</p>
 of their own, and run the script on that network:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--target<span class="w"> </span>runtime<span class="w"> </span>-t<span class="w"> </span>fairdm-base:local<span class="w"> </span>.
 docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/Dockerfile<span class="w"> </span>--target<span class="w"> </span>development<span class="w"> </span>-t<span class="w"> </span>fairdm-base:local-dev<span class="w"> </span>.
-docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>docker/portal.Dockerfile<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE</span><span class="o">=</span>fairdm-base<span class="w"> </span><span class="se">\</span>
+docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>template/Dockerfile<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE</span><span class="o">=</span>fairdm-base<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="nb">local</span><span class="w"> </span>-t<span class="w"> </span>fairdm-demo:local<span class="w"> </span>.
 
 docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>fairdm-smoke

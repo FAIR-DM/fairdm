@@ -212,6 +212,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/index.html">Settings and deployment</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Settings and deployment"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/deploy-a-portal-with-the-production-stack.html">Deploy a portal with the production stack</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/override-a-fairdm-setting.html">Override a FairDM setting</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/add-an-environment-override-module.html">Add an environment override module</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../settings-and-deployment/deploy-a-portal-in-a-container.html">Deploy a portal in a container</a></li>
@@ -267,57 +270,75 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="develop-a-portal-on-the-development-image">
 <h1>Develop a portal on the development image<a class="headerlink" aria-label="Link to this heading: Develop a portal on the development image" href="#develop-a-portal-on-the-development-image" title="Link to this heading">¶</a></h1>
-<p>The development image runs your portal on your own machine with no Dockerfile of your own. You mount your code from the checkout and keep your dependencies in a volume, so an edit to a Python file reloads the server.</p>
+<p>The development image runs your portal on your own machine with no Dockerfile of your own. You mount your code from the checkout and keep your dependencies in a volume, so an edit to a Python file reloads the server. A portal generated from the <a class="reference internal" href="../settings-and-deployment/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a> has this compose file already, as <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code>, with the image version and PostGIS tag filled in.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
-<p>You need Docker with Compose, and a portal repository with a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and a <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>. Your portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package sets up Django, so the settings module is <code class="docutils literal notranslate"><span class="pre">config.settings</span></code>, and it exposes the Celery application as <a class="reference internal" href="../settings-and-deployment/run-a-background-worker-in-a-container.html"><span class="std std-doc">How to run a background worker in a container</span></a> shows.</p>
+<p>You need Docker with Compose 2.24 or later, and a portal repository with a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and a <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>. Your portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package sets up Django, so the settings module is <code class="docutils literal notranslate"><span class="pre">config.settings</span></code>, and it exposes the Celery application as <a class="reference internal" href="../settings-and-deployment/run-a-background-worker-in-a-container.html"><span class="std std-doc">How to run a background worker in a container</span></a> shows.</p>
 </section>
 <section id="steps">
 <h2>Steps<a class="headerlink" aria-label="Link to this heading: Steps" href="#steps" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Find the image version and the PostGIS tag your FairDM declares in the <code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code> table. <a class="reference internal" href="../../../framework/reference/settings-and-deployment/container-images.html#tool-fairdm-platform"><span class="std std-ref">Container images</span></a> describes where to read it.</p></li>
-<li><p>Save this as <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> in your portal’s repository. Write the image version in place of <code class="docutils literal notranslate"><span class="pre">&lt;image</span> <span class="pre">version&gt;</span></code>, and the PostGIS tag in place of <code class="docutils literal notranslate"><span class="pre">17-3.5</span></code> if it differs.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
+<li><p>Save this as <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> in your portal’s repository. Write the image version in place of <code class="docutils literal notranslate"><span class="pre">1.1.0</span></code> and the PostGIS tag in place of <code class="docutils literal notranslate"><span class="pre">17-3.5</span></code> if yours differ. It is the portal template’s development stack.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># The development stack. `docker compose up` starts PostGIS, Valkey (a Redis server), the</span>
+<span class="c1"># development server on http://localhost:8000, a Celery worker and Celery beat, all on FairDM's</span>
+<span class="c1"># development image with this checkout mounted at /app, so an edit reloads the server. The first</span>
+<span class="c1"># start installs the locked dependencies into the `venv` volume. Uploaded files are written to</span>
+<span class="c1"># media/ in the checkout, and backups to the `backups` volume.</span>
+<span class="c1">#</span>
+<span class="c1"># The image version and the PostGIS tag are the ones the portal's FairDM declares in</span>
+<span class="c1"># [tool.fairdm.platform]; `copier update` moves them with FairDM.</span>
+
+<span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">postgres</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgis/postgis:17-3.5</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
 <span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
-<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fairdm</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">portal</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:/var/lib/postgresql/data</span>
 <span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">postgres"</span><span class="p p-Indicator">]</span>
 <span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
 <span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 
 <span class="w">  </span><span class="nt">redis</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valkey/valkey:8</span>
 
 <span class="w">  </span><span class="nt">django</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;django</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/fair-dm/fairdm:&lt;image version&gt;-dev</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/fair-dm/fairdm:1.1.0-dev</span>
 <span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">postgres</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">      </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_started</span>
+<span class="w">    </span><span class="nt">env_file</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">POSTGRES_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
-<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fairdm</span>
 <span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
 <span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">portal</span>
 <span class="w">      </span><span class="nt">REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis://redis:6379/0</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.:/app</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./:/app</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">venv:/opt/venv</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backups:/var/lib/fairdm/backups</span>
+<span class="w">    </span><span class="c1"># The development settings show Django's debug pages, so the port is open on this machine only.</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8000:8000"</span>
 <span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sh -c "uv sync --locked &amp;&amp; python manage.py migrate &amp;&amp; python manage.py runserver 0.0.0.0:8000"</span>
+<span class="w">    </span><span class="c1"># The worker and beat wait for this, so the three never install into the venv volume at once.</span>
 <span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"python"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-c"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"import</span><span class="nv"> </span><span class="s">urllib.request;</span><span class="nv"> </span><span class="s">urllib.request.urlopen('http://localhost:8000/')"</span><span class="p p-Indicator">]</span>
 <span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
 <span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
 <span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">240</span>
 
-<span class="w">  </span><span class="nt">celeryworker</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">worker</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*django</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 <span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
@@ -327,9 +348,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
 <span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sh -c "uv sync --locked &amp;&amp; celery --app config worker --loglevel INFO"</span>
 
+<span class="w">  </span><span class="c1"># One beat runs per portal: a second would queue every backup twice.</span>
+<span class="w">  </span><span class="nt">beat</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*django</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">disable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">django</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sh -c "uv sync --locked &amp;&amp; celery --app config beat --loglevel INFO"</span>
+
 <span class="nt">volumes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">postgres</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 <span class="w">  </span><span class="nt">venv</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">  </span><span class="nt">backups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 </pre></div>
 </div>
 </li>
@@ -345,7 +378,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
 <p>The first start installs your locked dependencies into the <code class="docutils literal notranslate"><span class="pre">venv</span></code> volume. The portal then answers on <a class="reference external" href="http://localhost:8000">http://localhost:8000</a>. An edit to a Python file reloads the server.</p>
 <p>The development image sets <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code>, so the portal runs with FairDM’s development settings. Those settings show Django’s debug pages, so the compose file publishes the port on your own machine only. Redis is set, so the portal uses a real cache and the worker runs tasks in the background. Email is printed to the console. <a class="reference internal" href="../../../framework/reference/settings-and-deployment/settings.html"><span class="std std-doc">Settings</span></a> gives each setting’s development value.</p>
-<p>The worker waits for the web container to be healthy, so the two never install into the volume at once. To change the settings the portal runs with, see <a class="reference internal" href="../settings-and-deployment/override-a-fairdm-setting.html"><span class="std std-doc">How to override a FairDM setting</span></a>. What the image contains is in <a class="reference internal" href="../../../framework/reference/settings-and-deployment/container-images.html"><span class="std std-doc">Container images</span></a>.</p>
+<p>The worker and Celery beat, the scheduler, wait for the web container to be healthy, so they never install into the volume at once. Uploaded files are written to <code class="docutils literal notranslate"><span class="pre">media/</span></code> in your checkout, and backups to the <code class="docutils literal notranslate"><span class="pre">backups</span></code> volume. The stack reads <code class="docutils literal notranslate"><span class="pre">.env</span></code> beside it when there is one, so a secret key or any other setting you put there reaches the containers. To change the settings the portal runs with, see <a class="reference internal" href="../settings-and-deployment/override-a-fairdm-setting.html"><span class="std std-doc">How to override a FairDM setting</span></a>. What the image contains is in <a class="reference internal" href="../../../framework/reference/settings-and-deployment/container-images.html"><span class="std std-doc">Container images</span></a>.</p>
 </section>
 </section>
 

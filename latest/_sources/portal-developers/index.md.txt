@@ -2,7 +2,7 @@
 
 Build a research data portal for your community with some Python and no web development. You describe your samples and measurements, and FairDM builds the portal around them.
 
-This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. Start with the tutorial, which takes you from an empty folder to a running portal. The how-to guides then take you through one task each, from adding a type to putting the portal online. What a setting, field or command does is in the reference, in the [Framework](../framework/index.md) section, and the [About](../about/index.md) pages describe the data model every portal shares.
+This section is for you if you are setting up a portal for one research community, often as a researcher who writes some Python and has not used Django. Start with the tutorial, which takes you from an empty folder to a running portal and shows what each part does. A portal you mean to run starts from the [portal template](how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md). The how-to guides then take you through one task each, from adding a type to putting the portal online. What a setting, field or command does is in the reference, in the [Framework](../framework/index.md) section, and the [About](../about/index.md) pages describe the data model every portal shares.
 
 ## Tutorial
 
@@ -40,6 +40,9 @@ This section is for you if you are setting up a portal for one research communit
 
 **Settings and deployment**
 
+- [Create a portal from the portal template](how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md)
+- [Deploy a portal with the production stack](how-to/settings-and-deployment/deploy-a-portal-with-the-production-stack.md)
+- [Update a portal to a newer FairDM](how-to/settings-and-deployment/update-a-portal-to-a-newer-fairdm.md)
 - [Override a FairDM setting](how-to/settings-and-deployment/override-a-fairdm-setting.md)
 - [Add an environment override module](how-to/settings-and-deployment/add-an-environment-override-module.md)
 - [Deploy a portal in a container](how-to/settings-and-deployment/deploy-a-portal-in-a-container.md)
