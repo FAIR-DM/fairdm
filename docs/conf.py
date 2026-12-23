@@ -26,6 +26,8 @@ from fairdm_docs.conf import *  # type: ignore  # noqa: F403, E402
 
 # Theme options: https://samueljennings.github.io/sphinx-daisyui/reference/options.html
 html_show_sphinx = False
+# The favicon is the official one from assets/logo/. fairdm-docs would otherwise use its own.
+html_favicon = str(BASE_DIR / "assets" / "logo" / "fairdm-symbol-favicon.svg")
 # Drops the empty sidebar column on the home page.
 html_css_files = [*html_css_files, "landing.css"]
 html_theme_options.update(
