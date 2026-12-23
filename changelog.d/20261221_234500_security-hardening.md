@@ -20,3 +20,4 @@
 - The `unit` filter returns plain text, and the quantity field widget no longer marks it safe, so a unit symbol is escaped in the unit list instead of inserted as HTML.
 - A form's `Meta.help_text` is escaped before it is shown above the fields. To keep markup in it, pass it through `mark_safe`.
 - The base images are rebuilt from the newest Python and operating-system packages and published as a patch release every Monday, and an image release is refused while the runtime image has a CRITICAL or HIGH vulnerability that has a fix.
+- Breaking for portal images: the base images no longer contain pip. It was never used, since uv installs every package, and it carried old copies of msgpack, urllib3 and setuptools with known vulnerabilities. A portal Dockerfile that runs `pip install` installs with `uv pip install` or `uv sync` instead.
