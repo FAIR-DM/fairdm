@@ -328,6 +328,18 @@ above it, and gains nothing over those records from it.
 Some docstrings in the dataset layer still refer to an `INTERNAL` visibility. No such value
 exists; treat those mentions as stale.
 
+### Portal template
+
+The Copier template a new portal is generated from, in `template/` with `copier.yml` at the root of
+the repository. It asks for the portal's name, its Python package, its domain and its GitHub owner,
+and generates a portal that pins FairDM at the release the template came from, with one example
+sample type and measurement type, its development and production Compose stacks, its Dockerfile
+and its CI. Its versions are FairDM's `v*` release tags: a portal moves to a newer FairDM with
+`copier update --vcs-ref v<version>`, which brings the template of the same release.
+
+Say "portal template", never bare "template": that word already means a Django template, and the
+empty file a person downloads to import a table schema.
+
 ### Base image
 
 An image FairDM publishes for portals to build their containers on. There are two, the runtime

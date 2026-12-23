@@ -1,0 +1,83 @@
+# The development stack. `docker compose up` starts PostGIS, Valkey (a Redis server), the
+# development server on http://localhost:8000, a Celery worker and Celery beat, all on FairDM's
+# development image with this checkout mounted at /app, so an edit reloads the server. The first
+# start installs the locked dependencies into the `venv` volume. Uploaded files are written to
+# media/ in the checkout, and backups to the `backups` volume.
+#
+# The image version and the PostGIS tag are the ones the portal's FairDM declares in
+# [tool.fairdm.platform]; `copier update` moves them with FairDM.
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: portal
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: valkey/valkey:8
+
+  django: &django
+    image: ghcr.io/fair-dm/fairdm:1.1.0-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: portal
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./:/app
+      - venv:/opt/venv
+      - backups:/var/lib/fairdm/backups
+    # The development settings show Django's debug pages, so the port is open on this machine only.
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: sh -c "uv sync --locked && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    # The worker and beat wait for this, so the three never install into the venv volume at once.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      timeout: 10s
+      retries: 240
+
+  worker:
+    <<: *django
+    ports: []
+    healthcheck:
+      disable: true
+    depends_on:
+      django:
+        condition: service_healthy
+    command: sh -c "uv sync --locked && celery --app config worker --loglevel INFO"
+
+  # One beat runs per portal: a second would queue every backup twice.
+  beat:
+    <<: *django
+    ports: []
+    healthcheck:
+      disable: true
+    depends_on:
+      django:
+        condition: service_healthy
+    command: sh -c "uv sync --locked && celery --app config beat --loglevel INFO"
+
+volumes:
+  postgres: {}
+  venv: {}
+  backups: {}

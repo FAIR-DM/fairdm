@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks what only built images can show: what the base images contain, and that a portal built
-# on them with docker/portal.Dockerfile starts from an empty database and serves requests.
+# on them with the portal template's Dockerfile (template/Dockerfile) starts from an empty database
+# and serves requests.
 #
 #   docker/smoke-test.sh RUNTIME_IMAGE DEVELOPMENT_IMAGE PORTAL_IMAGE
 #

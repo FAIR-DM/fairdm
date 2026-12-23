@@ -1,0 +1,17 @@
+# The local environment file holds this checkout's secret key. Never commit it.
+.env
+stack*.env
+
+# What the development server writes beside the code.
+media/
+static/
+backups/
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+dist/

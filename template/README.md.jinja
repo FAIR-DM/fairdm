@@ -1,0 +1,51 @@
+# {{ portal_name }}
+
+A research data portal built on [FairDM](https://github.com/FAIR-DM/fairdm) {{ fairdm_version }}, served at <https://{{ domain }}>.
+
+The portal's sample and measurement types are in `{{ package_name }}/`: `models.py` describes them and `config.py` registers them, so FairDM builds their pages. It starts with one example of each, a rock sample and a density measurement. Replace them with what your community records. The [FairDM documentation](https://docs.fairdm.org/latest/) covers everything else.
+
+## Run it on your own machine
+
+You need Docker with Compose.
+
+1. Start the development stack.
+
+   ```bash
+   docker compose up --detach
+   ```
+
+   The first start downloads the images and installs the locked dependencies, which takes a few minutes.
+
+2. Set the portal up, once for a new database: load the controlled vocabularies, add the licences a dataset can carry, and create an account for each portal role.
+
+   ```bash
+   docker compose exec django python manage.py sync_vocabularies
+   docker compose exec django python manage.py seed_licenses
+   docker compose exec django python manage.py create_dev_accounts
+   ```
+
+3. Open <http://localhost:8000> and sign in as `portal.administrator@example.com` with the password `password`.
+
+Edits to the code reload the server. After you change `models.py`, describe the change in a migration and apply it:
+
+```bash
+docker compose exec django python manage.py makemigrations {{ package_name }}
+docker compose exec django python manage.py migrate
+```
+
+Run the tests with `docker compose exec django pytest`.
+
+## Deploy it
+
+Every push to `main` publishes the production image to `ghcr.io/{{ github_owner | lower }}/{{ package_name }}`. The server runs `compose.production.yaml` with a `.env` written from `.env.example`, and pulls the image; it never builds it. The steps are in [How to deploy a portal with the production stack](https://docs.fairdm.org/latest/portal-developers/how-to/settings-and-deployment/deploy-a-portal-with-the-production-stack.html).
+
+## Move to a newer FairDM
+
+This portal was generated from FairDM's portal template, and `.copier-answers.yml` records the release it came from. Move FairDM and the template together, on a branch of its own:
+
+```bash
+uvx copier update --trust --vcs-ref v<version>
+uv lock
+```
+
+The update brings the new release's FairDM pin, base image and PostGIS tag, and leaves your own changes in place. [How to update a portal to a newer FairDM](https://docs.fairdm.org/latest/portal-developers/how-to/settings-and-deployment/update-a-portal-to-a-newer-fairdm.html) says how to resolve a conflict.

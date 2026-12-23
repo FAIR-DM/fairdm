@@ -2,7 +2,7 @@
 
 **Serves**: G16 (A research group with no operations staff can deploy and run its own portal), G7 (Development and production settings stay out of a portal's way while remaining configurable where it matters)
 
-A research group with no operations staff has to be able to put a portal into production and keep it running. FairDM publishes two container images for that, a runtime image and a development image, carrying Python, uv and the system libraries FairDM needs and none of FairDM itself. A developer builds their portal's production image on them from a short Dockerfile, starts it against PostGIS, Redis and an S3 bucket, adds steps of their own to its start sequence, and runs a background worker and the scheduler from the same image. Every portal has a required setup flow: `migrate` creates the tables, and further commands load the vocabularies, the recommended licences and the first administrator account. For now that is several commands. A production portal keeps its uploaded files and its backups on S3, backs up its database and its media every week, encrypted to a public key, with schedules a developer changes in the administration interface, and is restored by following the documentation. A superuser sees the state of the portal's Redis, cache and background tasks from an operations dashboard inside the administration interface, and loads fixtures there. A maintainer releases new versions of the images from the GitHub interface, and a change that breaks the images fails a check on its pull request. Documenting upgrades and reading a portal's logs as routine operations is declared here and not written yet.
+A research group with no operations staff has to be able to put a portal into production and keep it running. FairDM publishes two container images for that, a runtime image and a development image, carrying Python, uv and the system libraries FairDM needs and none of FairDM itself. A developer builds their portal's production image on them from a short Dockerfile, starts it against PostGIS, Redis and an S3 bucket, adds steps of their own to its start sequence, and runs a background worker and the scheduler from the same image. A portal generated from the portal template has that Dockerfile, CI that publishes its image, and a production Compose stack that runs it on a server behind Traefik, with SeaweedFS as a bundled bucket for a group with no S3 provider. The same template moves the portal to a newer FairDM. Every portal has a required setup flow: `migrate` creates the tables, and further commands load the vocabularies, the recommended licences and the first administrator account. For now that is several commands, which the deployment guides name in order. A production portal keeps its uploaded files and its backups on S3, backs up its database and its media every week, encrypted to a public key, with schedules a developer changes in the administration interface, and is restored by following the documentation. A superuser sees the state of the portal's Redis, cache and background tasks from an operations dashboard inside the administration interface, and loads fixtures there. A maintainer releases new versions of the images from the GitHub interface, and a change that breaks the images or the portal template fails a check on its pull request. Updating a portal and reading its logs are documented as routine operations.
 
 ## User stories
 
@@ -55,7 +55,9 @@ The developer starts a Celery worker and Celery beat from the portal's own image
 4. **Given** a portal whose Celery application is not in its `config` package, **When** the developer sets `CELERY_APP`, **Then** the worker and beat run that application.
 5. **Given** a portal with no worker running, **When** the web container sends a task, **Then** it waits in the broker until a worker runs it.
 
-### US-4 — A developer sets up a new portal and keeps it set up on every deployment
+### US-4 — A developer sets up a new portal and keeps it set up on every deployment — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/889
 
@@ -156,7 +158,8 @@ A FairDM contributor opens a pull request that needs a new system library, or th
 1. **Given** a pull request, **When** its checks run, **Then** both images are built from the branch and FairDM's test suite runs in the development image.
 2. **Given** a pull request that leaves either image unable to run FairDM, **When** its checks run, **Then** a check fails.
 3. **Given** a pull request, **When** its checks build the images, **Then** nothing is published.
-4. **Given** the images built on a pull request, **When** the checks run a portal on them, **Then** the example portal Dockerfile the guide shows is the one built, so the guide cannot drift from what is checked.
+4. **Given** the images built on a pull request, **When** the checks run a portal on them, **Then** the portal template's Dockerfile, which the guide shows, is the one built, so the guide cannot drift from what is checked.
+5. **Given** a pull request, **When** its checks run, **Then** a portal is generated from the portal template on the branch, with the branch's FairDM, its production image is built on the images built from the branch, and the template's production stack is started with the bundled SeaweedFS, so a change that breaks the template, or what a new portal needs, fails a check.
 
 ### US-10 — A superuser checks the portal's services from the administration interface — **delivered**
 
@@ -208,16 +211,40 @@ A superuser exports chosen rows from a list in the administration interface as a
 3. **Given** a fixture that cannot be loaded, **When** a superuser uploads it, **Then** the error is shown as a message, and the temporary file is removed.
 4. **Given** an account that is not an active superuser, a holder of a portal role included, **When** it requests the fixture upload page, **Then** it is sent to sign in and nothing is loaded.
 
-### US-13 — A developer upgrades a portal and reads its logs as routine operations
+### US-13 — A developer upgrades a portal and reads its logs as routine operations — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/890
 
-A developer moves a running portal to a newer FairDM, and finds out why a portal misbehaves, by following the documentation, without operations experience.
+A developer moves a running portal to a newer FairDM, and finds out why a portal misbehaves, by following the documentation, without operations experience. A portal generated from the portal template moves with `copier update --vcs-ref v<version>`, which brings the template of that release with the FairDM pin.
 
 **Acceptance scenarios**
 
 1. **Given** a portal on an older FairDM, **When** the developer follows the upgrade documentation, **Then** they take a backup, move FairDM, the image version and the PostGIS tag in one change, rebuild and redeploy, and the portal runs the setup flow's steps that an upgrade needs.
 2. **Given** a running portal, **When** something fails, **Then** the documentation shows how to read the logs of its web, worker and beat containers.
+3. **Given** a portal generated from the portal template of one release, **When** the developer runs `copier update --vcs-ref` with a later release, **Then** the FairDM pin, the image version in the Dockerfile and the PostGIS tag of both stacks move to the later release's, and `.copier-answers.yml` records it.
+4. **Given** the developer changed files the template also generates, **When** they update, **Then** a change to lines the template left alone is kept, a file they deleted stays deleted, and lines both changed are left with conflict markers that the documentation shows how to find and resolve.
+5. **Given** the portal's local `.env`, **When** it updates, **Then** the file is left as it is.
+
+### US-14 — A developer deploys a portal with its production stack — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/840
+
+A developer generates a portal from the portal template, pushes it to GitHub, and its CI publishes the production image. On a server with Docker they copy the production compose file and the environment example, fill in the secrets, and start the stack: Traefik with a Let's Encrypt certificate, the portal, a worker, one beat, PostGIS and Valkey. A group with no S3 provider turns on the bundled SeaweedFS as the bucket. A server that already runs Traefik keeps the portal's labels and joins that Traefik's network instead.
+
+**Acceptance scenarios**
+
+1. **Given** a portal generated from the template, **When** a push reaches its default branch, **Then** its CI builds the production image from the template's Dockerfile and publishes it to `ghcr.io/<owner>/<package>`, and on a pull request it builds the image without publishing it.
+2. **Given** the production compose file and a `.env` written from the generated `.env.example`, **When** the developer starts the stack, **Then** the server pulls the image and never builds it, and Traefik routes the portal's domain to the `django` service once its health check passes.
+3. **Given** the running stack, **When** a visitor asks for the portal over plain HTTP, **Then** they are redirected to HTTPS.
+4. **Given** the running stack, **When** its services are listed, **Then** a worker and exactly one beat run from the portal's image, beside PostGIS at the tag the portal's FairDM declares and Valkey.
+5. **Given** `COMPOSE_PROFILES=seaweedfs` and the `S3_*` variables, **When** the stack starts, **Then** SeaweedFS runs as the bucket with the portal's keys as its own, an uploaded file and an encrypted backup are written to it, and Traefik serves it at `S3_DOMAIN`. **Given** no profile, **Then** SeaweedFS does not run and the portal uses the provider the `S3_*` variables name.
+6. **Given** the SeaweedFS profile on and either S3 key empty, **When** the stack starts, **Then** SeaweedFS refuses to start rather than serve a bucket anyone can write to.
+7. **Given** other containers with Traefik labels on the same Docker host, **When** the bundled Traefik starts, **Then** it routes only the containers of the portal's own stack.
+8. **Given** a server whose Traefik already runs, **When** the developer follows the documentation, **Then** the bundled Traefik stays off, the portal joins that Traefik's network and keeps its labels, and `copier update` never touches the file that says so.
 
 ## Behaviour
 
@@ -226,7 +253,7 @@ A developer moves a running portal to a newer FairDM, and finds out why a portal
 - Both images are built from `docker/Dockerfile` and published to `ghcr.io/fair-dm/fairdm`: the runtime image (target `runtime`, tagged `<image version>`) on `python:3.13-slim`, and the development image (target `development`, tagged `<image version>-dev`) built from the runtime image. Neither contains FairDM, any portal code or FairDM's documentation; a portal installs its own locked dependencies, FairDM among them. The database, the cache and object storage are never in an image: a portal runs them as separate services. Both are built for `linux/amd64`.
 - The runtime image adds `gdal-bin`, `gnupg`, `libpq5` and `postgresql-client-17`; GDAL, GEOS and PROJ are found with no library path. The development image adds `build-essential`, `libpq-dev` and `git`. Using the development image for local work is FS-024's.
 - In both: working directory `/app`; the environment at `/opt/venv`, first on `PATH` and outside `/app`; the user `fairdm` (uid and gid 1000); `/app/static`, `/app/media`, `/opt/venv`, `/docker-entrypoint.d` and `/var/lib/fairdm/backups` owned by it; uv 0.11; `PORT=8000`, `BACKUP_DIR=/var/lib/fairdm/backups`, `DJANGO_SETTINGS_MODULE=config.settings`; `DJANGO_ENV` is `production` in the runtime image and `development` in the development image.
-- `docker/portal.Dockerfile` is the portal's production Dockerfile: `uv sync --locked --no-dev` on the development image, then the environment and the code copied onto the runtime image. It takes `FAIRDM_IMAGE` (default `ghcr.io/fair-dm/fairdm`) and `FAIRDM_IMAGE_VERSION` (no default; the build fails without it), and needs `pyproject.toml`, `uv.lock` and `README.md` at the portal's root. The deployment guide includes this file, so the two cannot drift.
+- `template/Dockerfile`, the portal template's, is the portal's production Dockerfile: `uv sync --locked --no-dev` on the development image, then the environment and the code copied onto the runtime image. It takes `FAIRDM_IMAGE` (default `ghcr.io/fair-dm/fairdm`) and `FAIRDM_IMAGE_VERSION` (default the `image` version in `[tool.fairdm.platform]`, which a test holds equal), and needs `pyproject.toml`, `uv.lock` and `README.md` at the portal's root. It is the only copy: the `Image` workflow builds the demo portal with it and the deployment guide includes it, so neither can drift.
 - Image versions are three-part versions of their own, separate from FairDM's, and each release is also the Git tag and GitHub release `image-v<image version>`, apart from FairDM's `v<version>` tags. No tag is moved or reused and there is no `latest`. FairDM's `pyproject.toml` declares the image version and the PostGIS tag it is tested on in `[tool.fairdm.platform]`; a portal runs on what its pinned FairDM declares.
 
 ### The start sequence and the commands
@@ -241,7 +268,7 @@ A developer moves a running portal to a newer FairDM, and finds out why a portal
 
 - Every portal has a required setup flow, and for now it is several commands: `migrate` (which also installs the portal roles, FS-003), `sync_vocabularies` (FS-007), `seed_licenses`, and a first superuser with `createsuperuser`. `migrate` does not load the vocabularies, and the web start sequence runs only `migrate` and `collectstatic`. A portal repeats the steps that are safe to repeat on each deployment, by hand or as start steps.
 - `seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0` when missing, matched by name, and leaves an existing one unchanged. `upgrade_vocabularies`, run once before `migrate`, converts a database from before vocabulary addresses (FS-007).
-- The developer tutorial (`docs/portal-developers/tutorial/`) runs the flow on the development stack. The deployment guide does not yet name `sync_vocabularies`, `seed_licenses` or the first superuser (US-4 scenario 6).
+- The developer tutorial (`docs/portal-developers/tutorial/`) runs the flow on the development stack. Both deployment guides, `deploy-a-portal-in-a-container.md` and `deploy-a-portal-with-the-production-stack.md`, name every step in order; the production stack's guide has a table of when each runs, and the update guide repeats `sync_vocabularies` and `seed_licenses` after each update of FairDM.
 
 ### Files and storage
 
@@ -271,9 +298,15 @@ A developer moves a running portal to a newer FairDM, and finds out why a portal
 - `fairdm/contrib/admin/urls.py` adds django-adminactions' `export_as_fixture` to every list in the administration interface.
 - django-hijack is installed and mounted at `hijack/`: a superuser's Users list offers an "Impersonate user" button, and `/hijack/` stays reachable for a person who has not agreed to the portal's documents.
 
-### Not built yet (R26)
+### The portal template and the production stack
 
-- The deployment guide does not yet name the setup flow's steps after `migrate` (US-4 scenario 6), and no page documents upgrading a portal or reading its logs (US-13). The guide does say to move the image version and the PostGIS tag with FairDM.
+- `copier.yml` at the repository root sets `_subdirectory: template`, so `copier copy gh:FAIR-DM/fairdm` generates from `template/`, at FairDM's newest `v*` tag unless `--vcs-ref` names another. It asks four questions: `portal_name`, `package_name` (a Python identifier, its default made from the name), `domain` and `github_owner`. Python is 3.13. `fairdm_version`, not asked, is the checked-out tag without its `v` (`_commit`); `secret_key`, not asked and never recorded in `.copier-answers.yml`, is written only to the generated `.env`, which `.gitignore` leaves out and `_skip_if_exists` keeps an update from writing over. One task, `uv lock`, runs on `copy` only, which `--trust` allows.
+- A generated portal holds `pyproject.toml` with `fairdm==<release>` and the development tools of `mvp-shared` at FairDM's tag, `uv.lock`, `config/` (settings on `fairdm.setup(apps=[<package>])`, URLs, WSGI and the Celery application), one app with `RockSample` and `DensityMeasurement` registered and their migration, `compose.yaml`, `compose.production.yaml`, `.env.example`, `Dockerfile`, a test, `README.md`, and `.github/` with three workflows and Dependabot. The template's own files that carry a platform value (`Dockerfile`, both compose files, the test workflow) have no template syntax, so the guides include them as they are; a test holds the image version, the PostGIS tag and the `mvp-shared` and shared-workflow tags equal to FairDM's.
+- `compose.yaml`, the development stack, matches FairDM's own: PostGIS at the declared tag, `valkey/valkey:8`, the development server, a worker and a beat, all on `ghcr.io/fair-dm/fairdm:<image>-dev` with the checkout at `/app`, the dependencies in a `venv` volume, media in `media/` on disk and backups in a `backups` volume (FS-024).
+- The portal's CI: `build.yml` calls `django-mvp/shared`'s `build.yml` at the tag FairDM's workflows use (Code Quality through pre-commit, Security Scan, Build Package); `tests.yml` runs the tests on the development image beside the declared PostGIS; `image.yml` builds the image from the Dockerfile on a pull request and publishes it to `ghcr.io/<owner>/<package>` from the default branch (`main`, `sha-<commit>`) and from a `v<version>` tag (`<version>`). Dependabot watches the `fairdm` pin and the workflow actions.
+- `compose.production.yaml` reads every value from `.env`, which names it in `COMPOSE_FILE`. Services: `traefik` (`traefik:v3.8`; the Docker provider with nothing exposed by default and a constraint to the stack's own Compose project; `web` on 80 redirecting to `websecure` on 443; the `letsencrypt` resolver on the TLS challenge; the socket mounted read-only), `django` (`${PORTAL_IMAGE}:${PORTAL_IMAGE_TAG:-main}`, a health check that asks for `/` as the proxy would, the routing as labels), `worker` and `beat` from the same image, `postgres` at the declared PostGIS tag and `redis` on `valkey/valkey:8`, each with a volume, and `seaweedfs` (`chrislusf/seaweedfs:4.59`) under the `seaweedfs` profile, which takes `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` as its admin keys, refuses to start without them, creates the bucket on the first upload and is routed at `S3_DOMAIN`. Production is S3 only, one set of `S3_*` settings; email and Sentry are environment variables only.
+- A server's own Traefik: a `compose.server.yaml` named in `COMPOSE_FILE` gives `traefik` a profile nobody turns on and joins `django` to that Traefik's network (`deploy-a-portal-with-the-production-stack.md`). Settings beyond the defaults are the portal's own, after `fairdm.setup()`.
+- `docker/portal-template-test.sh`, the `Portal template` job of the `Image` workflow, generates a portal from the branch, installs the branch's FairDM as a wheel through a copy of the development image, builds the image on the branch's base images, starts the production stack with the SeaweedFS profile, and checks the HTTPS route, the HTTP redirect, one worker and exactly one beat, `check --deploy`, an upload and an encrypted backup in the bucket.
 
 ## Decisions
 
@@ -283,13 +316,15 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **The images have a version of their own, and no tag ever moves.** They change a few times a year while FairDM releases often. A maintainer releases them from the GitHub interface; a rerun completes a release that stopped part way. Which version a portal runs on is declared by FairDM (`docs/adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md`).
 - **The start sequence is migrate, collect static files, the portal's steps, then serve, with no compression** (`docs/adr/0035-fairdm-does-not-compress-static-files.md`). Portal steps come after FairDM's, so FairDM's can change under them.
 - **amd64 only**, until a portal or contributor needs another architecture.
-- **`migrate` does not load the vocabularies; every portal has a required setup flow, and `sync_vocabularies` is one of its steps** (ruled 2026-12-16). For now that is several commands. Command-line tooling to automate setting up and redeploying a portal is planned future work.
+- **`migrate` does not load the vocabularies; every portal has a required setup flow, and `sync_vocabularies` is one of its steps** (ruled 2026-12-16). For now that is several commands, which the deployment guides name in order. Command-line tooling to automate setting up and redeploying a portal is planned future work.
 - **A production portal keeps its files and backups on S3, in one bucket by default** (`docs/adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.md`), and refuses to start without a bucket.
 - **Backup schedules are periodic tasks, created when missing and never reset** (`docs/adr/0040-backup-schedules-are-periodic-tasks.md`). No setting decides a schedule, so a deployment never undoes a change made in the admin. Weekly on Sunday at 03:00, four of each kind kept.
 - **Backups are encrypted to a public key; a production portal without one refuses to start** (`docs/adr/0041-backups-are-encrypted-to-a-public-key.md`). Backups on the database's own machine draw a warning, not an error.
 - **Restoring stays a documented command**, never a button in the administration interface.
 - **The operations dashboard is part of every portal, and only for superusers** (`docs/adr/0043-the-operations-dashboard-is-for-superusers-only.md`). Its panels are the published ones as they are; the Redis panel is read-only, nothing sends a request out of the portal, the agent interface stays off, and the URL and signal panels are development dependencies only.
 - **"Portal developer" is the one name for whoever deploys a portal**; no new term is added.
+- **A new portal is generated from a Copier template in FairDM's repository, versioned by FairDM's release tags** (ruled 2026-12-22). One tag gives the FairDM pin, the image version and the PostGIS tag together, and `copier update` moves all three. The template asks four questions; everything else is a default the developer changes in the generated files. The template's Dockerfile is the only portal Dockerfile, and the guides include the template's files.
+- **The production stack runs the image the portal's CI publishes, behind Traefik, on S3 only** (ruled 2026-12-22). The server never builds. Traefik's routing lives on the `django` service as labels, so a server's own Traefik reads the same labels. SeaweedFS is bundled as an optional profile for groups with no S3 provider, reached through `S3_ENDPOINT_URL` like any other. Advanced setups are the developer's own settings; the guides describe the defaults only.
 
 ## Out of scope
 
@@ -299,15 +334,16 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - The vocabularies and what `sync_vocabularies` loads: FS-007. The licences a dataset carries, and the licences `seed_licenses` creates: FS-012.
 - The signed-in dashboard and its link to the control room: FS-021.
 - The person admin itself: FS-004.
-- Hosting choices and managed services, which are the deploying group's decision (R26). Architectures other than amd64. Shared CI workflows for portals, and moving an existing portal onto the images, which are each portal's own work.
+- Hosting choices and managed services, which are the deploying group's decision (R26). Architectures other than amd64. Moving an existing portal onto the images or onto the portal template, which is each portal's own work.
 - Backups of anything but the default database and the media files, and storage services other than a local directory and S3-compatible object storage, which a portal names through `STORAGES`.
 
 ## Code
 
-- `docker/Dockerfile`, `docker/entrypoint.sh`, `docker/portal.Dockerfile`, `docker/smoke-test.sh`, `docker/publish.sh`, `docker/next-version.sh`; `.github/workflows/image.yml`, `image-release.yml`, `test-suite.yml`; `[tool.fairdm.platform]` in `pyproject.toml`; `docker-compose.yml`
+- `docker/Dockerfile`, `docker/entrypoint.sh`, `docker/smoke-test.sh`, `docker/portal-template-test.sh`, `docker/publish.sh`, `docker/next-version.sh`; `.github/workflows/image.yml`, `image-release.yml`, `test-suite.yml`; `[tool.fairdm.platform]` in `pyproject.toml`; `docker-compose.yml`
+- `copier.yml`; `template/` (`Dockerfile`, `compose.yaml`, `compose.production.yaml`, `.env.example.jinja`, `pyproject.toml.jinja`, `config/`, `{{ package_name }}/`, `.github/`)
 - `fairdm/conf/settings/static_media.py` (`STORAGES`), `fairdm/conf/settings/database.py` (`DBBACKUP_CONNECTORS`, `DBBACKUP_CLEANUP_KEEP`), `fairdm/conf/environment.py` (`BACKUP_*`, `S3_*`), `fairdm/conf/development.py`, `fairdm/conf/checks.py` (`check_backup_key_present`, `check_backup_key_usable`, `check_s3_bucket_named`, `check_backup_storage_is_remote`)
 - `fairdm/backups/` (`signals.py` `seed_default_tasks`, `tasks.py`, `run.py` `run_backup`, `keys.py` `BackupKey`, `media.py` `SkippingMediaBackup`, `management/commands/backup.py`)
 - `fairdm/conf/settings/control_room.py`; `fairdm/contrib/admin/` (`urls.py`, `views.py` `FixtureUploadView`, `sites.py` `CustomAdminSite`)
 - `fairdm/management/commands/seed_licenses.py`; `sync_vocabularies` from django-controlled-vocabularies
-- Tests: `tests/test_docker/`, `tests/test_backups/`, `tests/test_contrib/test_admin/test_control_room.py`, `tests/test_conf/test_settings/test_control_room.py`, `tests/test_conf/test_settings/test_static_media.py`
-- Docs: `docs/portal-developers/how-to/settings-and-deployment/` (`deploy-a-portal-in-a-container.md`, `add-a-start-step-to-a-container.md`, `run-a-background-worker-in-a-container.md`, `back-up-a-portal.md`, `restore-a-portal-from-a-backup.md`, `move-a-portals-files-and-backups-to-s3.md`), `docs/framework/reference/settings-and-deployment/container-images.md`, `management-commands.md`, `docs/framework/explanation/how-the-container-images-are-versioned.md`, `docs/framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md`, `docs/administrators/how-to/check-the-portals-services-in-the-control-room.md`; ADRs 0034, 0035, 0036, 0040, 0041, 0043 and 0053 in `docs/adr/`
+- Tests: `tests/test_docker/`, `tests/test_portal_template/`, `tests/test_backups/`, `tests/test_contrib/test_admin/test_control_room.py`, `tests/test_conf/test_settings/test_control_room.py`, `tests/test_conf/test_settings/test_static_media.py`
+- Docs: `docs/portal-developers/how-to/settings-and-deployment/` (`create-a-portal-from-the-portal-template.md`, `deploy-a-portal-with-the-production-stack.md`, `update-a-portal-to-a-newer-fairdm.md`, `deploy-a-portal-in-a-container.md`, `add-a-start-step-to-a-container.md`, `run-a-background-worker-in-a-container.md`, `back-up-a-portal.md`, `restore-a-portal-from-a-backup.md`, `move-a-portals-files-and-backups-to-s3.md`), `docs/framework/reference/settings-and-deployment/container-images.md`, `management-commands.md`, `docs/framework/explanation/how-the-container-images-are-versioned.md`, `docs/framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md`, `docs/administrators/how-to/check-the-portals-services-in-the-control-room.md`; ADRs 0034, 0035, 0036, 0040, 0041, 0043 and 0053 in `docs/adr/`
