@@ -3,12 +3,14 @@
 These rules cover the documentation a person reads to use what this repository makes: the pages
 under `docs/` and the quickstart in the README. `CONSTITUTION.md` makes them binding. Docstrings,
 component annotations and comments are covered by
-[`code-documentation.md`](code-documentation.md). The sections above **Project additions** are
-shared unchanged with our other repositories, so edit this repository's rules in that last
-section only.
+[`code-documentation.md`](code-documentation.md), and how the pages are written, sentence by
+sentence, by [`writing-style.md`](writing-style.md). Rules that apply to this repository alone are
+in the last section, **Project additions**.
 
-The rules follow [Diátaxis](https://diataxis.fr/), which sorts documentation by what the reader
-needs at the moment they open it.
+The layout follows the documentation developers most often name as the best they have used, such
+as Django's, FastAPI's and Vue's. Most of the reading happens in guides that explain a subject and
+show how to use it, with code throughout. A tutorial gets a newcomer started, a few how-to guides
+cover specialised tasks, and the reference lists every option with an example.
 
 ## 1. What these rules cover
 
@@ -27,52 +29,53 @@ covered here:
 - contributor guides and standards pages in `docs/contributing/`,
 - files that configure tools.
 
-A user page may link to any of these. An explanation, for example, can point to the decision
-record behind a design.
+A user page may link to any of these. A guide, for example, can point to the decision record
+behind a design.
 
-## 2. The four types
+## 2. The page types
 
-Every page is one of four types, and only one.
-
-| Type | The reader | Answers |
+| Type | The reader | Holds |
 |---|---|---|
-| Tutorial | Is new, and learning by doing | Show me how to get started |
-| How-to guide | Already uses it, and has a job to do | How do I do this one thing? |
-| Reference | Is working, and needs a fact | What exactly is this setting, component or command? |
-| Explanation | Is stepping back to understand | Why does it work this way? |
+| Tutorial | Is new, and learning by doing | One path from nothing to a working result |
+| Guide | Is learning a subject, or coming back to it while working | One subject from end to end: what it is, why it works that way, how to use it and what to watch for |
+| How-to guide | Has a specialised job to do | One task the guides don't cover |
+| Reference | Is working, and needs a fact | Every option of one thing, each with an example |
+| Explanation | Is weighing up the design | A subject no guide owns, such as the reasoning shared by every reader |
 
-Two questions tell the types apart:
+**Guides are the main body.** A subject a reader works with gets a guide, and its reasoning goes
+in the guide, next to the code it explains, rather than on a page of its own. Explanation pages
+are kept for what no guide owns: the explanation every reader shares, and the case for adopting
+the project.
 
-- **Does the page guide an action, or inform understanding?** Tutorials and how-to guides guide
-  action. Reference and explanation inform.
-- **Is the reader learning, or working?** Tutorials and explanation serve learning. How-to
-  guides and reference serve work.
-
-Material of a second type goes on a second page, and the two link to each other. A how-to guide
-that stops to explain a design, or a reference page that walks through a task, has two pages in
-it.
+**Each thing is taught once.** The tutorial teaches the first steps, the guide for a subject holds
+everything else about it, and the reference lists the options. A how-to guide never repeats the
+tutorial or a guide. It links to them. A second page that teaches the same thing is a defect.
 
 ## 3. Where pages live
 
 ```text
 docs/
 ├── index.md
-├── tutorial.md
+├── tutorial/
+├── guides/
 ├── how-to/
 ├── reference/
-└── explanation/
+├── explanation/
+└── example/
 ```
 
 - **`index.md`** says in one paragraph what the package is for, then lists the pages under one
-  heading for each type, in the order Tutorial, How-to guides, Reference, Explanation. The
-  maintainers' material from section 1 follows under headings of its own.
-- **A directory is created when its first page arrives.** None of them is set up in advance, and
-  none is left empty.
-- **A tutorial longer than one page** becomes a `tutorial/` directory, its pages numbered in
-  the order they are read.
-- **A file is named after its title**, in lowercase words joined by hyphens, with "How to" left
-  off: `how-to/add-a-menu-item.md`, `reference/settings.md`,
-  `explanation/how-a-theme-is-applied.md`.
+  heading for each type, in the order Tutorial, Guides, How to, Reference, Explanation, each
+  with a sentence saying what that part holds. Its contents use one toctree for each type,
+  captioned with the type, in the same order, so the sidebar shows each caption over its pages.
+  The maintainers' material from section 1 follows under headings of its own.
+- **A directory is created when its first page arrives.** None is set up in advance, and none is
+  left empty.
+- **No topic folders.** Each type's pages sit directly in its directory, in reading order in the
+  toctree. A section with too many guides to scan is a sign that some of them are one subject.
+- **A file is named after its title**, in lowercase words joined by hyphens:
+  `guides/sample-types.md`, `how-to/back-up-a-portal.md`, `reference/settings.md`.
+- **`example/`** holds the running example the pages build, as section 9 describes.
 
 **A small package needs no `docs/` directory.** When setting the package up takes no more than
 two short examples, the quickstart in the README is its tutorial and the README is its
@@ -80,150 +83,156 @@ documentation. A package that needs more than that has a `docs/` directory laid 
 and the README's quickstart links to the tutorial there.
 
 **An application's user guide is organised by the application's own sections**, not by type,
-because a person looks for help under the name of the screen they are on. Each page is still one
-type, and its title follows the rule for that type. Where the guide lives and how its contents are
-ordered is set out in **Project additions**.
+because a person looks for help under the name of the screen they are on. Where the guide lives
+and how its contents are ordered is set out in **Project additions**.
 
 ### Documentation for more than one reader
 
 A repository whose readers do different jobs, such as the developers who build on it, the staff
 who run a site built with it and the people who use that site, splits `docs/` by reader first.
-It declares its readers in **Project additions** with a table headed **Readers**:
-
-```markdown
-### Readers
-
-| Reader | Lives in | Does | Organised by |
-|---|---|---|---|
-| Portal developer | `developers/` | Builds and deploys a portal | type |
-| Portal administrator | `administrators/` | Runs a portal: people, roles, review | type |
-| Portal user | `users/` | Adds and edits research data | the site's sections |
-```
-
-A repository with no such table has one reader, and the layout above applies as it stands.
-
-```text
-docs/
-├── index.md
-├── explanation/
-├── developers/
-│   ├── tutorial.md
-│   ├── how-to/
-│   ├── reference/
-│   └── explanation/
-├── administrators/
-└── users/
-```
+Each reader's section is a complete set of documentation of its own, laid out as above, that
+happens to sit inside the wider site. It declares its readers in **Project additions** with a
+table headed **Readers**.
 
 - **Readers are told apart by what they do, not by what they are allowed to do.** A role gets a
   section of its own only when its tasks differ. A role that only sees one more button gets a
-  line on the how-to guide for that task, such as "Only data managers see **Merge**".
-- **A reader's section organised by type** has the layout of a single-reader `docs/`, and leaves
-  out a type it has no pages for.
-- **A reader's section organised by the site's sections** follows the rule for an application's
-  user guide above.
-- **Explanation that every reader needs is written once**, in `docs/explanation/`. A reader's
-  own `explanation/` holds only what that reader needs.
-- **`index.md`** says in one paragraph what the repository is for, then gives one entry for each
-  reader, in the order of the table, saying who it is for and linking to that reader's section.
-  The shared explanation and the maintainers' material follow.
+  sentence in the guide for that task, such as "Only data managers see **Merge**".
+- **A reader's section leaves out a type it has no pages for.**
+- **Explanation that every reader needs is written once**, in `docs/explanation/`.
+- **The top `index.md`** says in one paragraph what the repository is for, then gives one entry
+  for each reader, in the order of the table, saying who it is for and linking to that reader's
+  section.
+- **A page belongs to the reader who writes what it shows.** Reference for what one reader
+  writes lives in that reader's section, and other sections link to it.
 
 ## 4. Tutorials
 
-A tutorial takes someone new from nothing to a working result.
+A tutorial takes someone new from nothing to a working result, by building the running example.
 
-- **Title**: what the reader will have built, such as "Build your first page".
-- **Before you start**: what the reader needs, with a link for each.
-- **One path.** No options, no alternatives and no "you could also". Choices belong in how-to
-  guides.
-- **Every step ends with something the reader can see**: a page that loads, a command's output,
-  a test that passes.
-- **The code is complete.** Each block can be copied as it stands, with its imports. A name the
-  reader must change, such as `yourproject`, is called out the first time it appears.
-- **It explains almost nothing.** One sentence at most, then a link to the explanation.
-- **It ends with the finished result**, and links to the how-to guides a reader is likely to
-  want next.
+- **Numbered parts.** A tutorial is a `tutorial/` directory with an `index.md` and one page for
+  each part. Each part's title starts with its number, so the order shows in the sidebar:
+  "1. Create your portal".
+- **Each part starts with what it builds** and ends with something the reader can see: a page
+  that loads, a command's output, a test that passes.
+- **One path.** No options, no alternatives and no "you could also". Choices belong in guides.
+- **The code is complete** and comes from the running example, so each block can be copied as it
+  stands, with its imports. A name the reader must change is called out the first time it
+  appears.
+- **It teaches each step once.** Where a step has more to it, a sentence links to the guide that
+  holds the rest.
+- **Screenshots belong here,** and only here, so the reader can check they got it right.
 
 A tutorial is followed from start to finish, in a new project, before a release that changes
 anything it relies on.
 
-## 5. How-to guides
+## 5. Guides
 
-A how-to guide takes someone who already uses the package through one task.
+A guide covers one subject the reader works with, from end to end.
 
-- **Title**: "How to", then a verb, then what it acts on: "How to add a menu item", "How to
-  restrict a field to part of a vocabulary".
-- **Opening paragraph**, with no heading: what the task achieves and when someone would do it,
-  in two sentences at most.
-- **Before you start**: only when the task has a real precondition. Left out otherwise.
-- **Steps**: one numbered list, one action to a step. Code in a step shows only what that step
-  changes, with enough around it to show where it goes.
+- **Title**: the subject, as a noun: "Sample types", "Settings", "Deployment".
+- **It builds the running example.** Each guide adds to the same example the tutorial built, so
+  what a reader learns on one page carries over to the next. A guide that builds on another says
+  so in its first lines, with a link.
+- **Code early and often.** The first code comes within about a hundred words, then about every
+  hundred to a hundred and fifty. A section that is all prose is a sign it belongs in an
+  explanation, or that its example is missing.
+- **It explains as it goes.** Why the design is the way it is, and where its limits are, sit
+  beside the code they concern. A decision with a record in `docs/adr/` links to it.
+- **Caveats stand out.** What will surprise a reader goes in a note or warning with a title that
+  says what it is about, as [`writing-style.md`](writing-style.md) describes.
+- **It is one subject.** A guide that runs well past two thousand words is usually two subjects.
+
+## 6. How-to guides
+
+A how-to guide takes someone who already knows the subject through one specialised task that no
+guide covers: restoring from a backup, running behind a proxy, moving files to another store.
+
+- **Title**: the task, starting with its verb, without "How to": "Back up a portal",
+  "Restore a portal from a backup".
+- **Opening**: what the task achieves and when someone would do it, and what it builds on, with a
+  link to the guide.
+- **Steps**: numbered, one action to a step. A guide with variants of the task, such as changing
+  a schedule and running a backup at once, gives each variant a heading and its own steps.
+- **It uses the running example**, so the reader recognises the files it changes.
 - **The result**: what the reader sees once the task is done, and anything that changed
   elsewhere.
-
-A how-to guide covers one task. A second task gets a guide of its own. It does not teach the
-basics, which the tutorial covers, or explain the design, which the explanation covers. Every
-setting, component or command it uses links to its reference entry.
 
 **Troubleshooting is a set of how-to guides.** Each entry is headed by the symptom the reader
 sees, gives the cause in one sentence, then the fix.
 
-## 6. Reference
+## 7. Reference
 
-A reference page describes the machinery: settings, components, template tags, management
-commands, views, models and the Python API.
+A reference page lists every option of one thing a reader writes or calls: a model, a field type,
+the settings, the management commands, a configuration class.
 
-- **It describes, and does nothing else.** No steps and no argument. A short example is fine
-  where it shows the usage faster than the prose can.
-- **It is built like the thing it describes.** One page for the settings, one for the
-  components, one for the template tags, each in the order the code defines them or in
-  alphabetical order.
+- **It is built like the thing it describes**: one page for each model, module or screen, its
+  entries in the order the code defines them or in alphabetical order.
 - **Every entry gives the same facts in the same order**: the name, its type or signature, its
-  default, what it does, and what it accepts.
-- **It is complete.** Every public setting, component, tag and command has an entry. One that is
+  default, what it does and what it accepts.
+- **Every entry has an example**, short enough to copy. A page with many small entries, such as
+  the settings, may give one example for each group of entries.
+- **Caveats are titled notes**, as in a guide.
+- **It is complete.** Every public setting, field, command and option has an entry. One that is
   missing is a defect.
+- **It teaches nothing.** No steps and no argument. Where the reader needs to know how to use
+  something, a sentence links to the guide.
 
 **The Python API is generated from docstrings** wherever the repository builds its
 documentation, and [`code-documentation.md`](code-documentation.md) makes those docstrings
-complete. A docstring is never restated by hand on a reference page. A repository without a docs
-build writes reference pages only for what a user sets or calls from outside Python: settings,
-components, template tags and management commands.
+complete. A docstring is never restated by hand. A reference page links a class or function to
+its generated entry with a `{py:class}`, `{py:meth}` or `{py:func}` role, and writes out only what
+no single docstring holds, such as error codes gathered from several methods.
 
 **An application's reference is a screen guide**: one page for each screen, titled with the
 screen's own heading. It says what the screen is for and how to reach it, then has one section
 for each part of the screen, saying what the part shows and what it shows when empty. It closes
-with what the reader can do from the screen, each action a link to its how-to guide.
+with what the reader can do from the screen, each action a link to its guide.
 
-## 7. Explanation
+## 8. Explanation
 
-An explanation helps a reader understand a subject.
+An explanation page covers a subject no guide owns, such as reasoning every reader shares.
 
-- **Title**: the subject, not a question: "How a theme is applied", "Concepts, schemes and
-  collections".
-- **Opening paragraph**, with no heading: what the page covers and what it does not.
+- **Title**: the subject, not a question.
 - **Body**: one idea to a section. Why the design is the way it is, what it was weighed against,
   and where its limits are.
-- **Decisions link to their record.** Where a decision has an entry in `docs/adr/`, the
-  explanation gives the reasoning in a form a user can follow and links to the record.
+- **Decisions link to their record** in `docs/adr/`.
 
-An explanation never takes the reader through a task and never lists settings. A sequence that
-describes how something works is fine. A list of things to do is a how-to guide.
+An explanation never takes the reader through a task and never lists options. When an
+explanation turns out to be about something a reader writes, it moves into that subject's guide.
 
-## 8. Every page
+## 9. The running example
+
+A section whose readers write code has one example that every page builds: a small, realistic
+project in `example/`.
+
+- **Pages include it rather than copy it.** Code a reader would write is taken from the example's
+  files with `literalinclude`, using `:pyobject:` or `:start-at:` and `:end-before:` to show the
+  part that matters. Short fragments that are not part of the project, such as a shell command,
+  may be written inline.
+- **It is tested.** A test in the repository's suite loads the example with the current code,
+  checks that it does what the pages say, and checks every value a page quotes from it. A change
+  that breaks an example fails the suite, not a reader.
+- **It grows with the pages.** A page that needs more of the example adds it there. A change that
+  would make an earlier page's prose wrong updates that page too.
+- **Its folder holds a README** saying what it is and that the pages include it.
+
+## 10. Every page
 
 - **It reads on its own.** A reader arrives from search or from a link, so the opening says what
-  the page covers.
+  the page is about and what it builds on.
 - **It speaks to the reader as "you".**
-- **It links rather than repeats.** A setting is described once, on its reference page, and
-  linked from everywhere else.
+- **It links rather than repeats.** An option is described once, on its reference page, and a
+  subject once, in its guide.
 - **It describes the current release.** What changed, and when, is in the changelog. A page has
   no "new in" notes and no record of how it used to work.
+- **Every claim is checked against the code.** A claim the code doesn't support is left out.
 
-## 9. Enforcement
+## 11. Enforcement
 
 - Where the repository builds its documentation, the build treats warnings as errors, so a page
-  left out of the contents or a broken cross-reference fails it.
-- Everything else, including that each page is one type, is checked in review.
+  left out of the contents, a broken cross-reference or a missing include fails it.
+- The running example's test runs with the rest of the suite.
+- Everything else, including that a subject is taught once, is checked in review.
 
 ## Project additions
 
@@ -240,42 +249,25 @@ The portal user's guide follows the sections a portal shows in its navigation: p
 datasets, samples, measurements and the account pages. `CONTEXT.md` defines the portal developer
 and the framework contributor, and the line between them.
 
-**The portal developers' section holds a tutorial and how-to guides only.** Its reference and
-explanation live in `framework/`, so all of FairDM's reference and explanation is in one place,
-and its how-to guides link there. A how-to guide belongs to the portal developers when it can be
-followed by writing only what `CONTEXT.md` lists for a portal developer. A task that needs
-FairDM's services, views, plugin interface or permission system belongs to `framework/`.
+**The portal developers' section is the model for the others.** Its running example is a portal
+for sediment cores, the `sediments` app in `docs/portal-developers/example/`, tested by
+`tests/test_docs/`. Its reference covers what a portal developer writes: models, fields,
+registration, forms and filters, the home page, settings, commands, container images, factories
+and development accounts.
+
+**A page belongs to the portal developers when it can be followed by writing only what
+`CONTEXT.md` lists for a portal developer.** A task that needs FairDM's services, views, plugin
+interface or permission system belongs to `framework/`, which also holds the generated API
+reference and the reference for FairDM's internals.
 
 **`framework/` includes the contributor guides** in `contributing/`, listed in its contents under
 a caption of their own. They stay in `contributing/` so that `contributing/standards/` keeps the
 same path in every repository.
 
-Explanation for one reader lives in that reader's `explanation/` folder.
-
 ### The About section
 
-`about/` explains what FairDM is and why to adopt it, to readers who haven't decided yet. It is
-written to its own [writing style](writing-style.md), which takes precedence over the rules above
-for those pages.
-
-### Grouping by topic
-
-`portal-developers/` and `framework/` have more pages of each type than a reader can scan, so
-their how-to guides and reference pages are grouped by topic:
-
-- **A section's contents page has one toctree for each type it holds**, captioned Tutorial, How
-  to, Reference and Explanation, in that order. `framework/` adds a last toctree captioned
-  Contributing. The sidebar shows each caption over its pages.
-- **A topic is a folder** in `how-to/` or `reference/`, with an `index.md` that holds the topic's
-  title, a lead and a toctree of its pages. A topic with one page has no folder, and the page sits
-  in the type's toctree in the topic's place.
-- **Reference topics run from what a portal developer uses to FairDM's internals**: the data
-  model, registering types, settings and deployment first, then views, plugins, people and
-  permissions.
-- **Explanation is not grouped.** Its pages are listed in the order of the reference topics.
-- Their pages are written to the [writing style](writing-style.md), which takes precedence over
-  the rules above for those pages. A page opens with a lead that makes its point, not with what
-  it covers, and a how-to guide's title leaves off "How to".
+`about/` explains what FairDM is and why to adopt it, to readers who haven't decided yet. Its
+pages are explanation, written to the About rules of [`writing-style.md`](writing-style.md).
 
 ### Shared reference
 
@@ -283,4 +275,4 @@ Reference that every reader needs, such as the glossary, lives in `docs/referenc
 
 ---
 
-**Version**: 1.2.0
+**Version**: 2.0.0
