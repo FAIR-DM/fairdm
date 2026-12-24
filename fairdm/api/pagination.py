@@ -47,7 +47,7 @@ class FairDMPagination(PageNumberPagination):
         """
         size = super().get_page_size(request)
         if size and not request.user.is_authenticated:
-            return min(size, settings.FAIRDM_API_ANON_MAX_PAGE_SIZE)
+            return min(size, settings.FAIRDM_API_ANON_MAX_PAGE_SIZE)  # type: ignore[misc,no-any-return]
         return size
 
     @property

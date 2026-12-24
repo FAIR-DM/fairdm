@@ -533,12 +533,13 @@ class ModelConfiguration:
         from fairdm.core.sample.models import Sample
         from fairdm.core.searching import SearchFields
 
+        base: tuple[str, ...]
         if issubclass(self.model, Sample):
             base = SearchFields.sample
         elif issubclass(self.model, Measurement):
             base = SearchFields.measurement
         else:
-            base = ["name"]
+            base = ("name",)
         return list(dict.fromkeys([*base, *(self.search_fields or [])]))
 
     def _component_class(self, component: str, **factory_kwargs: Any) -> type:
