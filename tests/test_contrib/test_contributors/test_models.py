@@ -600,6 +600,24 @@ class TestContributionUniqueness:
         }
 
 
+class TestContributionSuperuserGuard:
+    @pytest.mark.django_db
+    def test_saving_a_credit_for_a_superuser_is_refused(
+        self, project_for_contributions
+    ):
+        superuser = PersonFactory(is_superuser=True)
+        credit = Contribution(
+            contributor=superuser,
+            content_type=ContentType.objects.get_for_model(project_for_contributions),
+            object_id=project_for_contributions.pk,
+        )
+
+        with pytest.raises(ValueError, match="Superusers cannot be contributors"):
+            credit.save()
+
+        assert not Contribution.objects.filter(contributor=superuser).exists()
+
+
 class TestContributionRoles:
     @pytest.mark.django_db
     def test_role_from_the_roles_vocabulary_is_accepted(self, contribution):

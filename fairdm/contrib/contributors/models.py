@@ -2290,9 +2290,10 @@ class Contribution(LifecycleModelMixin, OrderedModel):
     def save(self, *args, **kwargs):
         """Refuse to credit a superuser outside debug mode, then save."""
         if (
-            self.contributor.type_of == Person
-            and self.contributor.is_superuser
-            and settings.DEBUG is False
+            settings.DEBUG is False
+            and Person.objects.filter(
+                pk=self.contributor_id, is_superuser=True
+            ).exists()
         ):
             raise ValueError(
                 _(
