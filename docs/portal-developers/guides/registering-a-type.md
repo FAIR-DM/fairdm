@@ -73,7 +73,7 @@ The part lists are `form_fields`, `table_fields`, `filterset_fields`, `serialize
 
 ## Searching more fields
 
-The search box above a listing matches samples by name, local ID and UUID, and measurements by name and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:
+The search box above a listing matches samples and measurements by name, local ID and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python

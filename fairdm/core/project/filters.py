@@ -13,6 +13,7 @@ from fairdm.contrib.autocomplete.fields import (
 )
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
 from fairdm.core.filters import BaseListFilter
+from fairdm.core.searching import SearchFields
 from fairdm.utils.utils import get_setting
 
 from .models import Project
@@ -27,7 +28,7 @@ class ProjectFilter(BaseListFilter):
     lists none.
     """
 
-    q = SearchFilter(fields=["uuid", "name", "identifiers__value"])
+    q = SearchFilter(fields=SearchFields.project)
 
     o = SortFilter(
         options=[

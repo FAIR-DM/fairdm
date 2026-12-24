@@ -113,6 +113,25 @@ class TestMatchingFollowsTheList:
 
         assert urls(groups["samples"]) == [sample.get_absolute_url()]
 
+    def test_a_measurement_is_found_by_its_local_id(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        measurement = ConcreteMeasurementFactory(
+            dataset=dataset,
+            sample=ConcreteSampleFactory(dataset=dataset),
+            local_id="MLID-5521",
+        )
+
+        groups = panel(Client(), "MLID-5521")
+
+        assert urls(groups["measurements"]) == [measurement.get_absolute_url()]
+
+    def test_a_person_is_found_by_an_alternative_name(self):
+        person = PersonFactory(name="Anna Berg", alternative_names=["Anya Bergstrom"])
+
+        groups = panel(Client(), "Bergstrom")
+
+        assert urls(groups["people"]) == [person.get_absolute_url()]
+
     def test_a_record_is_found_by_its_portal_id(self):
         records = make_everything()
         client = Client()

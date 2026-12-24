@@ -7,10 +7,8 @@ from mvp.filters import SearchFilter
 
 from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.sample.models import Sample
+from fairdm.core.searching import SearchFields
 from fairdm.core.vocabularies import SAMPLE_STATUS
-
-#: The fields every sample search matches. A registered type's own search fields are added to them.
-SEARCH_FIELDS = ["name", "local_id", "uuid"]
 
 
 class SampleFilterMixin(DatasetRecordFilterSet):
@@ -29,7 +27,7 @@ class SampleFilterMixin(DatasetRecordFilterSet):
         **kwargs: Keyword arguments passed to ``FilterSet``.
 
     Attributes:
-        q: Search across name, local_id and uuid.
+        q: Search the fields ``SearchFields.sample`` names.
         status: Filter by custody status.
 
     Example:
@@ -56,7 +54,7 @@ class SampleFilterMixin(DatasetRecordFilterSet):
         empty_label=_("Any status"),
     )
 
-    q = SearchFilter(fields=SEARCH_FIELDS, label=_("Search"))
+    q = SearchFilter(fields=SearchFields.sample, label=_("Search"))
 
     class Meta:
         fields = ["status", "dataset", "polymorphic_ctype"]

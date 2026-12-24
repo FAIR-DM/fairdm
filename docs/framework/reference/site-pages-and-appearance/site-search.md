@@ -11,9 +11,9 @@ The search page and the dialog list the types in this order.
 | `projects` | Projects | Name, portal ID and external identifiers | Public projects, and projects the person holds a contribution level on |
 | `datasets` | Datasets | Name, portal ID, external identifiers, descriptions and keywords | Datasets the person may open, as `Dataset.all_objects.visible_to(user)` decides |
 | `samples` | Samples of every registered type | Name, local ID and portal ID | Samples the person may open, as `Sample.objects.visible_to(user)` decides |
-| `measurements` | Measurements of every registered type | Name and portal ID | Measurements the person may open, as `Measurement.objects.visible_to(user)` decides |
-| `people` | People | Name | Every person except superusers and the anonymous user |
-| `organizations` | Organizations | Name | Everyone |
+| `measurements` | Measurements of every registered type | Name, local ID and portal ID | Measurements the person may open, as `Measurement.objects.visible_to(user)` decides |
+| `people` | People | Name and alternative names | Every person except superusers and the anonymous user |
+| `organizations` | Organizations | Name and alternative names | Everyone |
 | `literature` | References | Citation key, titles, contributors' names and identifiers, as the literature catalogue matches them | Everyone |
 
 A record the person may not open is neither listed nor counted. Each result links to the record's own page, and a registered sample or measurement type links to the page of its own type. Each type's results are ordered by name or title, then by primary key, so paging is stable.
@@ -29,7 +29,7 @@ A record the person may not open is neither listed nor counted. Each result link
 
 ## How matching works
 
-A kind runs the `q` filter of its type's list page over the records the person may open. The header and the list page therefore agree on what matches, and nothing is indexed. A query that is only a DOI prefix such as `doi:` matches no references.
+A kind runs the `q` filter of its type's list page over the records the person may open, and the list page and the pickers that choose a record of that kind search the same fields. The header and the list page therefore agree on what matches. A query that is only a DOI prefix such as `doi:` matches no references.
 
 The `search_fields` of a registered sample or measurement type match only in that type's own table. The site search uses the base filter, so a field named only there does not match.
 

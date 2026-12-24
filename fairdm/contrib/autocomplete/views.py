@@ -48,6 +48,7 @@ from fairdm.core.managers import no_private_project, released_to_everyone
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample, SampleIdentifier
+from fairdm.core.searching import SearchFields
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.models import TaggedItem
 from fairdm.utils.choices import Visibility
@@ -364,12 +365,26 @@ class RecordAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
             exact |= Q(**{lookup: query})
         return exact
 
+    def matching(self, query):
+        """Return the condition under which a record matches the text typed.
+
+        The text is matched on the search lookups inside a subquery, so a lookup across a
+        relation that holds several rows, such as the identifiers, offers a record once.
+
+        Args:
+            query: The text searched for.
+
+        Returns:
+            A ``Q`` object over the kind's records.
+        """
+        found = self.base_queryset().filter(self._build_simple_search_q(query))
+        return Q(pk__in=found.values("pk")) | self.exact_q(query)
+
     def search(self, queryset, query):
         """Match the text on the search lookups, and on the exact lookups as well."""
         if not query:
             return queryset
-        matched = self._build_simple_search_q(query) | self.exact_q(query)
-        return queryset.filter(matched)
+        return queryset.filter(self.matching(query))
 
     def get_value_fields(self):
         """Return the fields the results are built from."""
@@ -421,7 +436,7 @@ class DatasetAutocompleteView(RecordAutocompleteView):
 
     model = Dataset
     noun_plural = _("datasets")
-    search_lookups = ["name__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.dataset)
     exact_lookups = ["uuid__iexact"]
     value_fields = ["visibility", "project__name", "project__visibility"]
 
@@ -450,7 +465,7 @@ class ProjectAutocompleteView(RecordAutocompleteView):
 
     model = Project
     noun_plural = _("projects")
-    search_lookups = ["name__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.project)
     exact_lookups = ["uuid__iexact"]
     value_fields = ["visibility", "status"]
 
@@ -479,6 +494,51 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
     def public_q(self):
         """Return the condition for a record anyone may see."""
         return released_to_everyone()
+
+    def requested_type(self):
+        """Return the registered type the request narrows the records to, if it names one.
+
+        Returns:
+            The model class, or ``None`` when the request names no type or one that is not
+            registered.
+        """
+        from fairdm.registry import registry
+
+        for filter_str in self.filters_by or []:
+            try:
+                lookup, value, _constant = self._parse_filter_string(filter_str)
+            except ValueError:
+                continue
+            if lookup != "polymorphic_ctype" or not value.isdigit():
+                continue
+            kind = ContentType.objects.filter(pk=int(value)).first()
+            model = kind.model_class() if kind else None
+            if model is not None and registry.is_registered(model):
+                return model
+        return None
+
+    def matching(self, query):
+        """Match on a registered type's own search fields too, when the request narrows to one.
+
+        The type's fields can live on the type's own table, so they are searched through the
+        type's own queryset.
+
+        Args:
+            query: The text searched for.
+
+        Returns:
+            A ``Q`` object over the kind's records.
+        """
+        model = self.requested_type()
+        if model is None:
+            return super().matching(query)
+        from fairdm.registry import registry
+
+        lookups = SearchFields.icontains(registry.get_for_model(model).get_search_fields())
+        found = model._default_manager.filter(
+            Q(*(Q(**{lookup: query}) for lookup in lookups), _connector=Q.OR)
+        )
+        return Q(pk__in=found.values("pk")) | self.exact_q(query)
 
     def get_value_fields(self):
         """Add the visibility of the record's dataset and project, which decide its badge."""
@@ -514,7 +574,7 @@ class SampleAutocompleteView(DatasetRecordsAutocompleteView):
 
     model = Sample
     noun_plural = _("samples")
-    search_lookups = ["name__icontains", "local_id__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.sample)
     exact_lookups = ["local_id__iexact", "uuid__iexact"]
     value_fields = DATASET_RECORD_FIELDS
 
@@ -523,17 +583,10 @@ class SampleAutocompleteView(DatasetRecordsAutocompleteView):
         identified = SampleIdentifier.objects.filter(value__iexact=query)
         return super().exact_q(query) | Q(pk__in=identified.values("related_id"))
 
-    def search(self, queryset, query):
-        """Match the text on name and local ID, on an identifier that contains it, and exactly."""
-        if not query:
-            return queryset
+    def matching(self, query):
+        """Match the text on the search lookups, on an identifier that contains it, and exactly."""
         identified = SampleIdentifier.objects.filter(value__icontains=query)
-        matched = (
-            self._build_simple_search_q(query)
-            | self.exact_q(query)
-            | Q(pk__in=identified.values("related_id"))
-        )
-        return queryset.filter(matched)
+        return super().matching(query) | Q(pk__in=identified.values("related_id"))
 
 
 class MeasurementAutocompleteView(DatasetRecordsAutocompleteView):
@@ -541,7 +594,7 @@ class MeasurementAutocompleteView(DatasetRecordsAutocompleteView):
 
     model = Measurement
     noun_plural = _("measurements")
-    search_lookups = ["name__icontains", "local_id__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.measurement)
     exact_lookups = ["local_id__iexact", "uuid__iexact"]
     value_fields = DATASET_RECORD_FIELDS
 
@@ -702,7 +755,7 @@ class PersonAutocompleteView(ContributorAutocompleteView):
 
     model = Person
     identifier_type = ORCID
-    search_lookups = ["name__icontains", "alternative_names__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.person)
     value_fields = []
     near_heading = _("People you have worked with")
     far_heading = _("Everyone else")
@@ -787,7 +840,7 @@ class OrganizationAutocompleteView(ContributorAutocompleteView):
 
     model = Organization
     identifier_type = ROR
-    search_lookups = ["name__icontains", "alternative_names__icontains"]
+    search_lookups = SearchFields.icontains(SearchFields.organization)
     value_fields = ["uuid"]
     near_heading = _("Your organizations")
     far_heading = _("Other organizations")

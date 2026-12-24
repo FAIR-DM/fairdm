@@ -49,6 +49,7 @@ A visitor, signed in or not, types into the search box at the top of a list and 
 4. **Given** a search that matches nothing, **When** the list is drawn, **Then** it says that nothing matches rather than drawing an empty page.
 5. **Given** a search, **When** the list is drawn, **Then** it says how many records match across every page, and pages through them.
 6. **Given** a searched list, **When** its address is opened again or by someone else, **Then** the same search is applied and shown in the box.
+7. **Given** a record of any kind, **When** a text is typed into its list's search, into the picker that chooses a record of that kind, or into the header's search, **Then** the record is found by the same fields on each. A sample or measurement type's own search fields are added to those of its kind in its own list and in a picker narrowed to the type.
 
 ### US-4 — A user sorts a list — **delivered**
 
@@ -153,16 +154,16 @@ A person sorts any list, the people and organisations lists included, by the col
 - A list says how many records match across every page, shows each applied search and filter so it can be removed alone, offers to clear them all, and says when nothing matches. It updates in place, and the search, the sort, the filters and the page are read from its address, so opening the address again gives the same list.
 - Filters on one list combine: a record must satisfy every filter applied. Within a record filter or a tag filter, ticking several keeps records that point at any of them. A keyword filter keeps a project only when it carries every keyword chosen.
 - `BaseListFilter` (`fairdm.core.filters`) adds "Has image" to the project and dataset lists. `RecordTypeFilter` chooses a polymorphic record's type by its verbose name, and `PartialDateFilter` refuses a date it cannot read in the field.
-- What each list's search matches:
+- What each list's search matches. The fields of each kind are defined once, in `SearchFields` (`fairdm/core/searching.py`); the lists, the pickers and the header search read them from there, and a sample's identifier values are searched by its picker as well:
 
 | List | Filter set | The search matches |
 |---|---|---|
-| Projects | `ProjectFilter` | `uuid`, `name`, `identifiers__value` |
+| Projects | `ProjectFilter` | `name`, `uuid`, `identifiers__value` |
 | Datasets | `DatasetFilter` | `name`, `uuid`, `identifiers__value`, `descriptions__value`, `keywords__search_text` |
 | Samples, every type | `SampleFilterMixin` | `name`, `local_id`, `uuid`, and a registered type's own search fields (FS-015) |
-| Measurements, every type | `MeasurementFilterMixin` | `name`, `uuid`, and a registered type's own search fields (FS-015) |
-| People | `PersonFilter` | `name` |
-| Organisations | `OrganizationFilter` | `name` |
+| Measurements, every type | `MeasurementFilterMixin` | `name`, `local_id`, `uuid`, and a registered type's own search fields (FS-015) |
+| People | `PersonFilter` | `name`, `alternative_names` |
+| Organisations | `OrganizationFilter` | `name`, `alternative_names` |
 | Literature | django-literature's `ItemFilterSet` | its own search fields, with a DOI prefix removed |
 
 - The projects list sorts by name and by date created, each way; the datasets list by date created and name, each way, and by most recently updated. The people and organisations lists offer no sort. Opened with no sort chosen, projects and datasets are most recently updated first, and a table follows its table class's `order_by`.

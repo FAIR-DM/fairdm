@@ -196,12 +196,14 @@ A record appears once, in its first group. A record that matches the search text
 
 ## Searching
 
+A field searches a kind of record by the same fields as the list of that kind and the site search. A field narrowed to a registered sample or measurement type with `type` searches that type's own [`search_fields`](../../../portal-developers/reference/model-configuration.md#search_fields) as well. A sample's identifier values are searched by its field only.
+
 | Kind | Found by (contains, ignoring case) | Listed first when typed exactly |
 |---|---|---|
-| Project | Name | UUID |
-| Dataset | Name | UUID |
-| Sample | Name, local ID, identifier value | Local ID, UUID, identifier value |
-| Measurement | Name, local ID | Local ID, UUID |
+| Project | Name, UUID, identifier value | UUID |
+| Dataset | Name, UUID, identifier value, description text, keywords | UUID |
+| Sample | Name, local ID, UUID, identifier value | Local ID, UUID, identifier value |
+| Measurement | Name, local ID, UUID | Local ID, UUID |
 | Person | Name, alternative names | ORCID iD |
 | Organization | Name, alternative names | ROR identifier |
 | Publication | Title, author's name | DOI |

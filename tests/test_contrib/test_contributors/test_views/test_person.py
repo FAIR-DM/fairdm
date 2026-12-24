@@ -131,3 +131,16 @@ class TestPersonListFilters:
 
     def test_account_state_in_the_address_narrows_nothing(self, client, people):
         assert self.names(client, is_staff="true") == {"Anna", "Ola", "Staffer"}
+
+
+@pytest.mark.django_db
+class TestPersonListSearch:
+    def test_a_person_is_found_by_an_alternative_name(self, client):
+        from fairdm.factories import PersonFactory
+
+        person = PersonFactory(name="Anna Berg", alternative_names=["Anya Bergstrom"])
+        PersonFactory(name="Ola Nord", alternative_names=[])
+
+        response = client.get(reverse("people-list"), {"q": "Bergstrom"})
+
+        assert [found.pk for found in response.context["filter"].qs] == [person.pk]

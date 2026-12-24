@@ -239,7 +239,7 @@ A researcher opening a measurement wants to know what kind of measurement it is 
 
 ### A type's search fields
 
-- `search_fields` adds fields to what every record of its kind is searched by: a sample's name, local ID and portal ID, a measurement's name and portal ID (`SEARCH_FIELDS` in `fairdm/core/sample/filters.py` and `fairdm/core/measurement/filters.py`). `get_search_fields()` returns both, and the generated filter set's `q` filter searches them; a type that supplies its own filter set decides its own `q`. Each entry is a field path that must end in a `CharField` or `TextField`, the same test the admin's own search fields use.
+- `search_fields` adds fields to what every record of its kind is searched by: the name, local ID and portal ID of a sample or a measurement (`SearchFields` in `fairdm/core/searching.py`). `get_search_fields()` returns both, and the generated filter set's `q` filter searches them; a type that supplies its own filter set decides its own `q`. Each entry is a field path that must end in a `CharField` or `TextField`, the same test the admin's own search fields use.
 - Indexing a field a developer declares is the developer's to do. The fields searched by default, their index, and search itself are FS-010's.
 
 ### A type's place in navigation, and its listing

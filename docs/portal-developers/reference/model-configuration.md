@@ -103,7 +103,7 @@ exclude = ["image"]  # no part of the type offers the image
 
 Type: `list[str] | None`. Default: `None`, which adds nothing.
 
-The paths that the listing's search box matches besides the ones every record of the kind is searched by, through the `q` filter of the generated filter set. Every sample is searched by its name, local ID and UUID, and every measurement by its name and UUID. A path you list is searched as well, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in `admin_list_display`.
+The paths that the listing's search box matches besides the ones every record of the kind is searched by, through the `q` filter of the generated filter set. Every sample and every measurement is searched by its name, local ID and UUID. A path you list is searched as well, in the listing and in the field that chooses a record of the type, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in `admin_list_display`.
 
 Accepts paths that end in a `CharField` or a `TextField`, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. The [registering guide](../guides/registering-a-type.md#searching-more-fields) adds the sediment sample's core number.
 
@@ -218,7 +218,7 @@ The measurement base configuration changes the rule for three components. The [m
 | `get_serializer_class()` | The serializer class. |
 | `get_admin_class()` | The admin class. |
 | `resolve_fields(component)` | The flat list of field names for a component. `component` is `"form"`, `"table"`, `"filterset"`, `"serializer"` or `"admin"`. |
-| `get_search_fields()` | The paths every record of the kind is searched by (`["name", "local_id", "uuid"]` for a sample, `["name", "uuid"]` for a measurement), then those of `search_fields` that are not among them. |
+| `get_search_fields()` | The paths every record of the kind is searched by (`["name", "local_id", "uuid"]` for a sample and for a measurement, from `fairdm.core.searching.SearchFields`), then those of `search_fields` that are not among them. |
 | `get_default_fields(model)` | The framework's own choice of field names for a model. A class method. |
 | `get_display_name()` | `display_name`, or the model's `verbose_name` in title case. |
 | `get_description()` | The description, as `description` explains. |

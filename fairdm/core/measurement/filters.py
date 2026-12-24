@@ -8,10 +8,7 @@ from fairdm.contrib.autocomplete.fields import SampleMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.measurement.models import Measurement
-
-#: The fields every measurement search matches. A registered type's own search fields are added
-#: to them.
-SEARCH_FIELDS = ["name", "uuid"]
+from fairdm.core.searching import SearchFields
 
 
 class MeasurementFilterMixin(DatasetRecordFilterSet):
@@ -36,7 +33,7 @@ class MeasurementFilterMixin(DatasetRecordFilterSet):
     Attributes:
         sample: Filter by associated sample.
         polymorphic_ctype: Filter by measurement type.
-        q: Search across name and uuid.
+        q: Search the fields ``SearchFields.measurement`` names.
 
     Example:
         ```python
@@ -60,7 +57,7 @@ class MeasurementFilterMixin(DatasetRecordFilterSet):
         empty_label=_("Any type"),
     )
 
-    q = SearchFilter(fields=SEARCH_FIELDS, label=_("Search"))
+    q = SearchFilter(fields=SearchFields.measurement, label=_("Search"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

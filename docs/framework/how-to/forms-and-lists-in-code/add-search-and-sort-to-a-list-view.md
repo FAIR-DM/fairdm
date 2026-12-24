@@ -54,7 +54,7 @@ You need a list view that subclasses `FairDMListView` or `FairDMTableView`, and 
 
 4. On a table view, sort by the column headers. A `FairDMTableView` drops a `SortFilter` from its filter set without an error, so the same filter set serves a list page and a table page. Set the table's own `order_by` or `Meta.order_by` for the default order.
 
-5. For a registered sample or measurement type, set `search_fields` on its configuration instead. The generated filter set gets a `q` filter over those fields and over the name, local ID and UUID of a sample, or the name and UUID of a measurement. See [Searching more fields](../../../portal-developers/guides/registering-a-type.md#searching-more-fields).
+5. For a registered sample or measurement type, set `search_fields` on its configuration instead. The generated filter set gets a `q` filter over those fields and over the name, local ID and UUID of a sample or a measurement. See [Searching more fields](../../../portal-developers/guides/registering-a-type.md#searching-more-fields).
 
 ## The result
 
