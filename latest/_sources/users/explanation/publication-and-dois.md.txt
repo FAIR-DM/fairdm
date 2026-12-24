@@ -72,7 +72,7 @@ Neither export submits anything. They produce a file for a person or a service t
 
 ### Where a dataset is on the map
 
-The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The reasoning is in [Location records](../../framework/explanation/location-records.md).
+The geographic section of the XML is a single box that holds the locations of the dataset's records. It is the box a visitor would see, whoever asks for the metadata, because published metadata is public. A location the public may not see does not count towards it, and a dataset with nothing a visitor may see located carries no geographic section. The [fields guide](../../portal-developers/guides/fields.md#where-a-measurement-is) explains why a measurement keeps its sample's location private.
 
 ## Limits
 

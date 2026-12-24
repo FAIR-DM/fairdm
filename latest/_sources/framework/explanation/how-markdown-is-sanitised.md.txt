@@ -10,8 +10,8 @@ FairDM therefore never sends the HTML a markdown library produces straight to a 
 
 `fairdm.utils.markdown.markdownify` is the only place markdown becomes HTML. It works in two steps:
 
-1. The `markdown` library renders the text with the extensions in [`FAIRDM_MARKDOWN_EXTENSIONS`](../reference/settings-and-deployment/settings.md#fairdm_markdown_extensions).
-2. The `nh3` library cleans the HTML, keeping only the tags in [`ALLOWED_HTML_TAGS`](../reference/settings-and-deployment/settings.md#allowed_html_tags), the attributes in [`ALLOWED_HTML_ATTRIBUTES`](../reference/settings-and-deployment/settings.md#allowed_html_attributes) and the link schemes in [`ALLOWED_URL_SCHEMES`](../reference/settings-and-deployment/settings.md#allowed_url_schemes).
+1. The `markdown` library renders the text with the extensions in [`FAIRDM_MARKDOWN_EXTENSIONS`](../../portal-developers/reference/settings.md#fairdm_markdown_extensions).
+2. The `nh3` library cleans the HTML, keeping only the tags in [`ALLOWED_HTML_TAGS`](../../portal-developers/reference/settings.md#allowed_html_tags), the attributes in [`ALLOWED_HTML_ATTRIBUTES`](../../portal-developers/reference/settings.md#allowed_html_attributes) and the link schemes in [`ALLOWED_URL_SCHEMES`](../../portal-developers/reference/settings.md#allowed_url_schemes).
 
 The `safe_markdown` template filter, which draws the text on a page, calls it. Anything else that turns a portal's markdown into HTML, such as the live preview of an editor a portal adds, calls it too, so it shows what the page shows and is never an unclean route to a page.
 

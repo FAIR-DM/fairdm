@@ -265,7 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="how-to-fix-a-portal-that-refuses-to-start-in-production">
 <h1>How to fix a portal that refuses to start in production<a class="headerlink" aria-label="Link to this heading: How to fix a portal that refuses to start in production" href="#how-to-fix-a-portal-that-refuses-to-start-in-production" title="Link to this heading">¶</a></h1>
 <p>A portal on the production configuration stops at start-up when a production-critical check fails, and it lists every failing check in one message. Each section below is headed by what you see, gives the cause in one sentence and then the fix.</p>
-<p>Wherever a fix sets an environment variable, set it in the portal’s process environment, or in a <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or <code class="docutils literal notranslate"><span class="pre">stack.production.env</span></code> file in the portal’s base directory, and restart the portal. The order in which FairDM reads these files is in <a class="reference internal" href="../../framework/reference/settings-and-deployment/configuration.html"><span class="std std-doc">Configuration</span></a>.</p>
+<p>Wherever a fix sets an environment variable, set it in the portal’s process environment, or in a <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or <code class="docutils literal notranslate"><span class="pre">stack.production.env</span></code> file in the portal’s base directory, and restart the portal. The order in which FairDM reads these files is in <a class="reference internal" href="../../portal-developers/reference/configuration.html"><span class="std std-doc">Configuration</span></a>.</p>
 <section id="the-portal-stops-with-fairdm-production-configuration-is-invalid">
 <h2>The portal stops with “FairDM production configuration is invalid”<a class="headerlink" aria-label="Link to this heading: The portal stops with “FairDM production configuration is invalid”" href="#the-portal-stops-with-fairdm-production-configuration-is-invalid" title="Link to this heading">¶</a></h2>
 <p>A production-critical check failed, so the guard stopped the portal before it served a request. The message lists each failing check by id.</p>
@@ -343,7 +343,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set">
 <span id="the-message-names-fairdme601-or-says-the-number-of-proxies-is-not-set"></span><h2>The message names fairdm.E601, or says the number of proxies is not set<a class="headerlink" aria-label="Link to this heading: The message names fairdm.E601, or says the number of proxies is not set" href="#the-message-names-fairdm-e601-or-says-the-number-of-proxies-is-not-set" title="Link to this heading">¶</a></h2>
 <p>The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.</p>
-<p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> when nothing stands in front of the portal. <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.html"><span class="std std-doc">How to count API callers behind a proxy</span></a> explains how to count them.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> when nothing stands in front of the portal. <a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a> explains how to count them.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NUM_PROXIES</span><span class="o">=</span><span class="m">1</span>
 </pre></div>
 </div>
@@ -357,7 +357,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="nv">S3_SECRET_ACCESS_KEY</span><span class="o">=</span>&lt;secret<span class="w"> </span>key&gt;
 </pre></div>
 </div>
-<p>A portal that kept its files on the server’s disk until now copies them into the bucket first, as <a class="reference internal" href="../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">How to move a portal’s files and backups to S3</span></a> describes.</p>
+<p>A portal that kept its files on the server’s disk until now copies them into the bucket first, as <a class="reference internal" href="../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">Move a portal’s files and backups to S3</span></a> describes.</p>
 </section>
 <section id="the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400">
 <span id="the-message-says-fairdm-configuration-is-invalid-and-names-fairdme400"></span><h2>The message says “FairDM configuration is invalid” and names fairdm.E400<a class="headerlink" aria-label="Link to this heading: The message says “FairDM configuration is invalid” and names fairdm.E400" href="#the-message-says-fairdm-configuration-is-invalid-and-names-fairdm-e400" title="Link to this heading">¶</a></h2>
@@ -371,7 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="what-to-do-next">
 <h2>What to do next<a class="headerlink" aria-label="Link to this heading: What to do next" href="#what-to-do-next" title="Link to this heading">¶</a></h2>
-<p>Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See <a class="reference internal" href="run-the-configuration-checks.html"><span class="std std-doc">How to run the configuration checks</span></a>. The reason for the guard is in <a class="reference internal" href="../../framework/explanation/portal-settings.html"><span class="std std-doc">Portal settings</span></a>.</p>
+<p>Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See <a class="reference internal" href="run-the-configuration-checks.html"><span class="std std-doc">How to run the configuration checks</span></a>. The reason for the guard is in <a class="reference internal" href="../../portal-developers/guides/settings.html"><span class="std std-doc">Settings</span></a>.</p>
 </section>
 </section>
 

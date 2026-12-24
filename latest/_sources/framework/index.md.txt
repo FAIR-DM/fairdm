@@ -1,8 +1,8 @@
 # Framework
 
-FairDM is a Django framework, and this section describes how it works: every model, setting, view and service, and the reasons behind its design.
+FairDM is a Django framework, and this section describes how it works: its models, views and services, and the reasons behind its design.
 
-This section is for experienced Django developers who want to understand FairDM, extend it with plugins and addons, or work on the framework itself. The how-to guides cover tasks that use FairDM's services, views and permission system. The reference describes all of FairDM, including the parts a [portal developer](../portal-developers/index.md) uses, and the explanation gives the reasoning behind the design, with the [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) behind it. The contributing guides set out how to work on FairDM's own code.
+This section is for experienced Django developers who want to understand FairDM, extend it with plugins and addons, or work on the framework itself. The how-to guides cover tasks that use FairDM's services, views and permission system. The reference describes FairDM's internals and the generated Python API. What a portal writes against, such as its types, settings and factories, is in the [portal developer reference](../portal-developers/index.md#reference). The explanation gives the reasoning behind the design, with the [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) behind it. The contributing guides set out how to work on FairDM's own code.
 
 ## How to
 
@@ -73,34 +73,20 @@ This section is for experienced Django developers who want to understand FairDM,
 - [Data model](reference/data-model/index.md)
 - [Project](reference/data-model/project.md)
 - [Dataset](reference/data-model/dataset.md)
-- [Sample](reference/data-model/sample.md)
-- [Measurement](reference/data-model/measurement.md)
 - [Location](reference/data-model/location.md)
-- [Model fields](reference/data-model/model-fields.md)
 
 **Registering types**
 
-- [Model configuration](reference/registering-types/model-configuration.md)
 - [The registry](reference/registering-types/registry.md)
 
-**Settings and deployment**
 
-- [Configuration](reference/settings-and-deployment/configuration.md)
-- [Settings](reference/settings-and-deployment/settings.md)
-- [Management commands](reference/settings-and-deployment/management-commands.md)
-- [Container images](reference/settings-and-deployment/container-images.md)
 
-**Development and testing**
 
-- [Test factories](reference/development-and-testing/factories.md)
-- [Development accounts](reference/development-and-testing/development-accounts.md)
 
 **Site pages and appearance**
 
 - [Components](reference/site-pages-and-appearance/components.md)
 - [Template tags](reference/site-pages-and-appearance/template-tags.md)
-- [Home page](reference/site-pages-and-appearance/home-page.md)
-- [Entrance pages](reference/site-pages-and-appearance/entrance-pages.md)
 - [Dashboard page](reference/site-pages-and-appearance/dashboard-page.md)
 - [Site search](reference/site-pages-and-appearance/site-search.md)
 
@@ -114,7 +100,6 @@ This section is for experienced Django developers who want to understand FairDM,
 
 **Forms and filters**
 
-- [Form and filter mixins](reference/forms-and-filters/form-and-filter-mixins.md)
 - [Record fields](reference/forms-and-filters/record-fields.md)
 
 **Plugins and addons**
@@ -167,20 +152,10 @@ This section is for experienced Django developers who want to understand FairDM,
 
 ## Explanation
 
-- [Configuration over code](explanation/configuration-over-code.md)
-- [What registering a type produces](explanation/what-registering-a-type-produces.md)
-- [Sample and measurement storage](explanation/sample-and-measurement-storage.md)
-- [How a measurement reports its value](explanation/how-a-measurement-reports-its-value.md)
-- [Location records](explanation/location-records.md)
-- [Portal settings](explanation/portal-settings.md)
-- [How the container images are versioned](explanation/how-the-container-images-are-versioned.md)
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
 - [How markdown is sanitised](explanation/how-markdown-is-sanitised.md)
 - [How record fields decide what to offer](explanation/how-record-fields-decide-what-to-offer.md)
-- [How API callers are limited](explanation/how-api-callers-are-limited.md)
-- [REST API](explanation/rest-api.md)
 - [File import and export](explanation/file-import-and-export.md)
-- [Why factories create metadata only when asked](explanation/why-factories-create-metadata-only-when-asked.md)
 
 ## Contributing
 
@@ -204,8 +179,6 @@ how-to/rest-api/index
 
 reference/data-model/index
 reference/registering-types/index
-reference/settings-and-deployment/index
-reference/development-and-testing/index
 reference/site-pages-and-appearance/index
 reference/record-pages/index
 reference/forms-and-filters/index
@@ -221,20 +194,10 @@ reference/python-api
 :hidden:
 :caption: Explanation
 
-explanation/configuration-over-code
-explanation/what-registering-a-type-produces
-explanation/sample-and-measurement-storage
-explanation/how-a-measurement-reports-its-value
-explanation/location-records
-explanation/portal-settings
-explanation/how-the-container-images-are-versioned
 explanation/how-fairdm-views-are-layered
 explanation/how-markdown-is-sanitised
 explanation/how-record-fields-decide-what-to-offer
-explanation/how-api-callers-are-limited
-explanation/rest-api
 explanation/file-import-and-export
-explanation/why-factories-create-metadata-only-when-asked
 ```
 
 ```{toctree}

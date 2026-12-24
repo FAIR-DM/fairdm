@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Model configuration" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="portal-developers/reference/model-configuration.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses. This p..." />
+<meta name="description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses. This p..." />
+
+    <title>Model configuration &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Form and filter mixins" href="form-and-filter-mixins.html" />
+    <link rel="prev" title="Measurement" href="measurement.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="portal-developers/reference/model-configuration">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/sample-types.html">Sample types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/measurement-types.html">Measurement types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/fields.html">Fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/registering-a-type.html">Registering a type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/forms-tables-filters-and-the-admin.html">Forms, tables, filters and the admin</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-api.html">The API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/home-page-and-look.html">The home page and the portal’s look</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/deployment.html">Deployment</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/developing-and-testing.html">Developing and testing</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/move-a-portals-files-and-backups-to-s3.html">Move a portal’s files and backups to S3</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/count-api-callers-behind-a-proxy.html">Count API callers behind a proxy</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/run-a-background-worker-in-a-container.html">Run a background worker in a container</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-start-step-to-a-container.html">Add a start step to a container</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="model-fields.html">Model fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="sample.html">Sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement.html">Measurement</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Model configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="form-and-filter-mixins.html">Form and filter mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="entrance-pages.html">Entrance pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="configuration.html">Configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="container-images.html">Container images</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="factories.html">Test factories</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="development-accounts.html">Development accounts</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Portal developers</a></li>
+    <li aria-current="page"><span class="truncate">Model configuration</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/portal-developers/reference/model-configuration.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#options">Options</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fields"><code class="docutils literal notranslate"><span class="pre">fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#component-field-lists">Component field lists</a></li>
+<li><a class="daisy-toc-link reference internal" href="#component-classes">Component classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#components">Components</a></li>
+<li><a class="daisy-toc-link reference internal" href="#how-a-field-list-is-resolved">How a field list is resolved</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#modelmetadata">ModelMetadata</a></li>
+<li><a class="daisy-toc-link reference internal" href="#base-configurations">Base configurations</a></li>
+<li><a class="daisy-toc-link reference internal" href="#refused-configurations">Refused configurations</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="model-configuration">
+<h1>Model configuration<a class="headerlink" aria-label="Link to this heading: Model configuration" href="#model-configuration" title="Link to this heading">¶</a></h1>
+<p>A registration is a <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses.</p>
+<p>This page describes <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code>, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type’s metadata. It does not show how to register a type, which is in <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a>, or describe the registry that stores configurations, which is in <a class="reference internal" href="../../framework/reference/registering-types/registry.html"><span class="std std-doc">The registry</span></a>.</p>
+<section id="import">
+<h2>Import<a class="headerlink" aria-label="Link to this heading: Import" href="#import" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Authority</span><span class="p">,</span>
+    <span class="n">Citation</span><span class="p">,</span>
+    <span class="n">MeasurementConfig</span><span class="p">,</span>
+    <span class="n">ModelConfiguration</span><span class="p">,</span>
+    <span class="n">ModelMetadata</span><span class="p">,</span>
+    <span class="n">SampleConfig</span><span class="p">,</span>
+    <span class="n">register</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+</pre></div>
+</div>
+</section>
+<section id="declaring-a-configuration">
+<h2>Declaring a configuration<a class="headerlink" aria-label="Link to this heading: Declaring a configuration" href="#declaring-a-configuration" title="Link to this heading">¶</a></h2>
+<p>A configuration is a subclass that sets class attributes, the way <code class="docutils literal notranslate"><span class="pre">Meta</span></code> and <code class="docutils literal notranslate"><span class="pre">ModelAdmin</span></code> are written. The <code class="docutils literal notranslate"><span class="pre">register</span></code> decorator builds one instance of it.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
+    <span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>The examples on this page are the registrations of the sediment portal’s types, from the <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">registering guide</span></a>. Every method is also in the <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration" title="fairdm.registry.config.ModelConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">generated</span> <span class="pre">API</span> <span class="pre">reference</span></code></a>.</p>
+<p>An instance is built from this signature, which the decorator calls without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ModelConfiguration</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">)</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">SedimentSampleConfig</span><span class="p">(</span><span class="n">table_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">])</span>
+<span class="n">config</span><span class="o">.</span><span class="n">resolve_fields</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span>  <span class="c1"># ["name", "depth"]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">model</span></code> is the model, and each keyword in <code class="docutils literal notranslate"><span class="pre">overrides</span></code> sets an option on that instance. The options that can be set this way are <code class="docutils literal notranslate"><span class="pre">metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">fields</span></code>, <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, the field lists of the five components and of the import and export columns (<code class="docutils literal notranslate"><span class="pre">resource_fields</span></code>), the five component classes, <code class="docutils literal notranslate"><span class="pre">display_name</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>. Any other keyword raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. An instance gets its own copy of <code class="docutils literal notranslate"><span class="pre">fields</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, so changing one instance’s list never changes another’s.</p>
+</section>
+<section id="options">
+<h2>Options<a class="headerlink" aria-label="Link to this heading: Options" href="#options" title="Link to this heading">¶</a></h2>
+<section id="model">
+<h3><code class="docutils literal notranslate"><span class="pre">model</span></code><a class="headerlink" aria-label="Link to this heading: model" href="#model" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">type[Model]</span></code>. Default: none, the option is required.</p>
+<p>The model the configuration describes.</p>
+<p>Accepts a concrete subclass of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or of <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. A configuration built without a model raises <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry refuses any other model when it registers the configuration, as <a class="reference internal" href="#refused-configurations">refused configurations</a> lists.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+</pre></div>
+</div>
+</section>
+<section id="metadata">
+<h3><code class="docutils literal notranslate"><span class="pre">metadata</span></code><a class="headerlink" aria-label="Link to this heading: metadata" href="#metadata" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span> <span class="pre">|</span> <span class="pre">None</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which becomes an empty <code class="docutils literal notranslate"><span class="pre">ModelMetadata()</span></code> when the instance is built.</p>
+<p>Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. <a class="reference internal" href="#modelmetadata"><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a> lists what it holds.</p>
+<p>Accepts a <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> instance.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+    <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+    <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="fields">
+<h3><code class="docutils literal notranslate"><span class="pre">fields</span></code><a class="headerlink" aria-label="Link to this heading: fields" href="#fields" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str</span> <span class="pre">|</span> <span class="pre">tuple[str,</span> <span class="pre">...]]</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>The field list that every component uses when it has none of its own. An empty list leaves the choice to the framework. The order the registry tries the lists in is under <a class="reference internal" href="#how-a-field-list-is-resolved">how a field list is resolved</a>.</p>
+<p>The generated form leaves out a field with <code class="docutils literal notranslate"><span class="pre">editable=False</span></code> that it inherits from this list, and the other components keep it. The same field listed in <code class="docutils literal notranslate"><span class="pre">form_fields</span></code> raises <code class="docutils literal notranslate"><span class="pre">FieldError</span></code> when the form is built.</p>
+<p>Accepts field names of the model. A name may be a double-underscore path, such as <code class="docutils literal notranslate"><span class="pre">dataset__name</span></code>. The registry checks each segment and refuses the configuration when one does not resolve. A tuple groups names for layout and gives the same fields as writing them one by one.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">),</span> <span class="s2">"texture"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="exclude">
+<h3><code class="docutils literal notranslate"><span class="pre">exclude</span></code><a class="headerlink" aria-label="Link to this heading: exclude" href="#exclude" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str]</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>Names that are left out of every component, including the lists you declared.</p>
+<p>Accepts any names. The registry does not check them, and a name that is not in a list has no effect.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">exclude</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>  <span class="c1"># no part of the type offers the image</span>
+</pre></div>
+</div>
+</section>
+<section id="search-fields">
+<span id="search_fields"></span><h3><code class="docutils literal notranslate"><span class="pre">search_fields</span></code><a class="headerlink" aria-label="Link to this heading: search_fields" href="#search-fields" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which adds nothing.</p>
+<p>The paths that the listing’s search box matches besides the ones every record of the kind is searched by, through the <code class="docutils literal notranslate"><span class="pre">q</span></code> filter of the generated filter set. Every sample is searched by its name, local ID and UUID, and every measurement by its name and UUID. A path you list is searched as well, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in <code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code>.</p>
+<p>Accepts paths that end in a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. The <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">registering guide</span></a> adds the sediment sample’s core number.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="display-name">
+<span id="display_name"></span><h3><code class="docutils literal notranslate"><span class="pre">display_name</span></code><a class="headerlink" aria-label="Link to this heading: display_name" href="#display-name" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, which becomes the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> in title case when the instance is built.</p>
+<p>A human-readable name for the type. <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> returns it. The portal’s own pages name a type by the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, not by this option.</p>
+<p>Accepts any string.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Sediment sample"</span>
+</pre></div>
+</div>
+</section>
+<section id="description">
+<h3><code class="docutils literal notranslate"><span class="pre">description</span></code><a class="headerlink" aria-label="Link to this heading: description" href="#description" title="Link to this heading">¶</a></h3>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p>
+<p>A sentence about the type. The portal shows it where it describes the type, unless <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> is set, which takes its place. <code class="docutils literal notranslate"><span class="pre">get_description()</span></code> returns <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> first, then this option, then <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">for</span> <span class="pre">&lt;ModelName&gt;</span></code>.</p>
+<p>Accepts any string.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">description</span> <span class="o">=</span> <span class="s2">"A slice of a sediment core, cut at a recorded depth."</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="component-field-lists">
+<h2>Component field lists<a class="headerlink" aria-label="Link to this heading: Component field lists" href="#component-field-lists" title="Link to this heading">¶</a></h2>
+<p>Each of these gives one component a field list of its own. Each has the type <code class="docutils literal notranslate"><span class="pre">list[str</span> <span class="pre">|</span> <span class="pre">tuple[str,</span> <span class="pre">...]]</span> <span class="pre">|</span> <span class="pre">None</span></code> and the default <code class="docutils literal notranslate"><span class="pre">None</span></code>, which means the component uses <code class="docutils literal notranslate"><span class="pre">fields</span></code>. Each accepts what <code class="docutils literal notranslate"><span class="pre">fields</span></code> accepts. An empty list is a list of no fields and is not the same as <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>What it lists</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">form_fields</span></code></p></td>
+<td><p>form</p></td>
+<td><p>The fields of the form on a record’s <strong>Edit details</strong> page.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_fields</span></code></p></td>
+<td><p>table</p></td>
+<td><p>The columns of the listing table.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filterset_fields</span></code></p></td>
+<td><p>filter set</p></td>
+<td><p>The filters of the listing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializer_fields</span></code></p></td>
+<td><p>serializer</p></td>
+<td><p>The fields the API adds to those every sample or measurement carries.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resource_fields</span></code></p></td>
+<td><p>import and export</p></td>
+<td><p>The columns of the type’s import and export file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>The fields the administration changelist draws its columns, search and filters from. The add and change forms show every field of the model.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="component-classes">
+<h2>Component classes<a class="headerlink" aria-label="Link to this heading: Component classes" href="#component-classes" title="Link to this heading">¶</a></h2>
+<p>Each of these replaces one generated component. Each has the type <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code> and the default <code class="docutils literal notranslate"><span class="pre">None</span></code>, which means the registry generates the component.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>The class must subclass</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">form_class</span></code></p></td>
+<td><p>form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">django.forms.ModelForm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_class</span></code></p></td>
+<td><p>table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">django_tables2.Table</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filterset_class</span></code></p></td>
+<td><p>filter set</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializer_class</span></code></p></td>
+<td><p>serializer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rest_framework.serializers.BaseSerializer</span></code>, and the base serializer of the type’s kind when the API loads: <code class="docutils literal notranslate"><span class="pre">BaseSampleSerializer</span></code> or <code class="docutils literal notranslate"><span class="pre">BaseMeasurementSerializer</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">admin_class</span></code></p></td>
+<td><p>admin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">django.contrib.admin.ModelAdmin</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code> for the type’s kind</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. <a class="reference internal" href="../../framework/how-to/extending-pages/customise-a-generated-component.html"><span class="std std-doc">Customising a generated component</span></a> shows each way to take one over.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+<span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+<span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="components">
+<h2>Components<a class="headerlink" aria-label="Link to this heading: Components" href="#components" title="Link to this heading">¶</a></h2>
+<p>The five components are the rows of <code class="docutils literal notranslate"><span class="pre">fairdm.registry.config.COMPONENTS</span></code>. A factory in <code class="docutils literal notranslate"><span class="pre">fairdm.registry.factories</span></code> builds each one when its class option is not set. <code class="docutils literal notranslate"><span class="pre">ComponentFactory</span></code> takes <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">fields</span></code>, <code class="docutils literal notranslate"><span class="pre">FormFactory</span></code> also takes <code class="docutils literal notranslate"><span class="pre">declared</span></code>, the names of <code class="docutils literal notranslate"><span class="pre">form_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">FilterFactory</span></code> also takes <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, and each has a <code class="docutils literal notranslate"><span class="pre">generate()</span></code> method that returns the class.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Field list</p></th>
+<th class="head"><p>Class</p></th>
+<th class="head"><p>Factory</p></th>
+<th class="head"><p>Left out of the framework’s own choice</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">form_fields</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">form_class</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FormFactory</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">table_fields</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">table_class</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TableFactory</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>filter set</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filterset_fields</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filterset_class</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FilterFactory</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>serializer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">serializer_fields</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">serializer_class</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SerializerFactory</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">options</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>admin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">admin_class</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AdminFactory</span></code></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What each factory chooses is in <a class="reference internal" href="../guides/registering-a-type.html#what-it-produces"><span class="std std-ref">What registering a type produces</span></a>.</p>
+</section>
+<section id="how-a-field-list-is-resolved">
+<h2>How a field list is resolved<a class="headerlink" aria-label="Link to this heading: How a field list is resolved" href="#how-a-field-list-is-resolved" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">resolve_fields(component)</span></code> decides which fields a component is built from. It takes the first of these that applies:</p>
+<ol class="arabic simple">
+<li><p>The component’s own list, when it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fields</span></code>, when it is not empty.</p></li>
+<li><p>The framework’s own choice for the model.</p></li>
+</ol>
+<p>It then flattens tuples and removes every name in <code class="docutils literal notranslate"><span class="pre">exclude</span></code>.</p>
+<p>The framework’s own choice is every field of the model that can be edited, except the primary key, the polymorphic type columns, the inheritance pointers that end in <code class="docutils literal notranslate"><span class="pre">_ptr</span></code>, a field named <code class="docutils literal notranslate"><span class="pre">password</span></code>, fields that fill themselves in with <code class="docutils literal notranslate"><span class="pre">auto_now</span></code> or <code class="docutils literal notranslate"><span class="pre">auto_now_add</span></code>, and many-to-many fields that use an explicit through model. Reverse relations are not fields of the model and are never part of it. A portal that wants a field from this list to be absent says so in <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, and one that wants it present says so in a list.</p>
+<p>The measurement base configuration changes the rule for three components. The <a class="reference internal" href="measurement.html#base-configuration"><span class="std std-ref">measurement base configuration</span></a> adds a type’s own fields to its form, table and filter set lists.</p>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" aria-label="Link to this heading: Methods" href="#methods" title="Link to this heading">¶</a></h2>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code></p></td>
+<td><p>The form class: the one in <code class="docutils literal notranslate"><span class="pre">form_class</span></code>, or one generated from <code class="docutils literal notranslate"><span class="pre">resolve_fields(&quot;form&quot;)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_table_class()</span></code></p></td>
+<td><p>The table class, in the same way.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></p></td>
+<td><p>The filter set class, generated with <code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code> as its search paths.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></p></td>
+<td><p>The serializer class.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_admin_class()</span></code></p></td>
+<td><p>The admin class.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resolve_fields(component)</span></code></p></td>
+<td><p>The flat list of field names for a component. <code class="docutils literal notranslate"><span class="pre">component</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;form&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;filterset&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;serializer&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;admin&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code></p></td>
+<td><p>The paths every record of the kind is searched by (<code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;local_id&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a sample, <code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a measurement), then those of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> that are not among them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_default_fields(model)</span></code></p></td>
+<td><p>The framework’s own choice of field names for a model. A class method.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display_name</span></code>, or the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> in title case.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_description()</span></code></p></td>
+<td><p>The description, as <code class="docutils literal notranslate"><span class="pre">description</span></code> explains.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slug()</span></code></p></td>
+<td><p>The model’s lower-case name. The listing address and the listing’s URL name use it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_verbose_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></p></td>
+<td><p>The model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>. The menu entries and the listing headings use the plural.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No accessor caches its result. Each call resolves or builds the class again, so overriding an accessor changes what every part of the framework receives.</p>
+</section>
+<section id="modelmetadata">
+<h2>ModelMetadata<a class="headerlink" aria-label="Link to this heading: ModelMetadata" href="#modelmetadata" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> holds what a registered type says about itself. It takes its attributes as arguments, all optional.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>What the type is. Wins over <code class="docutils literal notranslate"><span class="pre">description</span></code> on the configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">authority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Authority</span> <span class="pre">|</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The body that maintains the type.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">keywords</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Words that describe the type.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repository_url</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Where the type’s code lives. The API documentation links to it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">citation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Citation</span> <span class="pre">|</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>How to cite the type’s protocol.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maintainer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>A person who maintains the type.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maintainer_email</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The maintainer’s address.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The API documentation shows <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code> and <code class="docutils literal notranslate"><span class="pre">keywords</span></code> in the description of the type’s list operation, and <code class="docutils literal notranslate"><span class="pre">repository_url</span></code> as a link. The page of a record shows <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code> and <code class="docutils literal notranslate"><span class="pre">keywords</span></code> too. <code class="docutils literal notranslate"><span class="pre">maintainer</span></code> and <code class="docutils literal notranslate"><span class="pre">maintainer_email</span></code> are not shown anywhere.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Authority</span></code> and <code class="docutils literal notranslate"><span class="pre">Citation</span></code> take keyword arguments only.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Authority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or a lazy translation</p></td>
+<td><p>none, required</p></td>
+<td><p>The authority’s full name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Authority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">short_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>An abbreviation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Authority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">website</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The authority’s website.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Citation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The full citation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Citation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doi</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The DOI. A record’s page shows a DOI without <code class="docutils literal notranslate"><span class="pre">https://</span></code> as <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> followed by the DOI.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="base-configurations">
+<h2>Base configurations<a class="headerlink" aria-label="Link to this heading: Base configurations" href="#base-configurations" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SampleConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementConfig</span></code> are subclasses of <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> that add nothing. They say at the call site which kind of type is registered, and they set no fields.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code> do set fields. A type extends the one for its kind, and the page of each model describes its values.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Module</p></th>
+<th class="head"><p>Described on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.config</span></code></p></td>
+<td><p><a class="reference internal" href="sample.html#base-configuration"><span class="std std-ref">Sample model</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.config</span></code></p></td>
+<td><p><a class="reference internal" href="measurement.html#base-configuration"><span class="std std-ref">Measurement model</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="refused-configurations">
+<h2>Refused configurations<a class="headerlink" aria-label="Link to this heading: Refused configurations" href="#refused-configurations" title="Link to this heading">¶</a></h2>
+<p>The registry checks a configuration when it is built and when it is registered, and a refusal stops the portal at start-up. The exceptions are in <code class="docutils literal notranslate"><span class="pre">fairdm.registry.exceptions</span></code>, except <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>, which is Django’s. <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>, <code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code> and <code class="docutils literal notranslate"><span class="pre">DuplicateRegistrationError</span></code> all subclass <code class="docutils literal notranslate"><span class="pre">RegistryError</span></code>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What is refused</p></th>
+<th class="head"><p>Exception</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-odd"><td><p>A keyword argument that is not an option.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TypeError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-even"><td><p>A component with both a field list and a class.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-odd"><td><p>A name in a field list, or a segment of a path, that does not resolve.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> path that ends in a field that is not a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-odd"><td><p>A class that does not subclass the base its component requires.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-even"><td><p>An <code class="docutils literal notranslate"><span class="pre">admin_class</span></code> that is not <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code> for the type’s kind.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></p></td>
+<td><p>Built</p></td>
+</tr>
+<tr class="row-odd"><td><p>An abstract model, <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> itself, or a model that extends neither.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></p></td>
+<td><p>Registered</p></td>
+</tr>
+<tr class="row-even"><td><p>A model that is already registered.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DuplicateRegistrationError</span></code></p></td>
+<td><p>Registered</p></td>
+</tr>
+<tr class="row-odd"><td><p>A class passed to <code class="docutils literal notranslate"><span class="pre">register</span></code> with no <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>Registered</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code> names the model, the option that held the name, the name, and either a close match or the reason the path stopped:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Invalid field 'rock_typ' in RockSample.fields: no such field on RockSample. Did you mean: rock_type?
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Invalid field 'rock_type__x' in RockSample.fields: 'rock_type' is not a relation, so the rest of the path cannot resolve
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">DuplicateRegistrationError</span></code> names the module and function of the first registration:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RockSample already registered at rocks.config. Each model can only be registered once. Attempted duplicate registration from another.module.
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="measurement.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Measurement</span></span>
+              </a>
+              <a href="form-and-filter-mixins.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Form and filter mixins</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#options">Options</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fields"><code class="docutils literal notranslate"><span class="pre">fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#component-field-lists">Component field lists</a></li>
+<li><a class="daisy-toc-link reference internal" href="#component-classes">Component classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#components">Components</a></li>
+<li><a class="daisy-toc-link reference internal" href="#how-a-field-list-is-resolved">How a field list is resolved</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#modelmetadata">ModelMetadata</a></li>
+<li><a class="daisy-toc-link reference internal" href="#base-configurations">Base configurations</a></li>
+<li><a class="daisy-toc-link reference internal" href="#refused-configurations">Refused configurations</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

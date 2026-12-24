@@ -4,7 +4,7 @@ A queryset method gives a query you repeat a name, such as "the laser diffractio
 
 ## Before you start
 
-You need a measurement type. This guide uses `GrainSizeMeasurement` from [How to add a measurement type](../../../portal-developers/how-to/your-data-model/add-a-measurement-type.md).
+You need a measurement type. This guide uses `GrainSizeMeasurement` from [Measurement types](../../../portal-developers/guides/measurement-types.md).
 
 ## Steps
 
@@ -23,7 +23,7 @@ You need a measurement type. This guide uses `GrainSizeMeasurement` from [How to
            return self.exclude(uncertainty__isnull=True)
    ```
 
-   Subclassing `MeasurementQuerySet`, not `QuerySet`, keeps `with_related()`, `with_metadata()`, the location lookups and the visibility methods. They are listed on [Measurement model](../../reference/data-model/measurement.md#queryset).
+   Subclassing `MeasurementQuerySet`, not `QuerySet`, keeps `with_related()`, `with_metadata()`, the location lookups and the visibility methods. They are listed on [Measurement model](../../../portal-developers/reference/measurement.md#queryset).
 
 2. Attach the queryset to the model as its manager. Define the queryset above the model.
 

@@ -1,6 +1,6 @@
 # Dashboard page
 
-The address `/` shows two pages. A signed-in user gets the dashboard (`fairdm/dashboard.html`), which this page describes: its places, the template blocks that hold them and the view that feeds them. Everyone else gets the landing page, described in [Home page](home-page.md). What a signed-in person sees on the screen is described in [the home screen](../../../users/home.md).
+The address `/` shows two pages. A signed-in user gets the dashboard (`fairdm/dashboard.html`), which this page describes: its places, the template blocks that hold them and the view that feeds them. Everyone else gets the landing page, described in [Home page](../../../portal-developers/reference/home-page.md). What a signed-in person sees on the screen is described in [the home screen](../../../users/home.md).
 
 The dashboard is drawn by `fairdm.views.generic.FairDMHomeView`, the same view as the landing page, routed at `/` in `fairdm.conf.urls`. The page's heading greets the person and links to their public profile.
 
@@ -95,4 +95,4 @@ Write each attribute with a leading colon, as in `<c-dashboard.tools :tools="das
 ## Tasks
 
 - [How to add a panel to the dashboard](../../how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [How to add a section to the home page](../../../portal-developers/how-to/look-and-content/add-a-section-to-the-home-page.md)
+- [A section of your own](../../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)

@@ -41,7 +41,7 @@ A sample type is a short Python class that lists what your community records abo
            verbose_name_plural = "Rock Samples"
    ```
 
-   `RockSample` builds on FairDM's `Sample`, so every rock sample already has a name, a dataset, a location and the other fields of the [sample model](../../framework/reference/data-model/sample.md). The three lines under it add the fields your community records, each one a [model field](../../framework/reference/data-model/model-fields.md).
+   `RockSample` builds on FairDM's `Sample`, so every rock sample already has a name, a dataset, a location and the other fields of the [sample model](../reference/sample.md). The three lines under it add the fields your community records, each one a [model field](../reference/model-fields.md).
 
 2. Describe the new table in a migration, a file the portal uses to change its database.
 
@@ -81,7 +81,7 @@ A sample type is a short Python class that lists what your community records abo
        ]
    ```
 
-   FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. Every option is described in [Model configuration](../../framework/reference/registering-types/model-configuration.md).
+   FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. Every option is described in [Model configuration](../reference/model-configuration.md).
 
 2. Restart the portal, so that it reads the new file.
 

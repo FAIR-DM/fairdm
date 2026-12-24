@@ -127,4 +127,4 @@ A panel can read anything the template's context holds. To give it data of your 
 
 ## The result
 
-Your panel appears in the place you filled. A block filled without `{{ block.super }}` replaces FairDM's panel instead of adding to it, and a block with nothing in it leaves no gap or wrapper behind. The keys of `dash` and the methods that fill them are listed in [Dashboard page](../../reference/site-pages-and-appearance/dashboard-page.md#fairdmhomeview). To add a section to the page a visitor sees instead, see [How to add a section to the home page](../../../portal-developers/how-to/look-and-content/add-a-section-to-the-home-page.md).
+Your panel appears in the place you filled. A block filled without `{{ block.super }}` replaces FairDM's panel instead of adding to it, and a block with nothing in it leaves no gap or wrapper behind. The keys of `dash` and the methods that fill them are listed in [Dashboard page](../../reference/site-pages-and-appearance/dashboard-page.md#fairdmhomeview). To add a section to the page a visitor sees instead, see [A section of your own](../../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own).

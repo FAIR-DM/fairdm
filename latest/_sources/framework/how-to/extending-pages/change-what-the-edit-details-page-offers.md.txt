@@ -4,7 +4,7 @@ The edit details page of a sample or measurement edits the record with the form 
 
 ## Before you start
 
-You need a registered sample or measurement type. The page is described in [Record editing pages](../../reference/record-pages/record-editing-pages.md#edit-details), and the options in [Model configuration](../../reference/registering-types/model-configuration.md). A project and a dataset are edited with `ProjectForm` and `DatasetForm`, which a configuration does not change.
+You need a registered sample or measurement type. The page is described in [Record editing pages](../../reference/record-pages/record-editing-pages.md#edit-details), and the options in [Model configuration](../../../portal-developers/reference/model-configuration.md). A project and a dataset are edited with `ProjectForm` and `DatasetForm`, which a configuration does not change.
 
 ## Steps
 

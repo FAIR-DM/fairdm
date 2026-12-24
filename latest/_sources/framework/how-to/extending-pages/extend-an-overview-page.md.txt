@@ -4,7 +4,7 @@ A project, dataset, sample, measurement, person and organization each open on an
 
 ## Before you start
 
-You need a templates directory in one of your portal's apps. The blocks of each page are listed in [Overview page blocks](../../reference/record-pages/overview-page-blocks.md), and the context they read in [Overview plugins](../../reference/plugins-and-addons/overview-plugins.md). For a sample or measurement type with its own fields, use [How to give a sample or measurement type its own overview page](../../../portal-developers/how-to/your-data-model/give-a-sample-or-measurement-type-its-own-overview-page.md) instead.
+You need a templates directory in one of your portal's apps. The blocks of each page are listed in [Overview page blocks](../../reference/record-pages/overview-page-blocks.md), and the context they read in [Overview plugins](../../reference/plugins-and-addons/overview-plugins.md). For a sample or measurement type with its own fields, use [A page of its own](../../../portal-developers/guides/sample-types.md#a-page-of-its-own) instead.
 
 ## Steps
 

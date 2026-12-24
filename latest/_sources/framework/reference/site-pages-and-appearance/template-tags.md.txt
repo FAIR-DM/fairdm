@@ -146,7 +146,7 @@ To draw a contributor's picture, use the [`c-contributor.avatar`](components.md)
 - **Arguments**: an image field's file, and the name of a thumbnail size in `THUMBNAIL_ALIASES`.
 - **Returns**: the address of the thumbnail, or an empty string when there is no image or the image cannot be read.
 - **Logs**: a warning naming the file when its thumbnail cannot be made, so a portal learns that a media file is missing or broken.
-- **Raises**: the underlying error instead, when [`THUMBNAIL_DEBUG`](../settings-and-deployment/settings.md#thumbnail_debug) is on, as it is in development.
+- **Raises**: the underlying error instead, when [`THUMBNAIL_DEBUG`](../../../portal-developers/reference/settings.md#thumbnail_debug) is on, as it is in development.
 
 It replaces easy-thumbnails' filter of the same name, which leaves a missing image out without a word. Load `fairdm` after `thumbnail` in a template that loads both, or load only `fairdm`.
 
@@ -161,7 +161,7 @@ The `fairdm` library holds a copy of [`plugin_url`](#plugin_url) from `plugin_ta
 ```
 
 - **Value**: markdown text.
-- **Returns**: the HTML, sanitised and marked safe, so the template does not escape it again. The extensions applied are those in [`FAIRDM_MARKDOWN_EXTENSIONS`](../settings-and-deployment/settings.md#fairdm_markdown_extensions). The editor's live preview uses the same function, so what a person previews is what the page shows.
+- **Returns**: the HTML, sanitised and marked safe, so the template does not escape it again. The extensions applied are those in [`FAIRDM_MARKDOWN_EXTENSIONS`](../../../portal-developers/reference/settings.md#fairdm_markdown_extensions). The editor's live preview uses the same function, so what a person previews is what the page shows.
 
 [How to render markdown in a template](../../how-to/extending-pages/render-markdown-in-a-template.md) uses it, and [How markdown is sanitised](../../explanation/how-markdown-is-sanitised.md) explains what is removed.
 

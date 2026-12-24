@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Developing and testing" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="portal-developers/guides/developing-and-testing.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A portal is developed on FairDM’s development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each..." />
+<meta name="description" content="A portal is developed on FairDM’s development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each..." />
+
+    <title>Developing and testing &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Create a portal from the portal template" href="../how-to/create-a-portal-from-the-portal-template.html" />
+    <link rel="prev" title="Deployment" href="deployment.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="portal-developers/guides/developing-and-testing">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="sample-types.html">Sample types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement-types.html">Measurement types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fields.html">Fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="registering-a-type.html">Registering a type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="forms-tables-filters-and-the-admin.html">Forms, tables, filters and the admin</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="the-api.html">The API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="home-page-and-look.html">The home page and the portal’s look</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deployment.html">Deployment</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Developing and testing</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/move-a-portals-files-and-backups-to-s3.html">Move a portal’s files and backups to S3</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/count-api-callers-behind-a-proxy.html">Count API callers behind a proxy</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/run-a-background-worker-in-a-container.html">Run a background worker in a container</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-start-step-to-a-container.html">Add a start step to a container</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/model-fields.html">Model fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/sample.html">Sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/measurement.html">Measurement</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/model-configuration.html">Model configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/form-and-filter-mixins.html">Form and filter mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/entrance-pages.html">Entrance pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/configuration.html">Configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/container-images.html">Container images</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/factories.html">Test factories</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/development-accounts.html">Development accounts</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Portal developers</a></li>
+    <li aria-current="page"><span class="truncate">Developing and testing</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/portal-developers/guides/developing-and-testing.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#running-the-portal">Running the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#signing-in-as-each-role">Signing in as each role</a></li>
+<li><a class="daisy-toc-link reference internal" href="#records-to-look-at">Records to look at</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-factory-for-each-type">A factory for each type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#tests">Tests</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#metadata-when-asked">Metadata when asked</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="developing-and-testing">
+<h1>Developing and testing<a class="headerlink" aria-label="Link to this heading: Developing and testing" href="#developing-and-testing" title="Link to this heading">¶</a></h1>
+<p>A portal is developed on FairDM’s development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each of its roles.</p>
+<p>This guide builds on the <a class="reference internal" href="deployment.html"><span class="std std-doc">deployment guide</span></a>, whose base images it runs on. The sediment portal was generated from the <a class="reference internal" href="../how-to/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a>, which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app working.</p>
+<section id="running-the-portal">
+<h2>Running the portal<a class="headerlink" aria-label="Link to this heading: Running the portal" href="#running-the-portal" title="Link to this heading">¶</a></h2>
+<p>The development image runs the portal from your checkout, with no Dockerfile of your own. The template’s <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> starts it with PostGIS, Valkey, a Redis server, a worker and Celery beat:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">compose.yaml</span><a class="headerlink" aria-label="Link to this code: compose.yaml" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">django</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;django</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/fair-dm/fairdm:1.1.0-dev</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">postgres</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">      </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_started</span>
+<span class="w">    </span><span class="nt">env_file</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+<span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">portal</span>
+<span class="w">      </span><span class="nt">REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis://redis:6379/0</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./:/app</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">venv:/opt/venv</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backups:/var/lib/fairdm/backups</span>
+<span class="w">    </span><span class="c1"># The development settings show Django's debug pages, so the port is open on this machine only.</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8000:8000"</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sh -c "uv sync --locked &amp;&amp; python manage.py migrate &amp;&amp; python manage.py runserver 0.0.0.0:8000"</span>
+<span class="w">    </span><span class="c1"># The worker and beat wait for this, so the three never install into the venv volume at once.</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"python"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-c"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"import</span><span class="nv"> </span><span class="s">urllib.request;</span><span class="nv"> </span><span class="s">urllib.request.urlopen('http://localhost:8000/')"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
+<span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">240</span>
+</pre></div>
+</div>
+</div>
+<p>The image version and the PostGIS tag are the ones the portal’s FairDM names, as the deployment guide’s <a class="reference internal" href="deployment.html#which-version-to-use"><span class="std std-ref">version table</span></a> describes, and <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> moves them. Start the stack, which needs Docker with Compose 2.24 or later:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up
+</pre></div>
+</div>
+<p>The first start installs the locked dependencies into the <code class="docutils literal notranslate"><span class="pre">venv</span></code> volume. The portal then answers on <a class="reference external" href="http://localhost:8000">http://localhost:8000</a>, and an edit to a Python file reloads the server. The worker and beat wait for <code class="docutils literal notranslate"><span class="pre">django</span></code> to be healthy, so they never install into the volume at once. Uploaded files are written to <code class="docutils literal notranslate"><span class="pre">media/</span></code> in the checkout and backups to the <code class="docutils literal notranslate"><span class="pre">backups</span></code> volume. On Linux, if your user id isn’t 1000, add <code class="docutils literal notranslate"><span class="pre">user:</span> <span class="pre">&quot;&lt;your</span> <span class="pre">id&gt;:&lt;your</span> <span class="pre">group</span> <span class="pre">id&gt;&quot;</span></code> to the <code class="docutils literal notranslate"><span class="pre">django</span></code> service, so the container can write to your checkout.</p>
+<p>The stack reads <code class="docutils literal notranslate"><span class="pre">.env</span></code> beside it when there is one. The template writes it with a secret key generated for your machine, and Git leaves it out, so any other setting you put there reaches the containers and never the repository. The development image sets <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code>, so the portal runs on FairDM’s development settings. Email is printed to the console, and errors show Django’s debug pages.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Debug pages are for your machine only</p>
+<p>The debug pages show settings and source code to anyone who can reach them. The compose file publishes the port on <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> alone, so only your own machine can open the portal.</p>
+</div>
+</section>
+<section id="signing-in-as-each-role">
+<h2>Signing in as each role<a class="headerlink" aria-label="Link to this heading: Signing in as each role" href="#signing-in-as-each-role" title="Link to this heading">¶</a></h2>
+<p>A portal role changes what a person sees, and you only notice once you sign in as that role. <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code> makes an account for each of the four roles and one that holds none:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>create_dev_accounts
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">django</span></code> service migrates the database as it starts, which installs the roles. Each account’s password is <code class="docutils literal notranslate"><span class="pre">password</span></code>, and its email address is already confirmed:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Email</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">portal.administrator&#64;example.com</span></code></p></td>
+<td><p>Portal Administrator</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.curator&#64;example.com</span></code></p></td>
+<td><p>Data Curator</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">community.manager&#64;example.com</span></code></p></td>
+<td><p>Community Manager</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">portal.developer&#64;example.com</span></code></p></td>
+<td><p>Developer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regular.user&#64;example.com</span></code></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks the roles exist for. <a class="reference internal" href="../../administrators/reference/portal-roles.html"><span class="std std-doc">Portal roles</span></a> lists what each role may do.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The accounts refuse to leave development</p>
+<p>The password is published here, so the command runs only when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. A portal anywhere else that holds one of the addresses refuses to start with <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code>, which catches a development database copied to a server.</p>
+</div>
+</section>
+<section id="records-to-look-at">
+<h2>Records to look at<a class="headerlink" aria-label="Link to this heading: Records to look at" href="#records-to-look-at" title="Link to this heading">¶</a></h2>
+<p>A portal with no records shows empty pages. <code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code> fills it with projects, datasets, samples and measurements, and it uses the portal’s own factories for the samples and measurements, listed in its settings:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FAIRDM_FACTORIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sediments.SedimentSample"</span><span class="p">:</span> <span class="s2">"sediments.factories.SedimentSampleFactory"</span><span class="p">,</span>
+    <span class="s2">"sediments.GrainSizeMeasurement"</span><span class="p">:</span> <span class="s2">"sediments.factories.GrainSizeMeasurementFactory"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Each entry maps a model’s label to the dotted path of its factory, and the command picks one at random for each sample or measurement it makes. With no factories listed, it makes no samples or measurements at all, because the base models can’t be saved.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>generate_fake_data<span class="w"> </span>--projects<span class="w"> </span><span class="m">3</span><span class="w"> </span>--max-samples<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<p>Like the accounts, the command runs only in development. The projects and datasets it makes are private. The <a class="reference internal" href="../reference/management-commands.html#generate-fake-data"><span class="std std-ref">management commands reference</span></a> lists every option. The FairDM repository’s own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under <a class="reference internal" href="../reference/development-accounts.html"><span class="std std-doc">development accounts</span></a>, and <code class="docutils literal notranslate"><span class="pre">demo/seed/</span></code> is a pattern for seeds of your own.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>–clear deletes every record</p>
+<p><code class="docutils literal notranslate"><span class="pre">generate_fake_data</span> <span class="pre">--clear</span></code> deletes every measurement, sample, dataset, project, person and organization in the database first, real ones and your own account included. Never run it on a copy of a portal that holds real data.</p>
+</div>
+</section>
+<section id="a-factory-for-each-type">
+<h2>A factory for each type<a class="headerlink" aria-label="Link to this heading: A factory for each type" href="#a-factory-for-each-type" title="Link to this heading">¶</a></h2>
+<p>A factory builds a valid record in one call, for tests and development data alike. FairDM’s <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> are abstract, because <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> can’t be saved, so each type gets a factory of its own:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleFactory</span><span class="p">(</span><span class="n">SampleFactory</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+
+    <span class="n">core_number</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Sequence</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"C-</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Faker</span><span class="p">(</span><span class="s2">"pyfloat"</span><span class="p">,</span> <span class="n">min_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_value</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">right_digits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">collected_on</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Faker</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Params</span><span class="p">:</span>
+        <span class="n">undated</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Trait</span><span class="p">(</span><span class="n">collected_on</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The factories are <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories, imported from <code class="docutils literal notranslate"><span class="pre">fairdm.factories</span></code>. <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> already fills in <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and a new private <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, so a type’s factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in <code class="docutils literal notranslate"><span class="pre">Params</span></code>, such as <code class="docutils literal notranslate"><span class="pre">undated</span></code>, switches a scenario on with a keyword, as in <code class="docutils literal notranslate"><span class="pre">SedimentSampleFactory(undated=True)</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> gives <code class="docutils literal notranslate"><span class="pre">sample</span></code> no default, so a measurement type declares one, in the measurement’s own dataset:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFactory</span><span class="p">(</span><span class="n">MeasurementFactory</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">SubFactory</span><span class="p">(</span>
+        <span class="n">SedimentSampleFactory</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">factory</span><span class="o">.</span><span class="n">SelfAttribute</span><span class="p">(</span><span class="s2">"..dataset"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="s2">"laser diffraction"</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">LazyFunction</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"48.25"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SelfAttribute(&quot;..dataset&quot;)</span></code> reads <code class="docutils literal notranslate"><span class="pre">dataset</span></code> from the measurement being built. A test that passes its own <code class="docutils literal notranslate"><span class="pre">dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">sample</span></code> replaces the default. Keep the factories in the app, outside <code class="docutils literal notranslate"><span class="pre">tests/</span></code>, so <code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code> can import them.</p>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" aria-label="Link to this heading: Tests" href="#tests" title="Link to this heading">¶</a></h2>
+<p>FairDM ships factories for every core record, so a test builds only the records it needs, and a change to a FairDM model reaches the tests through the factory. The sediment app’s tests check that a measurement is made on a sample of its own dataset, and that the API lists only the samples of a published dataset:</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">tests/test_sediments.py</span><a class="headerlink" aria-label="Link to this code: tests/test_sediments.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_a_measurement_is_made_on_a_sample_of_its_own_dataset</span><span class="p">():</span>
+    <span class="n">measurement</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFactory</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">measurement</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">dataset</span> <span class="o">==</span> <span class="n">measurement</span><span class="o">.</span><span class="n">dataset</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_an_undated_sample_has_no_collection_date</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">undated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">collected_on</span> <span class="ow">is</span> <span class="kc">None</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_the_api_lists_the_samples_of_a_published_dataset</span><span class="p">(</span><span class="n">client</span><span class="p">):</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span><span class="n">visibility</span><span class="o">=</span><span class="n">Visibility</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">)</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">DatasetFactory</span><span class="p">(</span>
+        <span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="n">Visibility</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">,</span> <span class="n">published</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">)</span>
+    <span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">core_number</span><span class="o">=</span><span class="s2">"C-15"</span><span class="p">)</span>  <span class="c1"># in a private dataset</span>
+
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/v1/samples/sediment-samples/"</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"results"</span><span class="p">]]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"C-14"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>The tests run with <a class="reference external" href="https://pytest-django.readthedocs.io/">pytest-django</a>, as <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">pytest</span></code>. Every sample refers to terms in FairDM’s vocabularies, such as its status, so the test database needs the vocabularies before the first sample is saved. A <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code> loads them once for the whole run:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">tests/conftest.py</span><a class="headerlink" aria-label="Link to this code: tests/conftest.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">django_db_setup</span><span class="p">(</span><span class="n">django_db_setup</span><span class="p">,</span> <span class="n">django_db_blocker</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load the vocabularies every sample refers to into the test database."""</span>
+    <span class="k">with</span> <span class="n">django_db_blocker</span><span class="o">.</span><span class="n">unblock</span><span class="p">():</span>
+        <span class="n">call_command</span><span class="p">(</span><span class="s2">"sync_vocabularies"</span><span class="p">,</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Without it, the first sample a test saves fails with a foreign key error that names the missing term. <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> reads the copies the settings declare, so the tests never fetch a vocabulary over the network.</p>
+<p>The factories for FairDM’s own records, <code class="docutils literal notranslate"><span class="pre">ProjectFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">DatasetFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">PersonFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">OrganizationFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">ContributionFactory</span></code>, take any field of their model as a keyword. <code class="docutils literal notranslate"><span class="pre">create_batch(3,</span> <span class="pre">...)</span></code> makes several at once. A person who signs in needs <code class="docutils literal notranslate"><span class="pre">is_active=True</span></code> and <code class="docutils literal notranslate"><span class="pre">is_claimed=True</span></code>, and <code class="docutils literal notranslate"><span class="pre">ContributionFactory(content_object=dataset,</span> <span class="pre">contributor=person,</span> <span class="pre">level=...)</span></code> gives them a level on a record.</p>
+<section id="metadata-when-asked">
+<h3>Metadata when asked<a class="headerlink" aria-label="Link to this heading: Metadata when asked" href="#metadata-when-asked" title="Link to this heading">¶</a></h3>
+<p>A factory makes the record and its parents and stops. It creates descriptions and dates only when the test asks, with <code class="docutils literal notranslate"><span class="pre">descriptions=2</span></code> or <code class="docutils literal notranslate"><span class="pre">dates=1</span></code>, and <code class="docutils literal notranslate"><span class="pre">descriptions__types</span></code> chooses their types by their addresses:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABSTRACT</span><span class="p">,</span> <span class="n">DESCRIPTION_TYPES</span>
+
+<span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span>
+    <span class="n">descriptions</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">descriptions__types</span><span class="o">=</span><span class="p">[</span><span class="n">ABSTRACT</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DESCRIPTION_TYPES</span><span class="si">}</span><span class="s2">/objectives"</span><span class="p">],</span>
+    <span class="n">dates</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn’t in the record’s vocabulary raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with <code class="docutils literal notranslate"><span class="pre">with_image=True</span></code>. The <a class="reference internal" href="../reference/factories.html"><span class="std std-doc">factories reference</span></a> lists every factory and argument.</p>
+<div class="note admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Factories are for tests</p>
+<p>A factory fills fields with invented values. Call one from tests and development commands, never from a view or any other code the portal runs for its users.</p>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="deployment.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Deployment</span></span>
+              </a>
+              <a href="../how-to/create-a-portal-from-the-portal-template.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Create a portal from the portal template</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#running-the-portal">Running the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#signing-in-as-each-role">Signing in as each role</a></li>
+<li><a class="daisy-toc-link reference internal" href="#records-to-look-at">Records to look at</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-factory-for-each-type">A factory for each type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#tests">Tests</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#metadata-when-asked">Metadata when asked</a></li>
+</ul>
+</li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

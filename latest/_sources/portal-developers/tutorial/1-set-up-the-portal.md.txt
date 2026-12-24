@@ -1,6 +1,6 @@
 # Set up the portal
 
-A FairDM portal starts as a folder with four short files, and Docker runs it with everything it needs. At the end of this page your portal's home page opens in your browser. This tutorial writes each file by hand so you see what it does. To start a portal you mean to run, generate it from the portal template instead, as [How to create a portal from the portal template](../how-to/settings-and-deployment/create-a-portal-from-the-portal-template.md) shows.
+A FairDM portal starts as a folder with four short files, and Docker runs it with everything it needs. At the end of this page your portal's home page opens in your browser. This tutorial writes each file by hand so you see what it does. To start a portal you mean to run, generate it from the portal template instead, as [Create a portal from the portal template](../how-to/create-a-portal-from-the-portal-template.md) shows.
 
 `yourportal` is a placeholder for your portal's name. Keep it for this tutorial, so that every command works as written. Run every command from the `yourportal` folder you create in the first step.
 
@@ -53,7 +53,7 @@ A FairDM portal starts as a folder with four short files, and Docker runs it wit
      venv:
    ```
 
-   The `postgres` service runs the portal's database, and the `django` service runs the portal on FairDM's [development image](../../framework/reference/settings-and-deployment/container-images.md). `DJANGO_SITE_NAME` is the [name your portal shows](../../framework/reference/settings-and-deployment/settings.md#django_site_name).
+   The `postgres` service runs the portal's database, and the `django` service runs the portal on FairDM's [development image](../reference/container-images.md). `DJANGO_SITE_NAME` is the [name your portal shows](../reference/settings.md#django_site_name).
 
 ## Install FairDM
 
@@ -85,7 +85,7 @@ A FairDM portal starts as a folder with four short files, and Docker runs it wit
 
    The folder now holds `manage.py` and a `config` folder.
 
-2. Open `config/settings.py` and replace everything in it with these lines. One call to `fairdm.setup()` gives the portal [its whole configuration](../../framework/explanation/portal-settings.md).
+2. Open `config/settings.py` and replace everything in it with these lines. One call to `fairdm.setup()` gives the portal [its whole configuration](../guides/settings.md).
 
    ```python
    """Settings for yourportal."""

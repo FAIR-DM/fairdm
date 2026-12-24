@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Deployment" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="portal-developers/guides/deployment.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal’s configuration arr..." />
+<meta name="description" content="A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal’s configuration arr..." />
+
+    <title>Deployment &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Developing and testing" href="developing-and-testing.html" />
+    <link rel="prev" title="Settings" href="settings.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="portal-developers/guides/deployment">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="sample-types.html">Sample types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurement-types.html">Measurement types</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fields.html">Fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="registering-a-type.html">Registering a type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="forms-tables-filters-and-the-admin.html">Forms, tables, filters and the admin</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="the-api.html">The API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="home-page-and-look.html">The home page and the portal’s look</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Deployment</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="developing-and-testing.html">Developing and testing</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/move-a-portals-files-and-backups-to-s3.html">Move a portal’s files and backups to S3</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/count-api-callers-behind-a-proxy.html">Count API callers behind a proxy</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/run-a-background-worker-in-a-container.html">Run a background worker in a container</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-start-step-to-a-container.html">Add a start step to a container</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/model-fields.html">Model fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/sample.html">Sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/measurement.html">Measurement</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/model-configuration.html">Model configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/form-and-filter-mixins.html">Form and filter mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/home-page.html">Home page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/entrance-pages.html">Entrance pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/configuration.html">Configuration</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/settings.html">Settings</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/management-commands.html">Management commands</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/container-images.html">Container images</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/factories.html">Test factories</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/development-accounts.html">Development accounts</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Portal developers</a></li>
+    <li aria-current="page"><span class="truncate">Deployment</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/portal-developers/guides/deployment.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-production-stack">The production stack</a></li>
+<li><a class="daisy-toc-link reference internal" href="#putting-it-on-a-server">Putting it on a server</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#when-each-step-runs">When each step runs</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#files-and-backups">Files and backups</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-worker-and-the-scheduler">The worker and the scheduler</a></li>
+<li><a class="daisy-toc-link reference internal" href="#new-versions">New versions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-image">The image</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-base-images">The base images</a></li>
+<li><a class="daisy-toc-link reference internal" href="#which-version-to-use">Which version to use</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#another-traefik">Another Traefik</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="deployment">
+<h1>Deployment<a class="headerlink" aria-label="Link to this heading: Deployment" href="#deployment" title="Link to this heading">¶</a></h1>
+<p>A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal’s configuration arrives from an environment file on that server.</p>
+<p>This guide builds on <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a>, which explains the production checks a live portal must pass. A real portal starts from the <a class="reference internal" href="../how-to/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a>, which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package <code class="docutils literal notranslate"><span class="pre">sediments</span></code> and the domain <code class="docutils literal notranslate"><span class="pre">cores.example.org</span></code>. This guide puts it on a server, explains the images it runs on, and deploys new versions.</p>
+<section id="the-production-stack">
+<h2>The production stack<a class="headerlink" aria-label="Link to this heading: The production stack" href="#the-production-stack" title="Link to this heading">¶</a></h2>
+<p>The stack is <code class="docutils literal notranslate"><span class="pre">compose.production.yaml</span></code>, at the root of every portal the template generates. Its first two services are the proxy and the portal:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">compose.production.yaml</span><a class="headerlink" aria-label="Link to this code: compose.production.yaml" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">traefik</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik:v3.8</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--providers.docker=true</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--providers.docker.exposedbydefault=false</span>
+<span class="w">      </span><span class="c1"># Only this stack's containers, whatever else runs on the server.</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--providers.docker.constraints=Label(`com.docker.compose.project`,`${COMPOSE_PROJECT_NAME}`)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--entrypoints.web.address=:80</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--entrypoints.web.http.redirections.entrypoint.to=websecure</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--entrypoints.web.http.redirections.entrypoint.scheme=https</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--entrypoints.websecure.address=:443</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--certificatesresolvers.letsencrypt.acme.tlschallenge=true</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:-}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"80:80"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"443:443"</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock:/var/run/docker.sock:ro</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">letsencrypt:/letsencrypt</span>
+<span class="w">    </span><span class="c1"># The portal reaches the bundled SeaweedFS at its public address, S3_DOMAIN. Inside the stack</span>
+<span class="w">    </span><span class="c1"># that name is Traefik's, so the request never leaves the server.</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">default</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">aliases</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${S3_DOMAIN:-files.invalid}</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+
+<span class="w">  </span><span class="nt">django</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;portal</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${PORTAL_IMAGE:?set PORTAL_IMAGE in .env}:${PORTAL_IMAGE_TAG:-main}</span>
+<span class="w">    </span><span class="nt">env_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.env</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
+<span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_USER:-postgres}</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${POSTGRES_DB:-portal}</span>
+<span class="w">      </span><span class="nt">REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis://redis:6379/0</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">postgres</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">      </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_started</span>
+<span class="w">    </span><span class="c1"># Traefik routes only to a healthy container. The first start migrates the database before the</span>
+<span class="w">    </span><span class="c1"># server answers, which the start period allows for.</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CMD</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-c</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"import</span><span class="nv"> </span><span class="s">os,</span><span class="nv"> </span><span class="s">urllib.request</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">r;</span><span class="nv"> </span><span class="s">r.urlopen(r.Request('http://localhost:'</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">os.environ.get('PORT',</span><span class="nv"> </span><span class="s">'8000')</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">'/',</span><span class="nv"> </span><span class="s">headers={'Host':</span><span class="nv"> </span><span class="s">os.environ['DJANGO_SITE_DOMAIN'],</span><span class="nv"> </span><span class="s">'X-Forwarded-Proto':</span><span class="nv"> </span><span class="s">'https'}),</span><span class="nv"> </span><span class="s">timeout=10)"</span>
+<span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15s</span>
+<span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">      </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300s</span>
+<span class="w">    </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.enable=true</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.portal.rule=Host(`${DJANGO_SITE_DOMAIN:?set DJANGO_SITE_DOMAIN in .env}`)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.portal.entrypoints=websecure</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.portal.tls.certresolver=letsencrypt</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.services.portal.loadbalancer.server.port=8000</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</pre></div>
+</div>
+</div>
+<p>Traefik finds the <code class="docutils literal notranslate"><span class="pre">django</span></code> service through its labels, gets its certificate from Let’s Encrypt and sends plain HTTP to HTTPS. It routes to <code class="docutils literal notranslate"><span class="pre">django</span></code> only once its health check passes, which the first start allows five minutes for while the database is migrated. <code class="docutils literal notranslate"><span class="pre">worker</span></code> and <code class="docutils literal notranslate"><span class="pre">beat</span></code> run the same image, and <code class="docutils literal notranslate"><span class="pre">postgres</span></code> and <code class="docutils literal notranslate"><span class="pre">redis</span></code> keep their data on volumes. The server pulls the image and never builds it.</p>
+<p>The portal’s own repository builds the image. Every push to <code class="docutils literal notranslate"><span class="pre">main</span></code> publishes <code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;owner&gt;/sediments:main</span></code>, and a tag <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code> publishes <code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;owner&gt;/sediments:&lt;version&gt;</span></code>.</p>
+</section>
+<section id="putting-it-on-a-server">
+<h2>Putting it on a server<a class="headerlink" aria-label="Link to this heading: Putting it on a server" href="#putting-it-on-a-server" title="Link to this heading">¶</a></h2>
+<p>The server needs Docker with Compose 2.24 or later, ports 80 and 443 open to the internet and a DNS record for <code class="docutils literal notranslate"><span class="pre">cores.example.org</span></code>. The portal also needs an S3 bucket with its keys, a mail server and a key to encrypt backups to, which <a class="reference internal" href="../how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">backing up a portal</span></a> makes.</p>
+<ol class="arabic">
+<li><p>Make a folder for the portal on the server, copy <code class="docutils literal notranslate"><span class="pre">compose.production.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> into it from the repository, and copy <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> to <code class="docutils literal notranslate"><span class="pre">.env</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>/srv/sediment-portal<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/srv/sediment-portal
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+</pre></div>
+</div>
+</li>
+<li><p>Fill in every value in angle brackets in <code class="docutils literal notranslate"><span class="pre">.env</span></code>. The template has filled in the domain, the image and the rest from its answers:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>COMPOSE_FILE=compose.production.yaml
+PORTAL_IMAGE=ghcr.io/&lt;owner&gt;/sediments
+PORTAL_IMAGE_TAG=main
+DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_SECRET_KEY=&lt;at least 50 random characters&gt;
+NUM_PROXIES=1
+POSTGRES_PASSWORD=&lt;a long random password&gt;
+S3_BUCKET_NAME=sediments
+S3_ACCESS_KEY_ID=&lt;access key&gt;
+S3_SECRET_ACCESS_KEY=&lt;secret key&gt;
+S3_ENDPOINT_URL=&lt;the provider's S3 address, left empty for AWS&gt;
+BACKUP_PUBLIC_KEY=&lt;the public key on one line, with \n for each line break&gt;
+EMAIL_HOST=&lt;mail server&gt;
+EMAIL_HOST_USER=&lt;mail server user&gt;
+EMAIL_HOST_PASSWORD=&lt;mail server password&gt;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">openssl</span> <span class="pre">rand</span> <span class="pre">-hex</span> <span class="pre">32</span></code> gives a secret key or a password of letters and digits. <code class="docutils literal notranslate"><span class="pre">COMPOSE_FILE</span></code> names the stack, so the commands below need no <code class="docutils literal notranslate"><span class="pre">-f</span></code>. <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> because Traefik is the one proxy in front of the portal, which is how the API counts callers by an address they can’t fake, as <a class="reference internal" href="the-api.html#how-callers-are-limited"><span class="std std-ref">the API guide explains</span></a>. Set <code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code> to send errors to Sentry. The <a class="reference internal" href="../reference/settings.html#environment-variables"><span class="std std-ref">settings reference</span></a> describes every variable.</p>
+</li>
+<li><p>If the repository is private, so is its image, so sign the server in with a <a class="reference external" href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic">personal access token</a> that can read packages:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>login<span class="w"> </span>ghcr.io<span class="w"> </span>--username<span class="w"> </span>&lt;your<span class="w"> </span>GitHub<span class="w"> </span>user&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Start the stack, and wait for <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">ps</span></code> to show <code class="docutils literal notranslate"><span class="pre">django</span></code> healthy:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach
+</pre></div>
+</div>
+</li>
+<li><p>Set the portal up, once for a new database, and check it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_licenses
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> loads the controlled vocabularies and <code class="docutils literal notranslate"><span class="pre">seed_licenses</span></code> adds the licences a dataset can carry. <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> exits with <code class="docutils literal notranslate"><span class="pre">0</span></code> when every <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">configuration check</span></a> passes.</p>
+</li>
+</ol>
+<p>The portal now answers at <code class="docutils literal notranslate"><span class="pre">https://cores.example.org</span></code>, and plain HTTP is redirected there. A <code class="docutils literal notranslate"><span class="pre">django</span></code> container that refuses to start names what is missing in its log, such as a production check it fails.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A <code class="docutils literal notranslate"><span class="pre">$</span></code> in a value needs doubling</p>
+<p>Compose reads <code class="docutils literal notranslate"><span class="pre">$</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code> as the start of a variable. Write <code class="docutils literal notranslate"><span class="pre">$$</span></code> for each <code class="docutils literal notranslate"><span class="pre">$</span></code> in a password or key, or choose values without one.</p>
+</div>
+<section id="when-each-step-runs">
+<h3>When each step runs<a class="headerlink" aria-label="Link to this heading: When each step runs" href="#when-each-step-runs" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">migrate</span></code> and <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code></p></td>
+<td><p>On every start of the <code class="docutils literal notranslate"><span class="pre">django</span></code> container, by itself</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code></p></td>
+<td><p>On a new database, and after each update of FairDM, which may bring new vocabulary releases. Safe to repeat</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_licenses</span></code></p></td>
+<td><p>On a new database, and after each update of FairDM. A licence you edited is left as it is</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">createsuperuser</span></code></p></td>
+<td><p>Once, for the first administrator</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A step that should run on every start becomes a <a class="reference internal" href="../how-to/add-a-start-step-to-a-container.html"><span class="std std-doc">start step</span></a> instead.</p>
+</section>
+</section>
+<section id="files-and-backups">
+<h2>Files and backups<a class="headerlink" aria-label="Link to this heading: Files and backups" href="#files-and-backups" title="Link to this heading">¶</a></h2>
+<p>Uploaded files and backups go to the bucket, the backups under <code class="docutils literal notranslate"><span class="pre">backups/</span></code>, so a replaced container or a lost server loses neither. Each uploaded file’s address points at the bucket, and the visitor’s browser fetches it from there. A portal that kept its files on a volume <a class="reference internal" href="../how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">moves them to S3</span></a>.</p>
+<p>A group with no S3 provider runs the bundled SeaweedFS as its bucket. It needs a second DNS record for the domain its files are served at, and these values in <code class="docutils literal notranslate"><span class="pre">.env</span></code>, with a bucket name and keys you choose:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>COMPOSE_PROFILES=seaweedfs
+S3_DOMAIN=files.cores.example.org
+S3_ENDPOINT_URL=https://files.cores.example.org
+S3_ACCESS_KEY_ID=&lt;a random string&gt;
+S3_SECRET_ACCESS_KEY=&lt;a long random string&gt;
+</pre></div>
+</div>
+<p>SeaweedFS takes the keys as its own, creates the bucket on the first upload and refuses to start without both keys. Traefik serves it at <code class="docutils literal notranslate"><span class="pre">S3_DOMAIN</span></code> with a certificate of its own. Inside the stack that name is Traefik’s, so the portal reaches the bucket at the same address without its requests leaving the server.</p>
+<p>The container serves its static files itself. Collecting them fails if a stylesheet points at a file that isn’t there, or if a module calls <code class="docutils literal notranslate"><span class="pre">static()</span></code> as it is imported, because each file is stored under a name with a hash of its contents.</p>
+</section>
+<section id="the-worker-and-the-scheduler">
+<h2>The worker and the scheduler<a class="headerlink" aria-label="Link to this heading: The worker and the scheduler" href="#the-worker-and-the-scheduler" title="Link to this heading">¶</a></h2>
+<p>Backups and other scheduled work run as Celery tasks, so the stack runs a worker and Celery beat, the process that sends tasks on their schedule:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">compose.production.yaml</span><a class="headerlink" aria-label="Link to this code: compose.production.yaml" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1"># The worker and beat wait for django, which migrates the database before it is healthy.</span>
+<span class="w">  </span><span class="nt">worker</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*portal</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">worker --loglevel INFO</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">django</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">disable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+
+<span class="w">  </span><span class="c1"># Exactly one beat runs per portal: a second would send every scheduled task twice.</span>
+<span class="w">  </span><span class="nt">beat</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">&lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*portal</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">beat --loglevel INFO</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">django</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">disable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</pre></div>
+</div>
+</div>
+<p>The image’s entrypoint takes <code class="docutils literal notranslate"><span class="pre">web</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">worker</span></code> or <code class="docutils literal notranslate"><span class="pre">beat</span></code>, and passes the rest of the command to Celery. Both wait for <code class="docutils literal notranslate"><span class="pre">django</span></code>, which migrates the database before it is healthy. They find the Celery app in the portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package, which exposes FairDM’s:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">config/<strong>init</strong>.py</span><a class="headerlink" aria-label="Link to this code: config/init.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">app</span> <span class="k">as</span> <span class="n">celery_app</span>
+
+<span class="c1"># Imported at start-up, so the worker finds the Celery app in `config`.</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"celery_app"</span><span class="p">,)</span>
+</pre></div>
+</div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">CELERY_APP</span></code> if the app is elsewhere, and <code class="docutils literal notranslate"><span class="pre">WSGI_APP</span></code> if the WSGI application isn’t <code class="docutils literal notranslate"><span class="pre">config.wsgi:application</span></code>. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. <a class="reference internal" href="../how-to/run-a-background-worker-in-a-container.html"><span class="std std-doc">Running a background worker</span></a> adds a task of the portal’s own.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>One scheduler for each portal</p>
+<p>Run a single <code class="docutils literal notranslate"><span class="pre">beat</span></code> service. A second one sends every scheduled task twice, so every backup runs twice.</p>
+</div>
+</section>
+<section id="new-versions">
+<h2>New versions<a class="headerlink" aria-label="Link to this heading: New versions" href="#new-versions" title="Link to this heading">¶</a></h2>
+<p>Every push to <code class="docutils literal notranslate"><span class="pre">main</span></code> publishes a new image under the tag <code class="docutils literal notranslate"><span class="pre">main</span></code>. Pull it and recreate the containers that run it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>pull
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach
+</pre></div>
+</div>
+<p>To run a fixed release, push a tag <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code> in the repository and set <code class="docutils literal notranslate"><span class="pre">PORTAL_IMAGE_TAG=&lt;version&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">.env</span></code>. When the new version moves FairDM, run <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> and <code class="docutils literal notranslate"><span class="pre">seed_licenses</span></code> again once it starts. <a class="reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html"><span class="std std-doc">Updating a portal to a newer FairDM</span></a> covers the whole update.</p>
+<p>Each service keeps its own log, as in <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">--tail</span> <span class="pre">200</span> <span class="pre">django</span></code>, <code class="docutils literal notranslate"><span class="pre">worker</span></code> or <code class="docutils literal notranslate"><span class="pre">beat</span></code>, with <code class="docutils literal notranslate"><span class="pre">--follow</span></code> to watch new lines. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">traefik</span></code> shows why a certificate wasn’t issued, most often a DNS record that doesn’t yet point at the server.</p>
+</section>
+<section id="the-image">
+<h2>The image<a class="headerlink" aria-label="Link to this heading: The image" href="#the-image" title="Link to this heading">¶</a></h2>
+<p>The template’s <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> builds the image on the base images FairDM publishes:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">Dockerfile</span><a class="headerlink" aria-label="Link to this code: Dockerfile" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE</span><span class="o">=</span>ghcr.io/fair-dm/fairdm
+<span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.1.0
+
+<span class="c"># Install the locked dependencies on the development image, which has git and a compiler.</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}-dev</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">build</span>
+<span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>pyproject.toml<span class="w"> </span>uv.lock<span class="w"> </span>README.md<span class="w"> </span>./
+<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-dev<span class="w"> </span>--no-install-project
+<span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>.<span class="w"> </span>.
+<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-dev<span class="w"> </span>--no-editable
+
+<span class="c"># Run on the runtime image, which has neither.</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}</span>
+<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>build<span class="w"> </span>/opt/venv<span class="w"> </span>/opt/venv
+<span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>.<span class="w"> </span>/app
+</pre></div>
+</div>
+</div>
+<p>It installs the locked dependencies on the development image, which has a compiler and git, then copies them and the portal’s code onto the runtime image, which has neither. It copies <code class="docutils literal notranslate"><span class="pre">README.md</span></code> because the <code class="docutils literal notranslate"><span class="pre">hatchling</span></code> build backend reads it. To build the image on your own machine, run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">build</span> <span class="pre">-t</span> <span class="pre">sediment-portal</span> <span class="pre">.</span></code>.</p>
+<p>The Dockerfile copies the whole repository, and anyone who can pull the image can read every file in it. The template’s <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> keeps environment files, the Git history, local uploads and backups out:</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">.dockerignore</span><a class="headerlink" aria-label="Link to this code: .dockerignore" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.env
+stack*.env
+.git
+.github
+.venv
+media/
+static/
+backups/
+**/__pycache__
+</pre></div>
+</div>
+</div>
+<p>The image carries no settings and no secrets. Static files are collected when the container starts, not when the image is built, so settings from the environment apply to them too.</p>
+<section id="the-base-images">
+<h3>The base images<a class="headerlink" aria-label="Link to this heading: The base images" href="#the-base-images" title="Link to this heading">¶</a></h3>
+<p>FairDM publishes two images, built from <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> in its repository:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Runtime image</p></th>
+<th class="head"><p>Development image</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/fair-dm/fairdm:&lt;version&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/fair-dm/fairdm:&lt;version&gt;-dev</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Adds</p></td>
+<td><p>Python, uv, the PostgreSQL client and GDAL</p></td>
+<td><p>A compiler, the PostgreSQL headers and git</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">production</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">development</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>For</p></td>
+<td><p>Running a portal</p></td>
+<td><p>Installing its dependencies, and developing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Neither holds FairDM or any portal code. A portal pins FairDM in its own lock file and installs it into the image. The images hold what FairDM needs wherever Django starts, such as the GDAL, GEOS and PROJ libraries that <a class="reference internal" href="../../adr/0031-portals-run-on-postgis.html"><span class="std std-doc">PostGIS support depends on</span></a>.</p>
+</section>
+<section id="which-version-to-use">
+<h3>Which version to use<a class="headerlink" aria-label="Link to this heading: Which version to use" href="#which-version-to-use" title="Link to this heading">¶</a></h3>
+<p>The image version is not FairDM’s version. The FairDM a portal installs names the image it is tested on, and the PostGIS tag it is tested against, in its <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.fairdm.platform]</span>
+<span class="c1"># What this FairDM is tested on, and so what a portal that installs it runs on: the version of</span>
+<span class="c1"># the base images built from docker/Dockerfile (released as image-v&lt;version&gt;) and the tag of</span>
+<span class="c1"># the postgis/postgis image. FairDM's own workflows read the PostGIS tag from here, and so do</span>
+<span class="c1"># the workflows portals share.</span>
+<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
+<span class="n">postgis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17-3.5"</span>
+</pre></div>
+</div>
+<p>The template writes both into the portal: the image version as the Dockerfile’s default <code class="docutils literal notranslate"><span class="pre">FAIRDM_IMAGE_VERSION</span></code> and into the development stack, and the PostGIS tag into both stacks. <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with. <a class="reference internal" href="../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.html"><span class="std std-doc">ADR 0036</span></a> records why FairDM names them.</p>
+<p>The images change far less often than FairDM does, when Python, a system library or the start sequence changes. A new major version changes something a portal may have to adapt to, such as the Python version or the start command. A minor version adds something, such as a system library. A patch release changes nothing a portal relies on, and every Monday a scheduled run makes one, rebuilding both images from the newest base images so that the base system’s security fixes reach portals without waiting for a change to FairDM. No image is published while a scan finds a critical or high vulnerability that has a fixed package. There is no <code class="docutils literal notranslate"><span class="pre">latest</span></code> tag, and a published tag is never replaced.</p>
+</section>
+</section>
+<section id="another-traefik">
+<h2>Another Traefik<a class="headerlink" aria-label="Link to this heading: Another Traefik" href="#another-traefik" title="Link to this heading">¶</a></h2>
+<p>On a server whose Traefik already serves other sites, keep the portal’s labels, join that Traefik’s network and leave the bundled one off. Write <code class="docutils literal notranslate"><span class="pre">compose.server.yaml</span></code> beside the stack, with the name of that network:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">traefik</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Never started: no profile in COMPOSE_PROFILES names it.</span>
+<span class="w">    </span><span class="nt">profiles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">bundled-traefik</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">django</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">proxy</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.docker.network=proxy</span>
+
+<span class="nt">networks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">proxy</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;the network of the server's Traefik&gt;</span>
+</pre></div>
+</div>
+<p>Then name both files in <code class="docutils literal notranslate"><span class="pre">.env</span></code>, as <code class="docutils literal notranslate"><span class="pre">COMPOSE_FILE=compose.production.yaml:compose.server.yaml</span></code>, and start the stack again. The labels route to an entry point named <code class="docutils literal notranslate"><span class="pre">websecure</span></code> with a certificate resolver named <code class="docutils literal notranslate"><span class="pre">letsencrypt</span></code>. If the server’s Traefik names them otherwise, set <code class="docutils literal notranslate"><span class="pre">traefik.http.routers.portal.entrypoints</span></code> and <code class="docutils literal notranslate"><span class="pre">traefik.http.routers.portal.tls.certresolver</span></code> in the same <code class="docutils literal notranslate"><span class="pre">labels</span></code> list. With the bundled SeaweedFS, give the <code class="docutils literal notranslate"><span class="pre">seaweedfs</span></code> service the same network and label. The file is yours, so <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> never touches it.</p>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Any other proxy must say the request was secure</p>
+<p>The portal can also run from its image without the stack, as <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">--publish</span> <span class="pre">8000:8000</span> <span class="pre">--env-file</span> <span class="pre">portal.env</span> <span class="pre">sediment-portal</span></code>, behind a proxy of your own. That proxy must end TLS and set the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> is then the number of proxies in front of it, as <a class="reference internal" href="../how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">counting API callers behind a proxy</span></a> explains.</p>
+</div>
+<p>The <a class="reference internal" href="../reference/container-images.html"><span class="std std-doc">container images reference</span></a> lists the commands, the start sequence and every variable the entrypoint reads.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="settings.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Settings</span></span>
+              </a>
+              <a href="developing-and-testing.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Developing and testing</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-production-stack">The production stack</a></li>
+<li><a class="daisy-toc-link reference internal" href="#putting-it-on-a-server">Putting it on a server</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#when-each-step-runs">When each step runs</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#files-and-backups">Files and backups</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-worker-and-the-scheduler">The worker and the scheduler</a></li>
+<li><a class="daisy-toc-link reference internal" href="#new-versions">New versions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-image">The image</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-base-images">The base images</a></li>
+<li><a class="daisy-toc-link reference internal" href="#which-version-to-use">Which version to use</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#another-traefik">Another Traefik</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

@@ -31,7 +31,7 @@ A profile is claimed when its owner signs in with ORCID or confirms the email ad
    SOCIALACCOUNT_ADAPTER = "myportal.adapters.PortalSocialAccountAdapter"
    ```
 
-   To set the setting without replacing FairDM's other values, see [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md).
+   To set the setting without replacing FairDM's other values, see [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting).
 
 3. To run logic after a claim by any route, connect a `post_save` receiver for `Person`. Every claiming service saves the person with `update_fields` that include `is_claimed`, and so does a merge.
 

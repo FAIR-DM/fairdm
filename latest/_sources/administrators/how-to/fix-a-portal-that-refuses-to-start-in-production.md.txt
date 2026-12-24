@@ -2,7 +2,7 @@
 
 A portal on the production configuration stops at start-up when a production-critical check fails, and it lists every failing check in one message. Each section below is headed by what you see, gives the cause in one sentence and then the fix.
 
-Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../framework/reference/settings-and-deployment/configuration.md).
+Wherever a fix sets an environment variable, set it in the portal's process environment, or in a `stack.env` or `stack.production.env` file in the portal's base directory, and restart the portal. The order in which FairDM reads these files is in [Configuration](../../portal-developers/reference/configuration.md).
 
 ## The portal stops with "FairDM production configuration is invalid"
 
@@ -99,7 +99,7 @@ Delete the accounts the message names. Only a superuser can delete a person. If 
 
 The portal has not been told how many proxies stand in front of it, so its request limits would count callers by a header the caller writes.
 
-Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [How to count API callers behind a proxy](../../portal-developers/how-to/settings-and-deployment/count-api-callers-behind-a-proxy.md) explains how to count them.
+Set `NUM_PROXIES` to the number of proxies between a visitor and the portal: a reverse proxy, a load balancer and a content delivery network each count as one. Use `0` when nothing stands in front of the portal. [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) explains how to count them.
 
 ```bash
 NUM_PROXIES=1
@@ -117,7 +117,7 @@ S3_ACCESS_KEY_ID=<access key>
 S3_SECRET_ACCESS_KEY=<secret key>
 ```
 
-A portal that kept its files on the server's disk until now copies them into the bucket first, as [How to move a portal's files and backups to S3](../../portal-developers/how-to/settings-and-deployment/move-a-portals-files-and-backups-to-s3.md) describes.
+A portal that kept its files on the server's disk until now copies them into the bucket first, as [Move a portal's files and backups to S3](../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md) describes.
 
 ## The message says "FairDM configuration is invalid" and names fairdm.E400
 
@@ -133,4 +133,4 @@ Install the addon package in the portal's environment, or correct the module its
 
 ## What to do next
 
-Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [Portal settings](../../framework/explanation/portal-settings.md).
+Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [Settings](../../portal-developers/guides/settings.md).

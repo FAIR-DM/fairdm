@@ -4,7 +4,7 @@ By default a page on any website may call the portal's API from a browser. You n
 
 ## Before you start
 
-- You need to edit the portal's settings module, after the `fairdm.setup()` call. The settings used here are described in [Settings](../../reference/settings-and-deployment/settings.md).
+- You need to edit the portal's settings module, after the `fairdm.setup()` call. The settings used here are described in [Settings](../../../portal-developers/reference/settings.md).
 - Know the address of each site, with its scheme and, if it is not the default, its port, such as `https://my-portal-frontend.example.com`.
 
 ## Steps

@@ -30,5 +30,5 @@ the pages.
 
 ## Add a setting
 
-Add its entry to the settings reference, `docs/framework/reference/settings-and-deployment/settings.md`, and link to the
+Add its entry to the settings reference, `docs/portal-developers/reference/settings.md`, and link to the
 entry from any page that mentions it. A public setting with no entry is a defect.

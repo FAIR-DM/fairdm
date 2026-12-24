@@ -423,7 +423,7 @@ the viewer may open the sample.
 ### Development data
 
 `RecordListSeed` creates the data behind every state of the tabs. Run `seed_record_lists`, which
-[Management commands](../settings-and-deployment/management-commands.md) describes.
+[Management commands](../../../portal-developers/reference/management-commands.md) describes.
 
 ## Members tab
 

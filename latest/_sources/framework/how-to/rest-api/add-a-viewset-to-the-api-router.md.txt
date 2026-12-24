@@ -86,6 +86,6 @@ The visibility filter lists every record of a model that has neither an integer 
 
 A record of a model with a `dataset` relation is listed for a visitor only when the dataset is public and published and not in a private project. A signed-in person also sees the records they hold a stored django-guardian `view` permission on. A contribution level on the dataset does not reach a model of your own.
 
-You do not need this for a registered type. Its endpoints are generated, and a mistake in its registration stops the portal with the real error instead of leaving a route missing. To choose which of a registered type's fields the API returns, see [How to choose the fields the API returns](../../../portal-developers/how-to/forms-filters-and-the-api/choose-the-fields-the-api-returns.md).
+You do not need this for a registered type. Its endpoints are generated, and a mistake in its registration stops the portal with the real error instead of leaving a route missing. To choose which of a registered type's fields the API returns, see [The fields a type returns](../../../portal-developers/guides/the-api.md#the-fields-a-type-returns).
 
 The addresses and the permissions the API applies are in the [REST API reference](../../reference/rest-api.md).
