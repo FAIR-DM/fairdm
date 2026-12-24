@@ -532,7 +532,9 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
             return super().matching(query)
         from fairdm.registry import registry
 
-        lookups = SearchFields.icontains(registry.get_for_model(model).get_search_fields())
+        lookups = SearchFields.icontains(
+            registry.get_for_model(model).get_search_fields()
+        )
         found = model._default_manager.filter(
             Q(*(Q(**{lookup: query}) for lookup in lookups), _connector=Q.OR)
         )

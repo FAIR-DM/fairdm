@@ -33,8 +33,8 @@ from fairdm.core.abstract import AbstractIdentifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
 from fairdm.db import models
-from fairdm.db.indexes import trigram_index
 from fairdm.db.fields import PartialDateField
+from fairdm.db.indexes import trigram_index
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility

@@ -22,10 +22,10 @@ time this layer's assignment runs. Override ``SPECTACULAR_SETTINGS`` itself.
 from django.core.exceptions import ImproperlyConfigured
 
 from fairdm.api.settings import (
-    FAIRDM_API_ANON_MAX_PAGE_SIZE,
     CORS_ALLOW_ALL_ORIGINS,
     CORS_ALLOWED_ORIGINS,
     CORS_URLS_REGEX,
+    FAIRDM_API_ANON_MAX_PAGE_SIZE,
     FAIRDM_API_DESCRIPTION,
     FAIRDM_API_MAX_PAGE_SIZE,
     FAIRDM_API_TITLE,
@@ -50,10 +50,10 @@ del proxy_count
 
 # Re-exported so `include()` picks them up in the caller's namespace.
 __all__ = [
-    "FAIRDM_API_ANON_MAX_PAGE_SIZE",
     "CORS_ALLOWED_ORIGINS",
     "CORS_ALLOW_ALL_ORIGINS",
     "CORS_URLS_REGEX",
+    "FAIRDM_API_ANON_MAX_PAGE_SIZE",
     "FAIRDM_API_DESCRIPTION",
     "FAIRDM_API_MAX_PAGE_SIZE",
     "FAIRDM_API_TITLE",
