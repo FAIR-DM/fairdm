@@ -245,4 +245,4 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/contrib/contributors/forms/profile.py`, `services/identifying.py`, `signals.py`, `adapters.py`, `views/orcid.py`, `tasks.py`, `receivers.py`, `admin.py`
 - `fairdm/contrib/onboarding/views.py` (`IdentityView`), `menus.py`, `templates/cotton/onboarding/orcid_panel.html`, `orcid_body.html`
 - `fairdm/conf/settings/auth.py` (`AUTH_USER_MODEL`, `FAIRDM_PROFILE_FORMS`), `fairdm/conf/urls.py`, `fairdm/core/vocabularies.py`
-- Docs: `docs/users/your-identity.md`, `docs/users/account/`, `docs/framework/reference/people-and-accounts/`, `docs/framework/how-to/people-and-accounts/customise-the-profile-form.md`
+- Docs: `docs/users/your-identity.md`, `docs/users/account/`, `docs/framework/reference/people-and-accounts/`, `docs/framework/how-to/customise-the-profile-form.md`

@@ -20,7 +20,7 @@ The examples in this module illustrate:
 - **Model Configuration Guide**: `docs/portal-developers/reference/model-configuration.md`
   - Complete API reference for ModelConfiguration options
 
-- **Registry Usage**: `docs/framework/reference/registering-types/registry.md`
+- **Registry Usage**: `docs/framework/reference/registry.md`
   - Advanced patterns and introspection capabilities
 """
 

@@ -177,5 +177,5 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/contrib/admin/sites.py` (`CustomAdminSite`, `PortalAdminAuthenticationForm`), `fairdm/contrib/admin/admin.py` (`ShippedRoleGroupAdmin`)
 - `fairdm/contrib/contributors/admin.py` (the Person form, merge and invitation actions)
 - `fairdm/contrib/contributors/views/team.py` (`TeamView`), `fairdm/contrib/contributors/urls.py`, `fairdm/menus.py`, `contributors/team.html`
-- Docs: `docs/administrators/reference/portal-roles.md`, `docs/administrators/how-to/assign-a-portal-role.md`, `docs/framework/reference/roles-and-permissions/portal-roles.md`, `docs/framework/how-to/roles-and-permissions/define-a-portal-role-of-your-own.md`, `docs/users/community/team.md`, `CONTEXT.md` ("Roles")
+- Docs: `docs/administrators/reference/portal-roles.md`, `docs/administrators/how-to/assign-a-portal-role.md`, `docs/framework/reference/portal-roles.md`, `docs/framework/how-to/define-a-portal-role-of-your-own.md`, `docs/users/community/team.md`, `CONTEXT.md` ("Roles")
 - ADRs 0019, 0020, 0021, 0024

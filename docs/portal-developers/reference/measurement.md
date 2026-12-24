@@ -20,7 +20,7 @@ Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm
 
 ## Fields
 
-A measurement has the fields of [every record](../../framework/reference/data-model/index.md#fields-every-record-has) and these.
+A measurement has the fields of [every record](../../framework/reference/data-model.md#fields-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ A measurement has the fields of [every record](../../framework/reference/data-mo
 | `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies. | A number of zero or more. Needs a location. |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. | |
 
-The location fields are described on [Location fields](../../framework/reference/data-model/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records why.
+The location fields are described on [Location fields](../../framework/reference/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records why.
 
 ```python
 from sediments.models import GrainSizeMeasurement
@@ -140,7 +140,7 @@ located.source if located else None  # "sample" when it has no location of its o
 
 ## Queryset
 
-`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as in [How to add queryset methods to a measurement type](../../framework/how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.md).
+`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as in [How to add queryset methods to a measurement type](../../framework/how-to/add-queryset-methods-to-a-measurement-type.md).
 
 | Method | Returns |
 |---|---|
@@ -165,7 +165,7 @@ GrainSizeMeasurement.objects.within_distance(site, 5_000, user=request.user)
 GrainSizeMeasurement.objects.with_related().published()
 ```
 
-A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
+A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
 
 ## Meta
 

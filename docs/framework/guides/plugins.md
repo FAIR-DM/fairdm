@@ -20,7 +20,7 @@ The tab is a view combined with `Plugin`, and registered against the record type
 :caption: loans/plugins.py
 ```
 
-List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a `FairDMListView`, so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. The [base views reference](../reference/record-pages/base-views.md#fairdmlistview) gives everything a list view can be configured with, such as a search, a sort and filters.
+List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a `FairDMListView`, so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. The [base views reference](../reference/base-views.md#fairdmlistview) gives everything a list view can be configured with, such as a search, a sort and filters.
 
 FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM mounts the plugins of five record types:
 
@@ -50,7 +50,7 @@ The item writes no markup of its own. Every part of it is a component FairDM's o
 - **`c-badge`** shows where the request stands.
 - **`c-button`** offers **Decide** at the end of the footer, to the people who may decide.
 
-A page built from these components follows FairDM wherever they change, in layout, accessibility or theme. Markup written by hand stays as it was written. FairDM's own components, such as `c-contributor.item`, are listed with their attributes in the [components reference](../reference/site-pages-and-appearance/components.md).
+A page built from these components follows FairDM wherever they change, in layout, accessibility or theme. Markup written by hand stays as it was written. FairDM's own components, such as `c-contributor.item`, are listed with their attributes in the [components reference](../reference/components.md).
 
 ## Where the tab sits
 
@@ -141,4 +141,4 @@ A registration that can't work is refused when its module is imported, with a `P
 fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: another plugin already uses the name 'measurements'
 ```
 
-`PluginRegistrationError` subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own. The [plugin reference](../reference/plugins-and-addons/plugins.md#pluginregistrationerror) gives every refusal.
+`PluginRegistrationError` subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own. The [plugin reference](../reference/plugins.md#pluginregistrationerror) gives every refusal.

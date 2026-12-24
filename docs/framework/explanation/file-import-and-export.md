@@ -22,4 +22,4 @@ is the Excel file the export writes with no rows, or a CSV with only the column 
 The columns of a file come from the type's table schema, built from its model. The portal
 publishes each schema as a [Frictionless Table Schema](https://specs.frictionlessdata.io/table-schema/),
 an open standard for describing tabular data, so other tools can check a file before it is sent.
-Each column has a [kind](../reference/import-and-export/table-schema.md) that decides how its cells are written and read back.
+Each column has a [kind](../reference/table-schema.md) that decides how its cells are written and read back.

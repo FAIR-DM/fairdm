@@ -1616,7 +1616,7 @@ history shows it, why.
   Organisations are now added from ROR through the organisation picker and `Ror().profile`.
   `RorChoiceField` and `autocomplete:ror` (`RorAutocompleteView`) remain, behind the same limits as
   the other field addresses, for a portal's own forms, and are documented in
-  `docs/framework/reference/forms-and-filters/record-fields.md`.
+  `docs/framework/reference/record-fields.md`.
 - **Adding an organisation by name can make it primary** (saying where you work, D14). Since #794
   ("Add, end and remove the organisations you work at, with ROR") delivered it,
   `Affiliating.create_organization` makes the owner affiliation primary when the person chooses it

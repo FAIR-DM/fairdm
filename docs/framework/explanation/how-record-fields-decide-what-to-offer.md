@@ -8,13 +8,13 @@ The same is true of a filter on a public list. A filter is a second way to read 
 
 ## What a field offers
 
-How much a field may offer depends on what the form does with the choice. A field you [add to a form](../how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.md) takes one of these scopes.
+How much a field may offer depends on what the form does with the choice. A field you [add to a form](../how-to/add-a-record-field-to-a-form.md) takes one of these scopes.
 
 - A field that places a record inside another needs the right to change the record it places it in. A sample cannot be put in a dataset the person may only read, so the dataset field offers the datasets the person may edit (`edit`).
 - A field that links to a record needs only the right to see it. It offers public records and the ones the person may view (`view`).
 - A filter on a public list offers public records to everyone (`public`), whoever is signed in, because a filter on a public page must never reveal a private record.
 
-A fourth scope, `profile`, serves one person's records, for a filter on a list of what that person has done. Their private records are offered only to them. The [record fields reference](../reference/forms-and-filters/record-fields.md) gives the arguments that choose a scope.
+A fourth scope, `profile`, serves one person's records, for a filter on a list of what that person has done. Their private records are offered only to them. The [record fields reference](../reference/record-fields.md) gives the arguments that choose a scope.
 
 ## Scope belongs to the address
 

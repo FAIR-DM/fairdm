@@ -6,7 +6,7 @@ A portal's pages need to look and behave alike, and Django's views know nothing 
 
 ## Three layers
 
-Every one of [FairDM's base views](../reference/record-pages/base-views.md) is a three-layer stack:
+Every one of [FairDM's base views](../reference/base-views.md) is a three-layer stack:
 
 | Django view | django-mvp view | FairDM view |
 |---|---|---|
@@ -40,7 +40,7 @@ Because the FairDM layer is thin, a view that extends it behaves as the django-m
 
 Extend the FairDM class. Do not extend `MVPListView` or Django's `ListView` directly. A view that skips the FairDM layer has no `meta` object and misses any change FairDM makes there.
 
-A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view such as `FairDMTemplateView`, so the page gets its address, its tab and its record from [the plugin machinery](../reference/plugins-and-addons/plugins.md) and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own.
+A project, dataset, sample or measurement page is not a standalone detail view. It is a plugin, which combines `Plugin` with a FairDM view such as `FairDMTemplateView`, so the page gets its address, its tab and its record from [the plugin machinery](../reference/plugins.md) and its layout from the view. Extend `FairDMDetailView` directly when a record's page needs no extra pages and no tab of its own.
 
 ## List or table view
 

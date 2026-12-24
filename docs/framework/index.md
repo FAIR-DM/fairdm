@@ -12,160 +12,110 @@ Each guide covers one part of FairDM you extend, from end to end, by building th
 
 ## How to
 
-**Extending pages**
+The how-to guides cover specialised tasks the guides leave out.
 
-- [Create a plugin](how-to/extending-pages/create-a-plugin.md)
-- [Add pages to a plugin](how-to/extending-pages/add-pages-to-a-plugin.md)
-- [Restrict a plugin to some users](how-to/extending-pages/restrict-a-plugin-to-some-users.md)
-- [Create an addon](how-to/extending-pages/create-an-addon.md)
-- [Extend an overview page](how-to/extending-pages/extend-an-overview-page.md)
-- [Add an action to an overview page](how-to/extending-pages/add-an-action-to-an-overview-page.md)
-- [Add a panel to the dashboard](how-to/extending-pages/add-a-panel-to-the-dashboard.md)
-- [Customise a generated component](how-to/extending-pages/customise-a-generated-component.md)
-- [Render markdown in a template](how-to/extending-pages/render-markdown-in-a-template.md)
-- [Change how the team page looks](how-to/extending-pages/change-how-the-team-page-looks.md)
-- [Change what the edit details page offers](how-to/extending-pages/change-what-the-edit-details-page-offers.md)
-
-**Forms and lists in code**
-
-- [Add a record field to a form](how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.md)
-- [Narrow a record field by another field](how-to/forms-and-lists-in-code/narrow-a-record-field-by-another-field.md)
-- [Restrict a record field to one sample type](how-to/forms-and-lists-in-code/restrict-a-record-field-to-one-sample-type.md)
-- [Add search and sort to a list view](how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.md)
-- [Filter a list by a record](how-to/forms-and-lists-in-code/filter-a-list-by-a-record.md)
-- [Filter projects by vocabulary keywords](how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md)
-- [Use a sample form in a view](how-to/forms-and-lists-in-code/use-a-sample-form-in-a-view.md)
-- [Add queryset methods to a measurement type](how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.md)
-- [Loop over the registered types](how-to/forms-and-lists-in-code/loop-over-the-registered-types.md)
-
-**Data in code**
-
-- [Record sample relationships](how-to/data-in-code/record-sample-relationships.md)
-- [Find records by where they are](how-to/data-in-code/find-records-by-where-they-are.md)
-- [Import and export locations](how-to/data-in-code/import-and-export-locations.md)
-- [Place an organization on a map](how-to/data-in-code/place-an-organization-on-a-map.md)
-- [Register an import definition](how-to/data-in-code/register-an-import-definition.md)
-- [Add a transform for another format](how-to/data-in-code/add-a-transform-for-another-format.md)
-
-**People and accounts**
-
-- [Credit a person on a record](how-to/people-and-accounts/credit-a-person-on-a-record.md)
-- [Create a ghost person](how-to/people-and-accounts/create-a-ghost-person.md)
-- [Import people from a list of ORCID iDs](how-to/people-and-accounts/import-people-from-orcid.md)
-- [Sync a profile from ORCID or ROR without Celery](how-to/people-and-accounts/sync-a-profile-from-orcid-or-ror-without-celery.md)
-- [Customise the profile form](how-to/people-and-accounts/customise-the-profile-form.md)
-- [Extend the profile-claiming flow](how-to/people-and-accounts/extend-the-profile-claiming-flow.md)
-- [Configure the agreement check](how-to/people-and-accounts/configure-the-agreement-check.md)
-
-**Roles and permissions**
-
-- [Define a portal role of your own](how-to/roles-and-permissions/define-a-portal-role-of-your-own.md)
-- [Change who can open the control room](how-to/roles-and-permissions/change-who-can-open-the-control-room.md)
-- [Grant object permissions on a polymorphic model](how-to/roles-and-permissions/grant-object-permissions-on-polymorphic-models.md)
-- [Show part of a page to a record's team](how-to/roles-and-permissions/show-part-of-a-page-to-a-records-team.md)
-
-**REST API**
-
-- [Add a viewset to the API router](how-to/rest-api/add-a-viewset-to-the-api-router.md)
-- [Customise the API documentation](how-to/rest-api/customise-the-api-documentation.md)
-- [Change the API rate limits](how-to/rest-api/change-the-api-rate-limits.md)
-- [Allow only some sites to call the API](how-to/rest-api/allow-only-some-sites-to-call-the-api.md)
-- [Restrict API tokens to some people](how-to/rest-api/restrict-api-tokens-to-some-people.md)
+- [Add a panel to the dashboard](how-to/add-a-panel-to-the-dashboard.md)
+- [Add a record field to a form](how-to/add-a-record-field-to-a-form.md)
+- [Add a transform for another format](how-to/add-a-transform-for-another-format.md)
+- [Add a viewset to the API router](how-to/add-a-viewset-to-the-api-router.md)
+- [Add an action to an overview page](how-to/add-an-action-to-an-overview-page.md)
+- [Add pages to a plugin](how-to/add-pages-to-a-plugin.md)
+- [Add queryset methods to a measurement type](how-to/add-queryset-methods-to-a-measurement-type.md)
+- [Add search and sort to a list view](how-to/add-search-and-sort-to-a-list-view.md)
+- [Allow only some sites to call the API](how-to/allow-only-some-sites-to-call-the-api.md)
+- [Change how the team page looks](how-to/change-how-the-team-page-looks.md)
+- [Change the API rate limits](how-to/change-the-api-rate-limits.md)
+- [Change what the edit details page offers](how-to/change-what-the-edit-details-page-offers.md)
+- [Change who can open the control room](how-to/change-who-can-open-the-control-room.md)
+- [Configure the agreement check](how-to/configure-the-agreement-check.md)
+- [Create a ghost person](how-to/create-a-ghost-person.md)
+- [Create a plugin](how-to/create-a-plugin.md)
+- [Create an addon](how-to/create-an-addon.md)
+- [Credit a person on a record](how-to/credit-a-person-on-a-record.md)
+- [Customise a generated component](how-to/customise-a-generated-component.md)
+- [Customise the API documentation](how-to/customise-the-api-documentation.md)
+- [Customise the profile form](how-to/customise-the-profile-form.md)
+- [Define a portal role of your own](how-to/define-a-portal-role-of-your-own.md)
+- [Extend an overview page](how-to/extend-an-overview-page.md)
+- [Extend the profile-claiming flow](how-to/extend-the-profile-claiming-flow.md)
+- [Filter a list by a record](how-to/filter-a-list-by-a-record.md)
+- [Filter projects by vocabulary keywords](how-to/filter-projects-by-vocabulary-keywords.md)
+- [Find records by where they are](how-to/find-records-by-where-they-are.md)
+- [Grant object permissions on a polymorphic model](how-to/grant-object-permissions-on-polymorphic-models.md)
+- [Import and export locations](how-to/import-and-export-locations.md)
+- [Import people from a list of ORCID iDs](how-to/import-people-from-orcid.md)
+- [Loop over the registered types](how-to/loop-over-the-registered-types.md)
+- [Narrow a record field by another field](how-to/narrow-a-record-field-by-another-field.md)
+- [Place an organization on a map](how-to/place-an-organization-on-a-map.md)
+- [Record sample relationships](how-to/record-sample-relationships.md)
+- [Register an import definition](how-to/register-an-import-definition.md)
+- [Render markdown in a template](how-to/render-markdown-in-a-template.md)
+- [Restrict a plugin to some users](how-to/restrict-a-plugin-to-some-users.md)
+- [Restrict a record field to one sample type](how-to/restrict-a-record-field-to-one-sample-type.md)
+- [Restrict API tokens to some people](how-to/restrict-api-tokens-to-some-people.md)
+- [Show part of a page to a record's team](how-to/show-part-of-a-page-to-a-records-team.md)
+- [Sync a profile from ORCID or ROR without Celery](how-to/sync-a-profile-from-orcid-or-ror-without-celery.md)
+- [Use a sample form in a view](how-to/use-a-sample-form-in-a-view.md)
 
 ## Reference
 
-**Data model**
+The reference describes FairDM's internals, with the generated Python API.
 
-- [Data model](reference/data-model/index.md)
-- [Project](reference/data-model/project.md)
-- [Dataset](reference/data-model/dataset.md)
-- [Location](reference/data-model/location.md)
-
-**Registering types**
-
-- [The registry](reference/registering-types/registry.md)
-
-
-
-
-
-**Site pages and appearance**
-
-- [Components](reference/site-pages-and-appearance/components.md)
-- [Template tags](reference/site-pages-and-appearance/template-tags.md)
-- [Dashboard page](reference/site-pages-and-appearance/dashboard-page.md)
-- [Site search](reference/site-pages-and-appearance/site-search.md)
-
-**Record pages**
-
-- [Base views](reference/record-pages/base-views.md)
-- [Overview page blocks](reference/record-pages/overview-page-blocks.md)
-- [Record editing pages](reference/record-pages/record-editing-pages.md)
-- [Recent activity](reference/record-pages/recent-activity.md)
-- [Permalinks](reference/record-pages/permalinks.md)
-
-**Forms and filters**
-
-- [Record fields](reference/forms-and-filters/record-fields.md)
-
-**Plugins and addons**
-
-- [Plugins](reference/plugins-and-addons/plugins.md)
-- [Overview plugins](reference/plugins-and-addons/overview-plugins.md)
-
-**People and accounts**
-
-- [Contributor](reference/people-and-accounts/contributor.md)
-- [Person](reference/people-and-accounts/person.md)
-- [Organization](reference/people-and-accounts/organization.md)
-- [Affiliation](reference/people-and-accounts/affiliation.md)
-- [OrganizationRequest](reference/people-and-accounts/organization-request.md)
-- [WithheldProfile](reference/people-and-accounts/withheld-profile.md)
-- [Contribution](reference/people-and-accounts/contribution.md)
-- [ContributorIdentifier](reference/people-and-accounts/contributor-identifier.md)
-- [Profile helpers](reference/people-and-accounts/profile-helpers.md)
-- [Profile forms](reference/people-and-accounts/profile-forms.md)
-- [Transforms](reference/people-and-accounts/transforms.md)
-- [Affiliating](reference/people-and-accounts/affiliating.md)
-- [Crediting](reference/people-and-accounts/crediting.md)
-- [ORCID and ROR lookups](reference/people-and-accounts/orcid-and-ror-lookups.md)
-- [Identifying](reference/people-and-accounts/identifying.md)
-- [Managing](reference/people-and-accounts/managing.md)
-- [Profile claiming](reference/people-and-accounts/profile-claiming.md)
-- [Onboarding steps](reference/people-and-accounts/onboarding-steps.md)
-- [Legal documents](reference/people-and-accounts/legal-documents.md)
-- [Review requests](reference/people-and-accounts/review-requests.md)
-
-**Roles and permissions**
-
-- [Portal roles in code](reference/roles-and-permissions/portal-roles.md)
-- [Contribution levels and record access](reference/roles-and-permissions/contribution-levels-and-record-access.md)
-
-**Import and export**
-
-- [Records import](reference/import-and-export/records-import.md)
-- [Records export](reference/import-and-export/records-export.md)
-- [Table schema](reference/import-and-export/table-schema.md)
-- [DataCite writer](reference/import-and-export/datacite.md)
-
-**REST API**
-
-- [REST API](reference/rest-api.md)
-
-**Python API**
-
+- [Affiliating](reference/affiliating.md)
+- [Affiliation](reference/affiliation.md)
+- [Base views](reference/base-views.md)
+- [Components](reference/components.md)
+- [Contribution levels and record access](reference/contribution-levels-and-record-access.md)
+- [Contribution](reference/contribution.md)
+- [ContributorIdentifier](reference/contributor-identifier.md)
+- [Contributor](reference/contributor.md)
+- [Crediting](reference/crediting.md)
+- [Dashboard page](reference/dashboard-page.md)
+- [Data model](reference/data-model.md)
+- [DataCite writer](reference/datacite.md)
+- [Dataset](reference/dataset.md)
+- [Identifying](reference/identifying.md)
+- [JSON-LD writer](reference/jsonld.md)
+- [Legal documents](reference/legal-documents.md)
+- [Location](reference/location.md)
+- [Managing](reference/managing.md)
+- [Onboarding steps](reference/onboarding-steps.md)
+- [ORCID and ROR lookups](reference/orcid-and-ror-lookups.md)
+- [OrganizationRequest](reference/organization-request.md)
+- [Organization](reference/organization.md)
+- [Overview page blocks](reference/overview-page-blocks.md)
+- [Overview plugins](reference/overview-plugins.md)
+- [Permalinks](reference/permalinks.md)
+- [Person](reference/person.md)
+- [Plugins](reference/plugins.md)
+- [Portal roles in code](reference/portal-roles.md)
+- [Profile claiming](reference/profile-claiming.md)
+- [Profile forms](reference/profile-forms.md)
+- [Profile helpers](reference/profile-helpers.md)
+- [Project](reference/project.md)
 - [Python API](reference/python-api.md)
+- [Recent activity](reference/recent-activity.md)
+- [Record editing pages](reference/record-editing-pages.md)
+- [Record fields](reference/record-fields.md)
+- [Records export](reference/records-export.md)
+- [Records import](reference/records-import.md)
+- [The registry](reference/registry.md)
+- [REST API](reference/rest-api.md)
+- [Review requests](reference/review-requests.md)
+- [Site search](reference/site-search.md)
+- [Table schema](reference/table-schema.md)
+- [Template tags](reference/template-tags.md)
+- [Transforms](reference/transforms.md)
+- [WithheldProfile](reference/withheld-profile.md)
 
 ## Explanation
 
+The explanation gives the reasoning shared by every part of the framework.
+
+- [File import and export](explanation/file-import-and-export.md)
 - [How FairDM views are layered](explanation/how-fairdm-views-are-layered.md)
 - [How markdown is sanitised](explanation/how-markdown-is-sanitised.md)
 - [How record fields decide what to offer](explanation/how-record-fields-decide-what-to-offer.md)
-- [File import and export](explanation/file-import-and-export.md)
-
-## Contributing
-
-- [Contributing to FairDM](../contributing/index.md)
 
 ```{toctree}
 :hidden:
@@ -178,39 +128,110 @@ guides/plugins
 :hidden:
 :caption: How to
 
-how-to/extending-pages/index
-how-to/forms-and-lists-in-code/index
-how-to/data-in-code/index
-how-to/people-and-accounts/index
-how-to/roles-and-permissions/index
-how-to/rest-api/index
+how-to/add-a-panel-to-the-dashboard
+how-to/add-a-record-field-to-a-form
+how-to/add-a-transform-for-another-format
+how-to/add-a-viewset-to-the-api-router
+how-to/add-an-action-to-an-overview-page
+how-to/add-pages-to-a-plugin
+how-to/add-queryset-methods-to-a-measurement-type
+how-to/add-search-and-sort-to-a-list-view
+how-to/allow-only-some-sites-to-call-the-api
+how-to/change-how-the-team-page-looks
+how-to/change-the-api-rate-limits
+how-to/change-what-the-edit-details-page-offers
+how-to/change-who-can-open-the-control-room
+how-to/configure-the-agreement-check
+how-to/create-a-ghost-person
+how-to/create-a-plugin
+how-to/create-an-addon
+how-to/credit-a-person-on-a-record
+how-to/customise-a-generated-component
+how-to/customise-the-api-documentation
+how-to/customise-the-profile-form
+how-to/define-a-portal-role-of-your-own
+how-to/extend-an-overview-page
+how-to/extend-the-profile-claiming-flow
+how-to/filter-a-list-by-a-record
+how-to/filter-projects-by-vocabulary-keywords
+how-to/find-records-by-where-they-are
+how-to/grant-object-permissions-on-polymorphic-models
+how-to/import-and-export-locations
+how-to/import-people-from-orcid
+how-to/loop-over-the-registered-types
+how-to/narrow-a-record-field-by-another-field
+how-to/place-an-organization-on-a-map
+how-to/record-sample-relationships
+how-to/register-an-import-definition
+how-to/render-markdown-in-a-template
+how-to/restrict-a-plugin-to-some-users
+how-to/restrict-a-record-field-to-one-sample-type
+how-to/restrict-api-tokens-to-some-people
+how-to/show-part-of-a-page-to-a-records-team
+how-to/sync-a-profile-from-orcid-or-ror-without-celery
+how-to/use-a-sample-form-in-a-view
 ```
 
 ```{toctree}
 :hidden:
 :caption: Reference
 
-reference/data-model/index
-reference/registering-types/index
-reference/site-pages-and-appearance/index
-reference/record-pages/index
-reference/forms-and-filters/index
-reference/plugins-and-addons/index
-reference/people-and-accounts/index
-reference/roles-and-permissions/index
-reference/import-and-export/index
-reference/rest-api
+reference/affiliating
+reference/affiliation
+reference/base-views
+reference/components
+reference/contribution-levels-and-record-access
+reference/contribution
+reference/contributor-identifier
+reference/contributor
+reference/crediting
+reference/dashboard-page
+reference/data-model
+reference/datacite
+reference/dataset
+reference/identifying
+reference/jsonld
+reference/legal-documents
+reference/location
+reference/managing
+reference/onboarding-steps
+reference/orcid-and-ror-lookups
+reference/organization-request
+reference/organization
+reference/overview-page-blocks
+reference/overview-plugins
+reference/permalinks
+reference/person
+reference/plugins
+reference/portal-roles
+reference/profile-claiming
+reference/profile-forms
+reference/profile-helpers
+reference/project
 reference/python-api
+reference/recent-activity
+reference/record-editing-pages
+reference/record-fields
+reference/records-export
+reference/records-import
+reference/registry
+reference/rest-api
+reference/review-requests
+reference/site-search
+reference/table-schema
+reference/template-tags
+reference/transforms
+reference/withheld-profile
 ```
 
 ```{toctree}
 :hidden:
 :caption: Explanation
 
+explanation/file-import-and-export
 explanation/how-fairdm-views-are-layered
 explanation/how-markdown-is-sanitised
 explanation/how-record-fields-decide-what-to-offer
-explanation/file-import-and-export
 ```
 
 ```{toctree}

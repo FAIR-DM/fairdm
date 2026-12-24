@@ -438,7 +438,7 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.
 - No address of the API exchanges a password for a token, signs a caller out, resets or changes a password, or edits an account. [ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why.
 
-[How to restrict API tokens to some people](../how-to/rest-api/restrict-api-tokens-to-some-people.md) limits who may create one.
+[How to restrict API tokens to some people](../how-to/restrict-api-tokens-to-some-people.md) limits who may create one.
 
 ## Permissions
 
@@ -555,8 +555,8 @@ No request is answered with a server error because of what it contains.
 
 ## Limits and other origins
 
-- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](../../portal-developers/reference/settings.md). [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design, and [How to change the API rate limits](../how-to/rest-api/change-the-api-rate-limits.md) changes them.
-- Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/rest-api/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
+- Each kind of caller has a limit over a minute and a limit over a day. A caller with a token or a session is allowed more than an anonymous caller. The rates are in [Settings](../../portal-developers/reference/settings.md). [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design, and [How to change the API rate limits](../how-to/change-the-api-rate-limits.md) changes them.
+- Pages on other websites may call the API under `/api/` and nowhere else. Credentials are not allowed, so a browser does not send the portal's sign-in cookie from another site, and such a page must send a token. [How to allow only some sites to call the API](../how-to/allow-only-some-sites-to-call-the-api.md) narrows the list of sites.
 
 ## Interactive documentation
 
@@ -570,4 +570,4 @@ No request is answered with a server error because of what it contains.
 - The description at the top of the page ends with sections on authentication, limits and paging, written from the portal's settings when the schema is generated.
 - Schema component names drop the `Serializer` suffix of the class. A type's record is `PlantSample`, and its `PATCH` body is `PatchedPlantSample`.
 
-[How to customise the API documentation](../how-to/rest-api/customise-the-api-documentation.md) changes the text.
+[How to customise the API documentation](../how-to/customise-the-api-documentation.md) changes the text.

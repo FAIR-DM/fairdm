@@ -2,7 +2,7 @@
 
 A portal's own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides.
 
-FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md)). This page lists what each provides. For the tasks, see [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-form), [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [How to use a sample form in a view](../../framework/how-to/forms-and-lists-in-code/use-a-sample-form-in-a-view.md).
+FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md)). This page lists what each provides. For the tasks, see [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-form), [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [How to use a sample form in a view](../../framework/how-to/use-a-sample-form-in-a-view.md).
 
 ## Form mixins
 
@@ -72,7 +72,7 @@ form = SedimentSampleForm(instance=sample, request=request)
 
 ### `LocationFormMixin`
 
-Module: `fairdm.utils.location.forms`. It gives a form the location input, which the [location reference](../../framework/reference/data-model/location.md) describes. Both mixins above include it. A `ModelForm` of any other model with the three location fields uses it directly:
+Module: `fairdm.utils.location.forms`. It gives a form the location input, which the [location reference](../../framework/reference/location.md) describes. Both mixins above include it. A `ModelForm` of any other model with the three location fields uses it directly:
 
 ```python
 from fairdm.utils.location.forms import LocationFormMixin
@@ -109,7 +109,7 @@ Module: `fairdm.core.sample.filters`. It declares every filter below, so a filte
 
 `Meta.fields` is `["status", "dataset", "polymorphic_ctype"]`. There is no filter for whether a sample has an image.
 
-`toolbar_filters` is `("q", "status", "dataset")`. A table of samples draws those filters in its toolbar and every other filter, including a type's own, in the filter panel. A filter set that does not set `toolbar_filters` has only its search in the toolbar. The [table views](../../framework/reference/record-pages/base-views.md) read `toolbar_filters` to place each filter.
+`toolbar_filters` is `("q", "status", "dataset")`. A table of samples draws those filters in its toolbar and every other filter, including a type's own, in the filter panel. A filter set that does not set `toolbar_filters` has only its search in the toolbar. The [table views](../../framework/reference/base-views.md) read `toolbar_filters` to place each filter.
 
 ### `SampleFilter`
 
@@ -174,8 +174,8 @@ collected_after = PartialDateFilter(field_name="collected_on", lookup_expr="gte"
 
 ### Dataset filters
 
-A `RecordMultipleFilter` at `public` scope offers the same public datasets to a visitor and to a signed-in researcher. A filter set that uses one must be built with the request, as `GrainSizeMeasurementFilter(request.GET, queryset=..., request=request)`. A filter set built without a request offers and accepts nothing. [Record fields](../../framework/reference/forms-and-filters/record-fields.md) decide what each one offers.
+A `RecordMultipleFilter` at `public` scope offers the same public datasets to a visitor and to a signed-in researcher. A filter set that uses one must be built with the request, as `GrainSizeMeasurementFilter(request.GET, queryset=..., request=request)`. A filter set built without a request offers and accepts nothing. [Record fields](../../framework/reference/record-fields.md) decide what each one offers.
 
 ## Generated components
 
-The registry builds a form for a sample or measurement type on a class made from the matching form mixin and `ModelForm`, and a filter set on the matching filter set mixin. For a type that supplies neither, these are the forms and filter sets the portal gets. A type's [field lists and component classes](model-configuration.md) change them, and [the registry](../../framework/reference/registering-types/registry.md) returns the result.
+The registry builds a form for a sample or measurement type on a class made from the matching form mixin and `ModelForm`, and a filter set on the matching filter set mixin. For a type that supplies neither, these are the forms and filter sets the portal gets. A type's [field lists and component classes](model-configuration.md) change them, and [the registry](../../framework/reference/registry.md) returns the result.

@@ -4,7 +4,7 @@ Markdown can carry raw HTML, so FairDM cleans what the markdown library produces
 
 Several fields hold markdown that portal users type: the profile of a person or organization, the descriptions of records and the notes on some pages. Markdown allows raw HTML. A person could write a script tag or an `onerror` attribute into a description, and every visitor who opened the page would run it.
 
-FairDM therefore never sends the HTML a markdown library produces straight to a page. It renders the markdown, then cleans the result, and only the cleaned HTML reaches a visitor. A template [renders markdown through one filter](../how-to/extending-pages/render-markdown-in-a-template.md) that does both steps. The cleaning keeps only the tags, attributes and link schemes a portal allows, so scripts, event-handler attributes, images from other servers and the address of a `javascript:` or plain `http:` link are removed. It gives links `rel="noopener noreferrer"`.
+FairDM therefore never sends the HTML a markdown library produces straight to a page. It renders the markdown, then cleans the result, and only the cleaned HTML reaches a visitor. A template [renders markdown through one filter](../how-to/render-markdown-in-a-template.md) that does both steps. The cleaning keeps only the tags, attributes and link schemes a portal allows, so scripts, event-handler attributes, images from other servers and the address of a `javascript:` or plain `http:` link are removed. It gives links `rel="noopener noreferrer"`.
 
 ## One function renders it
 

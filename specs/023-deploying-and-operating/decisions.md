@@ -696,7 +696,7 @@ Checked against the code on this branch. Each item names the material above that
   version of their own in `docs/framework/explanation/how-the-container-images-are-versioned.md`.
   Backups are `back-up-a-portal.md` and `restore-a-portal-from-a-backup.md` in the same how-to
   folder. The settings reference is `docs/framework/reference/settings-and-deployment/settings.md`.
-  The control room is `docs/framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md`
+  The control room is `docs/framework/how-to/change-who-can-open-the-control-room.md`
   and `docs/administrators/how-to/check-the-portals-services-in-the-control-room.md`. Using the
   development image for local work is described with developing a portal (FS-024).
 - **A production portal has no local-disk storage, for files or for backups** (backups, research
@@ -729,5 +729,5 @@ Checked against the code on this branch. Each item names the material above that
 - **A superuser must also be staff to open the control room** (control room, Clarifications "Who
   can open the dashboard?" and research finding 2). The panels check `is_staff` before
   `is_superuser`, as finding 2 found, and
-  `docs/framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md` says a
+  `docs/framework/how-to/change-who-can-open-the-control-room.md` says a
   superuser whose staff flag is cleared is refused.

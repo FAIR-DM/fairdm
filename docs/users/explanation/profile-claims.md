@@ -71,7 +71,7 @@ A deactivated profile refuses every route for a reason of the same kind. Deactiv
 
 ## Related pages
 
-- [Profile claiming](../../framework/reference/people-and-accounts/profile-claiming.md) lists the functions and exceptions.
+- [Profile claiming](../../framework/reference/profile-claiming.md) lists the functions and exceptions.
 - [Claiming audit logs](../../administrators/reference/claiming-audit-log.md) describes the log an administrator reads.
 - [How to merge two person records](../../administrators/how-to/merge-two-person-records.md) walks through a merge.
 - [How to set up your profile](../set-up-your-profile.md) describes the "Is this you?" step.

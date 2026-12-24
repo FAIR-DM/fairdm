@@ -2,7 +2,7 @@
 
 A registration is a `ModelConfiguration` subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses.
 
-This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](../../framework/reference/registering-types/registry.md).
+This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](../../framework/reference/registry.md).
 
 ## Import
 
@@ -170,7 +170,7 @@ Each of these replaces one generated component. Each has the type `type | str | 
 | `serializer_class` | serializer | `rest_framework.serializers.BaseSerializer`, and the base serializer of the type's kind when the API loads: `BaseSampleSerializer` or `BaseMeasurementSerializer` |
 | `admin_class` | admin | `django.contrib.admin.ModelAdmin`, and `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind |
 
-A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. [Customising a generated component](../../framework/how-to/extending-pages/customise-a-generated-component.md) shows each way to take one over.
+A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. [Customising a generated component](../../framework/how-to/customise-a-generated-component.md) shows each way to take one over.
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python

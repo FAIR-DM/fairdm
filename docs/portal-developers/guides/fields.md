@@ -128,7 +128,7 @@ sample.location_uncertainty = 5
 sample.save()
 ```
 
-All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. `BaseSampleConfiguration.fields` includes `location`, so the sediment sample's form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. It reads signed decimal degrees and refuses anything else with a message. The [location reference](../../framework/reference/data-model/location.md) describes the fields and the input.
+All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. `BaseSampleConfiguration.fields` includes `location`, so the sediment sample's form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. It reads signed decimal degrees and refuses anything else with a message. The [location reference](../../framework/reference/location.md) describes the fields and the input.
 
 Each record keeps its own copy of where it is. Two samples taken at the same coordinates hold a point each, so correcting one never moves the other. A borehole or a station that is a thing in its own right is a sample of its own, with the samples cut from it as its children. [The project decided against shared location rows](../../adr/0032-a-location-is-a-value-on-each-record.md) because they would group records by matching numbers rather than by site.
 
@@ -159,4 +159,4 @@ SedimentSample.objects.inside((8.0, 47.0, 9.0, 48.0))  # west, south, east, nort
 GrainSizeMeasurement.objects.nearest(site, user=request.user)
 ```
 
-A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. [Finding records by where they are](../../framework/how-to/data-in-code/find-records-by-where-they-are.md) covers each lookup and boxes that cross the 180th meridian.
+A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. [Finding records by where they are](../../framework/how-to/find-records-by-where-they-are.md) covers each lookup and boxes that cross the 180th meridian.
