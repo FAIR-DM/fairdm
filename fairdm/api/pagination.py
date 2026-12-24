@@ -36,9 +36,7 @@ class FairDMPagination(PageNumberPagination):
         return api_settings.PAGE_SIZE
 
     def get_page_size(self, request) -> int | None:
-        """Return the page size the caller asked for,
-
-        held to the ceiling that applies to them.
+        """Return the requested page size, held to the caller's ceiling.
 
         Args:
             request: The request being answered.

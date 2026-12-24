@@ -1,6 +1,4 @@
-"""The limits on how often a caller may use the API, the autocomplete addresses and
-
-the search.
+"""How often a caller may use the API, the autocomplete and the search.
 
 Each kind of caller has two limits, one over a short window to stop a burst and one over
 a day. Every rate is read from ``REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`` under the
@@ -14,9 +12,7 @@ from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 
 def seconds_to_wait(request, view, throttle_classes):
-    """Return how long a caller must wait before the request is answered,
-
-    if it is refused.
+    """Return how long a refused caller must wait, or ``None`` if allowed.
 
     Args:
         request: The request being answered.

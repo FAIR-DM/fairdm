@@ -457,10 +457,7 @@ class TestChecks:
 
 @pytest.fixture
 def counting_cache(monkeypatch):
-    """Give the throttles a cache that stores counts:
-
-    the test settings use one that stores none.
-    """
+    """Give the throttles a counting cache; the test settings store none."""
     cache = LocMemCache("site-search-throttle-test", {})
     cache.clear()
     monkeypatch.setattr(SimpleRateThrottle, "cache", cache)

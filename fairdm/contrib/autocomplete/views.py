@@ -495,9 +495,7 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
         return released_to_everyone()
 
     def requested_type(self):
-        """Return the registered type the request narrows the records to,
-
-        if it names one.
+        """Return the registered type the request narrows to, if any.
 
         Returns:
             The model class, or ``None`` when the request names no type or one that is
@@ -519,9 +517,7 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
         return None
 
     def matching(self, query):
-        """Match on a registered type's own search fields too,
-
-        when the request narrows to one.
+        """Also match a registered type's own search fields, when narrowed to one.
 
         The type's fields can live on the type's own table, so they are searched through
         the type's own queryset.
@@ -589,10 +585,7 @@ class SampleAutocompleteView(DatasetRecordsAutocompleteView):
         return super().exact_q(query) | Q(pk__in=identified.values("related_id"))
 
     def matching(self, query):
-        """Match the text on the search lookups, on an identifier that contains it,
-
-        and exactly.
-        """
+        """Match the text on the search lookups, an identifier, and exactly."""
         identified = SampleIdentifier.objects.filter(value__icontains=query)
         return super().matching(query) | Q(pk__in=identified.values("related_id"))
 

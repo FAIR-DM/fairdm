@@ -28,9 +28,7 @@ MESSAGE = _("Too many searches. Try again in a moment.")
 
 
 def refusal(request, view, throttles, *, as_fragment=False):
-    """Return the answer to a visitor who is over a limit,
-
-    or ``None`` when they are not.
+    """Return the answer to a visitor over a limit, or ``None``.
 
     Args:
         request: The request being answered.

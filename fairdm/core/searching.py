@@ -7,9 +7,7 @@ is found on the others.
 
 
 class SearchFields:
-    """The ORM paths a record of each kind is searched by,
-
-    as case-insensitive substrings.
+    """The ORM paths each kind is searched by, as case-insensitive substrings.
 
     A registered sample or measurement type is searched by its kind's paths and by its
     own ``search_fields`` as well.

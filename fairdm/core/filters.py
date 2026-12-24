@@ -80,9 +80,7 @@ class ConceptTypeFilter(django_filters.ModelChoiceFilter):
 
 
 class PartialDateFilterField(forms.CharField):
-    """A ``CharField`` that validates its value as a year, a year and month,
-
-    or a full date.
+    """A ``CharField`` that takes a year, a year and month, or a full date.
 
     It uses the model field's own parser rather than a second regex that could drift
     from it. A plain ``CharFilter`` let any string through, and the request failed later
@@ -90,10 +88,7 @@ class PartialDateFilterField(forms.CharField):
     """
 
     def to_python(self, value):
-        """Raise a ``ValidationError`` unless the value is ``YYYY``, ``YYYY-MM``,
-
-        or ``YYYY-MM-DD``.
-        """
+        """Refuse a value that is not ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``."""
         value = super().to_python(value)
         if value:
             PartialDateField().to_python(value)
@@ -101,10 +96,7 @@ class PartialDateFilterField(forms.CharField):
 
 
 class PartialDateFilter(django_filters.CharFilter):
-    """A ``CharFilter`` whose form field validates a partial date string,
-
-    before it reaches the ORM.
-    """
+    """A ``CharFilter`` that validates a partial date before the ORM sees it."""
 
     field_class = PartialDateFilterField
 
