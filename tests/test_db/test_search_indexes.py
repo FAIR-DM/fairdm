@@ -14,9 +14,11 @@ pytestmark = pytest.mark.django_db
 
 def plan(queryset):
     """Return PostgreSQL's plan for the queryset, with a sequential scan ruled out."""
-    sql, params = queryset.query.sql_with_params()
+    # Unordered, so the planner is not drawn to an index that returns rows in an order.
+    sql, params = queryset.order_by().query.sql_with_params()
     with connection.cursor() as cursor:
         cursor.execute("SET LOCAL enable_seqscan = off")
+        cursor.execute("SET LOCAL enable_indexscan = off")
         cursor.execute(f"EXPLAIN {sql}", params)
         return "\n".join(row[0] for row in cursor.fetchall())
 
