@@ -96,7 +96,7 @@ A filter set mixin is a `django_filters.FilterSet` subclass, because django-filt
 
 ### `SampleFilterMixin`
 
-Module: `fairdm.core.sample.filters`. It declares every filter below, so a filter set built on it has them whatever the sample type.
+Module: `fairdm.core.sample.filters`. It extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest, so a filter set built on it has them all whatever the sample type.
 
 | Filter | Type | What it does |
 |---|---|---|
@@ -117,7 +117,7 @@ Module: `fairdm.core.sample.filters`. The filter set for `Sample` itself, built 
 
 ### `MeasurementFilterMixin`
 
-Module: `fairdm.core.measurement.filters`. It declares every filter below, and its `Meta.fields` is `["dataset", "sample", "polymorphic_ctype"]`. Its `toolbar_filters` is `("q", "dataset", "sample")`, drawn in the toolbar of a table of measurements.
+Module: `fairdm.core.measurement.filters`. It extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest. Its `Meta.fields` is `["dataset", "sample", "polymorphic_ctype"]`. Its `toolbar_filters` is `("q", "dataset", "sample")`, drawn in the toolbar of a table of measurements.
 
 | Filter | Type | What it does |
 |---|---|---|
@@ -136,6 +136,10 @@ GrainSizeMeasurementFilter({"q": "Run", "date_after": "2025"}, queryset=queryset
 
 Module: `fairdm.core.measurement.filters`. The filter set for `Measurement` itself. Every filter comes from `MeasurementFilterMixin`, and `Meta.fields` adds `date_after` and `date_before`.
 
+### `DatasetRecordFilterSet`
+
+Module: `fairdm.core.filters`. The filters a sample and a measurement have in common, declared once: `dataset` (a `RecordMultipleFilter` at `public` scope), `description` (a `CharFilter` on the description text, contains) and `date_after` and `date_before` (`PartialDateFilter` on the dates' values). `SampleFilterMixin` and `MeasurementFilterMixin` extend it.
+
 ### `ConceptTypeFilter`
 
 Module: `fairdm.core.filters`. A drop-down filter over the `type` of a typed row. Pass the row model as `row_model`, such as `DatasetDate`, and the path to the row's type as `field_name`, such as `dates__type`. It offers the concepts the row's collection holds, in the collection's order, each shown by name in the reading language. The value in the address is the concept's address.
@@ -149,7 +153,7 @@ date_type = ConceptTypeFilter(row_model=MeasurementDate, field_name="dates__type
 
 ### `RecordTypeFilter`
 
-Module: `fairdm.core.filters`. A `ModelChoiceFilter` over content types whose field, `RecordTypeChoiceField`, labels each option with the model's verbose name, such as "XRF Measurement" rather than "Demo | XRF Measurement". Set its `queryset` to the content types to offer.
+Module: `fairdm.core.filters`. A `ModelChoiceFilter` over content types whose field, `RecordTypeChoiceField`, labels each option with the model's verbose name, such as "XRF Measurement" rather than "Demo | XRF Measurement". Set its `queryset` to the content types to offer, or call `offer_types(models)` with the model classes, such as `registry.samples`, to offer exactly those.
 
 ```python
 from django.contrib.contenttypes.models import ContentType
@@ -164,10 +168,10 @@ kind = RecordTypeFilter(
 
 ### `PartialDateFilter`
 
-Module: `fairdm.core.measurement.filters`. A `CharFilter` whose form field, `PartialDateFilterField`, accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD` and refuses anything else as a form error.
+Module: `fairdm.core.filters`. A `CharFilter` whose form field, `PartialDateFilterField`, accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD` and refuses anything else as a form error.
 
 ```python
-from fairdm.core.measurement.filters import PartialDateFilter
+from fairdm.core.filters import PartialDateFilter
 
 collected_after = PartialDateFilter(field_name="collected_on", lookup_expr="gte")
 ```

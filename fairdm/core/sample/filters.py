@@ -5,10 +5,7 @@ from controlled_vocabularies.models import Record
 from django.utils.translation import gettext_lazy as _
 from mvp.filters import SearchFilter
 
-from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
-from fairdm.core.filters import RecordTypeFilter
-from fairdm.core.measurement.filters import PartialDateFilter
+from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.sample.models import Sample
 from fairdm.core.vocabularies import SAMPLE_STATUS
 
@@ -16,7 +13,7 @@ from fairdm.core.vocabularies import SAMPLE_STATUS
 SEARCH_FIELDS = ["name", "local_id", "uuid"]
 
 
-class SampleFilterMixin(django_filters.FilterSet):
+class SampleFilterMixin(DatasetRecordFilterSet):
     """Reusable base carrying the filters every sample type inherits.
 
     A ``FilterSet`` subclass rather than a plain mixin, because django-filter only collects
@@ -24,9 +21,8 @@ class SampleFilterMixin(django_filters.FilterSet):
     ``model``, or the metaclass would generate a full, unused Sample filter set whenever this
     class or a subclass is defined. ``Meta.fields`` is a list a subclass's own ``Meta`` can extend.
 
-    The dataset filter is a ``RecordMultipleFilter`` at public scope, so a visitor and a
-    signed-in researcher are offered the same public datasets. Ticking several narrows the list
-    to the samples of any of them.
+    ``dataset``, ``description``, ``date_after`` and ``date_before`` come from
+    ``DatasetRecordFilterSet``.
 
     Args:
         *args: Positional arguments passed to ``FilterSet``.
@@ -35,10 +31,6 @@ class SampleFilterMixin(django_filters.FilterSet):
     Attributes:
         q: Search across name, local_id and uuid.
         status: Filter by custody status.
-        dataset: Filter by parent dataset.
-        description: Search in the description text.
-        date_after: Filter to dates on or after a date.
-        date_before: Filter to dates on or before a date.
 
     Example:
         ```python
@@ -64,27 +56,7 @@ class SampleFilterMixin(django_filters.FilterSet):
         empty_label=_("Any status"),
     )
 
-    dataset = RecordMultipleFilter(DatasetMultipleChoiceField, field_name="dataset")
-
     q = SearchFilter(fields=SEARCH_FIELDS, label=_("Search"))
-
-    description = django_filters.CharFilter(
-        field_name="descriptions__value",
-        lookup_expr="icontains",
-        label=_("Description contains"),
-    )
-
-    date_after = PartialDateFilter(
-        field_name="dates__value",
-        lookup_expr="gte",
-        label=_("Date after"),
-    )
-
-    date_before = PartialDateFilter(
-        field_name="dates__value",
-        lookup_expr="lte",
-        label=_("Date before"),
-    )
 
     class Meta:
         fields = ["status", "dataset", "polymorphic_ctype"]

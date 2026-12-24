@@ -218,7 +218,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 ## Code
 
 - `fairdm/views/base.py` (`FairDMListView`, `FairDMTableView`); `fairdm/core/filters.py` (`BaseListFilter`, `RecordTypeFilter`)
-- The list filter sets: `fairdm/core/project/filters.py` (`ProjectFilter`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`, `MeasurementFilter`, `PartialDateFilter`), `fairdm/contrib/contributors/filters.py` (`PersonFilter`, `OrganizationFilter`)
+- The list filter sets: `fairdm/core/project/filters.py` (`ProjectFilter`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`, `MeasurementFilter`), `fairdm/core/filters.py` (`DatasetRecordFilterSet`, the filters a sample and a measurement share, and `PartialDateFilter`), `fairdm/contrib/contributors/filters.py` (`PersonFilter`, `OrganizationFilter`)
 - `fairdm/contrib/autocomplete/filters.py` (`RecordMultipleFilter`, `TagFilter`); `fairdm/contrib/collections/views.py` (`DataTableView`), `plugins.py` (`RecordsTab.scope_filters`); `fairdm/registry/factories.py` (`PublishedChoicesMixin`); `fairdm/api/filters.py` (`DatasetFilterSet.match_relations_on_uuid`)
 - `fairdm/search.py` (`RecordKind`, the seven kinds, `register_kinds`); `fairdm/apps.py`; `fairdm/conf/urls.py` (`search/`); `fairdm/conf/settings/addons.py` (`MVP_CONFIG["layout"]`)
 - From django-mvp: `mvp.filters.SearchFilter` and `SortFilter`, `mvp.views.MVPListView`, `mvp.search`; from django-mvp-tables: `mvp_tables.views.MVPTableView`
