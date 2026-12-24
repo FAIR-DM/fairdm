@@ -1,0 +1,39 @@
+"""Tests that the searches a list runs are served by the trigram indexes."""
+
+import pytest
+from django.db import connection
+from mvp.filters import SearchFilter
+
+from fairdm.contrib.contributors.models import Person
+from fairdm.core.measurement.models import Measurement
+from fairdm.core.sample.models import Sample
+from fairdm.core.searching import SearchFields
+
+pytestmark = pytest.mark.django_db
+
+
+def plan(queryset):
+    """Return PostgreSQL's plan for the queryset, with a sequential scan ruled out."""
+    sql, params = queryset.query.sql_with_params()
+    with connection.cursor() as cursor:
+        cursor.execute("SET LOCAL enable_seqscan = off")
+        cursor.execute(f"EXPLAIN {sql}", params)
+        return "\n".join(row[0] for row in cursor.fetchall())
+
+
+class TestTrigramIndexes:
+    def test_a_search_over_fields_of_one_table_reads_an_index_for_each_field(self):
+        searches = {
+            Sample: SearchFields.sample,
+            Measurement: SearchFields.measurement,
+            Person: SearchFields.person,
+        }
+
+        unserved = {}
+        for model, fields in searches.items():
+            queryset = SearchFilter(fields=fields).filter(model.objects.all(), "abc")
+            scans = plan(queryset).count("Bitmap Index Scan on")
+            if scans < len(fields):
+                unserved[model.__name__] = scans
+
+        assert unserved == {}

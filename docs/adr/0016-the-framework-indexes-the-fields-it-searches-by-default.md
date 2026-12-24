@@ -5,13 +5,49 @@
 ## Decision
 
 A registration declares which of its type's fields search covers. Where it declares none, search
-covers the record's name.
+covers the fields every record of its kind is searched by (`fairdm.core.searching.SearchFields`).
 
-The framework indexes what it searches by default, and no further. A field a model author names in
-`search_fields` is the author's to index, and the documentation says so.
+The framework indexes the text fields of its own models that it searches by default, and no
+further. A field a model author names in `search_fields` is the author's to index, and the
+documentation says so, with an example.
 
 A declared path that names no field, or that resolves to a field a substring match cannot read, is
 refused when the server starts rather than on the first search a visitor types.
+
+## What is indexed
+
+PostgreSQL runs a case-insensitive substring match (`icontains`) as
+`UPPER(column::text) LIKE UPPER('%word%')`. An index on the bare column is never used for it. The
+framework therefore adds a GIN index with trigram operators (`pg_trgm`) on exactly that expression,
+through `fairdm.db.indexes.trigram_index`:
+
+- the name of a project, dataset, sample, measurement, person and organisation;
+- the local ID of a sample and of a measurement;
+- the UUID of a project, dataset, sample and measurement, read as text;
+- the alternative names of a person and an organisation, read as text;
+- the value of a project, dataset and sample identifier.
+
+A project's visibility and status carry ordinary B-tree indexes, because lists and permission
+checks filter on them.
+
+The extension is installed by the first of these migrations. It is a trusted extension from
+PostgreSQL 13, so the database owner can create it; a database user who cannot must create it
+beforehand.
+
+A search matches a record when any one of its fields matches, so one field without an index makes
+PostgreSQL read the whole table for the search however many of the others have one. That is why the
+UUID and the alternative names are indexed although nobody types most of them.
+
+## What is not indexed
+
+- **The long description text** of a dataset (`descriptions__value`). A trigram index over free
+  text is large and slow to maintain, so the dataset list's search reads the table.
+- **Keywords** (`keywords__search_text`), which belong to another package's model.
+- **A search that crosses to another table.** A project's or dataset's identifier is on a table of
+  its own, and PostgreSQL cannot combine an index on one table with a match on a joined table in the
+  same condition. The identifier values are indexed, and the name and UUID indexes serve a search by
+  one of them alone, but the list's search over all of them reads the project or dataset rows.
+- **A registration's own `search_fields`.** They are the author's to index.
 
 ## Why
 
@@ -40,3 +76,8 @@ Search behaviour is a property of a registration, readable from it without runni
 
 A portal that adds a searchable field and no index gets a sequential scan, and that is the portal's
 call to make. The framework does not prevent it.
+
+A portal's database needs the `pg_trgm` extension, and the user that runs the migrations must be
+able to create it.
+
+Writing a record updates its trigram indexes, which costs more than a B-tree index does.

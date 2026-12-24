@@ -8,6 +8,21 @@ import factory.random
 import faker
 import pytest
 from django.apps import apps
+from django.db import connections
+from django.db.models.signals import pre_migrate
+
+
+def create_trigram_extension(using, **kwargs):
+    """Install ``pg_trgm`` before the test database's tables are built.
+
+    The suite builds its tables without running migrations, and the trigram indexes need the
+    extension that the migrations install.
+    """
+    with connections[using].cursor() as cursor:
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
+
+
+pre_migrate.connect(create_trigram_extension, dispatch_uid="create_trigram_extension")
 
 
 @pytest.hookimpl(tryfirst=True)

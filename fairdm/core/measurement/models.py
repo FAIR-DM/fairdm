@@ -13,6 +13,7 @@ from pint.errors import DimensionalityError
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.db import models
+from fairdm.db.indexes import trigram_index
 from fairdm.utils.location.db import geography_index, location_constraints
 
 from ..abstract import (
@@ -149,6 +150,9 @@ class Measurement(BasePolymorphicModel):
         default_related_name = "measurements"
         indexes = [
             models.Index(fields=["modified"], name="measurement_modified_idx"),
+            trigram_index("name", "measurement_name_trgm_idx"),
+            trigram_index("local_id", "measurement_lid_trgm_idx"),
+            trigram_index("uuid", "measurement_uuid_trgm_idx"),
             geography_index("measurement_location_geog_idx"),
         ]
         constraints = location_constraints()

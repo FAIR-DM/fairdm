@@ -33,6 +33,7 @@ from fairdm.core.abstract import AbstractIdentifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
 from fairdm.db import models
+from fairdm.db.indexes import trigram_index
 from fairdm.db.fields import PartialDateField
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
 from fairdm.portal_roles import PortalRoles
@@ -229,6 +230,10 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         verbose_name = _("contributor")
         verbose_name_plural = _("contributors")
         default_related_name = "contributors"
+        indexes = [
+            trigram_index("name", "contributor_name_trgm_idx"),
+            trigram_index("alternative_names", "contributor_altname_trgm_idx"),
+        ]
 
     def record_fetch(self, data):
         """Hold a record fetched from the external provider, dated today, without saving.
