@@ -57,7 +57,9 @@ class SearchView(mvp_views.SearchView):
 
     def dispatch(self, request, *args, **kwargs):
         """Refuse a visitor over a limit, before anything is searched."""
-        return refusal(request, self, PAGE_THROTTLES) or super().dispatch(request, *args, **kwargs)
+        return refusal(request, self, PAGE_THROTTLES) or super().dispatch(
+            request, *args, **kwargs
+        )
 
 
 def search_panel(request):
@@ -73,6 +75,6 @@ def search_panel(request):
     # errors and leaves the dialog as it was), so a visitor over a limit would see it stop
     # without a word. The message goes back as a fragment with status 200 instead; the
     # Retry-After header still says when to try again.
-    return refusal(request, None, PANEL_THROTTLES, as_fragment=True) or mvp_views.search_panel(
-        request
-    )
+    return refusal(
+        request, None, PANEL_THROTTLES, as_fragment=True
+    ) or mvp_views.search_panel(request)

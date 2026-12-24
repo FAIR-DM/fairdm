@@ -549,4 +549,3 @@ class DatasetIdentifier(AbstractIdentifier):
         help_text=_("The dataset this identifier belongs to."),
         on_delete=models.CASCADE,
     )
-
