@@ -58,7 +58,7 @@ def beyond_the_creators(record):
 
 
 def credited(record, role=None, **name):
-    """Credit a new person on the record, by default under the first role its type offers."""
+    """Credit a new person on the record, by default under its type's first role."""
     role = role or collection_members(record.CONTRIBUTOR_ROLES)[0].uri
     person = PersonFactory(email=f"private-{uuid4().hex}@example.org", **name)
     Contribution.add_to(person, record, roles=[role])

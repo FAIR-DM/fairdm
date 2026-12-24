@@ -3823,7 +3823,8 @@ class TestReferencesFollowTheLists:
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
         promoted = unlisted.is_superuser
         if promoted:
-            # A superuser cannot be credited, but a person promoted later keeps their credits.
+            # A superuser cannot be credited, but a person promoted later keeps their
+            # credits.
             Person.objects.filter(pk=unlisted.pk).update(is_superuser=False)
         credit = add_credit(dataset, unlisted, roles=2)
         if promoted:

@@ -670,7 +670,7 @@ class ContributionListSerializer(serializers.ListSerializer):
     """
 
     def to_representation(self, data):
-        """Serialize the credits, reading missing names for the whole list in one query."""
+        """Serialize the credits, reading missing names for the list in one query."""
         credits_ = list(data.all() if isinstance(data, BaseManager) else data)
         unnamed = [credit for credit in credits_ if not hasattr(credit, "given_name")]
         if unnamed:

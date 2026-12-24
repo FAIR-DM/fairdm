@@ -585,7 +585,9 @@ class TestContributionUniqueness:
             roles=[f"{CONTRIBUTOR_ROLES}/project-member"],
         )
         contribution = Contribution.add_to(
-            person, project_for_contributions, roles=[f"{CONTRIBUTOR_ROLES}/project-leader"]
+            person,
+            project_for_contributions,
+            roles=[f"{CONTRIBUTOR_ROLES}/project-leader"],
         )
 
         assert (

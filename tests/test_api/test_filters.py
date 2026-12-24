@@ -734,11 +734,16 @@ class TestContributorRecords:
             self.credit(self.public_dataset(), person)
             return person.pk
         superuser = request.param == "superuser"
-        hidden = PersonFactory(is_active=True) if superuser else PersonFactory(email="AnonymousUser")
+        hidden = (
+            PersonFactory(is_active=True)
+            if superuser
+            else PersonFactory(email="AnonymousUser")
+        )
         self.credit(self.public_project(), hidden)
         self.credit(self.public_dataset(), hidden)
         if superuser:
-            # A superuser cannot be credited, but a person promoted later keeps their credits.
+            # A superuser cannot be credited, but a person promoted later keeps their
+            # credits.
             type(hidden).objects.filter(pk=hidden.pk).update(is_superuser=True)
         return hidden.uuid
 

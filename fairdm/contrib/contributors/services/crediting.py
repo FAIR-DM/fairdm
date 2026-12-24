@@ -170,9 +170,9 @@ class Crediting:
     def credit(self, contributor, *, roles=(), organization=None):
         """Credit a contributor on the record, adding roles to a credit already there.
 
-        A contributor already listed keeps their level, organization and place; only the roles
-        are added. Anyone else is listed through ``add``, so its refusals apply, and then given
-        the roles.
+        A contributor already listed keeps their level, organization and place; only the
+        roles are added. Anyone else is listed through ``add``, so its refusals apply,
+        and then given the roles.
 
         Args:
             contributor: The person or organization to credit.
@@ -184,9 +184,9 @@ class Crediting:
             The contribution, new or already there.
 
         Raises:
-            ValidationError: With code ``role_not_offered`` when a role is not in the group the
-                record's type offers, and the codes ``add`` raises for a contributor who cannot
-                be listed. Nothing is saved.
+            ValidationError: With code ``role_not_offered`` when a role is not in the
+                group the record's type offers, and the codes ``add`` raises for a
+                contributor who cannot be listed. Nothing is saved.
         """
         contributor = contributor.get_real_instance()
         roles = list(roles)

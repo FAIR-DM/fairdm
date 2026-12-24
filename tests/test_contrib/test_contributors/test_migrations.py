@@ -502,8 +502,9 @@ class TestDeleteCreditsWithNoContributor:
         project = ProjectFactory()
         kept = ContributionFactory(content_object=project, contributor=somebody)
         content_type = ContentType.objects.get_for_model(project)
-        # The test database is built from the models, so it requires a contributor. Allow none
-        # for this test, as the database did before the upgrade; the rollback restores it.
+        # The test database is built from the models, so it requires a contributor.
+        # Allow none for this test, as the database did before the upgrade; the rollback
+        # restores it.
         with connection.cursor() as cursor:
             cursor.execute("SET CONSTRAINTS ALL IMMEDIATE")
             cursor.execute(

@@ -71,8 +71,9 @@ class RelatedObjectMixin:
 class CreatedByUserMixin:
     """Record the user who creates an object, and credit them as its creator.
 
-    Put it before the create view in the bases. The creator is listed at the manage level with
-    the roles in ``CREATOR_ROLES``. A superuser is recorded as the creator but not credited.
+    Put it before the create view in the bases. The creator is listed at the manage
+    level with the roles in ``CREATOR_ROLES``. A superuser is recorded as the creator
+    but not credited.
     """
 
     def form_valid(self, form):
@@ -84,7 +85,8 @@ class CreatedByUserMixin:
         Returns:
             The response of the create view.
         """
-        # `created_by` is editable=False, so it is set from the request user, never the form.
+        # `created_by` is editable=False, so it is set from the request user, never the
+        # form.
         form.instance.created_by = self.request.user
         response = super().form_valid(form)
         Crediting(self.object).make_creator(self.request.user, roles=CREATOR_ROLES)

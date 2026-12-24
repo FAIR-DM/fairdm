@@ -775,7 +775,8 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     def add_to(self, obj, roles=None):
         """Credit the contributor on an object, adding roles to any already recorded.
 
-        The credit is made through ``Crediting.credit``, so it refuses what that refuses.
+        The credit is made through ``Crediting.credit``, so it refuses what that
+        refuses.
 
         Args:
             obj: A project, dataset, sample or measurement.
@@ -785,8 +786,8 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
             The contribution, created if it did not exist.
 
         Raises:
-            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account that
-                stands for visitors, or a role the record's type does not offer.
+            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account
+                that stands for visitors, or a role the record's type does not offer.
         """
         return Contribution.add_to(self, obj, roles)
 
@@ -832,8 +833,9 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         default=False,
         db_index=True,
         help_text=_(
-            "Whether this person has taken over their profile by signing in. It is off for a "
-            "profile that was created for them, or that they were invited to claim."
+            "Whether this person has taken over their profile by signing in. It is "
+            "off for a profile that was created for them, or that they were invited "
+            "to claim."
         ),
     )
 
@@ -2242,23 +2244,23 @@ class Contribution(LifecycleModelMixin, OrderedModel):
     def add_to(cls, contributor, obj, roles=None, affiliation=None):
         """Credit a contributor on an object, adding roles to any already recorded.
 
-        The credit is made through ``Crediting.credit``, so it refuses what that refuses. A
-        person credited for the first time starts at the view level. A sample or measurement
-        held as its base class is credited under its real type.
+        The credit is made through ``Crediting.credit``, so it refuses what that
+        refuses. A person credited for the first time starts at the view level. A sample
+        or measurement held as its base class is credited under its real type.
 
         Args:
             contributor: The person or organisation to credit.
             obj: The project, dataset, sample or measurement.
             roles: Addresses of contributor role concepts.
-            affiliation: The organisation to set on a newly created credit. It is listed on
-                the record too if it is not already.
+            affiliation: The organisation to set on a newly created credit. It is listed
+                on the record too if it is not already.
 
         Returns:
             The contribution, created if it did not exist.
 
         Raises:
-            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account that
-                stands for visitors, or a role the record's type does not offer.
+            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account
+                that stands for visitors, or a role the record's type does not offer.
         """
         from .services.crediting import Crediting
 
@@ -2269,8 +2271,9 @@ class Contribution(LifecycleModelMixin, OrderedModel):
     def save(self, *args, **kwargs):
         """Refuse to credit a superuser outside debug mode, then save.
 
-        Only a new credit, or one moved to another contributor, is checked. A person made a
-        superuser after being credited keeps the credit, and it can still be edited.
+        Only a new credit, or one moved to another contributor, is checked. A person
+        made a superuser after being credited keeps the credit, and it can still be
+        edited.
         """
         if (
             settings.DEBUG is False
