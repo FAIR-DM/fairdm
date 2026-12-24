@@ -2,6 +2,7 @@
 
 import django_filters
 from controlled_vocabularies.models import Record
+from django.contrib.contenttypes.models import ContentType
 from django.utils.translation import gettext_lazy as _
 from django_filters import rest_framework as df
 from django_filters.fields import ModelChoiceField
@@ -32,6 +33,15 @@ class RecordTypeFilter(django_filters.ModelChoiceFilter):
     """Filter a polymorphic record by its concrete type, offered by verbose name."""
 
     field_class = RecordTypeChoiceField
+
+    def offer_types(self, models):
+        """Offer exactly the given models, in place of any choices set before.
+
+        Args:
+            models: The model classes to offer, such as ``registry.samples``.
+        """
+        kinds = ContentType.objects.get_for_models(*models).values()
+        self.queryset = ContentType.objects.filter(pk__in=[kind.pk for kind in kinds])
 
 
 class ConceptTypeFilter(django_filters.ModelChoiceFilter):

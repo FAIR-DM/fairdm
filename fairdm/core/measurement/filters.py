@@ -115,17 +115,10 @@ class MeasurementFilterMixin(django_filters.FilterSet):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        from django.contrib.contenttypes.models import ContentType
-
         from fairdm.registry import registry
 
         if "polymorphic_ctype" in self.filters:
-            registered_content_types = ContentType.objects.get_for_models(
-                *registry.measurements
-            ).values()
-            self.filters["polymorphic_ctype"].queryset = ContentType.objects.filter(
-                pk__in=[ct.pk for ct in registered_content_types]
-            )
+            self.filters["polymorphic_ctype"].offer_types(registry.measurements)
 
     class Meta:
         fields = ["dataset", "sample", "polymorphic_ctype"]

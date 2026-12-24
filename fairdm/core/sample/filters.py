@@ -110,11 +110,10 @@ class SampleFilter(SampleFilterMixin, django_filters.FilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        from django.contrib.contenttypes.models import ContentType
 
-        self.filters["polymorphic_ctype"].queryset = ContentType.objects.filter(
-            app_label__in=["fairdm_core", "demo"]
-        )
+        from fairdm.registry import registry
+
+        self.filters["polymorphic_ctype"].offer_types(registry.samples)
 
     class Meta(SampleFilterMixin.Meta):
         model = Sample
