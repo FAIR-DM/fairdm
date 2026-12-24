@@ -3,16 +3,24 @@
 
 {% block page.content %}
   {% holds_level "edit" base_object as can_decide %}
-  <ul class="flex flex-col gap-2">
-    {% for loan in loans %}
-      <li>
-        {{ loan.borrower }}, {{ loan.get_status_display|lower }}: {{ loan.purpose }}
-        {% if can_decide %}
-          <a class="link" href="{% plugin_url 'loans-loan-decision' pk=loan.pk %}">{% translate "Decide" %}</a>
-        {% endif %}
-      </li>
-    {% empty %}
-      <li>{% translate "Nobody has asked to borrow this sample." %}</li>
-    {% endfor %}
-  </ul>
+  {% if loans %}
+    <c-list label="{% translate "Loans" %}">
+      {% for loan in loans %}
+        <c-mvp.list.row id="loan-{{ loan.pk }}" label="{{ loan.borrower }}" lead="{{ loan.purpose }}">
+          <c-contributor.item :contributor="loan.borrower" secondary="{{ loan.purpose }}" class="list-col-grow" />
+          <c-badge text="{{ loan.get_status_display }}" size="sm" soft />
+          {% if can_decide %}
+            <c-slot name="actions">
+              <c-mvp.list.row.action text="{% translate "Decide" %}" icon="edit" main
+                                     href="{% plugin_url 'loans-loan-decision' pk=loan.pk %}" />
+            </c-slot>
+          {% endif %}
+        </c-mvp.list.row>
+      {% endfor %}
+    </c-list>
+  {% else %}
+    {% translate "Nobody has asked to borrow this sample" as heading %}
+    {% translate "Requests to borrow the sample will be listed here for the sample's team to decide on." as message %}
+    <c-mvp.page.list.empty icon="share" heading="{{ heading }}" message="{{ message }}" />
+  {% endif %}
 {% endblock page.content %}

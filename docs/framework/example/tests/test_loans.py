@@ -73,7 +73,10 @@ def test_the_team_sees_the_tab_and_the_loans(client, sample):
     assert page.status_code == 200
     # The record comes to the plugin as its own type.
     assert type(page.context["base_object"]) is SedimentSample
-    assert "Ada Byron, requested: Pollen" in page.text
+    assert 'id="loan-' in page.text
+    assert "Ada Byron" in page.text
+    assert "Pollen" in page.text
+    assert ">Requested</span>" in page.text
     # Only someone who may edit the sample is offered the decision.
     assert "/decide/" not in page.text
 
@@ -100,6 +103,15 @@ def test_the_tab_comes_after_the_tabs_fairdm_gives_a_sample(client, sample):
         "measurements": 400,
         "loans": 500,
     }
+
+
+@pytest.mark.django_db
+def test_a_sample_nobody_has_asked_for_says_so(client, sample):
+    client.force_login(on_team(sample, ContributionLevel.VIEW))
+
+    page = client.get(reverse(sample, "loans"))
+
+    assert "Nobody has asked to borrow this sample" in page.text
 
 
 @pytest.mark.django_db

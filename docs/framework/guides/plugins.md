@@ -43,6 +43,15 @@ In the view, the record is `self.base_object`. It is fetched once for each reque
 
 `page_view.html` is the page layout every FairDM page extends. Fill its `page.content` block and the page keeps its header, its breadcrumb trail and the record's tabs. `Plugin` puts the record in the context as `base_object`, and `page_title` ends the breadcrumb trail. The [plugin reference](../reference/plugins-and-addons/plugins.md#context) lists every key it adds.
 
+The template writes no markup of its own. Every part of it is a component that FairDM's pages already use, so the Loans tab looks and behaves like the Contributors tab beside it, and keeps doing so in every portal's theme:
+
+- **`c-list` and `c-mvp.list.row`** draw the rows. Actions written in a row's `actions` slot open from a menu with a mouse and from a swipe or a sheet on a touch screen, so **Decide** works the same way on a phone.
+- **`c-contributor.item`** names the borrower with their avatar, linked to their page, and takes the purpose as its second line.
+- **`c-badge`** shows where the request stands.
+- **`c-mvp.page.list.empty`** says the list is empty, as a sample's Measurements tab does.
+
+A page built from these components follows FairDM wherever they change, in layout, accessibility or theme. Markup written by hand stays as it was written. FairDM's own components, such as `c-contributor.item`, are listed with their attributes in the [components reference](../reference/site-pages-and-appearance/components.md).
+
 ## Where the tab sits
 
 The keywords given to `register` make the tab: `label` is its text, `icon` one of the portal's icon names and `order` its place. A sample's tabs are ordered by `order`, lowest first:
