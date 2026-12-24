@@ -127,6 +127,10 @@
   - ```{autodoc2-docstring} fairdm.core.vocabularies.PROJECT_MEMBER
     :summary:
     ```
+* - {py:obj}`CREATOR_ROLES <fairdm.core.vocabularies.CREATOR_ROLES>`
+  - ```{autodoc2-docstring} fairdm.core.vocabularies.CREATOR_ROLES
+    :summary:
+    ```
 ````
 
 ### API
@@ -367,6 +371,16 @@
    None
 
 ```{autodoc2-docstring} fairdm.core.vocabularies.PROJECT_MEMBER
+```
+
+````
+
+````{py:data} CREATOR_ROLES
+:canonical: fairdm.core.vocabularies.CREATOR_ROLES
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.core.vocabularies.CREATOR_ROLES
 ```
 
 ````

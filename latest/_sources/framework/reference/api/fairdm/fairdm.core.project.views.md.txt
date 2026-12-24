@@ -152,7 +152,7 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 `````{py:class} ProjectCreateView(**kwargs)
 :canonical: fairdm.core.project.views.ProjectCreateView
 
-Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMCreateView`
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.mixins.CreatedByUserMixin`, {py:obj}`fairdm.views.FairDMCreateView`
 
 ```{autodoc2-docstring} fairdm.core.project.views.ProjectCreateView
 ```
@@ -189,14 +189,6 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.project.views.ProjectCreateView.page_title
-```
-
-````
-
-````{py:method} form_valid(form: fairdm.core.project.forms.ProjectCreateForm) -> django.http.HttpResponse
-:canonical: fairdm.core.project.views.ProjectCreateView.form_valid
-
-```{autodoc2-docstring} fairdm.core.project.views.ProjectCreateView.form_valid
 ```
 
 ````

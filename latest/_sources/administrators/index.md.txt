@@ -19,6 +19,7 @@ portal behaves.
 - [How to close self-service signup](how-to/close-self-service-signup.md)
 - [How to correct a profile that nobody has claimed](how-to/correct-an-unclaimed-profile.md)
 - [How to create a user account](how-to/create-a-user-account.md)
+- [How to delete a person or organization who is credited on records](how-to/delete-a-credited-person-or-organization.md)
 - [How to end someone's affiliation](how-to/end-someones-affiliation.md)
 - [How to export projects as JSON or DataCite JSON](how-to/export-projects.md)
 - [How to find why a user can edit data they should not](how-to/find-why-a-user-can-edit-data-they-should-not.md)
@@ -67,6 +68,7 @@ how-to/check-the-portals-services-in-the-control-room
 how-to/close-self-service-signup
 how-to/correct-an-unclaimed-profile
 how-to/create-a-user-account
+how-to/delete-a-credited-person-or-organization
 how-to/end-someones-affiliation
 how-to/export-projects
 how-to/find-why-a-user-can-edit-data-they-should-not

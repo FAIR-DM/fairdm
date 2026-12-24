@@ -344,16 +344,6 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 
 ````
 
-````{py:attribute} DEFAULT_ROLES
-:canonical: fairdm.core.dataset.models.Dataset.DEFAULT_ROLES
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.DEFAULT_ROLES
-```
-
-````
-
 ````{py:attribute} objects
 :canonical: fairdm.core.dataset.models.Dataset.objects
 :value: >

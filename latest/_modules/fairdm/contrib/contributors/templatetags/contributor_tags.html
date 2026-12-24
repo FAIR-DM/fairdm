@@ -599,7 +599,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        value: A ``Contribution``, a ``Contributor`` or None.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        The contributor, or None when a contribution's contributor was deleted.</span>
+<span class="sd">        The contributor, or None for None.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
@@ -623,7 +623,7 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">as_contributors</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Turn a list of contributions or contributors into a list of contributors.</span>
 
-<span class="sd">    Contributions whose contributor was deleted are dropped rather than drawn as a blank.</span>
+<span class="sd">    None values are dropped rather than drawn as a blank.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>

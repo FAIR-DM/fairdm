@@ -97,6 +97,14 @@
 
 ````
 
+````{py:method} credit(contributor, *, roles=(), organization=None)
+:canonical: fairdm.contrib.contributors.services.crediting.Crediting.credit
+
+```{autodoc2-docstring} fairdm.contrib.contributors.services.crediting.Crediting.credit
+```
+
+````
+
 ````{py:method} list_organization(organization)
 :canonical: fairdm.contrib.contributors.services.crediting.Crediting.list_organization
 

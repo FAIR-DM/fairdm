@@ -30,7 +30,7 @@
 `````{py:class} DatasetCreateView(**kwargs)
 :canonical: fairdm.core.dataset.views.DatasetCreateView
 
-Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMCreateView`
+Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.mixins.CreatedByUserMixin`, {py:obj}`fairdm.views.FairDMCreateView`
 
 ```{autodoc2-docstring} fairdm.core.dataset.views.DatasetCreateView
 ```
@@ -71,16 +71,6 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.
 
 ````
 
-````{py:attribute} default_roles
-:canonical: fairdm.core.dataset.views.DatasetCreateView.default_roles
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetCreateView.default_roles
-```
-
-````
-
 ````{py:method} get_form_kwargs()
 :canonical: fairdm.core.dataset.views.DatasetCreateView.get_form_kwargs
 
@@ -93,14 +83,6 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.
 :canonical: fairdm.core.dataset.views.DatasetCreateView.get_success_url
 
 ```{autodoc2-docstring} fairdm.core.dataset.views.DatasetCreateView.get_success_url
-```
-
-````
-
-````{py:method} form_valid(form) -> django.http.HttpResponse
-:canonical: fairdm.core.dataset.views.DatasetCreateView.form_valid
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetCreateView.form_valid
 ```
 
 ````

@@ -2092,15 +2092,6 @@ Bases: {py:obj}`django_lifecycle.mixins.LifecycleModelMixin`, {py:obj}`ordered_m
 
 ````
 
-````{py:method} starting_level(contributor)
-:canonical: fairdm.contrib.contributors.models.Contribution.starting_level
-:staticmethod:
-
-```{autodoc2-docstring} fairdm.contrib.contributors.models.Contribution.starting_level
-```
-
-````
-
 ````{py:method} add_to(contributor, obj, roles=None, affiliation=None)
 :canonical: fairdm.contrib.contributors.models.Contribution.add_to
 :classmethod:
@@ -2114,6 +2105,14 @@ Bases: {py:obj}`django_lifecycle.mixins.LifecycleModelMixin`, {py:obj}`ordered_m
 :canonical: fairdm.contrib.contributors.models.Contribution.save
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.models.Contribution.save
+```
+
+````
+
+````{py:method} gives_credit_to_new_contributor()
+:canonical: fairdm.contrib.contributors.models.Contribution.gives_credit_to_new_contributor
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Contribution.gives_credit_to_new_contributor
 ```
 
 ````

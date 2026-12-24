@@ -113,16 +113,6 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 ```{autodoc2-docstring} fairdm.core.project.models.Project.__init__
 ```
 
-````{py:attribute} DEFAULT_ROLES
-:canonical: fairdm.core.project.models.Project.DEFAULT_ROLES
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.DEFAULT_ROLES
-```
-
-````
-
 ````{py:attribute} CONTRIBUTOR_ROLES
 :canonical: fairdm.core.project.models.Project.CONTRIBUTOR_ROLES
 :value: >

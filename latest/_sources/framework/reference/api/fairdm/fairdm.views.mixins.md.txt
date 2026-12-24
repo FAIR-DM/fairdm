@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.views.mixins.RelatedObjectMixin
     :summary:
     ```
+* - {py:obj}`CreatedByUserMixin <fairdm.views.mixins.CreatedByUserMixin>`
+  - ```{autodoc2-docstring} fairdm.views.mixins.CreatedByUserMixin
+    :summary:
+    ```
 ````
 
 ### API
@@ -70,6 +74,22 @@
 :canonical: fairdm.views.mixins.RelatedObjectMixin.get_context_data
 
 ```{autodoc2-docstring} fairdm.views.mixins.RelatedObjectMixin.get_context_data
+```
+
+````
+
+`````
+
+`````{py:class} CreatedByUserMixin
+:canonical: fairdm.views.mixins.CreatedByUserMixin
+
+```{autodoc2-docstring} fairdm.views.mixins.CreatedByUserMixin
+```
+
+````{py:method} form_valid(form)
+:canonical: fairdm.views.mixins.CreatedByUserMixin.form_valid
+
+```{autodoc2-docstring} fairdm.views.mixins.CreatedByUserMixin.form_valid
 ```
 
 ````

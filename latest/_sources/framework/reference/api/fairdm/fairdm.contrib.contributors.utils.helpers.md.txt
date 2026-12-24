@@ -23,10 +23,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.current_user_has_role
     :summary:
     ```
-* - {py:obj}`update_or_create_contribution <fairdm.contrib.contributors.utils.helpers.update_or_create_contribution>`
-  - ```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.update_or_create_contribution
-    :summary:
-    ```
 ````
 
 ### API
@@ -42,12 +38,5 @@
 :canonical: fairdm.contrib.contributors.utils.helpers.current_user_has_role
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.current_user_has_role
-```
-````
-
-````{py:function} update_or_create_contribution(contributor, obj, roles=None)
-:canonical: fairdm.contrib.contributors.utils.helpers.update_or_create_contribution
-
-```{autodoc2-docstring} fairdm.contrib.contributors.utils.helpers.update_or_create_contribution
 ```
 ````

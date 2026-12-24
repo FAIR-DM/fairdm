@@ -26,7 +26,6 @@ A dataset is the unit a portal cites and distributes. Samples and measurements h
 
 | Name | Value |
 |---|---|
-| `DEFAULT_ROLES` | `[PROJECT_MEMBER]`, the address of the project member role |
 | `CONTRIBUTOR_ROLES` | The address of the dataset collection of the contributor roles. |
 | `DATE_TYPES` | The address of the dataset collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the dataset collection of the description types. |
