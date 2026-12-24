@@ -335,7 +335,7 @@ Every list is paged. The response carries:
 | `next`, `previous` | The addresses of the pages either side, or `null` |
 | `results` | The records of this page |
 
-A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks. Both are read when a request is answered. Their values are in [Settings](../../portal-developers/reference/settings.md).
+A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE` whatever the caller asks, or more than `FAIRDM_API_ANON_MAX_PAGE_SIZE` when the caller is not signed in and that is the lower. All are read when a request is answered. Their values are in [Settings](../../portal-developers/reference/settings.md).
 
 ### Ordering
 

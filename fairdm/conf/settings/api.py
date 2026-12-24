@@ -7,6 +7,7 @@ overrides any of it by assignment after ``fairdm.setup()`` returns::
     REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
     REST_FRAMEWORK["PAGE_SIZE"] = 50
     FAIRDM_API_MAX_PAGE_SIZE = 500
+    FAIRDM_API_ANON_MAX_PAGE_SIZE = 50
     SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"
     SPECTACULAR_SETTINGS["DESCRIPTION"] = "A specialised API for my research domain."
     REST_KNOX["TOKEN_LIMIT_PER_USER"] = 5
@@ -21,6 +22,7 @@ time this layer's assignment runs. Override ``SPECTACULAR_SETTINGS`` itself.
 from django.core.exceptions import ImproperlyConfigured
 
 from fairdm.api.settings import (
+    FAIRDM_API_ANON_MAX_PAGE_SIZE,
     CORS_ALLOW_ALL_ORIGINS,
     CORS_ALLOWED_ORIGINS,
     CORS_URLS_REGEX,
@@ -48,6 +50,7 @@ del proxy_count
 
 # Re-exported so `include()` picks them up in the caller's namespace.
 __all__ = [
+    "FAIRDM_API_ANON_MAX_PAGE_SIZE",
     "CORS_ALLOWED_ORIGINS",
     "CORS_ALLOW_ALL_ORIGINS",
     "CORS_URLS_REGEX",

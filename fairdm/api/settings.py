@@ -9,6 +9,7 @@ Portal developers can override any of these in their own settings:
     REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
     REST_FRAMEWORK["PAGE_SIZE"] = 50
     FAIRDM_API_MAX_PAGE_SIZE = 500
+    FAIRDM_API_ANON_MAX_PAGE_SIZE = 50
     SPECTACULAR_SETTINGS["TITLE"] = "My Research Portal API"
     SPECTACULAR_SETTINGS["DESCRIPTION"] = "A specialised API for geochemical data."
 
@@ -56,6 +57,10 @@ Interoperable, and Reusable.
 #: The most records a caller may ask for in one page of a list. The default page size is
 #: ``REST_FRAMEWORK["PAGE_SIZE"]``. Both are read when a request is answered.
 FAIRDM_API_MAX_PAGE_SIZE = 1000
+
+#: The most records a caller who is not signed in may ask for in one page. When it is higher
+#: than ``FAIRDM_API_MAX_PAGE_SIZE``, that one applies. Read when a request is answered.
+FAIRDM_API_ANON_MAX_PAGE_SIZE = 100
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

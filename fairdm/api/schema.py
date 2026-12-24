@@ -13,6 +13,7 @@ from __future__ import annotations
 import inspect
 from typing import Any, cast
 
+from django.conf import settings
 from django.utils.functional import Promise
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
@@ -118,7 +119,9 @@ class ApiDescription:
             "### Paging\n\n"
             f"A list returns {pagination.page_size} records a page unless "
             f"`{pagination.page_size_query_param}` asks for another number, up to "
-            f"{pagination.max_page_size}. Follow `next` in the response to read the "
+            f"{pagination.max_page_size}, or up to "
+            f"{min(settings.FAIRDM_API_ANON_MAX_PAGE_SIZE, pagination.max_page_size)} "
+            f"when the caller is not signed in. Follow `next` in the response to read the "
             f"following page."
         )
 

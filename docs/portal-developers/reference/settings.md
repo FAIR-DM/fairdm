@@ -1346,6 +1346,13 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **What it does**: The most records a caller may ask for in one page with `?page_size=`. `FairDMPagination` reads it when it answers a request, so a change applies at once.
 - **Accepts**: A whole number. A caller who asks for no size gets [`PAGE_SIZE`](#page_size).
 
+### `FAIRDM_API_ANON_MAX_PAGE_SIZE`
+
+- **Type**: `int`
+- **Default**: `100`
+- **What it does**: The most records a caller who is not signed in may ask for in one page with `?page_size=`. `FairDMPagination` reads it when it answers a request, so a change applies at once. A signed-in caller keeps [`FAIRDM_API_MAX_PAGE_SIZE`](#fairdm_api_max_page_size).
+- **Accepts**: A whole number. When it is larger than `FAIRDM_API_MAX_PAGE_SIZE`, that setting applies to everyone.
+
 ### `FAIRDM_API_TITLE`
 
 - **Type**: `str`
