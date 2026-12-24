@@ -4,7 +4,7 @@ This guide puts a sample form and filter set of your own into views: a create vi
 
 ## Before you start
 
-You need a form built on `SampleFormMixin` and a filter set built on `SampleFilterMixin` for a sample type. This guide uses `CoreSampleForm` and `CoreSampleFilter` for `CoreSample`, a sample type of your portal. To write them, see [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#a-form) and [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#a-filter-set).
+You need a form built on `SampleFormMixin` and a filter set built on `SampleFilterMixin` for a sample type. The mixin takes its dataset, description and date filters from `DatasetRecordFilterSet` in `fairdm.core.filters`. This guide uses `CoreSampleForm` and `CoreSampleFilter` for `CoreSample`, a sample type of your portal. To write them, see [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#a-form) and [Forms, tables, filters and the admin](../../../portal-developers/guides/forms-tables-filters-and-the-admin.md#a-filter-set).
 
 ## Steps
 

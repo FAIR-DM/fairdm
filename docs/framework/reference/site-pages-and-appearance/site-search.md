@@ -29,7 +29,15 @@ A record the person may not open is neither listed nor counted. Each result link
 
 ## Limits
 
-A visitor who is not signed in may search 30 times a minute and 1000 times a day, counted by network address under the scopes `search_anon_burst` and `search_anon_day`. Past a limit, the results page and the dialog's address answer `429 Too Many Requests` with a `Retry-After` header, and no search runs. A signed-in person is not limited. [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md) changes the rates.
+A visitor who is not signed in is limited, counted by network address, under three scopes of `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`. A signed-in person is not limited.
+
+| Scope | Counts | Default |
+|---|---|---|
+| `search_anon_burst` | Requests to the results page | `30/minute` |
+| `search_panel_anon_burst` | Requests to the dialog's results, which the dialog makes as a person types | `120/minute` |
+| `search_anon_day` | Both addresses together | `1000/day` |
+
+Past a limit no search runs and the answer carries a `Retry-After` header. The results page answers `429 Too Many Requests`. The dialog answers with the message "Too many searches. Try again in a moment." in place of its results, with status 200, because the dialog's htmx does not swap a 4xx answer and would otherwise stop without a word. [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md) changes the rates.
 
 ## How matching works
 
@@ -44,6 +52,10 @@ The `search_fields` of a registered sample or measurement type match only in tha
 | `fairdm.search.RecordKind` | Base class of the seven kinds. It sets `filterset_class` and `ordering`, and defines `records(user)` and `describe(item)`. |
 | `ProjectKind`, `DatasetKind`, `SampleKind`, `MeasurementKind`, `PeopleKind`, `OrganizationKind`, `LiteratureKind` | The seven kinds in `fairdm.search`, one for each row of the table above, each built on `RecordKind`. |
 | `fairdm.search.register_kinds()` | Registers the seven kinds in the order above. |
-| `mvp-search`, `mvp-search-panel` | The names of django-mvp's search page and dialog panel, mounted at `search/`. |
+| `mvp-search`, `mvp-search-panel` | The URL names of the search page and the dialog's results, mounted at `search/`. |
+| `fairdm.views.search.SearchView` | The `mvp-search` view: django-mvp's `SearchView`, answering a visitor over a limit before it searches. |
+| `fairdm.views.search.search_panel` | The `mvp-search-panel` view: django-mvp's `search_panel`, answering a visitor over a limit with the message. |
+| `fairdm.throttling.SearchAnonBurstThrottle`, `SearchPanelAnonBurstThrottle`, `SearchAnonDailyThrottle` | The throttles for the scopes `search_anon_burst`, `search_panel_anon_burst` and `search_anon_day`. Each falls back to its default rate when the portal's settings lack the scope. |
+| `fairdm.throttling.seconds_to_wait(request, view, throttle_classes)` | Runs the throttles and returns the whole seconds a refused caller must wait, or `None` when the request is allowed. The search views and the autocomplete views use it. |
 | `MVP_CONFIG["search"]["kinds"]` | django-mvp's setting that names the kinds to search, in the order their groups appear. Empty searches every registered kind. |
 | `mvp.search.register` | django-mvp's function that registers a kind. |

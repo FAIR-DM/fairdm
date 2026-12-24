@@ -21,7 +21,7 @@ You need to edit the portal's settings module and restart the portal. The settin
    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["anon_burst"] = "60/minute"
    ```
 
-   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API uses four names: `anon_burst`, `anon_day`, `user_burst` and `user_day`. The site search for visitors who are not signed in uses `search_anon_burst` and `search_anon_day`. The search boxes use four of their own: `autocomplete_anon_burst`, `autocomplete_anon_day`, `autocomplete_user_burst` and `autocomplete_user_day`.
+   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API uses four names: `anon_burst`, `anon_day`, `user_burst` and `user_day`. The site search for visitors who are not signed in uses `search_anon_burst` for the results page, `search_panel_anon_burst` for the search dialog and `search_anon_day` for both. The search boxes use four of their own: `autocomplete_anon_burst`, `autocomplete_anon_day`, `autocomplete_user_burst` and `autocomplete_user_day`.
 
 3. To remove a limit, set its rate to `None`.
 

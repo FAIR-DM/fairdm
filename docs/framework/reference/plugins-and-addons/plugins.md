@@ -374,7 +374,7 @@ registration's `search_fields` add to the search by name, local ID and UUID. The
 Each row carries `dataset_open` and, on measurements, `sample_open`. A measurement's sample is
 named and linked in the table only where the viewer may open it, and the cell reads "Unpublished"
 otherwise. The toolbar draws the filters the type's filter set names on `toolbar_filters`
-(`SampleFilterMixin` and `MeasurementFilterMixin` set them), and leaves the dataset filter out on a dataset's own tab. The panel holds the others.
+(`SampleFilterMixin` and `MeasurementFilterMixin` set them, and take the dataset filter from `DatasetRecordFilterSet` in `fairdm.core.filters`), and leaves the dataset filter out on a dataset's own tab. The panel holds the others.
 
 The filter set's choices are scoped as on the portal-wide listings, through
 `PublishedChoicesMixin`. `RecordsTab.scope_filters()` then changes two things on each filter set as
