@@ -457,7 +457,10 @@ class TestChecks:
 
 @pytest.fixture
 def counting_cache(monkeypatch):
-    """Give the throttles a cache that stores counts: the test settings use one that stores none."""
+    """Give the throttles a cache that stores counts:
+
+    the test settings use one that stores none.
+    """
     cache = LocMemCache("site-search-throttle-test", {})
     cache.clear()
     monkeypatch.setattr(SimpleRateThrottle, "cache", cache)
@@ -514,7 +517,8 @@ class TestSiteSearchIsLimited:
     def test_the_dialog_shows_the_message_when_a_visitor_is_over_the_rate(
         self, client, search_calls
     ):
-        # The dialog's htmx swaps no 4xx answer, so the refusal is a fragment with status 200.
+        # The dialog's htmx swaps no 4xx answer, so the refusal is a fragment with
+        # status 200.
         assert statuses(client, "mvp-search-panel", 5) == [200, 200, 200]
         searches = search_calls.call_count
 
@@ -545,7 +549,7 @@ class TestSiteSearchIsLimited:
 @pytest.mark.django_db
 @pytest.mark.usefixtures("counting_cache")
 class TestTheDialogHasItsOwnBurstRate:
-    def test_a_visitor_typing_past_the_results_page_rate_is_still_answered(self, client):
+    def test_a_visitor_typing_past_the_results_page_rate_is_answered(self, client):
         for _ in range(31):
             response = client.get(reverse("mvp-search-panel"), {"q": WORD})
 

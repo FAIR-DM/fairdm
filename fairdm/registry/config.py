@@ -525,9 +525,9 @@ class ModelConfiguration:
     def get_search_fields(self) -> list[str]:
         """Return the fields the listing's `q` filter searches.
 
-        Every sample is searched by the fields of ``SearchFields.sample``, and every measurement by
-        those of ``SearchFields.measurement``. A registration's `search_fields` are searched as
-        well as those.
+        Every sample is searched by the fields of ``SearchFields.sample``, and every
+        measurement by those of ``SearchFields.measurement``. A registration's
+        `search_fields` are searched as well as those.
         """
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample

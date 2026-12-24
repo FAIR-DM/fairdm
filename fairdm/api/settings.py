@@ -58,8 +58,9 @@ Interoperable, and Reusable.
 #: ``REST_FRAMEWORK["PAGE_SIZE"]``. Both are read when a request is answered.
 FAIRDM_API_MAX_PAGE_SIZE = 1000
 
-#: The most records a caller who is not signed in may ask for in one page. When it is higher
-#: than ``FAIRDM_API_MAX_PAGE_SIZE``, that one applies. Read when a request is answered.
+#: The most records a caller who is not signed in may ask for in one page. When it is
+#: higher than ``FAIRDM_API_MAX_PAGE_SIZE``, that one applies. Read when a request is
+#: answered.
 FAIRDM_API_ANON_MAX_PAGE_SIZE = 100
 
 REST_FRAMEWORK = {

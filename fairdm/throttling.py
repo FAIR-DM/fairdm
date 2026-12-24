@@ -1,8 +1,10 @@
-"""The limits on how often a caller may use the API, the autocomplete addresses and the search.
+"""The limits on how often a caller may use the API, the autocomplete addresses and
 
-Each kind of caller has two limits, one over a short window to stop a burst and one over a
-day. Every rate is read from ``REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`` under the scope
-named on its class.
+the search.
+
+Each kind of caller has two limits, one over a short window to stop a burst and one over
+a day. Every rate is read from ``REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`` under the
+scope named on its class.
 """
 
 import math
@@ -12,7 +14,9 @@ from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 
 def seconds_to_wait(request, view, throttle_classes):
-    """Return how long a caller must wait before the request is answered, if it is refused.
+    """Return how long a caller must wait before the request is answered,
+
+    if it is refused.
 
     Args:
         request: The request being answered.
@@ -20,8 +24,8 @@ def seconds_to_wait(request, view, throttle_classes):
         throttle_classes: The throttles that apply to the view.
 
     Returns:
-        ``None`` when every throttle allows the request, otherwise the whole seconds to wait,
-        at least one.
+        ``None`` when every throttle allows the request, otherwise the whole seconds to
+        wait, at least one.
     """
     throttles = [throttle() for throttle in throttle_classes]
     refused = [t for t in throttles if not t.allow_request(request, view)]
@@ -68,8 +72,8 @@ class SignedInThrottle(UserRateThrottle):
     """Count only callers who are signed in, by who they are.
 
     Django REST framework's own class also counts an anonymous caller, by address. The
-    anonymous throttles count those callers, so counting them here would stop them at the
-    signed-in rate whenever it is the lower one.
+    anonymous throttles count those callers, so counting them here would stop them at
+    the signed-in rate whenever it is the lower one.
     """
 
     def get_cache_key(self, request, view):
@@ -110,8 +114,8 @@ class SearchAnonBurstThrottle(DefaultRateMixin, AnonBurstThrottle):
 class SearchPanelAnonBurstThrottle(DefaultRateMixin, AnonBurstThrottle):
     """Limit a visitor over a short window to the search dialog's results.
 
-    The dialog asks for results as a person types, many times for each search they mean, so it
-    has a rate of its own, higher than the results page's.
+    The dialog asks for results as a person types, many times for each search they mean,
+    so it has a rate of its own, higher than the results page's.
     """
 
     scope = "search_panel_anon_burst"

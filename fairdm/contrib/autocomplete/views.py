@@ -366,8 +366,9 @@ class RecordAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
     def matching(self, query):
         """Return the condition under which a record matches the text typed.
 
-        The text is matched on the search lookups inside a subquery, so a lookup across a
-        relation that holds several rows, such as the identifiers, offers a record once.
+        The text is matched on the search lookups inside a subquery, so a lookup across
+        a relation that holds several rows, such as the identifiers, offers a record
+        once.
 
         Args:
             query: The text searched for.
@@ -494,11 +495,13 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
         return released_to_everyone()
 
     def requested_type(self):
-        """Return the registered type the request narrows the records to, if it names one.
+        """Return the registered type the request narrows the records to,
+
+        if it names one.
 
         Returns:
-            The model class, or ``None`` when the request names no type or one that is not
-            registered.
+            The model class, or ``None`` when the request names no type or one that is
+            not registered.
         """
         from fairdm.registry import registry
 
@@ -516,10 +519,12 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
         return None
 
     def matching(self, query):
-        """Match on a registered type's own search fields too, when the request narrows to one.
+        """Match on a registered type's own search fields too,
 
-        The type's fields can live on the type's own table, so they are searched through the
-        type's own queryset.
+        when the request narrows to one.
+
+        The type's fields can live on the type's own table, so they are searched through
+        the type's own queryset.
 
         Args:
             query: The text searched for.
@@ -584,7 +589,10 @@ class SampleAutocompleteView(DatasetRecordsAutocompleteView):
         return super().exact_q(query) | Q(pk__in=identified.values("related_id"))
 
     def matching(self, query):
-        """Match the text on the search lookups, on an identifier that contains it, and exactly."""
+        """Match the text on the search lookups, on an identifier that contains it,
+
+        and exactly.
+        """
         identified = SampleIdentifier.objects.filter(value__icontains=query)
         return super().matching(query) | Q(pk__in=identified.values("related_id"))
 

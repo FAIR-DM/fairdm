@@ -115,14 +115,18 @@ class ApiDescription:
         if pagination_class is None:
             return "### Paging\n\nA list returns all its records in one response."
         pagination = pagination_class()
+        anon_max = min(
+            settings.FAIRDM_API_ANON_MAX_PAGE_SIZE,  # type: ignore[misc]
+            pagination.max_page_size,
+        )
         return (
             "### Paging\n\n"
             f"A list returns {pagination.page_size} records a page unless "
             f"`{pagination.page_size_query_param}` asks for another number, up to "
             f"{pagination.max_page_size}, or up to "
-            f"{min(settings.FAIRDM_API_ANON_MAX_PAGE_SIZE, pagination.max_page_size)} "  # type: ignore[misc]
-            f"when the caller is not signed in. Follow `next` in the response to read the "
-            f"following page."
+            f"{anon_max} "
+            f"when the caller is not signed in. Follow `next` in the response to read "
+            f"the following page."
         )
 
 

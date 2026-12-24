@@ -80,15 +80,20 @@ class ConceptTypeFilter(django_filters.ModelChoiceFilter):
 
 
 class PartialDateFilterField(forms.CharField):
-    """A ``CharField`` that validates its value as a year, a year and month, or a full date.
+    """A ``CharField`` that validates its value as a year, a year and month,
 
-    It uses the model field's own parser rather than a second regex that could drift from it. A
-    plain ``CharFilter`` let any string through, and the request failed later with an unhandled
-    ``ValidationError`` when the queryset was evaluated.
+    or a full date.
+
+    It uses the model field's own parser rather than a second regex that could drift
+    from it. A plain ``CharFilter`` let any string through, and the request failed later
+    with an unhandled ``ValidationError`` when the queryset was evaluated.
     """
 
     def to_python(self, value):
-        """Raise a ``ValidationError`` unless the value is ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``."""
+        """Raise a ``ValidationError`` unless the value is ``YYYY``, ``YYYY-MM``,
+
+        or ``YYYY-MM-DD``.
+        """
         value = super().to_python(value)
         if value:
             PartialDateField().to_python(value)
@@ -96,7 +101,10 @@ class PartialDateFilterField(forms.CharField):
 
 
 class PartialDateFilter(django_filters.CharFilter):
-    """A ``CharFilter`` whose form field validates a partial date string before it reaches the ORM."""
+    """A ``CharFilter`` whose form field validates a partial date string,
+
+    before it reaches the ORM.
+    """
 
     field_class = PartialDateFilterField
 
@@ -104,17 +112,18 @@ class PartialDateFilter(django_filters.CharFilter):
 class DatasetRecordFilterSet(django_filters.FilterSet):
     """The filters a sample and a measurement have in common.
 
-    A ``FilterSet`` subclass rather than a plain mixin, because django-filter only collects
-    declared filters from bases that carry ``declared_filters``. ``Meta`` has no ``model``, so no
-    filter set is generated from it.
+    A ``FilterSet`` subclass rather than a plain mixin, because django-filter only
+    collects declared filters from bases that carry ``declared_filters``. ``Meta`` has
+    no ``model``, so no filter set is generated from it.
 
     Args:
         *args: Positional arguments passed to ``FilterSet``.
         **kwargs: Keyword arguments passed to ``FilterSet``.
 
     Attributes:
-        dataset: Filter by parent dataset. A ``RecordMultipleFilter`` at public scope, so a
-            visitor and a signed-in researcher are offered the same public datasets.
+        dataset: Filter by parent dataset. A ``RecordMultipleFilter`` at public scope,
+            so a visitor and a signed-in researcher are offered the same public
+            datasets.
         description: Search in the description text.
         date_after: Filter to dates on or after a partial date.
         date_before: Filter to dates on or before a partial date.
@@ -129,7 +138,8 @@ class DatasetRecordFilterSet(django_filters.FilterSet):
     )
 
     # The dates' `value` is a PartialDateField, which refuses the `datetime.date` a
-    # `DateFilter` cleans to. `PartialDateFilter` validates against the model field's own parser.
+    # `DateFilter` cleans to. `PartialDateFilter` validates against the model field's
+    # own parser.
     date_after = PartialDateFilter(
         field_name="dates__value",
         lookup_expr="gte",
