@@ -27,6 +27,10 @@ A record the person may not open is neither listed nor counted. Each result link
 | Samples | The sample's type, then its local ID and dataset |
 | Measurements | The measurement's type, then its sample, when the person may open that sample |
 
+## Limits
+
+A visitor who is not signed in may search 30 times a minute and 1000 times a day, counted by network address under the scopes `search_anon_burst` and `search_anon_day`. Past a limit, the results page and the dialog's address answer `429 Too Many Requests` with a `Retry-After` header, and no search runs. A signed-in person is not limited. [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md) changes the rates.
+
 ## How matching works
 
 A kind runs the `q` filter of its type's list page over the records the person may open, and the list page and the pickers that choose a record of that kind search the same fields. The header and the list page therefore agree on what matches. A query that is only a DOI prefix such as `doi:` matches no references.

@@ -8,6 +8,7 @@ from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
 from fairdm.contrib.contributors.views.orcid import orcid_callback, orcid_login
+from fairdm.views import search
 from fairdm.views.generic import FairDMHomeView
 from fairdm.views.permalink import PORTAL_ID_PATTERN, PermalinkView
 
@@ -17,7 +18,9 @@ urlpatterns = [
     path("", include("fairdm.contrib.admin.urls")),
     path(r"jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
     path("literature/", include("literature.ui.urls")),
-    path("search/", include("mvp.search.urls")),
+    # django-mvp's search under its own address names, in views that limit a visitor.
+    path("search/", search.SearchView.as_view(), name="mvp-search"),
+    path("search/panel/", search.search_panel, name="mvp-search-panel"),
     # The search behind every concept field's form control.
     path("vocabularies/", include("controlled_vocabularies.urls")),
     path("", FairDMHomeView.as_view(), name="home"),

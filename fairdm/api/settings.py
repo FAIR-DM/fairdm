@@ -82,16 +82,19 @@ REST_FRAMEWORK = {
     # Two limits for each kind of caller: one over a minute to stop a burst, one over a day.
     # The figures suit a portal on one small server.
     "DEFAULT_THROTTLE_CLASSES": [
-        "fairdm.api.throttling.AnonBurstThrottle",
-        "fairdm.api.throttling.AnonDailyThrottle",
-        "fairdm.api.throttling.UserBurstThrottle",
-        "fairdm.api.throttling.UserDailyThrottle",
+        "fairdm.throttling.AnonBurstThrottle",
+        "fairdm.throttling.AnonDailyThrottle",
+        "fairdm.throttling.UserBurstThrottle",
+        "fairdm.throttling.UserDailyThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
         "anon_burst": "30/minute",
         "anon_day": "2000/day",
         "user_burst": "120/minute",
         "user_day": "20000/day",
+        # What a visitor may ask of the site search. A signed-in person is not limited.
+        "search_anon_burst": "30/minute",
+        "search_anon_day": "1000/day",
     },
     "DEFAULT_FILTER_BACKENDS": [
         "fairdm.api.filters.FairDMVisibilityFilter",

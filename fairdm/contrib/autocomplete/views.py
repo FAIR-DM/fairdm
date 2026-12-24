@@ -2,7 +2,6 @@
 
 import functools
 import logging
-import math
 
 from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
@@ -51,6 +50,7 @@ from fairdm.core.sample.models import Sample, SampleIdentifier
 from fairdm.core.searching import SearchFields
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.models import TaggedItem
+from fairdm.throttling import seconds_to_wait
 from fairdm.utils.choices import Visibility
 
 logger = logging.getLogger(__name__)
@@ -124,14 +124,12 @@ class LimitedAutocompleteMixin:
 
     def dispatch(self, request, *args, **kwargs):
         """Refuse a caller over a limit, before anything is searched."""
-        throttles = [throttle() for throttle in self.throttle_classes]
-        refused = [t for t in throttles if not t.allow_request(request, self)]
-        if refused:
-            waits = [wait for t in refused if (wait := t.wait())]
+        wait = seconds_to_wait(request, self, self.throttle_classes)
+        if wait is not None:
             response = JsonResponse(
                 {"results": [], "page": 1, "has_more": False}, status=429
             )
-            response["Retry-After"] = str(math.ceil(max(waits, default=1)))
+            response["Retry-After"] = str(wait)
             return response
         return super().dispatch(request, *args, **kwargs)
 

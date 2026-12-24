@@ -247,7 +247,7 @@ Each address limits a caller with four throttles. A signed-in caller is counted 
 | `AutocompleteUserBurstThrottle` | `autocomplete_user_burst` |
 | `AutocompleteUserDailyThrottle` | `autocomplete_user_day` |
 
-The throttles are in `fairdm.contrib.autocomplete.throttling`. To change the rates, see [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md).
+The throttles are in `fairdm.contrib.autocomplete.throttling`, built on the classes in `fairdm.throttling`. To change the rates, see [How to change the API rate limits](../../how-to/rest-api/change-the-api-rate-limits.md).
 
 ## Classes behind the fields
 

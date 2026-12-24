@@ -5,9 +5,11 @@ from types import SimpleNamespace
 import pytest
 from bs4 import BeautifulSoup
 from django.contrib.auth.models import AnonymousUser
+from django.core.cache.backends.locmem import LocMemCache
 from django.test import Client
 from django.urls import reverse
 from mvp.search import registry
+from rest_framework.throttling import SimpleRateThrottle
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.factories import (
@@ -450,3 +452,62 @@ class TestChecks:
         found = {message.id for message in run_checks()}
 
         assert not found & {f"mvp.E00{n}" for n in range(4, 10)}
+
+
+@pytest.fixture
+def counting_cache(monkeypatch):
+    """Give the throttles a cache that stores counts: the test settings use one that stores none."""
+    cache = LocMemCache("site-search-throttle-test", {})
+    cache.clear()
+    monkeypatch.setattr(SimpleRateThrottle, "cache", cache)
+    yield cache
+    cache.clear()
+
+
+@pytest.fixture
+def two_a_minute(settings, monkeypatch, counting_cache):
+    """Limit a visitor to two searches a minute, and to nothing else."""
+    rates = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+    monkeypatch.setitem(rates, "search_anon_burst", "2/minute")
+    monkeypatch.setitem(rates, "search_anon_day", "1000/day")
+
+
+def statuses(client, name, times, **headers):
+    """Search until one is refused or the number is reached; return the answers."""
+    answers = []
+    for _ in range(times):
+        answers.append(client.get(reverse(name), {"q": WORD}, **headers).status_code)
+        if answers[-1] != 200:
+            break
+    return answers
+
+
+@pytest.mark.django_db
+@pytest.mark.usefixtures("two_a_minute")
+class TestSiteSearchIsLimited:
+    @pytest.mark.parametrize("name", ["mvp-search", "mvp-search-panel"])
+    def test_a_visitor_over_the_burst_rate_is_refused_with_a_retry_time(
+        self, client, name
+    ):
+        assert statuses(client, name, 5) == [200, 200, 429]
+
+        refused = client.get(reverse(name), {"q": WORD})
+
+        assert refused.status_code == 429
+        assert int(refused["Retry-After"]) > 0
+
+    def test_a_signed_in_person_at_the_same_count_is_answered(self, client):
+        client.force_login(UserFactory())
+
+        assert statuses(client, "mvp-search-panel", 5) == [200] * 5
+
+    def test_another_visitor_is_answered_while_one_is_over_the_rate(self, client):
+        assert statuses(client, "mvp-search", 4, REMOTE_ADDR="10.0.0.1") == [
+            200,
+            200,
+            429,
+        ]
+
+        other = client.get(reverse("mvp-search"), {"q": WORD}, REMOTE_ADDR="10.0.0.2")
+
+        assert other.status_code == 200

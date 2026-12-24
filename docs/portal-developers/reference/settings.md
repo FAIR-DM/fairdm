@@ -1328,8 +1328,8 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
 A key of [`REST_FRAMEWORK`](#rest_framework).
 
 - **Type**: `dict[str, str or None]`
-- **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
-- **What it does**: How often a caller may use the API. Each kind of caller has a burst limit over a minute and a limit over a day. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
+- **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`, and the site search's `search_anon_burst` at `"30/minute"` and `search_anon_day` at `"1000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
+- **What it does**: How often a caller may use the API, and how often a visitor who is not signed in may use the site search at `search/`. Each kind of API caller has a burst limit over a minute and a limit over a day. A signed-in person is not limited in the site search, and a visitor over a limit is answered `429 Too Many Requests` with a `Retry-After` header and no results. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
 - **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. [Changing the API rate limits](../../framework/how-to/rest-api/change-the-api-rate-limits.md) changes one scope at a time.
 
 ### `FAIRDM_API_DESCRIPTION`
@@ -1392,8 +1392,8 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 | `DEFAULT_SCHEMA_CLASS` | `drf_spectacular.openapi.AutoSchema` |
 | `DEFAULT_PAGINATION_CLASS` | `fairdm.api.pagination.FairDMPagination` |
 | `PAGE_SIZE` | `100` |
-| `DEFAULT_THROTTLE_CLASSES` | `fairdm.api.throttling.AnonBurstThrottle`, `AnonDailyThrottle`, `UserBurstThrottle` and `UserDailyThrottle` |
-| `DEFAULT_THROTTLE_RATES` | The four scopes under [`DEFAULT_THROTTLE_RATES`](#default_throttle_rates) |
+| `DEFAULT_THROTTLE_CLASSES` | `fairdm.throttling.AnonBurstThrottle`, `AnonDailyThrottle`, `UserBurstThrottle` and `UserDailyThrottle` |
+| `DEFAULT_THROTTLE_RATES` | The six scopes under [`DEFAULT_THROTTLE_RATES`](#default_throttle_rates) |
 | `DEFAULT_FILTER_BACKENDS` | `fairdm.api.filters.FairDMVisibilityFilter`, `fairdm.api.filters.FairDMFilterBackend` and `rest_framework.filters.OrderingFilter` |
 
 - **What it does**: The Django REST framework configuration for the API. Token authentication comes first because the framework answers with 403 instead of 401 when the first authenticator is session authentication.
