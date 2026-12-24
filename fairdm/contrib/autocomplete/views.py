@@ -2,6 +2,7 @@
 
 import functools
 import logging
+import operator
 
 from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
@@ -505,7 +506,7 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
 
         for filter_str in self.filters_by or []:
             try:
-                lookup, value, _constant = self._parse_filter_string(filter_str)
+                lookup, value = self._parse_filter_string(filter_str)[:2]
             except ValueError:
                 continue
             if lookup != "polymorphic_ctype" or not value.isdigit():
@@ -537,7 +538,7 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
             registry.get_for_model(model).get_search_fields()
         )
         found = model._default_manager.filter(
-            Q(*(Q(**{lookup: query}) for lookup in lookups), _connector=Q.OR)
+            functools.reduce(operator.or_, (Q(**{lookup: query}) for lookup in lookups))
         )
         return Q(pk__in=found.values("pk")) | self.exact_q(query)
 
