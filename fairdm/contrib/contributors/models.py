@@ -5,7 +5,6 @@ import logging
 from collections import Counter, defaultdict
 
 from controlled_vocabularies.fields import ConceptField, MultiConceptField
-from controlled_vocabularies.models import Record
 from django.apps import apps
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
