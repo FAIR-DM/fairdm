@@ -2,26 +2,23 @@
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
-from django.http import HttpResponse
 from django.utils.translation import gettext_lazy as _
 from mvp.views import PageWidth
 
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.core.vocabularies import CONTACT_PERSON, CREATOR, PROJECT_MEMBER
 from fairdm.views import FairDMCreateView, FairDMListView
+from fairdm.views.mixins import CreatedByUserMixin
 
 from .filters import DatasetFilter
 from .forms import DatasetCreateForm
 from .models import Dataset, DatasetQuerySet
 
 
-class DatasetCreateView(LoginRequiredMixin, FairDMCreateView):
+class DatasetCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
     """Create a dataset, crediting the creating user as Creator, ProjectMember and ContactPerson."""
 
     model = Dataset
     form_class = DatasetCreateForm
     page_title = _("Create a Dataset")
-    default_roles = [CREATOR, PROJECT_MEMBER, CONTACT_PERSON]
 
     def get_form_kwargs(self):
         """Pass the request to the form for user-specific filtering."""
@@ -32,18 +29,6 @@ class DatasetCreateView(LoginRequiredMixin, FairDMCreateView):
     def get_success_url(self) -> str:
         """Redirect to the new dataset's own page."""
         return str(self.object.get_absolute_url())
-
-    def form_valid(self, form) -> HttpResponse:
-        """Record the creator and list them at the manage level as Creator, ProjectMember and ContactPerson."""
-        # `created_by` is editable=False, so it is set from the request user, never the form.
-        form.instance.created_by = self.request.user
-        response: HttpResponse = super().form_valid(form)
-
-        Crediting(self.object).make_creator(
-            self.request.user, roles=[CREATOR, PROJECT_MEMBER, CONTACT_PERSON]
-        )
-
-        return response
 
 
 class DatasetListView(FairDMListView):
