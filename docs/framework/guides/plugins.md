@@ -20,7 +20,7 @@ The tab is a view combined with `Plugin`, and registered against the record type
 :caption: loans/plugins.py
 ```
 
-List `Plugin` first, so its permission check runs before the view's own `dispatch`. Any of FairDM's base views can stand after it, and so can a view that combines them with mixins of your own.
+List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a `FairDMListView`, so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. The [base views reference](../reference/record-pages/base-views.md#fairdmlistview) gives everything a list view can be configured with, such as a search, a sort and filters.
 
 FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM mounts the plugins of five record types:
 
@@ -34,21 +34,21 @@ FairDM imports the `plugins` module of every installed app when the portal start
 
 A plugin registered against any other model is never reachable, because nothing mounts its addresses. To give `register` several record types, list each one: the Contributors tab is registered against all four core records with one decorator.
 
-In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_context_data` reads the sample's loans from it, and the template draws them:
+In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_queryset` narrows the list to the sample's own loans, and it has to: a plugin reads through the model it is registered against, so without it the list would read samples. Each loan also carries `can_decide`, from the same `can_edit` rule the decision page applies, because the template that draws one loan is given the loan alone.
 
-```{literalinclude} ../example/loans/templates/loans/loans.html
+That template is the one thing the tab writes besides its view. A list view draws each item with `<app_label>/<model_name>_list_item.html`, so the view finds this one without a setting:
+
+```{literalinclude} ../example/loans/templates/loans/loan_list_item.html
 :language: django
-:caption: loans/templates/loans/loans.html
+:caption: loans/templates/loans/loan_list_item.html
 ```
 
-`page_view.html` is the page layout every FairDM page extends. Fill its `page.content` block and the page keeps its header, its breadcrumb trail and the record's tabs. `Plugin` puts the record in the context as `base_object`, and `page_title` ends the breadcrumb trail. The [plugin reference](../reference/plugins-and-addons/plugins.md#context) lists every key it adds.
+The item writes no markup of its own. Every part of it is a component FairDM's own pages use:
 
-The template writes no markup of its own. Every part of it is a component that FairDM's pages already use, so the Loans tab looks and behaves like the Contributors tab beside it, and keeps doing so in every portal's theme:
-
-- **`c-list` and `c-mvp.list.row`** draw the rows. Actions written in a row's `actions` slot open from a menu with a mouse and from a swipe or a sheet on a touch screen, so **Decide** works the same way on a phone.
+- **`c-card`**, with its `c-card.body` and `c-card.footer` parts, holds one loan.
 - **`c-contributor.item`** names the borrower with their avatar, linked to their page, and takes the purpose as its second line.
 - **`c-badge`** shows where the request stands.
-- **`c-mvp.page.list.empty`** says the list is empty, as a sample's Measurements tab does.
+- **`c-button`** offers **Decide** at the end of the footer, to the people who may decide.
 
 A page built from these components follows FairDM wherever they change, in layout, accessibility or theme. Markup written by hand stays as it was written. FairDM's own components, such as `c-contributor.item`, are listed with their attributes in the [components reference](../reference/site-pages-and-appearance/components.md).
 
@@ -115,7 +115,7 @@ A tab often leads to more than one page. The Loans tab has a page to ask for a l
 
 FairDM's create and update views draw the form themselves, so the addon has no template for either. `LoanRequest` fills in the sample and the borrower from the page rather than the form, so nobody can ask for a loan of another sample, or in another person's name.
 
-A converter in `url_path`, such as `<int:pk>`, is how a page names something other than the record. `LoanDecision` names a loan, and narrows `get_queryset` to the sample's own loans. Without that, it would read the record's model, `Sample`, because a plugin reads through the model it is registered against. With it, the address of another sample's loan answers 404.
+A converter in `url_path`, such as `<int:pk>`, is how a page names something other than the record. `LoanDecision` names a loan, and narrows `get_queryset` to the sample's own loans as `Loans` does, so the address of another sample's loan answers 404.
 
 The pages have no tabs of their own. Their addresses and names follow the tab's, with the page's name added:
 
@@ -131,7 +131,7 @@ The pages have no tabs of their own. Their addresses and names follow the tab's,
 Each page in `extra_views` is decided by its own `check` and `permission`, never by its plugin's. A page that states nothing is open to everyone who may see the record. This is deliberate, so that what guards a page can be read from the page itself, and [ADR 0012](../../adr/0012-every-page-states-its-own-access-rules.md) records why.
 :::
 
-The loans pages show what that makes possible. The request page checks `signed_in`, so a researcher from another institution can ask for a sample though the tab is only for the team. The decision page checks `can_edit`, and the tab's template asks the same question with the `holds_level` template tag before it offers **Decide**. A person on the team with the view level sees the requests and isn't offered a page they would be refused.
+The loans pages show what that makes possible. The request page checks `signed_in`, so a researcher from another institution can ask for a sample though the tab is only for the team. The decision page checks `can_edit`, and the tab asks the same function before it offers **Decide**. A person on the team with the view level sees the requests and isn't offered a page they would be refused.
 
 ## Mistakes stop the portal
 

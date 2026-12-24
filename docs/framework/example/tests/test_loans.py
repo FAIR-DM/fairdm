@@ -73,7 +73,8 @@ def test_the_team_sees_the_tab_and_the_loans(client, sample):
     assert page.status_code == 200
     # The record comes to the plugin as its own type.
     assert type(page.context["base_object"]) is SedimentSample
-    assert 'id="loan-' in page.text
+    # Named after the model, so the view finds it with no setting.
+    assert page.context["list_item_template"] == "loans/loan_list_item.html"
     assert "Ada Byron" in page.text
     assert "Pollen" in page.text
     assert ">Requested</span>" in page.text

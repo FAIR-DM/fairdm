@@ -1,24 +1,30 @@
+from django.db.models import Value
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
 from fairdm.core.sample.models import Sample
 from fairdm.plugins import Plugin
-from fairdm.views import FairDMTemplateView
+from fairdm.views import FairDMListView
 
-from .access import on_the_team
+from .access import can_edit, on_the_team
+from .models import Loan
 from .pages import LoanDecision, LoanRequest
 
 
 @plugins.register(Sample, label=_("Loans"), icon="share", order=500)
-class Loans(Plugin, FairDMTemplateView):
+class Loans(Plugin, FairDMListView):
     """List who has asked to borrow the sample, for the sample's team."""
 
-    template_name = "loans/loans.html"
+    model = Loan
     page_title = _("Loans")
+    empty_state_heading = _("Nobody has asked to borrow this sample")
+    empty_state_message = None
     check = staticmethod(on_the_team)
     extra_views = [LoanRequest, LoanDecision]
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["loans"] = self.base_object.loans.select_related("borrower")
-        return context
+    def get_queryset(self):
+        loans = Loan.objects.filter(sample=self.base_object)
+        decides = can_edit(self.request, self.base_object)
+        return loans.select_related("borrower", "sample").annotate(
+            can_decide=Value(decides)
+        )
