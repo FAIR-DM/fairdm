@@ -1,0 +1,18 @@
+{% extends "page_view.html" %}
+{% load i18n plugin_tags %}
+
+{% block page.content %}
+  {% holds_level "edit" base_object as can_decide %}
+  <ul class="flex flex-col gap-2">
+    {% for loan in loans %}
+      <li>
+        {{ loan.borrower }}, {{ loan.get_status_display|lower }}: {{ loan.purpose }}
+        {% if can_decide %}
+          <a class="link" href="{% plugin_url 'loans-loan-decision' pk=loan.pk %}">{% translate "Decide" %}</a>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>{% translate "Nobody has asked to borrow this sample." %}</li>
+    {% endfor %}
+  </ul>
+{% endblock page.content %}

@@ -65,7 +65,12 @@ html_theme_options.update(
     }
 )
 
-exclude_patterns = [*exclude_patterns, "agents/**", "portal-developers/example/**"]
+exclude_patterns = [
+    *exclude_patterns,
+    "agents/**",
+    "portal-developers/example/**",
+    "framework/example/**",
+]
 
 extensions = [
     *extensions,
