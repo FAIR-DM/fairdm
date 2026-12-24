@@ -12,6 +12,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.contrib.gis.geos import Point as GEOSPoint
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
+from django.db.models import ProtectedError
 from django.urls import resolve
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -581,10 +582,10 @@ class TestContributionUniqueness:
         Contribution.add_to(
             person,
             project_for_contributions,
-            roles=[f"{CONTRIBUTOR_ROLES}/data-collector"],
+            roles=[f"{CONTRIBUTOR_ROLES}/project-member"],
         )
         contribution = Contribution.add_to(
-            person, project_for_contributions, roles=[f"{CONTRIBUTOR_ROLES}/researcher"]
+            person, project_for_contributions, roles=[f"{CONTRIBUTOR_ROLES}/project-leader"]
         )
 
         assert (
@@ -595,8 +596,8 @@ class TestContributionUniqueness:
         )
         role_names = set(contribution.roles.values_list("uri", flat=True))
         assert role_names == {
-            f"{CONTRIBUTOR_ROLES}/data-collector",
-            f"{CONTRIBUTOR_ROLES}/researcher",
+            f"{CONTRIBUTOR_ROLES}/project-member",
+            f"{CONTRIBUTOR_ROLES}/project-leader",
         }
 
 
@@ -616,6 +617,31 @@ class TestContributionSuperuserGuard:
             credit.save()
 
         assert not Contribution.objects.filter(contributor=superuser).exists()
+
+
+class TestContributorWithCredits:
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("factory", [PersonFactory, OrganizationFactory])
+    def test_deleting_a_contributor_who_holds_a_credit_is_refused(
+        self, factory, project_for_contributions
+    ):
+        contributor = factory()
+        credit = Contribution.add_to(contributor, project_for_contributions)
+
+        with pytest.raises(ProtectedError):
+            contributor.delete()
+
+        credit.refresh_from_db()
+        assert credit.contributor_id == contributor.pk
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("factory", [PersonFactory, OrganizationFactory])
+    def test_a_contributor_with_no_credits_can_be_deleted(self, factory):
+        contributor = factory()
+
+        contributor.delete()
+
+        assert not Contributor.objects.filter(pk=contributor.pk).exists()
 
 
 class TestContributionRoles:
@@ -1298,7 +1324,7 @@ class TestVisibleRoleCounts:
 
         counts = world.person.get_role_counts(contributions)
 
-        assert set(counts) == {"Creator", "Data Collector", "Researcher", "Support"}
+        assert set(counts) == {"Creator", "Data Collector", "Collector", "Support"}
 
     def test_each_role_counts_the_records_it_is_held_on(self, credited_world):
         world = credited_world

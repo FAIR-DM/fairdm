@@ -101,6 +101,107 @@ class TestAdd:
 
 
 @pytest.mark.django_db
+class TestCredit:
+    def test_a_new_person_starts_at_the_view_level_with_the_roles(
+        self, record_chain, somebody
+    ):
+        record = record_chain.dataset
+
+        contribution = Crediting(record).credit(
+            somebody, roles=[f"{CONTRIBUTOR_ROLES}/creator"]
+        )
+
+        assert RecordAccess(record).own_level(somebody) == ContributionLevel.VIEW
+        assert {r.uri for r in contribution.roles.all()} == {
+            f"{CONTRIBUTOR_ROLES}/creator"
+        }
+
+    def test_roles_are_added_to_a_credit_already_there(
+        self, record_chain, somebody, grant
+    ):
+        record = record_chain.dataset
+        held = grant(record, somebody, ContributionLevel.EDIT)
+        held.roles.add(role(f"{CONTRIBUTOR_ROLES}/creator"))
+        affiliation = OrganizationFactory()
+        held.affiliation = affiliation
+        held.save(update_fields=["affiliation"])
+
+        contribution = Crediting(record).credit(
+            somebody,
+            roles=[f"{CONTRIBUTOR_ROLES}/contact-person"],
+            organization=OrganizationFactory(),
+        )
+
+        assert contribution.pk == held.pk
+        assert {r.uri for r in contribution.roles.all()} == {
+            f"{CONTRIBUTOR_ROLES}/creator",
+            f"{CONTRIBUTOR_ROLES}/contact-person",
+        }
+        contribution.refresh_from_db()
+        assert contribution.level == ContributionLevel.EDIT
+        assert contribution.affiliation == affiliation
+        assert record.contributors.count() == 1
+
+    def test_a_new_person_is_credited_from_the_organization_given(
+        self, record_chain, somebody
+    ):
+        organization = OrganizationFactory()
+
+        contribution = Crediting(record_chain.dataset).credit(
+            somebody, organization=organization
+        )
+
+        assert contribution.affiliation == organization
+
+    def test_a_superuser_is_refused(self, record_chain):
+        superuser = PersonFactory(is_active=True, is_superuser=True, password="x")
+
+        with pytest.raises(ValidationError) as refused:
+            Crediting(record_chain.dataset).credit(superuser)
+
+        assert refused.value.code == "superuser"
+        assert not record_chain.dataset.contributors.exists()
+
+    def test_the_placeholder_account_is_refused(self, record_chain):
+        with pytest.raises(ValidationError) as refused:
+            Crediting(record_chain.dataset).credit(get_anonymous_user())
+
+        assert refused.value.code == "anonymous"
+        assert not record_chain.dataset.contributors.exists()
+
+    def test_a_role_the_record_type_does_not_offer_is_refused_and_nothing_is_saved(
+        self, record_chain, somebody
+    ):
+        record = record_chain.dataset
+        offered = {concept.uri for concept in Crediting(record).offered_roles()}
+        not_offered = next(
+            concept.uri
+            for concept in Record.objects.filter(
+                scheme__uri=CONTRIBUTOR_ROLES, type=Record.Type.CONCEPT
+            )
+            if concept.uri not in offered
+        )
+
+        with pytest.raises(ValidationError) as refused:
+            Crediting(record).credit(
+                somebody, roles=[f"{CONTRIBUTOR_ROLES}/creator", not_offered]
+            )
+
+        assert refused.value.code == "role_not_offered"
+        assert not record.contributors.exists()
+
+    def test_a_record_held_as_its_base_class_is_credited_under_its_real_type(
+        self, record_chain, somebody
+    ):
+        real = record_chain.sample
+        base = real.type_of.objects.non_polymorphic().get(pk=real.pk)
+
+        Crediting(base).credit(somebody)
+
+        assert RecordAccess(real).own_level(somebody) == ContributionLevel.VIEW
+
+
+@pytest.mark.django_db
 class TestOfferedRoles:
     def test_the_roles_are_those_the_vocabulary_groups_for_the_record_type(
         self, record_chain
@@ -398,6 +499,8 @@ class TestCreditedFrom:
             somebody, organization=organization
         )
 
+        # The organization is listed on the record too, and a listed contributor is protected.
+        record_chain.dataset.contributors.filter(contributor=organization).delete()
         organization.delete()
 
         contribution.refresh_from_db()

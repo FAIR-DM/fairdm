@@ -597,20 +597,6 @@ class TestCredit:
 
         assert self.credits_of(api_client, url_of, record) == []
 
-    def test_a_credit_whose_contributor_was_deleted_is_absent(
-        self, api_client, url_of, record_of, add_team
-    ):
-        record = record_of("dataset")
-        made = add_team(record)
-        made["bare"].contributor.delete()
-
-        names = [
-            credit["name"] for credit in self.credits_of(api_client, url_of, record)
-        ]
-
-        assert "Hopper, Grace" not in names
-        assert len(names) == 2
-
     def test_a_credit_whose_affiliation_was_deleted_shows_none(
         self, api_client, url_of, record_of, add_team, author
     ):
@@ -3835,6 +3821,11 @@ class TestReferencesFollowTheLists:
             value="0000-0003-1415-9269",
         )
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        if unlisted.is_superuser:
+            # A superuser cannot be credited, so no credit can name them.
+            with pytest.raises(ValueError, match="Superusers cannot be contributors"):
+                add_credit(dataset, unlisted, roles=2)
+            return
         credit = add_credit(dataset, unlisted, roles=2)
 
         response = api_client.get(

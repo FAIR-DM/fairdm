@@ -564,18 +564,15 @@ class TestLocationAndDataset:
     def test_contributor_types_follow_the_roles_and_other_has_no_type_of_its_own(
         self, dataset, xml_schema, json_validator
     ):
-        sample = RockSampleFactory(dataset=dataset)
         collector = PersonFactory()
         preparer = PersonFactory()
         Contribution.add_to(
-            collector, sample, roles=[f"{CONTRIBUTOR_ROLES}/data-collector"]
+            collector, dataset, roles=[f"{CONTRIBUTOR_ROLES}/data-collector"]
         )
-        Contribution.add_to(
-            preparer, sample, roles=[f"{CONTRIBUTOR_ROLES}/preparation"]
-        )
+        Contribution.add_to(preparer, dataset, roles=[f"{CONTRIBUTOR_ROLES}/other"])
 
         data, root = self.check_valid(
-            DataCite(sample, a_request()), xml_schema, json_validator
+            DataCite(dataset, a_request()), xml_schema, json_validator
         )
 
         assert sorted(
@@ -623,7 +620,7 @@ class TestRegisteredFormats:
 @pytest.mark.django_db
 class TestCreditsReadAsTheBaseClass:
     @pytest.mark.parametrize("write", ["to_json", "to_xml"])
-    @pytest.mark.parametrize("role", [CREATOR, f"{CONTRIBUTOR_ROLES}/editor"])
+    @pytest.mark.parametrize("role", [CREATOR, f"{CONTRIBUTOR_ROLES}/project-leader"])
     def test_a_credit_read_as_the_base_class_names_the_person(self, write, role):
         project = ProjectFactory(funding=None, visibility=Visibility.PUBLIC)
         person = PersonFactory()

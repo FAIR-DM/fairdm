@@ -533,7 +533,6 @@ class Command(BaseCommand):
             )
 
             # Adds to any credit already recorded rather than starting a second one.
-            contribution = Contribution.add_to(contributor, obj)
-
-            if selected_roles:
-                contribution.roles.add(*selected_roles)
+            Contribution.add_to(
+                contributor, obj, roles=[role.uri for role in selected_roles]
+            )

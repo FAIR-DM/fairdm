@@ -1,9 +1,6 @@
 """Utilities for contributors: external-data transforms, helpers and tokens."""
 
-from .helpers import (
-    current_user_has_role,
-    update_or_create_contribution,
-)
+from .helpers import current_user_has_role
 from .transforms import (
     CSLJSONTransform,
     DataCiteTransform,
@@ -82,7 +79,6 @@ __all__ = [
     "fetch_ror_data_from_api",
     "get_or_create_from_orcid",
     "get_or_create_from_ror",
-    "update_or_create_contribution",
     "update_or_create_from_orcid",
     "update_or_create_from_ror",
 ]

@@ -115,14 +115,10 @@ class BaseModel(models.Model):
     def add_contributor(self, contributor, with_roles=None):
         """Credit a contributor on this object under the given roles.
 
-        A contributor holds one credit per object, carrying every role they have on it,
-        so crediting the same contributor again adds the new roles to the credit already
-        recorded rather than starting a second one. This matches
-        ``Contributor.add_to`` and ``Contribution.add_to``, the other two ways to record
-        a credit.
-
-        A person credited here for the first time starts at the view level, as one added from
-        the Contributors tab does. An organization holds no level.
+        The credit is made through ``Crediting.credit``. A contributor holds one credit per
+        object, so crediting the same contributor again adds the new roles to the credit
+        already recorded. A person credited for the first time starts at the view level, and an
+        organization holds no level.
 
         Args:
             contributor: The contributor to credit.
@@ -130,10 +126,14 @@ class BaseModel(models.Model):
 
         Returns:
             The contributor's credit on this object.
-        """
-        from fairdm.contrib.contributors.models import Contribution
 
-        return Contribution.add_to(contributor, self, with_roles)
+        Raises:
+            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account that
+                stands for visitors, or a role this kind of record does not offer.
+        """
+        from fairdm.contrib.contributors.services.crediting import Crediting
+
+        return Crediting(self).credit(contributor, roles=with_roles or ())
 
     def is_contributor(self, user):
         """Return whether the user is credited as a contributor.

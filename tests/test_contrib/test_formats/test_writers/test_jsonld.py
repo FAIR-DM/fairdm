@@ -20,7 +20,12 @@ from fairdm.contrib.contributors.services.withholding import (
 from fairdm.contrib.formats.registry import KINDS, formats
 from fairdm.contrib.formats.writers import jsonld, overview_of
 from fairdm.core.dataset.models import DatasetDate
-from fairdm.core.vocabularies import ABSTRACT, CONTRIBUTOR_ROLES, DESCRIPTION_TYPES
+from fairdm.core.vocabularies import (
+    ABSTRACT,
+    CONTRIBUTOR_ROLES,
+    DESCRIPTION_TYPES,
+    collection_members,
+)
 from fairdm.factories import (
     ContributionFactory,
     DatasetDateFactory,
@@ -47,7 +52,14 @@ def written(record, user=None):
     return json.loads(jsonld.write(record, a_request(user)))
 
 
-def credited(record, role=CREATOR, **name):
+def beyond_the_creators(record):
+    """The last role the record's type offers, one that is not a creator's."""
+    return collection_members(record.CONTRIBUTOR_ROLES)[-1].uri
+
+
+def credited(record, role=None, **name):
+    """Credit a new person on the record, by default under the first role its type offers."""
+    role = role or collection_members(record.CONTRIBUTOR_ROLES)[0].uri
     person = PersonFactory(email=f"private-{uuid4().hex}@example.org", **name)
     Contribution.add_to(person, record, roles=[role])
     return person
@@ -268,7 +280,7 @@ class TestAProjectsPeople:
         Contribution.add_to(
             OrganizationFactory(name="Survey"), project, roles=[CREATOR]
         )
-        credited(project, f"{CONTRIBUTOR_ROLES}/data-curator", last_name="Noether")
+        credited(project, beyond_the_creators(project), last_name="Noether")
         uncited = PersonFactory(last_name="Hidden", email="hidden@example.org")
         contribution = Contribution.add_to(uncited, project, roles=[CREATOR])
         contribution.in_citation = False
@@ -461,7 +473,7 @@ class TestThePeopleOfARecord:
         self, every_kind, kind
     ):
         record = every_kind[kind]
-        credited(record, f"{CONTRIBUTOR_ROLES}/data-curator", last_name="Noether")
+        credited(record, beyond_the_creators(record), last_name="Noether")
 
         data = written(record)
 

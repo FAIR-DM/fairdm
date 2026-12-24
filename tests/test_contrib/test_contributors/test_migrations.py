@@ -19,7 +19,12 @@ from guardian.models import GroupObjectPermission, UserObjectPermission
 from fairdm.contrib.contributors.access import RecordAccess
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Contribution
-from fairdm.factories import ContributionFactory, OrganizationFactory, PersonFactory
+from fairdm.factories import (
+    ContributionFactory,
+    OrganizationFactory,
+    PersonFactory,
+    ProjectFactory,
+)
 
 VIEW, EDIT, MANAGE = (
     ContributionLevel.VIEW,
@@ -464,3 +469,55 @@ class TestConvertAffiliations:
         contribution.refresh_from_db()
         assert contribution.affiliation is None
         assert credit(record_chain.dataset, primary) is None
+
+
+@pytest.mark.django_db
+class TestDeleteCreditsWithNoContributor:
+    MIGRATION = "0033_delete_credits_with_no_contributor"
+
+    @pytest.fixture
+    def historical(self):
+        with override_settings(MIGRATION_MODULES={}):
+            loader = MigrationLoader(None, ignore_no_migrations=True)
+            return loader.project_state(
+                ("contributors", self.MIGRATION), at_end=False
+            ).apps
+
+    @pytest.fixture
+    def upgrade(self, historical):
+        module = importlib.import_module(
+            f"fairdm.contrib.contributors.migrations.{self.MIGRATION}"
+        )
+
+        def run():
+            module.delete_credits_with_no_contributor(
+                historical, SimpleNamespace(connection=connection)
+            )
+
+        return run
+
+    def test_a_credit_naming_nobody_is_deleted_and_the_others_stay(
+        self, historical, upgrade, somebody
+    ):
+        project = ProjectFactory()
+        kept = ContributionFactory(content_object=project, contributor=somebody)
+        content_type = ContentType.objects.get_for_model(project)
+        # The test database is built from the models, so it requires a contributor. Allow none
+        # for this test, as the database did before the upgrade; the rollback restores it.
+        with connection.cursor() as cursor:
+            cursor.execute("SET CONSTRAINTS ALL IMMEDIATE")
+            cursor.execute(
+                f"ALTER TABLE {Contribution._meta.db_table} "
+                "ALTER COLUMN contributor_id DROP NOT NULL"
+            )
+        orphan = historical.get_model("contributors", "Contribution").objects.create(
+            contributor=None,
+            content_type_id=content_type.pk,
+            object_id=project.pk,
+            order=99,
+        )
+
+        upgrade()
+
+        assert not Contribution.objects.filter(pk=orphan.pk).exists()
+        assert Contribution.objects.filter(pk=kept.pk).exists()

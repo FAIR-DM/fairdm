@@ -733,11 +733,10 @@ class TestContributorRecords:
             self.credit(self.public_project(), person)
             self.credit(self.public_dataset(), person)
             return person.pk
-        hidden = (
-            PersonFactory(is_active=True, is_superuser=True)
-            if request.param == "superuser"
-            else PersonFactory(email="AnonymousUser")
-        )
+        if request.param == "superuser":
+            # A superuser cannot be credited, so only their address names no one.
+            return PersonFactory(is_active=True, is_superuser=True).uuid
+        hidden = PersonFactory(email="AnonymousUser")
         self.credit(self.public_project(), hidden)
         self.credit(self.public_dataset(), hidden)
         return hidden.uuid

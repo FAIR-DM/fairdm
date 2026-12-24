@@ -342,9 +342,6 @@ class ProjectSeed(BaseCommand):
         for first, last, roles in PEOPLE:
             project.add_contributor(self.person(first, last), with_roles=roles)
         project.add_contributor(owner, with_roles=[f"{CONTRIBUTOR_ROLES}/other"])
-        project.add_contributor(
-            users["super.user"], with_roles=[f"{CONTRIBUTOR_ROLES}/project-manager"]
-        )
         grant_team_rights(users["staff.user"], project)
         grant_team_rights(users["regular.user"], project)
 
