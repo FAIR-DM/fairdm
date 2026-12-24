@@ -48,7 +48,7 @@ A person edits their own profile, an organization's owner and administrators edi
    }
    ```
 
-   To set the setting without replacing FairDM's other values, see [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md).
+   To set the setting without replacing FairDM's other values, see [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting).
 
 4. Open a person's editing page. `Contributor.get_update_url()` gives its address. Sign in as the person to see their own page.
 
@@ -56,4 +56,4 @@ A person edits their own profile, an organization's owner and administrators edi
 
 The editing page shows your form for the kind of contributor you named. It saves what is entered and returns to the profile. The form needs no `<form>` tag or buttons, which the page supplies. A field you added from the model is saved with the profile.
 
-For the fields of the shipped forms and the rules of `sections` and `LinesField`, see [Profile forms](../../reference/people-and-accounts/profile-forms.md). For the setting, see [Settings](../../reference/settings-and-deployment/settings.md).
+For the fields of the shipped forms and the rules of `sections` and `LinesField`, see [Profile forms](../../reference/people-and-accounts/profile-forms.md). For the setting, see [Settings](../../../portal-developers/reference/settings.md).

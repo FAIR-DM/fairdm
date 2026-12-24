@@ -14,7 +14,7 @@ Import `Affiliation` from `fairdm.contrib.contributors.models`.
 | `organization` | `ForeignKey` to `Organization` | None, required | The organization. Reached from the organization as `affiliations` | An organization |
 | `type` | `IntegerField`, indexed | `MembershipType.MEMBER` | The verification state and role | A value of `Affiliation.MembershipType` |
 | `is_primary` | `BooleanField` | `False` | Whether this is the person's primary affiliation | `True` or `False` |
-| `start_date` | `PartialDateField` | `None` | When the affiliation began | A year, a year and month, or a full date, as in [Model fields](../data-model/model-fields.md) |
+| `start_date` | `PartialDateField` | `None` | When the affiliation began | A year, a year and month, or a full date, as in [Model fields](../../../portal-developers/reference/model-fields.md) |
 | `end_date` | `PartialDateField` | `None` | When it ended. Empty means current | As `start_date` |
 | `department` | `CharField(max_length=255)` | `""` | The department or group, for this organization only | Text, may be empty |
 

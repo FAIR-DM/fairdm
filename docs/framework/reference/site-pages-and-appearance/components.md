@@ -1,6 +1,6 @@
 # Components
 
-FairDM ships Cotton components that a portal's templates can use. This page lists each one with its attributes, its slots and what it renders. It does not say where a component sits on a page. The pages that use them are described in [Overview page blocks](../record-pages/overview-page-blocks.md), [Home page](home-page.md) and [Entrance pages](entrance-pages.md).
+FairDM ships Cotton components that a portal's templates can use. This page lists each one with its attributes, its slots and what it renders. It does not say where a component sits on a page. The pages that use them are described in [Overview page blocks](../record-pages/overview-page-blocks.md), [Home page](../../../portal-developers/reference/home-page.md) and [Entrance pages](../../../portal-developers/reference/entrance-pages.md).
 
 Every component is written as a tag named after its template path, with `/` turned into `.` and `_` turned into `-`. `overview/sheet.html` is `<c-overview.sheet>`. An attribute that takes a Python value, such as a list, a dictionary or a record, is written with a leading colon: `<c-overview.people :people="people" />`. Most components also take `class`, which adds classes to the outer element, and pass any other attribute to it.
 
@@ -419,7 +419,7 @@ The contribution roles a contributor holds, most held first, each with the numbe
 
 These components draw the people and organizations credited on a record. Each accepts a `Person`, an `Organization` or a `Contribution`. Given a contribution, it draws the contributor behind it, the roles held on the credit and the organization named on the credit. The components that take several contributors accept a list or queryset of any of these.
 
-Each image comes from the avatar resolver set in `MVP_CONFIG["brand"]["avatar_resolver"]`, described in [Settings](../settings-and-deployment/settings.md).
+Each image comes from the avatar resolver set in `MVP_CONFIG["brand"]["avatar_resolver"]`, described in [Settings](../../../portal-developers/reference/settings.md).
 
 ### `c-contributor.affiliation`
 
@@ -607,7 +607,7 @@ A sample of any type in a listing: image or icon, its type, name, the dataset it
 
 ## Landing page sections
 
-Each section of the home page for a visitor is a component that takes its data as attributes. A section with nothing to show draws nothing. [Home page](home-page.md) says which view context entry feeds each one.
+Each section of the home page for a visitor is a component that takes its data as attributes. A section with nothing to show draws nothing. [Home page](../../../portal-developers/reference/home-page.md) says which view context entry feeds each one.
 
 ### `c-landing.about`
 

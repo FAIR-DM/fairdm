@@ -71,16 +71,13 @@ Methods are listed by name only, and their signatures are in the [Python API](..
 
 - [Project](project.md) is a body of research that groups datasets.
 - [Dataset](dataset.md) is the unit a portal cites and distributes.
-- [Sample](sample.md) is the base model that every sample type extends.
-- [Measurement](measurement.md) is the base model that every measurement type extends.
+- [Sample](../../../portal-developers/reference/sample.md) is the base model that every sample type extends.
+- [Measurement](../../../portal-developers/reference/measurement.md) is the base model that every measurement type extends.
 
 ```{toctree}
 :hidden:
 
 project
 dataset
-sample
-measurement
 location
-model-fields
 ```

@@ -4,7 +4,7 @@ This guide gives the project list one filter for each controlled vocabulary you 
 
 ## Before you start
 
-- The vocabulary is loaded into the portal, declared in `CONTROLLED_VOCABULARIES` and loaded with `python manage.py sync_vocabularies`. See [How to use a controlled vocabulary in a model](../../../portal-developers/how-to/your-data-model/use-a-controlled-vocabulary-in-a-model.md). For what a controlled vocabulary is, see [Controlled vocabularies](../../../about/standards.md).
+- The vocabulary is loaded into the portal, declared in `CONTROLLED_VOCABULARIES` and loaded with `python manage.py sync_vocabularies`. The [fields guide](../../../portal-developers/guides/fields.md#loading-the-vocabulary) shows how. For what a controlled vocabulary is, see [Controlled vocabularies](../../../about/standards.md).
 - You know the address of the vocabulary's concept scheme.
 - At least one project carries a concept of the vocabulary as a keyword. The filter offers only the concepts that a project uses.
 
@@ -27,7 +27,7 @@ This guide gives the project list one filter for each controlled vocabulary you 
    }
    ```
 
-   The general rule for overriding a FairDM setting is in [How to override a FairDM setting](../../../portal-developers/how-to/settings-and-deployment/override-a-fairdm-setting.md). The setting itself is described in [Settings](../../reference/settings-and-deployment/settings.md).
+   The general rule for overriding a FairDM setting is in [Changing a setting](../../../portal-developers/guides/settings.md#changing-a-setting). The setting itself is described in [Settings](../../../portal-developers/reference/settings.md).
 
 3. Restart the portal.
 

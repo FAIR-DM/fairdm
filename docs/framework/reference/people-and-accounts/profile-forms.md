@@ -4,7 +4,7 @@
 
 ## Editing page
 
-The page is the `Update` plugin in `fairdm.contrib.contributors.plugins.update`. It reads `FAIRDM_PROFILE_FORMS` (see [Settings](../settings-and-deployment/settings.md)) for the kind of contributor, `person` or `organization`, and falls back to the shipped form when the setting names none. It declares its own `check`, `contributor_is_editable`, so a visitor is sent to sign in and a signed-in user who may not edit gets a 403. The check runs on every request, so a right lost while the page is open refuses the save.
+The page is the `Update` plugin in `fairdm.contrib.contributors.plugins.update`. It reads `FAIRDM_PROFILE_FORMS` (see [Settings](../../../portal-developers/reference/settings.md)) for the kind of contributor, `person` or `organization`, and falls back to the shipped form when the setting names none. It declares its own `check`, `contributor_is_editable`, so a visitor is sent to sign in and a signed-in user who may not edit gets a 403. The check runs on every request, so a right lost while the page is open refuses the save.
 
 ## ProfileForm
 

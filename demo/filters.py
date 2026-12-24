@@ -50,9 +50,9 @@ description_type = django_filters.CharFilter(
 
 ## Related Documentation
 
-- **Filter Guide**: `docs/portal-developers/how-to/forms-filters-and-the-api/add-a-filter-to-a-sample-type.md`
+- **Filter Guide**: `docs/portal-developers/guides/forms-tables-filters-and-the-admin.md`
 - **Dataset Filter Reference**: `fairdm/core/dataset/filters.py`
-- **Performance Guide**: `docs/portal-developers/how-to/forms-filters-and-the-api/add-a-filter-to-a-sample-type.md`
+- **Performance Guide**: `docs/portal-developers/guides/forms-tables-filters-and-the-admin.md`
 
 ## Integration with FairDM Registry
 
@@ -70,7 +70,7 @@ class MySampleConfig(ModelConfiguration):
     filter_fields = ["name", "location", "date"]
 ```
 
-See `docs/framework/reference/registering-types/model-configuration.md` for details.
+See `docs/portal-developers/reference/model-configuration.md` for details.
 
 ## Best Practices
 

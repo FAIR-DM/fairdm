@@ -73,7 +73,7 @@ Documentation
 -------------
 
 Portal Developers:
-    See docs/portal-developers/how-to/development-and-testing/test-a-portal-with-fairdm-factories.md
+    See docs/portal-developers/guides/developing-and-testing.md
 
 Framework Contributors:
     See docs/contributing/testing/

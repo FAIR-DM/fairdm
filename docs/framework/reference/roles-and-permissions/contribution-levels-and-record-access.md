@@ -139,7 +139,7 @@ Call `withhold_manager_only_fields` once the form's fields exist. The shipped fo
 | `SampleFormMixin` | `dataset` |
 | `MeasurementFormMixin` | `dataset` |
 
-`ProjectForm` and `DatasetForm` take the request as a `request` keyword. `SampleFormMixin` and `MeasurementFormMixin` do the same for `dataset`. See [Form and filter mixins](../forms-and-filters/form-and-filter-mixins.md).
+`ProjectForm` and `DatasetForm` take the request as a `request` keyword. `SampleFormMixin` and `MeasurementFormMixin` do the same for `dataset`. See [Form and filter mixins](../../../portal-developers/reference/form-and-filter-mixins.md).
 
 ## Related pages
 

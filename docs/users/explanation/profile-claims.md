@@ -76,4 +76,4 @@ A deactivated profile refuses every route for a reason of the same kind. Deactiv
 - [How to merge two person records](../../administrators/how-to/merge-two-person-records.md) walks through a merge.
 - [How to set up your profile](../set-up-your-profile.md) describes the "Is this you?" step.
 - [How to claim your profile with ORCID](../account/claim-your-profile-with-orcid.md) is the user guide for the first route.
-- [Settings](../../framework/reference/settings-and-deployment/settings.md) lists the settings that affect claiming.
+- [Settings](../../portal-developers/reference/settings.md) lists the settings that affect claiming.

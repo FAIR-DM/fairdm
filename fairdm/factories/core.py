@@ -89,7 +89,7 @@ Type validation::
     )
 
 For more details, see:
-- Portal developers: docs/portal-developers/how-to/development-and-testing/test-a-portal-with-fairdm-factories.md
+- Portal developers: docs/portal-developers/guides/developing-and-testing.md
 - Framework contributors: docs/contributing/testing/
 """
 

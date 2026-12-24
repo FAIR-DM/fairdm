@@ -65,7 +65,8 @@ html_theme_options.update(
     }
 )
 
-exclude_patterns = [*exclude_patterns, "agents/**"]
+exclude_patterns = [*exclude_patterns, "agents/**", "portal-developers/example/**"]
+
 extensions = [
     *extensions,
     "sphinxcontrib.mermaid",

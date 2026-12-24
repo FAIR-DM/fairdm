@@ -4,7 +4,7 @@ This guide finds samples, measurements or organizations inside an area, within a
 
 ## Before you start
 
-The records need a location. See [How to give a sample or measurement a location](../../../portal-developers/how-to/your-data-model/give-a-registered-type-a-location.md). The lookups are listed in [Location fields](../../reference/data-model/location.md). The examples use these imports.
+The records need a location. The [fields guide](../../../portal-developers/guides/fields.md#a-place-on-the-map) shows how to set one. The lookups are listed in [Location fields](../../reference/data-model/location.md). The examples use these imports.
 
 ```python
 from fairdm.contrib.contributors.models import Organization
@@ -64,4 +64,4 @@ from fairdm.core.sample.models import Sample
 
 ## The result
 
-Each call returns a queryset. A measurement with no location of its own is found by its sample's location only for a viewer who may open the sample, so a lookup never gives away where an unpublished sample was taken. For the reasoning and the index the lookups read, see [Location records](../../explanation/location-records.md).
+Each call returns a queryset. A measurement with no location of its own is found by its sample's location only for a viewer who may open the sample, so a lookup never gives away where an unpublished sample was taken. The [fields guide](../../../portal-developers/guides/fields.md#where-a-measurement-is) explains why.

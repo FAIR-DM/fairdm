@@ -465,7 +465,7 @@ def check_api_proxy_count(app_configs, **kwargs):
             hint=(
                 "Set NUM_PROXIES to the number of proxies in front of the portal, "
                 "0 for none. See docs/portal-developers/how-to/"
-                "settings-and-deployment/count-api-callers-behind-a-proxy.md."
+                "count-api-callers-behind-a-proxy.md."
             ),
             id="fairdm.E601",
         )

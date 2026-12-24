@@ -1,0 +1,39 @@
+PREFIX : <https://vocab.example.org/sediment-texture/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+<https://vocab.example.org/sediment-texture>
+    a skos:ConceptScheme ;
+    skos:prefLabel "Sediment texture"@en ;
+.
+
+:clay
+    a skos:Concept ;
+    skos:inScheme <https://vocab.example.org/sediment-texture> ;
+    skos:topConceptOf <https://vocab.example.org/sediment-texture> ;
+    skos:prefLabel "Clay"@en ;
+    skos:definition "Grains finer than 2 micrometres."@en ;
+.
+
+:silt
+    a skos:Concept ;
+    skos:inScheme <https://vocab.example.org/sediment-texture> ;
+    skos:topConceptOf <https://vocab.example.org/sediment-texture> ;
+    skos:prefLabel "Silt"@en ;
+    skos:definition "Grains from 2 to 63 micrometres."@en ;
+.
+
+:sand
+    a skos:Concept ;
+    skos:inScheme <https://vocab.example.org/sediment-texture> ;
+    skos:topConceptOf <https://vocab.example.org/sediment-texture> ;
+    skos:prefLabel "Sand"@en ;
+    skos:definition "Grains from 63 micrometres to 2 millimetres."@en ;
+.
+
+:gravel
+    a skos:Concept ;
+    skos:inScheme <https://vocab.example.org/sediment-texture> ;
+    skos:topConceptOf <https://vocab.example.org/sediment-texture> ;
+    skos:prefLabel "Gravel"@en ;
+    skos:definition "Grains coarser than 2 millimetres."@en ;
+.

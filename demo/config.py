@@ -17,7 +17,7 @@ The examples in this module illustrate:
 - **Getting Started Guide**: `docs/portal-developers/tutorial.md`
   - Basic registration walkthrough and first model creation
 
-- **Model Configuration Guide**: `docs/framework/reference/registering-types/model-configuration.md`
+- **Model Configuration Guide**: `docs/portal-developers/reference/model-configuration.md`
   - Complete API reference for ModelConfiguration options
 
 - **Registry Usage**: `docs/framework/reference/registering-types/registry.md`
@@ -52,7 +52,7 @@ class CustomParentSampleConfig(BaseSampleConfiguration):
     - Grouped field layouts using tuples for visual organization
     - Custom resource class for specialized import/export handling
 
-    See: docs/framework/reference/registering-types/model-configuration.md
+    See: docs/portal-developers/reference/model-configuration.md
     """
 
     model = CustomParentSample
@@ -98,7 +98,7 @@ class CustomSampleConfig(ModelConfiguration):
     Pattern: Use this approach when you need fine-grained control over
     different UI components while maintaining auto-generation benefits.
 
-    See: docs/framework/reference/registering-types/model-configuration.md
+    See: docs/portal-developers/reference/model-configuration.md
     """
 
     model = CustomSample

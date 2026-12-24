@@ -65,7 +65,7 @@ class Summary(RecordOverviewPlugin):
 
 ### Citations
 
-Every record's `citation` context entry carries its citation: `text`, the sentence `get_citation()` writes, and `work`, a `fairdm.core.citation.Citation`, the value the BibTeX and RIS files are written from with `work.to_bibtex()` and `work.to_ris()`. The citation formats a reader is offered are the `text`, `bibtex` and `ris` entries of the [metadata format list](../../../portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md), which the Metadata viewer shows. `fairdm.contrib.formats.writers.citation.written(citation, key)` writes the entry's text for `key`.
+Every record's `citation` context entry carries its citation: `text`, the sentence `get_citation()` writes, and `work`, a `fairdm.core.citation.Citation`, the value the BibTeX and RIS files are written from with `work.to_bibtex()` and `work.to_ris()`. The citation formats a reader is offered are the `text`, `bibtex` and `ris` entries of the [metadata format list](../../../portal-developers/guides/the-api.md#a-format-of-its-own), which the Metadata viewer shows. `fairdm.contrib.formats.writers.citation.written(citation, key)` writes the entry's text for `key`.
 
 Each format is also a file, at the record's address followed by `cite/<format>/`, where the format is `text`, `bibtex` or `ris`. The route is named `<namespace>:overview-citation`:
 

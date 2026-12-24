@@ -1,6 +1,6 @@
 # DataCite writer
 
-`fairdm.contrib.formats.writers.datacite` writes a project, dataset, sample, measurement, person or organization as DataCite metadata. The `datacite` and `datacite-xml` formats of the [metadata format list](../../../portal-developers/how-to/forms-filters-and-the-api/add-a-metadata-format.md) call it. Where a value comes from is explained in [Publication and DOIs](../../../users/explanation/publication-and-dois.md).
+`fairdm.contrib.formats.writers.datacite` writes a project, dataset, sample, measurement, person or organization as DataCite metadata. The `datacite` and `datacite-xml` formats of the [metadata format list](../../../portal-developers/guides/the-api.md#a-format-of-its-own) call it. Where a value comes from is explained in [Publication and DOIs](../../../users/explanation/publication-and-dois.md).
 
 ## `DataCite`
 

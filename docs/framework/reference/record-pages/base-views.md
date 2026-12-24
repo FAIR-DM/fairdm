@@ -1,6 +1,6 @@
 # Base views
 
-This page lists the view classes your portal subclasses: the seven base views in `fairdm.views` and the mixin for views behind a record. It gives each class's parents, attributes, hooks and context. It does not explain why the classes are layered this way, which is in [How FairDM views are layered](../../explanation/how-fairdm-views-are-layered.md), and it does not cover the home page view, which is in [Home page](../site-pages-and-appearance/home-page.md).
+This page lists the view classes your portal subclasses: the seven base views in `fairdm.views` and the mixin for views behind a record. It gives each class's parents, attributes, hooks and context. It does not explain why the classes are layered this way, which is in [How FairDM views are layered](../../explanation/how-fairdm-views-are-layered.md), and it does not cover the home page view, which is in [Home page](../../../portal-developers/reference/home-page.md).
 
 All seven classes are importable from `fairdm.views`:
 
@@ -61,7 +61,7 @@ The context holds a `page` dict with the keys `title`, `subtitle`, `class`, `bre
 
 The mixin has more attributes, such as `url`, `object_type`, `site_name` and `schema`, and a `get_meta_*` method for each. They are described in the [django-meta documentation](https://django-meta.readthedocs.io/).
 
-For a share image among the portal's static files, override `get_meta_image()` and return `static(...)` from it. Never set `image = static(...)` in the class body: that runs as the module is imported, before `collectstatic` has written the hashed names, and stops `collectstatic` in production. See [`STORAGES`](../settings-and-deployment/settings.md#storages).
+For a share image among the portal's static files, override `get_meta_image()` and return `static(...)` from it. Never set `image = static(...)` in the class body: that runs as the module is imported, before `collectstatic` has written the hashed names, and stops `collectstatic` in production. See [`STORAGES`](../../../portal-developers/reference/settings.md#storages).
 
 To output the tags, include django-meta's template in the `<head>` of your base template:
 

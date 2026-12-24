@@ -4,7 +4,7 @@ The agreement check sends a signed-in person who has not agreed to a required le
 
 ## Before you start
 
-You need to edit the portal's settings module and restart the portal. Every setting here belongs to django-mvp-compliance and is described in [Settings](../../reference/settings-and-deployment/settings.md). Who the check holds up is explained in [Legal agreements](../../../administrators/explanation/legal-agreements.md).
+You need to edit the portal's settings module and restart the portal. Every setting here belongs to django-mvp-compliance and is described in [Settings](../../../portal-developers/reference/settings.md). Who the check holds up is explained in [Legal agreements](../../../administrators/explanation/legal-agreements.md).
 
 ## Steps
 

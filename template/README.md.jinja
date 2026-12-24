@@ -37,7 +37,7 @@ Run the tests with `docker compose exec django pytest`.
 
 ## Deploy it
 
-Every push to `main` publishes the production image to `ghcr.io/{{ github_owner | lower }}/{{ package_name }}`. The server runs `compose.production.yaml` with a `.env` written from `.env.example`, and pulls the image; it never builds it. The steps are in [How to deploy a portal with the production stack](https://docs.fairdm.org/latest/portal-developers/how-to/settings-and-deployment/deploy-a-portal-with-the-production-stack.html).
+Every push to `main` publishes the production image to `ghcr.io/{{ github_owner | lower }}/{{ package_name }}`. The server runs `compose.production.yaml` with a `.env` written from `.env.example`, and pulls the image; it never builds it. The [deployment guide](https://docs.fairdm.org/latest/portal-developers/guides/deployment.html) puts it on a server.
 
 ## Move to a newer FairDM
 
@@ -48,4 +48,4 @@ uvx copier update --trust --vcs-ref v<version>
 uv lock
 ```
 
-The update brings the new release's FairDM pin, base image and PostGIS tag, and leaves your own changes in place. [How to update a portal to a newer FairDM](https://docs.fairdm.org/latest/portal-developers/how-to/settings-and-deployment/update-a-portal-to-a-newer-fairdm.html) says how to resolve a conflict.
+The update brings the new release's FairDM pin, base image and PostGIS tag, and leaves your own changes in place. [Update a portal to a newer FairDM](https://docs.fairdm.org/latest/portal-developers/how-to/update-a-portal-to-a-newer-fairdm.html) says how to resolve a conflict.

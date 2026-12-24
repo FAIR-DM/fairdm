@@ -4,7 +4,7 @@ By default every signed-in person may create API tokens. You give tokens to some
 
 ## Before you start
 
-You need to edit the portal's settings module. The setting used here, `MVP_ACCOUNTS_API_TOKEN_ACCESS`, is described in [Settings](../../reference/settings-and-deployment/settings.md).
+You need to edit the portal's settings module. The setting used here, `MVP_ACCOUNTS_API_TOKEN_ACCESS`, is described in [Settings](../../../portal-developers/reference/settings.md).
 
 ## Steps
 
