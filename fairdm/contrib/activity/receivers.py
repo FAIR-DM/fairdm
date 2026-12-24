@@ -92,7 +92,7 @@ def record_related_deleted(sender, instance, origin=None, **kwargs):
 
 def record_joined(sender, instance, created, **kwargs):
     """Record a contributor being added to a project or dataset."""
-    if not created or instance.contributor_id is None:
+    if not created:
         return
     credited = {
         ContentType.objects.get_for_model(Project).pk,

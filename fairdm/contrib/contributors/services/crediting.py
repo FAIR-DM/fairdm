@@ -167,6 +167,44 @@ class Crediting:
                 affiliation=organization if is_person else None,
             )
 
+    def credit(self, contributor, *, roles=(), organization=None):
+        """Credit a contributor on the record, adding roles to a credit already there.
+
+        A contributor already listed keeps their level, organization and place; only the
+        roles are added. Anyone else is listed through ``add``, so its refusals apply,
+        and then given the roles.
+
+        Args:
+            contributor: The person or organization to credit.
+            roles: Addresses of contributor role concepts to add. None adds none.
+            organization: The organization a person is credited from, used only when the
+                contributor is listed now. See ``add``.
+
+        Returns:
+            The contribution, new or already there.
+
+        Raises:
+            ValidationError: With code ``role_not_offered`` when a role is not in the
+                group the record's type offers, and the codes ``add`` raises for a
+                contributor who cannot be listed. Nothing is saved.
+        """
+        contributor = contributor.get_real_instance()
+        roles = list(roles)
+        with self.locked():
+            offered = {concept.uri: concept for concept in self.offered_roles()}
+            if any(uri not in offered for uri in roles):
+                raise ValidationError(
+                    _("Choose from the roles offered for this kind of record."),
+                    code="role_not_offered",
+                )
+            contribution = self.record.contributors.filter(
+                contributor=contributor
+            ).first()
+            if contribution is None:
+                contribution = self.add(contributor, organization=organization)
+            contribution.roles.add(*(offered[uri] for uri in roles))
+        return contribution
+
     def list_organization(self, organization):
         """List an organization on the record, unless it already is.
 
@@ -369,6 +407,5 @@ class Crediting:
             .order_by("order", "pk")
         )
         for credit in credited:
-            if credit.contributor is not None:
-                found.setdefault(credit.affiliation_id, []).append(credit.contributor)
+            found.setdefault(credit.affiliation_id, []).append(credit.contributor)
         return found

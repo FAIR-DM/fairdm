@@ -2,13 +2,11 @@
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
-from django.http import HttpResponse
 from django.utils.translation import gettext_lazy as _
 from mvp.views import PageWidth
 
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.core.vocabularies import CONTACT_PERSON, CREATOR, PROJECT_MEMBER
 from fairdm.views import FairDMCreateView, FairDMListView
+from fairdm.views.mixins import CreatedByUserMixin
 
 from ..models import Project
 from .filters import ProjectFilter
@@ -44,24 +42,12 @@ class ProjectListView(FairDMListView):
         return qs.get_visible().with_list_data().with_contributors()
 
 
-class ProjectCreateView(LoginRequiredMixin, FairDMCreateView):
+class ProjectCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
     """Create a project and list the creating user at the manage level."""
 
     model = Project
     form_class = ProjectCreateForm
     page_title = _("Create a project")
-
-    def form_valid(self, form: ProjectCreateForm) -> HttpResponse:
-        """Record the creator and list them at the manage level as Creator, ProjectMember and ContactPerson."""
-        # `created_by` is editable=False, so it is set from the request user, never the form.
-        form.instance.created_by = self.request.user
-        response: HttpResponse = super().form_valid(form)
-
-        Crediting(self.object).make_creator(
-            self.request.user, roles=[CREATOR, PROJECT_MEMBER, CONTACT_PERSON]
-        )
-
-        return response
 
     def get_success_url(self) -> str:
         """Redirect to the new project's own page."""

@@ -43,6 +43,9 @@ CONTACT_PERSON = f"{CONTRIBUTOR_ROLES}/contact-person"
 PROJECT_LEADER = f"{CONTRIBUTOR_ROLES}/project-leader"
 PROJECT_MEMBER = f"{CONTRIBUTOR_ROLES}/project-member"
 
+#: The roles the person who creates a project or dataset is credited under.
+CREATOR_ROLES = (CREATOR, PROJECT_MEMBER, CONTACT_PERSON)
+
 
 def collection_members(uri):
     """Return the concepts of a collection, in the order the collection lists them.

@@ -2,10 +2,7 @@
 
 import logging
 
-from controlled_vocabularies.models import Record
 from easy_thumbnails.files import get_thumbnailer
-
-from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 
 
 def avatar_url(contributor, size=None):
@@ -59,28 +56,3 @@ def current_user_has_role(request, obj, role):
         return contribution_obj.roles.filter(uri__in=role).exists()
 
     return False
-
-
-def update_or_create_contribution(contributor, obj, roles=None):
-    """Add a contributor to an object and add the given roles to their contribution.
-
-    Args:
-        contributor: The contributor to add.
-        obj: The object to add them to. Needs a ``contributors`` manager and ``DEFAULT_ROLES``.
-        roles: Addresses of the roles to add. Defaults to ``obj.DEFAULT_ROLES``.
-
-    Returns:
-        A ``(contribution, created)`` pair, where ``created`` is False when the contributor
-        was already on the object.
-    """
-    contribution, created = obj.contributors.get_or_create(
-        contributor=contributor,
-    )
-    if not roles:
-        roles = obj.DEFAULT_ROLES
-
-    contribution.roles.add(
-        *Record.objects.filter(scheme__uri=CONTRIBUTOR_ROLES, uri__in=roles)
-    )
-
-    return contribution, created

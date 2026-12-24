@@ -316,14 +316,17 @@ def credited_world(db):
 
     for record, roles in [
         (public_project, [f"{CONTRIBUTOR_ROLES}/creator"]),
-        (private_project, [f"{CONTRIBUTOR_ROLES}/supervisor"]),
+        (private_project, [f"{CONTRIBUTOR_ROLES}/project-manager"]),
         (public_dataset, [f"{CONTRIBUTOR_ROLES}/data-collector"]),
         (private_dataset, [f"{CONTRIBUTOR_ROLES}/editor"]),
         (dataset_in_private_project, [f"{CONTRIBUTOR_ROLES}/producer"]),
-        (public_sample, [f"{CONTRIBUTOR_ROLES}/researcher"]),
-        (sample_in_private_project, [f"{CONTRIBUTOR_ROLES}/sponsor"]),
+        (public_sample, [f"{CONTRIBUTOR_ROLES}/collection"]),
+        (sample_in_private_project, [f"{CONTRIBUTOR_ROLES}/preparation"]),
         (public_measurement, [f"{CONTRIBUTOR_ROLES}/support"]),
-        (measurement_in_private_project, [f"{CONTRIBUTOR_ROLES}/other"]),
+        (
+            measurement_in_private_project,
+            [f"{CONTRIBUTOR_ROLES}/measurement-collection"],
+        ),
     ]:
         person.add_to(record, roles=roles)
     for record in (public_project, public_dataset):

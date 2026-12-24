@@ -24,7 +24,6 @@ from ..vocabularies import (
     DATE_TYPES,
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
-    PROJECT_MEMBER,
 )
 
 
@@ -267,7 +266,6 @@ class Dataset(BaseModel):
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/dataset"
     IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/dataset"
     VISIBILITY_CHOICES = Visibility
-    DEFAULT_ROLES = [PROJECT_MEMBER]
 
     # `objects` is declared first, so Django takes it as `_default_manager`.
     objects = DatasetManager()  # type: ignore[misc]

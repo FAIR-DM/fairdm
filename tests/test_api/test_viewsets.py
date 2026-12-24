@@ -597,20 +597,6 @@ class TestCredit:
 
         assert self.credits_of(api_client, url_of, record) == []
 
-    def test_a_credit_whose_contributor_was_deleted_is_absent(
-        self, api_client, url_of, record_of, add_team
-    ):
-        record = record_of("dataset")
-        made = add_team(record)
-        made["bare"].contributor.delete()
-
-        names = [
-            credit["name"] for credit in self.credits_of(api_client, url_of, record)
-        ]
-
-        assert "Hopper, Grace" not in names
-        assert len(names) == 2
-
     def test_a_credit_whose_affiliation_was_deleted_shows_none(
         self, api_client, url_of, record_of, add_team, author
     ):
@@ -3835,7 +3821,14 @@ class TestReferencesFollowTheLists:
             value="0000-0003-1415-9269",
         )
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        promoted = unlisted.is_superuser
+        if promoted:
+            # A superuser cannot be credited, but a person promoted later keeps their
+            # credits.
+            Person.objects.filter(pk=unlisted.pk).update(is_superuser=False)
         credit = add_credit(dataset, unlisted, roles=2)
+        if promoted:
+            Person.objects.filter(pk=unlisted.pk).update(is_superuser=True)
 
         response = api_client.get(
             reverse("api:dataset-detail", kwargs={"uuid": dataset.uuid})

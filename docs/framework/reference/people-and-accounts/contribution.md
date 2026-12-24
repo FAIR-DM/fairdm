@@ -13,7 +13,7 @@ Import `Contribution` from `fairdm.contrib.contributors.models`.
 | `content_type` | `ForeignKey` to `ContentType` | None, required | The type of the credited record | A content type |
 | `object_id` | `CharField(max_length=23)` | None, required | The credited record's primary key as text | A key |
 | `content_object` | `GenericForeignKey` | | The credited record | |
-| `contributor` | `ForeignKey` to `Contributor` | `None`, nullable | The person or organization credited. Deleting the contributor sets this to `None`. Reached from the contributor as `contributions` | A contributor |
+| `contributor` | `ForeignKey` to `Contributor` | None, required | The person or organization credited. A contributor who holds a credit cannot be deleted: deleting them raises `ProtectedError`. Reached from the contributor as `contributions` | A contributor |
 | `roles` | `MultiConceptField` on the contributor roles vocabulary | Empty | The roles on this credit | Concepts of the contributor roles vocabulary |
 | `affiliation` | `ForeignKey` to `Organization` | `None` | The organization a person is credited from on this record. Kept on the credit and not read from the profile. Deleting the organization sets this to `None`. No reverse accessor | An organization, or `None` |
 | `level` | `PositiveSmallIntegerField` | `None` | What a person may do on the record. Empty for an organization | A value of `ContributionLevel`. See [Contribution levels and record access](../roles-and-permissions/contribution-levels-and-record-access.md) |
@@ -33,12 +33,13 @@ The roles a record's type offers are the collection named by its `CONTRIBUTOR_RO
 
 | Member | Returns | What it does |
 |---|---|---|
-| `Contribution.add_to(contributor, obj, roles=None, affiliation=None)` | `Contribution` | Credits `contributor` on `obj`. A credit already there is kept and `roles` (role addresses) are added to it. `affiliation` is set only on a credit created by this call. A person credited for the first time starts at the view level. A sample or measurement held as its base class is credited under its real type |
-| `Contribution.starting_level(contributor)` | `ContributionLevel` or `None` | `VIEW` for a person, `None` for an organization |
+| `Contribution.add_to(contributor, obj, roles=None, affiliation=None)` | `Contribution` | Credits `contributor` on `obj`. A credit already there is kept and `roles` (role addresses) are added to it. `affiliation` is set only on a credit created by this call, and the organization is listed on the record too if it is not already, as the Contributors tab does. A person credited for the first time starts at the view level. A sample or measurement held as its base class is credited under its real type. It refuses what `Crediting.credit` refuses: a superuser, the visitor account, and a role the record's type does not offer |
 | `is_person()` | `bool` | Whether the contributor is a `Person` |
 | `get_absolute_url()` | `str` | The contributor's profile address |
 
-`add_to` on the contribution, `Contributor.add_to` and the `add_contributor(contributor, with_roles=None)` method that every project, dataset, sample and measurement has all call the same code. Crediting the same contributor again adds roles and does not make a second row.
+Saving a credit for a superuser raises `ValueError` outside debug mode. Only a new credit, or one moved to another contributor, is checked, so a person made a superuser after being credited keeps an editable credit.
+
+`add_to` on the contribution, `Contributor.add_to` and the `add_contributor(contributor, with_roles=None)` method that every project, dataset, sample and measurement has all call `Crediting.credit`. Crediting the same contributor again adds roles and does not make a second row.
 
 ## Manager
 

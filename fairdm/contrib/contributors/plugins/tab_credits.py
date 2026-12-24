@@ -150,6 +150,8 @@ class RemoveCredit(ContributorsBase):
                 "affiliation": credit.affiliation_id,
                 "level": credit.level,
                 "order": credit.order,
+                "in_citation": credit.in_citation,
+                "record": list(RecordAccess.key(self.base_object)),
             },
             salt=UNDO_SALT,
         )
@@ -174,7 +176,7 @@ class UndoRemove(ContributorsBase):
 
     def post(self, request, *args, **kwargs):
         """Recreate the removed contribution in its old place, with its
-        roles and level.
+        roles, level and citation setting. A token made on another record is refused.
 
         Args:
             request: The request.
@@ -186,6 +188,8 @@ class UndoRemove(ContributorsBase):
                 request.POST.get("undo", ""), salt=UNDO_SALT, max_age=UNDO_SECONDS
             )
         except signing.BadSignature:
+            return HttpResponseBadRequest()
+        if kept.get("record") != list(RecordAccess.key(self.base_object)):
             return HttpResponseBadRequest()
         contributor = get_object_or_404(Contributor, pk=kept["contributor"])
         contributor = contributor.get_real_instance()
@@ -209,7 +213,8 @@ class UndoRemove(ContributorsBase):
         except ValidationError as error:
             return self.refusal(error)
         credit.order = kept["order"]
-        credit.save(update_fields=["order"])
+        credit.in_citation = kept["in_citation"]
+        credit.save(update_fields=["order", "in_citation"])
         return self.region_response(
             toast={"text": _("%(name)s is back.") % {"name": contributor.name}}
         )

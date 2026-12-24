@@ -25,7 +25,6 @@ from ..vocabularies import (
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
     PROJECT_END,
-    PROJECT_MEMBER,
     PROJECT_START,
 )
 from .validators import validate_funding
@@ -96,7 +95,6 @@ class Project(BaseModel):
     should relate back to a project.
     """
 
-    DEFAULT_ROLES = [PROJECT_MEMBER]
     CONTRIBUTOR_ROLES = f"{CONTRIBUTOR_ROLES}/project"
     DATE_TYPES = f"{DATE_TYPES}/project"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/project"

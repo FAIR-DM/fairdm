@@ -264,10 +264,10 @@ class Command(BaseCommand):
         tuebingen.save()
 
         # The organizations' own credits.
-        kit.add_to(self.showcase, [f"{CONTRIBUTOR_ROLES}/hosting-institution"])
+        kit.add_to(self.showcase, [f"{CONTRIBUTOR_ROLES}/other"])
         if self.datasets:
-            helmholtz.add_to(self.datasets[0], [f"{CONTRIBUTOR_ROLES}/sponsor"])
-            kit.add_to(self.datasets[0], [f"{CONTRIBUTOR_ROLES}/hosting-institution"])
+            helmholtz.add_to(self.datasets[0], [f"{CONTRIBUTOR_ROLES}/other"])
+            kit.add_to(self.datasets[0], [f"{CONTRIBUTOR_ROLES}/other"])
         return {
             "helmholtz": helmholtz,
             "kit": kit,

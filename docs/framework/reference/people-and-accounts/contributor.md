@@ -64,7 +64,7 @@ Import `Contributor` from `fairdm.contrib.contributors.models`.
 | `get_contributions_by_type(model_name)` | Queryset | The credits on one model, such as `"project"` |
 | `has_contribution_to(obj)` | `bool` | Whether the contributor is credited on `obj`, whichever class `obj` was loaded as |
 | `get_collaborators(limit=None, contributions=None)` | Queryset | The other contributors credited on the same records, most frequent first and ties by name. Each carries `collaboration_count` |
-| `add_to(obj, roles=None)` | `Contribution` | Credits the contributor on `obj`, adding `roles` (addresses of contributor roles) to any credit already there. A person credited for the first time starts at the view level. An organization has no level |
+| `add_to(obj, roles=None)` | `Contribution` | Credits the contributor on `obj`, adding `roles` (addresses of contributor roles) to any credit already there. A person credited for the first time starts at the view level. An organization has no level. Refuses what `Crediting.credit` refuses: a superuser, the visitor account, and a role the record's type does not offer |
 | `get_links_display()` | `list` of `{"url", "host"}` | One entry for each `http` or `https` link, in the order recorded. Other links are left out |
 | `get_language_names()` | `list` of `str` | The names of the recorded languages in the active language. An unknown code is kept as written |
 | `to_datacite()` | `dict` | The contributor as a DataCite creator or contributor object |

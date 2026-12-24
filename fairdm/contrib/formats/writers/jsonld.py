@@ -86,7 +86,7 @@ def project_data(project, request) -> dict:
     )
     if abstract:
         data["description"] = abstract.value
-    credited = [c for c in project.contributors.all() if c.contributor is not None]
+    credited = list(project.contributors.all())
     cited = [
         c
         for c in credited

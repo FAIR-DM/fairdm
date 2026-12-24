@@ -7,7 +7,9 @@ from functools import cached_property
 from django.db.models import Model
 from django.shortcuts import get_object_or_404
 
+from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.core.utils import get_non_polymorphic_instance
+from fairdm.core.vocabularies import CREATOR_ROLES
 from fairdm.utils import get_model_class
 
 
@@ -64,3 +66,28 @@ class RelatedObjectMixin:
         )
         context[self.base_model._meta.model_name] = self.base_object
         return context
+
+
+class CreatedByUserMixin:
+    """Record the user who creates an object, and credit them as its creator.
+
+    Put it before the create view in the bases. The creator is listed at the manage
+    level with the roles in ``CREATOR_ROLES``. A superuser is recorded as the creator
+    but not credited.
+    """
+
+    def form_valid(self, form):
+        """Set ``created_by`` from the request, save, then credit the creator.
+
+        Args:
+            form: The validated create form.
+
+        Returns:
+            The response of the create view.
+        """
+        # `created_by` is editable=False, so it is set from the request user, never the
+        # form.
+        form.instance.created_by = self.request.user
+        response = super().form_valid(form)
+        Crediting(self.object).make_creator(self.request.user, roles=CREATOR_ROLES)
+        return response

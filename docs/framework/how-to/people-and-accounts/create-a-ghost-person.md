@@ -33,11 +33,12 @@ A ghost person is a profile with a name and no email address, made so that data 
 
    ```python
    from fairdm.contrib.contributors.models import Contribution
+   from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 
-   Contribution.add_to(person, dataset, roles=["DataCollector"])
+   Contribution.add_to(person, dataset, roles=[f"{CONTRIBUTOR_ROLES}/data-collector"])
    ```
 
-   `dataset` is a project, dataset, sample or measurement you already hold. `roles` are names from the roles vocabulary.
+   `dataset` is a project, dataset, sample or measurement you already hold. `roles` are addresses of roles the record's type offers. A dataset offers `data-collector`; a project, sample and measurement offer other roles.
 
 ## The result
 

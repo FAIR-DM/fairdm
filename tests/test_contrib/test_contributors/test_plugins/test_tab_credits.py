@@ -10,7 +10,13 @@ from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Contribution
 from fairdm.contrib.contributors.plugins.tab_base import MEMBER, role_by_slug
 from fairdm.contrib.plugins import reverse
-from fairdm.factories import ContributionFactory, OrganizationFactory, PersonFactory
+from fairdm.factories import (
+    ContributionFactory,
+    OrganizationFactory,
+    PersonFactory,
+    ProjectFactory,
+)
+from fairdm.utils.choices import Visibility
 
 
 def page_of(record, name, **kwargs):
@@ -171,6 +177,34 @@ class TestRemoveCredit:
 
         back = record.contributors.get(contributor=colleague.contributor)
         assert (back.level, sorted(r.pk for r in back.roles.all())) == before
+
+    def test_undo_restores_a_credit_left_out_of_the_citation(
+        self, record, manager, colleague
+    ):
+        colleague.in_citation = False
+        colleague.save()
+        removed = browser_as(manager).post(page_of(record, "remove", pk=colleague.pk))
+        token = soup_of(removed).select_one("input[name=undo]")["value"]
+
+        browser_as(manager).post(page_of(record, "undo"), {"undo": token})
+
+        back = record.contributors.get(contributor=colleague.contributor)
+        assert back.in_citation is False
+
+    def test_an_undo_from_one_record_is_refused_on_another(
+        self, record, manager, colleague
+    ):
+        other = ProjectFactory(visibility=Visibility.PUBLIC)
+        ContributionFactory(
+            content_object=other, contributor=manager, level=ContributionLevel.MANAGE
+        )
+        removed = browser_as(manager).post(page_of(record, "remove", pk=colleague.pk))
+        token = soup_of(removed).select_one("input[name=undo]")["value"]
+
+        response = browser_as(manager).post(page_of(other, "undo"), {"undo": token})
+
+        assert response.status_code == 400
+        assert not other.contributors.filter(contributor=colleague.contributor).exists()
 
     def test_an_altered_undo_is_refused(self, record, manager, colleague):
         removed = browser_as(manager).post(page_of(record, "remove", pk=colleague.pk))

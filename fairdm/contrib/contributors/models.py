@@ -5,7 +5,6 @@ import logging
 from collections import Counter, defaultdict
 
 from controlled_vocabularies.fields import ConceptField, MultiConceptField
-from controlled_vocabularies.models import Record
 from django.apps import apps
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
@@ -206,8 +205,8 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     config = models.JSONField(
         verbose_name=_("configuration"),
         help_text=_(
-            "General-purpose configuration data for this contributor. This specification "
-            "does not define its contents."
+            "Extra settings for this contributor, stored as JSON. Leave it empty "
+            "unless a site extension tells you what to put here."
         ),
         default=dict,
         blank=True,
@@ -776,7 +775,8 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     def add_to(self, obj, roles=None):
         """Credit the contributor on an object, adding roles to any already recorded.
 
-        A person credited for the first time starts at the view level.
+        The credit is made through ``Crediting.credit``, so it refuses what that
+        refuses.
 
         Args:
             obj: A project, dataset, sample or measurement.
@@ -784,6 +784,10 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
 
         Returns:
             The contribution, created if it did not exist.
+
+        Raises:
+            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account
+                that stands for visitors, or a role the record's type does not offer.
         """
         return Contribution.add_to(self, obj, roles)
 
@@ -829,9 +833,9 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         default=False,
         db_index=True,
         help_text=_(
-            "True if this person has claimed their account. False for ghost/invited profiles. "
-            "Indexed because the account-state filters and the administrative claim-status "
-            "filter both read it (decisions.md D8, Article IX)."
+            "Whether this person has taken over their profile by signing in. It is "
+            "off for a profile that was created for them, or that they were invited "
+            "to claim."
         ),
     )
 
@@ -2154,8 +2158,7 @@ class Contribution(LifecycleModelMixin, OrderedModel):
             "The person or organisation that contributed to the project or dataset."
         ),
         related_name="contributions",
-        null=True,
-        on_delete=models.SET_NULL,
+        on_delete=models.PROTECT,
     )
 
     roles = MultiConceptField(
@@ -2237,62 +2240,47 @@ class Contribution(LifecycleModelMixin, OrderedModel):
             if duplicate:
                 raise ValidationError(CONTRIBUTION_UNIQUE_PAIRING_MESSAGE)
 
-    @staticmethod
-    def starting_level(contributor):
-        """Return the level a contributor holds when first credited on a record.
-
-        Args:
-            contributor: The person or organization being credited.
-
-        Returns:
-            The view level for a person, as for one added from the Contributors tab, and None
-            for an organization, which holds no level.
-        """
-        if contributor.get_real_instance().is_organization:
-            return None
-        return ContributionLevel.VIEW
-
     @classmethod
     def add_to(cls, contributor, obj, roles=None, affiliation=None):
         """Credit a contributor on an object, adding roles to any already recorded.
 
-        A person credited for the first time starts at the view level. A sample or
-        measurement held as its base class is credited under its real type, which is
-        where its contributors and their levels are read.
+        The credit is made through ``Crediting.credit``, so it refuses what that
+        refuses. A person credited for the first time starts at the view level. A sample
+        or measurement held as its base class is credited under its real type.
 
         Args:
             contributor: The person or organisation to credit.
             obj: The project, dataset, sample or measurement.
             roles: Addresses of contributor role concepts.
-            affiliation: The organisation to set on a newly created credit.
+            affiliation: The organisation to set on a newly created credit. It is listed
+                on the record too if it is not already.
 
         Returns:
             The contribution, created if it did not exist.
-        """
-        from .access import RecordAccess
 
-        content_type_id, object_id = RecordAccess.key(obj)
-        contribution, _created = cls.objects.get_or_create(
-            contributor=contributor,
-            content_type_id=content_type_id,
-            object_id=object_id,
-            defaults={
-                "level": cls.starting_level(contributor),
-                **({"affiliation": affiliation} if affiliation else {}),
-            },
+        Raises:
+            ValidationError: When ``Crediting.credit`` refuses: a superuser, the account
+                that stands for visitors, or a role the record's type does not offer.
+        """
+        from .services.crediting import Crediting
+
+        return Crediting(obj).credit(
+            contributor, roles=roles or (), organization=affiliation
         )
-        if roles:
-            contribution.roles.add(
-                *Record.objects.filter(scheme__uri=CONTRIBUTOR_ROLES, uri__in=roles)
-            )
-        return contribution
 
     def save(self, *args, **kwargs):
-        """Refuse to credit a superuser outside debug mode, then save."""
+        """Refuse to credit a superuser outside debug mode, then save.
+
+        Only a new credit, or one moved to another contributor, is checked. A person
+        made a superuser after being credited keeps the credit, and it can still be
+        edited.
+        """
         if (
-            self.contributor.type_of == Person
-            and self.contributor.is_superuser
-            and settings.DEBUG is False
+            settings.DEBUG is False
+            and self.gives_credit_to_new_contributor()
+            and Person.objects.filter(
+                pk=self.contributor_id, is_superuser=True
+            ).exists()
         ):
             raise ValueError(
                 _(
@@ -2301,6 +2289,21 @@ class Contribution(LifecycleModelMixin, OrderedModel):
             )
 
         return super().save(*args, **kwargs)
+
+    def gives_credit_to_new_contributor(self):
+        """Say whether saving creates the credit or moves it to another contributor.
+
+        Returns:
+            True for a new credit, or one whose stored contributor differs from its own.
+        """
+        if self._state.adding or self.pk is None:
+            return True
+        stored = (
+            Contribution.objects.filter(pk=self.pk)
+            .values_list("contributor_id", flat=True)
+            .first()
+        )
+        return stored != self.contributor_id
 
     def __str__(self):
         """Return the credited contributor."""

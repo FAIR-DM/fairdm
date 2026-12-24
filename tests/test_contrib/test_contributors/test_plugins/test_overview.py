@@ -368,7 +368,7 @@ class TestPersonOverview:
         _, page = get_page(world.person.get_absolute_url())
 
         names = {dt.get_text(strip=True) for dt in _card(page, "roles").select("dt")}
-        assert names == {"Creator", "Data Collector", "Researcher", "Support"}
+        assert names == {"Creator", "Data Collector", "Collector", "Support"}
 
     def test_the_collaborators_card_shows_the_faces_it_has_room_for_and_counts_the_rest(
         self, get_page, claimed_person, monkeypatch

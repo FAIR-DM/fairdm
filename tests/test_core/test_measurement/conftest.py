@@ -102,7 +102,7 @@ def build_measurements_with_related():
             # permission-adjacent read never turns this into an intermittent failure.
             measurement.add_contributor(
                 PersonFactory(is_active=True),
-                with_roles=[f"{CONTRIBUTOR_ROLES}/creator"],
+                with_roles=[f"{CONTRIBUTOR_ROLES}/measurement-collection"],
             )
             measurements.append(measurement)
         return measurements

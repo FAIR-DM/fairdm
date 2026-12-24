@@ -260,7 +260,7 @@ The answer is the one the record's own pages are opened with. [Contribution leve
 ```
 
 - **Value**: a list of contributions or contributors, or `None`.
-- **Returns**: a list of persons and organizations, leaving out contributions whose contributor was deleted. `None` gives an empty list.
+- **Returns**: a list of persons and organizations. `None` gives an empty list.
 
 ### `contributor_name`
 

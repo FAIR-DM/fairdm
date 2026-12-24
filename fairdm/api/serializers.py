@@ -662,7 +662,7 @@ class CreditAffiliationSerializer(OrganizationReferenceSerializer):
 
 
 class ContributionListSerializer(serializers.ListSerializer):
-    """The credits of a record: those that still name a contributor, each with its names.
+    """The credits of a record, each with its contributor's names.
 
     A person's given and family name come from an annotation on the credit queryset when the
     record was loaded for a read. A credit without them, as in the body that answers a create
@@ -670,9 +670,8 @@ class ContributionListSerializer(serializers.ListSerializer):
     """
 
     def to_representation(self, data):
-        """Leave out a credit whose contributor was deleted, then serialize the rest."""
+        """Serialize the credits, reading missing names for the list in one query."""
         credits_ = list(data.all() if isinstance(data, BaseManager) else data)
-        credits_ = [credit for credit in credits_ if credit.contributor_id is not None]
         unnamed = [credit for credit in credits_ if not hasattr(credit, "given_name")]
         if unnamed:
             people = Person.objects.in_bulk(

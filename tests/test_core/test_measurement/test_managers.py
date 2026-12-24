@@ -183,7 +183,7 @@ class TestBothLoadingsComposeWithFilteringAndOrdering:
             )
             measurement.add_contributor(
                 PersonFactory(is_active=True),
-                with_roles=[f"{CONTRIBUTOR_ROLES}/creator"],
+                with_roles=[f"{CONTRIBUTOR_ROLES}/measurement-collection"],
             )
             MeasurementDescription.objects.create(
                 related=measurement,

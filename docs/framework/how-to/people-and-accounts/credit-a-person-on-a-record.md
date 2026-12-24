@@ -71,9 +71,9 @@ A credit lists a person on a project, dataset, sample or measurement, with the r
    person.has_contribution_to(dataset)
    ```
 
-## A credit without the rules
+## A credit from a script
 
-A script that only needs to record a credit and its roles can call `person.add_to(dataset, roles=["Creator"])` instead. It adds the roles to a credit already there and starts a new person at the view level. It does not check for a superuser, for the last manager, or for a role that the record's type does not offer.
+A script that only needs to record a credit and its roles can call `person.add_to(dataset, roles=[...])` instead, with the addresses of roles the record's type offers. It credits through `Crediting.credit`: it adds the roles to a credit already there and starts a new person at the view level. It refuses a superuser, the account that stands for visitors and a role the record's type does not offer, and saves nothing when it does.
 
 ## The result
 
