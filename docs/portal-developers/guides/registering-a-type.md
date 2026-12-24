@@ -101,7 +101,7 @@ class SedimentSample(Sample):
         indexes = [trigram_index("core_number", "sediment_core_trgm_idx")]
 ```
 
-The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. [ADR 0016](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) records which fields FairDM indexes and why.
+The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. The migration `makemigrations` writes for your model depends on FairDM's latest sample or measurement migration, which runs after the one that installs the extension; a migration you write by hand must list a dependency on one of those too. [ADR 0016](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) records which fields FairDM indexes and why.
 :::
 
 ## Describing the type

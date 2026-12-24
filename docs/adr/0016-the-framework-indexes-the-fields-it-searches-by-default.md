@@ -21,11 +21,11 @@ PostgreSQL runs a case-insensitive substring match (`icontains`) as
 framework therefore adds a GIN index with trigram operators (`pg_trgm`) on exactly that expression,
 through `fairdm.db.indexes.trigram_index`:
 
-- the name of a project, dataset, sample, measurement, person and organisation;
+- the name of a sample, measurement, person and organisation;
 - the local ID of a sample and of a measurement;
-- the UUID of a project, dataset, sample and measurement, read as text;
+- the UUID of a sample and measurement, read as text;
 - the alternative names of a person and an organisation, read as text;
-- the value of a project, dataset and sample identifier.
+- the value of a sample identifier.
 
 A project's visibility and status carry ordinary B-tree indexes, because lists and permission
 checks filter on them.
@@ -36,17 +36,20 @@ beforehand.
 
 A search matches a record when any one of its fields matches, so one field without an index makes
 PostgreSQL read the whole table for the search however many of the others have one. That is why the
-UUID and the alternative names are indexed although nobody types most of them.
+UUID and the alternative names are indexed although nobody types most of them. A project's and a
+dataset's search is the exception named below.
 
 ## What is not indexed
 
 - **The long description text** of a dataset (`descriptions__value`). A trigram index over free
   text is large and slow to maintain, so the dataset list's search reads the table.
 - **Keywords** (`keywords__search_text`), which belong to another package's model.
-- **A search that crosses to another table.** A project's or dataset's identifier is on a table of
-  its own, and PostgreSQL cannot combine an index on one table with a match on a joined table in the
-  same condition. The identifier values are indexed, and the name and UUID indexes serve a search by
-  one of them alone, but the list's search over all of them reads the project or dataset rows.
+- **Projects and datasets.** Their search matches the record's own name and UUID together with the
+  value of its identifiers, which are on a table of their own. PostgreSQL cannot combine an index on
+  one table with a match on a joined table in the same condition, so it uses no index on either
+  table and reads the rows. Indexing those columns would cost every write and speed up nothing, so
+  there are none. Ranked search (issue 881) is where that is changed. A project's visibility and
+  status are the exceptions: they carry B-tree indexes.
 - **A registration's own `search_fields`.** They are the author's to index.
 
 ## Why

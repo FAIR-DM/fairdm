@@ -13,7 +13,6 @@ from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.db import models
-from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
@@ -372,8 +371,6 @@ class Dataset(BaseModel):
         ordering = ["-modified"]
         indexes = [
             models.Index(fields=["modified"], name="dataset_modified_idx"),
-            trigram_index("name", "dataset_name_trgm_idx"),
-            trigram_index("uuid", "dataset_uuid_trgm_idx"),
         ]
         permissions = [
             *CORE_PERMISSIONS,
@@ -553,5 +550,3 @@ class DatasetIdentifier(AbstractIdentifier):
         on_delete=models.CASCADE,
     )
 
-    class Meta(AbstractIdentifier.Meta):
-        indexes = [trigram_index("value", "dataset_ident_trgm_idx")]

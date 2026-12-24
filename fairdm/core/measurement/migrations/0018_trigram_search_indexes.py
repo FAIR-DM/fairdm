@@ -11,7 +11,7 @@ class Migration(migrations.Migration):
         ("contributors", "0035_trigram_search_indexes"),
         ("contenttypes", "0002_remove_content_type_name"),
         ("controlled_vocabularies", "0003_record_links"),
-        ("dataset", "0018_trigram_search_indexes"),
+        ("dataset", "0017_alter_dataset_image_alter_dataset_name_and_more"),
         ("fairdm", "0003_alter_taggeditem_object_id"),
         ("measurement", "0017_alter_measurement_image_alter_measurement_name_and_more"),
         ("sample", "0015_trigram_search_indexes"),

@@ -12,7 +12,6 @@ from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.db import models
-from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
@@ -251,8 +250,6 @@ class Project(BaseModel):
             models.Index(fields=["modified"], name="project_modified_idx"),
             models.Index(fields=["visibility"], name="project_visibility_idx"),
             models.Index(fields=["status"], name="project_status_idx"),
-            trigram_index("name", "project_name_trgm_idx"),
-            trigram_index("uuid", "project_uuid_trgm_idx"),
         ]
         permissions = [
             *CORE_PERMISSIONS,
@@ -354,7 +351,6 @@ class ProjectIdentifier(AbstractIdentifier):
     class Meta(AbstractIdentifier.Meta):
         verbose_name = _("project identifier")
         verbose_name_plural = _("project identifiers")
-        indexes = [trigram_index("value", "project_ident_trgm_idx")]
 
 
 class PublicDatasetsProtect(Exception):
