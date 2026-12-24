@@ -107,6 +107,17 @@ class SearchAnonBurstThrottle(DefaultRateMixin, AnonBurstThrottle):
     default_rate = "30/minute"
 
 
+class SearchPanelAnonBurstThrottle(DefaultRateMixin, AnonBurstThrottle):
+    """Limit a visitor over a short window to the search dialog's results.
+
+    The dialog asks for results as a person types, many times for each search they mean, so it
+    has a rate of its own, higher than the results page's.
+    """
+
+    scope = "search_panel_anon_burst"
+    default_rate = "120/minute"
+
+
 class SearchAnonDailyThrottle(DefaultRateMixin, AnonDailyThrottle):
     """Limit a visitor of the site search over a day."""
 

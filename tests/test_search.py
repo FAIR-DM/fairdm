@@ -1,6 +1,7 @@
 """Tests for the portal's site search kinds, their address and the header."""
 
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from bs4 import BeautifulSoup
@@ -466,18 +467,31 @@ def counting_cache(monkeypatch):
 
 @pytest.fixture
 def two_a_minute(settings, monkeypatch, counting_cache):
-    """Limit a visitor to two searches a minute, and to nothing else."""
+    """Limit a visitor to two searches a minute at each address, and to nothing else."""
     rates = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
     monkeypatch.setitem(rates, "search_anon_burst", "2/minute")
+    monkeypatch.setitem(rates, "search_panel_anon_burst", "2/minute")
     monkeypatch.setitem(rates, "search_anon_day", "1000/day")
+
+
+@pytest.fixture
+def search_calls():
+    """Count the searches that run, whichever address asks for one."""
+    with patch.object(
+        registry.default_registry,
+        "search",
+        wraps=registry.default_registry.search,
+    ) as search:
+        yield search
 
 
 def statuses(client, name, times, **headers):
     """Search until one is refused or the number is reached; return the answers."""
     answers = []
     for _ in range(times):
-        answers.append(client.get(reverse(name), {"q": WORD}, **headers).status_code)
-        if answers[-1] != 200:
+        response = client.get(reverse(name), {"q": WORD}, **headers)
+        answers.append(response.status_code)
+        if response.status_code != 200 or response.headers.get("Retry-After"):
             break
     return answers
 
@@ -485,16 +499,31 @@ def statuses(client, name, times, **headers):
 @pytest.mark.django_db
 @pytest.mark.usefixtures("two_a_minute")
 class TestSiteSearchIsLimited:
-    @pytest.mark.parametrize("name", ["mvp-search", "mvp-search-panel"])
     def test_a_visitor_over_the_burst_rate_is_refused_with_a_retry_time(
-        self, client, name
+        self, client, search_calls
     ):
-        assert statuses(client, name, 5) == [200, 200, 429]
+        assert statuses(client, "mvp-search", 5) == [200, 200, 429]
+        searches = search_calls.call_count
 
-        refused = client.get(reverse(name), {"q": WORD})
+        refused = client.get(reverse("mvp-search"), {"q": WORD})
 
         assert refused.status_code == 429
         assert int(refused["Retry-After"]) > 0
+        assert search_calls.call_count == searches
+
+    def test_the_dialog_shows_the_message_when_a_visitor_is_over_the_rate(
+        self, client, search_calls
+    ):
+        # The dialog's htmx swaps no 4xx answer, so the refusal is a fragment with status 200.
+        assert statuses(client, "mvp-search-panel", 5) == [200, 200, 200]
+        searches = search_calls.call_count
+
+        refused = client.get(reverse("mvp-search-panel"), {"q": WORD})
+
+        assert refused.status_code == 200
+        assert int(refused["Retry-After"]) > 0
+        assert "Too many searches" in refused.content.decode()
+        assert search_calls.call_count == searches
 
     def test_a_signed_in_person_at_the_same_count_is_answered(self, client):
         client.force_login(UserFactory())
@@ -511,3 +540,16 @@ class TestSiteSearchIsLimited:
         other = client.get(reverse("mvp-search"), {"q": WORD}, REMOTE_ADDR="10.0.0.2")
 
         assert other.status_code == 200
+
+
+@pytest.mark.django_db
+@pytest.mark.usefixtures("counting_cache")
+class TestTheDialogHasItsOwnBurstRate:
+    def test_a_visitor_typing_past_the_results_page_rate_is_still_answered(self, client):
+        for _ in range(31):
+            response = client.get(reverse("mvp-search-panel"), {"q": WORD})
+
+            assert response.status_code == 200
+            assert "Retry-After" not in response.headers
+
+        assert client.get(reverse("mvp-search"), {"q": WORD}).status_code == 200

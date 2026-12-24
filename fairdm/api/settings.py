@@ -99,6 +99,7 @@ REST_FRAMEWORK = {
         "user_day": "20000/day",
         # What a visitor may ask of the site search. A signed-in person is not limited.
         "search_anon_burst": "30/minute",
+        "search_panel_anon_burst": "120/minute",
         "search_anon_day": "1000/day",
     },
     "DEFAULT_FILTER_BACKENDS": [
