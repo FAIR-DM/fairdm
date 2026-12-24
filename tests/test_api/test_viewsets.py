@@ -3821,12 +3821,13 @@ class TestReferencesFollowTheLists:
             value="0000-0003-1415-9269",
         )
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-        if unlisted.is_superuser:
-            # A superuser cannot be credited, so no credit can name them.
-            with pytest.raises(ValueError, match="Superusers cannot be contributors"):
-                add_credit(dataset, unlisted, roles=2)
-            return
+        promoted = unlisted.is_superuser
+        if promoted:
+            # A superuser cannot be credited, but a person promoted later keeps their credits.
+            Person.objects.filter(pk=unlisted.pk).update(is_superuser=False)
         credit = add_credit(dataset, unlisted, roles=2)
+        if promoted:
+            Person.objects.filter(pk=unlisted.pk).update(is_superuser=True)
 
         response = api_client.get(
             reverse("api:dataset-detail", kwargs={"uuid": dataset.uuid})

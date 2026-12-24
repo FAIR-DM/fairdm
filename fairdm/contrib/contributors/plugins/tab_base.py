@@ -118,7 +118,6 @@ class ContributorsBase(ContributionPage):
                 "remove_url": self.record_url("contribution-list-remove", pk=credit.pk),
             }
             for credit in people_credits
-            if credit.contributor
         ]
 
     def organizations(self, people):

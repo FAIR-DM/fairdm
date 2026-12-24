@@ -3,6 +3,7 @@
 from types import SimpleNamespace
 
 import pytest
+from django.db.models import ProtectedError
 from controlled_vocabularies.models import Record
 from django.core.exceptions import ValidationError
 from django.db import connection, transaction
@@ -491,16 +492,20 @@ class TestCreditedFrom:
             contributor=organization
         ).exists()
 
-    def test_deleting_the_organization_leaves_the_person_credited_from_none(
+    def test_an_organization_people_are_credited_from_is_deleted_only_once_unlisted(
         self, record_chain, somebody
     ):
         organization = OrganizationFactory()
-        contribution = Crediting(record_chain.dataset).add(
-            somebody, organization=organization
-        )
+        crediting = Crediting(record_chain.dataset)
+        contribution = crediting.add(somebody, organization=organization)
 
-        # The organization is listed on the record too, and a listed contributor is protected.
-        record_chain.dataset.contributors.filter(contributor=organization).delete()
+        with pytest.raises(ProtectedError):
+            organization.delete()
+
+        crediting.update(contribution, roles=[], organization=None)
+        crediting.remove(
+            record_chain.dataset.contributors.get(contributor=organization)
+        )
         organization.delete()
 
         contribution.refresh_from_db()

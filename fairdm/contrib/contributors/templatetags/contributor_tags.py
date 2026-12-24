@@ -49,7 +49,7 @@ def as_contributor(value):
         value: A ``Contribution``, a ``Contributor`` or None.
 
     Returns:
-        The contributor, or None when a contribution's contributor was deleted.
+        The contributor, or None for None.
     """
     if value is None:
         return None
@@ -70,7 +70,7 @@ def as_contributor(value):
 def as_contributors(values):
     """Turn a list of contributions or contributors into a list of contributors.
 
-    Contributions whose contributor was deleted are dropped rather than drawn as a blank.
+    None values are dropped rather than drawn as a blank.
     """
     if values is None:
         return []

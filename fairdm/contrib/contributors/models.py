@@ -2250,7 +2250,8 @@ class Contribution(LifecycleModelMixin, OrderedModel):
             contributor: The person or organisation to credit.
             obj: The project, dataset, sample or measurement.
             roles: Addresses of contributor role concepts.
-            affiliation: The organisation to set on a newly created credit.
+            affiliation: The organisation to set on a newly created credit. It is listed on
+                the record too if it is not already.
 
         Returns:
             The contribution, created if it did not exist.
@@ -2266,9 +2267,14 @@ class Contribution(LifecycleModelMixin, OrderedModel):
         )
 
     def save(self, *args, **kwargs):
-        """Refuse to credit a superuser outside debug mode, then save."""
+        """Refuse to credit a superuser outside debug mode, then save.
+
+        Only a new credit, or one moved to another contributor, is checked. A person made a
+        superuser after being credited keeps the credit, and it can still be edited.
+        """
         if (
             settings.DEBUG is False
+            and self.gives_credit_to_new_contributor()
             and Person.objects.filter(
                 pk=self.contributor_id, is_superuser=True
             ).exists()
@@ -2280,6 +2286,21 @@ class Contribution(LifecycleModelMixin, OrderedModel):
             )
 
         return super().save(*args, **kwargs)
+
+    def gives_credit_to_new_contributor(self):
+        """Say whether saving creates the credit or moves it to another contributor.
+
+        Returns:
+            True for a new credit, or one whose stored contributor differs from its own.
+        """
+        if self._state.adding or self.pk is None:
+            return True
+        stored = (
+            Contribution.objects.filter(pk=self.pk)
+            .values_list("contributor_id", flat=True)
+            .first()
+        )
+        return stored != self.contributor_id
 
     def __str__(self):
         """Return the credited contributor."""

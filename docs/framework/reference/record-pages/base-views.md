@@ -320,3 +320,22 @@ class SampleNotesView(RelatedObjectMixin, ListView):
 ```
 
 A view that is reached through a registered address should be a [plugin](../plugins-and-addons/plugins.md), which resolves the record itself.
+
+## `CreatedByUserMixin`
+
+For a view that creates a project or a dataset. On a valid form it sets `created_by` to the signed-in user, saves, and then credits that user at the manage level with the roles in `fairdm.core.vocabularies.CREATOR_ROLES`: Creator, Project Member and Contact Person. A superuser is recorded as the creator but not credited. List it before the view class. The project and dataset create views use it, so a portal that replaces one of them keeps the step by keeping the mixin.
+
+```python
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+from fairdm.core.project.forms import ProjectCreateForm
+from fairdm.core.project.models import Project
+from fairdm.views import FairDMCreateView
+from fairdm.views.mixins import CreatedByUserMixin
+
+
+class FieldProjectCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
+    model = Project
+    form_class = ProjectCreateForm
+    template_name = "projects/create.html"
+```

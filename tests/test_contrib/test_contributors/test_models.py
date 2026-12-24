@@ -618,6 +618,28 @@ class TestContributionSuperuserGuard:
 
         assert not Contribution.objects.filter(contributor=superuser).exists()
 
+    @pytest.mark.django_db
+    def test_moving_a_credit_to_a_superuser_is_refused(self, project_for_contributions):
+        credit = Contribution.add_to(PersonFactory(), project_for_contributions)
+        credit.contributor = PersonFactory(is_superuser=True)
+
+        with pytest.raises(ValueError, match="Superusers cannot be contributors"):
+            credit.save()
+
+    @pytest.mark.django_db
+    def test_a_person_promoted_after_being_credited_keeps_an_editable_credit(
+        self, project_for_contributions
+    ):
+        person = PersonFactory()
+        credit = Contribution.add_to(person, project_for_contributions)
+        Person.objects.filter(pk=person.pk).update(is_superuser=True)
+
+        credit.in_citation = False
+        credit.save()
+
+        credit.refresh_from_db()
+        assert credit.in_citation is False
+
 
 class TestContributorWithCredits:
     @pytest.mark.django_db
