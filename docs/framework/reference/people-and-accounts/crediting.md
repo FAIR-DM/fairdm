@@ -9,6 +9,7 @@ Every change to who is credited on a record goes through one class, `Crediting`.
 | Method | Use it to |
 |---|---|
 | {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add` | Credit a person or organization on the record |
+| {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credit` | Credit a contributor and add roles to a credit already there, as `add_to` does |
 | {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.update` | Change a credit's roles, and a person's level and organization |
 | {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.remove` | Remove a credit |
 | {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.move` | Move a credit one place earlier or later |
@@ -29,6 +30,7 @@ Each refusal is a `ValidationError` with one of these codes. When several apply 
 | `add` | The contributor is already listed | `duplicate` |
 | `add` | The contributor is a superuser | `superuser` |
 | `add` | The contributor is the placeholder account that stands for every visitor | `anonymous` |
+| `credit` | A role is not in the group the record's type offers, and the codes `add` raises for a contributor who cannot be listed | `role_not_offered` |
 | `update` | A role is not in the group the record's type offers | `role_not_offered` |
 | `update` | `level` is below what the person holds from a record above | `below_inherited` |
 | `update` | The change would leave the record with nobody who counts as able to manage it | `last_manager` |

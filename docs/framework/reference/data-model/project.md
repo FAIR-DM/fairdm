@@ -35,7 +35,6 @@ A value that is not a list of such objects fails validation with one of the code
 
 | Name | Value |
 |---|---|
-| `DEFAULT_ROLES` | `[PROJECT_MEMBER]`, the address of the project member role |
 | `CONTRIBUTOR_ROLES` | The address of the project collection of the contributor roles. |
 | `DATE_TYPES` | The address of the project collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the project collection of the description types. |
