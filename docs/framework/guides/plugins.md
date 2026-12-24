@@ -7,7 +7,7 @@ Every page a project, dataset, sample or measurement shows is a plugin, FairDM's
 ```{literalinclude} ../example/loans/models.py
 :language: python
 :caption: loans/models.py
-:pyobject: Loan
+:start-at: from django.conf
 :end-before: class Meta
 ```
 
@@ -18,10 +18,9 @@ The tab is a view combined with `Plugin`, and registered against the record type
 ```{literalinclude} ../example/loans/plugins.py
 :language: python
 :caption: loans/plugins.py
-:pyobject: Loans
 ```
 
-`plugins` comes from `fairdm`, and `Plugin` from `fairdm.plugins`, which holds the whole plugin framework. `FairDMTemplateView` comes from `fairdm.views`. List `Plugin` first, so its permission check runs before the view's own `dispatch`. Any of FairDM's base views can stand after it, and so can a view that combines them with mixins of your own.
+List `Plugin` first, so its permission check runs before the view's own `dispatch`. Any of FairDM's base views can stand after it, and so can a view that combines them with mixins of your own.
 
 FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM mounts the plugins of five record types:
 
@@ -77,15 +76,14 @@ One function, {py:func}`~fairdm.contrib.plugins.access.can_open`, decides both w
 2. **Does the plugin's `check` pass?** A function of the request and the record that returns a bool.
 3. **Do they hold its `permission`?** A permission name, or a list of them that must all be held.
 
-The Loans tab is for the sample's team, so its `check` asks for a level on the sample:
+The addon keeps its rules together, one function for each, so each page names the rule it applies:
 
-```{literalinclude} ../example/loans/plugins.py
+```{literalinclude} ../example/loans/access.py
 :language: python
-:caption: loans/plugins.py
-:pyobject: on_the_team
+:caption: loans/access.py
 ```
 
-`holds_level` comes from `fairdm.plugins`. It asks the permission the record's own pages are opened with, so a level held on the sample's dataset or project counts, and so does a portal role that grants it. A visitor holds no level, on a public sample as on a private one, because the question is who is on the team rather than who may read the sample.
+The Loans tab is for the sample's team, so its `check` is `on_the_team`. `holds_level` asks the permission the record's own pages are opened with, so a level held on the sample's dataset or project counts, and so does a portal role that grants it. A visitor holds no level, on a public sample as on a private one, because the question is who is on the team rather than who may read the sample.
 
 Someone the rule refuses gets no tab. If they type the address, a visitor is sent to sign in and a signed-in person is refused with 403. A person who may not see the sample gets the 404 from the first step instead.
 
@@ -101,14 +99,12 @@ A `permission` suits a rule that is already a Django permission. On a record it 
 
 A tab often leads to more than one page. The Loans tab has a page to ask for a loan and one to decide on a request, and they belong to it through `extra_views`. Each is a plugin of its own, with a segment under the tab's:
 
-```{literalinclude} ../example/loans/plugins.py
+```{literalinclude} ../example/loans/pages.py
 :language: python
-:caption: loans/plugins.py
-:start-at: class LoanRequest
-:end-before: @plugins.register
+:caption: loans/pages.py
 ```
 
-`FairDMCreateView` and `FairDMUpdateView` come from `fairdm.views`, and draw the form themselves, so the addon has no template for either. `LoanRequest` fills in the sample and the borrower from the page rather than the form, so nobody can ask for a loan of another sample, or in another person's name.
+FairDM's create and update views draw the form themselves, so the addon has no template for either. `LoanRequest` fills in the sample and the borrower from the page rather than the form, so nobody can ask for a loan of another sample, or in another person's name.
 
 A converter in `url_path`, such as `<int:pk>`, is how a page names something other than the record. `LoanDecision` names a loan, and narrows `get_queryset` to the sample's own loans. Without that, it would read the record's model, `Sample`, because a plugin reads through the model it is registered against. With it, the address of another sample's loan answers 404.
 
@@ -126,16 +122,7 @@ The pages have no tabs of their own. Their addresses and names follow the tab's,
 Each page in `extra_views` is decided by its own `check` and `permission`, never by its plugin's. A page that states nothing is open to everyone who may see the record. This is deliberate, so that what guards a page can be read from the page itself, and [ADR 0012](../../adr/0012-every-page-states-its-own-access-rules.md) records why.
 :::
 
-The loans pages show what that makes possible. The request page is open to anyone signed in, though its tab is only for the team, so a researcher from another institution can ask for a sample:
-
-```{literalinclude} ../example/loans/plugins.py
-:language: python
-:caption: loans/plugins.py
-:start-at: def can_edit
-:end-before: class LoanRequest
-```
-
-The decision page asks for the edit level, and the tab's template asks the same question with the `holds_level` template tag before it offers **Decide**. A person on the team with the view level sees the requests and isn't offered a page they would be refused.
+The loans pages show what that makes possible. The request page checks `signed_in`, so a researcher from another institution can ask for a sample though the tab is only for the team. The decision page checks `can_edit`, and the tab's template asks the same question with the `holds_level` template tag before it offers **Decide**. A person on the team with the view level sees the requests and isn't offered a page they would be refused.
 
 ## Mistakes stop the portal
 
@@ -145,4 +132,4 @@ A registration that can't work is refused when its module is imported, with a `P
 fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: another plugin already uses the name 'measurements'
 ```
 
-`PluginRegistrationError` comes from `fairdm.contrib.plugins.checks` and subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own. The [plugin reference](../reference/plugins-and-addons/plugins.md#pluginregistrationerror) gives every refusal.
+`PluginRegistrationError` subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own. The [plugin reference](../reference/plugins-and-addons/plugins.md#pluginregistrationerror) gives every refusal.
