@@ -197,7 +197,7 @@ The image version is not FairDM's version. The FairDM a portal installs names th
 :end-at: postgis =
 ```
 
-The template writes both into the portal: the image version as the Dockerfile's default `FAIRDM_IMAGE_VERSION`, and the PostGIS tag into both stacks. `copier update` moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with. [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md) records why FairDM names them.
+The template writes both into the portal: the image version as the Dockerfile's default `FAIRDM_IMAGE_VERSION` and into the development stack, and the PostGIS tag into both stacks. `copier update` moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with. [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md) records why FairDM names them.
 
 The images change far less often than FairDM does, when Python, a system library or the start sequence changes. A new major version changes something a portal may have to adapt to, such as the Python version or the start command. A minor version adds something, such as a system library. A patch release changes nothing a portal relies on, and every Monday a scheduled run makes one, rebuilding both images from the newest base images so that the base system's security fixes reach portals without waiting for a change to FairDM. No image is published while a scan finds a critical or high vulnerability that has a fixed package. There is no `latest` tag, and a published tag is never replaced.
 

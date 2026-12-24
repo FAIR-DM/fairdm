@@ -2,7 +2,7 @@
 
 Behind a reverse proxy or a load balancer, the portal can only find a caller's address when it knows how many proxies stand in front of it. This page sets that number, which a production portal needs before it will start.
 
-The [API guide](../guides/the-api.md#how-callers-are-limited) explains why an anonymous caller is counted by its address. The sediment portal sits behind one reverse proxy that ends TLS, as the [deployment guide](../guides/deployment.md#starting-the-portal) sets up.
+The [API guide](../guides/the-api.md#how-callers-are-limited) explains why an anonymous caller is counted by its address. The sediment portal sits behind one reverse proxy that ends TLS, as the [deployment guide](../guides/deployment.md#putting-it-on-a-server) sets up.
 
 ## Set the number of proxies
 
