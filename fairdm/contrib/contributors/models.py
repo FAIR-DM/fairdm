@@ -2330,15 +2330,6 @@ class Contribution(LifecycleModelMixin, OrderedModel):
         """Return the URL of the contributor's profile."""
         return self.contributor.get_absolute_url()
 
-    def get_update_url(self):
-        """Return the URL of the edit page for the credited object's contributors."""
-        related_name = self.content_object._meta.model_name
-        letter = related_name[0]
-        return reverse(
-            "contribution-update",
-            kwargs={"uuid": self.content_object.uuid, "model": letter},
-        )
-
 
 class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
     """An external identifier of a contributor, such as an ORCID iD or a ROR id.

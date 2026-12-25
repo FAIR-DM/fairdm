@@ -7,7 +7,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.test import override_settings
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 from loans.models import Loan
 from sediments.factories import SedimentSampleFactory
 
@@ -1000,8 +1000,6 @@ def test_add_to_credits_through_crediting_and_adds_roles(core):
     assert str(first) == str(person)
     assert repr(first).startswith(f"<{person}: ")
     assert first.get_absolute_url() == person.get_absolute_url()
-    with pytest.raises(NoReverseMatch):
-        first.get_update_url()
     assert Contribution.add_to(org, core).is_person() is False
     assert Contribution.add_to(org, core).level is None
 
