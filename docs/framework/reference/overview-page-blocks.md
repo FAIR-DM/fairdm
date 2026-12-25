@@ -69,7 +69,7 @@ The blocks are listed in page order.
 ### `overview.actions`
 
 - **Signature**: `{% block overview.actions %}`
-- **What it does**: Header: the buttons. Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](components.md#c-overviewformats), fed by `record_formats`; a record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself.
+- **What it does**: Header: the buttons. Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](components.md#c-overviewformats), fed by `record_formats`. A record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself.
 
 ### `overview.manage`
 
