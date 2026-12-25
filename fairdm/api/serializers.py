@@ -611,15 +611,15 @@ class NameIdentifierSerializer(serializers.Serializer):
         return root
 
 
-class OrganizationReferenceSerializer(serializers.Serializer):
-    """An organization named by its short identifier, its address in the API and its name."""
+class ContributorReferenceSerializer(serializers.Serializer):
+    """A person or organization named by its short identifier, its API address and its name."""
 
     uuid = serializers.CharField(read_only=True)
     url = RecordURLField(read_only=True)
     name = serializers.CharField(read_only=True)
 
 
-class CreditAffiliationSerializer(OrganizationReferenceSerializer):
+class CreditAffiliationSerializer(ContributorReferenceSerializer):
     """The organization a contributor is credited from, as DataCite gives an affiliation.
 
     The identifier is the organization's ROR ID where it has one, and otherwise its first.
@@ -918,6 +918,36 @@ class DatasetSerializer(RecordSerializer):
         read_only_fields = ["image", "published"]
 
 
+#: The fields every sample carries, whatever its type declares.
+SAMPLE_FIELDS = (
+    "url",
+    "html_url",
+    "uuid",
+    "name",
+    "local_id",
+    "status",
+    "dataset",
+    "location",
+    "location_uncertainty",
+    "added",
+    "modified",
+)
+
+#: The fields every measurement carries, whatever its type declares.
+MEASUREMENT_FIELDS = (
+    "url",
+    "html_url",
+    "uuid",
+    "name",
+    "sample",
+    "dataset",
+    "location",
+    "location_uncertainty",
+    "added",
+    "modified",
+)
+
+
 class BaseSampleSerializer(RecordSerializer):
     """Base DRF serializer for all Sample subtypes.
 
@@ -930,19 +960,7 @@ class BaseSampleSerializer(RecordSerializer):
         common_fields: The fields every sample carries, whatever its type declares.
     """
 
-    common_fields = (
-        "url",
-        "html_url",
-        "uuid",
-        "name",
-        "local_id",
-        "status",
-        "dataset",
-        "location",
-        "location_uncertainty",
-        "added",
-        "modified",
-    )
+    common_fields = SAMPLE_FIELDS
     parents = ("dataset",)
 
     dataset = RecordReferenceField(queryset=Dataset.all_objects.all())
@@ -950,21 +968,8 @@ class BaseSampleSerializer(RecordSerializer):
 
     class Meta(RecordSerializer.Meta):
         model = Sample
-        fields = [
-            "url",
-            "html_url",
-            "uuid",
-            "name",
-            "local_id",
-            "status",
-            "dataset",
-            "location",
-            "location_uncertainty",
-            "added",
-            "modified",
-            *RecordSerializer.metadata_fields,
-        ]
-        read_only_fields = ["location", "location_elevation", "location_uncertainty"]
+        fields = [*SAMPLE_FIELDS, *RecordSerializer.metadata_fields]
+        read_only_fields = ["location", "location_uncertainty"]
 
 
 class BaseMeasurementSerializer(RecordSerializer):
@@ -980,18 +985,7 @@ class BaseMeasurementSerializer(RecordSerializer):
         common_fields: The fields every measurement carries, whatever its type declares.
     """
 
-    common_fields = (
-        "url",
-        "html_url",
-        "uuid",
-        "name",
-        "sample",
-        "dataset",
-        "location",
-        "location_uncertainty",
-        "added",
-        "modified",
-    )
+    common_fields = MEASUREMENT_FIELDS
     parents = ("sample", "dataset")
 
     sample = RecordReferenceField(queryset=Sample.objects.non_polymorphic())
@@ -1000,20 +994,8 @@ class BaseMeasurementSerializer(RecordSerializer):
 
     class Meta(RecordSerializer.Meta):
         model = Measurement
-        fields = [
-            "url",
-            "html_url",
-            "uuid",
-            "name",
-            "sample",
-            "dataset",
-            "location",
-            "location_uncertainty",
-            "added",
-            "modified",
-            *RecordSerializer.metadata_fields,
-        ]
-        read_only_fields = ["location", "location_elevation", "location_uncertainty"]
+        fields = [*MEASUREMENT_FIELDS, *RecordSerializer.metadata_fields]
+        read_only_fields = ["location", "location_uncertainty"]
 
 
 class ContributorIdentifierSerializer(serializers.Serializer):
@@ -1024,15 +1006,21 @@ class ContributorIdentifierSerializer(serializers.Serializer):
     link = serializers.CharField(source="resolver_url", read_only=True)
 
 
-class ContributorRecordsMixin(serializers.Serializer):
-    """Gives a contributor the addresses of the project and dataset lists narrowed to them.
+class ContributorDetailMixin(serializers.Serializer):
+    """Gives a contributor the links of their profile page and the lists narrowed to them.
 
-    Each address is absolute when the request is known and the path alone when it is not. The
-    lists it points to hold the public records the contributor is credited on.
+    The lists are of the projects and the datasets, each holding the public records the
+    contributor is credited on. Each address is absolute when the request is known and the
+    path alone when it is not.
     """
 
+    links = serializers.SerializerMethodField()
     projects = serializers.SerializerMethodField()
     datasets = serializers.SerializerMethodField()
+
+    def get_links(self, contributor) -> list[str]:
+        """List the web addresses the profile page draws."""
+        return [entry["url"] for entry in contributor.get_links_display()]
 
     def records_address(self, route: str, contributor) -> str:
         """Give the address of a record list narrowed to a contributor.
@@ -1086,7 +1074,7 @@ class PersonListSerializer(serializers.ModelSerializer):
         )
         read_only_fields = fields
 
-    @extend_schema_field(OrganizationReferenceSerializer(allow_null=True))
+    @extend_schema_field(ContributorReferenceSerializer(allow_null=True))
     def get_primary_affiliation(self, person) -> dict | None:
         """Refer to the organization of the person's primary affiliation, when it is current.
 
@@ -1102,7 +1090,7 @@ class PersonListSerializer(serializers.ModelSerializer):
         )
         if primary is None:
             return None
-        serializer = OrganizationReferenceSerializer(
+        serializer = ContributorReferenceSerializer(
             primary.organization, context=self.context
         )
         reference: dict = serializer.data
@@ -1141,7 +1129,7 @@ class AffiliationSerializer(serializers.Serializer):
     none was recorded.
     """
 
-    organization = OrganizationReferenceSerializer(read_only=True)
+    organization = ContributorReferenceSerializer(read_only=True)
     type = AffiliationTypeField()
     start = serializers.SerializerMethodField()
     end = serializers.SerializerMethodField()
@@ -1156,7 +1144,7 @@ class AffiliationSerializer(serializers.Serializer):
         return affiliation.end_display or None
 
 
-class PersonSerializer(ContributorRecordsMixin, PersonListSerializer):
+class PersonSerializer(ContributorDetailMixin, PersonListSerializer):
     """A single person, as far as their public profile page shows.
 
     It carries every field of a list entry together with the person's other names, profile,
@@ -1168,7 +1156,6 @@ class PersonSerializer(ContributorRecordsMixin, PersonListSerializer):
         child=serializers.CharField(), read_only=True
     )
     image = serializers.ImageField(read_only=True, allow_null=True)
-    links = serializers.SerializerMethodField()
     languages = serializers.SerializerMethodField()
     affiliations = serializers.SerializerMethodField()
 
@@ -1185,10 +1172,6 @@ class PersonSerializer(ContributorRecordsMixin, PersonListSerializer):
             "datasets",
         )
         read_only_fields = fields
-
-    def get_links(self, person) -> list[str]:
-        """List the web addresses the profile page draws."""
-        return [entry["url"] for entry in person.get_links_display()]
 
     def get_languages(self, person) -> list[str]:
         """Name the person's languages in the active language."""
@@ -1238,22 +1221,14 @@ class OrganizationListSerializer(serializers.ModelSerializer):
         return code
 
 
-class PersonReferenceSerializer(serializers.Serializer):
-    """A person named by their short identifier, their address in the API and their name."""
-
-    uuid = serializers.CharField(read_only=True)
-    url = RecordURLField(read_only=True)
-    name = serializers.CharField(read_only=True)
-
-
 class MemberSerializer(serializers.Serializer):
     """A person who belongs to an organization, and the kind of affiliation they hold."""
 
-    person = PersonReferenceSerializer(read_only=True)
+    person = ContributorReferenceSerializer(read_only=True)
     type = AffiliationTypeField()
 
 
-class OrganizationSerializer(ContributorRecordsMixin, OrganizationListSerializer):
+class OrganizationSerializer(ContributorDetailMixin, OrganizationListSerializer):
     """A single organization, as far as its public profile page shows.
 
     It carries every field of a list entry together with the organization's other names,
@@ -1266,11 +1241,10 @@ class OrganizationSerializer(ContributorRecordsMixin, OrganizationListSerializer
         child=serializers.CharField(), read_only=True
     )
     image = serializers.ImageField(read_only=True, allow_null=True)
-    links = serializers.SerializerMethodField()
-    parent_organization = OrganizationReferenceSerializer(
+    parent_organization = ContributorReferenceSerializer(
         source="parent", read_only=True, allow_null=True
     )
-    sub_organizations = OrganizationReferenceSerializer(many=True, read_only=True)
+    sub_organizations = ContributorReferenceSerializer(many=True, read_only=True)
     members = serializers.SerializerMethodField()
 
     class Meta(OrganizationListSerializer.Meta):
@@ -1288,10 +1262,6 @@ class OrganizationSerializer(ContributorRecordsMixin, OrganizationListSerializer
             "datasets",
         )
         read_only_fields = fields
-
-    def get_links(self, organization) -> list[str]:
-        """List the web addresses the profile page draws."""
-        return [entry["url"] for entry in organization.get_links_display()]
 
     @extend_schema_field(MemberSerializer(many=True))
     def get_members(self, organization) -> list[dict]:
