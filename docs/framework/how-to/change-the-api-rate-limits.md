@@ -1,42 +1,47 @@
 # Change the API rate limits
 
-The API limits how often one caller may ask, so that a crawler or a runaway script cannot overload a small server. You change a limit when the figures a portal starts with are too tight for its users or too loose for its server.
+The API limits how often one caller may ask, so that a crawler or a runaway script can't overload a small server. This how-to changes the rate of a limit or removes it. Do it when the rates a portal starts with are too tight for its users or too loose for its server.
 
-## Before you start
+It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which names the four throttles and the scope each reads. The [portal developer's API guide](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains who is counted by what, and the [settings reference](../../portal-developers/reference/settings.md#default_throttle_rates) gives the rates a portal starts with.
 
-You need to edit the portal's settings module and restart the portal. The settings are described in [Settings](../../portal-developers/reference/settings.md), which also gives the values a portal starts with.
-
-## Steps
+## Change a rate
 
 1. Open the settings module that calls `fairdm.setup()`.
 
-2. After the `fairdm.setup()` call, change the entries you want in `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`.
+2. After the call, assign the entries you want in `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`:
 
-   ```python
-   import fairdm
-
-   fairdm.setup()
-
-   REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "100000/day"
-   REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["anon_burst"] = "60/minute"
+   ```{literalinclude} ../example/portal/rate_limits.py
+   :language: python
+   :caption: settings.py, after fairdm.setup()
+   :start-at: REST_FRAMEWORK
    ```
 
-   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API uses four names: `anon_burst`, `anon_day`, `user_burst` and `user_day`. The search boxes use four of their own: `autocomplete_anon_burst`, `autocomplete_anon_day`, `autocomplete_user_burst` and `autocomplete_user_day`.
+   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API reads four scopes, `anon_burst`, `anon_day`, `user_burst` and `user_day`. Assign entries and never a new dictionary, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) says, so the four scopes stay.
 
-3. To remove a limit, set its rate to `None`.
+3. Restart the portal.
 
-   ```python
-   REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["anon_day"] = None
+## Remove a limit
+
+1. Set the rate of its scope to `None`:
+
+   ```{literalinclude} ../example/portal/no_daily_limit.py
+   :language: python
+   :caption: settings.py, after fairdm.setup()
+   :start-at: REST_FRAMEWORK
    ```
 
-4. Restart the portal.
+2. Restart the portal.
 
 ## The result
 
-The API documentation page at `/api/v1/docs/` lists the rates the portal runs with, one line for each name in the dictionary, so it matches the settings. A caller over a limit is answered `429 Too Many Requests` with a `Retry-After` header.
+A caller over a limit is answered `429 Too Many Requests` with a `Retry-After` header that says how many seconds to wait. With `anon_burst` at `60/minute`, a visitor's sixty-first request in a minute is the first one refused.
 
-Change entries of the dictionary rather than replacing it. If you replace the whole dictionary, include all four API names, or API requests fail with a server error. A search-box name you leave out keeps its starting value, so a replaced dictionary does not break the search boxes.
+The description at `/api/v1/docs/` is written from the same dictionary each time the schema is generated, so it lists the new rates. A scope set to `None` has no line, and a portal that removes every limit says so there.
 
-The limits count callers by network address, so they protect a portal only once the portal knows how many proxies stand in front of it. See [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md). To change how many records a page holds, see `PAGE_SIZE` and `FAIRDM_API_MAX_PAGE_SIZE` in [Settings](../../portal-developers/reference/settings.md). Why there are two limits for each caller is explained in [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited).
+:::{admonition} Limits count callers by address
+:class: warning
 
-The general rule for overriding a FairDM setting is in [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting).
+A visitor is counted by network address, so the limits protect a portal behind a proxy only when the portal knows how many proxies stand in front of it. [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) sets that number.
+:::
+
+To change how many records a page holds, set `PAGE_SIZE` and `FAIRDM_API_MAX_PAGE_SIZE`, which the [settings reference](../../portal-developers/reference/settings.md#page_size) describes.

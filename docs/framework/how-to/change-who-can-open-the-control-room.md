@@ -1,72 +1,55 @@
 # Change who can open the control room
 
-Every portal comes with the Django Control Room dashboard in its administration interface, with panels for Redis, the cache and Celery. This guide changes who may open it, turns on Redis editing, and removes the dashboard. For what the dashboard shows, see [How to check the portal's services in the control room](../../administrators/how-to/check-the-portals-services-in-the-control-room.md).
+Every portal has the Django Control Room dashboard in its administration interface, with panels for Redis, the cache and Celery. This how-to lets a portal role open one panel, turns on Redis editing and removes the dashboard. Do it when the people who run the portal are not all superusers, or when a deployment shouldn't offer the dashboard at all.
 
-By default only superusers can open it, the Redis panel is read-only, the agent interface is off, and nothing leaves the portal. A superuser whose staff flag is cleared is refused, because the panels require both. Every control-room panel package installed in the environment appears on the dashboard, including ones you add yourself.
+It builds on [Permissions](../guides/permissions.md#portal-roles), because a group that opens a panel is usually a [portal role](../reference/portal-roles.md). [Check the portal's services in the control room](../../administrators/how-to/check-the-portals-services-in-the-control-room.md) describes what the panels show. [ADR 0043](../../adr/0043-the-operations-dashboard-is-for-superusers-only.md) records why only superusers open them by default.
 
-Each package reads its own settings dictionary. The names are in [Settings](../../portal-developers/reference/settings.md#operations-dashboard). Assign a dictionary in your settings module after `fairdm.setup()`, as described in [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting). Assigning a dictionary replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
+Each package reads its own settings dictionary, and the names are in the [settings reference](../../portal-developers/reference/settings.md#operations-dashboard). Assign a dictionary in the settings module after `fairdm.setup()`, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) describes. A dictionary you assign replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
 
-## Let a group open one panel
+## Give a group one panel
 
-1. Replace `REQUIRE_SUPERUSER` with `ALLOWED_GROUPS` for that panel. Members of the named groups may open it if their account is also marked as staff. Holding a portal role does not make an account staff, so a role holder who is not staff is still refused. Superusers always can.
+1. Replace `REQUIRE_SUPERUSER` with `ALLOWED_GROUPS` in the settings of that panel:
 
-   ```python
-   # settings.py, after fairdm.setup()
-   DJ_CACHE_PANEL_SETTINGS = {
-       "REQUIRE_SUPERUSER": False,
-       "ALLOWED_GROUPS": ["Portal Administrator"],
-   }
+   ```{literalinclude} ../example/portal/control_room_group.py
+   :language: python
+   :caption: settings.py, after fairdm.setup()
    ```
 
-2. Leave `DJ_CONTROL_ROOM_SETTINGS` as it is. The dashboard itself stays limited to superusers, and the group opens the panel at its own address.
+2. Leave `DJ_CONTROL_ROOM_SETTINGS` as it is. The dashboard stays limited to superusers, and the group opens the panel at its own address.
+
+3. Make each member of the group staff. A panel opens only for an account whose staff flag is set, so a member of **Portal Administrator** who isn't staff is refused, and so is a superuser whose staff flag is cleared. Superusers who are staff open every panel whatever the groups say.
 
 ## Turn on Redis editing
 
-1. Add a `features` dictionary to the Redis instance. Turn on only what you need.
+1. Add a `features` dictionary to the Redis instance, and turn on only what you need:
 
-   ```python
-   DJ_REDIS_PANEL_SETTINGS = {
-       "REQUIRE_SUPERUSER": True,
-       "INSTANCES": {
-           "default": {
-               "url": CACHES["default"]["LOCATION"],
-               "features": {
-                   "ALLOW_KEY_EDIT": True,
-                   "ALLOW_KEY_DELETE": False,
-                   "ALLOW_TTL_UPDATE": False,
-               },
-           }
-       },
-   }
+   ```{literalinclude} ../example/portal/redis_editing.py
+   :language: python
+   :caption: settings.py, after fairdm.setup()
+   :start-at: DJ_REDIS_PANEL_SETTINGS
    ```
 
-Editing the Redis database changes the cache and the background-task queue under a running portal.
+   Without `features` the panel only reads. Editing the Redis database changes the cache and the background-task queue under a running portal.
 
 ## Remove the dashboard
 
-1. Take the control-room apps out of `INSTALLED_APPS`. The routes go with them. In development, take out the URL and signal panels too, if they are installed.
+1. Take the control-room apps out of `INSTALLED_APPS`, and the routes go with them:
 
-   ```python
-   CONTROL_ROOM_APPS = {
-       "dj_control_room_base",
-       "dj_redis_panel",
-       "dj_cache_panel",
-       "dj_celery_panel",
-       "dj_control_room",
-       "dj_urls_panel",
-       "dj_signals_panel",
-   }
-   INSTALLED_APPS = [app for app in INSTALLED_APPS if app not in CONTROL_ROOM_APPS]
+   ```{literalinclude} ../example/portal/no_control_room.py
+   :language: python
+   :caption: settings.py, after fairdm.setup()
+   :start-at: CONTROL_ROOM_APPS
    ```
 
-## Add the URL and signal panels in development
+   The two development panels are in the set so that a development portal that installed them loses them too.
 
-Two more panels, one listing every URL pattern and one listing every Django signal and its receivers, are available while `DJANGO_ENV=development`. They open under the same rule as the others: superusers only.
+## Add the development panels
 
-1. Add both packages to your project's development dependencies, not its main ones.
+Two more panels list every URL pattern and every Django signal with its receivers. FairDM adds them ahead of the dashboard while `DJANGO_ENV=development`, and only when their packages are installed.
+
+1. Add both packages to the project's development dependencies, never to `[project].dependencies`:
 
    ```toml
-   # pyproject.toml
    [dependency-groups]
    dev = [
        "dj-urls-panel>=0.5,<1",
@@ -74,13 +57,18 @@ Two more panels, one listing every URL pattern and one listing every Django sign
    ]
    ```
 
-2. Install the group and start the portal with `DJANGO_ENV=development`. The development settings add each panel ahead of the dashboard if its package is importable, so a portal that has not installed one simply goes without it.
-3. Open the dashboard in the administration interface. Both panels now appear beside the others.
+2. Install the group and start the portal with `DJANGO_ENV=development`.
 
-Do not add either package to `[project].dependencies`, and do not select the `urls` or `signals` extras of `dj-control-room` there. Both panels reveal how the portal is wired, and they belong on a developer's machine, never on a deployed portal. A portal that installs neither package, or runs under any other `DJANGO_ENV`, has no such routes: their addresses answer 404.
+3. Open the dashboard. Both panels now stand beside the others, under the same rule as them: superusers only.
 
-The URL panel can send a request to any pattern it lists. FairDM turns that off with `ENABLE_TESTING` set to `False` in `DJ_URLS_PANEL_SETTINGS`, because the request runs on the server with the signed-in superuser's session. The panel still lists and describes the patterns, and its request endpoint answers 403. Turn it on only in a development settings module of your own, after `fairdm.setup()`, and repeat `REQUIRE_SUPERUSER` when you replace the dictionary.
+Both panels show how the portal is wired, so they belong on a developer's machine and never on a deployed one. A portal that installs neither package, or runs under another `DJANGO_ENV`, has no such routes, and their addresses answer 404.
 
-## Why the agent interface stays off
+:::{admonition} The URL panel sends no requests
+:class: warning
 
-The package can offer an interface through which an AI agent calls the panels' tools. It is off unless `DJ_CONTROL_ROOM_SETTINGS` sets `MCP_ENABLED`, a token and a user name. Turning it on lets whoever holds the token read everything the panels show, including task arguments, as the named user. FairDM sets none of these.
+The URL panel can send a request to any pattern it lists, and the request runs on the server with the signed-in superuser's session. FairDM sets `ENABLE_TESTING` to `False` in `DJ_URLS_PANEL_SETTINGS`, so the panel still lists and describes the patterns and answers 403 to a request. Turn it on only in a development settings module of your own, and repeat `REQUIRE_SUPERUSER` when you replace the dictionary.
+:::
+
+## The result
+
+Members of the group open the one panel at its address, and everyone else is refused as before. With the dashboard removed, the control room has no routes in the deployed portal. The agent interface stays off in every case: it needs `MCP_ENABLED`, a token and a user name in `DJ_CONTROL_ROOM_SETTINGS`, and FairDM sets none of them.
