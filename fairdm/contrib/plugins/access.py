@@ -203,8 +203,7 @@ def can_open(
     if not record_is_visible(request, obj):
         return False
 
-    owner = getattr(view_class, "plugin_class", None) or view_class
-    check = resolve_check(owner)
+    check = resolve_check(view_class)
 
     if callable(check):
         if not check(request, obj):
