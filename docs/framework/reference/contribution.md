@@ -83,7 +83,6 @@ Contribution.add_to(gfz, core).level  # None
 | `gives_credit_to_new_contributor()` | `bool` | True for a new credit, or one whose stored contributor differs from its own. It is what `save()` checks |
 | `is_person()` | `bool` | Whether the contributor is a `Person` |
 | `get_absolute_url()` | `str` | The credited contributor's profile address |
-| `get_update_url()` | `str` | Reverses the URL name `contribution-update`, which no URL configuration defines, so the call raises `NoReverseMatch` |
 | `__str__()` | `str` | The contributor |
 | `__repr__()` | `str` | `<contributor: roles>` |
 
