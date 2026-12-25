@@ -13,15 +13,15 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.api.settings
-fairdm.api.schema
-fairdm.api.checks
-fairdm.api.urls
 fairdm.api.pagination
-fairdm.api.router
-fairdm.api.apps
+fairdm.api.settings
+fairdm.api.urls
 fairdm.api.permissions
-fairdm.api.serializers
-fairdm.api.filters
+fairdm.api.router
 fairdm.api.viewsets
+fairdm.api.checks
+fairdm.api.filters
+fairdm.api.apps
+fairdm.api.serializers
+fairdm.api.schema
 ```

@@ -2143,14 +2143,6 @@ Bases: {py:obj}`django_lifecycle.mixins.LifecycleModelMixin`, {py:obj}`ordered_m
 
 ````
 
-````{py:method} get_update_url()
-:canonical: fairdm.contrib.contributors.models.Contribution.get_update_url
-
-```{autodoc2-docstring} fairdm.contrib.contributors.models.Contribution.get_update_url
-```
-
-````
-
 ``````
 
 `````{py:class} ContributorIdentifier(*args, **kwargs)
