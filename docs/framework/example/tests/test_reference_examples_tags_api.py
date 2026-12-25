@@ -11,7 +11,8 @@ from django.core.files.base import ContentFile
 from django.template import Context, Template
 from django.template.loader import get_template
 from django.test import RequestFactory, override_settings
-from reference import records_import, rest_api, table_schema
+from loans.plugins import Loans
+from reference import plugins, records_import, rest_api, table_schema
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
@@ -21,7 +22,9 @@ from fairdm.contrib.import_export.matching import HeadingMatcher
 from fairdm.contrib.import_export.models import ImportJob
 from fairdm.contrib.import_export.reader import FileReader
 from fairdm.contrib.import_export.runner import ImportRun
+from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
+from fairdm.plugins import registry as registry_of_plugins
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
@@ -351,3 +354,72 @@ class TestRecordsImportExamples:
         assert allowed is False
         assert address.startswith(f"/datasets/{dataset.uuid}/")
         assert chooser["groups"][0]["kind"] == "sample"
+
+
+@pytest.mark.django_db
+class TestPluginExamples:
+    def test_a_plugin_declares_its_name_segment_and_check(self):
+        sample = SedimentSampleFactory.build()
+        analysis = plugins.analysis_plugin()
+
+        assert analysis.get_name() == "grain-size-analysis"
+        assert analysis.get_url_path() == "analysis"
+        assert analysis.permission == "sediments.view_sedimentsample"
+        assert analysis.check(RequestFactory().get("/"), sample) is True
+        assert analysis.check(RequestFactory().get("/"), PersonFactory.build()) is False
+
+    def test_the_loans_plugin_names_itself_and_its_extra_pages(self):
+        name, segment, extra = plugins.plugin_methods(Loans)
+
+        assert (name, segment) == ("loans", "loans")
+        assert [page.__name__ for page in extra] == ["LoanRequest", "LoanDecision"]
+
+    def test_the_request_page_sits_under_the_plugin(self):
+        sample = SedimentSampleFactory()
+
+        address = plugins.request_address(sample)
+
+        assert address == f"/samples/{sample.uuid}/loans/request/"
+
+    def test_a_record_type_is_mounted_under_its_route(self):
+        patterns = plugins.station_patterns(SedimentSample)
+
+        assert [str(pattern.pattern) for pattern in patterns] == [
+            "stations/<str:uuid>/"
+        ]
+
+    def test_the_registry_reads_the_addressing_of_a_type(self):
+        route, lookup, count = plugins.registry_methods(Sample)
+
+        assert route == "<str:uuid>"
+        assert lookup == {"uuid": "uuid"}
+        assert count >= 1
+
+    def test_a_record_type_declares_its_own_addressing(self):
+        try:
+            plugins.declare_station(SedimentSample)
+
+            assert registry_of_plugins.get_addressing(SedimentSample) == (
+                "<str:code>",
+                {"code": "code"},
+            )
+        finally:
+            registry_of_plugins.declare_addressing(
+                SedimentSample, route="<str:uuid>", lookup={"uuid": "uuid"}
+            )
+
+    def test_a_visitor_is_not_on_the_team_and_cannot_open_the_page(self):
+        sample = SedimentSampleFactory()
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+
+        assert plugins.access_functions(request, sample, Loans) == (False, False)
+
+    def test_the_notes_plugin_hides_private_records(self):
+        notes = plugins.notes_plugin()
+
+        assert notes.__mro__[1].__name__ == "PrivateRecordNotFoundMixin"
+        assert notes.get_name() == "dataset-notes"
+
+    def test_the_samples_tab_lists_fifty_rows_to_a_page(self):
+        assert plugins.records_tab() == ("samples", 50, "Samples")

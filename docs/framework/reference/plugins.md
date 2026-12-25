@@ -22,30 +22,42 @@ A sample or measurement type of a portal shares the namespace of its base type, 
 
 ## `register`
 
-`register(*models, label=None, icon="circle", order=0, menu=True)`
+- **Signature**: `register(*models, label=None, icon="circle", order=0, menu=True)`
+- **What it does**: A decorator factory, `registry.register` under another name. It registers the decorated class against each model given and returns the class unchanged. FairDM imports the `plugins` module of every installed app at start-up, so a registration in `plugins.py` needs no other step. {py:meth}`~fairdm.contrib.plugins.registration.PluginRegistry.register` is the generated entry.
 
-A decorator factory, `registry.register` under another name. It registers the decorated class against each model given and returns the class unchanged. FairDM imports the `plugins` module of every installed app at start-up, so a registration in `plugins.py` needs no other step. {py:meth}`~fairdm.contrib.plugins.registration.PluginRegistry.register` is the generated entry.
+### `label`
 
-| Keyword | Type | Default | What it does | Accepts |
-|---|---|---|---|---|
-| `label` | `str` or lazy string | The plugin name, hyphens as spaces, in title case | The text of the tab | Any string |
-| `icon` | `str` | `"circle"` | The icon of the tab | One of the portal's icon names |
-| `order` | `int` | `0` | The tab's place among the record's tabs, lowest first | Any integer |
-| `menu` | `bool` | `True` | Whether the plugin has a tab | `False` leaves the tab out and keeps the address |
+- **Type**: `str` or lazy string
+- **Default**: The plugin name, hyphens as spaces, in title case
+- **What it does**: The text of the tab
+- **Accepts**: Any string
+
+### `icon`
+
+- **Type**: `str`
+- **Default**: `"circle"`
+- **What it does**: The icon of the tab
+- **Accepts**: One of the portal's icon names
+
+### `order`
+
+- **Type**: `int`
+- **Default**: `0`
+- **What it does**: The tab's place among the record's tabs, lowest first
+- **Accepts**: Any integer
+
+### `menu`
+
+- **Type**: `bool`
+- **Default**: `True`
+- **What it does**: Whether the plugin has a tab
+- **Accepts**: `False` leaves the tab out and keeps the address
 
 Any other keyword is kept with the registration and has no effect.
 
-```python
-from django.utils.translation import gettext_lazy as _
-
-from fairdm import plugins
-from fairdm.core.sample.models import Sample
-from fairdm.plugins import Plugin
-from fairdm.views import FairDMListView
-
-
-@plugins.register(Sample, label=_("Loans"), icon="share", order=500)
-class Loans(Plugin, FairDMListView): ...
+```{literalinclude} ../example/loans/plugins.py
+:language: python
+:caption: loans/plugins.py
 ```
 
 ## `Plugin`
@@ -54,30 +66,72 @@ class Loans(Plugin, FairDMListView): ...
 
 ### Attributes to set
 
-| Attribute | Type | Default | What it does | Accepts |
-|---|---|---|---|---|
-| `name` | `str` or `None` | `None` | The plugin's identifier, unique for each record type, and the base of its URL name | `None` takes the class name, slugified |
-| `url_path` | `str` or `None` | `""` | The segment of the plugin's address | `""` takes the name. `None` mounts the plugin at the record's own address. Any other string is used as given and may hold a converter, such as `<int:pk>/decide` |
-| `permission` | `str`, list of `str` or `None` | `None` | The permission or permissions needed to open the page | A permission with its app label, such as `"loans.change_loan"`. A list needs every one. `None` asks for none |
-| `check` | `bool` or callable | `True` | Decides, after the record is visible, whether the page opens and the tab shows | A bool, or a function `check(request, obj)` returning a bool, written as a plain function, a lambda or a `staticmethod`. A `classmethod` is refused |
-| `extra_views` | list of `Plugin` subclasses | `[]` | The further pages that belong to this plugin | Plugin classes with a non-empty `url_path` and no `extra_views` of their own |
-| `page_title` | `str` | `""` | The page's last breadcrumb | Any string |
-| `slug_field` | `str` | `"uuid"` | The model field Django's single-object views look the record up by | A field name |
-| `slug_url_kwarg` | `str` | `"uuid"` | The URL keyword that carries that value | A URL keyword |
+Set these on the plugin class.
+
+#### `name`
+
+- **Type**: `str` or `None`
+- **Default**: `None`
+- **What it does**: The plugin's identifier, unique for each record type, and the base of its URL name
+- **Accepts**: `None` takes the class name, slugified
+
+#### `url_path`
+
+- **Type**: `str` or `None`
+- **Default**: `""`
+- **What it does**: The segment of the plugin's address
+- **Accepts**: `""` takes the name. `None` mounts the plugin at the record's own address. Any other string is used as given and may hold a converter, such as `<int:pk>/decide`
+
+#### `permission`
+
+- **Type**: `str`, list of `str` or `None`
+- **Default**: `None`
+- **What it does**: The permission or permissions needed to open the page
+- **Accepts**: A permission with its app label, such as `"loans.change_loan"`. A list needs every one. `None` asks for none
+
+#### `check`
+
+- **Type**: `bool` or callable
+- **Default**: `True`
+- **What it does**: Decides, after the record is visible, whether the page opens and the tab shows
+- **Accepts**: A bool, or a function `check(request, obj)` returning a bool, written as a plain function, a lambda or a `staticmethod`. A `classmethod` is refused
+
+#### `extra_views`
+
+- **Type**: List of `Plugin` subclasses
+- **Default**: `[]`
+- **What it does**: The further pages that belong to this plugin
+- **Accepts**: Plugin classes with a non-empty `url_path` and no `extra_views` of their own
+
+#### `page_title`
+
+- **Type**: `str`
+- **Default**: `""`
+- **What it does**: The page's last breadcrumb
+- **Accepts**: Any string
+
+#### `slug_field`
+
+- **Type**: `str`
+- **Default**: `"uuid"`
+- **What it does**: The model field Django's single-object views look the record up by
+- **Accepts**: A field name
+
+#### `slug_url_kwarg`
+
+- **Type**: `str`
+- **Default**: `"uuid"`
+- **What it does**: The URL keyword that carries that value
+- **Accepts**: A URL keyword
+
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def analysis_plugin
+:end-before: def plugin_methods
+:caption: reference/plugins.py
+```
 
 An inner `Media` class, written as on a Django form, adds stylesheets and scripts to the page.
-
-```python
-from fairdm.plugins import Plugin, is_instance_of
-from fairdm.views import FairDMTemplateView
-
-
-class Analysis(Plugin, FairDMTemplateView):
-    name = "grain-size-analysis"
-    url_path = "analysis"
-    permission = "sediments.view_sedimentsample"
-    check = staticmethod(is_instance_of(SedimentSample))
-```
 
 ### Attributes FairDM sets
 
@@ -89,19 +143,69 @@ class Analysis(Plugin, FairDMTemplateView):
 
 ### Methods and properties
 
-| Name | Signature | Returns |
-|---|---|---|
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_name` | `get_name()` (class method) | `name`, or the slugified class name |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_url_path` | `get_url_path()` (class method) | The segment, or `None` when `url_path` is `None` |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_extra_views` | `get_extra_views()` (class method) | A new list copied from `extra_views` |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_urls` | `get_urls(menu_class=None, model=None)` (class method) | The URL patterns of the plugin and each page in `extra_views` |
-| {py:attr}`~fairdm.contrib.plugins.base.Plugin.base_object` | cached property | The record, or `None` on a page mounted on no model. A missing record answers 404, and any other error in the lookup propagates |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_base_object` | `get_base_object()` | The record the address names, found through the model's `all_objects` manager when it has one. Raises `ValueError` when the mount has no model or the address has none of the model's lookup keywords |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset` | `get_queryset()` | The view's own resolution when it sets `queryset` or names a `model` other than the one it is mounted on. Otherwise the served model's `all_objects`, so a plugin reads through the model it is registered against |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.has_permission` | `has_permission()` | The answer of {py:func}`~fairdm.contrib.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404 |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.handle_no_permission` | `handle_no_permission()` | Raises 404 when the reader may not see the record, otherwise refuses as Django does: sign in for a visitor, 403 for a signed-in person |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_breadcrumbs` | `get_breadcrumbs()` | The trail: the plural name of the record's own type linked to its list, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and has no first step when neither exists |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_finished_breadcrumbs` | `get_finished_breadcrumbs()` | `get_breadcrumbs()` passed through `finish_trail`, the trail the page header and the `breadcrumbs` context key draw |
+The base class gives every plugin these.
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_name`
+
+- **Signature**: `get_name()` (class method)
+- **Returns**: `name`, or the slugified class name
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_url_path`
+
+- **Signature**: `get_url_path()` (class method)
+- **Returns**: The segment, or `None` when `url_path` is `None`
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_extra_views`
+
+- **Signature**: `get_extra_views()` (class method)
+- **Returns**: A new list copied from `extra_views`
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_urls`
+
+- **Signature**: `get_urls(menu_class=None, model=None)` (class method)
+- **Returns**: The URL patterns of the plugin and each page in `extra_views`
+
+#### {py:attr}`~fairdm.contrib.plugins.base.Plugin.base_object`
+
+- **Signature**: Cached property
+- **Returns**: The record, or `None` on a page mounted on no model. A missing record answers 404, and any other error in the lookup propagates
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_base_object`
+
+- **Signature**: `get_base_object()`
+- **Returns**: The record the address names, found through the model's `all_objects` manager when it has one. Raises `ValueError` when the mount has no model or the address has none of the model's lookup keywords
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset`
+
+- **Signature**: `get_queryset()`
+- **Returns**: The view's own resolution when it sets `queryset` or names a `model` other than the one it is mounted on. Otherwise the served model's `all_objects`, so a plugin reads through the model it is registered against
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.has_permission`
+
+- **Signature**: `has_permission()`
+- **Returns**: The answer of {py:func}`~fairdm.contrib.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.handle_no_permission`
+
+- **Signature**: `handle_no_permission()`
+- **Returns**: Raises 404 when the reader may not see the record, otherwise refuses as Django does: sign in for a visitor, 403 for a signed-in person
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_breadcrumbs`
+
+- **Signature**: `get_breadcrumbs()`
+- **Returns**: The trail: the plural name of the record's own type linked to its list, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and has no first step when neither exists
+
+#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_finished_breadcrumbs`
+
+- **Signature**: `get_finished_breadcrumbs()`
+- **Returns**: `get_breadcrumbs()` passed through `finish_trail`, the trail the page header and the `breadcrumbs` context key draw
+
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def plugin_methods
+:end-before: def request_address
+:caption: reference/plugins.py
+```
 
 `base_object` is separate from `self.object`, which stays whatever the view class makes it. `finish_trail(trail, kind)` and `record_kind(model)` are in `fairdm.contrib.plugins.base`. `finish_trail` returns a copy of the trail with the record type's icon on the first step and no link on the last. `record_kind` returns `"project"`, `"dataset"`, `"sample"` or `"measurement"` for a model of that type and `""` for any other.
 
@@ -129,12 +233,14 @@ A plugin is mounted at `<record prefix>/<url_path>/` and a page in `extra_views`
 
 A page's name is its class name slugified unless it sets `name`: `LoanRequest` becomes `loan-request`. A plugin's tab is marked as the current page on every address the plugin mounts.
 
-```pycon
->>> from fairdm.plugins import reverse
->>> reverse(sample, "loans-loan-request")
-'/samples/0b8f1c2e-…/loans/request/'
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def request_address
+:end-before: def station_patterns
+:caption: reference/plugins.py
 ```
 
+The address is `/samples/<uuid>/loans/request/` with the sample's uuid.
 ### Mounting a record type
 
 A record type accepts plugins as soon as one is registered against it. Its records are served beneath `<prefix>/<route>/`, with the prefix the model's plural name as a slug and the route `<str:uuid>` unless the model declares another, in a namespace named for the model lowercased. `Station` is served at `/stations/<uuid>/` in the `station` namespace, with no URL configuration written. FairDM's own five record types keep the addresses in the table above, with `Contributor` declaring the prefix `contributor`.
@@ -149,65 +255,138 @@ A model with no attachment point is not served: an abstract model, a model with 
 
 `registry` is the one {py:class}`~fairdm.contrib.plugins.registration.PluginRegistry` of the process. Import it with `from fairdm.plugins import registry`.
 
-| Name | Signature | Returns |
-|---|---|---|
-| `register` | `register(*models, **kwargs)` | The decorator, also `plugins.register` |
-| `declare_addressing` | `declare_addressing(model, route, lookup, prefix=None)` | `None`. Raises `ValueError` when a name in `lookup` is not captured by `route`. `prefix` is the segment the records are served beneath when it is not the model's plural name |
-| `get_addressing` | `get_addressing(model)` | The declared `(route, lookup)` pair, or the defaults |
-| `route_for` | `route_for(model)` | The route fragment the record's plugins are mounted beneath |
-| `prefix_for` | `prefix_for(model)` | The segment before the route: the declared prefix, or the model's plural name as a slug |
-| `attachment_problem` | `attachment_problem(model)` | Why the model cannot be served, or `None` |
-| `attachments` | `attachments()` | One `Attachment` for each model a plugin is registered against: `model`, `plugins` (class names), `address` and `problem`. Exactly one of the last two is `None` |
-| `mounted_urls` | `mounted_urls()` | The patterns of every model that can be served, which `fairdm.conf.urls` includes |
-| `lookup_for` | `lookup_for(model)` | The map from URL keyword to model field |
-| `get_plugins_for_model` | `get_plugins_for_model(model)` | The registered `(plugin class, options)` pairs, empty when there are none |
-| `get_urls_for_model` | `get_urls_for_model(model)` | The URL patterns of every plugin registered for `model`. It rebuilds the model's menu, so calling it twice adds no tab twice |
-| `get_plugin_menu_for_model` | `get_plugin_menu_for_model(model)` | The record type's menu, named `<Model>Menu` |
+### `register`
+
+- **Signature**: `register(*models, **kwargs)`
+- **Returns**: The decorator, also `plugins.register`
+
+### `declare_addressing`
+
+- **Signature**: `declare_addressing(model, route, lookup, prefix=None)`
+- **Default**: `prefix` is `None`, which serves the records beneath the model's plural name.
+- **Returns**: `None`. Raises `ValueError` when a name in `lookup` is not captured by `route`
+
+### `get_addressing`
+
+- **Signature**: `get_addressing(model)`
+- **Returns**: The declared `(route, lookup)` pair, or the defaults
+
+### `route_for`
+
+- **Signature**: `route_for(model)`
+- **Returns**: The route fragment the record's plugins are mounted beneath
+
+### `prefix_for`
+
+- **Signature**: `prefix_for(model)`
+- **Returns**: The segment before the route: the declared prefix, or the model's plural name as a slug
+
+### `attachment_problem`
+
+- **Signature**: `attachment_problem(model)`
+- **Returns**: Why the model cannot be served, or `None`
+
+### `attachments`
+
+- **Signature**: `attachments()`
+- **Returns**: One `Attachment` for each model a plugin is registered against: `model`, `plugins` (class names), `address` and `problem`. Exactly one of the last two is `None`
+
+### `mounted_urls`
+
+- **Signature**: `mounted_urls()`
+- **Returns**: The patterns of every model that can be served, which `fairdm.conf.urls` includes
+
+### `lookup_for`
+
+- **Signature**: `lookup_for(model)`
+- **Returns**: The map from URL keyword to model field
+
+### `get_plugins_for_model`
+
+- **Signature**: `get_plugins_for_model(model)`
+- **Returns**: The registered `(plugin class, options)` pairs, empty when there are none
+
+### `get_urls_for_model`
+
+- **Signature**: `get_urls_for_model(model)`
+- **Returns**: The URL patterns of every plugin registered for `model`. It rebuilds the model's menu, so calling it twice adds no tab twice
+
+### `get_plugin_menu_for_model`
+
+- **Signature**: `get_plugin_menu_for_model(model)`
+- **Returns**: The record type's menu, named `<Model>Menu`
+
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def registry_methods
+:end-before: def declare_station
+:caption: reference/plugins.py
+```
 
 The default addressing is the route `<str:uuid>` with the lookup `{"uuid": "uuid"}`. A record identified some other way declares it before its patterns are built:
 
-```python
-from fairdm.plugins import registry
-
-registry.declare_addressing(
-    Station, route="<str:code>", lookup={"code": "code"}
-)
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def declare_station
+:end-before: def access_functions
+:caption: reference/plugins.py
 ```
 
 ## Helper functions
 
-| Function | Signature | Returns |
-|---|---|---|
-| {py:func}`~fairdm.contrib.plugins.access.is_instance_of` | `is_instance_of(*model_classes)` | A `check(request, obj)` that passes when `obj` is an instance of one of the classes, and when `obj` is `None` |
-| {py:func}`~fairdm.contrib.plugins.access.has_perm` | `has_perm(request, permission, obj=None)` | Whether the user holds `permission` on `obj`, or on the whole model when `obj` is `None`. On a record a model-wide grant counts only through one of FairDM's portal roles. The answer is kept for the rest of the request |
-| {py:func}`~fairdm.contrib.plugins.access.holds_level` | `holds_level(request, level, obj)` | Whether the viewer holds `"view"`, `"edit"` or `"manage"` on a project, dataset, sample or measurement, as the `view_`, `change_` and `delete_` permission of its model. `False` for a visitor and for any other record. Raises `ValueError` for any other level |
-| {py:func}`~fairdm.contrib.plugins.access.record_is_visible` | `record_is_visible(request, obj)` | Whether the user may see the record by its own page's rule. Every other record, and `None`, passes. Kept on the request |
-| {py:func}`~fairdm.contrib.plugins.access.can_open` | `can_open(view_class, request, obj=None)` | Whether the record is visible, the class's `check` passes and every `permission` is held. It reads only the class it is given, so a page in `extra_views` takes nothing from its plugin |
-| {py:func}`~fairdm.contrib.plugins.utils.reverse` | `reverse(instance, view_name, *args, **kwargs)` | The URL of a plugin for a record, in the record's `type_of` namespace when it has one, with the record's addressing keywords filled in |
-| {py:func}`~fairdm.contrib.plugins.utils.slugify` | `slugify(text)` | The slug a class name becomes: `URLTestPlugin` becomes `url-test-plugin` |
+A plugin's access checks and addresses are built from these functions.
 
-```python
-from fairdm.plugins import can_open, holds_level
+### {py:func}`~fairdm.contrib.plugins.access.is_instance_of`
 
+- **Signature**: `is_instance_of(*model_classes)`
+- **Returns**: A `check(request, obj)` that passes when `obj` is an instance of one of the classes, and when `obj` is `None`
 
-def on_the_team(request, sample):
-    return holds_level(request, "view", sample)
+### {py:func}`~fairdm.contrib.plugins.access.has_perm`
 
+- **Signature**: `has_perm(request, permission, obj=None)`
+- **Returns**: Whether the user holds `permission` on `obj`, or on the whole model when `obj` is `None`. On a record a model-wide grant counts only through one of FairDM's portal roles. The answer is kept for the rest of the request
 
-can_open(Loans, request, sample)
+### {py:func}`~fairdm.contrib.plugins.access.holds_level`
+
+- **Signature**: `holds_level(request, level, obj)`
+- **Returns**: Whether the viewer holds `"view"`, `"edit"` or `"manage"` on a project, dataset, sample or measurement, as the `view_`, `change_` and `delete_` permission of its model. `False` for a visitor and for any other record. Raises `ValueError` for any other level
+
+### {py:func}`~fairdm.contrib.plugins.access.record_is_visible`
+
+- **Signature**: `record_is_visible(request, obj)`
+- **Returns**: Whether the user may see the record by its own page's rule. Every other record, and `None`, passes. Kept on the request
+
+### {py:func}`~fairdm.contrib.plugins.access.can_open`
+
+- **Signature**: `can_open(view_class, request, obj=None)`
+- **Returns**: Whether the record is visible, the class's `check` passes and every `permission` is held. It reads only the class it is given, so a page in `extra_views` takes nothing from its plugin
+
+### {py:func}`~fairdm.contrib.plugins.utils.reverse`
+
+- **Signature**: `reverse(instance, view_name, *args, **kwargs)`
+- **Returns**: The URL of a plugin for a record, in the record's `type_of` namespace when it has one, with the record's addressing keywords filled in
+
+### {py:func}`~fairdm.contrib.plugins.utils.slugify`
+
+- **Signature**: `slugify(text)`
+- **Returns**: The slug a class name becomes: `URLTestPlugin` becomes `url-test-plugin`
+
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def access_functions
+:end-before: def notes_plugin
+:caption: reference/plugins.py
 ```
 
 ## Mixins
 
 `fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin` answers a refused request for a non-public record with a 404, so the address does not confirm the record exists. A refusal on a public record is the usual one. It reads `open_to_everyone` from the record, so it suits projects and datasets. List it before `Plugin`:
 
-```python
-from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
-from fairdm.plugins import Plugin
-from fairdm.views import FairDMTemplateView
-
-
-class DatasetNotes(PrivateRecordNotFoundMixin, Plugin, FairDMTemplateView): ...
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def notes_plugin
+:end-before: def records_tab
+:caption: reference/plugins.py
 ```
 
 ## `PluginRegistrationError`
@@ -251,21 +430,61 @@ Each tab is a plugin, so these are the `order` values to choose a place among. `
 
 `Samples` and `Measurements` in `fairdm.contrib.collections.plugins` subclass {py:class}`~fairdm.contrib.collections.plugins.RecordsTab`, a plugin that is also a table view, with the `url_path` values `samples` and `measurements`. Each lists the samples or the measurements of the record whose page it is on, one registered type at a time, with 50 rows to a page.
 
-| Attribute | Default | What it sets |
-|---|---|---|
-| `base_model` | none, `Sample` or `Measurement` on the two tabs | The kind of record listed |
-| `kind_label` | `""` | The kind's plural name, which heads the page and ends the breadcrumb trail |
-| `paginate_by` | `50` | Rows to a page |
-| `check` | `records_are_offered` | Whether the tab opens. For a dataset or project it applies the record's own visibility. A contributor's tabs are offered to everyone |
-| `record_state` | `"listed"` | `"empty"` in the context when no type of the kind is registered |
+#### `base_model`
 
-| Method | Returns |
-|---|---|
-| `holder` (property) | `"dataset"`, `"project"` or `"contributor"`, from the model the mount serves |
-| `scope()` | Every record of the kind that belongs to the page's record. A contributor's is `Contributor.get_associated_records(base_model)` |
-| `viewer()` | The request's user, or `None` on a contributor's page unless it is the person's own (`is_own_page()`) |
-| `visible_records()` | `scope()` narrowed with `visible_to(viewer())` |
-| `scope_filters(filterset)` | Takes the `dataset` filter off a dataset's own tab and scopes the dataset and sample autocompletes to what the viewer may see |
+- **Default**: None, `Sample` or `Measurement` on the two tabs
+- **What it does**: The kind of record listed
+
+#### `kind_label`
+
+- **Default**: `""`
+- **What it does**: The kind's plural name, which heads the page and ends the breadcrumb trail
+
+#### `paginate_by`
+
+- **Default**: `50`
+- **What it does**: Rows to a page
+
+#### `check`
+
+- **Default**: `records_are_offered`
+- **What it does**: Whether the tab opens. For a dataset or project it applies the record's own visibility. A contributor's tabs are offered to everyone
+
+#### `record_state`
+
+- **Default**: `"listed"`
+- **What it does**: `"empty"` in the context when no type of the kind is registered
+
+```{literalinclude} ../example/reference/plugins.py
+:language: python
+:start-at: def records_tab
+:caption: reference/plugins.py
+```
+
+#### `holder`
+
+- **Signature**: A property.
+- **Returns**: `"dataset"`, `"project"` or `"contributor"`, from the model the mount serves
+
+#### `scope`
+
+- **Signature**: `scope()`
+- **Returns**: Every record of the kind that belongs to the page's record. A contributor's is `Contributor.get_associated_records(base_model)`
+
+#### `viewer`
+
+- **Signature**: `viewer()`
+- **Returns**: The request's user, or `None` on a contributor's page unless it is the person's own (`is_own_page()`)
+
+#### `visible_records`
+
+- **Signature**: `visible_records()`
+- **Returns**: `scope()` narrowed with `visible_to(viewer())`
+
+#### `scope_filters`
+
+- **Signature**: `scope_filters(filterset)`
+- **Returns**: Takes the `dataset` filter off a dataset's own tab and scopes the dataset and sample autocompletes to what the viewer may see
 
 The first type listed is the most numerous, and the address `…/samples/<slug>/` names another, answering 404 for a slug no registered type has. Records of a type that is no longer registered are listed under the slug `other`. The context holds `record_state`, `type_entries`, `current_type`, `kind`, `holder` and `own_page`. The page renders `record_lists/records.html`.
 
