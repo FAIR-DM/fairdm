@@ -245,7 +245,7 @@ class FairDMRegistry:
             model_class: The model to register.
             config_instance: The configuration that supplies the admin class.
         """
-        if model_class in admin.site._registry:
+        if admin.site.is_registered(model_class):
             return
 
         admin.site.register(model_class, config_instance.get_admin_class())
