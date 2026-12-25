@@ -1,13 +1,26 @@
 """The examples on the services reference pages run and give what the pages say."""
 
 import pytest
+from allauth.account.models import EmailAddress
+from django.test import RequestFactory
 from loans.credits import ARCHIVIST
 from reference import crediting as crediting_examples
+from reference import managing as managing_examples
 from sediments.factories import SedimentSampleFactory
 
 from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contrib.contributors.models import (
+    Affiliation,
+    Contribution,
+    OrganizationRequest,
+)
 from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contrib.contributors.services.managing import (
+    Managing,
+    ManagingRefused,
+    Route,
+    Waiting,
+)
 from fairdm.factories import (
     DatasetFactory,
     OrganizationFactory,
@@ -164,3 +177,159 @@ class TestCreditingExamples:
 
         assert found == survey
         assert crediting_examples.role_by_slug().uri == ARCHIVIST
+
+
+Type = Affiliation.MembershipType
+
+
+def own(organization, person, kind=Type.OWNER):
+    return Affiliation.objects.create(
+        person=person, organization=organization, type=kind
+    )
+
+
+class TestManagingExamples:
+    @pytest.fixture
+    def survey(self):
+        return OrganizationFactory(
+            name="Geological Survey", synced_data={"domains": ["survey.example"]}
+        )
+
+    @pytest.fixture
+    def owner(self, survey):
+        person = account(name="Owner")
+        own(survey, person)
+        return person
+
+    @pytest.fixture
+    def managing(self, survey, owner):
+        return Managing(survey, by=owner)
+
+    def waiting_request(self, survey, person=None):
+        return OrganizationRequest.objects.create(
+            person=person or PersonFactory(),
+            organization=survey,
+            goes_to=OrganizationRequest.GoesTo.MANAGERS,
+        )
+
+    def test_start_takes_control_by_the_domain(self, survey):
+        ada = account(name="Ada Byron")
+        EmailAddress.objects.create(
+            user=ada, email="ada@mail.survey.example", verified=True
+        )
+
+        request = managing_examples.start(survey, ada)
+
+        assert request.status == OrganizationRequest.Status.APPROVED
+        again = managing_examples.start(survey, ada)
+        assert again == "You already manage Geological Survey."
+
+    def test_the_route_and_the_request(self, survey):
+        ada = account(name="Ada Byron")
+        EmailAddress.objects.create(
+            user=ada, email="ada@mail.survey.example", verified=True
+        )
+        managing = Managing(survey, by=ada)
+
+        assert managing_examples.route_for(managing, ada) == "domain"
+        assert managing_examples.route_fields(managing, ada)[1] == (
+            "ada@mail.survey.example"
+        )
+        assert not managing_examples.has_waiting_request(managing, ada)
+        request = managing_examples.take_control(managing, ada)
+        assert request.position == "Librarian"
+        assert isinstance(managing.route_for(ada), Route)
+
+    def test_a_waiting_request_is_counted_and_decided(self, survey, managing):
+        request = self.waiting_request(survey)
+        declined = self.waiting_request(survey)
+
+        assert managing_examples.people_waiting(managing) == 2
+        assert isinstance(managing.people_waiting(), Waiting)
+        assert managing_examples.waiting_fields(managing)[2] == 2
+        assert managing_examples.approve_request(managing, request).status == (
+            OrganizationRequest.Status.APPROVED
+        )
+        result = managing_examples.decline_request(managing, declined)
+        assert result.decision_note == "Not on the staff page"
+
+    def test_changing_people(self, survey, managing):
+        pending = own(survey, account(), Type.PENDING)
+        declined = own(survey, account(), Type.PENDING)
+        removed = own(survey, account(), Type.MEMBER)
+        promoted = own(survey, account(), Type.MEMBER)
+
+        assert managing_examples.list_as_member(managing, pending).type == Type.MEMBER
+        managing_examples.decline(managing, declined)
+        managing_examples.remove(managing, removed)
+        assert managing_examples.make_manager(managing, promoted).type == Type.ADMIN
+        assert managing_examples.make_member(managing, promoted).type == Type.MEMBER
+        assert not Affiliation.objects.filter(pk__in=[declined.pk, removed.pk])
+
+    def test_handing_over_ownership(self, survey, owner, managing):
+        administrator = own(survey, account(), Type.ADMIN)
+
+        managing_examples.hand_over(managing, administrator)
+
+        administrator.refresh_from_db()
+        assert administrator.type == Type.OWNER
+
+    def test_the_owner_cannot_be_changed_by_themselves(self, survey, owner):
+        affiliation = Affiliation.objects.get(organization=survey, person=owner)
+
+        refused = managing_examples.refused_change(
+            Managing(survey, by=owner), affiliation
+        )
+
+        assert refused == "You cannot change your own standing."
+
+    def test_helpers(self, survey, managing):
+        member = own(survey, account(), Type.MEMBER)
+        request = self.waiting_request(survey)
+
+        managing_examples.changing(managing, member)
+        assert Affiliation.objects.get(pk=member.pk).department == "Sediment lab"
+        assert managing_examples.holds(managing, member)
+        assert managing_examples.awaits(managing, request)
+        managing_examples.refuse_unless(managing, True)
+        with pytest.raises(ManagingRefused) as refused:
+            managing_examples.refuse_unless(managing, False)
+        assert str(refused.value) == "That request is decided."
+        managing_examples.lock(managing)
+        person = account()
+        raised = managing_examples.raise_affiliation(managing, person)
+        assert raised.type == Type.ADMIN
+
+    def test_addresses_and_forms(self, survey):
+        ada = account()
+
+        address = managing_examples.people_page_address(survey)
+        assert address.endswith(f"/manage/organizations/{survey.uuid}/people/")
+        assert managing_examples.take_control_address(survey).endswith(
+            f"/manage/organizations/{survey.uuid}/"
+        )
+        assert managing_examples.take_control_form() == ["position"]
+        form = managing_examples.new_organization_form(ada)
+        assert form.is_valid()
+        assert form.save().name == "Core Library"
+        assert managing_examples.new_organization_address().endswith(
+            "/manage/organizations/new/"
+        )
+
+    def test_the_picker(self, survey, owner):
+        ada = account()
+
+        rows = managing_examples.organization_results(ada)
+        assert [row["organization"] for row in rows] == [survey]
+        facts, managed = managing_examples.picker_facts(ada, survey)
+        assert managed is True
+        assert facts.endswith("has managers")
+        address = managing_examples.picker_address(ada, survey)
+        assert address.endswith(f"parent=org%3A{survey.uuid}")
+        assert managing_examples.registry_id_of(survey) is None
+
+    def test_the_menu_entry_is_for_signed_in_people(self):
+        request = RequestFactory().get("/")
+        request.user = account()
+
+        assert managing_examples.menu_check(request)
