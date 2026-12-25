@@ -53,10 +53,9 @@ A configuration names its model as `config.model`, its URL-safe name as `get_slu
 
 In a template, `{% get_registry_info object as info %}` from the `fairdm` library returns the configuration of a model, an instance or a queryset. It returns nothing for a type that isn't registered, where `get_for_model` would raise, because a template that asks what the registry knows isn't asserting that it knows:
 
-```django
-{% load fairdm %}
-{% get_registry_info object as info %}
-{% if info %}{{ info.get_verbose_name_plural }}{% endif %}
+```{literalinclude} ../example/portal/templates/portal/registry_name.html
+:language: django
+:caption: portal/templates/portal/registry_name.html
 ```
 
 ## How the parts are built
