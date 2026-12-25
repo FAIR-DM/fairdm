@@ -1,6 +1,8 @@
 # Overview page blocks
 
-Every project, dataset, sample, measurement, person and organization opens on an overview page, the first tab of its detail view. All six extend one template, `overview/page.html`, which defines the blocks listed here. Each record's own template fills blocks and adds some of its own. This page lists the blocks, the template that owns each and the context entries the shared blocks read. It does not describe the plugins that build the context, which [Overview plugins](overview-plugins.md) covers, or what each page shows to a visitor, which the screen guides for [a project](../../users/projects/project.md), [a dataset](../../users/datasets/dataset.md), [a sample](../../users/samples/sample.md) and [a measurement](../../users/measurements/measurement.md) cover.
+One template, `overview/page.html`, draws the overview of every project, dataset, sample, measurement, person and organization from named blocks. Reach for this page to find the block that holds what you want to add or replace.
+
+The [overview pages guide](../guides/overview-pages.md#blocks-and-a-plugin) teaches how to fill a block, [Overview plugins](overview-plugins.md) gives the context each plugin supplies, and [ADR 0023](../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md) records the design. A block that wraps other blocks, such as `overview.main`, `overview.side` and `overview.details`, keeps its content when you add `{{ block.super }}` and replaces it when you do not.
 
 ## Templates
 
@@ -13,7 +15,7 @@ Every project, dataset, sample, measurement, person and organization opens on an
 | Person | `contributors/overview/person.html` |
 | Organization | `contributors/overview/organization.html` |
 
-A sample type or measurement type's own template is named `<app_label>/<model_name>_overview.html`. See [A page of its own](../../portal-developers/guides/sample-types.md#a-page-of-its-own).
+A sample type or measurement type's own template is named `<app_label>/<model_name>_overview.html`, and `TypedOverviewPlugin` finds it by that name. A sediment sample's is `sediments/sedimentsample_overview.html`.
 
 ## Anatomy
 
@@ -23,7 +25,7 @@ The header carries the record's badges, its name, the people behind it, a line o
 
 The side column draws, in order: the readiness checklist, how to cite the record, one fact sheet (details, identifiers, funding and how a machine reaches it), the key dates where a record shows them there, the people credited, then what is particular to the record.
 
-There is no central editing menu. Each part of the record is edited from the panel that shows it, through the `edit` links described in [Record editing pages](record-editing-pages.md#the-edit-links). A control is drawn only for someone who may use its page.
+Each part of the record is edited from the panel that shows it, through the `edit` links on [Record editing pages](record-editing-pages.md#the-edit-links), and a control is drawn only for someone who may use its page.
 
 ## Blocks of `overview/page.html`
 
@@ -53,7 +55,14 @@ The blocks are listed in page order. An indented block sits inside the block abo
 | `overview.chart_library` | The ECharts script, loaded only when `has_charts` is true. Replace it to serve ECharts yourself. |
 | `overview.map_library` | MapLibre's script and stylesheet, loaded only when `has_map` is true. Replace it to serve MapLibre yourself. |
 
-A block that wraps other blocks (`overview.main`, `overview.side`, `overview.details`) keeps its content when you add to it with `{{ block.super }}`, and replaces it when you do not. The template also extends the shell's `head` and `extra_js` blocks: `head` carries the schema.org description from `json_ld`, and `extra_js` loads `js/overview.js`, which runs the description tabs, folds long text, copies identifiers and the citation, opens the image at full size, filters a list by type and draws the maps (see [Maps and filters](components.md#maps-and-filters-in-jsoverviewjs)).
+The template also fills the shell's `head`, `page.title`, `page.content` and `extra_js` blocks, with `overview.notices` to `overview.figures` inside `page.title` and the columns inside `page.content`: `head` carries the schema.org description from `json_ld`, and `extra_js` loads `js/overview.js`, which runs the description tabs, folds long text, copies identifiers and the citation, opens the image at full size, filters a list by type and draws the maps (see [Maps and filters](components.md#maps-and-filters-in-jsoverviewjs)).
+
+The loans addon fills `overview.manage` to put **Request a loan** beside the header's **Edit**:
+
+```{literalinclude} ../example/loans/templates/loans/sample_overview.html
+:language: django
+:caption: loans/templates/loans/sample_overview.html
+```
 
 ### Context the shared blocks read
 
@@ -105,11 +114,3 @@ The person page's `overview.future` holds the publications and map cards and the
 `overview.activity` on the project and dataset pages draws [`c-overview.activity`](components.md#c-overviewactivity) from `activity`, which the overview plugin sets with `fairdm.contrib.activity.lines.recent_activity(record, request)`: `days`, the newest 8 lines the viewer may see grouped by day, and `more_url`, the record's full list at `<record address>activity/` (`project:activity`, `dataset:activity`) when there are more.
 
 The project page's datasets panel carries Add dataset beside "See all" for the team, and its timeline row in the fact sheet carries the key dates' Edit. The dataset page's timeline panel carries the key dates' Edit and its readiness panel carries Publish.
-
-## Tasks
-
-- [How to extend an overview page](../guides/overview-pages.md)
-- [A page of its own](../../portal-developers/guides/sample-types.md#a-page-of-its-own)
-- [How to add an action to an overview page](../guides/overview-pages.md)
-
-The decision behind this design is [ADR 0023](../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md).
