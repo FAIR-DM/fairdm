@@ -5,6 +5,7 @@ from allauth.account.models import EmailAddress
 from django.test import RequestFactory
 from loans.credits import ARCHIVIST
 from reference import affiliating as affiliating_examples
+from reference import affiliation as affiliation_examples
 from reference import crediting as crediting_examples
 from reference import identifying as identifying_examples
 from reference import managing as managing_examples
@@ -469,3 +470,66 @@ class TestAffiliatingExamples:
             "You own Geological Survey. Hand it on to somebody else before you "
             "remove your affiliation."
         )
+
+
+class TestAffiliationExamples:
+    def test_start_creates_the_primary_member(self):
+        ada, survey = account(name="Ada Byron"), OrganizationFactory()
+
+        affiliation = affiliation_examples.start(ada, survey)
+
+        assert (affiliation.type, affiliation.is_primary) == (Type.MEMBER, True)
+        assert affiliation_examples.fields(ada) == (1, True)
+        assert affiliation_examples.text(affiliation) == (f"Ada Byron - {survey.name}")
+
+    def test_membership_types_and_dates(self):
+        grace = account(name="Grace Hopper")
+        survey = OrganizationFactory()
+        Affiliation.objects.create(
+            person=grace,
+            organization=survey,
+            type=Type.MEMBER,
+            start_date="2015",
+            end_date="2019-05",
+        )
+
+        verified, label = affiliation_examples.membership_types()
+
+        assert label == "Owner"
+        assert list(verified) == [Affiliation.objects.get(person=grace)]
+        assert affiliation_examples.display_dates(grace) == ("2015", "May 2019")
+
+    def test_clean_refuses_a_second_affiliation_and_save_keeps_one_primary(self):
+        ada, survey, other = account(), OrganizationFactory(), OrganizationFactory()
+        first = affiliation_examples.start(ada, survey)
+        second = Affiliation(person=ada, organization=other, type=Type.MEMBER)
+        duplicate = Affiliation(person=ada, organization=survey, type=Type.MEMBER)
+
+        with pytest.raises(Exception) as refused:
+            affiliation_examples.clean(duplicate)
+        affiliation_examples.save(second)
+
+        assert "organization" in refused.value.message_dict
+        first.refresh_from_db()
+        assert not first.is_primary
+        assert affiliation_examples.primary(ada) == second
+
+    def test_the_queryset_methods(self):
+        survey = OrganizationFactory()
+        owner = Affiliation.objects.create(
+            person=account(), organization=survey, type=Type.OWNER
+        )
+        admin = Affiliation.objects.create(
+            person=account(), organization=survey, type=Type.ADMIN
+        )
+        gone = Affiliation.objects.create(
+            person=account(),
+            organization=survey,
+            type=Type.OWNER,
+            end_date="2020",
+        )
+
+        assert list(affiliation_examples.owners(survey)) == [owner]
+        assert set(affiliation_examples.managers(survey)) == {owner, admin}
+        assert list(affiliation_examples.past(survey)) == [gone]
+        assert gone not in affiliation_examples.current(survey)
