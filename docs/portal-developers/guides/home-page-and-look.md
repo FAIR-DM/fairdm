@@ -85,11 +85,10 @@ The colours are defined only in FairDM's two themes. On any other theme, a proje
 
 The portal's logo and icon are static files. To replace them, add your own to the portal's static files under the same names: `brand/logo.svg`, `brand/logo_dark.svg`, `brand/icon.svg`, `brand/icon_dark.svg` and `brand/favicon.svg`.
 
-A portal can be installed as an app, and the app's icons are separate files drawn from `brand/icon.svg`. Draw them again after replacing the icon:
+A portal can be installed as an app, and the app's icons are separate files drawn from `brand/icon.svg`. Draw them again after replacing the icon. The command needs `resvg-py`, which a portal doesn't install, so the command runs with it for this once:
 
 ```bash
-docker compose exec django pip install resvg-py
-docker compose exec django python manage.py mvp_pwa_icons
+docker compose exec django uv run --with resvg-py python manage.py mvp_pwa_icons
 ```
 
 The command writes `brand/pwa/` into the first folder of `STATICFILES_DIRS`. After changing the theme, set `MVP_CONFIG["pwa"]["theme_color"]` to the colour of its header and run the command again.
