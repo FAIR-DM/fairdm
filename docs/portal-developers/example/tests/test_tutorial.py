@@ -1,17 +1,21 @@
 """The values the tutorial quotes, checked against the example the tutorial builds.
 
 Part 4 types the records below into the administration interface and then reads
-them in the listings, on the sample's page and in the API. These tests make the
-same records through the same forms, and fail when a page quotes a value the
+them in the listings, on the sample's page and in the API. Part 5 shapes the
+forms, the table and the filters around those records, and part 6 changes the
+home page and the sign-in page. These tests make the same records through the
+same forms and read the same pages, and fail when a page quotes a value the
 portal no longer shows.
 """
 
+import ast
 import re
 from pathlib import Path
 
 import pytest
 from django.core.management import call_command
 from django.test import Client
+from mvp.config import MVP_CONFIG
 from sediments.models import GrainSizeMeasurement, SedimentSample
 
 from fairdm.contrib.contributors.models import Person
@@ -19,7 +23,8 @@ from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.utils.choices import Visibility
 
-TUTORIAL = Path(__file__).resolve().parents[2] / "tutorial"
+EXAMPLE = Path(__file__).resolve().parents[1]
+TUTORIAL = EXAMPLE.parent / "tutorial"
 
 PROJECT = "Lake Sediment Study"
 DATASET = "Core C-14 survey"
@@ -276,3 +281,243 @@ def test_the_page_quotes_every_value_these_tests_use():
         '"value": 48.25',
     ):
         assert value in step
+
+
+def edit_path(record):
+    return f"{record.get_absolute_url()}edit/"
+
+
+class TestPartFiveShapesTheRecordsPages:
+    """Part 5 registers a form, a table, a filter set and a serializer of its own."""
+
+    def test_the_sample_form_groups_its_fields_under_the_legends_the_page_names(
+        self, curator_client, tutorial_records
+    ):
+        sample, _ = tutorial_records
+        found = labels(curator_client.get(edit_path(sample)))
+
+        assert {"Core", "Where and in what state"} <= found
+        for legend in ("Core", "Where and in what state"):
+            assert f"**{legend}**" in page_text(
+                "5-shape-the-forms-tables-and-filters.md"
+            )
+
+    def test_a_core_number_typed_in_lowercase_is_saved_in_capitals(
+        self, curator_client, tutorial_records
+    ):
+        sample, _ = tutorial_records
+        submit(curator_client, edit_path(sample), core_number="c-14")
+
+        sample.refresh_from_db()
+        listing = curator_client.get("/collections/samples/sedimentsample/")
+        assert sample.core_number == "C-14"
+        assert "C-14" in visible_text(listing)
+        assert "`c-14`" in page_text("5-shape-the-forms-tables-and-filters.md")
+
+    def test_the_measurement_form_refuses_an_uncertainty_above_the_value(
+        self, curator_client, tutorial_records
+    ):
+        _, measurement = tutorial_records
+        path = edit_path(measurement)
+        data = {**defaults(curator_client, path), "uncertainty_0": "100"}
+        data.setdefault("uncertainty_1", "micrometer")
+
+        response = curator_client.post(path, data)
+
+        assert response.status_code == 200
+        message = "The uncertainty can't be larger than the value."
+        assert message.replace("'", "&#x27;") in response.content.decode() or (
+            message in response.content.decode()
+        )
+        assert message in page_text("5-shape-the-forms-tables-and-filters.md")
+
+    def test_the_table_shows_the_columns_the_page_lists(self, client, tutorial_records):
+        text = visible_text(
+            client.get("/collections/measurements/grainsizemeasurement/")
+        )
+        step = page_text("5-shape-the-forms-tables-and-filters.md")
+
+        for column in ("Name", "Sample", "Latitude", "Longitude", "Method"):
+            assert column in text
+            assert f"**{column}**" in step
+        assert "Median grain size" in text
+        assert "**Median grain size**" in step
+        assert "48.25 μm" in text
+        assert "Uncertainty" not in text
+
+    def test_the_filter_drawer_offers_the_three_filters_the_page_names(
+        self, client, tutorial_records
+    ):
+        found = labels(client.get("/collections/measurements/grainsizemeasurement/"))
+        step = page_text("5-shape-the-forms-tables-and-filters.md")
+
+        for label in ("Method", "Finer than (μm)", "Coarser than (μm)"):
+            assert label in found
+            assert f"**{label}**" in step
+
+    @pytest.mark.parametrize(
+        ("query", "shown"),
+        [
+            ("coarser_than=50", False),
+            ("finer_than=50", True),
+            ("method=Laser+Diffraction", True),
+            ("method=sieving", False),
+        ],
+    )
+    def test_each_filter_narrows_the_table_by_what_the_page_says(
+        self, client, tutorial_records, query, shown
+    ):
+        path = f"/collections/measurements/grainsizemeasurement/?{query}"
+        text = visible_text(client.get(path))
+
+        assert ("48.25 μm" in text) is shown
+        assert ("No grain size measurements match" in text) is not shown
+
+    def test_the_page_quotes_what_the_empty_table_says(self):
+        step = page_text("5-shape-the-forms-tables-and-filters.md")
+
+        assert "`No grain size measurements match`" in step
+        assert "Type `50` in **Coarser than (μm)**" in step
+
+    def test_the_api_returns_the_result_the_page_quotes(self, client, tutorial_records):
+        (measurement,) = client.get(
+            "/api/v1/measurements/grain-size-measurements/"
+        ).json()["results"]
+
+        assert measurement["result"] == "48.25 μm"
+        assert '"result": "48.25 μm"' in page_text(
+            "5-shape-the-forms-tables-and-filters.md"
+        )
+
+    def test_the_administration_form_groups_the_result_under_its_own_heading(
+        self, curator_client
+    ):
+        html = curator_client.get(
+            "/admin/sediments/grainsizemeasurement/add/"
+        ).content.decode()
+
+        assert re.search(r"fieldset-heading[^>]*>\s*Grain size\s*<", html)
+        assert "**Grain size**" in page_text("5-shape-the-forms-tables-and-filters.md")
+
+    def test_the_page_shows_the_five_files_and_the_registration_whole(self):
+        step = page_text("5-shape-the-forms-tables-and-filters.md")
+
+        for name in ("forms", "tables", "filters", "admin", "serializers", "config"):
+            block = re.search(
+                rf"literalinclude\}} \.\./example/sediments/{name}\.py\n((?::.*\n)+)",
+                step,
+            )
+            assert block, name
+            assert ":lines:" not in block.group(1)
+            assert ":pyobject:" not in block.group(1)
+
+
+def literal_settings():
+    """The values the example's settings file assigns, read without running it."""
+    tree = ast.parse((EXAMPLE / "config" / "settings.py").read_text(encoding="utf-8"))
+    values = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            target = node.targets[0]
+            if isinstance(target, ast.Name):
+                try:
+                    values[target.id] = ast.literal_eval(node.value)
+                except ValueError:
+                    continue
+            elif (
+                isinstance(target, ast.Subscript)
+                and isinstance(target.value, ast.Name)
+                and target.value.id == "MVP_CONFIG"
+            ):
+                values["theme"] = ast.literal_eval(node.value)
+    return values
+
+
+@pytest.fixture
+def portal_words(settings, db, monkeypatch):
+    """The settings and templates part 6 adds, applied to the test portal.
+
+    A generated portal lists its own app ahead of FairDM's, so its templates are found
+    first. The test settings list the example after FairDM's apps, so the folder of the
+    example's templates is put first here.
+    """
+    values = literal_settings()
+    settings.PORTAL_DESCRIPTION = values["PORTAL_DESCRIPTION"]
+    settings.HOME_PAGE_CONFIG = values["HOME_PAGE_CONFIG"]
+    settings.SITE_NAME = "Sediment Cores"
+    # The pages read the theme from the dictionary the portal's settings assign to.
+    monkeypatch.setitem(MVP_CONFIG, "theme", values["theme"])
+    engine, *others = settings.TEMPLATES
+    settings.TEMPLATES = [
+        {**engine, "DIRS": [EXAMPLE / "sediments" / "templates", *engine["DIRS"]]},
+        *others,
+    ]
+    return values
+
+
+class TestPartSixMakesTheHomePageTheCommunitys:
+    """Part 6 sets the words, the theme, a section and the sign-in pane."""
+
+    def test_the_page_includes_the_settings_it_adds_and_the_file_they_follow(self):
+        step = page_text("6-make-the-home-page-your-own.md")
+        earlier = page_text("2-describe-a-sample-type.md")
+
+        assert ":start-at: PORTAL_DESCRIPTION\n:end-before: MVP_CONFIG" in step
+        assert ":start-at: MVP_CONFIG\n:end-before: LOGGING" in step
+        # Part 2 stops where part 6 starts, so the two give one file without a gap.
+        assert ":end-before: PORTAL_DESCRIPTION" in earlier
+
+    def test_the_home_page_says_the_words_the_page_quotes(self, client, portal_words):
+        step = page_text("6-make-the-home-page-your-own.md")
+        text = visible_text(client.get("/"))
+
+        assert "Welcome to Sediment Cores" in text
+        assert portal_words["HOME_PAGE_CONFIG"]["lead"] in text
+        assert portal_words["PORTAL_DESCRIPTION"] in text
+        for quoted in (
+            "**Welcome to Sediment Cores**",
+            f"`{portal_words['HOME_PAGE_CONFIG']['lead']}`",
+            f"`{portal_words['PORTAL_DESCRIPTION']}`",
+        ):
+            assert quoted in step
+
+    def test_the_title_takes_the_name_of_the_portal(self, portal_words):
+        assert portal_words["HOME_PAGE_CONFIG"]["title"] == "Welcome to {site_name}"
+        assert "`{site_name}`" in page_text("6-make-the-home-page-your-own.md")
+
+    def test_the_home_page_draws_the_funding_section_under_the_about_section(
+        self, client, portal_words
+    ):
+        html = client.get("/").content.decode()
+        heading = "Supported by the German Research Foundation"
+
+        assert html.index("landing-about") < html.index(heading)
+        assert f"**{heading}**" in page_text("6-make-the-home-page-your-own.md")
+        assert f"`{heading}`" in page_text("6-make-the-home-page-your-own.md")
+
+    def test_the_theme_the_page_sets_is_the_one_the_pages_are_drawn_in(
+        self, client, portal_words
+    ):
+        html = client.get("/").content.decode()
+
+        assert portal_words["theme"] == {"default": "corporate", "dark": "business"}
+        assert 'configuredDefault = "corporate"' in html
+        assert 'configuredDark = "business"' in html
+
+    def test_the_sign_in_pane_names_the_portal_and_says_the_words_the_page_quotes(
+        self, client, portal_words
+    ):
+        text = visible_text(client.get("/account-center/login/"))
+        sentence = "Sediment cores from lakes and coastal seas, open to everyone."
+
+        assert sentence in text
+        assert sentence in page_text("6-make-the-home-page-your-own.md")
+
+    def test_the_settings_the_page_adds_leave_what_part_two_wrote_in_place(self):
+        text = (EXAMPLE / "config" / "settings.py").read_text(encoding="utf-8")
+        before, after = text.index("import fairdm"), text.index("PORTAL_DESCRIPTION")
+        added = text[after : text.index("LOGGING")]
+
+        assert "CONTROLLED_VOCABULARIES" in text[before:after]
+        assert "MVP_CONFIG" in added
+        assert "fairdm.setup" not in added
