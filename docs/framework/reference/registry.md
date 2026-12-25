@@ -4,8 +4,11 @@ The registry knows every sample and measurement type a portal has, and each type
 
 The registry holds every registered sample and measurement type, each with its configuration. It is read through the lookups below, and a type joins it through the decorator or the `register` method.
 
-```python
-from fairdm.registry import FairDMRegistry, register, registry
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:lines: 5
+:dedent: 4
 ```
 
 After `import fairdm`, `fairdm.register` is the same decorator and `fairdm.registry` the same registry. `registry` is the one {py:class}`~fairdm.registry.registry.FairDMRegistry` of the process and holds one configuration for each registered model. A portal registers one as [Registering a type](../../portal-developers/guides/registering-a-type.md) shows. `fairdm.registry` also exports `Authority`, `Citation`, `MeasurementConfig`, `ModelConfiguration`, `ModelMetadata` and `SampleConfig`, whose options are in [Model configuration](../../portal-developers/reference/model-configuration.md).

@@ -1,6 +1,12 @@
 """Examples for the registry reference page."""
 
 
+def import_the_registry_names():
+    from fairdm.registry import FairDMRegistry, register, registry
+
+    return FairDMRegistry, register, registry
+
+
 def register_with_the_decorator(sediment_sample):
     import fairdm
     from fairdm.registry import SampleConfig

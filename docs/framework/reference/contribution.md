@@ -11,7 +11,7 @@ A credit is created and changed through the [Crediting service](crediting.md), w
 | `content_type` | `ForeignKey` to `ContentType`, `CASCADE` | None, required | No, no | The type of object this contribution is attributed to. |
 | `object_id` | `CharField(max_length=23)` | None, required | No, no | The id of the object this contribution is attributed to. |
 | `content_object` | `GenericForeignKey` over the two fields above | | | The credited record. It declares no help text |
-| `contributor` | `ForeignKey` to `Contributor`, `PROTECT`, reverse accessor `contributions` | None, required | No, no | The person or organization that contributed to the project or dataset. |
+| `contributor` | `ForeignKey` to `Contributor`, `PROTECT`, reverse accessor `contributions` | None, required | No, no | The person or organisation that contributed to the project or dataset. |
 | `roles` | `MultiConceptField` on the contributor roles vocabulary | Empty | No, yes | The roles assigned to the contributor for this contribution. |
 | `affiliation` | `ForeignKey` to `Organization`, `SET_NULL`, no reverse accessor | `None` | Yes, yes | The organization that the contributor is affiliated with for this contribution. |
 | `level` | `PositiveSmallIntegerField`, choices `ContributionLevel` | `None` | Yes, yes | What the person may do on this record: view, edit or manage. Empty for an organization, which holds no access. |
