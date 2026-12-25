@@ -231,6 +231,8 @@ An entry of `affiliations` holds these fields.
 
 Among the current affiliations the primary one comes first and the rest follow by the organization's name. The past ones come with the most recently ended first. An affiliation that has not been verified is never returned. No response about a person has an email address, a credential, a flag about their account, a portal role, a sign-in date or a preference, and [ADR 0029](../../adr/0029-people-and-organizations-have-their-own-api-endpoints.md) records why people and organizations have endpoints of their own.
 
+{py:class}`~fairdm.api.serializers.ContributorReferenceSerializer` writes every `{"uuid", "url", "name"}` reference to a person or an organization, and {py:class}`~fairdm.api.serializers.ContributorDetailMixin` gives a single person or organization its `links`, `projects` and `datasets`.
+
 ## Organizations
 
 `/api/v1/organizations/` lists the organizations the portal holds, read-only. People are not in it. A list entry holds these fields.

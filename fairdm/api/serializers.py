@@ -608,7 +608,7 @@ class NameIdentifierSerializer(serializers.Serializer):
 
 
 class ContributorReferenceSerializer(serializers.Serializer):
-    """A person or organization named by its short identifier, its API address and its name."""
+    """A person or organization named by its short identifier, API address and name."""
 
     uuid = serializers.CharField(read_only=True)
     url = RecordURLField(read_only=True)
@@ -1003,11 +1003,11 @@ class ContributorIdentifierSerializer(serializers.Serializer):
 
 
 class ContributorDetailMixin(serializers.Serializer):
-    """Gives a contributor the links of their profile page and the lists narrowed to them.
+    """Gives a contributor their profile page's links and the lists narrowed to them.
 
-    The lists are of the projects and the datasets, each holding the public records the
-    contributor is credited on. Each address is absolute when the request is known and the
-    path alone when it is not.
+    The lists are of the projects and the datasets, each holding the public records
+    the contributor is credited on. Each address is absolute when the request is
+    known and the path alone when it is not.
     """
 
     links = serializers.SerializerMethodField()

@@ -1,8 +1,9 @@
 """Building the API endpoints of a registered sample or measurement type.
 
 - :func:`model_to_slug` gives the plural name a type is served under.
-- :func:`generate_viewset` builds the type's viewset from its registration, with the help
-  of :func:`require_base_serializer`, :func:`sortable_fields` and :func:`load_relations`.
+- :func:`generate_viewset` builds the type's viewset from its registration, with
+  the help of :func:`require_base_serializer`, :func:`sortable_fields` and
+  :func:`load_relations`.
 
 :mod:`fairdm.api.router` registers each type's viewset under its slug.
 """
@@ -29,7 +30,7 @@ from fairdm.core.models import Measurement, Sample
 
 
 def require_base_serializer(cls: type, base: type, kind: str) -> None:
-    """Require the serializer of a sample or measurement type to build on its kind's base.
+    """Require a sample or measurement type's serializer to build on its kind's base.
 
     Args:
         cls: The serializer the type's registration gives.
@@ -47,7 +48,9 @@ def require_base_serializer(cls: type, base: type, kind: str) -> None:
 
 
 def sortable_fields(model, serializer_cls) -> list[str]:
-    """List the fields a list may be sorted on: the model's own columns the serializer returns.
+    """List the fields a list may be sorted on.
+
+    They are the model's own columns that the serializer returns.
 
     Args:
         model: The model the list serves.
@@ -74,12 +77,14 @@ def load_relations(queryset, serializer_cls):
     """Load the relations a serializer returns, so a list reads no query per record.
 
     Args:
-        queryset: The records about to be serialized, with the serializer's parents loaded.
+        queryset: The records about to be serialized, with the serializer's parents
+            loaded.
         serializer_cls: The serializer the list uses.
 
     Returns:
         The queryset with each foreign key and one-to-one among the serializer's fields
-        selected and each many-to-many prefetched, apart from the parents it already loads.
+        selected and each many-to-many prefetched, apart from the parents it already
+        loads.
     """
     model = queryset.model
     declared = serializer_cls.Meta.fields
@@ -106,9 +111,9 @@ def load_relations(queryset, serializer_cls):
 def generate_viewset(config: Any, base_class: type = BaseViewSet) -> type:
     """Generate a :class:`ModelViewSet` subclass from a registry config.
 
-    The serializer is whatever ``config.get_serializer_class()`` returns: the class named in the
-    registration, or one the registry builds from the configured fields. A sample or measurement
-    serializer must build on the base serializer of its kind.
+    The serializer is whatever ``config.get_serializer_class()`` returns: the class
+    named in the registration, or one the registry builds from the configured fields.
+    A sample or measurement serializer must build on the base serializer of its kind.
 
     Args:
         config: A :class:`~fairdm.registry.ModelConfiguration` instance from the
@@ -119,8 +124,8 @@ def generate_viewset(config: Any, base_class: type = BaseViewSet) -> type:
         A ``ModelViewSet`` subclass configured for ``config.model``.
 
     Raises:
-        ImproperlyConfigured: When the serializer of a sample or measurement type does not
-            build on the base serializer of its kind.
+        ImproperlyConfigured: When the serializer of a sample or measurement type
+            does not build on the base serializer of its kind.
     """
     model = config.model
     model_name = model.__name__

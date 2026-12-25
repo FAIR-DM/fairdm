@@ -211,7 +211,7 @@ class LimitedAutocompleteMixin:
 
 
 class ScopedAutocompleteMixin:
-    """Serve each scope from a subclass of the view that has the scope as an attribute."""
+    """Serve each scope from a subclass of the view that holds the scope."""
 
     @classmethod
     def for_scope(cls, scope):

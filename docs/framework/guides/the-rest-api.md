@@ -45,7 +45,7 @@ When the router is imported, it registers the four core records and then every s
 'SedimentSampleViewSet'
 ```
 
-A serializer you name in a registration has to build on `BaseSampleSerializer` or `BaseMeasurementSerializer`. The bases choose which datasets and samples a caller may pick, credit the person who creates a record and keep the location read-only, so a serializer that skips them would let a request past rules the pages keep. FairDM refuses one when the router is imported, so the portal doesn't start:
+A serializer you name in a registration has to build on `BaseSampleSerializer` or `BaseMeasurementSerializer`. The bases choose which datasets and samples a caller may pick, credit the person who creates a record and keep the location read-only, so a serializer that skips them would let a request past rules the pages keep. FairDM refuses one when the router is imported, so the portal doesn't start. {py:func}`~fairdm.api.endpoints.require_base_serializer` makes the check:
 
 ```text
 django.core.exceptions.ImproperlyConfigured: Custom serializer_class 'SedimentSampleSerializer' for a Sample type must subclass 'fairdm.api.serializers.BaseSampleSerializer'.

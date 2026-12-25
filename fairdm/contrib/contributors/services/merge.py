@@ -269,7 +269,8 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
 def _invalidate_sessions(person: Person) -> None:
     """End every session person_discard is signed in with.
 
-    allauth records each sign-in against the account, so only that person's sessions are read.
+    allauth records each sign-in against the account, so only that person's sessions
+    are read.
     """
     from allauth.usersessions.models import UserSession
 

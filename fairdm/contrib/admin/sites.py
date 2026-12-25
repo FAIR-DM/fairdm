@@ -64,7 +64,7 @@ class CustomAdminSite(admin.AdminSite):
     login_form = PortalAdminAuthenticationForm
 
     def __init__(self, *args, **kwargs):
-        """Set the site up with the action that exports the selected records as a fixture."""
+        """Set the site up with the action that exports selected records as a fixture."""
         super().__init__(*args, **kwargs)
         self.add_action(actions.export_as_fixture, "export_as_fixture")
 
