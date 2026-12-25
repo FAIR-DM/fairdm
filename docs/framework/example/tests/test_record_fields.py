@@ -5,7 +5,7 @@ from controlled_vocabularies.models import Record
 from django.test import RequestFactory, override_settings
 from django.urls import reverse
 from loans.anywhere_forms import BorrowAnywhereForm
-from loans.filters import LoanFilter
+from loans.dataset_filters import LoansByDatasetFilter
 from loans.forms import BorrowForm
 from loans.models import Loan
 from loans.sediment_forms import BorrowCoreForm
@@ -300,7 +300,7 @@ def test_the_loan_filter_offers_public_datasets_and_narrows_the_list(person, dat
     Loan.objects.create(sample=second, borrower=person, purpose="Charcoal")
     request = request_for(person)
 
-    narrowed = LoanFilter(
+    narrowed = LoansByDatasetFilter(
         {"dataset": [datasets["public"].pk]},
         queryset=Loan.objects.all(),
         request=request,
