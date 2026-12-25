@@ -23,6 +23,8 @@ Each guide covers one part of FairDM you extend, from end to end: how it is buil
 - [Records](guides/records.md)
 - [Record fields](guides/record-fields.md)
 - [Permissions](guides/permissions.md)
+- [Contributors and credit](guides/contributors-and-credit.md)
+- [Accounts and profiles](guides/accounts-and-profiles.md)
 - [The REST API](guides/the-rest-api.md)
 - [Import and export](guides/import-and-export.md)
 - [Locations](guides/locations.md)
@@ -35,13 +37,8 @@ The how-to guides cover specialised tasks the guides leave out.
 - [Allow only some sites to call the API](how-to/allow-only-some-sites-to-call-the-api.md)
 - [Change the API rate limits](how-to/change-the-api-rate-limits.md)
 - [Change who can open the control room](how-to/change-who-can-open-the-control-room.md)
-- [Configure the agreement check](how-to/configure-the-agreement-check.md)
-- [Create a ghost person](how-to/create-a-ghost-person.md)
-- [Credit a person on a record](how-to/credit-a-person-on-a-record.md)
 - [Customise the API documentation](how-to/customise-the-api-documentation.md)
-- [Customise the profile form](how-to/customise-the-profile-form.md)
 - [Define a portal role of your own](how-to/define-a-portal-role-of-your-own.md)
-- [Extend the profile-claiming flow](how-to/extend-the-profile-claiming-flow.md)
 - [Import people from a list of ORCID iDs](how-to/import-people-from-orcid.md)
 - [Place an organization on a map](how-to/place-an-organization-on-a-map.md)
 - [Restrict API tokens to some people](how-to/restrict-api-tokens-to-some-people.md)
@@ -117,6 +114,8 @@ guides/the-registry
 guides/records
 guides/record-fields
 guides/permissions
+guides/contributors-and-credit
+guides/accounts-and-profiles
 guides/the-rest-api
 guides/import-and-export
 guides/locations
@@ -130,13 +129,8 @@ how-to/add-a-transform-for-another-format
 how-to/allow-only-some-sites-to-call-the-api
 how-to/change-the-api-rate-limits
 how-to/change-who-can-open-the-control-room
-how-to/configure-the-agreement-check
-how-to/create-a-ghost-person
-how-to/credit-a-person-on-a-record
 how-to/customise-the-api-documentation
-how-to/customise-the-profile-form
 how-to/define-a-portal-role-of-your-own
-how-to/extend-the-profile-claiming-flow
 how-to/import-people-from-orcid
 how-to/place-an-organization-on-a-map
 how-to/restrict-api-tokens-to-some-people

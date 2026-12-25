@@ -71,4 +71,4 @@ Each new person exists as an active, unclaimed profile with the name, the biogra
 
 A person already in the portal under that iD is left alone when their record was synced within the last day, and is refreshed from ORCID otherwise. A refresh rewrites the name, the first and last names and the biography, as described in [How to sync a profile from ORCID or ROR without Celery](sync-a-profile-from-orcid-or-ror-without-celery.md).
 
-The people appear in the people list in the administration interface, where the **Claimed Status** filter shows them as unclaimed. To credit them on a record, see [How to credit a person on a record](credit-a-person-on-a-record.md).
+The people appear in the people list in the administration interface, where the **Claimed Status** filter shows them as unclaimed. To credit them on a record, see [How to credit a person on a record](../guides/contributors-and-credit.md).

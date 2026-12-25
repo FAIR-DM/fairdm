@@ -61,4 +61,4 @@ The portal keeps a record of who agreed to which version, and when. A signed-in 
 ## Where to go next
 
 - [Legal documents](../../framework/reference/legal-documents.md) lists the pages and permissions.
-- [How to configure the agreement check](../../framework/how-to/configure-the-agreement-check.md) describes the settings you change to adjust it.
+- [The agreement check](../../framework/guides/accounts-and-profiles.md#legal-documents) is adjusted through the settings the developers' guide describes.

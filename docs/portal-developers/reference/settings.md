@@ -1202,7 +1202,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `dict[str, str]`
 - **Default**: `{"person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"}`
 - **What it does**: The form each kind of profile is edited with.
-- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [Customising the profile form](../../framework/how-to/customise-the-profile-form.md) replaces one.
+- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [A profile form of your own](../../framework/guides/accounts-and-profiles.md#the-profile-form) replaces one.
 
 ## Records and content
 
