@@ -4,7 +4,9 @@ The guides show the code of ``docs/portal-developers/example/sediments`` instead
 so a change to FairDM that breaks the example fails here, not on a reader's machine.
 """
 
+import ast
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -227,3 +229,88 @@ def test_the_example_start_step_is_an_executable_script():
 
     assert step.read_text(encoding="utf-8").startswith("#!/bin/sh\n")
     assert os.access(step, os.X_OK)
+
+
+TUTORIAL = REPO_ROOT / "docs" / "portal-developers" / "tutorial"
+
+
+def included_lines(page, source):
+    """The `:lines:` option of the page's `literalinclude` of one example file, as a list of lines."""
+    text = (TUTORIAL / page).read_text(encoding="utf-8")
+    block = re.search(
+        rf"\{{literalinclude\}} [./a-z0-9-]*{re.escape(source)}\n((?::.*\n)+)", text
+    )
+    options = dict(re.findall(r":(\w+): ?(.*)", block.group(1)))
+    lines = (EXAMPLE / source).read_text(encoding="utf-8").splitlines()
+    chosen = []
+    for part in options["lines"].split(","):
+        first, _, last = part.partition("-")
+        chosen += lines[int(first) - 1 : int(last or first)]
+    return chosen
+
+
+def test_part_two_includes_the_sample_type_and_none_of_the_measurement_type():
+    shown = "\n".join(included_lines("2-describe-a-sample-type.md", "sediments/models.py"))
+    tree = ast.parse(shown)
+
+    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == ["SedimentSample"]
+    for name in ("core_number", "depth", "collected_on", "texture"):
+        assert f"    {name} = " in shown
+    assert "Measurement" not in shown
+    page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
+    for name in ("core_number", "depth", "collected_on", "texture"):
+        assert f"`{name}`" in page
+
+
+def test_part_three_includes_the_registration_of_both_types_and_nothing_they_need_later():
+    shown = "\n".join(included_lines("3-add-a-measurement-type.md", "sediments/config.py"))
+    tree = ast.parse(shown)
+
+    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+        "SedimentSampleConfig",
+        "GrainSizeMeasurementConfig",
+    ]
+    assert "form_class = " not in shown
+    assert "from .models import GrainSizeMeasurement, SedimentSample" in shown
+    for later in (".admin", ".filters", ".forms", ".serializers", ".tables"):
+        assert later not in shown
+
+
+def test_part_two_registers_the_sample_type_from_a_file_that_matches_the_example():
+    step = EXAMPLE / "steps" / "2-describe-a-sample-type" / "config.py"
+    tree = ast.parse(step.read_text(encoding="utf-8"))
+    example = (EXAMPLE / "sediments" / "config.py").read_text(encoding="utf-8").splitlines()
+
+    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == ["SedimentSampleConfig"]
+    # Every line of the registration is a line of the example, so the step cannot drift from it.
+    shown = step.read_text(encoding="utf-8").splitlines()
+    registration = shown[shown.index("@register") :]
+    assert [line for line in registration if line.strip() and line not in example] == []
+
+
+def test_part_two_settings_name_the_vocabulary_file_the_page_creates():
+    text = (EXAMPLE / "config" / "settings.py").read_text(encoding="utf-8")
+    shown = text[text.index("import fairdm") : text.index("PORTAL_DESCRIPTION")]
+
+    assert "CONTROLLED_VOCABULARIES" in ast.parse(shown).body[-1].targets[0].id
+    assert '"vocabularies" / "sediment-texture.ttl"' in shown
+    page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
+    assert "vocabularies/sediment-texture.ttl" in page
+
+
+def test_part_one_names_the_starter_types_the_template_ships():
+    models = next((REPO_ROOT / "template").glob("*package_name*")) / "models.py"
+    text = models.read_text(encoding="utf-8")
+    page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
+
+    for plural in ("Rock Samples", "Density Measurements"):
+        assert f'verbose_name_plural = "{plural}"' in text
+        assert f"**{plural}**" in page
+
+
+def test_part_four_names_the_group_the_template_gives_the_portals_own_app():
+    app = next((REPO_ROOT / "template").glob("*package_name*")) / "apps.py.jinja"
+    page = (TUTORIAL / "4-add-your-records.md").read_text(encoding="utf-8")
+
+    assert 'verbose_name = "{{ portal_name }}"' in app.read_text(encoding="utf-8")
+    assert "**SEDIMENT CORES**" in page

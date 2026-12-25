@@ -1,95 +1,54 @@
-# Add a measurement type
+# 3. Add a measurement type
 
-A measurement type records the result of one kind of analysis made on a sample. You add it the same way as the sample type, in the same two files.
+A measurement type records the result of one kind of analysis made on a sample.
+
+This part adds `GrainSizeMeasurement`, the median size of the grains in a sediment sample, in the same two files as the sample type. It builds on the type you registered in [part 2](2-describe-a-sample-type.md), and it ends with the new type beside it on the home page.
 
 ## Describe the measurement
 
-1. Open `rocks/models.py` and replace everything in it with these lines. The rock sample is unchanged, and the density measurement follows it.
+Open `sediments/models.py` and replace everything in it with these lines. The sediment sample is unchanged, and the grain size measurement follows it.
 
-   ```python
-   from fairdm.core.measurement.models import Measurement
-   from fairdm.core.sample.models import Sample
-   from fairdm.db import models
+```{literalinclude} ../example/sediments/models.py
+:language: python
+:caption: sediments/models.py
+```
 
-
-   class RockSample(Sample):
-       rock_type = models.CharField(max_length=100)
-       collection_date = models.DateField()
-       weight_grams = models.FloatField(null=True, blank=True)
-
-       class Meta:
-           verbose_name = "Rock Sample"
-           verbose_name_plural = "Rock Samples"
-
-
-   class DensityMeasurement(Measurement):
-       value = models.FloatField(help_text="Density in grams per cubic centimetre.")
-       uncertainty = models.FloatField(null=True, blank=True)
-       method = models.CharField(max_length=200, blank=True)
-
-       class Meta:
-           verbose_name = "Density Measurement"
-           verbose_name_plural = "Density Measurements"
-   ```
-
-   `DensityMeasurement` builds on FairDM's `Measurement`, so every density measurement already has a name, a sample, a dataset and the other fields of the [measurement model](../reference/measurement.md). FairDM shows a measurement's result from [the fields named `value` and `uncertainty`](../guides/measurement-types.md#how-a-result-is-shown).
-
-2. Describe the new table in a migration.
-
-   ```bash
-   docker compose run --rm django python manage.py makemigrations rocks
-   ```
-
-   The command ends with `+ Create model DensityMeasurement`.
-
-3. Create the table.
-
-   ```bash
-   docker compose run --rm django python manage.py migrate
-   ```
-
-   The command ends with `Applying rocks.0002_densitymeasurement... OK`.
+`GrainSizeMeasurement` builds on FairDM's `Measurement`, so every grain size measurement already has a name, a sample, a dataset and the other fields of the [measurement model](../reference/measurement.md). FairDM shows a measurement's result from [the fields named `value` and `uncertainty`](../guides/measurement-types.md#how-a-result-is-shown). Both are quantities in micrometres, so the portal shows `48.25 μm` and never a bare number.
 
 ## Register the measurement type
 
-1. Open `rocks/config.py` and replace everything in it with these lines. The rock sample's registration is unchanged, and the density measurement's follows it.
+Open `sediments/config.py` and replace everything in it with these lines. The sediment sample's registration is unchanged, and the grain size measurement's follows it.
 
-   ```python
-   from fairdm.core.measurement.config import BaseMeasurementConfiguration
-   from fairdm.core.sample.config import BaseSampleConfiguration
-   from fairdm.registry import register
+```{literalinclude} ../example/sediments/config.py
+:language: python
+:caption: sediments/config.py
+:lines: 1-4,8,11-29,31-42
+```
 
-   from .models import DensityMeasurement, RockSample
+## Create the table
 
+1. Describe the new table in a migration.
 
-   @register
-   class RockSampleConfig(BaseSampleConfiguration):
-       model = RockSample
-       fields = [
-           *BaseSampleConfiguration.fields,
-           "rock_type",
-           "collection_date",
-           "weight_grams",
-       ]
-
-
-   @register
-   class DensityMeasurementConfig(BaseMeasurementConfiguration):
-       model = DensityMeasurement
-       fields = [
-           *BaseMeasurementConfiguration.fields,
-           "value",
-           "uncertainty",
-           "method",
-       ]
+   ```bash
+   docker compose exec django python manage.py makemigrations sediments
    ```
 
-2. Restart the portal.
+   The command ends with `sediments/migrations/0003_grainsizemeasurement.py` and `+ Create model GrainSizeMeasurement`.
+
+2. Apply the migration.
+
+   ```bash
+   docker compose exec django python manage.py migrate
+   ```
+
+   The command ends with `Applying sediments.0003_grainsizemeasurement... OK`.
+
+3. Restart the portal.
 
    ```bash
    docker compose restart django
    ```
 
-3. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
+4. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
 
-Under **Samples and measurements**, the home page lists **Rock Samples** under **Samples** and **Density Measurements** under **Measurements**.
+Under **Samples and measurements**, the home page lists **Sediment samples** under **Samples** and **Grain size measurements** under **Measurements**.

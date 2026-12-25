@@ -1,94 +1,77 @@
-# Describe a sample type
+# 2. Describe a sample type
 
-A sample type is a short Python class that lists what your community records about one kind of physical sample. Once you register it, your portal lists it on the home page and builds its pages, forms and API around it.
+A sample type is a short Python class that lists what your community records about one kind of physical sample.
 
-## Create the app
-
-1. Create an app named `rocks`, a folder that holds the Python files for your own types.
-
-   ```bash
-   docker compose run --rm django django-admin startapp rocks
-   ```
-
-   A `rocks` folder appears, holding `models.py` and a few other files.
-
-2. Open `config/settings.py` and replace everything in it with these lines, which add `rocks` to the portal.
-
-   ```python
-   """Settings for yourportal."""
-
-   import fairdm
-
-   fairdm.setup(apps=["rocks"])
-   ```
+This part replaces the template's `RockSample` with `SedimentSample`, a slice cut from a sediment core, and gives it a controlled list of textures. It builds on the portal you started in [part 1](1-create-your-portal.md), and it ends with the new type on the portal's home page.
 
 ## Describe the sample
 
-1. Open `rocks/models.py` and replace everything in it with these lines.
+Open `sediments/models.py` and replace everything in it with these lines:
 
-   ```python
-   from fairdm.core.sample.models import Sample
-   from fairdm.db import models
+```{literalinclude} ../example/sediments/models.py
+:language: python
+:caption: sediments/models.py
+:lines: 1-3,5-40
+```
 
+`SedimentSample` builds on FairDM's `Sample`, so every sediment sample already has a name, a dataset, a location and the other fields of the [sample model](../reference/sample.md). The four fields under it hold what your community records. `core_number` names the core the sample was cut from, `depth` is a quantity in metres, `collected_on` takes a year, a month or a full date, and `texture` takes one term from a vocabulary. Each one is a [model field](../reference/model-fields.md).
 
-   class RockSample(Sample):
-       rock_type = models.CharField(max_length=100)
-       collection_date = models.DateField()
-       weight_grams = models.FloatField(null=True, blank=True)
+## Add the texture vocabulary
 
-       class Meta:
-           verbose_name = "Rock Sample"
-           verbose_name_plural = "Rock Samples"
-   ```
+A vocabulary is a published list of terms, so that two samples described as silt mean the same thing. Create a folder named `vocabularies`, and a file in it named `sediment-texture.ttl`, with this content:
 
-   `RockSample` builds on FairDM's `Sample`, so every rock sample already has a name, a dataset, a location and the other fields of the [sample model](../reference/sample.md). The three lines under it add the fields your community records, each one a [model field](../reference/model-fields.md).
+```{literalinclude} ../example/vocabularies/sediment-texture.ttl
+:language: turtle
+:caption: vocabularies/sediment-texture.ttl
+```
 
-2. Describe the new table in a migration, a file the portal uses to change its database.
+Tell the portal where the file is. Open `config/settings.py` and replace everything in it with these lines:
+
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: import fairdm
+:end-before: PORTAL_DESCRIPTION
+```
+
+The portal reads the file when you load vocabularies, and the [fields guide](../guides/fields.md#terms-from-a-vocabulary) shows how to use a vocabulary that is published online.
+
+## Register the type
+
+Replace everything in `sediments/config.py` with these lines:
+
+```{literalinclude} ../example/steps/2-describe-a-sample-type/config.py
+:language: python
+:caption: sediments/config.py
+```
+
+FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. `search_fields` and `table_fields` choose what a search matches and which columns a listing shows. Every option is described in [Model configuration](../reference/model-configuration.md).
+
+## Create the table
+
+1. Describe the change to the database in a migration, a file the portal uses to change its tables.
 
    ```bash
-   docker compose run --rm django python manage.py makemigrations rocks
+   docker compose exec django python manage.py makemigrations sediments
    ```
 
-   The command ends with `+ Create model RockSample`.
+   The command ends with the migration's name, `0002_remove_rocksample_sample_ptr_sedimentsample_and_more.py`, and the lines `+ Create model SedimentSample`, `- Delete model DensityMeasurement` and `- Delete model RockSample`. The starter types leave the database as the sediment sample enters it.
 
-3. Create the table.
+2. Apply the migration, and load the new vocabulary.
 
    ```bash
-   docker compose run --rm django python manage.py migrate
+   docker compose exec django python manage.py migrate
+   docker compose exec django python manage.py sync_vocabularies
    ```
 
-   The command ends with `Applying rocks.0001_initial... OK`.
+   The first command ends with `Applying sediments.0002_remove_rocksample_sample_ptr_sedimentsample_and_more... OK`. The second prints `sediment-texture` first, and under it `5 records created.`
 
-## Register the sample type
-
-1. Create a file named `rocks/config.py`, with this content.
-
-   ```python
-   from fairdm.core.sample.config import BaseSampleConfiguration
-   from fairdm.registry import register
-
-   from .models import RockSample
-
-
-   @register
-   class RockSampleConfig(BaseSampleConfiguration):
-       model = RockSample
-       fields = [
-           *BaseSampleConfiguration.fields,
-           "rock_type",
-           "collection_date",
-           "weight_grams",
-       ]
-   ```
-
-   FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. Every option is described in [Model configuration](../reference/model-configuration.md).
-
-2. Restart the portal, so that it reads the new file.
+3. Restart the portal, so that it reads the new files.
 
    ```bash
    docker compose restart django
    ```
 
-3. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
+4. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
 
-The home page now has a section headed **Samples and measurements**. Under **Samples** it lists **Rock Samples**, with a dash beside it because the portal holds no rock samples yet.
+Under **Samples**, the home page now lists **Sediment samples**, described as `A slice of a sediment core, cut at a recorded depth.` The starter types are gone.
