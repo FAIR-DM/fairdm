@@ -12,6 +12,11 @@ This part adds a project, a dataset, a sediment sample and a grain size measurem
 
 The page is headed **Portal Administration**. It has a group headed **SEDIMENT CORES** that lists **Grain size measurements** and **Sediment samples**, the two types you registered.
 
+```{image} images/4-admin-sediment-cores.png
+:alt: The administration page's group headed SEDIMENT CORES, with the links Grain size measurements and Sediment samples.
+:width: 50%
+```
+
 ## Add a project and dataset
 
 1. In the **PROJECT** group, select **Add** beside **Projects**.
@@ -45,18 +50,46 @@ The list of measurements opens. It shows **Median grain size**.
 
 Open <http://localhost:8000/collections/samples/sedimentsample/>. The page has a table with one row, **C-14 at 120 cm**. Its **Core number**, **Depth** and **Texture** columns show `C-14`, `1.20 m` and `Silt`.
 
+```{image} images/4-sample-listing.png
+:alt: The table of sediment samples, with one row, C-14 at 120 cm, showing the core number C-14, the depth 1.20 m and the texture Silt.
+:width: 100%
+```
+
 Open <http://localhost:8000/collections/measurements/grainsizemeasurement/>. The page has a table with one row, **Median grain size**. It names the sample **C-14 at 120 cm**, with the method `laser diffraction` and the value `48.25 μm`.
+
+```{image} images/4-measurement-listing.png
+:alt: The table of grain size measurements, with one row, Median grain size, on the sample C-14 at 120 cm, with the method laser diffraction and the value 48.25 μm.
+:width: 100%
+```
 
 ## Open the sample's page
 
 1. In the listing of samples, select **C-14 at 120 cm**. The sample's own page opens.
+
+   ```{image} images/4-sample-page.png
+   :alt: The page of the sample C-14 at 120 cm, with the badge Sediment sample, the dataset Core C-14 survey and the count of one measurement.
+   :width: 100%
+   ```
+
 2. Select **Measurements**.
 
 The tab shows the one grain size measurement, **Median grain size**, with the value `48.25 μm`.
 
+```{image} images/4-sample-measurements.png
+:alt: The Measurements tab of the sample, with one row, Median grain size, in the dataset Core C-14 survey, with the method laser diffraction and the value 48.25 μm.
+:width: 100%
+```
+
 ## Read the API
 
-Open <http://localhost:8000/api/v1/samples/sediment-samples/>. The page shows the API's answer, with `"count": 1` near the top. The one result holds these fields, among the ones every sample has:
+Open <http://localhost:8000/api/v1/samples/sediment-samples/>. The page shows the API's answer, with `"count": 1` near the top.
+
+```{image} images/4-api-sediment-samples.png
+:alt: The API's list of sediment samples, with the count 1 and the first result's address, name, status, dataset, depth and other fields.
+:width: 100%
+```
+
+The one result holds these fields, among the ones every sample has:
 
 ```json
 "core_number": "C-14",
@@ -85,6 +118,6 @@ The API serves projects, datasets and people too, at [the addresses in its refer
 
 You have a portal with a sediment sample type and a grain size measurement type, holding one record of each. The two classes in `sediments/config.py` gave each type [a listing, a form, a filter set, an administration page and an API address](../guides/registering-a-type.md#what-it-produces).
 
-To describe your own community's samples, [add a sample type](../guides/sample-types.md) and [add a measurement type](../guides/measurement-types.md) with the fields your research needs. You can then [customise a sample form](../guides/forms-tables-filters-and-the-admin.md#a-form), [add a filter to a sample type](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [search a registered type by more than its name](../guides/registering-a-type.md#searching-more-fields).
+[Part 5](5-shape-the-forms-tables-and-filters.md) replaces the generated form, table and filters with ones of your own. To describe your own community's samples instead of sediments, [add a sample type](../guides/sample-types.md) and [add a measurement type](../guides/measurement-types.md) with the fields your research needs.
 
-The portal you built runs on the development image. To work on it day to day, [develop a portal on the development image](../guides/developing-and-testing.md#running-the-portal), and before you share it, [test it with FairDM factories](../guides/developing-and-testing.md#tests). When it is ready, [put it on GitHub](../guides/deployment.md#putting-it-on-github) and [deploy it in a container](../guides/deployment.md#putting-it-on-a-server).
+The portal you built runs on the development image. To work on it day to day, [develop a portal on the development image](../guides/developing-and-testing.md#running-the-portal), and before you share it, [test it with FairDM factories](../guides/developing-and-testing.md#tests).

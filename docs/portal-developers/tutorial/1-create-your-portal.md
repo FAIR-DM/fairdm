@@ -62,3 +62,8 @@ This part generates the sediment cores portal from the portal template that Fair
 4. Open <http://localhost:8000>, and reload the page after a minute if it does not open at first.
 
 The home page is headed **Welcome to Sediment Cores**. Under **Samples and measurements** it lists **Rock Samples** under **Samples** and **Density Measurements** under **Measurements**, the template's starter types. [Part 2](2-describe-a-sample-type.md) replaces them with the sediment types.
+
+```{image} images/1-home-starter-types.png
+:alt: The Samples and measurements section of the home page, listing Rock Samples under Samples and Density Measurements under Measurements.
+:width: 100%
+```

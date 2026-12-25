@@ -75,3 +75,8 @@ FairDM reads `config.py` in every app when the portal starts, and `fields` names
 4. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
 
 Under **Samples**, the home page now lists **Sediment samples**, described as `A slice of a sediment core, cut at a recorded depth.` The starter types are gone.
+
+```{image} images/2-home-sediment-sample.png
+:alt: The Samples and measurements section of the home page, listing Sediment samples under Samples, described as A slice of a sediment core, cut at a recorded depth.
+:width: 100%
+```
