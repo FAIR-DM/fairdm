@@ -238,7 +238,7 @@ Simple tag, {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.plugin_ur
 - **Raises**: `NoReverseMatch` when the record's type has no page of that name.
 
 ```django
-{% plugin_url "contributors" %}
+{% plugin_url "loans" %}
 ```
 
 ### `holds_level`

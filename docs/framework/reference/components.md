@@ -973,6 +973,7 @@ A date shown at the precision the record holds: the year, the month and year, or
 
 | Attribute | Type | Default | Accepts |
 |---|---|---|---|
+| `date` | date or datetime |  | The date to show. |
 | `precision` | number | `0` | How much of the date to show: 0 for the year, 1 for the month and year, 2 for the full date. |
 
 ```django
@@ -1053,6 +1054,10 @@ The row of tabs above a listing of one sample or measurement type, with the reco
 ### `c-missing`
 
 What a card says when it has nothing to show, set in an alert so it can't be mistaken for text somebody wrote. The default slot is the text and anything after it, such as a fixing button.
+
+| Attribute | Type | Default | Accepts |
+|---|---|---|---|
+| `class` | string |  | Extra classes on the outer element. |
 
 ```django
 <c-missing>No loans yet.</c-missing>
@@ -1778,6 +1783,10 @@ What ROR finds under a name: one pick each, or why nothing was found.
 ### `c-contributor.tab.sheet`
 
 The sheet every step opens in: the step's body and the foot buttons below it. `tall` opens it at the full height of the screen.
+
+| Attribute | Type | Default | Accepts |
+|---|---|---|---|
+| `tall` | boolean |  | Open the sheet at the full height of the screen. |
 
 ```django
 <c-contributor.tab.sheet tall />
