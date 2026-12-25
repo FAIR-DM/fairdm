@@ -3,6 +3,7 @@
 import os
 import tempfile
 
+import adminactions.actions as actions
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.forms import AdminAuthenticationForm
@@ -61,6 +62,11 @@ class CustomAdminSite(admin.AdminSite):
     site_title = _("Portal Administration")
     index_title = _("Portal Administration")
     login_form = PortalAdminAuthenticationForm
+
+    def __init__(self, *args, **kwargs):
+        """Set the site up with the action that exports the selected records as a fixture."""
+        super().__init__(*args, **kwargs)
+        self.add_action(actions.export_as_fixture, "export_as_fixture")
 
     def has_permission(self, request):
         """Accept a holder of a rights-carrying role, not only an ``is_staff`` account."""
