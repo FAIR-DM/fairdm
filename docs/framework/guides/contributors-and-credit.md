@@ -63,16 +63,11 @@ Every refusal is a `ValidationError` with a code, and nothing is saved when one 
 
 A page attaches the error to a field, and a test asserts on the code:
 
-```python
-from django.core.exceptions import ValidationError
-
-from fairdm.contrib.contributors.services.crediting import Crediting
-
-crediting = Crediting(sample)
-try:
-    crediting.remove(contribution)
-except ValidationError as refused:
-    codes = [error.code for error in refused.error_list]
+```{literalinclude} ../example/loans/uncrediting.py
+:language: python
+:caption: loans/uncrediting.py
+:start-at: def refusal_codes
+:end-before: def affiliate
 ```
 
 When the contribution is the only manager's, `codes` is `["last_manager"]` and the message reads "Ada Byron is the only person who can manage this sample. Give someone else “Can manage” first." When several refusals apply to one `update`, the error holds them all in `error_list`.
@@ -95,12 +90,10 @@ A person's affiliations say where they work, and a credit can name the organizat
 
 `Affiliating(person)` is the one place a person's affiliations change. `affiliate` adds an organization as a member when the person has a verified email address at its domains or nobody manages it, and as pending otherwise, for its managers to decide. It makes the person's first affiliation primary. `end`, `remove` and `make_primary` change one affiliation, and `create_organization` makes an organization the portal doesn't hold together with its owner's affiliation. Each refusal is an `AffiliationRefused` whose message the person can read as it is. An owner is never ended or removed.
 
-```python
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-
-affiliation = Affiliating(person).affiliate(
-    organization, department="", start="2024", end="", primary=False
-)
+```{literalinclude} ../example/loans/uncrediting.py
+:language: python
+:caption: loans/uncrediting.py
+:start-at: def affiliate
 ```
 
 ## Managing organizations

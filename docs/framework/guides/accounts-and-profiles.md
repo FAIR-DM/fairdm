@@ -63,15 +63,11 @@ A profile is claimed by three routes, and each has a service:
 
 `join_profile` keeps the account and deletes the profile, so everything the profile held has to move. `merge_persons` does the moving: credits, identifiers, affiliations, email addresses and sign-ins. Where both people are credited on one record the kept credit takes the higher level and the roles of both. A refusal is a `ClaimingError`, whose message is safe to show:
 
-```python
-from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import ClaimMethod
-from fairdm.contrib.contributors.services.claiming import join_profile
-
-try:
-    join_profile(account, profile, ClaimMethod.EMAIL)
-except ClaimingError as refused:
-    message = str(refused)
+```{literalinclude} ../example/loans/claiming.py
+:language: python
+:caption: loans/claiming.py
+:start-at: def join(
+:end-before: def approve_the_waiting_claim
 ```
 
 When `profile` is already claimed, `message` is "This profile has already been claimed." and the refusal is logged.
@@ -99,15 +95,10 @@ A match by name, a request to manage an organization nobody manages, and an answ
 
 `Reviewing(by)` carries the decisions, and the page is a thin layer over it. Each decision locks the row, reads its status again inside the lock and refuses a second decision, so two managers deciding at once get one answer:
 
-```python
-from fairdm.contrib.onboarding.models import ProfileClaim
-from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
-
-[claim] = ProfileClaim.objects.waiting()
-try:
-    Reviewing(manager).approve_claim(claim)
-except ReviewRefused as refused:
-    message = str(refused)
+```{literalinclude} ../example/loans/claiming.py
+:language: python
+:caption: loans/claiming.py
+:start-at: def approve_the_waiting_claim
 ```
 
 Approving joins the claimed profile to the claimant's account with `join_profile` and emails the claimant afterwards. A decision that is made twice refuses with "That claim is already decided.", and a manager can't decide their own claim. The admin lists claims and invitations but offers no action, so the page is the one place they are decided.
@@ -121,8 +112,9 @@ A person, an organization's owner and a community manager edit a profile on one 
 :caption: loans/profile.py
 ```
 
-```python
-FAIRDM_PROFILE_FORMS = {"person": "loans.profile.PersonProfileForm"}
+```{literalinclude} ../example/loans/profile_settings.py
+:language: python
+:caption: loans/profile_settings.py
 ```
 
 A field left out of `Meta.fields` is removed from the form. A `sections` tuple groups fields under headings, and a field no section names is drawn after the last one. The page supplies the `<form>` tag and the buttons, so the form carries neither. Who may open the page is the contributor's own `is_editable_by`: the person themselves, or a community manager while nobody can sign in to the profile. The shipped forms and `LinesField` are in the [profile forms reference](../reference/profile-forms.md).
@@ -131,11 +123,9 @@ A field left out of `Meta.fields` is removed from the form. A `sections` tuple g
 
 FairDM installs django-mvp-compliance, whose `AgreementMiddleware` holds a signed-in person at `/legal/agree/` until they have accepted every enforced document that is published. A visitor is never held, and FairDM ships no documents, so the check asks nobody until a portal publishes one. The pages that stay reachable are the agree page, the legal pages, sign-out and static files, plus any address beneath an entry of `MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS`. FairDM sets it to `["/hijack/"]`, so an addon with a public page of its own extends the list in its setup module instead of replacing it:
 
-```python
-MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [
-    *MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS,
-    "/loan-policy/",
-]
+```{literalinclude} ../example/loans/exempt_urls.py
+:language: python
+:caption: loans/exempt_urls.py
 ```
 
 `MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS` lists usernames to let through, and an account that holds the [`mvp_compliance.skip_agreement` permission](../reference/legal-documents.md#permissions) is let through too. A list setting given as a string is reported by `manage.py check` as `mvp_compliance.E003`, and an interval that isn't a number as `mvp_compliance.E004`.
