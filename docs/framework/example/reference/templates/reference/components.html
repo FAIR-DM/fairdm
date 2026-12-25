@@ -1,0 +1,299 @@
+{# example: c-app.dock #}
+<c-app.dock />
+{# example: c-app.dock-item #}
+<c-app.dock-item section="datasets" icon="dataset" current-icon="dataset-filled" label="Datasets" href="/datasets/" />
+{# example: c-app.sidebar.footer #}
+<c-app.sidebar.footer />
+{# example: c-nav.link #}
+<c-nav.link href="{% url 'dataset-list' %}" icon="dataset" text="Datasets" />
+{# example: c-overview.coverage #}
+<c-overview.coverage :map="map" more_url="{{ urls.samples }}" />
+{# example: c-overview.descriptions #}
+<c-overview.descriptions :descriptions="descriptions" group="descriptions" edit_url="{{ edit.descriptions }}" />
+{# example: c-overview.edit #}
+<c-overview.edit href="{{ edit.identifiers }}" label="Edit identifiers" />
+{# example: c-overview.figure #}
+<c-overview.figure value="12" label="Samples" href="{{ urls.samples }}" record="sample" />
+{# example: c-overview.formats #}
+<c-overview.formats :formats="formats" name="{{ object.name }}" />
+{# example: c-overview.formats-dialog #}
+<c-overview.formats-dialog :formats="formats" name="{{ object.name }}" />
+{# example: c-overview.history #}
+<c-overview.history :steps="steps" edit_url="{{ edit.history }}" />
+{# example: c-overview.location #}
+<c-overview.location :location="object.location" :elevation="object.elevation" edit_url="{{ edit.location }}" />
+{# example: c-overview.mix #}
+<c-overview.mix :mix="mix" />
+{# example: c-overview.panel #}
+<c-overview.panel title="Loans" count="3" more_url="/loans/" edit_url="{{ add_url }}" edit_text="Request a loan" edit_icon="add">
+  …
+</c-overview.panel>
+{# example: c-overview.people #}
+<c-overview.people :people="people" all_url="{{ urls.contributors }}" manage_url="{{ urls.manage_contributors }}" />
+{# example: c-overview.prop #}
+<c-overview.prop label="Depth" value="{{ object.depth }}" />
+{# example: c-overview.props #}
+<c-overview.props title="Core details">
+  <c-overview.prop label="Core length" value="{{ object.core_length }}" />
+</c-overview.props>
+{# example: c-overview.readiness #}
+<c-overview.readiness :readiness="readiness" />
+{# example: c-overview.result #}
+<c-overview.result label="Mean grain size" value="63.4" unit="µm">n = 4 replicates</c-overview.result>
+{# example: c-overview.row #}
+<c-overview.row kind="sample" icon="sample" href="{{ sample.get_absolute_url }}" title="{{ sample.name }}">
+  <c-slot name="meta">Core 3, 120 cm</c-slot>
+</c-overview.row>
+{# example: c-overview.sheet #}
+<c-overview.sheet :rows="rows" :edit="edit" kind="sample" :identifiers="identifiers" portal_id="{{ object.uuid }}" :can_manage="can_manage">
+  <c-overview.prop label="Core diameter" value="{{ object.diameter }}" />
+</c-overview.sheet>
+{# example: c-overview.status #}
+<c-overview.status variant="success">Public</c-overview.status>
+{# example: js/overview.js #}
+<div data-map data-lon="9.17" data-lat="47.66"></div>
+{# example: c-card.identifiers #}
+<c-card.identifiers :identifiers="identifiers" portal_id="{{ object.uuid }}" local_id="{{ object.local_id }}" />
+{# example: c-card.location #}
+<c-card.location :location="sample.location" :elevation="sample.elevation" empty="No location recorded." />
+{# example: c-card.people #}
+<c-card.people :people="people" all_url="{{ urls.contributors }}" />
+{# example: c-card.placeholder #}
+<c-card.placeholder title="Versions" icon="activity" message="Every published version of the dataset will be listed here." />
+{# example: c-card.readiness #}
+<c-card.readiness title="Ready to publish?" summary="2 of 5 done" :readiness="readiness" />
+{# example: c-dashboard.organizations #}
+<c-dashboard.organizations :organizations="organizations" />
+{# example: c-dashboard.setting-up #}
+<c-dashboard.setting-up :setting_up="setting_up" />
+<c-dashboard.setting-up :setting_up="setting_up" :narrow="True" />
+{# example: c-dashboard.start #}
+<c-dashboard.start :start="start" />
+{# example: c-dashboard.tile-title #}
+<c-dashboard.tile-title icon="dataset" href="{{ start.create_dataset }}">New dataset</c-dashboard.tile-title>
+{# example: c-dashboard.tools #}
+<c-dashboard.tools :tools="tools" />
+{# example: c-dashboard.work #}
+<c-dashboard.work :work="work" :start="start" />
+{# example: c-import.alert #}
+<c-import.alert kind="error">The file has no header row.</c-import.alert>
+{# example: c-import.choice #}
+<c-import.choice :field="form.update_existing" />
+{# example: c-import.downloads #}
+<c-import.downloads :links="links" />
+{# example: c-import.export-menu #}
+<c-import.export-menu :menu="export_menu" />
+{# example: c-import.guide #}
+<c-import.guide :schema="schema" />
+{# example: c-import.import-menu #}
+<c-import.import-menu :chooser="import_chooser" label="Import" />
+{# example: c-import.job-list #}
+<c-import.job-list :jobs="jobs" :show_type="True" />
+{# example: c-import.outcome-badge #}
+<c-import.outcome-badge outcome="update" :done="True" />
+{# example: c-import.panel #}
+<c-import.panel title="Problems" tone="error" :count="2">…</c-import.panel>
+{# example: c-import.progress #}
+<c-import.progress :percent="40" :done="20" :total="50" url="{{ progress_url }}" :importing="True" />
+{# example: c-import.steps #}
+<c-import.steps :steps="steps" :current="1" />
+{# example: c-import.tag #}
+<c-import.tag kind="required">Required</c-import.tag>
+{# example: c-landing.about #}
+<c-landing.about name="{{ portal.name }}" description="{{ portal.description }}" keywords="{{ portal.keywords }}" />
+{# example: c-landing.api #}
+<c-landing.api api_url="{{ api_url }}" />
+{# example: c-landing.community #}
+<c-landing.community :people="people" :people_count="people_count" :organizations="organizations" />
+{# example: c-landing.datasets #}
+<c-landing.datasets :datasets="datasets" />
+{# example: c-landing.footer #}
+<c-landing.footer name="{{ portal.name }}" :allow_registration="True" />
+{# example: c-landing.hero #}
+<c-landing.hero title="Sediment Cores" lead="Cores from Lake Constance" :allow_registration="True" />
+{# example: c-landing.join #}
+<c-landing.join name="{{ portal.name }}" :allow_registration="True" />
+{# example: c-landing.projects #}
+<c-landing.projects :projects="projects" />
+{# example: c-landing.stats #}
+<c-landing.stats :counts="counts" />
+{# example: c-landing.type-list #}
+<c-landing.type-list title="Samples" icon="sample" :types="types" :more="2" />
+{# example: c-landing.types #}
+<c-landing.types :sample_types="sample_types" :measurement_types="measurement_types" />
+{# example: c-entrance.aside #}
+<c-entrance.aside name="Sediment Cores" description="Cores from Lake Constance" authority="Institute of Limnology" authority_url="https://example.org" />
+{# example: c-actions.pending #}
+<c-actions.pending label="Publish" icon="upload" reason="Publishing is not available yet." />
+{# example: c-components.object-card #}
+<c-components.object-card />
+{# example: c-date #}
+<c-date :date="sample.collected" :precision="1" />
+{# example: c-icons.orcid #}
+<c-icons.orcid />
+{# example: c-link #}
+<c-link href="{{ sample.get_absolute_url }}" subtle>{{ sample.name }}</c-link>
+{# example: c-list #}
+<c-list title="Loans" label="Loans of this sample">
+  <c-list.row>…</c-list.row>
+</c-list>
+{# example: c-list.row #}
+<c-list.row>
+  <c-contributor.avatar :contributor="person" />
+  <div class="list-col-grow">{{ person.name }}</div>
+</c-list.row>
+{# example: c-list.type-tabs #}
+<c-list.type-tabs kind="sample" :entries="entries" />
+{# example: c-missing #}
+<c-missing>No loans yet.</c-missing>
+{# example: c-more-link #}
+<c-more-link href="{{ urls.samples }}" text="View all" />
+{# example: c-progress #}
+<c-progress value="3" max="4" label="Step 3 of 4" variant="primary" />
+{# example: c-stats #}
+<c-stats cols="2" lg="4">
+  <c-stats.item title="Samples" value="48" record="sample" />
+</c-stats>
+{# example: c-stats.item #}
+<c-stats.item title="Samples" value="48" desc="Public" href="{{ urls.samples }}" record="sample" icon="sample" />
+{# example: c-dataset.card #}
+<c-dataset.card :object="dataset" />
+{# example: c-project.card #}
+<c-project.card :object="project" />
+{# example: c-project.create-button #}
+<c-project.create-button />
+{# example: c-sample.card #}
+<c-sample.card :object="sample" />
+{# example: c-mvp-community.activity.entry #}
+<c-mvp-community.activity.entry :action="day" />
+{# example: c-overview.activity #}
+<c-overview.activity :days="days" more_url="{{ urls.activity }}" />
+{# example: c-card.affiliations #}
+<c-card.affiliations :affiliations="affiliations" />
+{# example: c-card.affiliations.row #}
+<c-card.affiliations.row :affiliation="affiliation" />
+{# example: c-card.hierarchy #}
+<c-card.hierarchy :organization="organization" :hierarchy="hierarchy" />
+{# example: c-card.hierarchy.node #}
+<c-card.hierarchy.node :node="organization" :current="True" />
+{# example: c-card.links #}
+<c-card.links :links="links" />
+{# example: c-card.records #}
+<c-card.records title="Datasets" kind="dataset" :records="datasets" all_url="{{ urls.datasets }}" />
+{# example: c-card.roles #}
+<c-card.roles :roles="roles" />
+{# example: c-contributor-card #}
+<c-contributor-card />
+{# example: c-contributor.affiliation #}
+<c-contributor.affiliation :organization="credit.affiliation" />
+{# example: c-contributor.avatar #}
+<c-contributor.avatar :contributor="person" size="lg" link />
+{# example: c-contributor.byline #}
+<c-contributor.byline :contributors="dataset.contributors.all" :max="4" more_url="{{ urls.contributors }}" />
+{# example: c-contributor.card #}
+<c-contributor.card :contributor="contributor" />
+{# example: c-contributor.card.organization #}
+<c-contributor.card.organization :contributor="organization" />
+{# example: c-contributor.card.person #}
+<c-contributor.card.person :contributor="person" />
+{# example: c-contributor.card.person-alt #}
+<c-contributor.card.person-alt />
+{# example: c-contributor.icon #}
+<c-contributor.icon />
+{# example: c-contributor.item #}
+<c-contributor.item :contributor="credit" size="md" />
+{# example: c-contributor.name #}
+<c-contributor.name :contributor="person" format="family_initial" />
+{# example: c-contributor.names #}
+<c-contributor.names :contributors="credits" :max="3" more_url="{{ urls.contributors }}" />
+{# example: c-contributor.person.affiliation #}
+<c-contributor.person.affiliation :show_location="True" />
+{# example: c-contributor.person.affiliations #}
+<c-contributor.person.affiliations :show_location="True" />
+{# example: c-contributor.person.identifier #}
+<c-contributor.person.identifier />
+{# example: c-contributor.row #}
+<c-contributor.row :contributor="credit">
+  <c-slot name="actions"><a class="btn btn-sm" href="{{ edit_url }}">Edit</a></c-slot>
+</c-contributor.row>
+{# example: c-contributor.stack #}
+<c-contributor.stack :contributors="credits" :max="5" more_url="{{ urls.contributors }}" />
+{# example: c-contributor.summary #}
+<c-contributor.summary :contributors="dataset.contributors.all" :faces="4" :names="2" :link="False" />
+{# example: c-org.avatar #}
+<c-org.avatar :organization="organization" />
+{# example: c-organization-card #}
+<c-organization-card />
+{# example: c-person-card #}
+<c-person-card class="shadow-sm" :text_light="True">
+  <c-slot name="footer">…</c-slot>
+</c-person-card>
+{# example: c-contributor.tab.access-row #}
+<c-contributor.tab.access-row />
+{# example: c-contributor.tab.affiliation-results #}
+<c-contributor.tab.affiliation-results />
+{# example: c-contributor.tab.foot #}
+<c-contributor.tab.foot />
+{# example: c-contributor.tab.levels-field #}
+<c-contributor.tab.levels-field />
+{# example: c-contributor.tab.new-row #}
+<c-contributor.tab.new-row />
+{# example: c-contributor.tab.orcid-match-list #}
+<c-contributor.tab.orcid-match-list />
+{# example: c-contributor.tab.organization-form #}
+<c-contributor.tab.organization-form />
+{# example: c-contributor.tab.organization-results #}
+<c-contributor.tab.organization-results />
+{# example: c-contributor.tab.organization-row #}
+<c-contributor.tab.organization-row />
+{# example: c-contributor.tab.organization-search #}
+<c-contributor.tab.organization-search />
+{# example: c-contributor.tab.person-form #}
+<c-contributor.tab.person-form />
+{# example: c-contributor.tab.person-results #}
+<c-contributor.tab.person-results />
+{# example: c-contributor.tab.person-roles #}
+<c-contributor.tab.person-roles />
+{# example: c-contributor.tab.person-row #}
+<c-contributor.tab.person-row />
+{# example: c-contributor.tab.person-search #}
+<c-contributor.tab.person-search />
+{# example: c-contributor.tab.pick #}
+<c-contributor.tab.pick url="{{ pick_url }}" name="Ana Silva" sub="Institute of Limnology" badge="New">
+  <c-slot name="avatar"><c-contributor.avatar :contributor="person" /></c-slot>
+</c-contributor.tab.pick>
+{# example: c-contributor.tab.region #}
+<c-contributor.tab.region />
+{# example: c-contributor.tab.roles-field #}
+<c-contributor.tab.roles-field />
+{# example: c-contributor.tab.ror-match-list #}
+<c-contributor.tab.ror-match-list />
+{# example: c-contributor.tab.sheet #}
+<c-contributor.tab.sheet tall />
+{# example: c-onboarding.affiliation-details #}
+{% include "cotton/onboarding/affiliation_details.html" %}
+{# example: c-onboarding.affiliation-search #}
+<c-onboarding.affiliation-search label="Organization" hint="Search the portal and the ROR registry." :organizations="True" />
+{# example: c-onboarding.claim-side #}
+<c-onboarding.claim-side label="Asked by" name="{{ claim.name }}" :side="side" :emails="True">…</c-onboarding.claim-side>
+{# example: c-onboarding.credit-list #}
+<c-onboarding.credit-list :credits="credits" :small="True" />
+{# example: c-onboarding.evidence-alert #}
+<c-onboarding.evidence-alert name="Ana Silva" email="ana@example.org" organization="Institute of Limnology" />
+{# example: c-onboarding.orcid-body #}
+<c-onboarding.orcid-body :card="True" />
+{# example: c-onboarding.orcid-panel #}
+<c-onboarding.orcid-panel :card="True" />
+{# example: c-onboarding.organization-results #}
+<c-onboarding.organization-results />
+{# example: c-onboarding.organization-row #}
+<c-onboarding.organization-row :organization="organization" href="{{ organization.get_absolute_url }}">
+  <c-slot name="meta">12 people</c-slot>
+</c-onboarding.organization-row>
+{# example: c-onboarding.parent-chosen #}
+<c-onboarding.parent-chosen />
+{# example: c-onboarding.person-row #}
+<c-onboarding.person-row :person="person" name="{{ person.name }}">
+  <c-slot name="meta">Sediment lab</c-slot>
+</c-onboarding.person-row>
+{# example: end #}
