@@ -2,13 +2,13 @@
 
 import pytest
 from controlled_vocabularies.models import Record
+from cores.borrow_forms import BorrowCoreForm
 from django.test import RequestFactory, override_settings
 from django.urls import reverse
 from loans.anywhere_forms import BorrowAnywhereForm
 from loans.dataset_filters import LoansByDatasetFilter
 from loans.forms import BorrowForm
 from loans.models import Loan
-from loans.sediment_forms import BorrowCoreForm
 from sediments.factories import SedimentSampleFactory
 
 from demo.factories import RockSampleFactory

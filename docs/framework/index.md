@@ -39,7 +39,7 @@ The how-to guides cover specialised tasks the guides leave out.
 - [Change who can open the control room](how-to/change-who-can-open-the-control-room.md)
 - [Customise the API documentation](how-to/customise-the-api-documentation.md)
 - [Define a portal role of your own](how-to/define-a-portal-role-of-your-own.md)
-- [Import people from a list of ORCID iDs](how-to/import-people-from-orcid.md)
+- [Import people from ORCID](how-to/import-people-from-orcid.md)
 - [Place an organization on a map](how-to/place-an-organization-on-a-map.md)
 - [Restrict API tokens to some people](how-to/restrict-api-tokens-to-some-people.md)
 - [Sync a profile from ORCID or ROR without Celery](how-to/sync-a-profile-from-orcid-or-ror-without-celery.md)

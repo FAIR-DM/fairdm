@@ -1,9 +1,8 @@
 from django.utils.translation import gettext_lazy as _
+from loans.forms import BorrowForm
 from sediments.models import SedimentSample
 
 from fairdm.contrib.autocomplete.fields import SampleChoiceField
-
-from .forms import BorrowForm
 
 
 class BorrowCoreForm(BorrowForm):

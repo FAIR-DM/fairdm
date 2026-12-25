@@ -497,7 +497,7 @@ Checked against the code on this branch. Each item names the material above that
   does not override a view's object resolution). `Plugin.get_queryset` in
   `fairdm/contrib/plugins/base.py` returns the served record type's `all_objects` whenever the view
   sets no `queryset`, so a stock update view over another model that names only `model` resolves
-  its object from the record's model. `docs/framework/how-to/add-pages-to-a-plugin.md`
+  its object from the record's model. `docs/framework/guides/plugins.md`
   tells a developer to override `get_queryset` or set `queryset` in that case. Reading the record's
   own model through `all_objects` is what ADR 0012 records ("A record fetched for a page is fetched
   without filtering"); no decision records the case of another model. FS-022 US-2 keeps the intent
@@ -522,7 +522,7 @@ Checked against the code on this branch. Each item names the material above that
   the record is `base_object`, separate from `self.object`. `get_plugin_url` no longer exists, the
   import and export plugins register with `@plugins.register(Dataset, menu=False)`
   (`fairdm/contrib/import_export/plugins.py`), and the old guide the research names was replaced by
-  `docs/framework/how-to/create-a-plugin.md` and
+  `docs/framework/guides/plugins.md` and
   `docs/framework/reference/plugins.md`.
 - **An addon package that cannot be imported does not stop a production portal** (addons: D7,
   D18; the portal setup specification's FR-022). This item is also in FS-001.

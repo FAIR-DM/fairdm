@@ -82,9 +82,9 @@ A field finds its person through `form.request`, then through a request given to
 
 The sediment cores portal lends its cores and nothing else, so its form keeps the sample field to `SedimentSample`. The `type` argument offers that type only, and refuses a rock sample whose key was posted:
 
-```{literalinclude} ../example/loans/sediment_forms.py
+```{literalinclude} ../example/cores/borrow_forms.py
 :language: python
-:caption: loans/sediment_forms.py
+:caption: cores/borrow_forms.py
 ```
 
 `type` must be a subclass of the kind's model, so a field for projects or datasets, or a model of another kind, raises `ValueError` when it is created. The multiple field takes `type` in the same way.

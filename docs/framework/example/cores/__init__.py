@@ -1,1 +1,1 @@
-"""The sediment cores portal's own code for the core sheets its repository works from."""
+"""The sediment cores portal's own app: what the portal writes against the framework itself."""

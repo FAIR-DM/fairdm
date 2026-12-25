@@ -686,7 +686,16 @@ def test_the_row_sets_and_the_ordering_rule():
 
     assert rr.RelatedRecordInline.fields == ("type", "value")
     assert rr.RelatedRecordInline.extra == 0
-    for name in ["ProjectDatesInline", "ProjectIdentifierInline", "DatasetDatesInline", "DatasetIdentifierInline", "SampleDateInline", "SampleIdentifierInline", "MeasurementDateInline", "MeasurementIdentifierInline"]:
+    for name in [
+        "ProjectDatesInline",
+        "ProjectIdentifierInline",
+        "DatasetDatesInline",
+        "DatasetIdentifierInline",
+        "SampleDateInline",
+        "SampleIdentifierInline",
+        "MeasurementDateInline",
+        "MeasurementIdentifierInline",
+    ]:
         assert issubclass(getattr(rr, name), rr.RelatedRecordInline)
     assert issubclass(rr.ProjectDatesInline, rr.ProjectDateInline)
     assert issubclass(rr.DatasetDatesInline, rr.DatasetDateInline)

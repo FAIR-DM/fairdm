@@ -3,10 +3,10 @@
 from decimal import Decimal
 
 import pytest
+from cores.grain_sizes import GrainSizeQuerySet
 from django.contrib import admin
 from django.template import Context, Template
 from django_tables2 import Table
-from grain_sizes import GrainSizeQuerySet
 from loans.models import Loan
 from loans.summary import loans_by_type
 from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFactory

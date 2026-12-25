@@ -112,16 +112,16 @@ Import and export read the registry too, to build the columns of a type's file f
 
 A listing queries the type's default manager with the methods every sample or measurement queryset has: `published()`, `outside_private_projects()` and `with_related()`. A type that gets its own queryset methods has to keep them. Subclass `MeasurementQuerySet`, or `SampleQuerySet` for a sample type, not `QuerySet`:
 
-```{literalinclude} ../example/grain_sizes.py
+```{literalinclude} ../example/cores/grain_sizes.py
 :language: python
-:caption: grain_sizes.py
+:caption: cores/grain_sizes.py
 ```
 
 Attach it as the type's manager with `objects = GrainSizeQuerySet.as_manager()`. The methods chain with the built-in ones, and the rows come back as `GrainSizeMeasurement`, because the base queryset is a polymorphic one:
 
 ```pycon
 >>> from sediments.models import GrainSizeMeasurement
->>> from grain_sizes import GrainSizeQuerySet
+>>> from cores.grain_sizes import GrainSizeQuerySet
 >>> queryset = GrainSizeQuerySet(model=GrainSizeMeasurement)
 >>> queryset.by_method("laser diffraction").with_uncertainty().published().with_related()
 ```
