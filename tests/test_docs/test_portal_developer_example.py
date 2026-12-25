@@ -235,7 +235,7 @@ TUTORIAL = REPO_ROOT / "docs" / "portal-developers" / "tutorial"
 
 
 def included_lines(page, source):
-    """The `:lines:` option of the page's `literalinclude` of one example file, as a list of lines."""
+    """The lines a page's `literalinclude` of one example file shows, from `:lines:`."""
     text = (TUTORIAL / page).read_text(encoding="utf-8")
     block = re.search(
         rf"\{{literalinclude\}} [./a-z0-9-]*{re.escape(source)}\n((?::.*\n)+)", text
@@ -249,87 +249,90 @@ def included_lines(page, source):
     return chosen
 
 
-def test_part_two_includes_the_sample_type_and_none_of_the_measurement_type():
-    shown = "\n".join(
-        included_lines("2-describe-a-sample-type.md", "sediments/models.py")
-    )
-    tree = ast.parse(shown)
+class TestTheTutorialPages:
+    """The tutorial pages show the parts of the example and the template they name."""
 
-    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
-        "SedimentSample"
-    ]
-    for name in ("core_number", "depth", "collected_on", "texture"):
-        assert f"    {name} = " in shown
-    assert "Measurement" not in shown
-    page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
-    for name in ("core_number", "depth", "collected_on", "texture"):
-        assert f"`{name}`" in page
+    def test_part_two_includes_the_sample_type_and_none_of_the_measurement_type(self):
+        shown = "\n".join(
+            included_lines("2-describe-a-sample-type.md", "sediments/models.py")
+        )
+        tree = ast.parse(shown)
 
+        assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+            "SedimentSample"
+        ]
+        for name in ("core_number", "depth", "collected_on", "texture"):
+            assert f"    {name} = " in shown
+        assert "Measurement" not in shown
+        page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
+        for name in ("core_number", "depth", "collected_on", "texture"):
+            assert f"`{name}`" in page
 
-def test_part_three_includes_the_registration_of_both_types_and_nothing_they_need_later():
-    shown = "\n".join(
-        included_lines("3-add-a-measurement-type.md", "sediments/config.py")
-    )
-    tree = ast.parse(shown)
+    def test_part_three_registers_both_types_and_nothing_they_need_later(self):
+        shown = "\n".join(
+            included_lines("3-add-a-measurement-type.md", "sediments/config.py")
+        )
+        tree = ast.parse(shown)
 
-    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
-        "SedimentSampleConfig",
-        "GrainSizeMeasurementConfig",
-    ]
-    assert "form_class = " not in shown
-    assert "from .models import GrainSizeMeasurement, SedimentSample" in shown
-    for later in (".admin", ".filters", ".forms", ".serializers", ".tables"):
-        assert later not in shown
+        assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+            "SedimentSampleConfig",
+            "GrainSizeMeasurementConfig",
+        ]
+        assert "form_class = " not in shown
+        assert "from .models import GrainSizeMeasurement, SedimentSample" in shown
+        for later in (".admin", ".filters", ".forms", ".serializers", ".tables"):
+            assert later not in shown
 
+    def test_part_two_registers_the_sample_type_from_a_file_that_matches_the_example(
+        self,
+    ):
+        step = EXAMPLE / "steps" / "2-describe-a-sample-type" / "config.py"
+        tree = ast.parse(step.read_text(encoding="utf-8"))
+        example = (
+            (EXAMPLE / "sediments" / "config.py")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
 
-def test_part_two_registers_the_sample_type_from_a_file_that_matches_the_example():
-    step = EXAMPLE / "steps" / "2-describe-a-sample-type" / "config.py"
-    tree = ast.parse(step.read_text(encoding="utf-8"))
-    example = (
-        (EXAMPLE / "sediments" / "config.py").read_text(encoding="utf-8").splitlines()
-    )
+        assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+            "SedimentSampleConfig"
+        ]
+        # Every registration line is a line of the example, so the step can't drift.
+        shown = step.read_text(encoding="utf-8").splitlines()
+        registration = shown[shown.index("@register") :]
+        assert [
+            line for line in registration if line.strip() and line not in example
+        ] == []
 
-    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
-        "SedimentSampleConfig"
-    ]
-    # Every line of the registration is a line of the example, so the step cannot drift from it.
-    shown = step.read_text(encoding="utf-8").splitlines()
-    registration = shown[shown.index("@register") :]
-    assert [line for line in registration if line.strip() and line not in example] == []
+    def test_part_two_settings_name_the_vocabulary_file_the_page_creates(self):
+        text = (EXAMPLE / "config" / "settings.py").read_text(encoding="utf-8")
+        shown = text[text.index("import fairdm") : text.index("PORTAL_DESCRIPTION")]
 
+        assert "CONTROLLED_VOCABULARIES" in ast.parse(shown).body[-1].targets[0].id
+        assert '"vocabularies" / "sediment-texture.ttl"' in shown
+        page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
+        assert "vocabularies/sediment-texture.ttl" in page
 
-def test_part_two_settings_name_the_vocabulary_file_the_page_creates():
-    text = (EXAMPLE / "config" / "settings.py").read_text(encoding="utf-8")
-    shown = text[text.index("import fairdm") : text.index("PORTAL_DESCRIPTION")]
+    def test_part_one_names_the_starter_types_the_template_ships(self):
+        models = next((REPO_ROOT / "template").glob("*package_name*")) / "models.py"
+        text = models.read_text(encoding="utf-8")
+        page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
 
-    assert "CONTROLLED_VOCABULARIES" in ast.parse(shown).body[-1].targets[0].id
-    assert '"vocabularies" / "sediment-texture.ttl"' in shown
-    page = (TUTORIAL / "2-describe-a-sample-type.md").read_text(encoding="utf-8")
-    assert "vocabularies/sediment-texture.ttl" in page
+        for plural in ("Rock Samples", "Density Measurements"):
+            assert f'verbose_name_plural = "{plural}"' in text
+            assert f"**{plural}**" in page
 
+    def test_part_four_names_the_group_the_template_gives_the_portals_own_app(self):
+        app = next((REPO_ROOT / "template").glob("*package_name*")) / "apps.py.jinja"
+        page = (TUTORIAL / "4-add-your-records.md").read_text(encoding="utf-8")
 
-def test_part_one_names_the_starter_types_the_template_ships():
-    models = next((REPO_ROOT / "template").glob("*package_name*")) / "models.py"
-    text = models.read_text(encoding="utf-8")
-    page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
+        assert 'verbose_name = "{{ portal_name }}"' in app.read_text(encoding="utf-8")
+        assert "**SEDIMENT CORES**" in page
 
-    for plural in ("Rock Samples", "Density Measurements"):
-        assert f'verbose_name_plural = "{plural}"' in text
-        assert f"**{plural}**" in page
+    def test_part_one_quotes_the_site_name_a_generated_portal_shows(self):
+        env = (REPO_ROOT / "template" / ".env.jinja").read_text(encoding="utf-8")
+        page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
 
-
-def test_part_four_names_the_group_the_template_gives_the_portals_own_app():
-    app = next((REPO_ROOT / "template").glob("*package_name*")) / "apps.py.jinja"
-    page = (TUTORIAL / "4-add-your-records.md").read_text(encoding="utf-8")
-
-    assert 'verbose_name = "{{ portal_name }}"' in app.read_text(encoding="utf-8")
-    assert "**SEDIMENT CORES**" in page
-
-
-def test_part_one_quotes_the_site_name_a_generated_portal_shows():
-    env = (REPO_ROOT / "template" / ".env.jinja").read_text(encoding="utf-8")
-    page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
-
-    # The local env file names the portal with the name Copier asked for, "Sediment Cores".
-    assert "DJANGO_SITE_NAME={{ portal_name }}" in env.splitlines()
-    assert "**Welcome to Sediment Cores**" in page
+        # The local env file names the portal with the name Copier asked for.
+        assert "DJANGO_SITE_NAME={{ portal_name }}" in env.splitlines()
+        assert "**Welcome to Sediment Cores**" in page

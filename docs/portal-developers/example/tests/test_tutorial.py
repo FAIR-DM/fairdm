@@ -1,8 +1,9 @@
 """The values the tutorial quotes, checked against the example the tutorial builds.
 
-Part 4 types the records below into the administration interface and then reads them in the
-listings, on the sample's page and in the API. These tests make the same records through the same
-forms, and fail when a page quotes a value the portal no longer shows.
+Part 4 types the records below into the administration interface and then reads
+them in the listings, on the sample's page and in the API. These tests make the
+same records through the same forms, and fail when a page quotes a value the
+portal no longer shows.
 """
 
 import re
