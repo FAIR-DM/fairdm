@@ -1,6 +1,6 @@
 # Legal documents
 
-FairDM installs [django-mvp-compliance](https://github.com/django-mvp/django-mvp-compliance) and wires it into every portal that calls `fairdm.setup()`, so a portal can publish a legal document and hold signed-in people at an agreement page until they accept it. This page lists what the wiring adds and what the package exposes to code.
+FairDM installs django-mvp-compliance and wires it into every portal that calls `fairdm.setup()`, so a portal can publish a legal document and hold signed-in people at an agreement page until they accept it.
 
 ```python
 from mvp_compliance.models import Document

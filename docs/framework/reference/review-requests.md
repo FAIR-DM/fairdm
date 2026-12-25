@@ -121,4 +121,4 @@ Withholding(ghost).restore()
 
 ## Development data
 
-`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a `CommandError`. See [Development accounts](../../portal-developers/reference/development-accounts.md).
+`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a `CommandError`.

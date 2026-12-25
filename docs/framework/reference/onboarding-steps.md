@@ -156,7 +156,7 @@ The context holds `record`, `run`, `number`, `total`, `back_url`, `return_query`
 | `independent` | Sets `Onboarding.independent`, marks the step and goes on |
 | `continue` | Marks the step and goes on. With no affiliation and not `independent` it returns the page with status 400 and "Add where you work, or choose that you're not affiliated with an organization." |
 
-Every ROR fetch counts against the person's search limit. A pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. Back goes to the name step. For a person who has confirmed, the step goes on to the editing page. See [Affiliating](affiliating.md).
+Every ROR fetch counts against the person's search limit. A pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. Back goes to the name step. For a person who has confirmed, the step goes on to the editing page. Each change goes through [`Affiliating`](affiliating.md).
 
 ### IdentityContext
 
@@ -172,7 +172,7 @@ Every ROR fetch counts against the person's search limit. A pick ROR cannot answ
 | The rows (`ids-TOTAL_FORMS` present) | In one transaction saves them with `Identifying.save_other_identifiers` and marks the step. A refused row shows the page again with what was typed and records nothing |
 | Neither | Marks the step done and saves nothing |
 
-A saved or skipped step goes to `next_url()`, which for a person who has confirmed is the editing page. Back goes to the where-you-work step. See [Identifying](identifying.md).
+A saved or skipped step goes to `next_url()`, which for a person who has confirmed is the editing page. Back goes to the where-you-work step. The ORCID iD itself is kept by [`Identifying`](identifying.md).
 
 ### ProfilesStepView
 
@@ -184,7 +184,7 @@ A saved or skipped step goes to `next_url()`, which for a person who has confirm
 | A name match | `joining.ask` with the person's note, and the message "A community manager will check that profile and tell you by email." |
 | A strong match that fails with `ClaimingError` | The error "%(name)s can no longer be joined to your profile." and the others continue |
 
-Cards not chosen record nothing. The step is marked either way, and the context holds `candidates`, `joined`, `pending`, `orcid_linked`, `other_names` and `claim_docs_url`. See [Profile claiming](profile-claiming.md#joining).
+Cards not chosen record nothing. The step is marked either way, and the context holds `candidates`, `joined`, `pending`, `orcid_linked`, `other_names` and `claim_docs_url`. [`join` and `ask`](profile-claiming.md#joining) record a chosen card.
 
 ### AboutStepView
 
@@ -213,7 +213,7 @@ A POST saves the rows with `Identifying.save_other_identifiers` for the signed-i
 
 ### InvitationView and InvitationAnsweredView
 
-`InvitationView` and `InvitationAnsweredView` need no sign-in and send `Referrer-Policy: same-origin`. A closed invitation renders `onboarding/join/invitation_closed.html`, and an unknown token is a 404. A valid answer of `join` puts `account_verified_email` in the session and redirects to `account_signup?email=<address>`. The other two answers redirect to `invitation-answered`. See [Profile claiming](profile-claiming.md#invitations).
+`InvitationView` and `InvitationAnsweredView` need no sign-in and send `Referrer-Policy: same-origin`. A closed invitation renders `onboarding/join/invitation_closed.html`, and an unknown token is a 404. A valid answer of `join` puts `account_verified_email` in the session and redirects to `account_signup?email=<address>`. The other two answers redirect to `invitation-answered`. [`answer`](profile-claiming.md#invitations) stores them.
 
 ```python
 reverse("onboarding:invitation", kwargs={"token": invitation.token})
