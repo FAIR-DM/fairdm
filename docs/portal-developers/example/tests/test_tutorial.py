@@ -11,13 +11,12 @@ from pathlib import Path
 import pytest
 from django.core.management import call_command
 from django.test import Client
+from sediments.models import GrainSizeMeasurement, SedimentSample
 
 from fairdm.contrib.contributors.models import Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.utils.choices import Visibility
-
-from sediments.models import GrainSizeMeasurement, SedimentSample
 
 TUTORIAL = Path(__file__).resolve().parents[2] / "tutorial"
 
@@ -44,7 +43,9 @@ def page_text(name):
 def visible_text(response):
     html = re.sub(r"<(script|style).*?</\1>", "", response.content.decode(), flags=re.S)
     return [
-        line.strip() for line in re.sub(r"<[^>]+>", "\n", html).split("\n") if line.strip()
+        line.strip()
+        for line in re.sub(r"<[^>]+>", "\n", html).split("\n")
+        if line.strip()
     ]
 
 

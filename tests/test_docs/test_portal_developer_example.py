@@ -250,10 +250,14 @@ def included_lines(page, source):
 
 
 def test_part_two_includes_the_sample_type_and_none_of_the_measurement_type():
-    shown = "\n".join(included_lines("2-describe-a-sample-type.md", "sediments/models.py"))
+    shown = "\n".join(
+        included_lines("2-describe-a-sample-type.md", "sediments/models.py")
+    )
     tree = ast.parse(shown)
 
-    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == ["SedimentSample"]
+    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+        "SedimentSample"
+    ]
     for name in ("core_number", "depth", "collected_on", "texture"):
         assert f"    {name} = " in shown
     assert "Measurement" not in shown
@@ -263,7 +267,9 @@ def test_part_two_includes_the_sample_type_and_none_of_the_measurement_type():
 
 
 def test_part_three_includes_the_registration_of_both_types_and_nothing_they_need_later():
-    shown = "\n".join(included_lines("3-add-a-measurement-type.md", "sediments/config.py"))
+    shown = "\n".join(
+        included_lines("3-add-a-measurement-type.md", "sediments/config.py")
+    )
     tree = ast.parse(shown)
 
     assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
@@ -279,9 +285,13 @@ def test_part_three_includes_the_registration_of_both_types_and_nothing_they_nee
 def test_part_two_registers_the_sample_type_from_a_file_that_matches_the_example():
     step = EXAMPLE / "steps" / "2-describe-a-sample-type" / "config.py"
     tree = ast.parse(step.read_text(encoding="utf-8"))
-    example = (EXAMPLE / "sediments" / "config.py").read_text(encoding="utf-8").splitlines()
+    example = (
+        (EXAMPLE / "sediments" / "config.py").read_text(encoding="utf-8").splitlines()
+    )
 
-    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == ["SedimentSampleConfig"]
+    assert [n.name for n in tree.body if isinstance(n, ast.ClassDef)] == [
+        "SedimentSampleConfig"
+    ]
     # Every line of the registration is a line of the example, so the step cannot drift from it.
     shown = step.read_text(encoding="utf-8").splitlines()
     registration = shown[shown.index("@register") :]
@@ -317,7 +327,9 @@ def test_part_four_names_the_group_the_template_gives_the_portals_own_app():
 
 
 def test_part_one_quotes_the_site_name_a_generated_portal_shows():
-    environment = (REPO_ROOT / "fairdm" / "conf" / "environment.py").read_text(encoding="utf-8")
+    environment = (REPO_ROOT / "fairdm" / "conf" / "environment.py").read_text(
+        encoding="utf-8"
+    )
     compose = (REPO_ROOT / "template" / "compose.yaml").read_text(encoding="utf-8")
     page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
 
