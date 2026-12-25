@@ -216,7 +216,8 @@ def test_every_tag_and_filter_of_the_three_libraries_has_an_entry():
     headings = {}
     for section in sections[1:]:
         title, _, body = section.partition("\n")
-        headings[title] = set(re.findall(r"^### `(\w+)`", body, re.M))
+        found = re.findall(r"^### \{py:func\}`~?[\w.]*\.(\w+)`", body, re.M)
+        headings[title] = {"notation" if n == "notation_filter" else n for n in found}
     for title, library in (
         ("The `fairdm` library", fairdm_tags),
         ("The `plugin_tags` library", plugin_tags),

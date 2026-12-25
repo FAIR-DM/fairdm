@@ -1,0 +1,86 @@
+{# example: load #}
+{% load fairdm plugin_tags contributor_tags %}
+
+{# example: is-active #}
+<li class="{% is_active '/datasets/' %}">Datasets</li>
+
+{# example: notation #}
+{{ description.type|notation }}
+
+{# example: unit #}
+{{ "g/cm**3"|unit }}
+
+{# example: get-registry-info #}
+{% get_registry_info object as info %}
+
+{# example: display-url #}
+{% display_url object.url %}
+
+{# example: get-field #}
+{% get_field object "core_number" as field %}{{ field.verbose_name }}
+
+{# example: get-field-and-value #}
+{% get_field_and_value object "core_number" as pair %}{{ pair.field.verbose_name }}: {{ pair.value }}
+
+{# example: get-fields #}
+{% get_fields object field_names as pairs %}
+{% for field, value in pairs %}{{ field.verbose_name }}: {{ value }}{% endfor %}
+
+{# example: edit-url #}
+{% edit_url object %}
+
+{# example: avatar-url #}
+{% avatar_url person %}
+
+{# example: thumbnail-url #}
+<img src="{{ project.image|thumbnail_url:'core_small' }}" alt="">
+
+{# example: plugin-url-deprecated #}
+{% load plugin_tags %}
+{% plugin_url "loans" %}
+
+{# example: safe-markdown #}
+{{ project.description|safe_markdown }}
+
+{# example: has-perms #}
+{% if perms_list|has_perms:"project.change_project,project.delete_project" %}Editor{% endif %}
+
+{# example: has-permission #}
+{% has_permission "dataset.change_dataset" as may_edit %}
+
+{# example: get-related-field #}
+{% get_related_field sample "dataset__project__name" as found %}
+
+{# example: permalink #}
+{% permalink sample as link %}
+
+{# example: on-own-profile #}
+{% on_own_profile as on_profile %}
+
+{# example: on-menu-page #}
+{% on_menu_page "home" "project-list project-create project" as on_menu %}
+
+{# example: plugin-url #}
+{% plugin_url "loans" %}
+
+{# example: holds-level #}
+{% holds_level "edit" object as can_edit %}
+
+{# example: by-role #}
+{{ dataset.contributors.all|by_role:"https://w3id.org/fairdm/vocabularies/contributor-roles/creator" }}
+
+{# example: has-role #}
+{% if contribution|has_role:"https://w3id.org/fairdm/vocabularies/contributor-roles/contact-person" %}Contact{% endif %}
+
+{# example: as-contributor #}
+{% with person=contribution|as_contributor %}{{ person.name }}{% endwith %}
+
+{# example: as-contributors #}
+{% for contributor in dataset.contributors.all|as_contributors %}{{ contributor.name }}{% endfor %}
+
+{# example: contributor-name #}
+{% contributor_name person "family_given" %}
+
+{# example: split-contributors #}
+{% split_contributors dataset.contributors.all 3 as split %}
+{% if split.more %}and {{ split.more }} more{% endif %}
