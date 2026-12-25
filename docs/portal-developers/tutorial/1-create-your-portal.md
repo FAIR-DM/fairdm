@@ -40,7 +40,7 @@ This part generates the sediment cores portal from the portal template that Fair
    docker compose up --detach
    ```
 
-   The last lines of the output name the containers `sediment-portal-django-1`, `sediment-portal-worker-1` and `sediment-portal-beat-1`, each followed by `Started`.
+   The output ends with a line for each container, such as `Container sediment-portal-beat-1 Started`, and the portal's own line says `Healthy` once it is ready.
 
 2. Load the controlled vocabularies that FairDM's fields draw their terms from, and add the licences a dataset can carry.
 

@@ -29,7 +29,6 @@ SAMPLE = {
     "depth": "1.2",
     "collected_on": "2026-08-14",
     "texture": "Silt",
-    "status": "Available",
 }
 MEASUREMENT = {
     "name": "Median grain size",
@@ -87,7 +86,6 @@ def submit(client, path, **fields):
 
 
 VOCABULARIES = {
-    "status": "https://w3id.org/fairdm/vocabularies/sample-status/",
     "texture": "https://vocab.example.org/sediment-texture/",
 }
 
@@ -130,7 +128,6 @@ def tutorial_records(curator_client):
         "/admin/sediments/sedimentsample/add/",
         name=SAMPLE["name"],
         dataset=str(dataset.pk),
-        status=concept_uri("status", SAMPLE["status"]),
         core_number=SAMPLE["core_number"],
         depth_0=SAMPLE["depth"],
         depth_1="meter",
@@ -173,7 +170,6 @@ def test_the_admin_lists_the_two_types_the_page_names(curator_client):
             {
                 "Name:",
                 "Dataset:",
-                "Status:",
                 "Core number:",
                 "Depth:",
                 "Collected on:",

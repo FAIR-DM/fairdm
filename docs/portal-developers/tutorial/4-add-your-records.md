@@ -26,7 +26,7 @@ The list of datasets opens and shows **Core C-14 survey**. Anyone may see a samp
 ## Add the sample
 
 1. In the **SEDIMENT CORES** group, select **Add** beside **Sediment samples**.
-2. In **Name**, type `C-14 at 120 cm`. In **Dataset**, choose **Core C-14 survey**. In **Status**, choose **Available**.
+2. In **Name**, type `C-14 at 120 cm`. In **Dataset**, choose **Core C-14 survey**.
 3. In **Core number**, type `C-14`. In **Depth**, type `1.2`, and leave the unit as **meter**. In **Collected on**, type `2026-08-14`. In **Texture**, choose **Silt**.
 4. Select **Save**.
 
@@ -43,9 +43,9 @@ The list of measurements opens. It shows **Median grain size**.
 
 ## See the listings
 
-Open <http://localhost:8000/collections/samples/sedimentsample/>. The page is headed **Sediment samples** and has a table with one row, **C-14 at 120 cm**. Its **Core number**, **Depth** and **Texture** columns show `C-14`, `1.20 m` and `Silt`.
+Open <http://localhost:8000/collections/samples/sedimentsample/>. The page has a table with one row, **C-14 at 120 cm**. Its **Core number**, **Depth** and **Texture** columns show `C-14`, `1.20 m` and `Silt`.
 
-Open <http://localhost:8000/collections/measurements/grainsizemeasurement/>. The page is headed **Grain size measurements** and has a table with one row, **Median grain size**. It names the sample **C-14 at 120 cm**, with the method `laser diffraction` and the value `48.25 μm`.
+Open <http://localhost:8000/collections/measurements/grainsizemeasurement/>. The page has a table with one row, **Median grain size**. It names the sample **C-14 at 120 cm**, with the method `laser diffraction` and the value `48.25 μm`.
 
 ## Open the sample's page
 

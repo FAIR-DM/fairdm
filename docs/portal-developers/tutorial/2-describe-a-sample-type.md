@@ -55,7 +55,7 @@ FairDM reads `config.py` in every app when the portal starts, and `fields` names
    docker compose exec django python manage.py makemigrations sediments
    ```
 
-   The command ends with the migration's name, `0002_remove_rocksample_sample_ptr_sedimentsample_and_more.py`, and the lines `+ Create model SedimentSample`, `- Delete model DensityMeasurement` and `- Delete model RockSample`. The starter types leave the database as the sediment sample enters it.
+   The command names the migration it wrote, `sediments/migrations/0002_remove_rocksample_sample_ptr_sedimentsample_and_more.py`. Under the name it lists `+ Create model SedimentSample` and, because the new class replaces the starter types, `- Delete model DensityMeasurement` and `- Delete model RockSample`.
 
 2. Apply the migration, and load the new vocabulary.
 
