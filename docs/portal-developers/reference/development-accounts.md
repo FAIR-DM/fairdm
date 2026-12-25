@@ -1,8 +1,8 @@
 # Development accounts
 
-FairDM's development commands create accounts with a published password, one for each portal role. This page lists the accounts, the rule that keeps them to development and the check that catches them anywhere else.
+FairDM's development commands create accounts with a published password, one for each portal role.
 
-This page lists the accounts that FairDM's development commands create, their addresses, passwords and roles, the environment rule that restricts them, and the check that reports them outside development. It does not give the steps to use them, which are in [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role), or the reasons for the design, which are in [ADR 0022](../../adr/0022-development-accounts-are-a-command-that-refuses.md).
+The sections below give each command's accounts with their addresses and roles, the environment rule that limits the commands to development, and the check that reports the accounts anywhere else. Each command refuses to run outside development because every account has the same published password, a choice that [ADR 0022](../../adr/0022-development-accounts-are-a-command-that-refuses.md) records. To sign in as each role, follow [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role).
 
 Every account below uses the password `password`. Sign in at `/account-center/login/` with the address.
 
@@ -15,14 +15,14 @@ Every account below uses the password `password`. Sign in at `/account-center/lo
 | `seed_contributors` | The demo application only | The same three, and the Data Curator account of `create_dev_accounts` | Opening a record's Contributors tab in every state it has, and stepping in on a record as a data curator |
 | `seed_profiles` | The demo application only | Five more at `example.com` around the organization `regular.user` owns | Opening and saving an organization's editing page as each kind of person around it |
 
-`seed_record_search` also needs the development environment, but it creates records and no accounts. All four seed commands are listed on [Management commands](management-commands.md) as demo-only.
+`seed_record_search` also needs the development environment, but it creates records and no accounts. All four seed commands ship with the demo application only, as [Management commands](management-commands.md#demo-project-commands) shows.
 
-Run a command with `uv run python manage.py <command>`.
+Run a command with `docker compose exec -e DJANGO_ENV=development django python manage.py <command>`.
 
 ## create_dev_accounts
 
 ```bash
-DJANGO_ENV=development python manage.py create_dev_accounts
+docker compose exec -e DJANGO_ENV=development django python manage.py create_dev_accounts
 ```
 
 | First name | Last name | Email | Role |
@@ -46,7 +46,7 @@ The accounts are declared in `fairdm.management.commands.create_dev_accounts` as
 ## seed_overviews
 
 ```bash
-DJANGO_ENV=development python manage.py seed_overviews
+docker compose exec -e DJANGO_ENV=development django python manage.py seed_overviews
 ```
 
 | Email | Rights |
@@ -60,7 +60,7 @@ The command creates an account only when its address is missing. An existing acc
 ## seed_profiles
 
 ```bash
-DJANGO_ENV=development python manage.py seed_profiles
+docker compose exec -e DJANGO_ENV=development django python manage.py seed_profiles
 ```
 
 The command adds five accounts, each with the password `password`, around the organization `regular.user` owns:
@@ -78,7 +78,7 @@ The command runs `seed_overviews` first when the showcase project is missing. Ru
 ## seed_contributors
 
 ```bash
-DJANGO_ENV=development python manage.py seed_contributors --keep-records
+docker compose exec -e DJANGO_ENV=development django python manage.py seed_contributors --keep-records
 ```
 
 The command loads a project, datasets, a sample and a measurement that reach every state a record's Contributors tab answers for. It signs them in through the three accounts of `seed_overviews`. It prints the address of each record's tab.

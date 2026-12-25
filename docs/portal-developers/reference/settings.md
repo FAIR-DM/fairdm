@@ -1,8 +1,8 @@
 # Settings
 
-A portal's settings are the ones `fairdm.setup()` builds, changed by assignments after it and by environment variables. This page lists every setting FairDM defines or reads, with its type, default and what it accepts.
+A portal's settings are the ones `fairdm.setup()` builds, changed by assignments after it and by environment variables.
 
-This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in [Changing a setting](../guides/settings.md#changing-a-setting), or how FairDM builds the settings from layers, which is in [Configuration](configuration.md).
+The entries below cover every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. A portal changes one by following [Changing a setting](../guides/settings.md#changing-a-setting), and [Configuration](configuration.md) gives the layers FairDM builds the settings from.
 
 Where a default differs between environments, the entry gives one default for production and one for development. Production is the baseline `fairdm.setup()` builds. Development is the baseline with FairDM's `development` override applied, which happens when `DJANGO_ENV` is `development`.
 
@@ -32,6 +32,8 @@ The groups are:
 - [Environment variables](#environment-variables)
 
 ## Site and environment
+
+These settings name the environment, the site and the address of the administration interface. A portal sets two of them through environment variables:
 
 ```text
 DJANGO_ENV=production
@@ -177,6 +179,8 @@ DJANGO_ADMIN_URL=staff/
 
 ## Page shell and branding
 
+These settings shape the page every screen shares and the portal's branding. The sediment portal sets them in its settings module:
+
 ```{literalinclude} ../example/config/settings.py
 :language: python
 :caption: config/settings.py
@@ -221,6 +225,8 @@ DJANGO_ADMIN_URL=staff/
 
 ## Home page
 
+These settings change the landing page. The sediment portal sets them in its settings module:
+
 ```{literalinclude} ../example/config/settings.py
 :language: python
 :caption: config/settings.py
@@ -253,6 +259,8 @@ DJANGO_ADMIN_URL=staff/
 - **Accepts**: Plain text.
 
 ## Language and time
+
+These settings choose the languages, the time zone and where fixtures are found. The sediment portal's production module sets the languages:
 
 ```{literalinclude} ../example/config/production.py
 :language: python
@@ -331,6 +339,8 @@ DJANGO_ADMIN_URL=staff/
 - **Accepts**: `True`. FairDM's models assume it.
 
 ## Security and hosts
+
+These settings decide the secret key, the host names the portal answers to and its HTTPS and cookie behaviour. A portal sets the host names through two environment variables:
 
 ```text
 DJANGO_SITE_DOMAIN=cores.example.org
@@ -465,6 +475,8 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 
 ## Database
 
+These settings connect the portal to its database and set up its backups. A portal sets the connection through one environment variable:
+
 ```text
 DATABASE_URL=postgis://portal:secret@db:5432/sediments
 ```
@@ -554,6 +566,8 @@ django-dbbackup 5 refuses the two storage settings of the 4.x series, so FairDM 
 
 ## Cache
 
+These settings configure the caches, which a production portal keeps in Redis. A portal sets the address through one environment variable:
+
 ```text
 REDIS_URL=redis://redis:6379/0
 ```
@@ -580,6 +594,8 @@ REDIS_URL=redis://redis:6379/0
 - **Accepts**: A whole number.
 
 ## Static and media files
+
+These settings decide where static files, uploaded files and thumbnails are stored. A portal moves them to S3 through four environment variables:
 
 ```text
 S3_BUCKET_NAME=sediment-portal
@@ -634,7 +650,7 @@ S3_ENDPOINT_URL=https://s3.example.org
 
 - **Type**: `str`
 - **Default**: `str(BASE_DIR / "media")`
-- **What it does**: The directory uploaded files are written to in development. A production portal keeps them in S3, as [`STORAGES`](#storages) describes.
+- **What it does**: The directory uploaded files are written to in development. A production portal keeps them in S3, which [`STORAGES`](#storages) configures.
 - **Accepts**: An absolute directory path.
 
 ### `MEDIA_URL`
@@ -905,6 +921,8 @@ These settings configure the Django Control Room dashboard in the administration
 
 ## Email
 
+These settings choose the email backend and the addresses mail comes from. A portal sets the server and the sender through environment variables:
+
 ```text
 EMAIL_HOST=smtp.example.org
 EMAIL_HOST_USER=portal
@@ -983,6 +1001,8 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 - **Accepts**: An address, or a name and address in the form `"Name <address>"`.
 
 ## Authentication and sign-in
+
+These settings configure sign-in, sign-up and the allauth adapters. A portal changes one by assigning it:
 
 ```python
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
@@ -1179,6 +1199,8 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 
 ## Profiles and claiming
 
+These settings control how a person claims a profile. A portal changes one by assigning it:
+
 ```python
 CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 ```
@@ -1205,6 +1227,8 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [A profile form of your own](../../framework/guides/accounts-and-profiles.md#the-profile-form) replaces one.
 
 ## Records and content
+
+These settings control the content that records hold, such as the markup rendered text may carry and the default licence. A portal widens what markdown may show by assigning the allowed tags and attributes:
 
 ```python
 # Let rendered markdown show images, from https addresses only.
@@ -1259,13 +1283,13 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **Type**: `str`
 - **Default**: `"CC BY 4.0"`
 - **What it does**: The name of the licence a new dataset starts with, and the licence FairDM's dataset factory uses. FairDM reads it when a form or factory needs it, so a change applies at once.
-- **Accepts**: The `name` of a `License` row. `python manage.py seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0`. If no licence has the name, a new dataset starts with none.
+- **Accepts**: The `name` of a `License` row. `docker compose exec django python manage.py seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0`. If no licence has the name, a new dataset starts with none.
 
 ### `FAIRDM_FACTORIES`
 
 - **Type**: `dict[str, str]`
 - **Default**: Not set. The demo portal sets `{}`. Read as `{}` when absent.
-- **What it does**: The factories that `python manage.py generate_fake_data` uses to create samples and measurements of your own types. Without entries the command skips samples and measurements.
+- **What it does**: The factories that `docker compose exec django python manage.py generate_fake_data` uses to create samples and measurements of your own types. Without entries the command skips samples and measurements.
 - **Accepts**: A dictionary of the model label to the dotted path of its factory, such as `{"myapp.RockSample": "myapp.factories.RockSampleFactory"}`. [`generate_fake_data`](management-commands.md#generate_fake_data) picks one of them for each sample or measurement it makes.
 
 ### `FAIRDM_MARKDOWN_EXTENSIONS`
@@ -1297,6 +1321,8 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **Accepts**: A list of django-import-export format classes.
 
 ## REST API
+
+These settings configure the REST framework, the API documentation and CORS. A portal changes a rate by assigning one item:
 
 ```python
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
@@ -1464,6 +1490,8 @@ MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [*MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS, "
 - **Accepts**: `True` or `False`.
 
 ## Logging and monitoring
+
+These settings configure logging and error monitoring. The sediment portal assigns one of them in its settings module:
 
 ```{literalinclude} ../example/config/settings.py
 :language: python

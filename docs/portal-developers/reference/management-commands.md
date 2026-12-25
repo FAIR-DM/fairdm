@@ -1,8 +1,8 @@
 # Management commands
 
-FairDM adds management commands for backups, permissions, licences, vocabularies, development data and settings. This page lists each command with its options.
+FairDM adds management commands for backups, permissions, licences, vocabularies, development data and settings.
 
-This page lists the `manage.py` commands FairDM adds to a portal, with the arguments each takes, what it does and when it refuses to run. It does not cover the commands Django and other packages provide, and it does not say when to run a command. The [development accounts](development-accounts.md) the account commands create have a page of their own.
+The sections below give each `manage.py` command FairDM adds to a portal, with the arguments it takes, what it does and when it refuses to run. Commands from Django and other packages are not among them. The accounts that the account commands create are in [Development accounts](development-accounts.md).
 
 FairDM adds seven commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
 
@@ -18,24 +18,26 @@ FairDM adds seven commands to every portal. The demo project in the FairDM repos
 
 ## FairDM commands
 
+The seven commands below ship in the `fairdm` package, so every portal has them.
+
 ### backup
 
 ```bash
-uv run python manage.py backup
-uv run python manage.py backup --database-only
-uv run python manage.py backup --media-only
+docker compose exec django python manage.py backup
+docker compose exec django python manage.py backup --database-only
+docker compose exec django python manage.py backup --media-only
 ```
 
 Writes the backups the scheduled tasks write, in the foreground, to the `dbbackup` storage in [`STORAGES`](settings.md#storages). With no option it writes one database backup and one media archive. `--database-only` writes the database backup alone, and `--media-only` writes the media archive alone. The two options exclude each other.
 
 After each backup it removes the oldest of that kind beyond [`BACKUP_KEEP`](settings.md#backup_keep). Database backups and media archives are counted separately. A failed backup ends the command with an error and leaves the existing backups in place.
 
-The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it. [Back up a portal](../how-to/back-up-a-portal.md) shows the command in a running container.
+The command needs `pg_dump` for the database backup. The [container images](container-images.md) carry it, so the command runs in a running container, as [Back up a portal](../how-to/back-up-a-portal.md) does.
 
 ### cleanup_permissions
 
 ```bash
-uv run python manage.py cleanup_permissions
+docker compose exec django python manage.py cleanup_permissions
 ```
 
 Takes no arguments. Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.
@@ -49,7 +51,7 @@ Deleting a permission also removes it from every group and person that held it. 
 ### create_dev_accounts
 
 ```bash
-uv run python manage.py create_dev_accounts
+docker compose exec django python manage.py create_dev_accounts
 ```
 
 Takes no arguments. Creates five accounts: one for each of the four portal roles and one that holds none. Each account is active and its email address is already confirmed.
@@ -59,12 +61,12 @@ Takes no arguments. Creates five accounts: one for each of the four portal roles
 - Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.
 - An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.
 
-The accounts, their roles and their password are in [Development accounts](development-accounts.md). The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs at start-up. [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) uses them.
+The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs at start-up. [Development accounts](development-accounts.md) lists the accounts with their roles and password, and [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) signs in as each one.
 
 ### generate_fake_data
 
 ```bash
-uv run python manage.py generate_fake_data --projects 5 --min-datasets 3
+docker compose exec django python manage.py generate_fake_data --projects 5 --min-datasets 3
 ```
 
 Fills the database with a hierarchy of fake records: people, organizations, projects, datasets, samples and measurements, with descriptions and dates on each record. Projects and datasets also carry credits. The projects and datasets it makes are private.
@@ -82,20 +84,22 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 | `--organizations` | integer | 5 | The number of organizations created |
 | `--clear` | flag | off | Deletes existing records first |
 
-- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type) writes one. `FAIRDM_FACTORIES` is described in [Settings](settings.md).
+- It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type) writes one, and [`FAIRDM_FACTORIES`](settings.md#fairdm_factories) describes the setting.
 - When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base `Sample` or `Measurement`, which cannot be created.
 - A measurement is made on one of the samples created for its dataset.
 - Each project is owned by one of its credited organizations when it has one.
-- It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a `CommandError` and creates and deletes nothing. The rule is the one the development accounts follow, described under [Environment rule](development-accounts.md#environment-rule).
+- It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a `CommandError` and creates and deletes nothing. The rule is the one the development accounts follow, which [Environment rule](development-accounts.md#environment-rule) gives.
 
-```{danger}
+```{admonition} Clearing deletes real people too
+:class: warning
+
 `--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
 ```
 
 ### seed_licenses
 
 ```bash
-uv run python manage.py seed_licenses
+docker compose exec django python manage.py seed_licenses
 ```
 
 Takes no arguments. Creates the three licences FairDM recommends if they do not exist: `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0`. It reads their text and canonical addresses from the fixture that `django-content-license` ships. It does not create the no-derivatives and non-commercial variants that fixture also holds. A portal that wants one adds it itself.
@@ -107,8 +111,8 @@ Takes no arguments. Creates the three licences FairDM recommends if they do not 
 ### show_config
 
 ```bash
-uv run python manage.py show_config
-uv run python manage.py show_config DEBUG
+docker compose exec django python manage.py show_config
+docker compose exec django python manage.py show_config DEBUG
 ```
 
 Takes one optional argument, the name of a setting.
@@ -117,13 +121,13 @@ Takes one optional argument, the name of a setting.
 - With a name it prints the setting's value and the layer that produced it, as `NAME = value (layer)`. A setting no layer produced is reported as `unattributed`.
 - The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
 
-[Settings](../guides/settings.md) explains the layers.
+The layers are the ones [Settings](../guides/settings.md) explains.
 
 ### upgrade_vocabularies
 
 ```bash
-uv run python manage.py upgrade_vocabularies
-uv run python manage.py upgrade_vocabularies --database=archive
+docker compose exec django python manage.py upgrade_vocabularies
+docker compose exec django python manage.py upgrade_vocabularies --database=archive
 ```
 
 Takes `--database`, the alias of the database to convert, `default` unless given. It converts a database that stored terms with django-research-vocabs, which FairDM used before it stored them by their vocabulary addresses, and is run once, before `migrate`. It skips a model whose table does not exist yet, because `migrate` creates that table with the new schema.
@@ -153,4 +157,4 @@ All five refuse to run, and create nothing, when the resolved environment is not
 
 - Running one again replaces only the records it created. `seed_record_search` adds only what is missing.
 - `seed_contributors --keep-records` adds what a newer seed needs to the records an earlier run made, without replacing them, so their addresses stay the same.
-- The accounts these commands create and their rights are in [Development accounts](development-accounts.md).
+- [Development accounts](development-accounts.md) lists the accounts these commands create and their rights.

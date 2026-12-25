@@ -1,10 +1,8 @@
 # Test factories
 
-FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. This page lists each factory, what it fills in and the arguments it takes.
+FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data.
 
-FairDM ships [factory_boy](https://factoryboy.readthedocs.io/) factories for its models, so a portal's tests do not have to build projects, datasets, people and credits by hand. This page lists each factory, what it fills in for you, and the arguments it takes. It does not show how to use them in a test, which [Developing and testing](../guides/developing-and-testing.md#tests) does, and it does not explain why metadata is opt-in, which [Metadata when asked](../guides/developing-and-testing.md#metadata-when-asked) does.
-
-Import every factory from `fairdm.factories`:
+The factories are [factory_boy](https://factoryboy.readthedocs.io/) factories, so a portal's tests do not have to build projects, datasets, people and credits by hand. The sections below give each factory with what it fills in and the arguments it takes. [Developing and testing](../guides/developing-and-testing.md#tests) uses them in a test, and [Metadata when asked](../guides/developing-and-testing.md#metadata-when-asked) explains why metadata is opt-in.
 
 ```python
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
@@ -39,10 +37,12 @@ The valid types for each record kind, by identifier, are:
 | Sample | `sample-collection`, `sample-preparation`, `sample-storage`, `sample-destruction`, `other` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` |
 | Measurement | `measurement-conditions`, `measurement-setup`, `measurement-tear-down`, `other` | `setup`, `tear-down` |
 
-A type's address is its vocabulary's address, a slash and the identifier, as in `f"{DESCRIPTION_TYPES}/introduction"` with `DESCRIPTION_TYPES` from `fairdm.core.vocabularies`. `ProjectDescription.get_type_concepts()` and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a `type`, and `SampleFactory` for `status`, takes the concept's address as well as the concept.
+A type's address is its vocabulary's address, a slash and the identifier, as in `f"{DESCRIPTION_TYPES}/introduction"`. `ProjectDescription.get_type_concepts()` and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a `type`, and `SampleFactory` for `status`, takes the concept's address as well as the concept.
 
 ```python
 from fairdm.core.vocabularies import ABSTRACT, DESCRIPTION_TYPES
+from fairdm.factories import ProjectFactory
+from sediments.factories import SedimentSampleFactory
 
 ProjectFactory(descriptions=2, descriptions__types=[ABSTRACT, f"{DESCRIPTION_TYPES}/objectives"])
 SedimentSampleFactory(dates=1)  # one date, of the first sample date type
@@ -58,6 +58,8 @@ SedimentSampleFactory(dates=1)  # one date, of the first sample date type
 | `image=<file>` | Uses that file |
 
 ```python
+from fairdm.factories import PersonFactory, ProjectFactory
+
 ProjectFactory(with_image=True)
 PersonFactory(with_image=True)  # 400 by 400 pixels
 ```
@@ -78,10 +80,9 @@ PersonFactory(with_image=True)  # 400 by 400 pixels
 ```{literalinclude} ../example/sediments/factories.py
 :language: python
 :caption: sediments/factories.py
-:start-at: class SedimentSampleFactory
 ```
 
-`FAIRDM_DEFAULT_LICENSE` is described in [Settings](settings.md).
+The licence a dataset gets is the one named by the `FAIRDM_DEFAULT_LICENSE` setting, whose default is in [Settings](settings.md#fairdm_default_license).
 
 ## Contributors and credits
 
@@ -103,10 +104,11 @@ PersonFactory(with_image=True)  # 400 by 400 pixels
 - `PersonFactory` builds a new person on each call because the email is a sequence. Passing an `email` that already exists returns that person instead of creating a second one.
 - The unusable password of a `PersonFactory` person suits a contributor added for attribution. Use `force_login` or `force_authenticate` in a test, or pass a password.
 - `ContributorIdentifierFactory` generates a unique `value` because an identifier's value is unique across every record that carries one, not only across contributors.
-- `ContributionFactory` sets no `level`. Pass one when a test depends on what the person may do. The levels are `ContributionLevel.VIEW`, `EDIT` and `MANAGE`, from `fairdm.contrib.contributors.choices`.
+- `ContributionFactory` sets no `level`. Pass one when a test depends on what the person may do. The levels are `ContributionLevel.VIEW`, `EDIT` and `MANAGE`.
 
 ```python
 from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.factories import ContributionFactory, PersonFactory
 
 person = PersonFactory(is_active=True, is_claimed=True)
 ContributionFactory(content_object=dataset, contributor=person, level=ContributionLevel.EDIT)
