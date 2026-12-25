@@ -215,13 +215,13 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
 
     added = models.DateTimeField(
         auto_now_add=True,
-        verbose_name=_("Date added"),
+        verbose_name=_("date added"),
         help_text=_("The date and time this record was added to the database."),
     )
     modified = models.DateTimeField(
         auto_now=True,
         db_index=True,
-        verbose_name=_("Last modified"),
+        verbose_name=_("last modified"),
         help_text=_("The date and time this record was last modified."),
     )
 
@@ -2208,8 +2208,8 @@ class Contribution(LifecycleModelMixin, OrderedModel):
     )
 
     class Meta:
-        verbose_name = _("contributor")
-        verbose_name_plural = _("contributors")
+        verbose_name = _("contribution")
+        verbose_name_plural = _("contributions")
         constraints = [
             models.UniqueConstraint(
                 fields=["content_type", "object_id", "contributor"],

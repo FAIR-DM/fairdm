@@ -1,12 +1,14 @@
 """Helpers for core records: polymorphic-aware permissions and fieldsets."""
 
+from django.utils.translation import gettext_lazy as _
+
 UUID_RE_PATTERN = r"^(?P<uuid>[pdsmea-zA-Z0-9_-]{22})/$"
 """A regex the matches the uuid of a core data object (project, sample, measurement, etc.) and captures it in a named group 'uuid'."""
 
 CORE_PERMISSIONS = [
-    ("add_contributor", "Can add contributors"),
-    ("modify_contributor", "Can modify contributors"),
-    ("modify_metadata", "Can modify metadata"),
+    ("add_contributor", _("Can add contributors")),
+    ("modify_contributor", _("Can modify contributors")),
+    ("modify_metadata", _("Can modify metadata")),
 ]
 
 

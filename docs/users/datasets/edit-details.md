@@ -6,11 +6,11 @@ The Edit details screen changes a dataset's own fields: its cover image, name, l
 
 The form has these fields, in this order:
 
-- **Cover Image.** An uploader for the dataset's image. The help text reads "Upload a representative image (recommended 3:2 ratio, e.g. 1200x800 px). Accepted formats: JPEG, PNG, WebP. Maximum file size: 5 MB. Images that do not match the 3:2 ratio will be centre-cropped on display." The field is optional.
+- **Cover image.** An uploader for the dataset's image. The help text reads "Upload a representative image (recommended 3:2 ratio, e.g. 1200x800 px). Accepted formats: JPEG, PNG, WebP. Maximum file size: 5 MB. Images that do not match the 3:2 ratio will be centre-cropped on display." The field is optional.
 - **Name.** Required, up to 300 characters.
 - **Project.** Optional. The project the dataset belongs to, chosen by typing to search the projects you hold at least the **Can edit** level on. Only a manager sees this field.
-- **License.** Required. The licence the dataset's data is published under.
-- **Data Publication.** Optional. The paper, report or other literature that describes the dataset, chosen by typing to search the literature in the portal. The help text reads "Link to the primary data publication (paper, report, or other literature) that describes this dataset." When it is set, the citation in the dataset page's Metadata window is of this publication.
+- **Licence.** Required. The licence the dataset's data is published under.
+- **Data publication.** Optional. The paper, report or other literature that describes the dataset, chosen by typing to search the literature in the portal. The help text reads "Link to the primary data publication (paper, report, or other literature) that describes this dataset." When it is set, the citation in the dataset page's Metadata window is of this publication.
 - **Visibility.** Two options, **Private** and **Public**. The help text reads "Whether this dataset's metadata may be read by anyone using the portal. The data held beneath the dataset is governed separately." Only a manager sees this field.
 
 A manager is someone who holds the **Can manage** level on the dataset or on the project above it, or holds a portal role that can change every dataset, such as Data Curator. If you hold only **Can edit**, the form shows the first four fields. The two hidden fields change who has rights over the dataset, which is why they stay with managers. See [Contributors](../contributors/contributors-tab.md) for the levels.

@@ -59,11 +59,11 @@ class BaseTable(tables.Table):
         **kwargs: Passed to ``django_tables2.Table``.
 
     Attributes:
-        id: The hidden UUID column.
+        id: The hidden column holding the record's database ID.
         dataset: The dataset icon column.
     """
 
-    id = tables.Column(verbose_name="UUID", visible=False)
+    id = tables.Column(verbose_name=_("ID"), visible=False)
     dataset = tables.Column(orderable=False, verbose_name="")
 
     def render_dataset(self, value):

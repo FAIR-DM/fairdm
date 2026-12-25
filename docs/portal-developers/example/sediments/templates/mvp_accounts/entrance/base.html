@@ -9,7 +9,7 @@
 {% endblock styles %}
 
 {% block layout %}
-  {% firstof identity.dataset.description config.portal_description as portal_description %}
+  {% firstof identity.portal.description config.portal_description as portal_description %}
   <c-sign-in.split reverse surface="dce:bg-base-200 dce:text-base-content">
     <c-slot name="background">
       <c-background.aurora />

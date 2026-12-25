@@ -212,7 +212,7 @@ class Plugin(PermissionRequiredMixin, View):
         obj = self.base_object
         if obj is not None and not record_is_visible(self.request, obj):
             kind = obj._meta.concrete_model._meta.verbose_name
-            raise Http404(f"No {kind} matches the given query.")
+            raise Http404(_("No %(kind)s matches the given query.") % {"kind": kind})
         return super().handle_no_permission()
 
     def has_permission(self) -> bool:

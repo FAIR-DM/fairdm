@@ -6,13 +6,13 @@
   page's background and everything of the step sits in one card. Below 48rem the run of steps gives
   way to "Step n of total" and a bar.
 {% endcomment %}
-{% block title %}{% firstof identity.dataset.name config.site_name as portal %}{% block step_title %}{% trans "Set up your profile" %}{% endblock step_title %} – {{ portal }}{% endblock title %}
+{% block title %}{% firstof identity.portal.name config.site_name as portal %}{% block step_title %}{% trans "Set up your profile" %}{% endblock step_title %} – {{ portal }}{% endblock title %}
 {% block styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}" />
 {% endblock styles %}
 {% block app %}
-  {% firstof identity.dataset.name config.site_name as portal %}
+  {% firstof identity.portal.name config.site_name as portal %}
   <div class="ob-frame">
     <header class="ob-bar">
       <a href="{% url 'home' %}" aria-label="{% blocktrans %}{{ portal }} home{% endblocktrans %}"><c-mvp.brand.logo /></a>

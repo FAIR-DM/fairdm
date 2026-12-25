@@ -3,10 +3,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
 from django.utils.translation import gettext_lazy as _
-from mvp.views import PageWidth
 
 from fairdm.views import FairDMCreateView, FairDMListView
-from fairdm.views.mixins import CreatedByUserMixin
+from fairdm.views.mixins import CreatedByUserMixin, RecordCardListMixin
 
 from .filters import DatasetFilter
 from .forms import DatasetCreateForm
@@ -31,7 +30,7 @@ class DatasetCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView
         return str(self.object.get_absolute_url())
 
 
-class DatasetListView(FairDMListView):
+class DatasetListView(RecordCardListMixin, FairDMListView):
     """List the visible datasets as cards, with filtering and sorting."""
 
     model = Dataset
@@ -39,14 +38,8 @@ class DatasetListView(FairDMListView):
     page_title = _("Datasets")
     page_icon = "dataset"
     list_item_template = "dataset/dataset_card.html"
-    grid = {"cols": 1, "gap": 4}
-    # One step narrower than a list's default, and the filters in a panel that slides in
-    # from the end at every width rather than a column beside the list on a wide screen.
-    page_width = PageWidth.MEDIUM
-    filter_panel_attrs = {"position": "end", "breakpoint": False}
-    page_class = "record-list"
     page_lead = _(
-        "Browse the datasets published in the portal. "
+        "Browse every dataset in the portal that you can see. "
         "Open one to see what was collected, how, and by whom."
     )
 

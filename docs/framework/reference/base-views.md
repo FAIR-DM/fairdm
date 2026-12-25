@@ -242,3 +242,18 @@ class FieldProjectCreate(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateVie
     form_class = ProjectCreateForm
     template_name = "projects/create.html"
 ```
+
+## `RecordCardListMixin`
+
+Lays out a list of record cards as the project and dataset lists are: one card per row (`grid = {"cols": 1, "gap": 4}`), `page_width = PageWidth.MEDIUM`, the filters in a panel that slides in from the end at every width, and `page_class = "record-list"`, which the list toolbar's styles select on. List it before `FairDMListView`, and set any of the four attributes on the view to change it.
+
+```python
+from fairdm.core.project.models import Project
+from fairdm.views import FairDMListView
+from fairdm.views.mixins import RecordCardListMixin
+
+
+class FieldProjectList(RecordCardListMixin, FairDMListView):
+    model = Project
+    list_item_template = "projects/project_card.html"
+```

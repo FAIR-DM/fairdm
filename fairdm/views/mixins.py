@@ -6,6 +6,7 @@ from functools import cached_property
 
 from django.db.models import Model
 from django.shortcuts import get_object_or_404
+from mvp.views import PageWidth
 
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.core.utils import get_non_polymorphic_instance
@@ -91,3 +92,17 @@ class CreatedByUserMixin:
         response = super().form_valid(form)
         Crediting(self.object).make_creator(self.request.user, roles=CREATOR_ROLES)
         return response
+
+
+class RecordCardListMixin:
+    """Lay out a list of record cards as the project and dataset lists are.
+
+    One card per row, a page one step narrower than a list's default, and the filters in
+    a panel that slides in from the end at every width rather than a column beside the
+    list on a wide screen. List it before ``FairDMListView``.
+    """
+
+    grid = {"cols": 1, "gap": 4}
+    page_width = PageWidth.MEDIUM
+    filter_panel_attrs = {"position": "end", "breakpoint": False}
+    page_class = "record-list"

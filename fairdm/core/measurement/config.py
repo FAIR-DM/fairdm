@@ -3,6 +3,8 @@
 Do not register the base ``Measurement`` model, only its polymorphic subclasses.
 """
 
+from django.utils.translation import gettext_lazy as _
+
 from fairdm.registry.config import ModelConfiguration, flatten_fields
 
 #: Components whose generated class carries a registered type's own fields as well as the common
@@ -67,8 +69,8 @@ class BaseMeasurementConfiguration(ModelConfiguration):
         "added",
     ]
 
-    display_name = "Measurement"
-    description = "Observation or calculation recorded from a sample"
+    display_name = _("Measurement")
+    description = _("Observation or calculation recorded from a sample")
 
     def resolve_fields(self, component: str) -> list[str]:
         """Return the fields every measurement has, followed by this type's own.

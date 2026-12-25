@@ -15,7 +15,7 @@ You need the **Can edit** level on the dataset. [Create the dataset](create-a-da
 5. Record the collection period. Open **Key dates** and enter the **Collection Start Date** and **Collection End Date**. Enter each date as precisely as you know it, as a year, a month or a day. See [Key dates](../editing-a-record/key-dates.md).
 6. Add keywords that people would search for. Open **Keywords** and type them. Use the same spelling every time. See [Keywords](../editing-a-record/keywords.md).
 7. Record the dataset's DOI if it has one. Open **Identifiers** and choose DOI as the type. See [Identifiers](../editing-a-record/identifiers.md).
-8. Check the licence. On **Edit details**, make sure **License** is the one you intend, because it says what others may do with the data. If a paper describes the dataset, choose it in **Data Publication**.
+8. Check the licence. On **Edit details**, make sure **Licence** is the one you intend, because it says what others may do with the data. If a paper describes the dataset, choose it in **Data publication**.
 9. Credit everyone who made the dataset, and choose a role for each. Name a contact person, because the readiness card asks for one. Put people in the order the citation should name them. Only a manager can change the list. See [Contributors](../contributors/contributors-tab.md).
 10. Open the dataset page and read the **Ready to publish?** card. Each missing required item has a **Fix** link. Work through them until the card says "Everything required is in place."
 11. Read each screen again before you save it. Check names and numbers for typos, check that every number has its unit and check that a reader would understand each description without asking you.

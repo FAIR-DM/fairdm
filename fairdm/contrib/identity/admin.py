@@ -2,6 +2,7 @@
 
 from django.contrib import admin
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 from parler.admin import TranslatableAdmin
 from solo.admin import SingletonModelAdmin
 
@@ -20,7 +21,10 @@ class IdentityAdmin(TranslatableAdmin, SingletonModelAdmin):
                     ("logo_light", "logo_dark"),
                     ("icon_light", "icon_dark"),
                 ),
-                "description": "Upload brand assets for light and dark themes. SVG recommended for logos.",
+                "description": _(
+                    "Upload logos and icons for light and dark themes, as PNG, JPEG "
+                    "or ICO. SVG is not accepted."
+                ),
             },
         ),
         (

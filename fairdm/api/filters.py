@@ -16,6 +16,7 @@ from django_filters.filters import QuerySetRequestMixin
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
+from guardian.conf import settings as guardian_settings
 from rest_framework.filters import BaseFilterBackend
 
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
@@ -104,7 +105,7 @@ class FairDMVisibilityFilter(BaseFilterBackend):
             ``Person.objects.real()`` leaves them out of the portal's own lists.
         """
         return Person.objects.filter(
-            Q(is_superuser=True) | Q(email="AnonymousUser")
+            Q(is_superuser=True) | Q(email=guardian_settings.ANONYMOUS_USER_NAME)
         ).values("pk")
 
     def filter_queryset(self, request: Request, queryset, view: APIView):

@@ -26,6 +26,7 @@ from django.db.models.constants import LOOKUP_SEP
 from django.forms import ModelForm
 from django.utils.functional import Promise
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext as _
 from django_filters import FilterSet
 from django_tables2 import Table
 
@@ -270,8 +271,8 @@ class ModelConfiguration:
     serializer_class: "type[ModelSerializer] | str | None" = None
     admin_class: "type[ModelAdmin] | str | None" = None
 
-    display_name: str = ""
-    description: str = ""
+    display_name: str | Promise = ""
+    description: str | Promise = ""
 
     #: Attributes a caller may set per instance.
     _OVERRIDABLE = (
@@ -615,13 +616,15 @@ class ModelConfiguration:
 
     def get_display_name(self) -> str:
         """Return the human-readable name for this model."""
-        return self.display_name or str(self.model._meta.verbose_name).title()
+        return str(self.display_name) or str(self.model._meta.verbose_name).title()
 
     def get_description(self) -> str:
         """Return the description for this model."""
         if self.metadata and self.metadata.description:
             return self.metadata.description
-        return self.description or f"Configuration for {self.model.__name__}"
+        return str(self.description) or _("Configuration for %(model)s") % {
+            "model": self.model.__name__
+        }
 
     def get_slug(self) -> str:
         """Return the URL-safe name for this model, used in routes and view names."""
