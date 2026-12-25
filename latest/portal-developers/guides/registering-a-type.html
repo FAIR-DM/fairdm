@@ -352,7 +352,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="searching-more-fields">
 <h2>Searching more fields<a class="headerlink" aria-label="Link to this heading: Searching more fields" href="#searching-more-fields" title="Link to this heading">¶</a></h2>
-<p>The search box above a listing matches samples by name, local ID and UUID, and measurements by name and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:</p>
+<p>The search box above a listing matches samples and measurements by name, local ID and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
@@ -362,7 +362,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">search_fields</span></code> adds to the default paths and never replaces them. Each entry is a path to a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>, and a path across a relation, such as <code class="docutils literal notranslate"><span class="pre">&quot;dataset__name&quot;</span></code>, works too. A path that ends anywhere else stops the portal at start-up with a <code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code>. A search keeps every record in which any word of the term appears in any of the paths, ignoring case, so <code class="docutils literal notranslate"><span class="pre">C-14</span></code> finds the samples cut from core C-14.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>An index is yours to add</p>
-<p>FairDM indexes <code class="docutils literal notranslate"><span class="pre">name</span></code> and no other searched field. On a large table, a search over a field you add reads every row unless you give the field an index, as with <code class="docutils literal notranslate"><span class="pre">db_index=True</span></code>. <a class="reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html"><span class="std std-doc">ADR 0016</span></a> records why.</p>
+<p>FairDM indexes the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>. A plain <code class="docutils literal notranslate"><span class="pre">db_index=True</span></code> does not help, because a search for part of a word cannot use it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db.indexes</span><span class="w"> </span><span class="kn">import</span> <span class="n">trigram_index</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
+    <span class="n">core_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">indexes</span> <span class="o">=</span> <span class="p">[</span><span class="n">trigram_index</span><span class="p">(</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"sediment_core_trgm_idx"</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>The index needs PostgreSQL’s <code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code> extension, which FairDM’s own migrations install. The migration <code class="docutils literal notranslate"><span class="pre">makemigrations</span></code> writes for your model depends on FairDM’s latest sample or measurement migration, which runs after the one that installs the extension; a migration you write by hand must list a dependency on one of those too. <a class="reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html"><span class="std std-doc">ADR 0016</span></a> records which fields FairDM indexes and why.</p>
 </div>
 </section>
 <section id="describing-the-type">

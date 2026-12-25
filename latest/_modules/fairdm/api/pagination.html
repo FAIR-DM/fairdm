@@ -552,9 +552,10 @@ window.runMermaid = runMermaid;</script>
 <span class="k">class</span><span class="w"> </span><span class="nc">FairDMPagination</span><span class="p">(</span><span class="n">PageNumberPagination</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Standard pagination for FairDM API endpoints.</span>
 
-<span class="sd">    The default page size is ``REST_FRAMEWORK["PAGE_SIZE"]`` and the largest a caller may ask</span>
-<span class="sd">    for is ``FAIRDM_API_MAX_PAGE_SIZE``. Both are read when a request is answered, so a change</span>
-<span class="sd">    to either setting changes the API.</span>
+<span class="sd">    The default page size is ``REST_FRAMEWORK["PAGE_SIZE"]`` and the largest a caller</span>
+<span class="sd">    may ask for is ``FAIRDM_API_MAX_PAGE_SIZE``, or ``FAIRDM_API_ANON_MAX_PAGE_SIZE``</span>
+<span class="sd">    when it is lower and the caller is not signed in. All are read when a request is</span>
+<span class="sd">    answered, so a change to any of these settings changes the API.</span>
 
 <span class="sd">    Response format::</span>
 
@@ -577,6 +578,25 @@ window.runMermaid = runMermaid;</script>
     <span class="k">def</span><span class="w"> </span><span class="nf">page_size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>
 <span class="w">        </span><span class="sd">"""The number of records in a page when the caller does not ask for another."""</span>
         <span class="k">return</span> <span class="n">api_settings</span><span class="o">.</span><span class="n">PAGE_SIZE</span>
+
+<div class="viewcode-block" id="FairDMPagination.get_page_size">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.pagination.html#fairdm.api.pagination.FairDMPagination.get_page_size">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_page_size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the requested page size, held to the caller's ceiling.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            request: The request being answered.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The requested size up to ``FAIRDM_API_MAX_PAGE_SIZE``, and for a caller who</span>
+<span class="sd">            is not signed in up to ``FAIRDM_API_ANON_MAX_PAGE_SIZE`` as well.</span>
+<span class="sd">        """</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_page_size</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">size</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
+            <span class="n">anon_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_API_ANON_MAX_PAGE_SIZE</span>  <span class="c1"># type: ignore[misc]</span>
+            <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">anon_max</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">size</span></div>
+
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">max_page_size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># type: ignore[override]</span>

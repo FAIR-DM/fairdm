@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.api.throttling" />
+<meta property="og:title" content="fairdm.core.searching" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.api.throttling.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.searching.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The limits on how often a caller may use the API. Each kind of caller has two limits, one over a short window to stop a burst and one over a day. Every rate is read from REST_FRAMEWORK[&quot;DEFAUL..." />
-<meta name="description" content="The limits on how often a caller may use the API. Each kind of caller has two limits, one over a short window to stop a burst and one over a day. Every rate is read from REST_FRAMEWORK[&quot;DEFAUL..." />
+<meta property="og:description" content="The fields each kind of record is searched by, wherever it is searched. A list’s search box, the pickers that choose a record, the site search and a registered type’s own search fields all read the..." />
+<meta name="description" content="The fields each kind of record is searched by, wherever it is searched. A list’s search box, the pickers that choose a record, the site search and a registered type’s own search fields all read the..." />
 
-    <title>fairdm.api.throttling &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.core.searching &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.api.apps" href="fairdm.api.apps.html" />
-    <link rel="prev" title="fairdm.api.filters" href="fairdm.api.filters.html" /> 
+    <link rel="next" title="fairdm.core.abstract" href="fairdm.core.abstract.html" />
+    <link rel="prev" title="fairdm.core.admin" href="fairdm.core.admin.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.api.throttling">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.core.searching">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -245,27 +245,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../project.html">Project</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -387,12 +388,12 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.api.throttling</span></li>
+    <li><a href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+    <li aria-current="page"><span class="truncate">fairdm.core.searching</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.api.throttling.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.core.searching.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
@@ -401,24 +402,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AnonBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AnonBurstThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AnonDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AnonDailyThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.SignedInThrottle"><code class="docutils literal notranslate"><span class="pre">SignedInThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.SignedInThrottle.get_cache_key"><code class="docutils literal notranslate"><span class="pre">SignedInThrottle.get_cache_key()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserBurstThrottle"><code class="docutils literal notranslate"><span class="pre">UserBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">UserBurstThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserDailyThrottle"><code class="docutils literal notranslate"><span class="pre">UserDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">UserDailyThrottle.scope</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields"><code class="docutils literal notranslate"><span class="pre">SearchFields</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.project"><code class="docutils literal notranslate"><span class="pre">SearchFields.project</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.dataset"><code class="docutils literal notranslate"><span class="pre">SearchFields.dataset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.sample"><code class="docutils literal notranslate"><span class="pre">SearchFields.sample</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.measurement"><code class="docutils literal notranslate"><span class="pre">SearchFields.measurement</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.person"><code class="docutils literal notranslate"><span class="pre">SearchFields.person</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.organization"><code class="docutils literal notranslate"><span class="pre">SearchFields.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.icontains"><code class="docutils literal notranslate"><span class="pre">SearchFields.icontains()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -429,32 +420,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.api.throttling">
-<span id="fairdm-api-throttling"></span><h1><a class="reference internal" href="#module-fairdm.api.throttling" title="fairdm.api.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api.throttling</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.api.throttling" href="#module-fairdm.api.throttling" title="Link to this heading">¶</a></h1>
-<p>The limits on how often a caller may use the API.</p>
-<p>Each kind of caller has two limits, one over a short window to stop a burst and one over a
-day. Every rate is read from <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code> under the scope
-named on its class.</p>
+          <section id="module-fairdm.core.searching">
+<span id="fairdm-core-searching"></span><h1><a class="reference internal" href="#module-fairdm.core.searching" title="fairdm.core.searching"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.searching</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.core.searching" href="#module-fairdm.core.searching" title="Link to this heading">¶</a></h1>
+<p>The fields each kind of record is searched by, wherever it is searched.</p>
+<p>A list’s search box, the pickers that choose a record, the site search and a registered
+type’s own search fields all read the fields from here, so a record found on one surface
+is found on the others.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.throttling.AnonBurstThrottle" title="fairdm.api.throttling.AnonBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AnonBurstThrottle</span></code></a></p></td>
-<td><p>Limit an anonymous caller over a short window.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.throttling.AnonDailyThrottle" title="fairdm.api.throttling.AnonDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AnonDailyThrottle</span></code></a></p></td>
-<td><p>Limit an anonymous caller over a day.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.throttling.SignedInThrottle" title="fairdm.api.throttling.SignedInThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SignedInThrottle</span></code></a></p></td>
-<td><p>Count only callers who are signed in, by who they are.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.throttling.UserBurstThrottle" title="fairdm.api.throttling.UserBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UserBurstThrottle</span></code></a></p></td>
-<td><p>Limit a signed-in caller over a short window.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.throttling.UserDailyThrottle" title="fairdm.api.throttling.UserDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UserDailyThrottle</span></code></a></p></td>
-<td><p>Limit a signed-in caller over a day.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.searching.SearchFields" title="fairdm.core.searching.SearchFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchFields</span></code></a></p></td>
+<td><p>The ORM paths each kind is searched by, as case-insensitive substrings.</p></td>
 </tr>
 </tbody>
 </table>
@@ -463,80 +442,63 @@ named on its class.</p>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.throttling.AnonBurstThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnonBurstThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#AnonBurstThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AnonBurstThrottle" href="#fairdm.api.throttling.AnonBurstThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.throttling.AnonRateThrottle</span></code></p>
-<p>Limit an anonymous caller over a short window.</p>
-<p class="rubric">Initialization</p>
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SearchFields</span></span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#SearchFields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: SearchFields" href="#fairdm.core.searching.SearchFields" title="Link to this definition">¶</a></dt>
+<dd><p>The ORM paths each kind is searched by, as case-insensitive substrings.</p>
+<p>A registered sample or measurement type is searched by its kind’s paths and by its
+own <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> as well.</p>
+<p>Attributes:
+project: A project’s name, portal ID and external identifiers.
+dataset: A dataset’s name, portal ID, external identifiers, descriptions and
+keywords.
+sample: A sample’s name, local ID and portal ID.
+measurement: A measurement’s name, local ID and portal ID.
+person: A person’s name and alternative names.
+organization: An organisation’s name and alternative names.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.api.throttling.AnonBurstThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.api.throttling.AnonBurstThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘anon_burst’</p>
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.project">
+<span class="sig-name descname"><span class="pre">project</span></span><a class="headerlink" aria-label="Link to this definition: project" href="#fairdm.core.searching.SearchFields.project" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘uuid’, ‘identifiers__value’)</p>
 </dd></dl>
 
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.throttling.AnonDailyThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnonDailyThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#AnonDailyThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AnonDailyThrottle" href="#fairdm.api.throttling.AnonDailyThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.throttling.AnonRateThrottle</span></code></p>
-<p>Limit an anonymous caller over a day.</p>
-<p class="rubric">Initialization</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.api.throttling.AnonDailyThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.api.throttling.AnonDailyThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘anon_day’</p>
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.dataset">
+<span class="sig-name descname"><span class="pre">dataset</span></span><a class="headerlink" aria-label="Link to this definition: dataset" href="#fairdm.core.searching.SearchFields.dataset" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘uuid’, ‘identifiers__value’, ‘descriptions__value’, ‘keywords__search_text’)</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><a class="headerlink" aria-label="Link to this definition: sample" href="#fairdm.core.searching.SearchFields.sample" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘local_id’, ‘uuid’)</p>
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.throttling.SignedInThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SignedInThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#SignedInThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: SignedInThrottle" href="#fairdm.api.throttling.SignedInThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.throttling.UserRateThrottle</span></code></p>
-<p>Count only callers who are signed in, by who they are.</p>
-<p>Django REST framework’s own class also counts an anonymous caller, by address. The
-anonymous throttles count those callers, so counting them here would stop them at the
-signed-in rate whenever it is the lower one.</p>
-<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.measurement">
+<span class="sig-name descname"><span class="pre">measurement</span></span><a class="headerlink" aria-label="Link to this definition: measurement" href="#fairdm.core.searching.SearchFields.measurement" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘local_id’, ‘uuid’)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.person">
+<span class="sig-name descname"><span class="pre">person</span></span><a class="headerlink" aria-label="Link to this definition: person" href="#fairdm.core.searching.SearchFields.person" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘alternative_names’)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.organization">
+<span class="sig-name descname"><span class="pre">organization</span></span><a class="headerlink" aria-label="Link to this definition: organization" href="#fairdm.core.searching.SearchFields.organization" title="Link to this definition">¶</a></dt>
+<dd><p>(‘name’, ‘alternative_names’)</p>
+</dd></dl>
+
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.api.throttling.SignedInThrottle.get_cache_key">
-<span class="sig-name descname"><span class="pre">get_cache_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#SignedInThrottle.get_cache_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_cache_key" href="#fairdm.api.throttling.SignedInThrottle.get_cache_key" title="Link to this definition">¶</a></dt>
-<dd><p>Return the caller’s key, or none for an anonymous caller.</p>
+<dt class="sig sig-object py" id="fairdm.core.searching.SearchFields.icontains">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">icontains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#SearchFields.icontains"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: icontains" href="#fairdm.core.searching.SearchFields.icontains" title="Link to this definition">¶</a></dt>
+<dd><p>Return the lookups that match each path as a case-insensitive substring.</p>
 <p>Args:
-request: The request being answered.
-view: The view answering it.</p>
+fields: ORM paths, such as <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;uuid&quot;)</span></code>.</p>
 <p>Returns:
-The cache key counting this person’s requests, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the caller
-is not signed in.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.throttling.UserBurstThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UserBurstThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#UserBurstThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: UserBurstThrottle" href="#fairdm.api.throttling.UserBurstThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.api.throttling.SignedInThrottle" title="fairdm.api.throttling.SignedInThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.api.throttling.SignedInThrottle</span></code></a></p>
-<p>Limit a signed-in caller over a short window.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.api.throttling.UserBurstThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.api.throttling.UserBurstThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘user_burst’</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.throttling.UserDailyThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UserDailyThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/throttling.html#UserDailyThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: UserDailyThrottle" href="#fairdm.api.throttling.UserDailyThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.api.throttling.SignedInThrottle" title="fairdm.api.throttling.SignedInThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.api.throttling.SignedInThrottle</span></code></a></p>
-<p>Limit a signed-in caller over a day.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.api.throttling.UserDailyThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.api.throttling.UserDailyThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘user_day’</p>
+A list of lookups, such as <code class="docutils literal notranslate"><span class="pre">[&quot;name__icontains&quot;,</span> <span class="pre">&quot;uuid__icontains&quot;]</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -548,12 +510,12 @@ is not signed in.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.api.filters.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.core.admin.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api.filters</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.admin</span></code></span></span>
               </a>
-              <a href="fairdm.api.apps.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api.apps</span></code></span></span>
+              <a href="fairdm.core.abstract.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.abstract</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -568,24 +530,14 @@ is not signed in.</p>
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AnonBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AnonBurstThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AnonDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.AnonDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AnonDailyThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.SignedInThrottle"><code class="docutils literal notranslate"><span class="pre">SignedInThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.SignedInThrottle.get_cache_key"><code class="docutils literal notranslate"><span class="pre">SignedInThrottle.get_cache_key()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserBurstThrottle"><code class="docutils literal notranslate"><span class="pre">UserBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">UserBurstThrottle.scope</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserDailyThrottle"><code class="docutils literal notranslate"><span class="pre">UserDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.throttling.UserDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">UserDailyThrottle.scope</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields"><code class="docutils literal notranslate"><span class="pre">SearchFields</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.project"><code class="docutils literal notranslate"><span class="pre">SearchFields.project</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.dataset"><code class="docutils literal notranslate"><span class="pre">SearchFields.dataset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.sample"><code class="docutils literal notranslate"><span class="pre">SearchFields.sample</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.measurement"><code class="docutils literal notranslate"><span class="pre">SearchFields.measurement</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.person"><code class="docutils literal notranslate"><span class="pre">SearchFields.person</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.organization"><code class="docutils literal notranslate"><span class="pre">SearchFields.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.icontains"><code class="docutils literal notranslate"><span class="pre">SearchFields.icontains()</span></code></a></li>
 </ul>
 </li>
 </ul>

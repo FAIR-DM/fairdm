@@ -17,7 +17,7 @@ The table lists the measurements held in published datasets, and it lists the sa
 The toolbar sits above the table.
 
 - A row of tabs above the table, one for each measurement type the portal has registered, each with its number of published records, most first. The tab of the type you are on is marked. Choosing a tab opens that type's table without reloading the page. A type with no published records has a tab too, with a count of 0.
-- A search box narrows the rows by the measurement's name and UUID, and by the other fields the type's registration lists for search.
+- A search box narrows the rows by the measurement's name, local ID and UUID, and by the other fields the type's registration lists for search.
 - A filter for the measurement's dataset. It offers only published datasets.
 - A filter for the sample the measurement was made on. It offers only samples in published datasets.
 - An **Export** menu, where the portal allows it.

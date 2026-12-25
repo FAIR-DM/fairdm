@@ -1,0 +1,101 @@
+# {py:mod}`fairdm.core.searching`
+
+```{py:module} fairdm.core.searching
+```
+
+```{autodoc2-docstring} fairdm.core.searching
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SearchFields <fairdm.core.searching.SearchFields>`
+  - ```{autodoc2-docstring} fairdm.core.searching.SearchFields
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} SearchFields
+:canonical: fairdm.core.searching.SearchFields
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields
+```
+
+````{py:attribute} project
+:canonical: fairdm.core.searching.SearchFields.project
+:value: >
+   ('name', 'uuid', 'identifiers__value')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.project
+```
+
+````
+
+````{py:attribute} dataset
+:canonical: fairdm.core.searching.SearchFields.dataset
+:value: >
+   ('name', 'uuid', 'identifiers__value', 'descriptions__value', 'keywords__search_text')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.dataset
+```
+
+````
+
+````{py:attribute} sample
+:canonical: fairdm.core.searching.SearchFields.sample
+:value: >
+   ('name', 'local_id', 'uuid')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.sample
+```
+
+````
+
+````{py:attribute} measurement
+:canonical: fairdm.core.searching.SearchFields.measurement
+:value: >
+   ('name', 'local_id', 'uuid')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.measurement
+```
+
+````
+
+````{py:attribute} person
+:canonical: fairdm.core.searching.SearchFields.person
+:value: >
+   ('name', 'alternative_names')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.person
+```
+
+````
+
+````{py:attribute} organization
+:canonical: fairdm.core.searching.SearchFields.organization
+:value: >
+   ('name', 'alternative_names')
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.organization
+```
+
+````
+
+````{py:method} icontains(fields)
+:canonical: fairdm.core.searching.SearchFields.icontains
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.searching.SearchFields.icontains
+```
+
+````
+
+`````

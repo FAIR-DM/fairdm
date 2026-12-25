@@ -548,41 +548,13 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">replaced that dictionary without these scopes is limited at the class's ``default_rate``.</span>
 <span class="sd">"""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImproperlyConfigured</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.throttling</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.throttling</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AnonBurstThrottle</span><span class="p">,</span>
     <span class="n">AnonDailyThrottle</span><span class="p">,</span>
+    <span class="n">DefaultRateMixin</span><span class="p">,</span>
     <span class="n">UserBurstThrottle</span><span class="p">,</span>
     <span class="n">UserDailyThrottle</span><span class="p">,</span>
 <span class="p">)</span>
-
-
-<div class="viewcode-block" id="DefaultRateMixin">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.autocomplete.throttling.html#fairdm.contrib.autocomplete.throttling.DefaultRateMixin">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">DefaultRateMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Fall back to the class's ``default_rate`` when the settings lack its scope.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        default_rate: The rate used when the settings do not give one for the scope.</span>
-<span class="sd">    """</span>
-
-    <span class="n">default_rate</span> <span class="o">=</span> <span class="s2">""</span>
-
-<div class="viewcode-block" id="DefaultRateMixin.get_rate">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.autocomplete.throttling.html#fairdm.contrib.autocomplete.throttling.DefaultRateMixin.get_rate">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Return the configured rate, or the default when the scope is not configured.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The rate as ``"number/period"``.</span>
-<span class="sd">        """</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_rate</span><span class="p">()</span>
-        <span class="k">except</span> <span class="n">ImproperlyConfigured</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_rate</span></div>
-</div>
-
 
 
 <div class="viewcode-block" id="AutocompleteAnonBurstThrottle">

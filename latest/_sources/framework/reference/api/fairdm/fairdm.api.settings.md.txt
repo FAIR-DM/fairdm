@@ -27,6 +27,10 @@
   - ```{autodoc2-docstring} fairdm.api.settings.FAIRDM_API_MAX_PAGE_SIZE
     :summary:
     ```
+* - {py:obj}`FAIRDM_API_ANON_MAX_PAGE_SIZE <fairdm.api.settings.FAIRDM_API_ANON_MAX_PAGE_SIZE>`
+  - ```{autodoc2-docstring} fairdm.api.settings.FAIRDM_API_ANON_MAX_PAGE_SIZE
+    :summary:
+    ```
 * - {py:obj}`REST_FRAMEWORK <fairdm.api.settings.REST_FRAMEWORK>`
   - ```{autodoc2-docstring} fairdm.api.settings.REST_FRAMEWORK
     :summary:
@@ -80,6 +84,16 @@
    1000
 
 ```{autodoc2-docstring} fairdm.api.settings.FAIRDM_API_MAX_PAGE_SIZE
+```
+
+````
+
+````{py:data} FAIRDM_API_ANON_MAX_PAGE_SIZE
+:canonical: fairdm.api.settings.FAIRDM_API_ANON_MAX_PAGE_SIZE
+:value: >
+   100
+
+```{autodoc2-docstring} fairdm.api.settings.FAIRDM_API_ANON_MAX_PAGE_SIZE
 ```
 
 ````

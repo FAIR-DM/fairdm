@@ -240,12 +240,14 @@ Record results are grouped in this order. A record appears once, in its first gr
 
 ## Searching
 
+A field searches a kind of record by the same fields as the list of that kind and the site search, defined once in {py:class}`~fairdm.core.searching.SearchFields`. A field narrowed to a registered sample or measurement type with `type` searches that type's own [`search_fields`](../../portal-developers/reference/model-configuration.md#search_fields) as well. A sample's identifier values are searched by its field only.
+
 | Kind | Found by (contains, ignoring case) | Listed first when typed exactly |
 |---|---|---|
-| Project | Name | UUID |
-| Dataset | Name | UUID |
-| Sample | Name, local ID, identifier value | Local ID, UUID, identifier value |
-| Measurement | Name, local ID | Local ID, UUID |
+| Project | Name, UUID, identifier value | UUID |
+| Dataset | Name, UUID, identifier value, description text, keywords | UUID |
+| Sample | Name, local ID, UUID, identifier value | Local ID, UUID, identifier value |
+| Measurement | Name, local ID, UUID | Local ID, UUID |
 | Person | Name, alternative names | ORCID iD |
 | Organization | Name, alternative names | ROR identifier |
 | Publication | Title, author's name | DOI |
@@ -286,7 +288,7 @@ The addresses are under the `autocomplete` namespace and the `autocomplete/` pat
 
 ### Request rates
 
-Each address limits a caller with four throttles in {py:mod}`fairdm.contrib.autocomplete.throttling`. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`, and a scope left out uses the class's `default_rate`.
+Each address limits a caller with four throttles in {py:mod}`fairdm.contrib.autocomplete.throttling`, built on the classes in {py:mod}`fairdm.throttling`. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`, and a scope left out uses the class's `default_rate`.
 
 | Throttle class | Scope | Default rate |
 |---|---|---|

@@ -555,6 +555,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">cast</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">Promise</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_lazy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
@@ -639,14 +640,25 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="ApiDescription.limits">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.ApiDescription.limits">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">limits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""List the request limits as the settings hold them.</span>
+<span class="w">        </span><span class="sd">"""List the API's request limits as the settings hold them.</span>
+
+<span class="sd">        Only the scopes of the API's own throttle classes are listed. The rates</span>
+<span class="sd">        dictionary also holds the limits of other addresses, such as the site search.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A Markdown section with one line per configured rate, or an empty section</span>
 <span class="sd">            when no rate is set.</span>
 <span class="sd">        """</span>
         <span class="n">rates</span> <span class="o">=</span> <span class="n">api_settings</span><span class="o">.</span><span class="n">DEFAULT_THROTTLE_RATES</span> <span class="ow">or</span> <span class="p">{}</span>
-        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"- `</span><span class="si">{</span><span class="n">scope</span><span class="si">}</span><span class="s2">`: </span><span class="si">{</span><span class="n">rate</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">scope</span><span class="p">,</span> <span class="n">rate</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">rate</span><span class="p">]</span>
+        <span class="n">scopes</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">throttle</span><span class="p">,</span> <span class="s2">"scope"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">throttle</span> <span class="ow">in</span> <span class="n">api_settings</span><span class="o">.</span><span class="n">DEFAULT_THROTTLE_CLASSES</span>
+        <span class="p">}</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"- `</span><span class="si">{</span><span class="n">scope</span><span class="si">}</span><span class="s2">`: </span><span class="si">{</span><span class="n">rate</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">for</span> <span class="n">scope</span><span class="p">,</span> <span class="n">rate</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">rate</span> <span class="ow">and</span> <span class="n">scope</span> <span class="ow">in</span> <span class="n">scopes</span>
+        <span class="p">]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">"### Limits</span><span class="se">\n\n</span><span class="s2">The portal sets no limit on requests."</span>
         <span class="k">return</span> <span class="p">(</span>
@@ -669,12 +681,18 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">pagination_class</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">"### Paging</span><span class="se">\n\n</span><span class="s2">A list returns all its records in one response."</span>
         <span class="n">pagination</span> <span class="o">=</span> <span class="n">pagination_class</span><span class="p">()</span>
+        <span class="n">anon_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_API_ANON_MAX_PAGE_SIZE</span><span class="p">,</span>  <span class="c1"># type: ignore[misc]</span>
+            <span class="n">pagination</span><span class="o">.</span><span class="n">max_page_size</span><span class="p">,</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="s2">"### Paging</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="sa">f</span><span class="s2">"A list returns </span><span class="si">{</span><span class="n">pagination</span><span class="o">.</span><span class="n">page_size</span><span class="si">}</span><span class="s2"> records a page unless "</span>
             <span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">pagination</span><span class="o">.</span><span class="n">page_size_query_param</span><span class="si">}</span><span class="s2">` asks for another number, up to "</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pagination</span><span class="o">.</span><span class="n">max_page_size</span><span class="si">}</span><span class="s2">. Follow `next` in the response to read the "</span>
-            <span class="sa">f</span><span class="s2">"following page."</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pagination</span><span class="o">.</span><span class="n">max_page_size</span><span class="si">}</span><span class="s2">, or up to "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">anon_max</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"when the caller is not signed in. Follow `next` in the response to read "</span>
+            <span class="sa">f</span><span class="s2">"the following page."</span>
         <span class="p">)</span></div>
 </div>
 

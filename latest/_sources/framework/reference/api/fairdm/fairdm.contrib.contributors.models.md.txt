@@ -354,6 +354,16 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
+````{py:attribute} indexes
+:canonical: fairdm.contrib.contributors.models.Contributor.Meta.indexes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.contributors.models.Contributor.Meta.indexes
+```
+
+````
+
 `````
 
 ````{py:method} record_fetch(data)

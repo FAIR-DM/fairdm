@@ -16,7 +16,7 @@ It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which 
    :start-at: REST_FRAMEWORK
    ```
 
-   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API reads four scopes, `anon_burst`, `anon_day`, `user_burst` and `user_day`. Assign entries and never a new dictionary, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) says, so the four scopes stay.
+   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API reads four scopes, `anon_burst`, `anon_day`, `user_burst` and `user_day`. The site search, for visitors who are not signed in, reads `search_anon_burst` for the results page, `search_panel_anon_burst` for the search dialog and `search_anon_day` for both. Assign entries and never a new dictionary, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) says, so the four API scopes stay. A site-search scope left out keeps its starting rate.
 
 3. Restart the portal.
 

@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`DefaultRateMixin <fairdm.contrib.autocomplete.throttling.DefaultRateMixin>`
-  - ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.DefaultRateMixin
-    :summary:
-    ```
 * - {py:obj}`AutocompleteAnonBurstThrottle <fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle>`
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle
     :summary:
@@ -39,35 +35,10 @@
 
 ### API
 
-`````{py:class} DefaultRateMixin
-:canonical: fairdm.contrib.autocomplete.throttling.DefaultRateMixin
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.DefaultRateMixin
-```
-
-````{py:attribute} default_rate
-:canonical: fairdm.contrib.autocomplete.throttling.DefaultRateMixin.default_rate
-:value: <Multiline-String>
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.DefaultRateMixin.default_rate
-```
-
-````
-
-````{py:method} get_rate()
-:canonical: fairdm.contrib.autocomplete.throttling.DefaultRateMixin.get_rate
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.DefaultRateMixin.get_rate
-```
-
-````
-
-`````
-
 `````{py:class} AutocompleteAnonBurstThrottle()
 :canonical: fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:obj}`fairdm.api.throttling.AnonBurstThrottle`
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.AnonBurstThrottle`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle
 ```
@@ -103,7 +74,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:ob
 `````{py:class} AutocompleteAnonDailyThrottle()
 :canonical: fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:obj}`fairdm.api.throttling.AnonDailyThrottle`
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.AnonDailyThrottle`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle
 ```
@@ -139,7 +110,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:ob
 `````{py:class} AutocompleteUserBurstThrottle()
 :canonical: fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:obj}`fairdm.api.throttling.UserBurstThrottle`
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.UserBurstThrottle`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle
 ```
@@ -175,7 +146,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:ob
 `````{py:class} AutocompleteUserDailyThrottle()
 :canonical: fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.throttling.DefaultRateMixin`, {py:obj}`fairdm.api.throttling.UserDailyThrottle`
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.UserDailyThrottle`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle
 ```

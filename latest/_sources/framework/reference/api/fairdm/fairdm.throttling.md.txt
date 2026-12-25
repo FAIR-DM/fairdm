@@ -1,0 +1,336 @@
+# {py:mod}`fairdm.throttling`
+
+```{py:module} fairdm.throttling
+```
+
+```{autodoc2-docstring} fairdm.throttling
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DefaultRateMixin <fairdm.throttling.DefaultRateMixin>`
+  - ```{autodoc2-docstring} fairdm.throttling.DefaultRateMixin
+    :summary:
+    ```
+* - {py:obj}`AnonBurstThrottle <fairdm.throttling.AnonBurstThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.AnonBurstThrottle
+    :summary:
+    ```
+* - {py:obj}`AnonDailyThrottle <fairdm.throttling.AnonDailyThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.AnonDailyThrottle
+    :summary:
+    ```
+* - {py:obj}`SignedInThrottle <fairdm.throttling.SignedInThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.SignedInThrottle
+    :summary:
+    ```
+* - {py:obj}`UserBurstThrottle <fairdm.throttling.UserBurstThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.UserBurstThrottle
+    :summary:
+    ```
+* - {py:obj}`UserDailyThrottle <fairdm.throttling.UserDailyThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.UserDailyThrottle
+    :summary:
+    ```
+* - {py:obj}`SearchAnonBurstThrottle <fairdm.throttling.SearchAnonBurstThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.SearchAnonBurstThrottle
+    :summary:
+    ```
+* - {py:obj}`SearchPanelAnonBurstThrottle <fairdm.throttling.SearchPanelAnonBurstThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.SearchPanelAnonBurstThrottle
+    :summary:
+    ```
+* - {py:obj}`SearchAnonDailyThrottle <fairdm.throttling.SearchAnonDailyThrottle>`
+  - ```{autodoc2-docstring} fairdm.throttling.SearchAnonDailyThrottle
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`seconds_to_wait <fairdm.throttling.seconds_to_wait>`
+  - ```{autodoc2-docstring} fairdm.throttling.seconds_to_wait
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} seconds_to_wait(request, view, throttle_classes)
+:canonical: fairdm.throttling.seconds_to_wait
+
+```{autodoc2-docstring} fairdm.throttling.seconds_to_wait
+```
+````
+
+`````{py:class} DefaultRateMixin
+:canonical: fairdm.throttling.DefaultRateMixin
+
+```{autodoc2-docstring} fairdm.throttling.DefaultRateMixin
+```
+
+````{py:attribute} default_rate
+:canonical: fairdm.throttling.DefaultRateMixin.default_rate
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.throttling.DefaultRateMixin.default_rate
+```
+
+````
+
+````{py:method} get_rate()
+:canonical: fairdm.throttling.DefaultRateMixin.get_rate
+
+```{autodoc2-docstring} fairdm.throttling.DefaultRateMixin.get_rate
+```
+
+````
+
+`````
+
+`````{py:class} AnonBurstThrottle()
+:canonical: fairdm.throttling.AnonBurstThrottle
+
+Bases: {py:obj}`rest_framework.throttling.AnonRateThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.AnonBurstThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.AnonBurstThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.AnonBurstThrottle.scope
+:value: >
+   'anon_burst'
+
+```{autodoc2-docstring} fairdm.throttling.AnonBurstThrottle.scope
+```
+
+````
+
+`````
+
+`````{py:class} AnonDailyThrottle()
+:canonical: fairdm.throttling.AnonDailyThrottle
+
+Bases: {py:obj}`rest_framework.throttling.AnonRateThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.AnonDailyThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.AnonDailyThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.AnonDailyThrottle.scope
+:value: >
+   'anon_day'
+
+```{autodoc2-docstring} fairdm.throttling.AnonDailyThrottle.scope
+```
+
+````
+
+`````
+
+`````{py:class} SignedInThrottle()
+:canonical: fairdm.throttling.SignedInThrottle
+
+Bases: {py:obj}`rest_framework.throttling.UserRateThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.SignedInThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.SignedInThrottle.__init__
+```
+
+````{py:method} get_cache_key(request, view)
+:canonical: fairdm.throttling.SignedInThrottle.get_cache_key
+
+```{autodoc2-docstring} fairdm.throttling.SignedInThrottle.get_cache_key
+```
+
+````
+
+`````
+
+`````{py:class} UserBurstThrottle()
+:canonical: fairdm.throttling.UserBurstThrottle
+
+Bases: {py:obj}`fairdm.throttling.SignedInThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.UserBurstThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.UserBurstThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.UserBurstThrottle.scope
+:value: >
+   'user_burst'
+
+```{autodoc2-docstring} fairdm.throttling.UserBurstThrottle.scope
+```
+
+````
+
+`````
+
+`````{py:class} UserDailyThrottle()
+:canonical: fairdm.throttling.UserDailyThrottle
+
+Bases: {py:obj}`fairdm.throttling.SignedInThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.UserDailyThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.UserDailyThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.UserDailyThrottle.scope
+:value: >
+   'user_day'
+
+```{autodoc2-docstring} fairdm.throttling.UserDailyThrottle.scope
+```
+
+````
+
+`````
+
+`````{py:class} SearchAnonBurstThrottle()
+:canonical: fairdm.throttling.SearchAnonBurstThrottle
+
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.AnonBurstThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonBurstThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonBurstThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.SearchAnonBurstThrottle.scope
+:value: >
+   'search_anon_burst'
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonBurstThrottle.scope
+```
+
+````
+
+````{py:attribute} default_rate
+:canonical: fairdm.throttling.SearchAnonBurstThrottle.default_rate
+:value: >
+   '30/minute'
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonBurstThrottle.default_rate
+```
+
+````
+
+`````
+
+`````{py:class} SearchPanelAnonBurstThrottle()
+:canonical: fairdm.throttling.SearchPanelAnonBurstThrottle
+
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.AnonBurstThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.SearchPanelAnonBurstThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.SearchPanelAnonBurstThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.SearchPanelAnonBurstThrottle.scope
+:value: >
+   'search_panel_anon_burst'
+
+```{autodoc2-docstring} fairdm.throttling.SearchPanelAnonBurstThrottle.scope
+```
+
+````
+
+````{py:attribute} default_rate
+:canonical: fairdm.throttling.SearchPanelAnonBurstThrottle.default_rate
+:value: >
+   '120/minute'
+
+```{autodoc2-docstring} fairdm.throttling.SearchPanelAnonBurstThrottle.default_rate
+```
+
+````
+
+`````
+
+`````{py:class} SearchAnonDailyThrottle()
+:canonical: fairdm.throttling.SearchAnonDailyThrottle
+
+Bases: {py:obj}`fairdm.throttling.DefaultRateMixin`, {py:obj}`fairdm.throttling.AnonDailyThrottle`
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonDailyThrottle
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonDailyThrottle.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.throttling.SearchAnonDailyThrottle.scope
+:value: >
+   'search_anon_day'
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonDailyThrottle.scope
+```
+
+````
+
+````{py:attribute} default_rate
+:canonical: fairdm.throttling.SearchAnonDailyThrottle.default_rate
+:value: >
+   '1000/day'
+
+```{autodoc2-docstring} fairdm.throttling.SearchAnonDailyThrottle.default_rate
+```
+
+````
+
+`````

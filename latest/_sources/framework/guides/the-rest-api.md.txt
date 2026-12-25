@@ -108,7 +108,7 @@ The result is two addresses, `/api/v1/loans/` and `/api/v1/loans/{id}/`, named `
 
 The API knows a caller by a token or by the portal's session. FairDM sets `knox.auth.TokenAuthentication` first, because DRF answers a visitor `403` instead of `401` when the first authenticator has no way to say how to sign in. A token is created on the person's account pages ([ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md)), sent as `Authorization: Token <token>`, and acts as that person. One that doesn't exist is answered `401`. [A how-to](../how-to/restrict-api-tokens-to-some-people.md) limits who may create one.
 
-Each kind of caller has a burst limit and a daily limit. The four throttles are in `fairdm.api.throttling`, each on a scope named for it:
+Each kind of caller has a burst limit and a daily limit. The four throttles are in `fairdm.throttling`, each on a scope named for it:
 
 | Scope | Default | Counts |
 |---|---|---|

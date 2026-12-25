@@ -25,34 +25,12 @@
     ```
 ````
 
-### Data
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`SEARCH_FIELDS <fairdm.core.sample.filters.SEARCH_FIELDS>`
-  - ```{autodoc2-docstring} fairdm.core.sample.filters.SEARCH_FIELDS
-    :summary:
-    ```
-````
-
 ### API
-
-````{py:data} SEARCH_FIELDS
-:canonical: fairdm.core.sample.filters.SEARCH_FIELDS
-:value: >
-   ['name', 'local_id', 'uuid']
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SEARCH_FIELDS
-```
-
-````
 
 ``````{py:class} SampleFilterMixin(data=None, queryset=None, *, request=None, prefix=None)
 :canonical: fairdm.core.sample.filters.SampleFilterMixin
 
-Bases: {py:obj}`django_filters.FilterSet`
+Bases: {py:obj}`fairdm.core.filters.DatasetRecordFilterSet`
 
 ```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin
 ```
@@ -83,52 +61,12 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ````
 
-````{py:attribute} dataset
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.dataset
-:value: >
-   'RecordMultipleFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.dataset
-```
-
-````
-
 ````{py:attribute} q
 :canonical: fairdm.core.sample.filters.SampleFilterMixin.q
 :value: >
    'SearchFilter(...)'
 
 ```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.q
-```
-
-````
-
-````{py:attribute} description
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.description
-:value: >
-   'CharFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.description
-```
-
-````
-
-````{py:attribute} date_after
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.date_after
-:value: >
-   'PartialDateFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.date_after
-```
-
-````
-
-````{py:attribute} date_before
-:canonical: fairdm.core.sample.filters.SampleFilterMixin.date_before
-:value: >
-   'PartialDateFilter(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.filters.SampleFilterMixin.date_before
 ```
 
 ````

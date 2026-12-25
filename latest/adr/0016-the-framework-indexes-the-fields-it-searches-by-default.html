@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Status: accepted Decision: A registration declares which of its type’s fields search covers. Where it declares none, search covers the record’s name. The framework indexes what it searches by defau..." />
-<meta name="description" content="Status: accepted Decision: A registration declares which of its type’s fields search covers. Where it declares none, search covers the record’s name. The framework indexes what it searches by defau..." />
+<meta property="og:description" content="Status: accepted Decision: A registration declares which of its type’s fields search covers. Where it declares none, search covers the fields every record of its kind is searched by ( fairdm.core.s..." />
+<meta name="description" content="Status: accepted Decision: A registration declares which of its type’s fields search covers. Where it declares none, search covers the fields every record of its kind is searched by ( fairdm.core.s..." />
 
     <title>ADR 0016 — The framework indexes the fields it searches by default &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -245,27 +245,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/project.html">Project</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -398,6 +399,8 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#decision">Decision</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-indexed">What is indexed</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-not-indexed">What is not indexed</a></li>
 <li><a class="daisy-toc-link reference internal" href="#why">Why</a></li>
 <li><a class="daisy-toc-link reference internal" href="#consequences">Consequences</a></li>
 </ul>
@@ -410,11 +413,50 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="decision">
 <h2>Decision<a class="headerlink" aria-label="Link to this heading: Decision" href="#decision" title="Link to this heading">¶</a></h2>
 <p>A registration declares which of its type’s fields search covers. Where it declares none, search
-covers the record’s name.</p>
-<p>The framework indexes what it searches by default, and no further. A field a model author names in
-<code class="docutils literal notranslate"><span class="pre">search_fields</span></code> is the author’s to index, and the documentation says so.</p>
+covers the fields every record of its kind is searched by (<code class="docutils literal notranslate"><span class="pre">fairdm.core.searching.SearchFields</span></code>).</p>
+<p>The framework indexes the text fields of its own models that it searches by default, and no
+further. A field a model author names in <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> is the author’s to index, and the
+documentation says so, with an example.</p>
 <p>A declared path that names no field, or that resolves to a field a substring match cannot read, is
 refused when the server starts rather than on the first search a visitor types.</p>
+</section>
+<section id="what-is-indexed">
+<h2>What is indexed<a class="headerlink" aria-label="Link to this heading: What is indexed" href="#what-is-indexed" title="Link to this heading">¶</a></h2>
+<p>PostgreSQL runs a case-insensitive substring match (<code class="docutils literal notranslate"><span class="pre">icontains</span></code>) as
+<code class="docutils literal notranslate"><span class="pre">UPPER(column::text)</span> <span class="pre">LIKE</span> <span class="pre">UPPER('%word%')</span></code>. An index on the bare column is never used for it. The
+framework therefore adds a GIN index with trigram operators (<code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code>) on exactly that expression,
+through <code class="docutils literal notranslate"><span class="pre">fairdm.db.indexes.trigram_index</span></code>:</p>
+<ul class="simple">
+<li><p>the name of a sample, measurement, person and organisation;</p></li>
+<li><p>the local ID of a sample and of a measurement;</p></li>
+<li><p>the UUID of a sample and measurement, read as text;</p></li>
+<li><p>the alternative names of a person and an organisation, read as text;</p></li>
+<li><p>the value of a sample identifier.</p></li>
+</ul>
+<p>A project’s visibility and status carry ordinary B-tree indexes, because lists and permission
+checks filter on them.</p>
+<p>The extension is installed by the first of these migrations. It is a trusted extension from
+PostgreSQL 13, so the database owner can create it; a database user who cannot must create it
+beforehand.</p>
+<p>A search matches a record when any one of its fields matches, so one field without an index makes
+PostgreSQL read the whole table for the search however many of the others have one. That is why the
+UUID and the alternative names are indexed although nobody types most of them. A project’s and a
+dataset’s search is the exception named below.</p>
+</section>
+<section id="what-is-not-indexed">
+<h2>What is not indexed<a class="headerlink" aria-label="Link to this heading: What is not indexed" href="#what-is-not-indexed" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>The long description text</strong> of a dataset (<code class="docutils literal notranslate"><span class="pre">descriptions__value</span></code>). A trigram index over free
+text is large and slow to maintain, so the dataset list’s search reads the table.</p></li>
+<li><p><strong>Keywords</strong> (<code class="docutils literal notranslate"><span class="pre">keywords__search_text</span></code>), which belong to another package’s model.</p></li>
+<li><p><strong>Projects and datasets.</strong> Their search matches the record’s own name and UUID together with the
+value of its identifiers, which are on a table of their own. PostgreSQL cannot combine an index on
+one table with a match on a joined table in the same condition, so it uses no index on either
+table and reads the rows. Indexing those columns would cost every write and speed up nothing, so
+there are none. Ranked search (issue 881) is where that is changed. A project’s visibility and
+status are the exceptions: they carry B-tree indexes.</p></li>
+<li><p><strong>A registration’s own <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>.</strong> They are the author’s to index.</p></li>
+</ul>
 </section>
 <section id="why">
 <h2>Why<a class="headerlink" aria-label="Link to this heading: Why" href="#why" title="Link to this heading">¶</a></h2>
@@ -439,6 +481,9 @@ geometry is refused. It cannot be asked as a question about lookups, because Dja
 <p>Search behaviour is a property of a registration, readable from it without running anything.</p>
 <p>A portal that adds a searchable field and no index gets a sequential scan, and that is the portal’s
 call to make. The framework does not prevent it.</p>
+<p>A portal’s database needs the <code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code> extension, and the user that runs the migrations must be
+able to create it.</p>
+<p>Writing a record updates its trigram indexes, which costs more than a B-tree index does.</p>
 </section>
 </section>
 
@@ -463,6 +508,8 @@ call to make. The framework does not prevent it.</p>
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#decision">Decision</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-indexed">What is indexed</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-not-indexed">What is not indexed</a></li>
 <li><a class="daisy-toc-link reference internal" href="#why">Why</a></li>
 <li><a class="daisy-toc-link reference internal" href="#consequences">Consequences</a></li>
 </ul>

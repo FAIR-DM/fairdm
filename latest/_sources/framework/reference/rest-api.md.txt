@@ -322,7 +322,7 @@ Every list is paged by {py:class}`~fairdm.api.pagination.FairDMPagination`.
 | `next`, `previous` | The addresses of the pages either side, or `null`. |
 | `results` | The records of this page. |
 
-A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records, `100` by default, unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE`, `1000` by default, whatever the caller asks. Both are read when a request is answered.
+A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records, `100` by default, unless `?page_size=` asks for another number, and no page holds more than `FAIRDM_API_MAX_PAGE_SIZE`, `1000` by default, whatever the caller asks, or more than `FAIRDM_API_ANON_MAX_PAGE_SIZE`, `100` by default, when the caller is not signed in and that is the lower. All are read when a request is answered.
 
 ### Ordering
 
@@ -483,7 +483,7 @@ Two writes that reach the same record at once are applied in turn and the later 
 
 ## Limits and origins
 
-Four throttles in {py:mod}`fairdm.api.throttling` limit each caller over a minute and over a day, and a signed-in caller is allowed more than an anonymous one. Every rate is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` under the scope on its class.
+Four throttles in {py:mod}`fairdm.throttling` limit each caller over a minute and over a day, and a signed-in caller is allowed more than an anonymous one. Every rate is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` under the scope on its class.
 
 | Throttle class | Scope | Default rate |
 |---|---|---|

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fairdm.api.throttling &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.db.indexes &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -423,7 +423,7 @@ window.runMermaid = runMermaid;</script>
   <script defer src="../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="_modules/fairdm/api/throttling">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="_modules/fairdm/db/indexes">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -531,7 +531,7 @@ window.runMermaid = runMermaid;</script>
   <ul>
     <li><a href="../../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../../index.html">Module code</a></li>
-    <li aria-current="page"><span class="truncate">fairdm.api.throttling</span></li>
+    <li aria-current="page"><span class="truncate">fairdm.db.indexes</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -539,80 +539,35 @@ window.runMermaid = runMermaid;</script>
             </div>
           </div>
         <article class="daisy-sphinx-content">
-          <h1>Source code for fairdm.api.throttling</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""The limits on how often a caller may use the API.</span>
+          <h1>Source code for fairdm.db.indexes</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The indexes that make a case-insensitive substring search fast."""</span>
 
-<span class="sd">Each kind of caller has two limits, one over a short window to stop a burst and one over a</span>
-<span class="sd">day. Every rate is read from ``REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`` under the scope</span>
-<span class="sd">named on its class.</span>
-<span class="sd">"""</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.throttling</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnonRateThrottle</span><span class="p">,</span> <span class="n">UserRateThrottle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.postgres.indexes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GinIndex</span><span class="p">,</span> <span class="n">OpClass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cast</span><span class="p">,</span> <span class="n">Upper</span>
 
 
-<div class="viewcode-block" id="AnonBurstThrottle">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.AnonBurstThrottle">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AnonBurstThrottle</span><span class="p">(</span><span class="n">AnonRateThrottle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Limit an anonymous caller over a short window."""</span>
+<div class="viewcode-block" id="trigram_index">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.db.indexes.html#fairdm.db.indexes.trigram_index">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">trigram_index</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the index that ``icontains`` on a field reads.</span>
 
-    <span class="n">scope</span> <span class="o">=</span> <span class="s2">"anon_burst"</span></div>
+<span class="sd">    PostgreSQL runs ``icontains`` as ``UPPER(column::text) LIKE UPPER(pattern)``, so an</span>
+<span class="sd">    index on the bare column is never used. This one is on the same expression, and it</span>
+<span class="sd">    needs the ``pg_trgm`` extension. A model lists it in its own ``Meta.indexes``,</span>
+<span class="sd">    because a ``Meta`` that sets ``indexes`` replaces an inherited list.</span>
 
+<span class="sd">    Args:</span>
+<span class="sd">        field: The name of a field that is searched as text: a ``CharField``, a</span>
+<span class="sd">            ``TextField``, a ``UUIDField`` or a ``JSONField``.</span>
+<span class="sd">        name: The index name, 30 characters or fewer.</span>
 
-
-<div class="viewcode-block" id="AnonDailyThrottle">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.AnonDailyThrottle">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">AnonDailyThrottle</span><span class="p">(</span><span class="n">AnonRateThrottle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Limit an anonymous caller over a day."""</span>
-
-    <span class="n">scope</span> <span class="o">=</span> <span class="s2">"anon_day"</span></div>
-
-
-
-<div class="viewcode-block" id="SignedInThrottle">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.SignedInThrottle">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">SignedInThrottle</span><span class="p">(</span><span class="n">UserRateThrottle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Count only callers who are signed in, by who they are.</span>
-
-<span class="sd">    Django REST framework's own class also counts an anonymous caller, by address. The</span>
-<span class="sd">    anonymous throttles count those callers, so counting them here would stop them at the</span>
-<span class="sd">    signed-in rate whenever it is the lower one.</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        A GIN index on the field's upper-cased text with trigram operators.</span>
 <span class="sd">    """</span>
-
-<div class="viewcode-block" id="SignedInThrottle.get_cache_key">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.SignedInThrottle.get_cache_key">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_cache_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Return the caller's key, or none for an anonymous caller.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            request: The request being answered.</span>
-<span class="sd">            view: The view answering it.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The cache key counting this person's requests, or ``None`` when the caller</span>
-<span class="sd">            is not signed in.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_cache_key</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span></div>
-</div>
-
-
-
-<div class="viewcode-block" id="UserBurstThrottle">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.UserBurstThrottle">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">UserBurstThrottle</span><span class="p">(</span><span class="n">SignedInThrottle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Limit a signed-in caller over a short window."""</span>
-
-    <span class="n">scope</span> <span class="o">=</span> <span class="s2">"user_burst"</span></div>
-
-
-
-<div class="viewcode-block" id="UserDailyThrottle">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.api.throttling.html#fairdm.api.throttling.UserDailyThrottle">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">UserDailyThrottle</span><span class="p">(</span><span class="n">SignedInThrottle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Limit a signed-in caller over a day."""</span>
-
-    <span class="n">scope</span> <span class="o">=</span> <span class="s2">"user_day"</span></div>
+    <span class="k">return</span> <span class="n">GinIndex</span><span class="p">(</span>
+        <span class="n">OpClass</span><span class="p">(</span><span class="n">Upper</span><span class="p">(</span><span class="n">Cast</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">TextField</span><span class="p">())),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"gin_trgm_ops"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span>
+    <span class="p">)</span></div>
 
 </pre></div>
         </article>

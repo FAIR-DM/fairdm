@@ -416,6 +416,14 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 
 ````
 
+````{py:method} matching(query)
+:canonical: fairdm.contrib.autocomplete.views.RecordAutocompleteView.matching
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RecordAutocompleteView.matching
+```
+
+````
+
 ````{py:method} search(queryset, query)
 :canonical: fairdm.contrib.autocomplete.views.RecordAutocompleteView.search
 
@@ -495,7 +503,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.RecordAutocompleteView`
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.DatasetAutocompleteView.search_lookups
 :value: >
-   ['name__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.DatasetAutocompleteView.search_lookups
 ```
@@ -585,7 +593,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.RecordAutocompleteView`
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.ProjectAutocompleteView.search_lookups
 :value: >
-   ['name__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ProjectAutocompleteView.search_lookups
 ```
@@ -674,6 +682,22 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.RecordAutocompleteView`
 
 ````
 
+````{py:method} requested_type()
+:canonical: fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView.requested_type
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView.requested_type
+```
+
+````
+
+````{py:method} matching(query)
+:canonical: fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView.matching
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView.matching
+```
+
+````
+
 ````{py:method} get_value_fields()
 :canonical: fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields
 
@@ -729,7 +753,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.SampleAutocompleteView.search_lookups
 :value: >
-   ['name__icontains', 'local_id__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.SampleAutocompleteView.search_lookups
 ```
@@ -764,10 +788,10 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView
 
 ````
 
-````{py:method} search(queryset, query)
-:canonical: fairdm.contrib.autocomplete.views.SampleAutocompleteView.search
+````{py:method} matching(query)
+:canonical: fairdm.contrib.autocomplete.views.SampleAutocompleteView.matching
 
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.SampleAutocompleteView.search
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.SampleAutocompleteView.matching
 ```
 
 ````
@@ -811,7 +835,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.MeasurementAutocompleteView.search_lookups
 :value: >
-   ['name__icontains', 'local_id__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.MeasurementAutocompleteView.search_lookups
 ```
@@ -1001,7 +1025,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.ContributorAutocompleteView`
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.PersonAutocompleteView.search_lookups
 :value: >
-   ['name__icontains', 'alternative_names__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.PersonAutocompleteView.search_lookups
 ```
@@ -1118,7 +1142,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.ContributorAutocompleteView`
 ````{py:attribute} search_lookups
 :canonical: fairdm.contrib.autocomplete.views.OrganizationAutocompleteView.search_lookups
 :value: >
-   ['name__icontains', 'alternative_names__icontains']
+   'icontains(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.OrganizationAutocompleteView.search_lookups
 ```

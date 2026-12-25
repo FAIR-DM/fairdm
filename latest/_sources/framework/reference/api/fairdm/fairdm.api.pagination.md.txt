@@ -50,6 +50,14 @@ Bases: {py:obj}`rest_framework.pagination.PageNumberPagination`
 
 ````
 
+````{py:method} get_page_size(request) -> int | None
+:canonical: fairdm.api.pagination.FairDMPagination.get_page_size
+
+```{autodoc2-docstring} fairdm.api.pagination.FairDMPagination.get_page_size
+```
+
+````
+
 ````{py:property} max_page_size
 :canonical: fairdm.api.pagination.FairDMPagination.max_page_size
 :type: int | None

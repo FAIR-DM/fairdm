@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.db.indexes`
+
+```{py:module} fairdm.db.indexes
+```
+
+```{autodoc2-docstring} fairdm.db.indexes
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`trigram_index <fairdm.db.indexes.trigram_index>`
+  - ```{autodoc2-docstring} fairdm.db.indexes.trigram_index
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} trigram_index(field, name)
+:canonical: fairdm.db.indexes.trigram_index
+
+```{autodoc2-docstring} fairdm.db.indexes.trigram_index
+```
+````
