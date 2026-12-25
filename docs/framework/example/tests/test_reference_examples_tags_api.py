@@ -553,3 +553,14 @@ class TestOverviewPluginExamples:
         found = list(overview_plugins.visible_samples(anonymous))
 
         assert found == [sample]
+
+
+class TestOverviewBlockExamples:
+    def test_the_loans_template_fills_the_manage_block_beside_edit(self):
+        source = EXAMPLE / "loans" / "templates" / "loans" / "sample_overview.html"
+        text = source.read_text()
+
+        blocks = re.findall(r"{% block ([\w.]+) %}", text)
+
+        assert blocks == ["overview.manage"]
+        assert "{{ block.super }}" in text

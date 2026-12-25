@@ -498,7 +498,7 @@ def test_every_block_the_page_lists_is_in_the_shared_template():
     page = (REPO / "fairdm/templates/overview/page.html").read_text()
     blocks = set(re.findall(r"{% block ([\w.]+)", page))
     text = (REPO / "docs/framework/reference/overview-page-blocks.md").read_text()
-    listed = set(re.findall(r"^\| `(overview\.\w+)` \|", text, flags=re.M))
+    listed = set(re.findall(r"^### `(overview\.\w+)`", text, flags=re.M))
 
     assert listed & blocks == {name for name in blocks if name.startswith("overview.")}
     assert {"page.title", "page.content", "head", "extra_js"} <= blocks
