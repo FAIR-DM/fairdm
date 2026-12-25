@@ -109,7 +109,7 @@ Import and export read the registry too, to [build the columns of a type's file]
 
 ## Queries on a type
 
-A listing queries the type's default manager with the methods every sample or measurement queryset has: `published()`, `outside_private_projects()` and `with_related()`. A type that gets its own queryset methods has to keep them. Subclass `MeasurementQuerySet`, or `SampleQuerySet` for a sample type, not `QuerySet`:
+A listing queries the type's default manager with the methods every sample or measurement queryset has: `published()`, `outside_private_projects()` and `with_related()`. A type that gets its own queryset methods has to keep them. Subclass `MeasurementQuerySet`, or `SampleQuerySet` for a sample type, not `QuerySet`. The sediment cores portal keeps this one in `cores`, its second app beside `sediments`:
 
 ```{literalinclude} ../example/cores/grain_sizes.py
 :language: python
