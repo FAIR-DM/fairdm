@@ -16,7 +16,7 @@ from fairdm.api.filters import get_public_filter
 from fairdm.api.permissions import FairDMObjectPermissions
 from fairdm.api.router import fairdm_api_router
 from fairdm.api.serializers import BaseSampleSerializer
-from fairdm.api.viewsets import generate_viewset, model_to_slug
+from fairdm.api.endpoints import generate_viewset, model_to_slug
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory

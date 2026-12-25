@@ -26,7 +26,7 @@ Every route name is in the `api` namespace, so it never clashes with a page of t
 | `/api/v1/schema/` | GET | `api:api-schema` | The OpenAPI 3 schema, as YAML, or as JSON with `?format=json`. |
 | `/api/v1/docs/` | GET | `api:api-docs` | Swagger UI, drawn from the schema. |
 
-`{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.viewsets.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
+`{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.endpoints.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
 
 ```pycon
 >>> from django.urls import reverse

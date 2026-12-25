@@ -1356,7 +1356,7 @@ def test_every_address_in_the_table_has_the_route_name_the_page_gives():
     )
     assert reverse("api:api-schema") == "/api/v1/schema/"
     assert reverse("api:api-docs") == "/api/v1/docs/"
-    from fairdm.api.viewsets import model_to_slug
+    from fairdm.api.endpoints import model_to_slug
 
     assert model_to_slug(SedimentSample) == "sediment-samples"
 

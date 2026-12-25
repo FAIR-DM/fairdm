@@ -8,7 +8,6 @@ from urllib.parse import urlencode
 
 from controlled_vocabularies.models import Record
 from django.contrib.auth.models import AnonymousUser
-from django.core.exceptions import ImproperlyConfigured
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import F, Model, Prefetch, Q
 from django.db.models.manager import BaseManager
@@ -204,18 +203,15 @@ class RecordReferenceField(serializers.SlugRelatedField):
         Returns:
             The route name in the ``api`` namespace.
         """
-        from fairdm.api.viewsets import model_to_slug
-
+        if isinstance(record, Sample | Measurement):
+            route: str = record.get_api_route_name()
+            return route
         real_class = getattr(record, "get_real_instance_class", None)
         model = (real_class() if real_class else None) or type(record)
         if issubclass(model, Organization):
             return "api:organization-detail"
         if issubclass(model, Contributor):
             return "api:person-detail"
-        if issubclass(model, Sample):
-            return f"api:samples-{model_to_slug(model)}-detail"
-        if issubclass(model, Measurement):
-            return f"api:measurements-{model_to_slug(model)}-detail"
         return f"api:{model._meta.model_name}-detail"
 
     @staticmethod
@@ -1282,38 +1278,6 @@ class OrganizationSerializer(ContributorDetailMixin, OrganizationListSerializer)
         serializer = MemberSerializer(current, many=True, context=self.context)
         members: list[dict] = list(serializer.data)
         return members
-
-
-def _validate_sample_serializer(cls: type) -> None:
-    """Require a custom Sample serializer to subclass :class:`BaseSampleSerializer`.
-
-    Args:
-        cls: The custom serializer class to validate.
-
-    Raises:
-        ImproperlyConfigured: When *cls* is not a subclass of ``BaseSampleSerializer``.
-    """
-    if not (isinstance(cls, type) and issubclass(cls, BaseSampleSerializer)):
-        raise ImproperlyConfigured(
-            f"Custom serializer_class '{cls.__name__}' for a Sample type must subclass "
-            f"'fairdm.api.serializers.BaseSampleSerializer'."
-        )
-
-
-def _validate_measurement_serializer(cls: type) -> None:
-    """Require a custom Measurement serializer to subclass its base serializer.
-
-    Args:
-        cls: The custom serializer class to validate.
-
-    Raises:
-        ImproperlyConfigured: When *cls* is not a subclass of ``BaseMeasurementSerializer``.
-    """
-    if not (isinstance(cls, type) and issubclass(cls, BaseMeasurementSerializer)):
-        raise ImproperlyConfigured(
-            f"Custom serializer_class '{cls.__name__}' for a Measurement type must subclass "
-            f"'fairdm.api.serializers.BaseMeasurementSerializer'."
-        )
 
 
 class BaseSerializerMixin:
