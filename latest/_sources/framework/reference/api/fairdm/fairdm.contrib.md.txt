@@ -13,17 +13,17 @@
 :titlesonly:
 :maxdepth: 3
 
-fairdm.contrib.identity
-fairdm.contrib.autocomplete
-fairdm.contrib.admin
-fairdm.contrib.formats
-fairdm.contrib.plugins
-fairdm.contrib.activity
-fairdm.contrib.collections
-fairdm.contrib.location
-fairdm.contrib.onboarding
 fairdm.contrib.import_export
+fairdm.contrib.formats
+fairdm.contrib.location
+fairdm.contrib.identity
+fairdm.contrib.onboarding
+fairdm.contrib.activity
+fairdm.contrib.autocomplete
 fairdm.contrib.contributors
+fairdm.contrib.admin
+fairdm.contrib.collections
+fairdm.contrib.plugins
 ```
 
 ## Package Contents

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/tutorial/index.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them. This tutorial builds a portal for sediment c..." />
-<meta name="description" content="You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them. This tutorial builds a portal for sediment c..." />
+<meta property="og:description" content="You can build a working research data portal for your community with two short Python files, and put it on a server. FairDM builds the pages, forms, tables and API around them. This tutorial builds..." />
+<meta name="description" content="You can build a working research data portal for your community with two short Python files, and put it on a server. FairDM builds the pages, forms, tables and API around them. This tutorial builds..." />
 
     <title>Build your first portal &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -176,6 +176,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">4. Add your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-shape-the-forms-tables-and-filters.html">5. Shape the forms, tables and filters</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="6-make-the-home-page-your-own.html">6. Make the home page your own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="7-deploy-it.html">7. Deploy it</a></li>
 </ul>
 </li>
 </ul>
@@ -245,23 +248,26 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-you-will-build">What you will build</a></li>
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-four-parts">The four parts</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-seven-parts">The seven parts</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="build-your-first-portal">
 <h1>Build your first portal<a class="headerlink" aria-label="Link to this heading: Build your first portal" href="#build-your-first-portal" title="Link to this heading">¶</a></h1>
-<p>You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them.</p>
-<p>This tutorial builds a portal for sediment cores, with the samples cut from them and the grain size measured on each. You do not need to have used Django, the web framework FairDM is built on. Every file is given in full, and every command is one you copy as it stands.</p>
+<p>You can build a working research data portal for your community with two short Python files, and put it on a server. FairDM builds the pages, forms, tables and API around them.</p>
+<p>This tutorial builds a portal for sediment cores, with the samples cut from them and the grain size measured on each. You do not need to have used Django, the web framework FairDM is built on. Every line you write is given, and every command is one you copy as it stands.</p>
 <section id="what-you-will-build">
 <h2>What you will build<a class="headerlink" aria-label="Link to this heading: What you will build" href="#what-you-will-build" title="Link to this heading">¶</a></h2>
-<p>By the end you have a portal running on your own machine that:</p>
+<p>By the end you have a portal that:</p>
 <ul class="simple">
 <li><p>has a sediment sample type and a grain size measurement type, described in two short Python files,</p></li>
 <li><p>lists both types on its home page,</p></li>
 <li><p>holds a project, a dataset, a sediment sample and a grain size measurement, added in its administration interface,</p></li>
-<li><p>shows your records in a table, on a page of their own and through its API.</p></li>
+<li><p>shows your records in a table, on a page of their own and through its API,</p></li>
+<li><p>has a form, a table, a filter set and an administration page shaped for sediment cores,</p></li>
+<li><p>introduces itself on its home page and sign-in page in your community’s words,</p></li>
+<li><p>runs on a server of its own, at its own domain, over HTTPS.</p></li>
 </ul>
 </section>
 <section id="before-you-start">
@@ -271,18 +277,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><a class="reference external" href="https://docs.docker.com/get-started/get-docker/">Docker</a> with Compose 2.24 or later, which runs the portal and its database. Docker Desktop includes Compose.</p></li>
 <li><p><a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, which runs Copier, and Git.</p></li>
 <li><p>A text editor and a terminal.</p></li>
+<li><p>For <a class="reference internal" href="7-deploy-it.html"><span class="std std-doc">part 7</span></a>, a server with Docker, a domain name, a mail account and <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. The first six parts run on your own machine, so you can start without them.</p></li>
 <li><p>Port 8000 free on your machine.</p></li>
 <li><p>An internet connection, to download FairDM and the images it runs on.</p></li>
 </ul>
 </section>
-<section id="the-four-parts">
-<h2>The four parts<a class="headerlink" aria-label="Link to this heading: The four parts" href="#the-four-parts" title="Link to this heading">¶</a></h2>
+<section id="the-seven-parts">
+<h2>The seven parts<a class="headerlink" aria-label="Link to this heading: The seven parts" href="#the-seven-parts" title="Link to this heading">¶</a></h2>
 <p>Each part is one page and ends with something you can see in your browser or your terminal.</p>
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="1-create-your-portal.html"><span class="std std-doc">Create your portal</span></a>, which ends with the home page listing the template’s starter types.</p></li>
 <li><p><a class="reference internal" href="2-describe-a-sample-type.html"><span class="std std-doc">Describe a sample type</span></a>, which puts sediment samples on the home page.</p></li>
 <li><p><a class="reference internal" href="3-add-a-measurement-type.html"><span class="std std-doc">Add a measurement type</span></a>, which puts grain size measurements beside them.</p></li>
 <li><p><a class="reference internal" href="4-add-your-records.html"><span class="std std-doc">Add your records</span></a>, which shows a project down to one measurement in a table, on its own page and in the API.</p></li>
+<li><p><a class="reference internal" href="5-shape-the-forms-tables-and-filters.html"><span class="std std-doc">Shape the forms, tables and filters</span></a>, which gives the sample a form of its own and the measurement a table and a filter.</p></li>
+<li><p><a class="reference internal" href="6-make-the-home-page-your-own.html"><span class="std std-doc">Make the home page your own</span></a>, which gives the home page and the sign-in page your community’s words and theme.</p></li>
+<li><p><a class="reference internal" href="7-deploy-it.html"><span class="std std-doc">Deploy it</span></a>, which puts the portal on a server and ends with it answering over HTTPS.</p></li>
 </ol>
 <div class="toctree-wrapper compound">
 </div>
@@ -311,7 +321,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-you-will-build">What you will build</a></li>
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-four-parts">The four parts</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-seven-parts">The seven parts</a></li>
 </ul>
 
 </nav></div>

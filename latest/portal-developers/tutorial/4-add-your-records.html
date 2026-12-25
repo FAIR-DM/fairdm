@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Sample types" href="../guides/sample-types.html" />
+    <link rel="next" title="5. Shape the forms, tables and filters" href="5-shape-the-forms-tables-and-filters.html" />
     <link rel="prev" title="3. Add a measurement type" href="3-add-a-measurement-type.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -176,6 +176,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">4. Add your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-shape-the-forms-tables-and-filters.html">5. Shape the forms, tables and filters</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="6-make-the-home-page-your-own.html">6. Make the home page your own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="7-deploy-it.html">7. Deploy it</a></li>
 </ul>
 </li>
 </ul>
@@ -268,6 +271,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Open <a class="reference external" href="http://localhost:8000/admin/">http://localhost:8000/admin/</a>.</p></li>
 </ol>
 <p>The page is headed <strong>Portal Administration</strong>. It has a group headed <strong>SEDIMENT CORES</strong> that lists <strong>Grain size measurements</strong> and <strong>Sediment samples</strong>, the two types you registered.</p>
+<a class="reference internal image-reference" href="../../_images/4-admin-sediment-cores.png"><img alt="The administration page's group headed SEDIMENT CORES, with the links Grain size measurements and Sediment samples." src="../../_images/4-admin-sediment-cores.png" style="width: 50%;" />
+</a>
 </section>
 <section id="add-a-project-and-dataset">
 <h2>Add a project and dataset<a class="headerlink" aria-label="Link to this heading: Add a project and dataset" href="#add-a-project-and-dataset" title="Link to this heading">¶</a></h2>
@@ -304,19 +309,31 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="see-the-listings">
 <h2>See the listings<a class="headerlink" aria-label="Link to this heading: See the listings" href="#see-the-listings" title="Link to this heading">¶</a></h2>
 <p>Open <a class="reference external" href="http://localhost:8000/collections/samples/sedimentsample/">http://localhost:8000/collections/samples/sedimentsample/</a>. The page has a table with one row, <strong>C-14 at 120 cm</strong>. Its <strong>Core number</strong>, <strong>Depth</strong> and <strong>Texture</strong> columns show <code class="docutils literal notranslate"><span class="pre">C-14</span></code>, <code class="docutils literal notranslate"><span class="pre">1.20</span> <span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">Silt</span></code>.</p>
+<a class="reference internal image-reference" href="../../_images/4-sample-listing.png"><img alt="The table of sediment samples, with one row, C-14 at 120 cm, showing the core number C-14, the depth 1.20 m and the texture Silt." src="../../_images/4-sample-listing.png" style="width: 100%;" />
+</a>
 <p>Open <a class="reference external" href="http://localhost:8000/collections/measurements/grainsizemeasurement/">http://localhost:8000/collections/measurements/grainsizemeasurement/</a>. The page has a table with one row, <strong>Median grain size</strong>. It names the sample <strong>C-14 at 120 cm</strong>, with the method <code class="docutils literal notranslate"><span class="pre">laser</span> <span class="pre">diffraction</span></code> and the value <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">μm</span></code>.</p>
+<a class="reference internal image-reference" href="../../_images/4-measurement-listing.png"><img alt="The table of grain size measurements, with one row, Median grain size, on the sample C-14 at 120 cm, with the method laser diffraction and the value 48.25 μm." src="../../_images/4-measurement-listing.png" style="width: 100%;" />
+</a>
 </section>
 <section id="open-the-samples-page">
 <h2>Open the sample’s page<a class="headerlink" aria-label="Link to this heading: Open the sample’s page" href="#open-the-samples-page" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>In the listing of samples, select <strong>C-14 at 120 cm</strong>. The sample’s own page opens.</p></li>
+<ol class="arabic">
+<li><p>In the listing of samples, select <strong>C-14 at 120 cm</strong>. The sample’s own page opens.</p>
+<a class="reference internal image-reference" href="../../_images/4-sample-page.png"><img alt="The page of the sample C-14 at 120 cm, with the badge Sediment sample, the dataset Core C-14 survey and the count of one measurement." src="../../_images/4-sample-page.png" style="width: 100%;" />
+</a>
+</li>
 <li><p>Select <strong>Measurements</strong>.</p></li>
 </ol>
 <p>The tab shows the one grain size measurement, <strong>Median grain size</strong>, with the value <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">μm</span></code>.</p>
+<a class="reference internal image-reference" href="../../_images/4-sample-measurements.png"><img alt="The Measurements tab of the sample, with one row, Median grain size, in the dataset Core C-14 survey, with the method laser diffraction and the value 48.25 μm." src="../../_images/4-sample-measurements.png" style="width: 100%;" />
+</a>
 </section>
 <section id="read-the-api">
 <h2>Read the API<a class="headerlink" aria-label="Link to this heading: Read the API" href="#read-the-api" title="Link to this heading">¶</a></h2>
-<p>Open <a class="reference external" href="http://localhost:8000/api/v1/samples/sediment-samples/">http://localhost:8000/api/v1/samples/sediment-samples/</a>. The page shows the API’s answer, with <code class="docutils literal notranslate"><span class="pre">&quot;count&quot;:</span> <span class="pre">1</span></code> near the top. The one result holds these fields, among the ones every sample has:</p>
+<p>Open <a class="reference external" href="http://localhost:8000/api/v1/samples/sediment-samples/">http://localhost:8000/api/v1/samples/sediment-samples/</a>. The page shows the API’s answer, with <code class="docutils literal notranslate"><span class="pre">&quot;count&quot;:</span> <span class="pre">1</span></code> near the top.</p>
+<a class="reference internal image-reference" href="../../_images/4-api-sediment-samples.png"><img alt="The API's list of sediment samples, with the count 1 and the first result's address, name, status, dataset, depth and other fields." src="../../_images/4-api-sediment-samples.png" style="width: 100%;" />
+</a>
+<p>The one result holds these fields, among the ones every sample has:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"core_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C-14"</span><span class="p">,</span>
 <span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">,</span>
@@ -340,8 +357,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="what-you-have-built">
 <h2>What you have built<a class="headerlink" aria-label="Link to this heading: What you have built" href="#what-you-have-built" title="Link to this heading">¶</a></h2>
 <p>You have a portal with a sediment sample type and a grain size measurement type, holding one record of each. The two classes in <code class="docutils literal notranslate"><span class="pre">sediments/config.py</span></code> gave each type <a class="reference internal" href="../guides/registering-a-type.html#what-it-produces"><span class="std std-ref">a listing, a form, a filter set, an administration page and an API address</span></a>.</p>
-<p>To describe your own community’s samples, <a class="reference internal" href="../guides/sample-types.html"><span class="std std-doc">add a sample type</span></a> and <a class="reference internal" href="../guides/measurement-types.html"><span class="std std-doc">add a measurement type</span></a> with the fields your research needs. You can then <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-form"><span class="std std-ref">customise a sample form</span></a>, <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-filter-set"><span class="std std-ref">add a filter to a sample type</span></a> and <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">search a registered type by more than its name</span></a>.</p>
-<p>The portal you built runs on the development image. To work on it day to day, <a class="reference internal" href="../guides/developing-and-testing.html#running-the-portal"><span class="std std-ref">develop a portal on the development image</span></a>, and before you share it, <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">test it with FairDM factories</span></a>. When it is ready, <a class="reference internal" href="../guides/deployment.html#putting-it-on-github"><span class="std std-ref">put it on GitHub</span></a> and <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">deploy it in a container</span></a>.</p>
+<p><a class="reference internal" href="5-shape-the-forms-tables-and-filters.html"><span class="std std-doc">Part 5</span></a> replaces the generated form, table and filters with ones of your own. To describe your own community’s samples instead of sediments, <a class="reference internal" href="../guides/sample-types.html"><span class="std std-doc">add a sample type</span></a> and <a class="reference internal" href="../guides/measurement-types.html"><span class="std std-doc">add a measurement type</span></a> with the fields your research needs.</p>
+<p>The portal you built runs on the development image. To work on it day to day, <a class="reference internal" href="../guides/developing-and-testing.html#running-the-portal"><span class="std std-ref">develop a portal on the development image</span></a>, and before you share it, <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">test it with FairDM factories</span></a>.</p>
 </section>
 </section>
 
@@ -352,8 +369,8 @@ commentsRunWhenDOMLoaded(addUtterances);
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">3. Add a measurement type</span></span>
               </a>
-              <a href="../guides/sample-types.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Sample types</span></span>
+              <a href="5-shape-the-forms-tables-and-filters.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">5. Shape the forms, tables and filters</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

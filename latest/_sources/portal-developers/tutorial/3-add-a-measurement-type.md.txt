@@ -52,3 +52,8 @@ Open `sediments/config.py` and replace everything in it with these lines. The se
 4. Open <http://localhost:8000>, and reload it after a minute if it does not open at first.
 
 Under **Samples and measurements**, the home page lists **Sediment samples** under **Samples** and **Grain size measurements** under **Measurements**.
+
+```{image} images/3-home-grain-size.png
+:alt: The Samples and measurements section of the home page, listing Sediment samples under Samples and Grain size measurements under Measurements.
+:width: 100%
+```

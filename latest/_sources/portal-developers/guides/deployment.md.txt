@@ -21,65 +21,39 @@ The portal's own repository builds the image. Every push to `main` publishes `gh
 
 ## Putting it on GitHub
 
-Create an empty repository under the owner you named when you generated the portal, and push the portal to it. Its workflows start on the first push: lint and format checks, a security scan and a package build, the tests on the development image beside PostGIS, and a build of the production image. A push to `main` publishes the image to `ghcr.io/<owner>/sediments`, which the production server pulls.
+Every push to the portal's repository starts its workflows: lint and format checks, a security scan and a package build, the tests on the development image beside PostGIS, and a build of the production image. A push to `main` publishes the image to `ghcr.io/<owner>/sediments`, which the production server pulls. The [last part of the tutorial](../tutorial/7-deploy-it.md#publish-the-image) pushes the sediment portal and waits for that image.
 
 ## Putting it on a server
 
-The server needs Docker with Compose 2.24 or later, ports 80 and 443 open to the internet and a DNS record for `cores.example.org`. The portal also needs an S3 bucket with its keys, a mail server and a key to encrypt backups to, which [backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes.
+The server needs Docker with Compose 2.24 or later, ports 80 and 443 open to the internet and a DNS record for `cores.example.org`. The portal also needs an S3 bucket with its keys, a mail server and a key to encrypt backups to, which [backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes. The [tutorial's last part](../tutorial/7-deploy-it.md) takes the sediment portal through its first deployment in order, with the bundled SeaweedFS as its bucket. This section explains what the server holds.
 
-1. Make a folder for the portal on the server, copy `compose.production.yaml` and `.env.example` into it from the repository, and copy `.env.example` to `.env`:
+The stack and its settings are two files, `compose.production.yaml` and `.env`. The server keeps them in a folder of its own, and `.env` is written from the repository's `.env.example`. The template has filled in the domain, the image and the rest from its answers, and every value in angle brackets is yours to fill in:
 
-   ```bash
-   mkdir /srv/sediment-portal && cd /srv/sediment-portal
-   cp .env.example .env
-   ```
+```text
+COMPOSE_FILE=compose.production.yaml
+PORTAL_IMAGE=ghcr.io/<owner>/sediments
+PORTAL_IMAGE_TAG=main
+DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_SECRET_KEY=<at least 50 random characters>
+NUM_PROXIES=1
+POSTGRES_PASSWORD=<a long random password>
+S3_BUCKET_NAME=sediments
+S3_ACCESS_KEY_ID=<access key>
+S3_SECRET_ACCESS_KEY=<secret key>
+S3_ENDPOINT_URL=<the provider's S3 address, left empty for AWS>
+BACKUP_PUBLIC_KEY=<the public key on one line, with \n for each line break>
+EMAIL_HOST=<mail server>
+EMAIL_HOST_USER=<mail server user>
+EMAIL_HOST_PASSWORD=<mail server password>
+```
 
-2. Fill in every value in angle brackets in `.env`. The template has filled in the domain, the image and the rest from its answers:
+`openssl rand -hex 32` gives a secret key or a password of letters and digits. `COMPOSE_FILE` names the stack, so the commands on the server need no `-f`. `NUM_PROXIES` is `1` because Traefik is the one proxy in front of the portal, which is how the API counts callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited). Set `SENTRY_DSN` to send errors to Sentry. The [settings reference](../reference/settings.md#environment-variables) describes every variable.
 
-   ```text
-   COMPOSE_FILE=compose.production.yaml
-   PORTAL_IMAGE=ghcr.io/<owner>/sediments
-   PORTAL_IMAGE_TAG=main
-   DJANGO_SITE_DOMAIN=cores.example.org
-   DJANGO_SECRET_KEY=<at least 50 random characters>
-   NUM_PROXIES=1
-   POSTGRES_PASSWORD=<a long random password>
-   S3_BUCKET_NAME=sediments
-   S3_ACCESS_KEY_ID=<access key>
-   S3_SECRET_ACCESS_KEY=<secret key>
-   S3_ENDPOINT_URL=<the provider's S3 address, left empty for AWS>
-   BACKUP_PUBLIC_KEY=<the public key on one line, with \n for each line break>
-   EMAIL_HOST=<mail server>
-   EMAIL_HOST_USER=<mail server user>
-   EMAIL_HOST_PASSWORD=<mail server password>
-   ```
+If the repository is private, so is its image, and the server signs in to the registry with a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) that can read packages. The first start of the stack waits for `django` to be healthy before the worker and the scheduler start, because `django` migrates the database.
 
-   `openssl rand -hex 32` gives a secret key or a password of letters and digits. `COMPOSE_FILE` names the stack, so the commands below need no `-f`. `NUM_PROXIES` is `1` because Traefik is the one proxy in front of the portal, which is how the API counts callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited). Set `SENTRY_DSN` to send errors to Sentry. The [settings reference](../reference/settings.md#environment-variables) describes every variable.
+A new database needs three commands, run with `docker compose exec django python manage.py`. `sync_vocabularies` loads the controlled vocabularies and `seed_licenses` adds the licences a dataset can carry. `createsuperuser` makes the first administrator. `check --deploy` exits with `0` when every [configuration check](../../administrators/reference/configuration-checks.md) passes.
 
-3. If the repository is private, so is its image, so sign the server in with a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) that can read packages:
-
-   ```bash
-   docker login ghcr.io --username <your GitHub user>
-   ```
-
-4. Start the stack, and wait for `docker compose ps` to show `django` healthy:
-
-   ```bash
-   docker compose up --detach
-   ```
-
-5. Set the portal up, once for a new database, and check it:
-
-   ```bash
-   docker compose exec django python manage.py sync_vocabularies
-   docker compose exec django python manage.py seed_licenses
-   docker compose exec django python manage.py createsuperuser
-   docker compose exec django python manage.py check --deploy
-   ```
-
-   `sync_vocabularies` loads the controlled vocabularies and `seed_licenses` adds the licences a dataset can carry. `check --deploy` exits with `0` when every [configuration check](../../administrators/reference/configuration-checks.md) passes.
-
-The portal now answers at `https://cores.example.org`, and plain HTTP is redirected there. A `django` container that refuses to start names what is missing in its log, such as a production check it fails.
+The portal then answers at `https://cores.example.org`, and plain HTTP is redirected there. A `django` container that refuses to start names what is missing in its log, such as a production check it fails.
 
 :::{admonition} A `$` in a value needs doubling
 :class: warning
