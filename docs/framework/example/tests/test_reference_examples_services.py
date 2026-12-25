@@ -785,7 +785,6 @@ class TestProfileClaimingExamples:
         with pytest.raises(Http404):
             not_found_without_application(missing)(RequestFactory().get("/"))
         assert callable(claiming_examples.wrapped_orcid_view())
-        assert callable(claiming_examples.orcid_addresses())
 
     def test_what_waits_and_the_audit_log(self, ada, ghost):
         claiming_examples.log_claiming_event(ghost, ada)

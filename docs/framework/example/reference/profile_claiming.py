@@ -329,12 +329,6 @@ def wrapped_orcid_view():
     return not_found_without_application(view)
 
 
-def orcid_addresses():
-    from django.urls import resolve
-
-    return resolve("/account-center/orcid/login/").func
-
-
 def waiting_claims():
     from fairdm.contrib.onboarding.models import ProfileClaim
 
