@@ -27,7 +27,7 @@ sample.refresh_from_db()
 sample.depth  # 1.2 meter
 ```
 
-Validators such as `MinValueValidator(0)` compare the number in the base units. The API returns `{"value": 1.2, "unit": "meter"}`. The [model fields reference](../reference/model-fields.md#quantity-fields) describes all five quantity fields, for floats, decimals and integers.
+Validators such as `MinValueValidator(0)` compare the number in the base units. The API returns `{"value": 1.2, "unit": "meter"}`. The grain size measurement uses a decimal quantity field, and FairDM has [five quantity fields](../reference/model-fields.md#quantity-fields) in all, for floats, decimals and integers.
 
 ## Dates known in part
 
@@ -53,7 +53,7 @@ Free text lets one team write "clay", another "Clay" and a third "argillaceous".
 :dedent: 4
 ```
 
-`ConceptField` comes from `controlled_vocabularies.fields`, the vocabulary package FairDM installs. `vocabulary` is the address of the concept scheme, defined once at the top of the module:
+`vocabulary` is the address of the concept scheme, defined once at the top of the module:
 
 ```{literalinclude} ../example/sediments/models.py
 :language: python
@@ -86,9 +86,9 @@ The file is SKOS in Turtle, RDF/XML or JSON-LD. Each term has an address under t
 Then create the migration and load the terms:
 
 ```bash
-python manage.py makemigrations sediments
-python manage.py migrate
-python manage.py sync_vocabularies
+docker compose exec django python manage.py makemigrations sediments
+docker compose exec django python manage.py migrate
+docker compose exec django python manage.py sync_vocabularies
 ```
 
 The migration records the vocabulary's address and nothing about where it is read from, so moving the file needs no migration. A vocabulary that no setting declares is fetched from its address. To take up a new release, replace the file and run `sync_vocabularies` again.
@@ -98,6 +98,9 @@ The migration records the vocabulary's address and nothing about where it is rea
 The form shows a search box that offers the terms by name, and `full_clean()` refuses a term from any other vocabulary. In code, set a term by its address, and read its address or its label back:
 
 ```python
+from sediments.models import SEDIMENT_TEXTURE, SedimentSample
+
+sample = SedimentSample.objects.first()
 sample.texture_id = f"{SEDIMENT_TEXTURE}/clay"
 sample.save()
 
@@ -107,7 +110,7 @@ sample.get_texture_label()  # "Clay"
 SedimentSample.objects.filter(texture=f"{SEDIMENT_TEXTURE}/clay")
 ```
 
-To offer only some of the terms, pass `collection` with the address of one of the vocabulary's collections, or `branch` with the address of a term to offer it and every term below it. A field that holds several terms is a `MultiConceptField`. The [model fields reference](../reference/model-fields.md#conceptfield) has both.
+To offer only some of the terms, pass `collection` with the address of one of the vocabulary's collections, or `branch` with the address of a term to offer it and every term below it. A field that holds several terms is a [`MultiConceptField`](../reference/model-fields.md#multiconceptfield).
 
 :::{admonition} A vocabulary needs an address you control
 :class: note
@@ -128,15 +131,17 @@ sample.location_uncertainty = 5
 sample.save()
 ```
 
-All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. `BaseSampleConfiguration.fields` includes `location`, so the sediment sample's form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. It reads signed decimal degrees and refuses anything else with a message. The [location reference](../../framework/reference/location.md) describes the fields and the input.
+All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. `BaseSampleConfiguration.fields` includes `location`, so the sediment sample's form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. The input is FairDM's [location input](../../framework/reference/location.md), which reads signed decimal degrees and refuses anything else with a message.
 
-Each record keeps its own copy of where it is. Two samples taken at the same coordinates hold a point each, so correcting one never moves the other. A borehole or a station that is a thing in its own right is a sample of its own, with the samples cut from it as its children. [The project decided against shared location rows](../../adr/0032-a-location-is-a-value-on-each-record.md) because they would group records by matching numbers rather than by site.
+Each record keeps its own copy of where it is. Two samples taken at the same coordinates hold a point each, so correcting one never moves the other. A borehole or a station that is a thing in its own right is a sample of its own, with the samples cut from it as its children. FairDM keeps [a location as a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md) and has no shared location rows, which would group records by matching numbers rather than by site.
 
 ### Where a measurement is
 
 Most measurements are made where their sample was taken. A measurement with no location of its own takes its sample's on its page, in the lookups and in a dataset's coverage. To let a measurement type record its own, such as a reading taken in the field some way from the core, add `location` to its configuration's `fields`:
 
 ```python
+from fairdm.core.measurement.config import BaseMeasurementConfiguration
+
 fields = [*BaseMeasurementConfiguration.fields, "location", "method", "value"]
 ```
 
@@ -151,7 +156,9 @@ A measurement takes its sample's location only for a viewer who may open the sam
 Samples and measurements can be found inside a box, within a distance or nearest a point. Distances are measured on the ground, and each lookup uses a spatial index:
 
 ```python
+from django.contrib.gis.geos import Point
 from django.contrib.gis.measure import D
+from sediments.models import GrainSizeMeasurement, SedimentSample
 
 site = Point(8.4037, 49.0069, srid=4326)
 SedimentSample.objects.within_distance(site, D(km=5))
@@ -159,4 +166,4 @@ SedimentSample.objects.inside((8.0, 47.0, 9.0, 48.0))  # west, south, east, nort
 GrainSizeMeasurement.objects.nearest(site, user=request.user)
 ```
 
-A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. The [Locations guide](../../framework/guides/locations.md#finding-records-by-place) covers each lookup and boxes that cross the 180th meridian.
+A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. To search a box that [crosses the 180th meridian](../../framework/guides/locations.md#finding-records-by-place), give `inside` a `west` greater than its `east`.

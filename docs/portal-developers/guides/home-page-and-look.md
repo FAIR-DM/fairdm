@@ -2,7 +2,7 @@
 
 A portal looks like FairDM until you give it its own words, colours and logo. Settings change most of it, and a template or a view of your own changes the rest.
 
-Every FairDM portal shares one layout, so a visitor who knows one portal can find their way around another. What a portal makes its own is how it introduces itself: the name and words on its home page, its theme, its logo and the pane beside the sign-in form. This guide gives the sediment portal each of these, from its settings in `config/settings.py` and its `sediments` app.
+Every FairDM portal shares one layout, so a visitor who knows one portal can find their way around another. What a portal makes its own is how it introduces itself: the name and words on its home page, its theme, its logo and the pane beside the sign-in form. This guide builds on the [settings guide](settings.md), whose `config/settings.py` it adds to, and gives the sediment portal each of these from there and from its `sediments` app.
 
 ## The home page's words
 
@@ -21,7 +21,7 @@ Every section shows only what a visitor who has not signed in may open. A privat
 
 ## A section of your own
 
-Each section is a template block named `landing.<section>`. To add one, add `fairdm/landing.html` to the app's templates and extend FairDM's template of the same name:
+Each section is a [template block](../reference/home-page.md) named `landing.<section>`. To add one, add `fairdm/landing.html` to the app's templates and extend FairDM's template of the same name:
 
 ```{literalinclude} ../example/sediments/templates/fairdm/landing.html
 :language: django
@@ -30,7 +30,7 @@ Each section is a template block named `landing.<section>`. To add one, add `fai
 
 `{{ block.super }}` draws the section FairDM puts in the block, so the funding section appears straight after the about section. A block filled without it replaces FairDM's section. The portal's template is found before FairDM's because [a portal's apps are listed ahead of FairDM's](../../adr/0004-portal-apps-precede-framework-apps.md).
 
-The page has no navigation bar, so the hero starts at the top of the window. To put one back, fill the empty `landing.header` block with `<c-app.header />`. The [home page reference](../reference/home-page.md) lists every block in order, with the component that draws it.
+The page has no navigation bar, so the hero starts at the top of the window. To put one back, fill the empty `landing.header` block with `<c-app.header />`.
 
 ## What a section shows
 
@@ -39,10 +39,9 @@ Each section reads its records from one method of the home view. To show six dat
 ```{literalinclude} ../example/sediments/views.py
 :language: python
 :caption: sediments/views.py
-:pyobject: HomeView
 ```
 
-`FairDMHomeView` comes from `fairdm.views.generic`. Its limits are `latest_limit`, `record_type_limit`, `people_limit` and `organization_limit`, and each section has a method, such as `get_latest_datasets()`, `get_latest_projects()` or `get_people()`. Route `/` to the view ahead of FairDM's own addresses, in the portal's URL module:
+The base view's limits are `latest_limit`, `record_type_limit`, `people_limit` and `organization_limit`, and each section has a method, such as `get_latest_datasets()`, `get_latest_projects()` or `get_people()`. Route `/` to the view ahead of FairDM's own addresses, in the portal's URL module:
 
 ```{literalinclude} ../example/config/urls.py
 :language: python
@@ -89,8 +88,8 @@ The portal's logo and icon are static files. To replace them, add your own to th
 A portal can be installed as an app, and the app's icons are separate files drawn from `brand/icon.svg`. Draw them again after replacing the icon:
 
 ```bash
-pip install resvg-py
-python manage.py mvp_pwa_icons
+docker compose exec django pip install resvg-py
+docker compose exec django python manage.py mvp_pwa_icons
 ```
 
 The command writes `brand/pwa/` into the first folder of `STATICFILES_DIRS`. After changing the theme, set `MVP_CONFIG["pwa"]["theme_color"]` to the colour of its header and run the command again.
@@ -106,14 +105,14 @@ The sign-in, sign-up and password pages show their form in one half of the windo
 
 The pane is a [Cotton](https://django-cotton.com/) component, and `<c-vars>` declares the four values it receives. The portal's name is a paragraph rather than a heading, because each entrance page already has one top-level heading, on its form. The pane is drawn only in windows wider than 1024 pixels.
 
-The layout itself, with the pane on the other side or another background, comes from `mvp_accounts/entrance/base.html`. The [entrance pages reference](../reference/entrance-pages.md) describes the template and what to keep when replacing it.
+The layout itself, with the pane on the other side or another background, comes from `mvp_accounts/entrance/base.html`. A portal that replaces it keeps [what the entrance pages need from the template](../reference/entrance-pages.md).
 
 ## Links to legal documents
 
-A portal's privacy policy, terms of use and impressum are pages under `/legal/`, written in the administration pages. FairDM can't know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document's slug:
+A portal's privacy policy, terms of use and impressum are pages under `/legal/`, [written and published in the administration pages](../../administrators/how-to/write-and-publish-a-legal-document.md). FairDM can't know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document's slug:
 
 ```django
 <a class="link" href="{% url 'mvp_compliance:document' 'terms-of-use' %}">Terms of use</a>
 ```
 
-The address always shows the version in force, and `?version=2026.1` shows an older one. A slug that names no published document answers "not found", so check the link once the document is published. [Writing and publishing a legal document](../../administrators/how-to/write-and-publish-a-legal-document.md) covers the administrator's side.
+The address always shows the version in force, and `?version=2026.1` shows an older one. A slug that names no published document answers "not found", so check the link once the document is published.
