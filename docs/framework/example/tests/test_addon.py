@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 from urllib.parse import quote
 
@@ -134,7 +135,8 @@ def test_migrate_applies_the_migration_and_showmigrations_marks_it(tmp_path):
     # The example's sediments app has no migrations, so the database is built without it.
     portal = portal_with(tmp_path, ["loans"])
     database = connection.settings_dict
-    name = "fwdocs_loans_tutorial"
+    # Unique for each run, so two runs against one server never share it.
+    name = f"loans_tutorial_{uuid.uuid4().hex[:12]}"
     url = (
         f"postgresql://{quote(database['USER'], safe='')}:{quote(database['PASSWORD'], safe='')}"
         f"@{database['HOST']}:{database['PORT'] or 5432}/{name}"
