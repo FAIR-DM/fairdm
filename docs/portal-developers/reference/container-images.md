@@ -134,7 +134,7 @@ docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env s
 
 ## Portal image build arguments
 
-The `Dockerfile` of the [portal template](../how-to/create-a-portal-from-the-portal-template.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
+The `Dockerfile` of the [portal template](../tutorial/1-create-your-portal.md) builds a portal's production image on the base images. Every portal generated from the template has it at its root.
 
 | Build argument | Default | What it does |
 | --- | --- | --- |

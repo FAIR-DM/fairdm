@@ -106,6 +106,11 @@ class TestGeneratedPortal:
             if path.is_file() and path.name != ".env":
                 assert key not in path.read_text(errors="ignore"), path
 
+    def test_the_local_env_file_names_the_portal(self, portal):
+        env = (portal / ".env").read_text()
+
+        assert "DJANGO_SITE_NAME=Rock Portal" in env.splitlines()
+
     def test_the_answers_file_records_the_four_answers_and_the_release(self, portal):
         answers = yaml.safe_load((portal / ".copier-answers.yml").read_text())
 

@@ -2,7 +2,7 @@
 
 A portal is developed on FairDM's development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each of its roles.
 
-This guide builds on the [deployment guide](deployment.md), whose base images it runs on. The sediment portal was generated from the [portal template](../how-to/create-a-portal-from-the-portal-template.md), which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the `sediments` app working.
+This guide builds on the [deployment guide](deployment.md), whose base images it runs on. The sediment portal was generated from the [portal template](../tutorial/1-create-your-portal.md), which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the `sediments` app working.
 
 ## Running the portal
 
@@ -30,6 +30,23 @@ The stack reads `.env` beside it when there is one. The template writes it with 
 
 The debug pages show settings and source code to anyone who can reach them. The compose file publishes the port on `127.0.0.1` alone, so only your own machine can open the portal.
 :::
+
+## What the template holds
+
+A portal generated from the template holds these files:
+
+| File | What it is |
+| --- | --- |
+| `pyproject.toml`, `uv.lock` | The dependencies, with FairDM pinned to the release the template came from |
+| `config/` | The settings, built on `fairdm.setup()`, the URLs, the WSGI application and the Celery application, as the [settings guide](settings.md) describes |
+| `sediments/` | The portal's own app: `models.py`, `config.py` and the first migration |
+| `compose.yaml` | The development stack, which this guide runs |
+| `Dockerfile`, `.dockerignore` | The production image |
+| `compose.production.yaml`, `.env.example` | The production stack and the settings it reads, which the [deployment guide](deployment.md#putting-it-on-a-server) puts on a server |
+| `.env` | A secret key generated for this machine. Git leaves it out, and an update never writes over it |
+| `.github/` | The workflows every pull request runs, the workflow that publishes the image, and Dependabot |
+| `.copier-answers.yml` | Your answers and the release the template came from, which [updating to a newer FairDM](../how-to/update-a-portal-to-a-newer-fairdm.md) reads to generate the portal again. Commit it, and don't edit it by hand |
+| `tests/` | A first test that the types are registered and the home page answers |
 
 ## Signing in as each role
 
