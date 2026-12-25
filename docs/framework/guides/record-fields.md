@@ -67,7 +67,7 @@ A field finds its person through `form.request`, then through a request given to
 
 ## Narrowing one field by another
 
-`BorrowForm` offers a sample only from the dataset just chosen, because `sample` names `dataset` as `depends_on`. In the browser the field searches only that dataset's samples and clears its choice when the dataset changes. On submit it reads the dataset from the form's own data, never from the page's address, because a value in the address is something the visitor can edit. A sample of any other dataset is refused with `invalid_choice`, and with no dataset chosen the field isn't narrowed.
+`BorrowForm` offers a sample only from the chosen dataset, because `sample` names `dataset` as `depends_on`. In the browser the field searches only that dataset's samples and clears its choice when the dataset changes. On submit it reads the dataset from the form's own data, never from the page's address, because a value in the address is something the visitor can edit. A sample of any other dataset is refused with `invalid_choice`, and with no dataset chosen the field isn't narrowed.
 
 `prefer` only orders. A measurement may be made on a sample of another dataset, because provenance crosses dataset boundaries, so narrowing there would forbid a valid record. A form for borrowing a sample from anywhere lists the chosen dataset's samples first, under a heading of their own, and still accepts every sample the person may view:
 

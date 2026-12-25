@@ -14,6 +14,8 @@ docs/apidocs
 !tests/test*
 tmp*
 temp*.*
+# Documentation pages such as templates-and-components.md are never scratch files.
+!docs/**/*.md
 
 # Temporary and binary files
 *~
