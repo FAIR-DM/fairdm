@@ -36,20 +36,19 @@ The page's heading is `page.heading`, which holds the greeting, and `page.action
 
 The set-up panel exists twice, so it sits first in the side column from `lg` up and first in the page below it. `dashboard.setting_up` and `dashboard.setting_up_narrow` each draw one copy, and the stylesheet hides the copy that does not fit the screen. The two copies use different element ids, ending in `-narrow` for the narrow one. A template that fills one of the blocks fills the other the same way. Both draw only when `dash.setting_up` is set.
 
-```django
-{% extends "fairdm/dashboard.html" %}
-
-{% block dashboard.work %}
-  {{ block.super }}
-  <c-missing>No loans are waiting for you.</c-missing>
-{% endblock dashboard.work %}
+```{literalinclude} ../example/reference/templates/reference/dashboard_page.html
+:language: django
+:caption: reference/dashboard_page.html
+:start-at: {% extends "fairdm/dashboard.html" %}
+:end-before: {# example: work-component #}
 ```
 
 The stylesheet places each direct child of a column as a whole. A block filled with `{{ block.super }}` plus content of its own therefore puts both inside one element of its own.
 
-## `FairDMHomeView`
+## {py:class}`~fairdm.views.generic.FairDMHomeView`
 
-{py:class}`~fairdm.views.generic.FairDMHomeView` extends django-mvp's home view, which sends a signed-in person to `get_dashboard_context` and renders `dashboard_template_name`.
+- **Signature**: `FairDMHomeView(MVPHomeView)`
+- **What it does**: Extends django-mvp's home view. Sends a signed-in person to `get_dashboard_context` and renders `dashboard_template_name`.
 
 ### Attributes
 
@@ -58,18 +57,20 @@ The stylesheet places each direct child of a column as a whole. A block filled w
 | `dashboard_template_name` | string | `fairdm/dashboard.html` | The template a signed-in person gets. |
 | `dashboard_work_limit` | number | `5` | How many datasets, and how many projects, the work panels list. The counts of all of them are carried too. |
 
-```python
-from fairdm.views.generic import FairDMHomeView
-
-
-class PortalHomeView(FairDMHomeView):
-    dashboard_template_name = "portal/dashboard.html"
-    dashboard_work_limit = 10
+```{literalinclude} ../example/reference/dashboard_page.py
+:language: python
+:caption: reference/dashboard_page.py
+:start-at: def home_view
 ```
 
 ### Methods
 
-{py:meth}`~fairdm.views.generic.FairDMHomeView.get_dashboard_context` adds one entry, `dash`, to the context. It reads the work first and hands its counts to the greeting. Each method below feeds one key of `dash`, and a subclass overrides one to change what a panel shows.
+The context method gathers the panels' data, and one method feeds each panel.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_dashboard_context`
+
+- **What it does**: Adds one entry, `dash`, to the context. It reads the work first and hands its counts to the greeting.
+- **Returns**: The context, with `dash`. Each method below feeds one key of `dash`, and a subclass overrides one to change what a panel shows.
 
 | Method | `dash` key | Returns |
 |---|---|---|
@@ -95,11 +96,11 @@ class PortalHomeView(FairDMHomeView):
 
 ### Page title
 
-{py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_title` titles a signed-in person's page "Dashboard", and {py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_lead` leaves its lead empty because the greeting is the heading.
+- **What it does**: {py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_title` titles a signed-in person's page "Dashboard", and {py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_lead` leaves its lead empty because the greeting is the heading.
 
 ## Components
 
-Each panel is a component that takes its data as attributes, so a template of a portal's own can draw one anywhere. The tag is written with a leading colon on each attribute: `<c-dashboard.tools :tools="dash.tools" />`. [Dashboard components](components.md#dashboard) lists every attribute.
+Each panel is a component that takes its data as attributes, so a template of a portal's own can draw one anywhere. A leading colon on an attribute passes the value as an expression. [Dashboard components](components.md#dashboard) lists every attribute.
 
 | Component | Attribute | Takes |
 |---|---|---|
@@ -110,6 +111,8 @@ Each panel is a component that takes its data as attributes, so a template of a 
 | `c-dashboard.tools` | `tools` | `dash["tools"]` |
 | `c-dashboard.tile-title` | `icon`, `href` | The heading of a quick-start tile |
 
-```django
-<c-dashboard.work :work="dash.work" :start="dash.start" />
+```{literalinclude} ../example/reference/templates/reference/dashboard_page.html
+:language: django
+:caption: reference/dashboard_page.html
+:start-at: <c-dashboard.work
 ```
