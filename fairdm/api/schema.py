@@ -13,6 +13,7 @@ from __future__ import annotations
 import inspect
 from typing import Any, cast
 
+from django.conf import settings
 from django.utils.functional import Promise
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
@@ -87,14 +88,25 @@ class ApiDescription:
         )
 
     def limits(self) -> str:
-        """List the request limits as the settings hold them.
+        """List the API's request limits as the settings hold them.
+
+        Only the scopes of the API's own throttle classes are listed. The rates
+        dictionary also holds the limits of other addresses, such as the site search.
 
         Returns:
             A Markdown section with one line per configured rate, or an empty section
             when no rate is set.
         """
         rates = api_settings.DEFAULT_THROTTLE_RATES or {}
-        lines = [f"- `{scope}`: {rate}" for scope, rate in rates.items() if rate]
+        scopes = {
+            getattr(throttle, "scope", None)
+            for throttle in api_settings.DEFAULT_THROTTLE_CLASSES
+        }
+        lines = [
+            f"- `{scope}`: {rate}"
+            for scope, rate in rates.items()
+            if rate and scope in scopes
+        ]
         if not lines:
             return "### Limits\n\nThe portal sets no limit on requests."
         return (
@@ -114,12 +126,18 @@ class ApiDescription:
         if pagination_class is None:
             return "### Paging\n\nA list returns all its records in one response."
         pagination = pagination_class()
+        anon_max = min(
+            settings.FAIRDM_API_ANON_MAX_PAGE_SIZE,  # type: ignore[misc]
+            pagination.max_page_size,
+        )
         return (
             "### Paging\n\n"
             f"A list returns {pagination.page_size} records a page unless "
             f"`{pagination.page_size_query_param}` asks for another number, up to "
-            f"{pagination.max_page_size}. Follow `next` in the response to read the "
-            f"following page."
+            f"{pagination.max_page_size}, or up to "
+            f"{anon_max} "
+            f"when the caller is not signed in. Follow `next` in the response to read "
+            f"the following page."
         )
 
 

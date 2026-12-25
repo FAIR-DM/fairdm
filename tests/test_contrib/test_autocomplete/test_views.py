@@ -199,6 +199,19 @@ class TestRecordRows:
 
 @pytest.mark.django_db
 class TestProjectAutocompleteView:
+    def test_a_project_is_found_by_an_external_identifier(
+        self, client, make_project
+    ):
+        from fairdm.factories import ProjectIdentifierFactory
+
+        project = make_project("Cores", visibility=Visibility.PUBLIC)
+        make_project("Other", visibility=Visibility.PUBLIC)
+        ProjectIdentifierFactory(related=project, value="ext-4471-id")
+
+        answer = search(client, "project", "public", q="ext-4471")
+
+        assert names(answer) == ["Cores"]
+
     def test_edit_offers_the_private_projects_the_researcher_can_edit(
         self, researcher_client, researcher, make_project
     ):
@@ -460,6 +473,34 @@ class TestSampleAutocompleteView:
 
 @pytest.mark.django_db
 class TestMeasurementAutocompleteView:
+    def test_narrowed_to_a_registered_type_its_own_search_fields_are_searched(
+        self, researcher_client, researcher, make_dataset, make_sample
+    ):
+        from django.contrib.contenttypes.models import ContentType
+
+        from demo.factories import ExampleMeasurementFactory
+        from demo.models import ExampleMeasurement
+
+        dataset = make_dataset("Cores", holder=researcher)
+        sample = make_sample("Core", dataset=dataset)
+        measurement = ExampleMeasurementFactory(
+            name="Run 1", dataset=dataset, sample=sample, char_field="quartzite"
+        )
+        ExampleMeasurementFactory(
+            name="Run 2", dataset=dataset, sample=sample, char_field="basalt"
+        )
+        kind = ContentType.objects.get_for_model(ExampleMeasurement)
+
+        answer = search(
+            researcher_client,
+            "measurement",
+            "view",
+            q="quartz",
+            f=f"__const__polymorphic_ctype={kind.pk}",
+        )
+
+        assert [r["id"] for r in answer["results"]] == [measurement.pk]
+
     def test_a_local_id_typed_exactly_comes_first(
         self, researcher_client, researcher, make_dataset, make_measurement
     ):

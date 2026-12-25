@@ -6,6 +6,7 @@ from mvp.filters import SearchFilter, SortFilter
 from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import BaseListFilter
+from fairdm.core.searching import SearchFields
 
 from .models import Dataset
 
@@ -38,15 +39,7 @@ class DatasetFilter(BaseListFilter):
         ```
     """
 
-    q = SearchFilter(
-        fields=[
-            "name",
-            "uuid",
-            "identifiers__value",
-            "descriptions__value",
-            "keywords__search_text",
-        ]
-    )
+    q = SearchFilter(fields=SearchFields.dataset)
 
     o = SortFilter(
         options=[

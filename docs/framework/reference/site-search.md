@@ -2,7 +2,7 @@
 
 FairDM registers seven kinds of result with django-mvp's search, so the header field, the dialog and the search page at `/search/` find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page's own `q` filter over the records the person may open.
 
-django-mvp draws the screens and routes them: `mvp-search` is the page and `mvp-search-panel` is the dialog's panel, both under `search/`. FairDM supplies what they find, in {py:mod}`fairdm.search`.
+django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp's URL names, `mvp-search` for the page and `mvp-search-panel` for the dialog's panel, in views that limit visitors (see [Limits](#limits)). FairDM supplies what they find, in {py:mod}`fairdm.search`. A kind's list page and the pickers that choose a record of that kind search the same fields, from {py:class}`~fairdm.core.searching.SearchFields`.
 
 ## `RecordKind`
 
@@ -54,9 +54,9 @@ The page and the dialog list the kinds in this order. A record the person may no
 | {py:class}`~fairdm.search.ProjectKind` | `projects` | `ProjectFilter` | `name`, `pk` | `uuid`, `name`, identifier values | Public projects, and projects the person holds a level on. |
 | {py:class}`~fairdm.search.DatasetKind` | `datasets` | `DatasetFilter` | `name`, `pk` | `name`, `uuid`, identifier values, description values, keywords | Datasets `Dataset.all_objects.visible_to(user)` returns. |
 | {py:class}`~fairdm.search.SampleKind` | `samples` | `SampleFilter` | `name`, `pk` | `name`, `local_id`, `uuid` | Samples of every registered type that `Sample.objects.visible_to(user)` returns. |
-| {py:class}`~fairdm.search.MeasurementKind` | `measurements` | `MeasurementFilter` | `name`, `pk` | `name`, `uuid` | Measurements of every registered type that `Measurement.objects.visible_to(user)` returns. |
-| {py:class}`~fairdm.search.PeopleKind` | `people` | `PersonFilter` | `name`, `pk` | `name` | Every person except superusers and the anonymous user. |
-| {py:class}`~fairdm.search.OrganizationKind` | `organizations` | `OrganizationFilter` | `name`, `pk` | `name` | Everyone. |
+| {py:class}`~fairdm.search.MeasurementKind` | `measurements` | `MeasurementFilter` | `name`, `pk` | `name`, `local_id`, `uuid` | Measurements of every registered type that `Measurement.objects.visible_to(user)` returns. |
+| {py:class}`~fairdm.search.PeopleKind` | `people` | `PersonFilter` | `name`, `pk` | `name`, `alternative_names` | Every person except superusers and the anonymous user. |
+| {py:class}`~fairdm.search.OrganizationKind` | `organizations` | `OrganizationFilter` | `name`, `pk` | `name`, `alternative_names` | Everyone. |
 | {py:class}`~fairdm.search.LiteratureKind` | `literature` | `ItemFilterSet` | `title`, `pk` | What the literature catalogue's `q` filter matches. | Everyone. |
 
 The `search_fields` of a registered sample or measurement type match only in that type's own table. The site search uses the base filter, so a field named only there does not match.
@@ -82,6 +82,25 @@ Each result is titled with `str(record)` and links to the record's own page, whi
 | `people` | `Person` | Empty. |
 | `organizations` | `Organization` | Empty. |
 | `literature` | `Literature` | Empty. |
+
+## Limits
+
+A visitor who is not signed in is limited, counted by network address, under three scopes of `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`. A signed-in person is not limited.
+
+| Scope | Counts | Default |
+|---|---|---|
+| `search_anon_burst` | Requests to the results page | `30/minute` |
+| `search_panel_anon_burst` | Requests to the dialog's results, which the dialog makes as a person types | `120/minute` |
+| `search_anon_day` | Both addresses together | `1000/day` |
+
+Past a limit no search runs and the answer carries a `Retry-After` header. The results page answers `429 Too Many Requests`. The dialog answers with the message "Too many searches. Try again in a moment." in place of its results, with status 200, because the dialog's htmx does not swap a 4xx answer and would otherwise stop without a word. [How to change the API rate limits](../how-to/change-the-api-rate-limits.md) changes the rates.
+
+| Name | What it is |
+|---|---|
+| {py:class}`~fairdm.views.search.SearchView` | The `mvp-search` view: django-mvp's `SearchView`, answering a visitor over a limit before it searches. |
+| {py:func}`~fairdm.views.search.search_panel` | The `mvp-search-panel` view: django-mvp's `search_panel`, answering a visitor over a limit with the message. |
+| `fairdm.throttling.SearchAnonBurstThrottle`, `SearchPanelAnonBurstThrottle`, `SearchAnonDailyThrottle` | The throttles for the three scopes. Each falls back to its default rate when the portal's settings lack the scope. |
+| {py:func}`~fairdm.throttling.seconds_to_wait` | Runs the throttles and returns the whole seconds a refused caller must wait, or `None` when the request is allowed. The search views and the autocomplete views use it. |
 
 ## Registration
 

@@ -239,7 +239,7 @@ A researcher opening a measurement wants to know what kind of measurement it is 
 
 ### A type's search fields
 
-- `search_fields` adds fields to what every record of its kind is searched by: a sample's name, local ID and portal ID, a measurement's name and portal ID (`SEARCH_FIELDS` in `fairdm/core/sample/filters.py` and `fairdm/core/measurement/filters.py`). `get_search_fields()` returns both, and the generated filter set's `q` filter searches them; a type that supplies its own filter set decides its own `q`. Each entry is a field path that must end in a `CharField` or `TextField`, the same test the admin's own search fields use.
+- `search_fields` adds fields to what every record of its kind is searched by: the name, local ID and portal ID of a sample or a measurement (`SearchFields` in `fairdm/core/searching.py`). `get_search_fields()` returns both, and the generated filter set's `q` filter searches them; a type that supplies its own filter set decides its own `q`. Each entry is a field path that must end in a `CharField` or `TextField`, the same test the admin's own search fields use.
 - Indexing a field a developer declares is the developer's to do. The fields searched by default, their index, and search itself are FS-010's.
 
 ### A type's place in navigation, and its listing
@@ -283,7 +283,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 - `fairdm/registry/` (`config.py`: `ModelConfiguration`, `SampleConfig`, `MeasurementConfig`, `ModelMetadata`, `Authority`, `Citation`, `COMPONENTS`, `flatten_fields`; `registry.py`: `FairDMRegistry`, `registry`, `register`; `factories.py`: `FormFactory`, `TableFactory`, `FilterFactory`, `SerializerFactory`, `AdminFactory`, `PublishedChoicesMixin`; `exceptions.py`), `fairdm/utils/inspection.py` (`FieldInspector`), `fairdm/templatetags/fairdm.py` (`get_registry_info`)
 - `fairdm/core/sample/config.py` (`BaseSampleConfiguration`), `fairdm/core/measurement/config.py` (`BaseMeasurementConfiguration`)
-- `fairdm/core/sample/forms.py` (`SampleFormMixin`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SEARCH_FIELDS`), `fairdm/core/measurement/forms.py` (`MeasurementFormMixin`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`, `SEARCH_FIELDS`)
+- `fairdm/core/sample/forms.py` (`SampleFormMixin`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`), `fairdm/core/measurement/forms.py` (`MeasurementFormMixin`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`), `fairdm/core/searching.py` (`SearchFields`, the fields each kind of record is searched by)
 - `fairdm/core/sample/models.py` and `fairdm/core/measurement/apps.py` (the `pre_save` guards), `fairdm/core/sample/admin.py` (`SampleChildAdmin`, `SampleParentAdmin`), `fairdm/core/measurement/admin.py` (`MeasurementChildAdmin`, `MeasurementParentAdmin`), `fairdm/factories/core.py`
 - `fairdm/menus.py`, `fairdm/apps.py`, `fairdm/contrib/collections/apps.py` (`CollectionsConfig`), `fairdm/contrib/collections/views.py` (`DataTableView.get_urls`, `get_listing_entries`), `fairdm/contrib/collections/templates/collections/listing.html`, `fairdm/templates/cotton/list/type_tabs.html`
 - `fairdm/core/plugins.py` (`TypedOverviewPlugin`), `fairdm/templates/overview/includes/type_badge.html`, `demo/config.py`, `demo/templates/demo/rocksample_overview.html`, `demo/templates/demo/xrfmeasurement_overview.html`

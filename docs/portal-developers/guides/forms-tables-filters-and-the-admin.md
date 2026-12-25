@@ -80,7 +80,7 @@ The filters above a listing are a [django-filter](https://django-filter.readthed
 :pyobject: GrainSizeMeasurementFilter
 ```
 
-`MeasurementFilterMixin` comes from `fairdm.core.measurement.filters`, and `SampleFilterMixin` from `fairdm.core.sample.filters`. Extend the mixin's `Meta`, or the filter set loses the mixin's field list. The measurement mixin brings filters by dataset, sample and measurement type, a search box over the name and UUID, a filter on description text and a date range that takes partial dates. The sample mixin brings the same search, description and date filters, with status, dataset and sample type in place of the measurement ones.
+`MeasurementFilterMixin` comes from `fairdm.core.measurement.filters`, and `SampleFilterMixin` from `fairdm.core.sample.filters`. Extend the mixin's `Meta`, or the filter set loses the mixin's field list. The measurement mixin brings filters by dataset, sample and measurement type, a search box over the name, local ID and UUID, a filter on description text and a date range that takes partial dates. The dataset, description and date filters come from `DatasetRecordFilterSet` in `fairdm.core.filters`, which both mixins extend. The sample mixin brings those filters and the same search over the name, local ID and UUID, with status and sample type in place of the measurement ones.
 
 `finer_than` and `coarser_than` compare the stored number, which is in micrometres, the field's base unit. Filters combine, so each one a visitor sets narrows the list further. A filter that no field holds takes a `method`, which names a method of the filter set that receives the queryset, the filter's name and the value.
 

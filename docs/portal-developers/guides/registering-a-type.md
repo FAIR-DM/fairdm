@@ -73,7 +73,7 @@ The part lists are `form_fields`, `table_fields`, `filterset_fields`, `serialize
 
 ## Searching more fields
 
-The search box above a listing matches samples by name, local ID and UUID, and measurements by name and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:
+The search box above a listing matches samples and measurements by name, local ID and UUID. Sediment cores are known by the number on the tube, so the sediment sample adds it:
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python
@@ -88,7 +88,20 @@ The search box above a listing matches samples by name, local ID and UUID, and m
 :::{admonition} An index is yours to add
 :class: note
 
-FairDM indexes `name` and no other searched field. On a large table, a search over a field you add reads every row unless you give the field an index, as with `db_index=True`. [ADR 0016](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) records why.
+FairDM indexes the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model's `Meta`. A plain `db_index=True` does not help, because a search for part of a word cannot use it.
+
+```python
+from fairdm.db.indexes import trigram_index
+
+
+class SedimentSample(Sample):
+    core_number = models.CharField(max_length=50)
+
+    class Meta:
+        indexes = [trigram_index("core_number", "sediment_core_trgm_idx")]
+```
+
+The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. The migration `makemigrations` writes for your model depends on FairDM's latest sample or measurement migration, which runs after the one that installs the extension; a migration you write by hand must list a dependency on one of those too. [ADR 0016](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) records which fields FairDM indexes and why.
 :::
 
 ## Describing the type

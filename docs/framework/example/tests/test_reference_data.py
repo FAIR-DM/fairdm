@@ -113,7 +113,11 @@ def test_the_project_fields_are_the_ones_the_page_lists():
     assert Project._meta.get_field("created_by").editable is False
     assert Project._meta.default_related_name == "projects"
     assert Project._meta.ordering == ["-modified"]
-    assert [index.name for index in Project._meta.indexes] == ["project_modified_idx"]
+    assert [index.name for index in Project._meta.indexes] == [
+        "project_modified_idx",
+        "project_visibility_idx",
+        "project_status_idx",
+    ]
     assert {codename for codename, _ in Project._meta.permissions} == {
         "add_contributor",
         "modify_contributor",

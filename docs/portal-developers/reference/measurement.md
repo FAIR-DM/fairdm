@@ -203,4 +203,4 @@ For the form, table and filter set, the component's own list above comes first a
 |---|---|---|
 | `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#the-admin-page) |
 | `MeasurementFormMixin` | `fairdm.core.measurement.forms` | [Form and filter mixins](form-and-filter-mixins.md) |
-| `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](form-and-filter-mixins.md) |
+| `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](form-and-filter-mixins.md). Its dataset, description and date filters come from `DatasetRecordFilterSet` in `fairdm.core.filters`. |

@@ -246,7 +246,11 @@ class Project(BaseModel):
         verbose_name_plural = _("projects")
         default_related_name = "projects"
         ordering = ["-modified"]
-        indexes = [models.Index(fields=["modified"], name="project_modified_idx")]
+        indexes = [
+            models.Index(fields=["modified"], name="project_modified_idx"),
+            models.Index(fields=["visibility"], name="project_visibility_idx"),
+            models.Index(fields=["status"], name="project_status_idx"),
+        ]
         permissions = [
             *CORE_PERMISSIONS,
             ("change_project_metadata", _("Can edit project metadata")),

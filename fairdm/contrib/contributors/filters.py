@@ -11,6 +11,7 @@ from mvp_forms.countries import CountrySelect
 
 from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.core.searching import SearchFields
 
 from .models import Contributor, Organization, Person
 
@@ -63,7 +64,7 @@ class PersonFilter(df.FilterSet):
     deactivated is for the administration interface.
     """
 
-    q = SearchFilter(fields=["name"], label=_("Contributor Name"))
+    q = SearchFilter(fields=SearchFields.person, label=_("Contributor Name"))
     city = df.CharFilter(
         label=_("City"),
         field_name="affiliations__organization__city",
@@ -88,7 +89,7 @@ class PersonFilter(df.FilterSet):
 class OrganizationFilter(df.FilterSet):
     """Filter organisations by name, city and country."""
 
-    q = SearchFilter(fields=["name"], label=_("Name"))
+    q = SearchFilter(fields=SearchFields.organization, label=_("Name"))
     city = df.CharFilter(lookup_expr="icontains", label=_("City"))
     country = country_filter()
 

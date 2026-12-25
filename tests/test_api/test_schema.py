@@ -200,18 +200,31 @@ class TestSchemaDescribesThePortal:
         assert "tokenAuth" in referred
         assert referred <= defined
 
-    def test_the_description_carries_each_configured_limit(self, schema, settings):
-        rates = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].values()
+    def test_the_description_carries_each_configured_api_limit(self, schema, settings):
+        rates = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+        api_scopes = ("anon_burst", "anon_day", "user_burst", "user_day")
 
-        assert rates
-        for rate in rates:
-            assert rate in schema["info"]["description"]
+        for scope in api_scopes:
+            assert f"`{scope}`: {rates[scope]}" in schema["info"]["description"]
+
+    def test_the_description_leaves_out_limits_of_other_addresses(self, schema):
+        description = schema["info"]["description"]
+
+        assert "`anon_burst`" in description
+        assert "search_anon_burst" not in description
+        assert "search_panel_anon_burst" not in description
+        assert "search_anon_day" not in description
 
     def test_the_description_follows_a_changed_limit(self, settings):
         before = list(settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].values())
         settings.REST_FRAMEWORK = {
             **settings.REST_FRAMEWORK,
-            "DEFAULT_THROTTLE_RATES": {"spare": "7919/week", "other": "6841/minute"},
+            "DEFAULT_THROTTLE_RATES": {
+                "anon_burst": "7919/week",
+                "anon_day": "6841/minute",
+                "user_burst": None,
+                "user_day": None,
+            },
         }
 
         description = self.described()

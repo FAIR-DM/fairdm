@@ -49,6 +49,7 @@ A visitor, signed in or not, types into the search box at the top of a list and 
 4. **Given** a search that matches nothing, **When** the list is drawn, **Then** it says that nothing matches rather than drawing an empty page.
 5. **Given** a search, **When** the list is drawn, **Then** it says how many records match across every page, and pages through them.
 6. **Given** a searched list, **When** its address is opened again or by someone else, **Then** the same search is applied and shown in the box.
+7. **Given** a record of any kind, **When** a text is typed into its list's search, into the picker that chooses a record of that kind, or into the header's search, **Then** the record is found by the same fields on each. A sample or measurement type's own search fields are added to those of its kind in its own list and in a picker narrowed to the type.
 
 ### US-4 — A user sorts a list — **delivered**
 
@@ -118,6 +119,7 @@ Anyone, signed in or not, types part of a record's name or one of its identifier
 11. **Given** a sample or measurement of a type a domain package registered, **When** a person searches for its name, **Then** it is found among the samples or measurements and links to its own page.
 12. **Given** people who are superusers, **When** anyone searches for their names, **Then** they are not found among the people, as they are not listed on the people list. **Given** a person with no account, **Then** they are found.
 13. **Given** a dataset whose project the person may not open, or a measurement whose sample they may not open, **When** it is found, **Then** its result line does not name that project or sample.
+14. **Given** a visitor who is not signed in and has searched more often than the portal allows in a minute or a day, **When** they search again from the results page or the dialog, **Then** the request is refused without searching and the answer says when to try again. **Given** another visitor searching at that moment, or a signed-in person, **Then** their search is answered as normal.
 
 ### US-8 — A user finds the closest matches first, even with a word mistyped or cut short
 
@@ -153,16 +155,16 @@ A person sorts any list, the people and organisations lists included, by the col
 - A list says how many records match across every page, shows each applied search and filter so it can be removed alone, offers to clear them all, and says when nothing matches. It updates in place, and the search, the sort, the filters and the page are read from its address, so opening the address again gives the same list.
 - Filters on one list combine: a record must satisfy every filter applied. Within a record filter or a tag filter, ticking several keeps records that point at any of them. A keyword filter keeps a project only when it carries every keyword chosen.
 - `BaseListFilter` (`fairdm.core.filters`) adds "Has image" to the project and dataset lists. `RecordTypeFilter` chooses a polymorphic record's type by its verbose name, and `PartialDateFilter` refuses a date it cannot read in the field.
-- What each list's search matches:
+- What each list's search matches. The fields of each kind are defined once, in `SearchFields` (`fairdm/core/searching.py`); the lists, the pickers and the header search read them from there, and a sample's identifier values are searched by its picker as well:
 
 | List | Filter set | The search matches |
 |---|---|---|
-| Projects | `ProjectFilter` | `uuid`, `name`, `identifiers__value` |
+| Projects | `ProjectFilter` | `name`, `uuid`, `identifiers__value` |
 | Datasets | `DatasetFilter` | `name`, `uuid`, `identifiers__value`, `descriptions__value`, `keywords__search_text` |
 | Samples, every type | `SampleFilterMixin` | `name`, `local_id`, `uuid`, and a registered type's own search fields (FS-015) |
-| Measurements, every type | `MeasurementFilterMixin` | `name`, `uuid`, and a registered type's own search fields (FS-015) |
-| People | `PersonFilter` | `name` |
-| Organisations | `OrganizationFilter` | `name` |
+| Measurements, every type | `MeasurementFilterMixin` | `name`, `local_id`, `uuid`, and a registered type's own search fields (FS-015) |
+| People | `PersonFilter` | `name`, `alternative_names` |
+| Organisations | `OrganizationFilter` | `name`, `alternative_names` |
 | Literature | django-literature's `ItemFilterSet` | its own search fields, with a DOI prefix removed |
 
 - The projects list sorts by name and by date created, each way; the datasets list by date created and name, each way, and by most recently updated. The people and organisations lists offer no sort. Opened with no sort chosen, projects and datasets are most recently updated first, and a table follows its table class's `order_by`.
@@ -179,7 +181,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### The header search
 
-- django-mvp's site search (`mvp.search`) is mounted at `search/` (the results page, `mvp-search`, and the dialog's results, `mvp-search-panel`), open to everyone. `mvp.actions.search`, named in `MVP_CONFIG["layout"]["navbar"]["end"]`, draws the header's field on a wide screen, its button on a phone or tablet, and the dialog, before the theme and language buttons. The field's shortcut is Ctrl+K (⌘K). The visitor's landing page replaces the app header with its own and carries no search; every other page, the signed-in dashboard included, does.
+- django-mvp's site search (`mvp.search`) is mounted at `search/` (the results page, `mvp-search`, and the dialog's results, `mvp-search-panel`), open to everyone, through FairDM's own views (`fairdm/views/search.py`), which refuse a visitor who is not signed in once they pass 30 searches a minute or 1000 a day (`search_anon_burst`, `search_anon_day`, in `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`) with 429 and `Retry-After`, before any search. A signed-in person is not limited. `mvp.actions.search`, named in `MVP_CONFIG["layout"]["navbar"]["end"]`, draws the header's field on a wide screen, its button on a phone or tablet, and the dialog, before the theme and language buttons. The field's shortcut is Ctrl+K (⌘K). The visitor's landing page replaces the app header with its own and carries no search; every other page, the signed-in dashboard included, does.
 - `fairdm/search.py` registers seven kinds from `FairDMConfig.ready()` through `register_kinds()`, which skips a kind already registered: projects, datasets, samples, measurements, people, organisations, literature, in that order. A portal limits or reorders them with `MVP_CONFIG["search"]["kinds"]`.
 - Each kind is a `RecordKind`: it runs the `q` filter of its list's filter set over the records the person may open, without building the filter set, ordered by name (literature by title) and then primary key. The records: projects `get_visible()` together with `accessible_to(user, VIEW)`; datasets `Dataset.all_objects.visible_to(user)`; samples and measurements `visible_to(user)`, of every registered type through their base models; people `Person.objects.real()`, which leaves out superusers; every organisation and every literature reference. A query that is only a DOI prefix finds no literature. Nothing is cached: each search reads visibility as it is then.
 - The query is stripped and cut to 100 characters before any kind sees it. The dialog shows each type with results and leaves out the rest; the results page lists every type with its count, and narrowing to one (`?kind=`) pages its matches twenty at a time. Each result links to the record's page. Its line names a dataset's project, a sample's type, local ID and dataset, and a measurement's type and sample, a project or sample only when the person may open it.
@@ -188,7 +190,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### Not built yet (R17)
 
-- Search on the lists and from the header matches plain substrings, ranks nothing, and is served by no index that suits a substring match: `name` carries a plain index and `local_id` none. Matching partial and mistyped words with the closest first (US-8), indexes with a stated response time (US-8), and sorting on every list, people and organisations included, with the same sorts on lists of the same kind (US-9) are to be built. Because the header search reads each list's own search, improving a list's search improves the header search with it.
+- Search on the lists and from the header matches plain substrings and ranks nothing. The name, local ID, UUID and alternative names of samples, measurements, people and organisations carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`), which a search over fields of one table uses. Project and dataset search matches the record's own fields together with its identifier values on another table, so it uses no index and reads the rows, as does a search that reads a dataset's descriptions. Matching partial and mistyped words with the closest first (US-8), indexes with a stated response time (US-8), and sorting on every list, people and organisations included, with the same sorts on lists of the same kind (US-9) are to be built. Because the header search reads each list's own search, improving a list's search improves the header search with it.
 
 ## Decisions
 
@@ -218,7 +220,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 ## Code
 
 - `fairdm/views/base.py` (`FairDMListView`, `FairDMTableView`); `fairdm/core/filters.py` (`BaseListFilter`, `RecordTypeFilter`)
-- The list filter sets: `fairdm/core/project/filters.py` (`ProjectFilter`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`, `MeasurementFilter`, `PartialDateFilter`), `fairdm/contrib/contributors/filters.py` (`PersonFilter`, `OrganizationFilter`)
+- The list filter sets: `fairdm/core/project/filters.py` (`ProjectFilter`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`), `fairdm/core/measurement/filters.py` (`MeasurementFilterMixin`, `MeasurementFilter`), `fairdm/core/filters.py` (`DatasetRecordFilterSet`, the filters a sample and a measurement share, and `PartialDateFilter`), `fairdm/contrib/contributors/filters.py` (`PersonFilter`, `OrganizationFilter`)
 - `fairdm/contrib/autocomplete/filters.py` (`RecordMultipleFilter`, `TagFilter`); `fairdm/contrib/collections/views.py` (`DataTableView`), `plugins.py` (`RecordsTab.scope_filters`); `fairdm/registry/factories.py` (`PublishedChoicesMixin`); `fairdm/api/filters.py` (`DatasetFilterSet.match_relations_on_uuid`)
 - `fairdm/search.py` (`RecordKind`, the seven kinds, `register_kinds`); `fairdm/apps.py`; `fairdm/conf/urls.py` (`search/`); `fairdm/conf/settings/addons.py` (`MVP_CONFIG["layout"]`)
 - From django-mvp: `mvp.filters.SearchFilter` and `SortFilter`, `mvp.views.MVPListView`, `mvp.search`; from django-mvp-tables: `mvp_tables.views.MVPTableView`

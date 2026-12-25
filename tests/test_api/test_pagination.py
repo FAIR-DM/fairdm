@@ -106,3 +106,37 @@ class TestPageSizes:
             response = api_client.get(data["next"])
 
         assert sorted(seen) == sorted(project.uuid for project in projects)
+
+
+@pytest.mark.django_db
+class TestAnonymousPageSize:
+    @pytest.fixture
+    def projects(self, db):
+        return ProjectFactory.create_batch(5, visibility=Visibility.PUBLIC)
+
+    @staticmethod
+    def listed(client, **query):
+        response = client.get(reverse("api:project-list"), query)
+        assert response.status_code == 200
+        return response.json()
+
+    def test_a_visitor_is_held_to_the_lower_ceiling_and_a_signed_in_caller_is_not(
+        self, api_client, authenticated_client, projects, settings
+    ):
+        settings.FAIRDM_API_MAX_PAGE_SIZE = 4
+        settings.FAIRDM_API_ANON_MAX_PAGE_SIZE = 2
+
+        visitor = self.listed(api_client, page_size=50)
+        signed_in = self.listed(authenticated_client, page_size=50)
+
+        assert len(visitor["results"]) == 2
+        assert visitor["next"] is not None
+        assert len(signed_in["results"]) == 4
+
+    def test_the_general_ceiling_wins_when_the_visitor_ceiling_is_higher(
+        self, api_client, projects, settings
+    ):
+        settings.FAIRDM_API_MAX_PAGE_SIZE = 3
+        settings.FAIRDM_API_ANON_MAX_PAGE_SIZE = 50
+
+        assert len(self.listed(api_client, page_size=50)["results"]) == 3

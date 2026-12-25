@@ -868,7 +868,7 @@ figures on evidence.
 **The two signed-in throttles count only signed-in callers.** Django REST framework's
 `UserRateThrottle` also counts an anonymous caller, by address. With it unchanged, every
 anonymous request would also count against the signed-in rates, and an operator who set a signed-in
-rate below the anonymous one would stop anonymous callers early. `fairdm.api.throttling` has a
+rate below the anonymous one would stop anonymous callers early. `fairdm.throttling` has a
 small shared parent, `SignedInThrottle`, whose only change is to return no key for a caller who is
 not signed in, so the two anonymous throttles are the only ones that count anonymous callers. This is
 three more lines than the two-line subclasses D14 describes.

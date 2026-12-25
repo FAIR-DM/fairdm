@@ -297,7 +297,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 - `fairdm/core/measurement/models.py` (`Measurement`, `get_value`, `print_value`, `effective_location_for`), `managers.py` (`MeasurementQuerySet`), `fairdm/core/managers.py` (`RecordVisibilityMixin`), `fairdm/apps.py` (the quantity formatter)
 - `fairdm/core/measurement/plugins.py` (`Overview`), `templates/measurement/measurement_overview.html`, `views.py` (`FormerAddressRedirect`), `urls.py`
-- `fairdm/core/measurement/forms.py`, `filters.py` (`MeasurementFilter`, `PartialDateFilter`, `PartialDateFilterField`; the mixins are FS-015's), `admin.py` (`MeasurementParentAdmin`, `MeasurementChildAdmin`, `MeasurementDatasetListFilter`, `OneRowPerTypeInline`)
+- `fairdm/core/measurement/forms.py`, `filters.py` (`MeasurementFilter`; the mixins are FS-015's, and `PartialDateFilter` is in `fairdm/core/filters.py`), `admin.py` (`MeasurementParentAdmin`, `MeasurementChildAdmin`, `MeasurementDatasetListFilter`, `OneRowPerTypeInline`)
 - `fairdm/contrib/collections/views.py` (`DataTableView`), `tables.py` (`BaseTable`, `MeasurementTable`), `plugins.py` (`RecordsTab`, `Measurements`, `SampleMeasurements`, `DatasetColumn`, `type_rows`, `type_counts`), `fairdm/templates/record_lists/records.html`, `record_lists/sample_measurements.html`, `fairdm/contrib/collections/templates/collections/listing.html`, `fairdm/registry/factories.py` (`PublishedChoicesMixin`)
 - `fairdm/contrib/contributors/models.py` (`get_associated_records`), `fairdm/core/dataset/plugins.py` (`dataset_records_visible`)
 - `demo/models.py` (`ICP_MS_Measurement`)

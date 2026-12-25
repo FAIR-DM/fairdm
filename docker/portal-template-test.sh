@@ -156,7 +156,12 @@ services:
       - "$https_port:443"
 YAML
 
-compose up --detach --quiet-pull >/dev/null 2>&1 || fail "the production stack did not start" django
+if ! compose up --detach --quiet-pull >"$portal/compose-up.log" 2>&1; then
+    echo "---- output of compose up" >&2
+    tail -n 40 "$portal/compose-up.log" >&2
+    compose ps --all >&2 || true
+    fail "the production stack did not start" django
+fi
 pass "the production stack started: $(compose ps --services | sort | tr '\n' ' ')"
 
 waited=0

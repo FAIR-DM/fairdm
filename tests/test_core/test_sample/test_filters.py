@@ -2,15 +2,17 @@
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.contrib.contenttypes.models import ContentType
 from django.test import RequestFactory
 
 from demo.factories import RockSampleFactory
 from demo.filters import RockSampleFilter
-from demo.models import RockSample, WaterSample
+from demo.models import RockSample, WaterSample, XRFMeasurement
 from fairdm.core.models import Dataset, Sample
 from fairdm.core.sample.filters import SampleFilter, SampleFilterMixin
 from fairdm.core.vocabularies import DATE_TYPES, SAMPLE_STATUS
 from fairdm.factories import ProjectFactory, SampleDateFactory, SampleDescriptionFactory
+from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
 User = get_user_model()
@@ -93,6 +95,16 @@ class TestSampleFilterPolymorphicTypeFiltering:
 
         assert str(RockSample._meta.verbose_name) in labels
         assert all(" | " not in label for label in labels)
+
+    def test_choices_are_exactly_the_registered_sample_types(self):
+        offered = set(SampleFilter().filters["polymorphic_ctype"].queryset)
+
+        assert offered == {
+            ContentType.objects.get_for_model(model) for model in registry.samples
+        }
+        assert ContentType.objects.get_for_model(RockSample) in offered
+        assert ContentType.objects.get_for_model(Sample) not in offered
+        assert ContentType.objects.get_for_model(XRFMeasurement) not in offered
 
     def test_filter_by_polymorphic_type(self, user, project, dataset):
         from django.contrib.contenttypes.models import ContentType

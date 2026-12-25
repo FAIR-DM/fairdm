@@ -15,6 +15,7 @@ from polymorphic.managers import PolymorphicManager
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.db import models
+from fairdm.db.indexes import trigram_index
 from fairdm.utils.location.db import geography_index, location_constraints
 
 from ..abstract import (
@@ -161,6 +162,9 @@ class Sample(BasePolymorphicModel):
         default_related_name = "samples"
         indexes = [
             models.Index(fields=["modified"], name="sample_modified_idx"),
+            trigram_index("name", "sample_name_trgm_idx"),
+            trigram_index("local_id", "sample_lid_trgm_idx"),
+            trigram_index("uuid", "sample_uuid_trgm_idx"),
             geography_index("sample_location_geog_idx"),
         ]
         constraints = location_constraints()
@@ -353,6 +357,9 @@ class SampleIdentifier(AbstractIdentifier):
         help_text=_("The sample this identifier belongs to."),
         on_delete=models.CASCADE,
     )
+
+    class Meta(AbstractIdentifier.Meta):
+        indexes = [trigram_index("value", "sample_ident_trgm_idx")]
 
     def clean(self):
         """Refuse an invalid IGSN."""

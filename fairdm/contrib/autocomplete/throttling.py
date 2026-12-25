@@ -6,35 +6,13 @@ typing into a search box does not use up an API allowance. Every rate is read fr
 replaced that dictionary without these scopes is limited at the class's ``default_rate``.
 """
 
-from django.core.exceptions import ImproperlyConfigured
-
-from fairdm.api.throttling import (
+from fairdm.throttling import (
     AnonBurstThrottle,
     AnonDailyThrottle,
+    DefaultRateMixin,
     UserBurstThrottle,
     UserDailyThrottle,
 )
-
-
-class DefaultRateMixin:
-    """Fall back to the class's ``default_rate`` when the settings lack its scope.
-
-    Attributes:
-        default_rate: The rate used when the settings do not give one for the scope.
-    """
-
-    default_rate = ""
-
-    def get_rate(self):
-        """Return the configured rate, or the default when the scope is not configured.
-
-        Returns:
-            The rate as ``"number/period"``.
-        """
-        try:
-            return super().get_rate()
-        except ImproperlyConfigured:
-            return self.default_rate
 
 
 class AutocompleteAnonBurstThrottle(DefaultRateMixin, AnonBurstThrottle):
