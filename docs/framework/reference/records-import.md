@@ -4,12 +4,14 @@ A file of one registered sample or measurement type is imported into a dataset b
 
 The entries below give what the job stores, each limit on a file, how a row finds its record, what each outcome means and the pages and tasks that run it. The columns of a file come from the type's [table schema](table-schema.md), and its location columns are defined in [Location](location.md#columns-in-a-file). A job keeps a row for each row of the file, and undo compares a digest of each touched record.
 
-```pycon
->>> from fairdm.contrib.import_export.reader import FileReader
->>> headings, rows, lines = FileReader.parse(b"name,core_number\nCore 14,C-14\n", "csv")
->>> headings, rows
-(['name', 'core_number'], [['Core 14', 'C-14']])
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def parse_file
+:end-before: def job_properties
+:caption: reference/records_import.py
 ```
+
+The headings are `name` and `core_number`, and the one row is `Core 14` and `C-14`.
 
 ## ImportJob
 
@@ -44,17 +46,43 @@ The entries below give what the job stores, each limit on a file, how a row find
 | `Empty` | `keep` (keep the stored value), `clear` (clear it) |
 | `Status` | `matching`, `checking`, `checked` (ready to import), `nothing` (nothing to change), `problems` (needs changes), `importing`, `imported`, `undoing`, `failed` (could not be read), `undone`, `discarded` |
 
-| Property or method | Returns |
-|---|---|
-| `get_absolute_url()` | The address of the job's page, `imports-job` on the dataset |
-| `definition` | The job's `ImportDefinition` |
-| `model` | The registered model of the definition |
-| `type_name` | The model's plural verbose name |
-| `is_running` | `True` while the job is `checking`, `importing` or `undoing` |
-| `is_finished` | `True` once the job is `imported`, `undone`, `discarded` or `failed` |
-| `writes` | The rows added plus the rows updated, from `summary` |
-
 The stored file is deleted when the job ends as `imported`, `undone`, `discarded` or `failed`, and deleting a job deletes it too. `import_file_path(instance, filename)` names it: `imports/` and a random 32-character key with the extension in lower case, so a stored name never holds what the person called the file.
+
+### `get_absolute_url`
+
+- **Signature**: `get_absolute_url()`
+- **Returns**: The address of the job's page, `imports-job` on the dataset
+
+### `definition`
+
+- **Returns**: The job's `ImportDefinition`
+
+### `model`
+
+- **Returns**: The registered model of the definition
+
+### `type_name`
+
+- **Returns**: The model's plural verbose name
+
+### `is_running`
+
+- **Returns**: `True` while the job is `checking`, `importing` or `undoing`
+
+### `is_finished`
+
+- **Returns**: `True` once the job is `imported`, `undone`, `discarded` or `failed`
+
+### `writes`
+
+- **Returns**: The rows added plus the rows updated, from `summary`
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def job_properties
+:end-before: def options_form
+:caption: reference/records_import.py
+```
 
 ## ImportRow
 
@@ -87,10 +115,23 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 
 ## Options
 
-| Name | Is |
-|---|---|
-| {py:class}`~fairdm.contrib.import_export.forms.ImportOptionsForm` `(brief=False)` | Asks `mode` and `empty` with a card for each choice. `brief=True` leaves each card's explanation out. `chosen(mode, empty)` returns the two choices the form holds, or the two it is given when the form is unbound or a choice is missing |
-| {py:class}`~fairdm.contrib.import_export.forms.UploadForm` | The `file` field. Refuses a file over `FileReader.MAX_BYTES` or of a format the import does not read |
+Two forms collect what an import needs from the person.
+
+### {py:class}`~fairdm.contrib.import_export.forms.ImportOptionsForm`
+
+- **Signature**: `ImportOptionsForm(brief=False)`
+- **What it does**: Asks `mode` and `empty` with a card for each choice. `brief=True` leaves each card's explanation out. `chosen(mode, empty)` returns the two choices the form holds, or the two it is given when the form is unbound or a choice is missing
+
+### {py:class}`~fairdm.contrib.import_export.forms.UploadForm`
+
+- **What it does**: Holds the `file` field and refuses a file over `FileReader.MAX_BYTES` or of a format the import does not read
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def options_form
+:end-before: def reader_methods
+:caption: reference/records_import.py
+```
 
 ## FileReader
 
@@ -107,18 +148,62 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 | `MAX_REPEAT` | 1,024 | Empty cells one repeated cell of an OpenDocument row expands to |
 | `ENCODINGS` | `utf-8-sig`, `cp1252`, `latin-1` | The text encodings tried in order |
 
-| Method | Returns |
-|---|---|
-| `file_format(name)` | The format of a file name by its extension in any case |
-| `parse(raw, fmt)` | `(headings, rows, lines)`. Headings are trimmed text with empty ones at the end dropped. Each row is cut or filled with `None` to the number of headings, rows with no value are left out, and `lines` gives the file line each row came from. The first row with a value holds the headings |
-| `read_grid(raw, fmt)` | Every row as a list of cells, stopping one row past `MAX_ROWS` |
-| `read_csv(raw, fmt)`, `read_xlsx(raw)`, `read_ods(raw)` | The grid of one format. A comma-separated file's delimiter is sniffed between a comma and a semicolon, and a tab is never its delimiter. Excel is read read-only and OpenDocument with odfpy, and both read the first sheet only |
-| `ods_rows(table_rows)`, `ods_cells(table_row)` | An OpenDocument row or cell repeated as often as the file repeats it. A cell is text, a number, a date as text, a truth value or `None` |
-| `check_unpacked(raw, fmt)` | Refuses an archive over its unpacked limit, from the sizes in its index |
-| `decode(raw)` | A text file's characters, in `ENCODINGS` |
-| `blank(cell)` | Whether a cell holds nothing |
-| `trimmed(row)` | A row cut to `MAX_COLUMNS` |
-| `limited(rows)` | The iterator that stops a read at the row limit. A file whose rows go on past twice that limit, blank rows counted, is refused as `too_many_rows` |
+### `file_format`
+
+- **Signature**: `file_format(name)`
+- **Returns**: The format of a file name by its extension in any case
+
+### `parse`
+
+- **Signature**: `parse(raw, fmt)`
+- **Returns**: `(headings, rows, lines)`. Headings are trimmed text with empty ones at the end dropped. Each row is cut or filled with `None` to the number of headings, rows with no value are left out, and `lines` gives the file line each row came from. The first row with a value holds the headings
+
+### `read_grid`
+
+- **Signature**: `read_grid(raw, fmt)`
+- **Returns**: Every row as a list of cells, stopping one row past `MAX_ROWS`
+
+### `read_csv`, `read_xlsx`, `read_ods`
+
+- **Signature**: `read_csv(raw, fmt)`, `read_xlsx(raw)`, `read_ods(raw)`
+- **Returns**: The grid of one format. A comma-separated file's delimiter is sniffed between a comma and a semicolon, and a tab is never its delimiter. Excel is read read-only and OpenDocument with odfpy, and both read the first sheet only
+
+### `ods_rows`, `ods_cells`
+
+- **Signature**: `ods_rows(table_rows)`, `ods_cells(table_row)`
+- **Returns**: An OpenDocument row or cell repeated as often as the file repeats it. A cell is text, a number, a date as text, a truth value or `None`
+
+### `check_unpacked`
+
+- **Signature**: `check_unpacked(raw, fmt)`
+- **Returns**: Refuses an archive over its unpacked limit, from the sizes in its index
+
+### `decode`
+
+- **Signature**: `decode(raw)`
+- **Returns**: A text file's characters, in `ENCODINGS`
+
+### `blank`
+
+- **Signature**: `blank(cell)`
+- **Returns**: Whether a cell holds nothing
+
+### `trimmed`
+
+- **Signature**: `trimmed(row)`
+- **Returns**: A row cut to `MAX_COLUMNS`
+
+### `limited`
+
+- **Signature**: `limited(rows)`
+- **Returns**: The iterator that stops a read at the row limit. A file whose rows go on past twice that limit, blank rows counted, is refused as `too_many_rows`
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def reader_methods
+:end-before: def matcher_methods
+:caption: reference/records_import.py
+```
 
 {py:class}`~fairdm.contrib.import_export.reader.FileProblem` `(message, code)` is raised for a file that cannot be imported, and its `code` is one of these. Any error a parser raises while it reads rows is refused as `unreadable`.
 
@@ -136,14 +221,42 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 
 {py:class}`~fairdm.contrib.import_export.matching.HeadingMatcher` `(schema)` finds the column each heading of a file means, for one [table schema](table-schema.md), and changes nothing in it. It has `schema` and `keys`, the column each normalised heading means.
 
-| Method | Returns |
-|---|---|
-| `normalise(heading)` | The heading's lower-case letters and digits, so `Rock type`, `rock_type` and `ROCK-TYPE` are the same |
-| `match(heading)` | The `Column` a heading means by its name, its label, its label without a unit in brackets at the end, or an alias, or `None`. A column written on export only is never matched. Where two columns claim the same words, the first in the schema keeps them |
-| `match_columns(headings)` | A dict of each heading to its column name. A second heading for a column, or a heading that means no column, maps to an empty string |
-| `problems(job)` | What stops the check: no column matched, two headings on one column, a column a new record needs left unmatched unless the job only updates, and a job that only updates with neither the portal ID nor the Local ID matched |
-| `warnings(job)` | What does not stop it: a job that adds and updates with no identifier column, and a latitude matched without a longitude or the reverse |
-| `needs_matching(job)` | `True` when a heading is matched to no column or `problems` is not empty |
+### `normalise`
+
+- **Signature**: `normalise(heading)`
+- **Returns**: The heading's lower-case letters and digits, so `Rock type`, `rock_type` and `ROCK-TYPE` are the same
+
+### `match`
+
+- **Signature**: `match(heading)`
+- **Returns**: The `Column` a heading means by its name, its label, its label without a unit in brackets at the end, or an alias, or `None`. A column written on export only is never matched. Where two columns claim the same words, the first in the schema keeps them
+
+### `match_columns`
+
+- **Signature**: `match_columns(headings)`
+- **Returns**: A dict of each heading to its column name. A second heading for a column, or a heading that means no column, maps to an empty string
+
+### `problems`
+
+- **Signature**: `problems(job)`
+- **Returns**: What stops the check: no column matched, two headings on one column, a column a new record needs left unmatched unless the job only updates, and a job that only updates with neither the portal ID nor the Local ID matched
+
+### `warnings`
+
+- **Signature**: `warnings(job)`
+- **Returns**: What does not stop it: a job that adds and updates with no identifier column, and a latitude matched without a longitude or the reverse
+
+### `needs_matching`
+
+- **Signature**: `needs_matching(job)`
+- **Returns**: `True` when a heading is matched to no column or `problems` is not empty
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def matcher_methods
+:end-before: def resource_methods
+:caption: reference/records_import.py
+```
 
 ## RecordResource
 
@@ -160,14 +273,42 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 | `on_row` | A function called with `rows_done` after each row |
 | `located` | The record a portal ID named |
 
-| Method | Does |
-|---|---|
-| `get_instance(instance_loader, row)` | Finds the row's record. A portal ID is looked up first among all samples or all measurements whatever their type. Without one the Local ID is looked up within the dataset. A name never finds a record |
-| `leave_out_other_dataset()` | Leaves a row out, with a note, when its portal ID names a record of another dataset. A measurement's note says it may name another dataset's sample in the sample column |
-| `init_instance(row=None)` | Starts a new record in the dataset |
-| `import_instance(instance, row, **kwargs)` | Settles empty cells, then reads the others. Every refused column is reported together as one `ValidationError` for the row |
-| `settle_empty_cells(instance, row)` | Drops the empty cells of a new record so the model's defaults stand, keeps a stored value unless `empty` is `clear`, and returns an empty cell a new record needs, or one that would clear a column the record needs, as a problem of that column |
-| `skip_row(instance, original, row, import_validation_errors=None)` | Leaves out a row the mode does not ask for, with a note, and a stored record's row that changes nothing, without one |
+### `get_instance`
+
+- **Signature**: `get_instance(instance_loader, row)`
+- **What it does**: Finds the row's record. A portal ID is looked up first among all samples or all measurements whatever their type. Without one the Local ID is looked up within the dataset. A name never finds a record
+
+### `leave_out_other_dataset`
+
+- **Signature**: `leave_out_other_dataset()`
+- **What it does**: Leaves a row out, with a note, when its portal ID names a record of another dataset. A measurement's note says it may name another dataset's sample in the sample column
+
+### `init_instance`
+
+- **Signature**: `init_instance(row=None)`
+- **What it does**: Starts a new record in the dataset
+
+### `import_instance`
+
+- **Signature**: `import_instance(instance, row, **kwargs)`
+- **What it does**: Settles empty cells, then reads the others. Every refused column is reported together as one `ValidationError` for the row
+
+### `settle_empty_cells`
+
+- **Signature**: `settle_empty_cells(instance, row)`
+- **What it does**: Drops the empty cells of a new record so the model's defaults stand, keeps a stored value unless `empty` is `clear`, and returns an empty cell a new record needs, or one that would clear a column the record needs, as a problem of that column
+
+### `skip_row`
+
+- **Signature**: `skip_row(instance, original, row, import_validation_errors=None)`
+- **What it does**: Leaves out a row the mode does not ask for, with a note, and a stored record's row that changes nothing, without one
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def resource_methods
+:end-before: def run_members
+:caption: reference/records_import.py
+```
 
 {py:class}`~fairdm.contrib.import_export.resources.RowProblem` `(column, message)` is what a row's lookup raises, for a portal ID that names no record or a record of another type, or a Local ID that several records hold. {py:func}`~fairdm.contrib.import_export.resources.changed_cells` `(schema, original, instance, row)` lists a dict of `column`, `label`, `old` and `new` for each cell a row changes, comparing the columns the row has as an export would write them. {py:class}`~fairdm.contrib.import_export.widgets.SampleCellWidget` keeps `found`, the sample or refusal of each cell text read so far, and `look_up(text)` fills it, so a file reads each distinct text once.
 
@@ -175,18 +316,62 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 
 {py:class}`~fairdm.contrib.import_export.runner.ImportRun` `(job)` runs the check or the import of one job.
 
-| Member | Does or holds |
-|---|---|
-| `run(dry_run, user)` | Reads the file once, keeps the columns the job's `column_map` names, runs the resource and returns the unsaved `ImportRow` of every row, with the key and stored state before the import of every row written |
-| `check()` | Runs a dry run and replaces the job's rows. Ends the job as `problems`, `checked` or `nothing`. A row whose record another row also names, by portal ID or Local ID or one of each, is a problem. A file that cannot be read ends the job as `failed` with the reason in `error` and its file is deleted |
-| `perform(user)` | Writes the checked rows in one transaction. Locks the dataset row so one dataset imports at a time, does nothing unless the job is `importing`, and compares each row with the check's. Where any differs it writes nothing, replaces the rows and sends the job back with an `error` that says the dataset changed since the check. Otherwise it reads every written record back in chunks of `FRESH_CHUNK`, keeps its key, portal ID and digest on the row, and for an update the replaced values in `before`. The job ends as `imported` and its file is deleted |
-| `confirm(rows)` | Raises `DatasetChanged` when the import's rows differ from the check's. Its `rows` holds the import's own |
-| `progress()` | The rows the running phase has finished, as of the last ten, or `None` |
-| `progress_key`, `write_progress(done)` | The cache key of that count, and a write to it |
-| `delete_file()` | Deletes the stored file and clears the job's `samples` |
-| `clear_changes()` | Clears the changed cells of the job's rows. Runs when the job is discarded or undone |
-| `fail(message)` | Ends the job as `failed` |
-| `stop(message)` | Returns an import that ran out of time to `checked` |
+### `run`
+
+- **Signature**: `run(dry_run, user)`
+- **What it does**: Reads the file once, keeps the columns the job's `column_map` names, runs the resource and returns the unsaved `ImportRow` of every row, with the key and stored state before the import of every row written
+
+### `check`
+
+- **Signature**: `check()`
+- **What it does**: Runs a dry run and replaces the job's rows. Ends the job as `problems`, `checked` or `nothing`. A row whose record another row also names, by portal ID or Local ID or one of each, is a problem. A file that cannot be read ends the job as `failed` with the reason in `error` and its file is deleted
+
+### `perform`
+
+- **Signature**: `perform(user)`
+- **What it does**: Writes the checked rows in one transaction. Locks the dataset row so one dataset imports at a time, does nothing unless the job is `importing`, and compares each row with the check's. Where any differs it writes nothing, replaces the rows and sends the job back with an `error` that says the dataset changed since the check. Otherwise it reads every written record back in chunks of `FRESH_CHUNK`, keeps its key, portal ID and digest on the row, and for an update the replaced values in `before`. The job ends as `imported` and its file is deleted
+
+### `confirm`
+
+- **Signature**: `confirm(rows)`
+- **What it does**: Raises `DatasetChanged` when the import's rows differ from the check's. Its `rows` holds the import's own
+
+### `progress`
+
+- **Signature**: `progress()`
+- **What it does**: The rows the running phase has finished, as of the last ten, or `None`
+
+### `progress_key`, `write_progress`
+
+- **Signature**: `write_progress(done)`
+- **What it does**: The cache key of that count, and a write to it
+
+### `delete_file`
+
+- **Signature**: `delete_file()`
+- **What it does**: Deletes the stored file and clears the job's `samples`
+
+### `clear_changes`
+
+- **Signature**: `clear_changes()`
+- **What it does**: Clears the changed cells of the job's rows. Runs when the job is discarded or undone
+
+### `fail`
+
+- **Signature**: `fail(message)`
+- **What it does**: Ends the job as `failed`
+
+### `stop`
+
+- **Signature**: `stop(message)`
+- **What it does**: Returns an import that ran out of time to `checked`
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def run_members
+:end-before: def undo_methods
+:caption: reference/records_import.py
+```
 
 `CHUNK` is 1,000, `FRESH_CHUNK` 500, `PROGRESS_EVERY` 10 and `PROGRESS_SECONDS` 3,600, and `UNTRACKED` is `("modified",)`. The count is written to the cache every tenth row, so a cleared cache loses the count and nothing else.
 
@@ -194,13 +379,37 @@ A job with any problem row ends as `problems` and writes nothing. A job whose ro
 
 {py:class}`~fairdm.contrib.import_export.undo.ImportUndo` `(job)` undoes an imported job. `CHUNK` is 500 and `LIMIT` is 20, and `REASONS` names `deleted`, `measurements` and `changed`.
 
-| Method | Returns or does |
-|---|---|
-| `digest(record)` | The SHA-256 of the canonical JSON of every concrete field of a record, each written with `field.value_to_string`. `modified` counts, so a save that changes nothing still changes the digest. Read the record from the database first |
-| `conflicts(limit=20, lock=True)` | The records in the way of an undo: a record that no longer exists (`deleted`), one whose digest differs (`changed`), a sample the import added that now has measurements (`measurements`) and a record the import added that has rows in a related table (`changed`). Returns `entries`, up to `limit` dicts of `pk`, `label` and `reason`, and `more`, the count beyond. With `lock=True` it reads with `select_for_update(of=("self",))`, so call it in a transaction. `lock=False` is for drawing a page |
-| `undo(user)` | What `undo_job` runs. Locks the dataset row and does nothing, returning `None`, unless the job is `undoing`. When nothing is in the way it deletes the records the import added, in chunks through the type's manager so signals and polymorphic children fire, restores each changed record's stored values, moves the job to `undone` with one conditional update, records `undone_at` and `undone_by` and deletes any file left. It returns the result of `conflicts` |
-| `describe(found)` | The records in the way as one line each, with a last line that counts the rest |
-| `release(message)` | Returns an `undoing` job to `imported` with the text in `error`. Does nothing to any other job |
+### `digest`
+
+- **Signature**: `digest(record)`
+- **What it does**: The SHA-256 of the canonical JSON of every concrete field of a record, each written with `field.value_to_string`. `modified` counts, so a save that changes nothing still changes the digest. Read the record from the database first
+
+### `conflicts`
+
+- **Signature**: `conflicts(limit=20, lock=True)`
+- **What it does**: The records in the way of an undo: a record that no longer exists (`deleted`), one whose digest differs (`changed`), a sample the import added that now has measurements (`measurements`) and a record the import added that has rows in a related table (`changed`). Returns `entries`, up to `limit` dicts of `pk`, `label` and `reason`, and `more`, the count beyond. With `lock=True` it reads with `select_for_update(of=("self",))`, so call it in a transaction. `lock=False` is for drawing a page
+
+### `undo`
+
+- **Signature**: `undo(user)`
+- **What it does**: What `undo_job` runs. Locks the dataset row and does nothing, returning `None`, unless the job is `undoing`. When nothing is in the way it deletes the records the import added, in chunks through the type's manager so signals and polymorphic children fire, restores each changed record's stored values, moves the job to `undone` with one conditional update, records `undone_at` and `undone_by` and deletes any file left. It returns the result of `conflicts`
+
+### `describe`
+
+- **Signature**: `describe(found)`
+- **What it does**: The records in the way as one line each, with a last line that counts the rest
+
+### `release`
+
+- **Signature**: `release(message)`
+- **What it does**: Returns an `undoing` job to `imported` with the text in `error`. Does nothing to any other job
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def undo_methods
+:end-before: def task_functions
+:caption: reference/records_import.py
+```
 
 No record is changed when anything is in the way. Undo reads no permission on the records, and whoever holds the dataset's `import_data` permission may undo.
 
@@ -208,12 +417,35 @@ No record is changed when anything is in the way. Undo reads no permission on th
 
 The tasks in {py:mod}`fairdm.contrib.import_export.tasks` run on the portal's Celery worker.
 
-| Task | Runs | When it runs out of time or fails unexpectedly |
-|---|---|---|
-| `check_job(job_pk)` | The check of a job that is `checking` | The job ends as `failed` |
-| `import_job(job_pk, user_pk)` | The import | Nothing is written and the job returns to `checked` |
-| `undo_job(job_pk, user_pk)` | The undo of a job that is `undoing` | Nothing is changed and the job returns to `imported` with the reason in `error` |
-| `discard_stale_jobs()` | Discards every job left for 30 days in `matching`, `checking`, `checked`, `nothing` or `problems`, and deletes its file. Its rows stay, without their changed cells | |
+### `check_job`
+
+- **Signature**: `check_job(job_pk)`
+- **What it does**: Runs the check of a job that is `checking`
+- **On failure**: The job ends as `failed`
+
+### `import_job`
+
+- **Signature**: `import_job(job_pk, user_pk)`
+- **What it does**: Runs the import of a checked job
+- **On failure**: Nothing is written and the job returns to `checked`
+
+### `undo_job`
+
+- **Signature**: `undo_job(job_pk, user_pk)`
+- **What it does**: Runs the undo of a job that is `undoing`
+- **On failure**: Nothing is changed and the job returns to `imported` with the reason in `error`
+
+### `discard_stale_jobs`
+
+- **Signature**: `discard_stale_jobs()`
+- **What it does**: Discards every job left for 30 days in `matching`, `checking`, `checked`, `nothing` or `problems`, and deletes its file. Its rows stay, without their changed cells
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def task_functions
+:end-before: def page_addresses
+:caption: reference/records_import.py
+```
 
 `CHECK_LIMITS`, `IMPORT_LIMITS` and `UNDO_LIMITS` each set `soft_time_limit` to 2,400 seconds and `time_limit` to 2,700. `STALE_DAYS` is 30 and `STALE_STATUSES` lists the five statuses. `start(task, *args)` queues a task when the current transaction commits, queues nothing when it rolls back and never runs it in place. The app creates the daily 02:30 `PeriodicTask` for `discard_stale_jobs` after `django_celery_beat` migrates, and never touches one that exists, so a portal may change its schedule or switch it off.
 
@@ -221,22 +453,76 @@ The tasks in {py:mod}`fairdm.contrib.import_export.tasks` run on the portal's Ce
 
 `fairdm.contrib.import_export.plugins` registers these pages on `Dataset`, with `menu=False`. Every page answers a person without the dataset's `import_data` permission with 404, and reads a job only through the dataset's own `import_jobs`, so another dataset's job is 404 too. The URL names are in the `dataset` namespace.
 
-| Class | URL name | Address | Is |
-|---|---|---|---|
-| `ImportStart` | `import` | `datasets/<uuid>/import/<type>/` | Takes the options and the file. Reads the file with `FileReader.parse` before it saves a job, so a refused file shows its problem on the same page and leaves no job. A job whose headings all match goes to `checking` and any other to `matching` |
-| `ImportTemplate` | `import-template` | `datasets/<uuid>/import/<type>/template.<fmt>/` | The type's template as Excel, or as CSV with only the headings |
-| `DatasetImports` | `imports` | `datasets/<uuid>/imports/` | The dataset's jobs, newest first, with the Import dialog |
-| `JobColumns` | `imports-columns` | `datasets/<uuid>/imports/<job>/columns/` | The page that matches headings by hand |
-| `JobDetail` | `imports-job` | `datasets/<uuid>/imports/<job>/` | The job. Lists its rows by outcome, 100 to a page, with `?show=` for the outcome and `?page=` for the page |
-| `JobStatus` | `imports-status` | `datasets/<uuid>/imports/<job>/status/` | Answers the progress component's poll, with an `HX-Refresh` header once the run is over |
-| `JobProblems` | `imports-problems` | `datasets/<uuid>/imports/<job>/problems.xlsx/` | The file's own rows with a column of their problems, for a job that ended as `problems`. Reads the stored file again and writes every cell as text |
+### `ImportStart`
+
+- **URL name**: `import`
+- **Address**: `datasets/<uuid>/import/<type>/`
+- **What it does**: Takes the options and the file. Reads the file with `FileReader.parse` before it saves a job, so a refused file shows its problem on the same page and leaves no job. A job whose headings all match goes to `checking` and any other to `matching`
+
+### `ImportTemplate`
+
+- **URL name**: `import-template`
+- **Address**: `datasets/<uuid>/import/<type>/template.<fmt>/`
+- **What it does**: Serves the type's template as Excel, or as CSV with only the headings
+
+### `DatasetImports`
+
+- **URL name**: `imports`
+- **Address**: `datasets/<uuid>/imports/`
+- **What it does**: Lists the dataset's jobs, newest first, with the Import dialog
+
+### `JobColumns`
+
+- **URL name**: `imports-columns`
+- **Address**: `datasets/<uuid>/imports/<job>/columns/`
+- **What it does**: Matches headings to columns by hand
+
+### `JobDetail`
+
+- **URL name**: `imports-job`
+- **Address**: `datasets/<uuid>/imports/<job>/`
+- **What it does**: Shows one job and lists its rows by outcome, 100 to a page, with `?show=` for the outcome and `?page=` for the page
+
+### `JobStatus`
+
+- **URL name**: `imports-status`
+- **Address**: `datasets/<uuid>/imports/<job>/status/`
+- **What it does**: Answers the progress component's poll, with an `HX-Refresh` header once the run is over
+
+### `JobProblems`
+
+- **URL name**: `imports-problems`
+- **Address**: `datasets/<uuid>/imports/<job>/problems.xlsx/`
+- **What it does**: Gives the file's own rows with a column of their problems, for a job that ended as `problems`. It reads the stored file again and writes every cell as text
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def page_addresses
+:end-before: def page_functions
+:caption: reference/records_import.py
+```
 
 `ImportPage` is the base of the pages, `JobPage` the base of those of one job and `DefinitionMixin` finds the `ImportDefinition` an address names. `JobDetail` runs the actions the status allows, `import`, `recheck`, `discard` and `undo`, each with one conditional update of the status, and queues the task only when that update changed a row, so a second post does nothing. `discard` is offered from `matching`, `checked`, `problems` and `nothing`. `undo` moves an `imported` job to `undoing`, clears its `error`, queues `undo_job` and redirects to the job. The page offers Undo for every imported job without reading a record, and when an undo was refused it shows `error` as a list of up to 20 records in the way and a count of the rest.
 
-| Function | Returns |
-|---|---|
-| `can_import(request, dataset)` | Whether the person holds `import_data` on the dataset, the check every page uses |
-| `records_url(dataset, definition)` | The address of the dataset's records tab for a type |
-| `import_chooser(dataset, kind=None)` | The data of the dialog that lists the types a person can import: `id`, `title` and `groups` of entries, each with the type's `name`, row `count`, `url`, whether it is `required` and its number of `columns`. `kind` limits it to samples or measurements |
+### `can_import`
+
+- **Signature**: `can_import(request, dataset)`
+- **Returns**: Whether the person holds `import_data` on the dataset, the check every page uses
+
+### `records_url`
+
+- **Signature**: `records_url(dataset, definition)`
+- **Returns**: The address of the dataset's records tab for a type
+
+### `import_chooser`
+
+- **Signature**: `import_chooser(dataset, kind=None)`
+- **Returns**: The data of the dialog that lists the types a person can import: `id`, `title` and `groups` of entries, each with the type's `name`, row `count`, `url`, whether it is `required` and its number of `columns`. `kind` limits it to samples or measurements
+
+```{literalinclude} ../example/reference/records_import.py
+:language: python
+:start-at: def page_functions
+:caption: reference/records_import.py
+```
 
 `RecordsTab.import_context()` builds `import_url` and `import_chooser` for a records tab, and both are `None` on a project's or a contributor's tab and for a person who may not import. The components are in `fairdm/templates/cotton/import/`: `c-import.steps`, `c-import.progress`, `c-import.panel`, `c-import.tag`, `c-import.outcome-badge`, `c-import.job-list`, `c-import.alert`, `c-import.choice`, `c-import.downloads`, `c-import.import-menu` and `c-import.guide`. Each file lists its props and slots. `c-import.import-menu` takes a `chooser` and a `label`, and draws the Import button and a `c-modal` whose id is the chooser's `id`.

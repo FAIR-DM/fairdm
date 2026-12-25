@@ -7,16 +7,23 @@ from pathlib import Path
 import pytest
 from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
+from django.core.files.base import ContentFile
 from django.template import Context, Template
 from django.template.loader import get_template
 from django.test import RequestFactory, override_settings
-from reference import rest_api, table_schema
+from reference import records_import, rest_api, table_schema
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.factories import DatasetFactory, PersonFactory
+from fairdm.contrib.import_export.definitions import import_definitions
+from fairdm.contrib.import_export.matching import HeadingMatcher
+from fairdm.contrib.import_export.models import ImportJob
+from fairdm.contrib.import_export.reader import FileReader
+from fairdm.contrib.import_export.runner import ImportRun
+from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.registry import registry
+from fairdm.utils.choices import Visibility
 
 EXAMPLE = Path(__file__).resolve().parents[1]
 TAGS = EXAMPLE / "reference" / "templates" / "reference" / "tags.html"
@@ -223,3 +230,124 @@ class TestTableSchemaExamples:
 
         assert "local_id" in html
         assert "core_number" in html
+
+
+FILE = (
+    b"Local ID,Name,Core number,Depth,Collected on\n"
+    b"C-1,Core one,C-1,1.5,2024-05\n"
+    b"C-2,Core two,C-2,2.5,2024\n"
+)
+
+
+@pytest.fixture
+def dataset():
+    project = ProjectFactory(visibility=Visibility.PUBLIC)
+    return DatasetFactory(project=project, visibility=Visibility.PUBLIC, published=True)
+
+
+@pytest.fixture
+def media(settings, tmp_path):
+    settings.MEDIA_ROOT = str(tmp_path)
+
+
+@pytest.fixture
+def upload(dataset, schema, media):
+    """A stored job whose columns are matched and whose status is ``checking``."""
+    headings, rows = FileReader.parse(FILE, "csv")[:2]
+    job = ImportJob(
+        dataset=dataset,
+        definition_name="sedimentsample",
+        filename="cores.csv",
+        file_format="csv",
+        file_size=len(FILE),
+        headers=headings,
+        column_map=HeadingMatcher(schema).match_columns(headings),
+        row_count=len(rows),
+        status=ImportJob.Status.CHECKING,
+    )
+    job.file.save("cores.csv", ContentFile(FILE), save=False)
+    job.save()
+    return job
+
+
+@pytest.mark.django_db
+class TestRecordsImportExamples:
+    def test_a_small_file_is_read_into_headings_and_rows(self):
+        headings, rows = records_import.parse_file()
+
+        assert headings == ["name", "core_number"]
+        assert rows == [["Core 14", "C-14"]]
+
+    def test_a_job_reports_its_type_and_state(self, upload):
+        found = records_import.job_properties(upload)
+
+        assert found["type"] == "sediment samples"
+        assert found["model"] == "SedimentSample"
+        assert found["running"] is True
+        assert found["finished"] is False
+        assert found["writes"] == 0
+        assert found["address"].endswith(f"/imports/{upload.pk}/")
+
+    def test_the_options_form_returns_the_choices_it_is_given(self):
+        assert records_import.options_form() == ("add", "keep")
+
+    def test_the_reader_methods(self):
+        found = records_import.reader_methods()
+
+        assert found == {"format": "csv", "blank": True, "text": "Sedimentprobe für"}
+
+    def test_the_matcher_finds_a_column_for_each_heading(self, schema):
+        found = records_import.matcher_methods(schema)
+
+        assert found["normal"] == "corenumber"
+        assert found["column"] == "core_number"
+        assert found["columns"] == {
+            "Name": "name",
+            "Core number": "core_number",
+            "Nonesuch": "",
+        }
+
+    def test_a_resource_starts_a_record_in_the_dataset(self, dataset):
+        assert records_import.resource_methods(dataset) == ("add", "clear", True)
+
+    def test_a_run_checks_a_file_and_writes_nothing(self, upload):
+        status, summary = records_import.run_members(upload)[:2]
+
+        assert status == "checked"
+        assert summary == {"new": 2}
+        assert SedimentSample.objects.count() == 0
+
+    def test_an_undo_is_described_before_it_runs(self, upload):
+        run = ImportRun(upload)
+        run.check()
+        upload.status = ImportJob.Status.IMPORTING
+        upload.save()
+        run.perform(PersonFactory())
+        record = SedimentSample.objects.get(core_number="C-1")
+
+        length, conflicts = records_import.undo_methods(upload, record)
+
+        assert length == 64
+        assert conflicts["entries"] == []
+
+    def test_the_stale_task_discards_nothing_new(self):
+        assert records_import.task_functions() == (0, 30)
+
+    def test_the_page_addresses_of_a_dataset(self, dataset):
+        start, listing = records_import.page_addresses(dataset)
+
+        assert start == f"/datasets/{dataset.uuid}/import/sedimentsample/"
+        assert listing == f"/datasets/{dataset.uuid}/imports/"
+
+    def test_the_page_functions_answer_for_a_person(self, dataset):
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+        definition = import_definitions.get("sedimentsample")
+
+        allowed, address, chooser = records_import.page_functions(
+            request, dataset, definition
+        )
+
+        assert allowed is False
+        assert address.startswith(f"/datasets/{dataset.uuid}/")
+        assert chooser["groups"][0]["kind"] == "sample"
