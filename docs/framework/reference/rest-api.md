@@ -218,7 +218,7 @@ A list entry holds these fields.
 | `languages` | The names of their languages in the active language, as a list of strings. |
 | `image` | The address of their picture, or `null`. |
 | `affiliations` | Every verified affiliation, the current ones first and the past ones after them. |
-| `projects`, `datasets` | The address of the project list or the dataset list narrowed to this person, as [`contributor`](#records-a-contributor-is-credited-on) does. |
+| `projects`, `datasets` | The address of the project list or the dataset list narrowed to this person, as [`contributor`](#records-by-contributor) does. |
 
 An entry of `affiliations` holds these fields.
 
@@ -265,7 +265,7 @@ A record's own address answers in each metadata format its kind has, chosen by `
 `FormatsViewSetMixin` in {py:mod}`fairdm.contrib.formats.rendering` is on `BaseViewSet`, `PersonViewSet` and `OrganizationViewSet`, so every generated viewset has it. A viewset of your own adds it before the DRF viewset class in its bases.
 
 - It adds one `FormatRenderer` per format to the retrieve action only. A list answers JSON alone and a format key on a list is `404`. The `json` format adds none, because the API's own JSON renderer answers it.
-- A renderer matches the format's media type without its profile, so `application/ld+json; profile="https://schema.org/"` and `application/ld+json` find the same format.
+- A renderer matches the format's media type without its profile, so a request that names the profile finds the same format as one that does not.
 - A format the record's kind lacks raises `FormatNotAvailable`, answered `406` in JSON with a message such as `A person has no datacite format.` A key no format has is `404`.
 - With `download=1` the answer is an attachment named by {py:func}`~fairdm.core.citation.file_stem` and the format's extension: the record's name as a lower-case slug cut at 60 characters, or its short identifier.
 
@@ -349,7 +349,7 @@ GET /api/v1/measurements/grain-size-measurements/?sample=s8RsFS5V7YrS8cwYMY8Yn5m
 
 The filters a type's registration declares apply as well, for example `?core_number=C-14`. They match what the portal's list pages accept, with two differences. A filter on a relation, such as a project or a contributor, takes the related record's short identifier and refuses a database number. A filter on a relation whose model has no short identifier, such as a content type, is not offered by the API.
 
-### Records a contributor is credited on
+### Records by contributor
 
 The project list and the dataset list take `?contributor=` with the short identifier of a person or an organization, and then hold the records that contributor is credited on.
 

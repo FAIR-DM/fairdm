@@ -146,6 +146,11 @@ Filter, {py:func}`~fairdm.templatetags.fairdm.thumbnail_url`. It replaces easy-t
 
 Simple tag, {py:func}`~fairdm.templatetags.fairdm.plugin_url`. It repeats [`plugin_url`](#plugin_url) of `plugin_tags`, which replaces it. Load the tag from `plugin_tags`.
 
+```django
+{% load plugin_tags %}
+{% plugin_url "loans" %}
+```
+
 ### `safe_markdown`
 
 Filter, {py:func}`~fairdm.templatetags.fairdm.safe_markdown`.

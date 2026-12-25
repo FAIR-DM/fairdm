@@ -400,7 +400,7 @@ A status or access chip: a pill with a dot and a light fill in the status colour
 <c-overview.status variant="success">Public</c-overview.status>
 ```
 
-### `js/overview.js`
+### Maps and filters in `js/overview.js`
 
 The script every overview page loads reads these `data-` attributes.
 
@@ -1758,7 +1758,7 @@ One row of a sheet's results: a button that loads the next step, with the contri
 
 ### `c-contributor.tab.region`
 
-The whole Contributors tab body, redrawn after every change: the people, the organizations beside them, a manager's list of people with access from a record above and the notice of what just happened.
+The whole Contributors tab body, redrawn after every change: the people, the organizations beside them, a manager's list of people with access from a record above and the notice of what changed.
 
 ```django
 <c-contributor.tab.region />
