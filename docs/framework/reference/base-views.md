@@ -1,329 +1,230 @@
 # Base views
 
-This page lists the view classes your portal subclasses: the seven base views in `fairdm.views` and the mixin for views behind a record. It gives each class's parents, attributes, hooks and context. It does not explain why the classes are layered this way, which is in [How FairDM views are layered](../guides/views.md), and it does not cover the home page view, which is in [Home page](../../portal-developers/reference/home-page.md).
+FairDM's base views are the classes a page of a portal or an addon subclasses and configures: seven in `fairdm.views`, and two mixins for views that sit behind a record. Reach for this page to find the attribute that changes what a page draws.
 
-All seven classes are importable from `fairdm.views`:
-
-```python
-from fairdm.views import (
-    FairDMCreateView,
-    FairDMDeleteView,
-    FairDMDetailView,
-    FairDMListView,
-    FairDMTableView,
-    FairDMTemplateView,
-    FairDMUpdateView,
-)
-```
-
-Each class puts django-mvp's view under django-meta's `MetadataMixin`. django-mvp draws the page inside the application shell. `MetadataMixin` adds a `meta` object to the context.
-
-## Which view to subclass
+Each base view puts django-mvp's view under django-meta's `MetadataMixin`, which adds a `meta` object to the context. django-mvp draws the page inside the application shell. The [views guide](../guides/views.md#seven-views) teaches how the layers fit, and the [home page reference](../../portal-developers/reference/home-page.md) covers the one view this page leaves out.
 
 | To build | Subclass | Based on |
 |---|---|---|
-| A page with a template and no object | `FairDMTemplateView` | `MVPTemplateView` |
-| A list of objects as cards | `FairDMListView` | `MVPListView` |
-| A list of objects as a table | `FairDMTableView` | `MVPTableView` |
-| A page for one object | `FairDMDetailView` | `MVPDetailView` |
-| A form that creates an object | `FairDMCreateView` | `MVPCreateView` |
-| A form that edits an object | `FairDMUpdateView` | `MVPUpdateView` |
-| A confirmation page that deletes an object | `FairDMDeleteView` | `MVPDeleteView` |
+| A page with a template and no object | {py:class}`~fairdm.views.base.FairDMTemplateView` | `MVPTemplateView` |
+| A list of objects as cards | {py:class}`~fairdm.views.base.FairDMListView` | `MVPListView` |
+| A list of objects as a table | {py:class}`~fairdm.views.base.FairDMTableView` | `MVPTableView` |
+| A page for one object | {py:class}`~fairdm.views.base.FairDMDetailView` | `MVPDetailView` |
+| A form that creates an object | {py:class}`~fairdm.views.base.FairDMCreateView` | `MVPCreateView` |
+| A form that edits an object | {py:class}`~fairdm.views.base.FairDMUpdateView` | `MVPUpdateView` |
+| A confirmation page that deletes an object | {py:class}`~fairdm.views.base.FairDMDeleteView` | `MVPDeleteView` |
 
-## What every view shares
+## Shared by every view
 
 ### Page attributes
 
-These come from django-mvp's `PageMixin`. Each has a `get_*` method of the same name for values that depend on the request.
+These come from django-mvp's `PageMixin`. Each has a `get_*` method of the same name for a value that depends on the request.
 
-| Attribute | Type | Default | What it does |
+| Attribute | Type | Default | What it does | Accepts |
+|---|---|---|---|---|
+| `page_title` | `str` | `""` | The page heading | Any string. On the form views a `%(verbose_name)s` placeholder |
+| `page_lead` | `str` | `""` | The line under the heading | Any string |
+| `page_class` | `str` | `""` | Classes added to the page container after `mvp-page` | Any classes |
+| `page_width` | `PageWidth` | `PageWidth.WIDE` | How wide the content is | `NARROW`, `MEDIUM`, `WIDE` or `FULL` from `mvp.views` |
+| `breadcrumbs` | list of dicts | `[]` | The trail | Dicts with `text` and, optionally, `href` |
+| `page_info` | `dict` | `{}` | The page's info dialog, opened from an icon beside the heading | A dict with `text`, and optionally `size` |
+| `page_info_actions` | list of dicts | `[]` | Buttons at the foot of that dialog | Button dicts |
+
+The context holds a `page` dict with the keys `title`, `subtitle`, `class`, `breadcrumbs`, `info`, `info_actions` and `width`. Each view starts from these defaults:
+
+| View | `page_class` | `page_width` | `page_title` |
 |---|---|---|---|
-| `page_title` | `str` | `""` | The page heading |
-| `page_lead` | `str` | `""` | The line under the heading |
-| `page_class` | `str` | `""` | Classes added to the page container, after `mvp-page` |
-| `page_width` | `PageWidth` | `PageWidth.WIDE` | How wide the content is. One of `NARROW`, `MEDIUM`, `WIDE`, `FULL`, importable from `mvp.views` |
-| `breadcrumbs` | list of dicts | `[]` | The trail. Each dict has `text` and, optionally, `href` |
-| `page_info` | `str` | `""` | Text that explains the page. When set, an info icon beside the heading opens it |
-| `page_info_actions` | list of dicts | `[]` | Buttons at the foot of the info dialog |
-
-The context holds a `page` dict with the keys `title`, `subtitle`, `class`, `breadcrumbs`, `info`, `info_actions` and `width`.
+| `FairDMTemplateView` | `""` | `WIDE` | `""` |
+| `FairDMListView` | `""` | `WIDE` | `""` |
+| `FairDMTableView` | `"mvp-table-page"` | `"full"` | `""` |
+| `FairDMDetailView` | `"mvp-detail-page"` | `WIDE` | the object's string form |
+| `FairDMCreateView` | `"mvp-form-page mvp-create-page"` | `NARROW` | `"Create %(verbose_name)s"` |
+| `FairDMUpdateView` | `"mvp-form-page mvp-update-page"` | `NARROW` | `"Update %(verbose_name)s"` |
+| `FairDMDeleteView` | `"mvp-delete-page"` | `NARROW` | `"Delete %(verbose_name)s"` |
 
 ### Metadata attributes
 
-`MetadataMixin` builds `meta` from view attributes. The ones you set most are:
+`MetadataMixin` builds `meta` from view attributes, each with a `get_meta_*` method. The ones set most often:
 
 | Attribute | What it sets |
 |---|---|
-| `title` | The page title in the `<title>` tag and in Open Graph and Twitter Card tags |
+| `title` | The page title in `<title>` and in the Open Graph and Twitter Card tags |
 | `description` | The description in those tags |
 | `image` | The share image, as an absolute URL |
-| `keywords` | The keywords, as an iterable of strings |
+| `keywords` | The keywords, an iterable of strings |
 
-The mixin has more attributes, such as `url`, `object_type`, `site_name` and `schema`, and a `get_meta_*` method for each. They are described in the [django-meta documentation](https://django-meta.readthedocs.io/).
+The other attributes, such as `url`, `object_type`, `site_name` and `schema`, are in the [django-meta documentation](https://django-meta.readthedocs.io/). To output the tags, include `{% include "meta/meta.html" with meta=meta %}` in the `<head>` of the base template.
 
-For a share image among the portal's static files, override `get_meta_image()` and return `static(...)` from it. Never set `image = static(...)` in the class body: that runs as the module is imported, before `collectstatic` has written the hashed names, and stops `collectstatic` in production. See [`STORAGES`](../../portal-developers/reference/settings.md#storages).
+:::{admonition} A share image from static files
+:class: warning
 
-To output the tags, include django-meta's template in the `<head>` of your base template:
-
-```django
-{% include "meta/meta.html" with meta=meta %}
-```
+Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in the class body runs as the module is imported, before `collectstatic` has written the hashed names, and stops `collectstatic` in production. See [`STORAGES`](../../portal-developers/reference/settings.md#storages).
+:::
 
 ## `FairDMTemplateView`
 
-A page that renders a template.
+A page that renders a template. Based on `MetadataMixin` and `MVPTemplateView`. Context: `meta`, `page`.
 
-- Based on: `MetadataMixin`, `MVPTemplateView`.
-- Default `template_name`: `"page_view.html"`, django-mvp's page template.
-- Context: `meta`, `page`.
+| Attribute | Type | Default | What it does |
+|---|---|---|---|
+| `template_name` | `str` | `"page_view.html"` | django-mvp's page template, which draws the page's heading and your content |
 
 ```python
 from fairdm.views import FairDMTemplateView
 
 
-class AboutView(FairDMTemplateView):
-    template_name = "myapp/about.html"
-    page_title = "About us"
-    title = "About us"
-    description = "Learn about our research data portal."
+class LoansHelp(FairDMTemplateView):
+    template_name = "loans/help.html"
+    page_title = "Borrowing a sample"
+    title = "Borrowing a sample"
+    description = "How a researcher asks to borrow a sample."
 ```
 
 ## `FairDMListView`
 
-A paginated list drawn as cards or custom items. The search, the sort and the filters all come from one filterset.
+A paginated list drawn as cards or custom items. Based on `MetadataMixin` and `MVPListView`. The search, the sort and the filters all come from one filterset. Context: `meta`, `page`, `grid_config`, `list_item_template`, `empty_state`, `filter`, `object_list`. Its trail is empty on a top-level list, and otherwise leads with the listed type's icon.
 
-- Based on: `MetadataMixin`, `MVPListView`.
-- Context: `meta`, `page`, `grid_config`, `list_item_template`, `empty_state`, `filter`, `object_list`.
-
-| Attribute | Type | Default | What it does |
-|---|---|---|---|
-| `model` | model class | None | The model to list |
-| `paginate_by` | `int` | `25` | Objects per page |
-| `grid` | dict | `{"cols": 1, "gap": 2}` | The responsive grid, passed to the template as `grid_config` |
-| `list_item_template` | `str` or `None` | `None` | The template drawn for each item. `None` uses `<app_label>/<model_name>_list_item.html` |
-| `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset that holds the search (`mvp.filters.SearchFilter`), the sort (`mvp.filters.SortFilter`) and the filters |
-| `filter_layout` | crispy-forms `Layout` or `None` | `None` | Where each filter goes: `ToolbarDropdown` and `ToolbarInline` items sit in the toolbar and every other field sits in the filter panel. The search and the sort keep their own places |
-| `empty_state_heading` | `str` or `None` | "There's nothing here yet" | The heading shown when the list is empty. `None` shows none |
-| `empty_state_message` | `str` or `None` | A line pointing at the create button | The text under that heading. It is left out for a user who cannot create |
+| Attribute | Type | Default | What it does | Accepts |
+|---|---|---|---|---|
+| `model` | model class | `None` | The model to list | A model |
+| `paginate_by` | `int` | `25` | Objects to a page | An integer |
+| `grid` | `dict` | `{"cols": 1, "gap": 2}` | The responsive grid, given to the template as `grid_config` | `cols`, `gap` and breakpoint keys such as `sm` and `lg` |
+| `list_item_template` | `str` or `None` | `None` | The template drawn for each item | `None` takes `<app_label>/<model_name>_list_item.html` |
+| `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset holding the search (`mvp.filters.SearchFilter`), the sort (`mvp.filters.SortFilter`) and the filters | A django-filter `FilterSet` |
+| `filter_layout` | crispy-forms `Layout` or `None` | `None` | Where each filter goes. `ToolbarDropdown` and `ToolbarInline` items sit in the toolbar and every other field in the filter panel | A `Layout` that names each field once |
+| `toolbar_filters` | list of `str` | `[]` | The filterset fields drawn in the toolbar | Names of filterset fields |
+| `empty_state_heading` | `str` or `None` | `"There's nothing here yet"` | The heading of the empty list | `None` shows none |
+| `empty_state_message` | `str` or `None` | A line pointing at the create button | The text under that heading, left out for a user who cannot create | `None` shows none |
 
 Hooks: `get_queryset()`, `get_grid_config()`, `get_list_item_template()`, `get_empty_state_heading()` and `get_empty_state_message()`.
 
-A view that declares `search_fields` or `order_by`, or that also inherits django-filter's `FilterView`, raises `ImproperlyConfigured` when its module is imported. Put the search and the sort on the filterset. See [How to add search and sort to a list view](../guides/views.md).
+The class refuses at import a declaration of `search_fields`, `max_search_words`, `get_search_fields`, `order_by` or `get_order_by_choices`, and one that also inherits django-filter's `FilterView`, each with `ImproperlyConfigured`. The search and the sort belong on the filterset. A `filter_layout` or `toolbar_filters` that names a field the filterset lacks, or a layout that holds a field twice, raises the same when the page is drawn. {py:class}`~fairdm.views.base.FairDMListView` is the generated entry.
 
-```python
-import django_filters
-from mvp.filters import SearchFilter, SortFilter
-
-from fairdm.views import FairDMListView
-from .models import Project
-
-
-class ProjectFilter(django_filters.FilterSet):
-    q = SearchFilter(fields=["name", "uuid"])
-    o = SortFilter(
-        options=[
-            ("name", "Name (A-Z)", ["name", "pk"]),
-            ("-added", "Newest first", ["-added", "-pk"]),
-        ]
-    )
-
-    class Meta:
-        model = Project
-        fields = ["status"]
-
-
-class ProjectListView(FairDMListView):
-    model = Project
-    filterset_class = ProjectFilter
-    filter_layout = Layout(ToolbarDropdown("status"))
-    grid = {"cols": 1, "sm": 2, "lg": 3}
+```{literalinclude} ../example/loans/views.py
+:language: python
+:caption: loans/views.py
 ```
 
 ## `FairDMTableView`
 
-A paginated list drawn as a table by django-tables2. The default page draws the table in a card, with its title, row count, Add button, search, filters and pager. A subclass of the page overrides the block of the part it changes.
+A paginated list drawn as a table by django-tables2, in a card with its title, row count, Add button, search, filters and pager. Based on `MetadataMixin` and `MVPTableView`. Context: `meta`, `page`, `table`, `filter`.
 
-- Based on: `MetadataMixin`, `MVPTableView`.
-- Context: `meta`, `page`, `table`, `filter`.
+| Attribute | Type | Default | What it does | Accepts |
+|---|---|---|---|---|
+| `model` | model class | `None` | The model to list | A model |
+| `table_class` | `Table` subclass | `None` | The columns. Required | A django-tables2 `Table` |
+| `template_name` | `str` | `None`, which draws `table_view.html` | The page | `"table_view_fill.html"` draws the table straight on the page with no card, filling the height under the app header |
+| `table_fit` | `str` | `"screen"` | `"screen"` fits the card under the app header so only the rows scroll | `"content"` lets the card grow with its rows |
+| `table_filters_as` | `str` | `"drawer"` | `"drawer"` opens the filters from the Filters button | `"beside"` puts them in a column next to the table |
+| `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset holding the search and the filters. A `SortFilter` on it is ignored, because the column headers sort | A django-filter `FilterSet` |
+| `filter_layout` | `Layout` or `None` | `None` | As on the list view | |
+| `toolbar_filters` | list of `str` | `[]` | The filterset fields drawn in the toolbar | Names of filterset fields |
+| `paginate_by` | `int` | `100` | Rows to a page. It is the only page-size control and wins over `Table.Meta.per_page` | An integer |
 
-| Attribute | Type | Default | What it does |
-|---|---|---|---|
-| `model` | model class | None | The model to list |
-| `table_class` | `django_tables2.Table` subclass | None | The columns. Required |
-| `template_name` | `str` | `"table_view.html"` | The page. `"table_view_fill.html"` draws the table straight on the page, with no card, filling the height under the app header |
-| `table_fit` | `str` | `"screen"` | `"screen"` fits the card under the app header so only the rows scroll. `"content"` lets the card grow with its rows |
-| `table_filters_as` | `str` | `"drawer"` | `"drawer"` opens the filters from the Filters button. `"beside"` puts them in a column next to the table |
-| `filterset_class` | `FilterSet` subclass or `None` | `None` | The filterset that holds the search and the filters. A `SortFilter` on it is ignored, because the column headers sort |
-| `toolbar_filters` | list of `str` | `[]` | The names of the filterset fields drawn in the toolbar |
-| `paginate_by` | `int` | `100` | Rows per page. It is the only page-size control. It takes precedence over `Table.Meta.per_page` |
+Filter fields are drawn with ids that start `id_filter_`, such as `id_filter_status`, so one never shares an id with the same field of a create form on the page. A page that extends `table_view.html` overrides `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` and `page.table_container`, and emptying a block leaves its part out. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>` and buttons before Filters in the `actions` slot of `<c-mvp-tables.table.toolbar>`. A view that declares `order_by` raises `ImproperlyConfigured`, so the ordering belongs on the table class.
 
-The filter fields are drawn with ids that start `id_filter_`, such as `id_filter_status`, so a field never shares an id with the same field of the create form on the page.
-
-A page that extends `table_view.html` overrides these blocks: `page.title_bar`, `page.toolbar`, `page.pager`, `page.table` and `page.table_container`. Emptying a block leaves its part out. Buttons beside Add go in the `actions` slot of `<c-mvp-tables.table.title-bar>`, and buttons before Filters go in the `actions` slot of `<c-mvp-tables.table.toolbar>`.
-
-A view that declares `order_by` raises `ImproperlyConfigured`. Put the ordering on the table class.
-
-```python
-import django_tables2 as tables
-
-from fairdm.views import FairDMTableView
-from .filters import StationFilter
-from .models import Station
-
-
-class StationTable(tables.Table):
-    class Meta:
-        model = Station
-        fields = ["name", "code", "added"]
-
-
-class StationTableView(FairDMTableView):
-    model = Station
-    table_class = StationTable
-    filterset_class = StationFilter
+```{literalinclude} ../example/loans/all_loans.py
+:language: python
+:caption: loans/all_loans.py
 ```
 
 ## `FairDMDetailView`
 
-A page for one object. It adds nothing to `MVPDetailView` apart from the metadata.
+A page for one object, adding nothing to `MVPDetailView` apart from the metadata. Context: `meta`, `page`, `object`. Its template candidates are `<app_label>/<model_name>_detail.html`, then `detail_view.html`.
 
-- Based on: `MetadataMixin`, `MVPDetailView`.
-- Context: `meta`, `page`, `object`.
-- Attributes: `model`, plus Django's `slug_field` and `pk_url_kwarg`.
-- Default page title: the object's string form.
+| Attribute | Type | Default | What it does |
+|---|---|---|---|
+| `model` | model class | `None` | The model to show |
+| `slug_field`, `pk_url_kwarg` | Django's | | How the object is found |
 
 ```python
 from django.shortcuts import get_object_or_404
 
 from fairdm.views import FairDMDetailView
-from .models import Station
+from sediments.models import SedimentSample
 
 
-class StationDetailView(FairDMDetailView):
-    model = Station
-    template_name = "stations/station_detail.html"
+class CoreDetail(FairDMDetailView):
+    model = SedimentSample
 
     def get_object(self, queryset=None):
-        return get_object_or_404(Station, code=self.kwargs["code"])
+        return get_object_or_404(SedimentSample, core_number=self.kwargs["core"])
 ```
 
-The pages of a project, dataset, sample or measurement are not subclasses of this class. Each is a plugin. See [Plugins](plugins.md).
+The pages of a project, dataset, sample or measurement are plugins, not subclasses of this class. See [Plugins](plugins.md).
 
-## `FairDMCreateView`
+## `FairDMCreateView` and `FairDMUpdateView`
 
-A form that creates an object. It adds no attributes of its own.
+A form that creates or edits an object. Based on `MVPCreateView` and `MVPUpdateView`. Neither adds attributes. Context: `meta`, `page`, `form`, and for the update view `object` and `delete_url`, which is empty when no deletion page is registered. Template candidates: `<app_label>/<model_name>_form.html`, then `form_view.html`.
 
-- Based on: `MetadataMixin`, `MVPCreateView`.
-- Context: `meta`, `page`, `form`.
-- Attributes: `model`, `fields` or `form_class`, `success_url`.
-- Default page title: "Create" and the model's name.
+| Attribute | Type | Default | What it does | Accepts |
+|---|---|---|---|---|
+| `model` | model class | `None` | The model | A model |
+| `fields` or `form_class` | list of `str` or `ModelForm` | none | The form | One of the two |
+| `success_url` | `str` | `None` | Where to go after saving | A literal path, or a django-mvp shorthand for the model's other pages such as `"list"` and `"detail"` |
 
-```python
-from fairdm.views import FairDMCreateView
-from .models import Station
-
-
-class StationCreateView(FairDMCreateView):
-    model = Station
-    fields = ["name", "code"]
-    success_url = "list"
-```
-
-`success_url` is a literal path or one of django-mvp's shorthands for the model's other pages, such as `"list"` and `"detail"`. A view with no `success_url` redirects to the object's `get_absolute_url()`, and raises `ImproperlyConfigured` when there is none. A `?next=` address that stays on the site is used first.
-
-## `FairDMUpdateView`
-
-A form that edits an object.
-
-- Based on: `MetadataMixin`, `MVPUpdateView`.
-- Context: `meta`, `page`, `form`, `object`, and `delete_url` when a deletion page is registered.
-- Attributes: `model`, `fields` or `form_class`, `success_url`, with the same rules as `FairDMCreateView`.
-- Default page title: "Update" and the model's name.
+A `?next=` address that stays on the site wins. Without a `success_url` the create and update views redirect to the object's `get_absolute_url()`, and raise `ImproperlyConfigured` when it has none.
 
 ```python
 from fairdm.views import FairDMUpdateView
-from .models import Station
+from loans.models import Loan
 
 
-class StationUpdateView(FairDMUpdateView):
-    model = Station
-    fields = ["name", "code"]
+class LoanNote(FairDMUpdateView):
+    model = Loan
+    fields = ["purpose"]
     success_url = "detail"
 ```
 
 ## `FairDMDeleteView`
 
-A confirmation page that deletes an object.
+A confirmation page that deletes an object. Based on `MVPDeleteView`. Context: `meta`, `page`, `object`, and the deletion preview and protection state. Template candidates: `<app_label>/<model_name>_confirm_delete.html`, then `delete_view.html`.
 
-- Based on: `MetadataMixin`, `MVPDeleteView`.
-- Context: `meta`, `page`, `object`, and the deletion preview and protection state.
+| Attribute | Type | Default | What it does | Accepts |
+|---|---|---|---|---|
+| `model` | model class | `None` | The model to delete | A model |
+| `success_url` | `str` | `None` | Where to go after deleting | A literal path or a shorthand such as `"list"`. When unset the model's list page, and `ImproperlyConfigured` when there is none |
+| `show_related_objects` | `bool` | `False` | Lists the records the deletion also deletes | `True` |
+| `require_confirmation` | `bool` | `False` | Makes the user type the object's name before **Delete** works | `True` |
+| `confirmation_label` | `str` | `"Type the name to confirm"` | The label of that input | Any string |
+| `related_objects_max_per_group` | `int` | `25` | Related objects listed in each group | An integer |
+| `related_objects_attrs` | `dict` | `{"variant": "info"}` | Attributes of the alert that holds the related-objects summary | Alert attributes |
 
-| Attribute | Type | Default | What it does |
-|---|---|---|---|
-| `model` | model class | None | The model to delete |
-| `success_url` | `str` | None | Where to go after deleting. A literal path or a shorthand such as `"list"`. When unset, the model's list page is used, and `ImproperlyConfigured` is raised when there is none |
-| `show_related_objects` | `bool` | `False` | Lists the records that deleting also deletes |
-| `require_confirmation` | `bool` | `False` | Makes the user type the object's name before **Delete** works |
-| `confirmation_label` | `str` | "Type the name to confirm" | The label of that input |
-| `related_objects_max_per_group` | `int` | `25` | How many related objects are listed in each group |
-| `related_objects_attrs` | dict | `{"variant": "info"}` | Attributes of the alert that holds the related-objects summary |
+| Hook | Returns |
+|---|---|
+| `get_confirmation_value()` | The string the user types, `str(self.object)` by default |
+| `get_back_url()` | The `?back` address when it stays on the site, else the model's list page, else the object's own page |
+| `get_success_url()` | A `?next=` address, `success_url`, or the list page |
 
-Hooks: `get_confirmation_value()`, `get_back_url()`, `get_success_url()`.
-
-`MVPDeleteView` handles two cases that matter on this page:
-
-- A record that something else relies on cannot be deleted, and the page says so instead of offering the confirmation. It lists what is in the way and draws no submit control. This covers relations declared `on_delete=PROTECT` and `on_delete=RESTRICT`.
-- `get_back_url()` uses the `?back` address only when it stays on the site. Otherwise it returns the model's list page, or the record's own page when there is none.
+A record that something else relies on cannot be deleted. The page names what stands in the way and draws no submit control, for relations declared `on_delete=PROTECT` and `on_delete=RESTRICT`.
 
 ```python
 from fairdm.views import FairDMDeleteView
-from .models import Station
+from loans.models import Loan
 
 
-class StationDeleteView(FairDMDeleteView):
-    model = Station
+class LoanDelete(FairDMDeleteView):
+    model = Loan
     success_url = "list"
+    require_confirmation = True
 ```
 
 ## `RelatedObjectMixin`
 
-For a view behind the page of a core record. It fetches the record from the address and adds it to the context. List it before the view class.
+For a view behind the page of a core record. It fetches the record from the address and puts it in the context. List it before the view class. The [views guide](../guides/views.md#behind-a-record) teaches when to use it, and a page reached through a registered address is a [plugin](plugins.md) instead.
 
-```python
-from fairdm.views.mixins import RelatedObjectMixin
-```
-
-| Attribute | Type | Default | What it does |
+| Name | Type | Default | What it does |
 |---|---|---|---|
 | `base_model` | model class | `None` | The model the record is fetched from |
 | `base_object_url_kwarg` | `str` | `"uuid"` | The URL keyword that holds the record's `uuid` |
+| `base_object` | property | | The record with that `uuid`. A record that does not exist answers 404 |
+| `get_related_model()` | method | | The model class the `uuid` belongs to |
 
-| Name | Returns |
-|---|---|
-| `base_object` | The record with that `uuid`. A record that does not exist answers 404 |
-| `get_related_model()` | The model class the `uuid` belongs to |
-
-The mixin adds these keys to the context: `base_object`, `base_model`, `base_model_name`, `non_polymorphic_object`, and the record again under its lowercase model name.
-
-```python
-from django.views.generic import ListView
-
-from fairdm.core.sample.models import Sample
-from fairdm.views.mixins import RelatedObjectMixin
-
-
-class SampleNotesView(RelatedObjectMixin, ListView):
-    base_model = Sample
-
-    def get_queryset(self):
-        return self.base_object.notes.all()
-```
-
-A view that is reached through a registered address should be a [plugin](plugins.md), which resolves the record itself.
+The mixin adds `base_object`, `base_model`, `base_model_name`, `non_polymorphic_object` and the record again under its lowercase model name to the context. `SampleLoans` above is an example.
 
 ## `CreatedByUserMixin`
 
-For a view that creates a project or a dataset. On a valid form it sets `created_by` to the signed-in user, saves, and then credits that user at the manage level with the roles in `fairdm.core.vocabularies.CREATOR_ROLES`: Creator, Project Member and Contact Person. A superuser is recorded as the creator but not credited. List it before the view class. The project and dataset create views use it, so a portal that replaces one of them keeps the step by keeping the mixin.
+For a view that creates a project or a dataset. On a valid form it sets `created_by` to the signed-in user, saves, and credits that user at the manage level with the roles of `fairdm.core.vocabularies.CREATOR_ROLES`. A superuser is recorded as the creator and not credited. List it before the view class. A portal that replaces the project or dataset create view keeps the credit by keeping the mixin.
 
 ```python
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -334,7 +235,7 @@ from fairdm.views import FairDMCreateView
 from fairdm.views.mixins import CreatedByUserMixin
 
 
-class FieldProjectCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
+class FieldProjectCreate(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
     model = Project
     form_class = ProjectCreateForm
     template_name = "projects/create.html"

@@ -1,6 +1,8 @@
 # Recent activity
 
-The Recent activity panel on the project and dataset pages, and each record's full list of activity, come from `fairdm.contrib.activity`. This page lists what that app records, the classes and functions that gather the lines, and the pages that draw the full list. The panel's component is described on [Components](components.md#c-overviewactivity) and its block on [Overview page blocks](overview-page-blocks.md).
+The Recent activity panel of a project or dataset page, and each record's full list of activity, come from `fairdm.contrib.activity`. Reach for this page to find what the app records, the classes that gather the lines and the pages that draw the full list.
+
+The [records guide](../guides/records.md#recent-activity) teaches how activity reaches a page, the panel's component is [`c-overview.activity`](components.md#c-overviewactivity) and its block is `overview.activity` on [Overview page blocks](overview-page-blocks.md). [ADR 0045](../../adr/0045-recent-activity-is-recorded-hidden-and-read-through-the-records-rules.md) records the design, including what is not recorded.
 
 ## What is recorded
 
@@ -12,36 +14,53 @@ The Recent activity panel on the project and dataset pages, and each record's fu
 | `published` | `PUBLISHED` | A dataset is created published, or its `published` flag is set | The dataset | None |
 | `joined` | `JOINED` | A contributor is credited on a project or dataset | The contributor | The project or dataset |
 
-`record(actor, verb, target=None)` sends one action inside a savepoint. A failure is logged and never reaches the save that caused it.
+{py:func}`~fairdm.contrib.activity.receivers.record` `(actor, verb, target=None)` sends one action inside a savepoint. A failure is logged and never reaches the save that caused it. `UNREPORTED_FIELDS` is the set of fields whose change is not an edit.
 
-Additions are not recorded. A project or dataset created, and the samples and measurements added to a dataset, are worked out from each record's own `added` time when the page is drawn. ADR 0045 gives the reasons.
+Additions are not recorded. A project or dataset created, and the samples and measurements added to a dataset, are worked out from each record's own `added` time when the page is drawn.
 
-Do not include `actstream.urls` in a portal's URLs: some of django-activity-stream's views show actions that are not public, to anyone.
+:::{admonition} Leave `actstream.urls` out of a portal's URLs
+:class: warning
+
+Some of django-activity-stream's views show actions that are not public, to anyone.
+:::
 
 ## Gathering the lines
 
-`fairdm.contrib.activity.lines`:
+In `fairdm.contrib.activity.lines`:
 
-| Name | What it is |
-|---|---|
-| `ActivityLines(record, user)` | The lines of a project or dataset for one viewer, newest first. A project covers itself and the datasets the viewer may see. A dataset covers itself. It is sliced, never indexed, and `len()` counts its lines in the database, so a `Paginator` can page it. |
-| `Line` | One line: `timestamp`, `day` (the portal's day), `kind` (`project`, `dataset`, `sample` or `measurement`, the record colour), `html` (the sentence, escaped and linked) and `count`. |
-| `Day` | One day's lines: `day` and `lines`. |
-| `Row` | What one source found before the records it names are fetched: `timestamp`, `day`, `source`, `model`, `record_id`, `count` and `contributor_id`. Used inside `ActivityLines`. |
-| `group_days(lines)` | Lines in order, grouped into `Day` items. |
-| `recent_activity(record, request)` | The panel's context: `days`, the newest 8 lines grouped by day, and `more_url`, the full list's address when there are more, or an empty string. |
-| `PANEL_LINES` | How many lines the panel shows: 8. |
+| Name | Type | What it is |
+|---|---|---|
+| {py:class}`~fairdm.contrib.activity.lines.ActivityLines` `(record, user)` | class | The lines of a project or dataset for one viewer, newest first. A project covers itself and the datasets the viewer may see, a dataset itself. It is sliced and never indexed, and `len()` counts its lines in the database, so a `Paginator` can page it |
+| {py:class}`~fairdm.contrib.activity.lines.Line` | dataclass | One line: `timestamp`, `day` (the portal's day), `kind` (`project`, `dataset`, `sample` or `measurement`), `html` (the sentence, escaped and linked) and `count` |
+| {py:class}`~fairdm.contrib.activity.lines.Day` | dataclass | One day's lines: `day` and `lines` |
+| {py:class}`~fairdm.contrib.activity.lines.Row` | dataclass | What one source found before the records it names are fetched: `timestamp`, `day`, `source`, `model`, `record_id`, `count` and `contributor_id`. Used inside `ActivityLines` |
+| {py:func}`~fairdm.contrib.activity.lines.group_days` `(lines)` | function | The lines in order, grouped into `Day` items |
+| {py:func}`~fairdm.contrib.activity.lines.recent_activity` `(record, request)` | function | The panel's context: `days`, the newest lines grouped by day, and `more_url`, the full list's address when there are more and an empty string otherwise |
+| `PANEL_LINES` | `int` | How many lines the panel shows, `8` |
 
 Samples and measurements count only when the viewer may see them, by their managers' `visible_to()`, as the page's own figures do. A measurement counts in the dataset it belongs to.
 
+```python
+from fairdm.contrib.activity.lines import recent_activity
+
+panel = recent_activity(dataset, request)
+panel["more_url"]
+# "/datasets/<uuid>/activity/"
+```
+
 ## The full list
 
-`fairdm.contrib.activity.plugins`:
+In `fairdm.contrib.activity.plugins`. Each plugin is registered with `menu=False`, so it adds no tab:
 
-| Class | Registered on | Address | Name |
+| Class | Registered on | Address | URL name | `check` |
+|---|---|---|---|---|
+| {py:class}`~fairdm.contrib.activity.plugins.ActivityList` | Base class | | | |
+| `ProjectActivity` | `Project` | the project's address followed by `activity/` | `project:activity` | `project_is_visible` |
+| `DatasetActivity` | `Dataset` | the dataset's address followed by `activity/` | `dataset:activity` | `dataset_is_visible` |
+
+| Attribute | Type | Default | What it sets |
 |---|---|---|---|
-| `ActivityList` | Base class | | |
-| `ProjectActivity` | `Project` | The project's address followed by `activity/` | `project:activity` |
-| `DatasetActivity` | `Dataset` | The dataset's address followed by `activity/` | `dataset:activity` |
+| `paginate_by` | `int` | `25` | Lines to a page |
+| `template_name` | `str` | `"activity/activity_list.html"` | The page |
 
-Each is registered with `menu=False`, so it adds no tab, and applies the record page's own check, so a private record answers "not found" wherever its page does. It draws 25 lines a page, `paginate_by`, through `activity/activity_list.html`, and answers "not found" for a page number that does not exist.
+`ActivityList` lists lines through the `ActivityLines` of the record and the viewer, answers 404 for a page number that does not exist, and applies the record page's own check, so a private record answers 404 wherever its page does. Its context holds `page_obj` and `days`.
