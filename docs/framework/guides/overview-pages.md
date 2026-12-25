@@ -2,7 +2,7 @@
 
 A record's overview page is one shared template made of named blocks, fed by a plugin that works out everything the blocks draw. You extend it by filling a block, so your addition sits beside FairDM's own and follows it when it changes.
 
-Projects, datasets, samples and measurements each open on an overview, and so do people and organizations. Before they shared a template, each page built its own header, side column and citation, and learning to extend one taught you nothing about another. This guide builds on the [plugins guide](plugins.md), because an overview is the first tab of a record and a plugin like any other. It adds a **Request a loan** action to the overview of a sediment sample, the way FairDM builds its own actions.
+Projects, datasets, samples and measurements each open on an overview, and so do people and organizations. They share one template, so what you learn extending one carries over to the others. This guide builds on the [plugins guide](plugins.md), because an overview is the first tab of a record and a plugin like any other. It adds a **Request a loan** action to the overview of a sediment sample, the way FairDM builds its own actions.
 
 ## Blocks and a plugin
 

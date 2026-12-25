@@ -46,7 +46,7 @@ Because the tab is a plugin, its `get_queryset` reads the model the plugin is re
 :::{admonition} The filter set owns search and sort
 :class: warning
 
-A list view that declares `search_fields`, `order_by` or the other attributes it used to read for these is refused when its module is imported. `FairDMListView` raises `ImproperlyConfigured` with "Declare a SearchFilter from mvp.filters on the view's filterset and set filterset_class", and a table view tells you to order on the table class. A view that also composes django-filter's `FilterView` is refused too, because a list view builds its own filter set.
+A list view that declares `search_fields`, `order_by` or a similar attribute for search or sort is refused when its module is imported. `FairDMListView` raises `ImproperlyConfigured` with "Declare a SearchFilter from mvp.filters on the view's filterset and set filterset_class", and a table view tells you to order on the table class. A view that also composes django-filter's `FilterView` is refused too, because a list view builds its own filter set.
 :::
 
 ### What the page says
