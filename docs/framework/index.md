@@ -1,8 +1,8 @@
 # Framework
 
-FairDM is a Django framework, and this section describes how it works: its models, views and services, and the reasons behind its design.
+Extend FairDM without forking it. Every portal is generated from a small set of extension points, and you can add to each of them from a package of your own, as long as you keep the rules each one enforces.
 
-This section is for experienced Django developers who want to understand FairDM, extend it with plugins and addons, or work on the framework itself. The how-to guides cover tasks that use FairDM's services, views and permission system. The reference describes FairDM's internals and the generated Python API. What a portal writes against, such as its types, settings and factories, is in the [portal developer reference](../portal-developers/index.md#reference). The explanation gives the reasoning behind the design, with the [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) behind it. The contributing guides set out how to work on FairDM's own code.
+This section is for you if you are an experienced Django developer who works on FairDM itself, or extends it with plugins, addons and services of your own. Every page builds the same example, an addon that lets the sediment cores portal from the [portal developer section](../portal-developers/index.md) lend its samples, so what you read on one page carries over to the next. What a portal writes for its own types, such as models, registration, settings and factories, is in the [portal developer reference](../portal-developers/index.md#reference). The [decision records](https://github.com/FAIR-DM/fairdm/tree/main/docs/adr) give the reasons behind the design, and the contributing guides set out how to change FairDM's own code.
 
 ## Tutorial
 

@@ -72,8 +72,8 @@ samples and measurements of your field as models and FairDM gives you the pages 
 :link: framework/index
 :link-type: doc
 
-See how FairDM works inside: every model, setting and view, the reasons behind its design and how
-to extend it or work on it.
+Extend FairDM with plugins, addons and services of your own, or work on the framework itself:
+how each part is built, where to hook in and what it guarantees.
 :::
 ::::
 
