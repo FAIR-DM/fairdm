@@ -44,7 +44,7 @@ class DatasetForm(ManagerOnlyFieldsMixin, ModelForm):
 
     image = forms.ImageField(
         required=False,
-        label=_("Cover Image"),
+        label=_("Cover image"),
         help_text=IMAGE_HELP_TEXT,
         validators=[validate_image_file_size],
         widget=ImageInput(aspect_ratio=3 / 2, show_input=False, height=9),
@@ -73,16 +73,16 @@ class DatasetForm(ManagerOnlyFieldsMixin, ModelForm):
 
     license = forms.ModelChoiceField(
         queryset=License.objects.all(),
-        label=_("License"),
+        label=_("Licence"),
         help_text=_(
-            "Choose a license that defines how others can use this dataset. "
+            "Choose a licence that defines how others can use this dataset. "
             "CC BY 4.0 (default) allows sharing and adaptation with attribution. "
             "You can change this until the dataset is published."
         ),
     )
 
     reference = PublicationChoiceField(
-        label=_("Data Publication"),
+        label=_("Data publication"),
         help_text=_(
             "Link to the primary data publication (paper, report, or other literature) "
             "that describes this dataset."

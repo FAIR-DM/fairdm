@@ -254,7 +254,7 @@ def test_a_project_with_a_public_dataset_cannot_be_deleted():
         project.delete()
 
     assert str(error.value) == (
-        "Cannot delete project: 1 public dataset(s) must be made private or deleted first."
+        "Cannot delete project: 1 public dataset must be made private or deleted first."
     )
     assert error.value.datasets.count() == 1
 

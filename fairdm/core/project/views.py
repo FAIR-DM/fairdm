@@ -3,10 +3,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import QuerySet
 from django.utils.translation import gettext_lazy as _
-from mvp.views import PageWidth
 
 from fairdm.views import FairDMCreateView, FairDMListView
-from fairdm.views.mixins import CreatedByUserMixin
+from fairdm.views.mixins import CreatedByUserMixin, RecordCardListMixin
 
 from ..models import Project
 from .filters import ProjectFilter
@@ -14,18 +13,12 @@ from .forms import ProjectCreateForm
 from .models import ProjectQuerySet
 
 
-class ProjectListView(FairDMListView):
+class ProjectListView(RecordCardListMixin, FairDMListView):
     """List the public projects as cards, with filtering and sorting."""
 
     model = Project
     filterset_class = ProjectFilter
     list_item_template = "project/project_card.html"
-    grid = {"cols": 1, "gap": 4}
-    # Laid out as the dataset list is: one step narrower than a list's default, and the
-    # filters in a panel that slides in from the end at every width.
-    page_width = PageWidth.MEDIUM
-    filter_panel_attrs = {"position": "end", "breakpoint": False}
-    page_class = "record-list"
     page_lead = _(
         "See what everyone in the portal is working on. Each project gathers the "
         "datasets collected for one piece of research, and the people behind it."

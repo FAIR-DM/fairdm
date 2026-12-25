@@ -163,12 +163,12 @@ AppMenu.extend(
                     extra_context={"icon": "api"},
                 ),
                 MenuItem(
-                    name=_("User Guide"),
+                    name=_("User guide"),
                     url="https://docs.fairdm.org/latest/users/",
                     extra_context={"icon": "literature"},
                 ),
                 MenuItem(
-                    name=_("Admin Guide"),
+                    name=_("Admin guide"),
                     url="https://docs.fairdm.org/latest/administrators/",
                     check=_can_reach_administration,
                     extra_context={"icon": "literature"},

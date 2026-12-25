@@ -374,10 +374,10 @@ class Dataset(BaseModel):
         ]
         permissions = [
             *CORE_PERMISSIONS,
-            ("import_data", "Can import data into dataset"),
-            ("can_publish", "Can publish dataset"),
-            ("change_dataset_metadata", "Can edit dataset metadata"),
-            ("change_dataset_settings", "Can change dataset settings"),
+            ("import_data", _("Can import data into dataset")),
+            ("can_publish", _("Can publish dataset")),
+            ("change_dataset_metadata", _("Can edit dataset metadata")),
+            ("change_dataset_settings", _("Can change dataset settings")),
         ]
 
     @property

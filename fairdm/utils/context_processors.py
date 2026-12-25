@@ -50,8 +50,7 @@ def fairdm(request):
             "portal_description": getattr(settings, "PORTAL_DESCRIPTION", None),
         },
         "identity": {
-            # Templates still read the identity under the `dataset` key.
-            "dataset": identity,
+            "portal": identity,
             "authority": authority,
         },
         "theme_options": settings.FAIRDM_CONFIG,

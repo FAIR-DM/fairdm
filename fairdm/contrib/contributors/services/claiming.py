@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from django.utils.translation import gettext as _
+
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin
 
@@ -44,7 +46,7 @@ def claim_via_orcid(person: Person, sociallogin: SocialLogin) -> Person:
             failure_reason="Person is already claimed.",
             details={"orcid": orcid_uid},
         )
-        raise ClaimingError("This profile has already been claimed.")
+        raise ClaimingError(_("This profile has already been claimed."))
 
     if not person.is_active:
         log_claiming_event(
@@ -52,14 +54,13 @@ def claim_via_orcid(person: Person, sociallogin: SocialLogin) -> Person:
             source=person,
             target=None,
             success=False,
-            failure_reason="Person is banned (is_active=False).",
+            failure_reason="Person is deactivated (is_active=False).",
             details={"orcid": orcid_uid},
         )
-        raise ClaimingError("This profile is banned and cannot be claimed.")
+        raise ClaimingError(_("This profile is deactivated and cannot be claimed."))
 
     person.is_claimed = True
-    person.is_active = True
-    person.save(update_fields=["is_claimed", "is_active"])
+    person.save(update_fields=["is_claimed"])
 
     sociallogin.connect(
         sociallogin.request if hasattr(sociallogin, "request") else None, person
@@ -108,7 +109,7 @@ def claim_via_email(person: Person) -> Person | None:
             success=False,
             failure_reason="Person is already claimed.",
         )
-        raise ClaimingError("This profile has already been claimed.")
+        raise ClaimingError(_("This profile has already been claimed."))
 
     if not person.is_active:
         log_claiming_event(
@@ -116,13 +117,12 @@ def claim_via_email(person: Person) -> Person | None:
             source=person,
             target=None,
             success=False,
-            failure_reason="Person is banned (is_active=False).",
+            failure_reason="Person is deactivated (is_active=False).",
         )
-        raise ClaimingError("This profile is banned and cannot be claimed.")
+        raise ClaimingError(_("This profile is deactivated and cannot be claimed."))
 
     person.is_claimed = True
-    person.is_active = True
-    person.save(update_fields=["is_claimed", "is_active"])
+    person.save(update_fields=["is_claimed"])
 
     log_claiming_event(
         method=ClaimMethod.EMAIL,
@@ -168,7 +168,7 @@ def join_profile(
     from fairdm.contrib.contributors.utils.audit import log_claiming_event
 
     if profile.pk == account.pk:
-        raise ClaimingError("A profile cannot be joined to itself.")
+        raise ClaimingError(_("A profile cannot be joined to itself."))
 
     with transaction.atomic():
         locked = Person.objects.select_for_update().filter(pk=profile.pk).first()
@@ -177,7 +177,7 @@ def join_profile(
         elif locked.is_claimed or locked.last_login is not None:
             reason = "Person is already claimed."
         elif not locked.is_active:
-            reason = "Person is banned (is_active=False)."
+            reason = "Person is deactivated (is_active=False)."
         elif WithheldProfile.objects.filter(person=locked).exists():
             reason = "Person's name is withheld."
         else:
@@ -206,9 +206,9 @@ def join_profile(
             failure_reason=reason,
         )
         raise ClaimingError(
-            "This profile is banned and cannot be claimed."
+            _("This profile is deactivated and cannot be claimed.")
             if locked is not None and not locked.is_active and not locked.is_claimed
-            else "This profile has already been claimed."
+            else _("This profile has already been claimed.")
         )
     return account
 

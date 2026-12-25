@@ -24,6 +24,6 @@ The profile leaves the **Inactive** account state and returns to the state its o
 
 Reactivating does not claim the profile. The person still claims it by one of the usual routes, described in [Profile claims](../../users/explanation/profile-claims.md). Until then a Community Manager can still correct the profile, as described in [How to correct a profile that nobody has claimed](correct-an-unclaimed-profile.md).
 
-Signing in with ORCID never reactivates a deactivated profile by itself. A failed claim against a deactivated profile is recorded in the audit log, and its reason reads "Person is banned (is_active=False)." See [Claiming audit logs](../reference/claiming-audit-log.md).
+Signing in with ORCID never reactivates a deactivated profile by itself. A failed claim against a deactivated profile is recorded in the audit log, and its reason reads "Person is deactivated (is_active=False)." See [Claiming audit logs](../reference/claiming-audit-log.md).
 
 The fields of the screen are listed in [People](../reference/people.md).

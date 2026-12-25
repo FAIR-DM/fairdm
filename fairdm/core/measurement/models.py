@@ -7,7 +7,7 @@ from controlled_vocabularies.models import Record
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis import geos
 from django.contrib.gis.db.models import PointField
-from django.utils.functional import classproperty
+from django.utils.functional import Promise, classproperty
 from django.utils.translation import gettext_lazy as _
 from pint.errors import DimensionalityError
 from shortuuid.django_fields import ShortUUIDField
@@ -279,7 +279,7 @@ class VocabularyGuardedSave:
         VOCABULARY_NOUN: The noun in "'x' is not a valid Measurement <noun> type."
     """
 
-    VOCABULARY_NOUN = ""
+    VOCABULARY_NOUN: str | Promise = ""
 
     def save(self, *args, **kwargs):
         """Refuse a ``type`` that is not in the collection, then save."""
@@ -299,7 +299,7 @@ class VocabularyGuardedSave:
 class MeasurementDescription(VocabularyGuardedSave, AbstractDescription):
     """Typed free-text description of a measurement."""
 
-    VOCABULARY_NOUN = "description"
+    VOCABULARY_NOUN = _("description")
     type = ConceptField(
         vocabulary=DESCRIPTION_TYPES,
         collection=f"{DESCRIPTION_TYPES}/measurement",
@@ -320,7 +320,7 @@ class MeasurementDescription(VocabularyGuardedSave, AbstractDescription):
 class MeasurementDate(VocabularyGuardedSave, AbstractDate):
     """Typed date on a measurement."""
 
-    VOCABULARY_NOUN = "date"
+    VOCABULARY_NOUN = _("date")
     type = ConceptField(
         vocabulary=DATE_TYPES,
         collection=f"{DATE_TYPES}/measurement",
@@ -343,7 +343,7 @@ class MeasurementIdentifier(VocabularyGuardedSave, AbstractIdentifier):
     member added for another record type (such as IGSN for samples) cannot leak in here.
     """
 
-    VOCABULARY_NOUN = "identifier"
+    VOCABULARY_NOUN = _("identifier")
     type = ConceptField(
         vocabulary=IDENTIFIER_TYPES,
         collection=f"{IDENTIFIER_TYPES}/measurement",

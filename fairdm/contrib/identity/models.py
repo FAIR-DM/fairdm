@@ -40,14 +40,20 @@ class BrandAssets(models.Model):
         upload_to=brand_asset_path,
         blank=True,
         null=True,
-        help_text=_("Logo displayed on light backgrounds. SVG recommended."),
+        help_text=_(
+            "Logo displayed on light backgrounds. PNG with a transparent background "
+            "recommended; SVG is not accepted."
+        ),
     )
     logo_dark = ThumbnailerImageField(
         verbose_name=_("Logo (Dark Theme)"),
         upload_to=brand_asset_path,
         blank=True,
         null=True,
-        help_text=_("Logo displayed on dark backgrounds. SVG recommended."),
+        help_text=_(
+            "Logo displayed on dark backgrounds. PNG with a transparent background "
+            "recommended; SVG is not accepted."
+        ),
     )
     icon_light = ThumbnailerImageField(
         verbose_name=_("Icon (Light Theme)"),

@@ -3,6 +3,7 @@
 from django.contrib.auth.models import BaseUserManager
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
+from guardian.conf import settings as guardian_settings
 from ordered_model.models import OrderedModelManager, OrderedModelQuerySet
 
 from fairdm.db.models import PrefetchPolymorphicManager, PrefetchPolymorphicQuerySet
@@ -20,9 +21,12 @@ class PersonQuerySet(PrefetchPolymorphicQuerySet):
         """Exclude superusers and the django-guardian anonymous user.
 
         Returns:
-            Persons that are not superusers and do not have the email ``AnonymousUser``.
+            Persons that are neither superusers nor django-guardian's anonymous user,
+            whose email is ``ANONYMOUS_USER_NAME``.
         """
-        return self.exclude(is_superuser=True).exclude(email="AnonymousUser")
+        return self.exclude(is_superuser=True).exclude(
+            email=guardian_settings.ANONYMOUS_USER_NAME
+        )
 
     def active(self):
         """Filter to active persons.

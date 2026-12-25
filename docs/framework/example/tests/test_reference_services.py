@@ -827,10 +827,12 @@ def test_claiming_messages_and_audit(settings):
         join_profile(ada, banned, ClaimMethod.EMAIL)
 
     assert str(already.value) == "This profile has already been claimed."
-    assert str(inactive.value) == "This profile is banned and cannot be claimed."
+    assert str(inactive.value) == "This profile is deactivated and cannot be claimed."
     assert str(itself.value) == "A profile cannot be joined to itself."
     assert str(joined.value) == "This profile has already been claimed."
-    assert str(joined_banned.value) == "This profile is banned and cannot be claimed."
+    assert (
+        str(joined_banned.value) == "This profile is deactivated and cannot be claimed."
+    )
     failure = ClaimingAuditLog.objects.failures().get(
         source_person=claimed, initiated_by=ada
     )

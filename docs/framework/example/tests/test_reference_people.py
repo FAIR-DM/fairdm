@@ -1684,7 +1684,7 @@ def test_credit_helpers_on_records(core):
     assert Contribution.order_with_respect_to is None
     order = field(Contribution, "order")
     assert (order.editable, order.db_index) == (False, True)
-    assert Contribution._meta.verbose_name == "contributor"
+    assert Contribution._meta.verbose_name == "contribution"
     for method in ("up", "down", "top", "bottom", "to", "above", "below", "swap"):
         assert hasattr(Contribution, method)
 

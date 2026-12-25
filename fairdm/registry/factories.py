@@ -11,6 +11,7 @@ from django.contrib.gis.db.models import GeometryField
 from django.core.exceptions import FieldDoesNotExist
 from django.db import models
 from django.forms import ModelForm, modelform_factory
+from django.utils.translation import gettext_lazy as _
 from django_filters import FilterSet
 from django_filters.filterset import filterset_factory
 from django_tables2 import Table
@@ -130,7 +131,7 @@ class FormFactory(ComponentFactory):
             original_init(self, *args, **kwargs)
             self.helper = FormHelper()
             self.helper.form_method = "post"
-            self.helper.add_input(Submit("submit", "Save"))
+            self.helper.add_input(Submit("submit", _("Save")))
 
         form_class.__init__ = __init__  # type: ignore[method-assign]
 

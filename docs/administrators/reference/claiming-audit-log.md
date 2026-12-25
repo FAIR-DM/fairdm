@@ -65,7 +65,7 @@ A failed entry holds one of these reasons.
 | Reason | Cause |
 |---|---|
 | Person is already claimed. | The profile was claimed before the attempt arrived. |
-| Person is banned (is_active=False). | The profile is deactivated. A deactivated profile can be claimed by no route. |
+| Person is deactivated (is_active=False). | The profile is deactivated. A deactivated profile can be claimed by no route. |
 | Claim token has expired. | The token is older than `CLAIM_TOKEN_MAX_AGE`. See [Settings](../../portal-developers/reference/settings.md). |
 | Claim token is invalid or has been tampered with. | The token's signature does not verify. |
 | No Person found for this claim token. | The token names a person who no longer exists. |

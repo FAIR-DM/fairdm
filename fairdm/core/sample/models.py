@@ -170,7 +170,7 @@ class Sample(BasePolymorphicModel):
         constraints = location_constraints()
         permissions = [
             *CORE_PERMISSIONS,
-            ("import_data", "Can import sample data"),
+            ("import_data", _("Can import sample data")),
         ]
 
     def __str__(self):

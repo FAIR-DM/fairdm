@@ -8,6 +8,7 @@ from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
@@ -362,8 +363,16 @@ class PublicDatasetsProtect(Exception):
 
     def __init__(self, datasets):
         self.datasets = datasets
+        count = datasets.count()
         super().__init__(
-            f"Cannot delete project: {datasets.count()} public dataset(s) must be made private or deleted first."
+            ngettext(
+                "Cannot delete project: %(count)d public dataset must be made private "
+                "or deleted first.",
+                "Cannot delete project: %(count)d public datasets must be made private "
+                "or deleted first.",
+                count,
+            )
+            % {"count": count}
         )
 
 

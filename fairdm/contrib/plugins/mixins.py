@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from django.http import Http404
+from django.utils.translation import gettext_lazy as _
 
 
 class PrivateRecordNotFoundMixin:
@@ -20,6 +21,6 @@ class PrivateRecordNotFoundMixin:
         obj = self.base_object
         if obj is not None and not obj.open_to_everyone:
             model = getattr(self, "registered_model", None)
-            kind = model._meta.verbose_name if model is not None else "record"
-            raise Http404(f"No {kind} matches the given query.")
+            kind = model._meta.verbose_name if model is not None else _("record")
+            raise Http404(_("No %(kind)s matches the given query.") % {"kind": kind})
         return super().handle_no_permission()

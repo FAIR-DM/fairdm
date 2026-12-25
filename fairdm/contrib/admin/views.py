@@ -9,6 +9,7 @@ from django.contrib.auth.decorators import user_passes_test
 from django.core.management import call_command
 from django.shortcuts import redirect, render
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext_lazy as _
 from django.views import View
 
 
@@ -27,7 +28,7 @@ def superuser_required(view_func):
 class FixtureUploadForm(forms.Form):
     """Form with a single field for the fixture file to load."""
 
-    fixture_file = forms.FileField(label="Select a fixture file")
+    fixture_file = forms.FileField(label=_("Select a fixture file"))
 
 
 def get_full_extension(filename):
@@ -56,7 +57,9 @@ class FixtureUploadView(View):
         """Render the empty upload form."""
         form = FixtureUploadForm()
         return render(
-            request, self.template_name, {"form": form, "title": "Upload Fixture File"}
+            request,
+            self.template_name,
+            {"form": form, "title": _("Upload fixture file")},
         )
 
     def post(self, request):
@@ -74,13 +77,17 @@ class FixtureUploadView(View):
 
             try:
                 call_command("loaddata", tmp_file_path)
-                messages.success(request, "Fixture loaded successfully.")
+                messages.success(request, _("Fixture loaded successfully."))
             except Exception as e:
-                messages.error(request, f"Error loading fixture: {e}")
+                messages.error(
+                    request, _("Error loading fixture: %(error)s") % {"error": e}
+                )
             finally:
                 os.remove(tmp_file_path)
 
             return redirect("admin:index")
         return render(
-            request, self.template_name, {"form": form, "title": "Upload Fixture File"}
+            request,
+            self.template_name,
+            {"form": form, "title": _("Upload fixture file")},
         )

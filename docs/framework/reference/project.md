@@ -152,7 +152,7 @@ A project that still has a public dataset cannot be deleted. A `pre_delete` rece
 ...     project.delete()
 ... except PublicDatasetsProtect as error:
 ...     print(error)
-Cannot delete project: 1 public dataset(s) must be made private or deleted first.
+Cannot delete project: 1 public dataset must be made private or deleted first.
 ```
 
 ## Permissions

@@ -39,8 +39,8 @@ class FairDMHomeView(MVPHomeView):
             person's dashboard lists.
     """
 
-    page_lead = "Welcome"
-    page_title = "Getting started"
+    page_lead = gettext_lazy("Welcome")
+    page_title = gettext_lazy("Getting started")
     dashboard_template_name = "fairdm/dashboard.html"
     landing_template_name = "fairdm/landing.html"
 

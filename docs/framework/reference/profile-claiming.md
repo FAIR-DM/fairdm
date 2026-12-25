@@ -24,7 +24,7 @@ Defined in `fairdm.contrib.contributors.services.claiming`. Every outcome, failu
 
 ### claim_via_orcid
 
-`claim_via_orcid(person, sociallogin)` marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises `ClaimingError` "This profile has already been claimed." when the person is claimed, and "This profile is banned and cannot be claimed." when `is_active` is false. See {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_orcid`.
+`claim_via_orcid(person, sociallogin)` marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises `ClaimingError` "This profile has already been claimed." when the person is claimed, and "This profile is deactivated and cannot be claimed." when `is_active` is false. See {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_orcid`.
 
 ```python
 claim_via_orcid(ghost, sociallogin)
@@ -54,7 +54,7 @@ claim_via_token(token, account)
 |---|---|
 | A profile cannot be joined to itself. | `profile` is `account` |
 | This profile has already been claimed. | The profile is claimed, has signed in, no longer exists or has its name withheld |
-| This profile is banned and cannot be claimed. | The profile is deactivated and unclaimed |
+| This profile is deactivated and cannot be claimed. | The profile is deactivated and unclaimed |
 
 ```python
 join_profile(account, ghost, ClaimMethod.ORCID)
