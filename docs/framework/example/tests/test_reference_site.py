@@ -1178,7 +1178,7 @@ def test_record_access_answers_as_the_page_says():
     level, source = access.level_from_above(person)
     assert (level, source) == (ContributionLevel.EDIT, dataset)
     assert access.can_manage(person) is False
-    assert [(p, lv) for p, lv, _src in access.people_above()] == [
+    assert [tuple(entry[:2]) for entry in access.people_above()] == [
         (person, ContributionLevel.EDIT)
     ]
     assert RecordAccess.is_core_model(SedimentSample) is False
