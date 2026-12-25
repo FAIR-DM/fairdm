@@ -2,6 +2,8 @@
 
 import pytest
 from allauth.account.models import EmailAddress
+from django.contrib.auth.models import AnonymousUser, Group
+from django.http import Http404
 from django.test import RequestFactory
 from loans.credits import ARCHIVIST
 from reference import affiliating as affiliating_examples
@@ -9,6 +11,7 @@ from reference import affiliation as affiliation_examples
 from reference import crediting as crediting_examples
 from reference import identifying as identifying_examples
 from reference import managing as managing_examples
+from reference import profile_claiming as claiming_examples
 from sediments.factories import SedimentSampleFactory
 
 from fairdm.contrib.contributors.choices import ContributionLevel
@@ -24,12 +27,14 @@ from fairdm.contrib.contributors.services.managing import (
     Route,
     Waiting,
 )
+from fairdm.core.vocabularies import ORCID
 from fairdm.factories import (
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
 )
+from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
 
 pytestmark = pytest.mark.django_db
@@ -47,6 +52,12 @@ def sample():
 def account(**given):
     """A person who can sign in."""
     return PersonFactory(is_claimed=True, password="x", **given)
+
+
+def community_manager():
+    person = account()
+    person.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+    return person
 
 
 class TestCreditingExamples:
@@ -533,3 +544,257 @@ class TestAffiliationExamples:
         assert set(affiliation_examples.managers(survey)) == {owner, admin}
         assert list(affiliation_examples.past(survey)) == [gone]
         assert gone not in affiliation_examples.current(survey)
+
+
+def claiming_candidates(person):
+    from fairdm.contrib.contributors.services.matching import candidates_for
+
+    return candidates_for(person)
+
+
+class TestProfileClaimingExamples:
+    ORCID_ID = "0000-0002-1825-0097"
+
+    @pytest.fixture(autouse=True)
+    def mandatory(self, settings):
+        settings.ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+
+    @pytest.fixture
+    def ghost(self):
+        from fairdm.contrib.contributors.models import Person
+
+        ghost = Person.objects.create_unclaimed(first_name="A.", last_name="Byron")
+        ghost.email = "ada@survey.example"
+        ghost.save(update_fields=["email"])
+        return ghost
+
+    @pytest.fixture
+    def orcid_app(self):
+        from allauth.socialaccount.models import SocialApp
+        from django.contrib.sites.models import Site
+
+        app = SocialApp.objects.create(provider="orcid", name="ORCID", client_id="x")
+        app.sites.add(Site.objects.get_current())
+        return app
+
+    @pytest.fixture
+    def ada(self):
+        return account(name="Ada Byron")
+
+    @pytest.fixture
+    def request_with_session(self):
+        request = RequestFactory().post(
+            "/accounts/signup/", {"email": "ada@survey.example"}
+        )
+        request.session = {}
+        return request
+
+    def social_login(self, user, uid=None):
+        from allauth.socialaccount.models import SocialAccount, SocialLogin
+
+        return SocialLogin(
+            user=user,
+            account=SocialAccount(
+                provider="orcid",
+                uid=uid or self.ORCID_ID,
+                extra_data={"orcid-identifier": {"path": uid or self.ORCID_ID}},
+            ),
+        )
+
+    def test_start_joins_the_profile_to_the_account(self, ada, ghost):
+        kept = claiming_examples.start(ada, ghost)
+
+        assert kept == ada
+        assert "A. Byron" in ada.alternative_names
+
+    def test_the_claim_routes(self, ada, ghost, orcid_app):
+        claimed = claiming_examples.claim_via_email(ghost)
+
+        assert claimed.is_claimed
+        assert claiming_examples.claiming_error(ghost) == (
+            "This profile has already been claimed."
+        )
+        orcid_ghost = PersonFactory(is_claimed=False)
+        login = self.social_login(orcid_ghost, uid="0000-0001-2345-6789")
+        assert claiming_examples.claim_via_orcid(orcid_ghost, login).is_claimed
+
+    def test_tokens_and_joining(self, ada, ghost):
+        token = claiming_examples.generate_claim_token(ghost)
+
+        assert claiming_examples.validate_claim_token(token) == ghost
+        assert claiming_examples.claim_via_token(token, ada) == ada
+        other = PersonFactory(is_claimed=False)
+        assert claiming_examples.join_profile(ada, other) == ada
+
+    def test_merging(self, ada, ghost):
+        superuser = PersonFactory(is_superuser=True, is_staff=True)
+        request = RequestFactory().get("/")
+        request.user = superuser
+
+        assert claiming_examples.may_merge_away(ghost, request)
+        assert claiming_examples.merge_persons(ada, ghost, superuser) == ada
+        accounts, roles, requests = claiming_examples.merge_refusals()
+        assert "only a superuser" in accounts
+        assert "portal role" in roles
+        assert "request waiting" in requests
+
+    def test_matching(self, ada, ghost):
+        assert claiming_examples.candidates_for(ada) == [ghost]
+        assert claiming_examples.name_match() == ("exact", "loose")
+        assert claiming_examples.fold() == "ada lovelace-byron"
+        assert claiming_examples.name_parts() == ("ada", "byron")
+        assert "Ada Byron" in claiming_examples.names_of(ada)
+        assert claiming_examples.main_organization(ghost) == ""
+        assert claiming_examples.organizations_of(ghost) == set()
+        twin = PersonFactory(name=ghost.name)
+        found = claiming_examples.find_duplicate_candidates(ghost)
+        assert [row["person"] for row in found] == [twin]
+
+    def test_candidate_fields(self, ada, ghost):
+        [candidate] = claiming_candidates(ada)
+
+        evidence, match, same, strong, rank, badges = claiming_examples.candidate(
+            candidate
+        )
+
+        assert (evidence, match, strong, rank) == ("name", "loose", False, 2)
+        assert same is False
+        assert badges
+
+    def test_joining_and_asking(self, ada, ghost, sample):
+        Crediting(sample).add(ghost)
+        [candidate] = claiming_candidates(ada)
+
+        assert claiming_examples.credits_of(ghost)["hidden"] == 0
+        assert str(sample) in claiming_examples.summary_of(ghost)
+        claim = claiming_examples.ask(ada, candidate)
+        assert claim.note == "I was credited as A. Byron"
+
+    def test_a_strong_match_joins(self, ada, ghost):
+        from fairdm.contrib.contributors.services.matching import Candidate
+
+        strong = Candidate(
+            profile=ghost, evidence=Candidate.EMAIL, match=None, same_organization=False
+        )
+
+        claim = claiming_examples.join(ada, strong)
+
+        assert claim.status == "approved"
+
+    def test_invitations(self, ghost, ada, request_with_session):
+        manager = community_manager()
+
+        invitation = claiming_examples.invite(ghost, manager, request_with_session)
+
+        assert claiming_examples.is_open(invitation)
+        assert claiming_examples.can_change_answer(invitation)
+        claiming_examples.send(invitation, request_with_session)
+        claiming_examples.answer(invitation)
+        invitation.refresh_from_db()
+        assert invitation.answer == "not-me"
+        assert claiming_examples.masked() == "a…@survey.example"
+        assert claiming_examples.invitation_refused(
+            ada, manager, request_with_session
+        ) == ("This profile already belongs to an account.")
+
+    def test_the_account_adapter(self, ghost, request_with_session):
+        from waffle.testutils import override_switch
+
+        with override_switch("allow_signup", active=True):
+            assert claiming_examples.is_open_for_signup(request_with_session)
+        taken = claiming_examples.new_user(request_with_session)
+        assert taken == ghost
+        assert claiming_examples.credited_profile() == ghost
+        assert claiming_examples.profile_to_take_over(request_with_session) == ghost
+        assert claiming_examples.signup_redirect_url(request_with_session).endswith(
+            "/welcome/name/"
+        )
+        assert claiming_examples.signed_up_signal() is not None
+
+    def test_the_pending_password_and_the_receivers(self, ghost, request_with_session):
+        from fairdm.contrib.contributors.adapters import PENDING_SIGN_UP
+
+        request_with_session.session[PENDING_SIGN_UP] = {
+            "pk": ghost.pk,
+            "email": ghost.email,
+            "password": "pbkdf2_sha256$kept",
+        }
+
+        claiming_examples.apply_pending_password(request_with_session, ghost)
+        ghost.refresh_from_db()
+        assert ghost.password == "pbkdf2_sha256$kept"
+        confirmed = EmailAddress.objects.create(
+            user=ghost, email=ghost.email, verified=True
+        )
+        claiming_examples.handle_email_confirmed(request_with_session, confirmed)
+        ghost.refresh_from_db()
+        assert ghost.is_claimed
+        claiming_examples.send_password_reset_mail(ghost)
+
+    def test_a_verified_sign_up_is_claimed(self, ghost, request_with_session):
+        EmailAddress.objects.create(user=ghost, email=ghost.email, verified=True)
+
+        claiming_examples.claim_verified_sign_up(request_with_session, ghost)
+
+        ghost.refresh_from_db()
+        assert ghost.is_claimed
+
+    def test_the_social_adapter(self, ghost, request_with_session):
+        from waffle.testutils import override_switch
+
+        ghost.identifiers.create(type_id=ORCID, value=self.ORCID_ID)
+        login = self.social_login(PersonFactory.build(name="Ada Byron"))
+
+        assert claiming_examples.get_db_user_by_orcid() == ghost
+        assert claiming_examples.is_provider(login)
+        assert claiming_examples.signup_initial_data(login)["name"] == "Ada Byron"
+        with override_switch("allow_signup", active=True):
+            assert claiming_examples.social_is_open_for_signup(
+                request_with_session, login
+            )
+        populated = claiming_examples.populate_user(request_with_session, login)
+        assert populated is not None
+
+    def test_an_orcid_sign_in_claims_the_holder(
+        self, ghost, request_with_session, orcid_app
+    ):
+        from allauth.core.exceptions import ImmediateHttpResponse
+
+        ghost.identifiers.create(type_id=ORCID, value=self.ORCID_ID)
+        request_with_session.user = AnonymousUser()
+        login = self.social_login(PersonFactory.build())
+        login.provider = orcid_app.get_provider(request_with_session)
+        login.state = {}
+
+        with pytest.raises(ImmediateHttpResponse):
+            claiming_examples.pre_social_login(request_with_session, login)
+
+        ghost.refresh_from_db()
+        assert ghost.is_claimed
+
+    def test_the_orcid_addresses_answer_404_without_an_application(self):
+        from allauth.socialaccount.models import SocialApp
+
+        def missing(request):
+            raise SocialApp.DoesNotExist
+
+        from fairdm.contrib.contributors.views.orcid import (
+            not_found_without_application,
+        )
+
+        with pytest.raises(Http404):
+            not_found_without_application(missing)(RequestFactory().get("/"))
+        assert callable(claiming_examples.wrapped_orcid_view())
+        assert callable(claiming_examples.orcid_addresses())
+
+    def test_what_waits_and_the_audit_log(self, ada, ghost):
+        claiming_examples.log_claiming_event(ghost, ada)
+
+        assert list(claiming_examples.waiting_claims()) == []
+        assert list(claiming_examples.waiting_invitations()) == []
+        assert list(claiming_examples.waiting_requests()) == []
+        assert claiming_examples.claim_methods() == ("orcid", "ORCID Social Login")
+        assert claiming_examples.for_person(ghost).count() == 1
+        assert claiming_examples.by_method().count() == 0
+        assert claiming_examples.recent().count() == 1
+        assert claiming_examples.failures().count() == 0
