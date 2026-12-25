@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Browse your records" />
+<meta property="og:title" content="1. Create your portal" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="portal-developers/tutorial/5-browse-your-records.html" />
+<meta property="og:url" content="portal-developers/tutorial/1-create-your-portal.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Registering a type gave it a listing, a page for each record and an address in the API. Your records appear in all three, and you wrote no page of your own. The sample listing: Open http://localhos..." />
-<meta name="description" content="Registering a type gave it a listing, a page for each record and an address in the API. Your records appear in all three, and you wrote no page of your own. The sample listing: Open http://localhos..." />
+<meta property="og:description" content="A FairDM portal starts from a template that writes the whole project, and Docker runs it with everything it needs. This part generates the sediment cores portal from the portal template that FairDM..." />
+<meta name="description" content="A FairDM portal starts from a template that writes the whole project, and Docker runs it with everything it needs. This part generates the sediment cores portal from the portal template that FairDM..." />
 
-    <title>Browse your records &#8212; fairdm 0.11.0 documentation</title>
+    <title>1. Create your portal &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Sample types" href="../guides/sample-types.html" />
-    <link rel="prev" title="Add your records" href="4-add-your-records.html" /> 
+    <link rel="next" title="2. Describe a sample type" href="2-describe-a-sample-type.html" />
+    <link rel="prev" title="Build your first portal" href="index.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../_static/scripts/navigation.js"></script>
   <script defer src="../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="portal-developers/tutorial/5-browse-your-records">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="portal-developers/tutorial/1-create-your-portal">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Browse your records</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -236,66 +234,105 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../index.html">Portal developers</a></li>
     <li><a href="index.html">Build your first portal</a></li>
-    <li aria-current="page"><span class="truncate">Browse your records</span></li>
+    <li aria-current="page"><span class="truncate">1. Create your portal</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/portal-developers/tutorial/5-browse-your-records.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/portal-developers/tutorial/1-create-your-portal.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-sample-listing">The sample listing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-measurement-listing">The measurement listing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-api">The API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-you-have-built">What you have built</a></li>
+<li><a class="daisy-toc-link reference internal" href="#generate-the-portal">Generate the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#start-the-portal">Start the portal</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="browse-your-records">
-<h1>Browse your records<a class="headerlink" aria-label="Link to this heading: Browse your records" href="#browse-your-records" title="Link to this heading">¶</a></h1>
-<p>Registering a type gave it a listing, a page for each record and an address in the API. Your records appear in all three, and you wrote no page of your own.</p>
-<section id="the-sample-listing">
-<h2>The sample listing<a class="headerlink" aria-label="Link to this heading: The sample listing" href="#the-sample-listing" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Open <a class="reference external" href="http://localhost:8000/collections/samples/rocksample/">http://localhost:8000/collections/samples/rocksample/</a>. The page is headed <strong>Rock Samples</strong> and has a table with one row, <strong>Granite G-1</strong>. Its <strong>Rock type</strong>, <strong>Collection date</strong> and <strong>Weight grams</strong> columns show <code class="docutils literal notranslate"><span class="pre">Igneous</span></code>, <code class="docutils literal notranslate"><span class="pre">2026-10-01</span></code> and <code class="docutils literal notranslate"><span class="pre">512.5</span></code>.</p></li>
-<li><p>Select <strong>Granite G-1</strong>.</p></li>
+          <section id="create-your-portal">
+<span id="1-create-your-portal"></span><h1>1. Create your portal<a class="headerlink" aria-label="Link to this heading: 1. Create your portal" href="#create-your-portal" title="Link to this heading">¶</a></h1>
+<p>A FairDM portal starts from a template that writes the whole project, and Docker runs it with everything it needs.</p>
+<p>This part generates the sediment cores portal from the portal template that FairDM ships, with <a class="reference external" href="https://copier.readthedocs.io/">Copier</a>, starts it with Docker Compose and prepares its database. It ends with the home page open in your browser, listing the two starter types that the template ships.</p>
+<section id="generate-the-portal">
+<h2>Generate the portal<a class="headerlink" aria-label="Link to this heading: Generate the portal" href="#generate-the-portal" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Run Copier from the folder where you keep your projects. It asks four questions.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>copier<span class="w"> </span>copy<span class="w"> </span>--trust<span class="w"> </span>gh:FAIR-DM/fairdm<span class="w"> </span>sediment-portal
+</pre></div>
+</div>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Your answer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The portal’s name, as its pages show it</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Sediment</span> <span class="pre">Cores</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>The Python package for its types</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sediments</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>The domain it is served at</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cores.example.org</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>The GitHub user or organisation it belongs to</p></td>
+<td><p>your own, which is the one name to change</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Copier takes the template from FairDM’s newest release, and the portal pins FairDM at that release. <code class="docutils literal notranslate"><span class="pre">--trust</span></code> lets the template run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">lock</span></code>, which writes <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>, a record of the version of each package.</p>
+</li>
+<li><p>Commit the portal, so that Git holds the files you change in the next parts.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>sediment-portal
+git<span class="w"> </span>init
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Generate the portal from the FairDM portal template"</span>
+</pre></div>
+</div>
+<p>The folder holds <code class="docutils literal notranslate"><span class="pre">config/</span></code> with the portal’s settings, <code class="docutils literal notranslate"><span class="pre">sediments/</span></code> with its own types, and the Compose files that run it. The <a class="reference internal" href="../guides/developing-and-testing.html#what-the-template-holds"><span class="std std-ref">developing and testing guide</span></a> describes each file.</p>
+</li>
 </ol>
-<p>The sample’s own page opens. Under <strong>Measurements</strong> it shows the value <code class="docutils literal notranslate"><span class="pre">2.65</span></code> and the type <strong>Density Measurement</strong>.</p>
 </section>
-<section id="the-measurement-listing">
-<h2>The measurement listing<a class="headerlink" aria-label="Link to this heading: The measurement listing" href="#the-measurement-listing" title="Link to this heading">¶</a></h2>
-<p>Open <a class="reference external" href="http://localhost:8000/collections/measurements/densitymeasurement/">http://localhost:8000/collections/measurements/densitymeasurement/</a>.</p>
-<p>The page is headed <strong>Density Measurements</strong> and has a table with one row, <strong>Bulk density</strong>. It names the sample <strong>Granite G-1</strong>, and its <strong>Value</strong>, <strong>Uncertainty</strong> and <strong>Method</strong> columns show <code class="docutils literal notranslate"><span class="pre">2.65</span></code>, <code class="docutils literal notranslate"><span class="pre">0.05</span></code> and <code class="docutils literal notranslate"><span class="pre">Archimedes</span></code>.</p>
-</section>
-<section id="the-api">
-<h2>The API<a class="headerlink" aria-label="Link to this heading: The API" href="#the-api" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Open <a class="reference external" href="http://localhost:8000/api/v1/samples/rock-samples/">http://localhost:8000/api/v1/samples/rock-samples/</a>. The page is headed <strong>Rock Sample List</strong> and shows the API’s answer, with <code class="docutils literal notranslate"><span class="pre">&quot;count&quot;:</span> <span class="pre">1</span></code> near the top.</p></li>
-<li><p>Find <code class="docutils literal notranslate"><span class="pre">&quot;rock_type&quot;:</span> <span class="pre">&quot;Igneous&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;collection_date&quot;:</span> <span class="pre">&quot;2026-10-01&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;weight_grams&quot;:</span> <span class="pre">512.5</span></code> in the one result. They sit among the fields every sample has.</p></li>
-<li><p>Open <a class="reference external" href="http://localhost:8000/api/v1/measurements/density-measurements/">http://localhost:8000/api/v1/measurements/density-measurements/</a>.</p></li>
+<section id="start-the-portal">
+<h2>Start the portal<a class="headerlink" aria-label="Link to this heading: Start the portal" href="#start-the-portal" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Start the development stack. The first start downloads the images and installs the locked dependencies, which takes a few minutes.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach
+</pre></div>
+</div>
+<p>The output ends with a line for each container, such as <code class="docutils literal notranslate"><span class="pre">Container</span> <span class="pre">sediment-portal-beat-1</span> <span class="pre">Started</span></code>, and the portal’s own line says <code class="docutils literal notranslate"><span class="pre">Healthy</span></code> once it is ready.</p>
+</li>
+<li><p>Load the controlled vocabularies that FairDM’s fields draw their terms from, and add the licences a dataset can carry.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_licenses
+</pre></div>
+</div>
+<p>The first command prints, for each vocabulary, its address and the number of records it created. The second ends with <code class="docutils literal notranslate"><span class="pre">Created</span> <span class="pre">licence</span> <span class="pre">'CC0</span> <span class="pre">1.0'.</span></code> Both print warnings about vocabulary collections before their own output, and the warnings do not stop the portal.</p>
+</li>
+<li><p>Create one account for each role a portal has.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>create_dev_accounts
+</pre></div>
+</div>
+<p>The command prints <code class="docutils literal notranslate"><span class="pre">Created</span></code> and an address for each of five accounts. <a class="reference internal" href="4-add-your-records.html"><span class="std std-doc">Part 4</span></a> signs in as one of them.</p>
+</li>
+<li><p>Open <a class="reference external" href="http://localhost:8000">http://localhost:8000</a>, and reload the page after a minute if it does not open at first.</p></li>
 </ol>
-<p>The answer holds the measurement, with <code class="docutils literal notranslate"><span class="pre">&quot;value&quot;:</span> <span class="pre">2.65</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;uncertainty&quot;:</span> <span class="pre">0.05</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;method&quot;:</span> <span class="pre">&quot;Archimedes&quot;</span></code>. The API serves projects, datasets and people too, at <a class="reference internal" href="../../framework/reference/rest-api.html"><span class="std std-doc">the addresses in its reference</span></a>, and <a class="reference external" href="http://localhost:8000/api/v1/docs/">http://localhost:8000/api/v1/docs/</a> describes each of them, your two types included.</p>
-</section>
-<section id="what-you-have-built">
-<h2>What you have built<a class="headerlink" aria-label="Link to this heading: What you have built" href="#what-you-have-built" title="Link to this heading">¶</a></h2>
-<p>You have a portal with a rock sample type and a density measurement type, holding one record of each. The two classes in <code class="docutils literal notranslate"><span class="pre">rocks/config.py</span></code> gave each type <a class="reference internal" href="../guides/registering-a-type.html#what-it-produces"><span class="std std-ref">a listing, a form, a filter set, an administration page and an API address</span></a>.</p>
-<p>To describe your own community’s samples, <a class="reference internal" href="../guides/sample-types.html"><span class="std std-doc">add a sample type</span></a> and <a class="reference internal" href="../guides/measurement-types.html"><span class="std std-doc">add a measurement type</span></a> with the fields your research needs. You can then <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-form"><span class="std std-ref">customise a sample form</span></a>, <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-filter-set"><span class="std std-ref">add a filter to a sample type</span></a> and <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">search a registered type by more than its name</span></a>.</p>
-<p>The portal you built runs on the development image without a background worker. To work on it day to day, <a class="reference internal" href="../guides/developing-and-testing.html#running-the-portal"><span class="std std-ref">develop a portal on the development image</span></a>, and before you share it, <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">test it with FairDM factories</span></a>. When it is ready, <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">deploy it in a container</span></a>.</p>
+<p>The home page is headed <strong>Welcome to Sediment Cores</strong>. Under <strong>Samples and measurements</strong> it lists <strong>Rock Samples</strong> under <strong>Samples</strong> and <strong>Density Measurements</strong> under <strong>Measurements</strong>, the template’s starter types. <a class="reference internal" href="2-describe-a-sample-type.html"><span class="std std-doc">Part 2</span></a> replaces them with the sediment types.</p>
 </section>
 </section>
 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="4-add-your-records.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="index.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Add your records</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Build your first portal</span></span>
               </a>
-              <a href="../guides/sample-types.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Sample types</span></span>
+              <a href="2-describe-a-sample-type.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">2. Describe a sample type</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -307,10 +344,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-sample-listing">The sample listing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-measurement-listing">The measurement listing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-api">The API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-you-have-built">What you have built</a></li>
+<li><a class="daisy-toc-link reference internal" href="#generate-the-portal">Generate the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#start-the-portal">Start the portal</a></li>
 </ul>
 
 </nav></div>

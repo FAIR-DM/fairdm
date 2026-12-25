@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Add a measurement type" />
+<meta property="og:title" content="3. Add a measurement type" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/tutorial/3-add-a-measurement-type.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A measurement type records the result of one kind of analysis made on a sample. You add it the same way as the sample type, in the same two files. Describe the measurement: Open rocks/models.py and..." />
-<meta name="description" content="A measurement type records the result of one kind of analysis made on a sample. You add it the same way as the sample type, in the same two files. Describe the measurement: Open rocks/models.py and..." />
+<meta property="og:description" content="A measurement type records the result of one kind of analysis made on a sample. This part adds GrainSizeMeasurement, the median size of the grains in a sediment sample, in the same two files as the..." />
+<meta name="description" content="A measurement type records the result of one kind of analysis made on a sample. This part adds GrainSizeMeasurement, the median size of the grains in a sediment sample, in the same two files as the..." />
 
-    <title>Add a measurement type &#8212; fairdm 0.11.0 documentation</title>
+    <title>3. Add a measurement type &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Add your records" href="4-add-your-records.html" />
-    <link rel="prev" title="Describe a sample type" href="2-describe-a-sample-type.html" /> 
+    <link rel="next" title="4. Add your records" href="4-add-your-records.html" />
+    <link rel="prev" title="2. Describe a sample type" href="2-describe-a-sample-type.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -236,7 +234,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../index.html">Portal developers</a></li>
     <li><a href="index.html">Build your first portal</a></li>
-    <li aria-current="page"><span class="truncate">Add a measurement type</span></li>
+    <li aria-current="page"><span class="truncate">3. Add a measurement type</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -248,91 +246,153 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#describe-the-measurement">Describe the measurement</a></li>
 <li><a class="daisy-toc-link reference internal" href="#register-the-measurement-type">Register the measurement type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-the-table">Create the table</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="add-a-measurement-type">
-<h1>Add a measurement type<a class="headerlink" aria-label="Link to this heading: Add a measurement type" href="#add-a-measurement-type" title="Link to this heading">¶</a></h1>
-<p>A measurement type records the result of one kind of analysis made on a sample. You add it the same way as the sample type, in the same two files.</p>
+<span id="3-add-a-measurement-type"></span><h1>3. Add a measurement type<a class="headerlink" aria-label="Link to this heading: 3. Add a measurement type" href="#add-a-measurement-type" title="Link to this heading">¶</a></h1>
+<p>A measurement type records the result of one kind of analysis made on a sample.</p>
+<p>This part adds <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurement</span></code>, the median size of the grains in a sediment sample, in the same two files as the sample type. It builds on the type you registered in <a class="reference internal" href="2-describe-a-sample-type.html"><span class="std std-doc">part 2</span></a>, and it ends with the new type beside it on the home page.</p>
 <section id="describe-the-measurement">
 <h2>Describe the measurement<a class="headerlink" aria-label="Link to this heading: Describe the measurement" href="#describe-the-measurement" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">rocks/models.py</span></code> and replace everything in it with these lines. The rock sample is unchanged, and the density measurement follows it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+<p>Open <code class="docutils literal notranslate"><span class="pre">sediments/models.py</span></code> and replace everything in it with these lines. The sediment sample is unchanged, and the grain size measurement follows it.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">sediments/models.py</span><a class="headerlink" aria-label="Link to this code: sediments/models.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controlled_vocabularies.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConceptField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.validators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinValueValidator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
 
+<span class="n">SEDIMENT_TEXTURE</span> <span class="o">=</span> <span class="s2">"https://vocab.example.org/sediment-texture"</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">RockSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
-    <span class="n">rock_type</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-    <span class="n">collection_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>
-    <span class="n">weight_grams</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">(</span><span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A sediment sample cut from a core."""</span>
+
+    <span class="n">core_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The number printed on the core tube."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QuantityField</span><span class="p">(</span>
+        <span class="s2">"meter"</span><span class="p">,</span>
+        <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"Depth in the core at which the sample was cut."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">collected_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PartialDateField</span><span class="p">(</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"A year, a year and month, or a full date."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">texture</span> <span class="o">=</span> <span class="n">ConceptField</span><span class="p">(</span>
+        <span class="n">vocabulary</span><span class="o">=</span><span class="n">SEDIMENT_TEXTURE</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">related_name</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The dominant texture class."</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"Rock Sample"</span>
-        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"Rock Samples"</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"sediment sample"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"sediment samples"</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">DensityMeasurement</span><span class="p">(</span><span class="n">Measurement</span><span class="p">):</span>
-    <span class="n">value</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">(</span><span class="n">help_text</span><span class="o">=</span><span class="s2">"Density in grams per cubic centimetre."</span><span class="p">)</span>
-    <span class="n">uncertainty</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">(</span><span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">method</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurement</span><span class="p">(</span><span class="n">Measurement</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The median grain size of a sediment sample."""</span>
+
+    <span class="n">method</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"How the grain size was measured, such as laser diffraction."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DecimalQuantityField</span><span class="p">(</span>
+        <span class="s2">"micrometer"</span><span class="p">,</span>
+        <span class="n">max_digits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">decimal_places</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The median grain size."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">uncertainty</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DecimalQuantityField</span><span class="p">(</span>
+        <span class="s2">"micrometer"</span><span class="p">,</span>
+        <span class="n">max_digits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">decimal_places</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The uncertainty of the median grain size."</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"Density Measurement"</span>
-        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"Density Measurements"</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"grain size measurement"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"grain size measurements"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">DensityMeasurement</span></code> builds on FairDM’s <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>, so every density measurement already has a name, a sample, a dataset and the other fields of the <a class="reference internal" href="../reference/measurement.html"><span class="std std-doc">measurement model</span></a>. FairDM shows a measurement’s result from <a class="reference internal" href="../guides/measurement-types.html#how-a-result-is-shown"><span class="std std-ref">the fields named <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code></span></a>.</p>
-</li>
-<li><p>Describe the new table in a migration.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>rocks
-</pre></div>
 </div>
-<p>The command ends with <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Create</span> <span class="pre">model</span> <span class="pre">DensityMeasurement</span></code>.</p>
-</li>
-<li><p>Create the table.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-</pre></div>
-</div>
-<p>The command ends with <code class="docutils literal notranslate"><span class="pre">Applying</span> <span class="pre">rocks.0002_densitymeasurement...</span> <span class="pre">OK</span></code>.</p>
-</li>
-</ol>
+<p><code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurement</span></code> builds on FairDM’s <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>, so every grain size measurement already has a name, a sample, a dataset and the other fields of the <a class="reference internal" href="../reference/measurement.html"><span class="std std-doc">measurement model</span></a>. FairDM shows a measurement’s result from <a class="reference internal" href="../guides/measurement-types.html#how-a-result-is-shown"><span class="std std-ref">the fields named <code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code></span></a>. Both are quantities in micrometres, so the portal shows <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">μm</span></code> and never a bare number.</p>
 </section>
 <section id="register-the-measurement-type">
 <h2>Register the measurement type<a class="headerlink" aria-label="Link to this heading: Register the measurement type" href="#register-the-measurement-type" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">rocks/config.py</span></code> and replace everything in it with these lines. The rock sample’s registration is unchanged, and the density measurement’s follows it.</p>
+<p>Open <code class="docutils literal notranslate"><span class="pre">sediments/config.py</span></code> and replace everything in it with these lines. The sediment sample’s registration is unchanged, and the grain size measurement’s follows it.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DensityMeasurement</span><span class="p">,</span> <span class="n">RockSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
 
 
 <span class="nd">@register</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">RockSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">RockSample</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
         <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
-        <span class="s2">"rock_type"</span><span class="p">,</span>
-        <span class="s2">"collection_date"</span><span class="p">,</span>
-        <span class="s2">"weight_grams"</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
 
 
 <span class="nd">@register</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">DensityMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">DensityMeasurement</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
         <span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">,</span>
         <span class="s2">"value"</span><span class="p">,</span>
         <span class="s2">"uncertainty"</span><span class="p">,</span>
-        <span class="s2">"method"</span><span class="p">,</span>
     <span class="p">]</span>
 </pre></div>
 </div>
+</div>
+</section>
+<section id="create-the-table">
+<h2>Create the table<a class="headerlink" aria-label="Link to this heading: Create the table" href="#create-the-table" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Describe the new table in a migration.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
+</pre></div>
+</div>
+<p>The command ends with <code class="docutils literal notranslate"><span class="pre">sediments/migrations/0003_grainsizemeasurement.py</span></code> and <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Create</span> <span class="pre">model</span> <span class="pre">GrainSizeMeasurement</span></code>.</p>
+</li>
+<li><p>Apply the migration.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</pre></div>
+</div>
+<p>The command ends with <code class="docutils literal notranslate"><span class="pre">Applying</span> <span class="pre">sediments.0003_grainsizemeasurement...</span> <span class="pre">OK</span></code>.</p>
 </li>
 <li><p>Restart the portal.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w"> </span>django
@@ -341,7 +401,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><p>Open <a class="reference external" href="http://localhost:8000">http://localhost:8000</a>, and reload it after a minute if it does not open at first.</p></li>
 </ol>
-<p>Under <strong>Samples and measurements</strong>, the home page lists <strong>Rock Samples</strong> under <strong>Samples</strong> and <strong>Density Measurements</strong> under <strong>Measurements</strong>.</p>
+<p>Under <strong>Samples and measurements</strong>, the home page lists <strong>Sediment samples</strong> under <strong>Samples</strong> and <strong>Grain size measurements</strong> under <strong>Measurements</strong>.</p>
 </section>
 </section>
 
@@ -350,10 +410,10 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
               <a href="2-describe-a-sample-type.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Describe a sample type</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">2. Describe a sample type</span></span>
               </a>
               <a href="4-add-your-records.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Add your records</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">4. Add your records</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -367,6 +427,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#describe-the-measurement">Describe the measurement</a></li>
 <li><a class="daisy-toc-link reference internal" href="#register-the-measurement-type">Register the measurement type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-the-table">Create the table</a></li>
 </ul>
 
 </nav></div>

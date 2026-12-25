@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -246,6 +244,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-production-stack">The production stack</a></li>
+<li><a class="daisy-toc-link reference internal" href="#putting-it-on-github">Putting it on GitHub</a></li>
 <li><a class="daisy-toc-link reference internal" href="#putting-it-on-a-server">Putting it on a server</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#when-each-step-runs">When each step runs</a></li>
 </ul>
@@ -266,7 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="deployment">
 <h1>Deployment<a class="headerlink" aria-label="Link to this heading: Deployment" href="#deployment" title="Link to this heading">¶</a></h1>
 <p>A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal’s configuration arrives from an environment file on that server.</p>
-<p>This guide builds on <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a>, which explains the production checks a live portal must pass. A real portal starts from the <a class="reference internal" href="../how-to/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a>, which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package <code class="docutils literal notranslate"><span class="pre">sediments</span></code> and the domain <code class="docutils literal notranslate"><span class="pre">cores.example.org</span></code>. This guide puts it on a server, explains the images it runs on, and deploys new versions.</p>
+<p>This guide builds on <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a>, which explains the production checks a live portal must pass. A real portal starts from the <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">portal template</span></a>, which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package <code class="docutils literal notranslate"><span class="pre">sediments</span></code> and the domain <code class="docutils literal notranslate"><span class="pre">cores.example.org</span></code>. This guide puts it on a server, explains the images it runs on, and deploys new versions.</p>
 <section id="the-production-stack">
 <h2>The production stack<a class="headerlink" aria-label="Link to this heading: The production stack" href="#the-production-stack" title="Link to this heading">¶</a></h2>
 <p>The stack is <code class="docutils literal notranslate"><span class="pre">compose.production.yaml</span></code>, at the root of every portal the template generates. Its first two services are the proxy and the portal:</p>
@@ -337,6 +336,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>Traefik finds the <code class="docutils literal notranslate"><span class="pre">django</span></code> service through its labels, gets its certificate from Let’s Encrypt and sends plain HTTP to HTTPS. It routes to <code class="docutils literal notranslate"><span class="pre">django</span></code> only once its health check passes, which the first start allows five minutes for while the database is migrated. <code class="docutils literal notranslate"><span class="pre">worker</span></code> and <code class="docutils literal notranslate"><span class="pre">beat</span></code> run the same image, and <code class="docutils literal notranslate"><span class="pre">postgres</span></code> and <code class="docutils literal notranslate"><span class="pre">redis</span></code> keep their data on volumes. The server pulls the image and never builds it.</p>
 <p>The portal’s own repository builds the image. Every push to <code class="docutils literal notranslate"><span class="pre">main</span></code> publishes <code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;owner&gt;/sediments:main</span></code>, and a tag <code class="docutils literal notranslate"><span class="pre">v&lt;version&gt;</span></code> publishes <code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;owner&gt;/sediments:&lt;version&gt;</span></code>.</p>
+</section>
+<section id="putting-it-on-github">
+<h2>Putting it on GitHub<a class="headerlink" aria-label="Link to this heading: Putting it on GitHub" href="#putting-it-on-github" title="Link to this heading">¶</a></h2>
+<p>Create an empty repository under the owner you named when you generated the portal, and push the portal to it. Its workflows start on the first push: lint and format checks, a security scan and a package build, the tests on the development image beside PostGIS, and a build of the production image. A push to <code class="docutils literal notranslate"><span class="pre">main</span></code> publishes the image to <code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;owner&gt;/sediments</span></code>, which the production server pulls.</p>
 </section>
 <section id="putting-it-on-a-server">
 <h2>Putting it on a server<a class="headerlink" aria-label="Link to this heading: Putting it on a server" href="#putting-it-on-a-server" title="Link to this heading">¶</a></h2>
@@ -624,6 +627,7 @@ backups/
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-production-stack">The production stack</a></li>
+<li><a class="daisy-toc-link reference internal" href="#putting-it-on-github">Putting it on GitHub</a></li>
 <li><a class="daisy-toc-link reference internal" href="#putting-it-on-a-server">Putting it on a server</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#when-each-step-runs">When each step runs</a></li>
 </ul>

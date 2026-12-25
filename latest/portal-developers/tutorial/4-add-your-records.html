@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Add your records" />
+<meta property="og:title" content="4. Add your records" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/tutorial/4-add-your-records.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Every sample belongs to a dataset, and every dataset to a project. You add one of each in the portal’s administration interface, then a rock sample and its density measurement. Create your account:..." />
-<meta name="description" content="Every sample belongs to a dataset, and every dataset to a project. You add one of each in the portal’s administration interface, then a rock sample and its density measurement. Create your account:..." />
+<meta property="og:description" content="Every sample belongs to a dataset, every dataset to a project, and a portal shows each record in a listing, on a page of its own and in its API. This part adds a project, a dataset, a sediment samp..." />
+<meta name="description" content="Every sample belongs to a dataset, every dataset to a project, and a portal shows each record in a listing, on a page of its own and in its API. This part adds a project, a dataset, a sediment samp..." />
 
-    <title>Add your records &#8212; fairdm 0.11.0 documentation</title>
+    <title>4. Add your records &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Browse your records" href="5-browse-your-records.html" />
-    <link rel="prev" title="Add a measurement type" href="3-add-a-measurement-type.html" /> 
+    <link rel="next" title="Sample types" href="../guides/sample-types.html" />
+    <link rel="prev" title="3. Add a measurement type" href="3-add-a-measurement-type.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -236,7 +234,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../index.html">Portal developers</a></li>
     <li><a href="index.html">Build your first portal</a></li>
-    <li aria-current="page"><span class="truncate">Add your records</span></li>
+    <li aria-current="page"><span class="truncate">4. Add your records</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -246,66 +244,104 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#create-your-account">Create your account</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sign-in">Sign in</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-a-project-and-dataset">Add a project and dataset</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-the-sample">Add the sample</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-the-measurement">Add the measurement</a></li>
+<li><a class="daisy-toc-link reference internal" href="#see-the-listings">See the listings</a></li>
+<li><a class="daisy-toc-link reference internal" href="#open-the-samples-page">Open the sample’s page</a></li>
+<li><a class="daisy-toc-link reference internal" href="#read-the-api">Read the API</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-you-have-built">What you have built</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="add-your-records">
-<h1>Add your records<a class="headerlink" aria-label="Link to this heading: Add your records" href="#add-your-records" title="Link to this heading">¶</a></h1>
-<p>Every sample belongs to a dataset, and every dataset to a project. You add one of each in the portal’s administration interface, then a rock sample and its density measurement.</p>
-<section id="create-your-account">
-<h2>Create your account<a class="headerlink" aria-label="Link to this heading: Create your account" href="#create-your-account" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Create an account that can change everything in the portal.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
-</pre></div>
-</div>
-</li>
-<li><p>Enter your email address when asked, then a password, then the same password again.</p></li>
-</ol>
-<p>The command ends with <code class="docutils literal notranslate"><span class="pre">Superuser</span> <span class="pre">created</span> <span class="pre">successfully.</span></code></p>
-</section>
+<span id="4-add-your-records"></span><h1>4. Add your records<a class="headerlink" aria-label="Link to this heading: 4. Add your records" href="#add-your-records" title="Link to this heading">¶</a></h1>
+<p>Every sample belongs to a dataset, every dataset to a project, and a portal shows each record in a listing, on a page of its own and in its API.</p>
+<p>This part adds a project, a dataset, a sediment sample and a grain size measurement in the portal’s administration interface. It builds on the two types you registered in <a class="reference internal" href="3-add-a-measurement-type.html"><span class="std std-doc">part 3</span></a>, and it ends with the records in all three places, with no page written by you.</p>
 <section id="sign-in">
 <h2>Sign in<a class="headerlink" aria-label="Link to this heading: Sign in" href="#sign-in" title="Link to this heading">¶</a></h2>
-<p>Open <a class="reference external" href="http://localhost:8000/admin/">http://localhost:8000/admin/</a> and sign in with your email address and password.</p>
-<p>The page is headed <strong>Portal Administration</strong>. It has a group headed <strong>ROCKS</strong> that lists <strong>Density Measurements</strong> and <strong>Rock Samples</strong>, the two types you registered.</p>
+<ol class="arabic simple">
+<li><p>Open <a class="reference external" href="http://localhost:8000/account-center/login/">http://localhost:8000/account-center/login/</a>.</p></li>
+<li><p>Enter <code class="docutils literal notranslate"><span class="pre">data.curator&#64;example.com</span></code> and the password <code class="docutils literal notranslate"><span class="pre">password</span></code>, and select <strong>Sign In</strong>.</p></li>
+<li><p>Open <a class="reference external" href="http://localhost:8000/admin/">http://localhost:8000/admin/</a>.</p></li>
+</ol>
+<p>The page is headed <strong>Portal Administration</strong>. It has a group headed <strong>SEDIMENT CORES</strong> that lists <strong>Grain size measurements</strong> and <strong>Sediment samples</strong>, the two types you registered.</p>
 </section>
 <section id="add-a-project-and-dataset">
 <h2>Add a project and dataset<a class="headerlink" aria-label="Link to this heading: Add a project and dataset" href="#add-a-project-and-dataset" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>In the <strong>PROJECT</strong> group, select <strong>Add</strong> beside <strong>Projects</strong>.</p></li>
-<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Rock</span> <span class="pre">study</span></code>.</p></li>
-<li><p>Select the <strong>Access &amp; Visibility</strong> heading to open it, and set <strong>Visibility</strong> to <strong>Public</strong>. Select <strong>Save</strong>. The list of projects opens and shows <strong>Rock study</strong>, with <strong>Public</strong> in the <strong>Visibility</strong> column.</p></li>
+<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Lake</span> <span class="pre">Sediment</span> <span class="pre">Study</span></code>.</p></li>
+<li><p>Select the <strong>Access &amp; Visibility</strong> heading to open it, and set <strong>Visibility</strong> to <strong>Public</strong>. Select <strong>Save</strong>. The list of projects opens and shows <strong>Lake Sediment Study</strong>, with <strong>Public</strong> in the <strong>Visibility</strong> column.</p></li>
 <li><p>In the <strong>DATASET</strong> group, select <strong>Add</strong> beside <strong>Datasets</strong>.</p></li>
-<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Granite</span> <span class="pre">survey</span></code>. In <strong>Project</strong>, choose <strong>Rock study</strong>.</p></li>
+<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Core</span> <span class="pre">C-14</span> <span class="pre">survey</span></code>. In <strong>Project</strong>, choose <strong>Lake Sediment Study</strong>.</p></li>
 <li><p>Set <strong>Visibility</strong> to <strong>Public</strong> and tick <strong>Published</strong>. Select <strong>Save</strong>.</p></li>
 </ol>
-<p>The list of datasets opens and shows <strong>Granite survey</strong>. Anyone may see a sample or measurement only when its dataset is public and published and its project is public, and <a class="reference internal" href="../../users/explanation/record-access.html"><span class="std std-doc">how a portal decides who sees a record</span></a> explains why.</p>
+<p>The list of datasets opens and shows <strong>Core C-14 survey</strong>. Anyone may see a sample or measurement only when its dataset is public and published and its project is public, which is <a class="reference internal" href="../../users/explanation/record-access.html"><span class="std std-doc">how a portal decides who sees a record</span></a>.</p>
 </section>
 <section id="add-the-sample">
 <h2>Add the sample<a class="headerlink" aria-label="Link to this heading: Add the sample" href="#add-the-sample" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>In the <strong>ROCKS</strong> group, select <strong>Add</strong> beside <strong>Rock Samples</strong>.</p></li>
-<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Granite</span> <span class="pre">G-1</span></code>. In <strong>Dataset</strong>, choose <strong>Granite survey</strong>.</p></li>
-<li><p>In <strong>Rock type</strong>, type <code class="docutils literal notranslate"><span class="pre">Igneous</span></code>. In <strong>Collection date</strong>, type <code class="docutils literal notranslate"><span class="pre">2026-10-01</span></code>. In <strong>Weight grams</strong>, type <code class="docutils literal notranslate"><span class="pre">512.5</span></code>.</p></li>
+<li><p>In the <strong>SEDIMENT CORES</strong> group, select <strong>Add</strong> beside <strong>Sediment samples</strong>.</p></li>
+<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">C-14</span> <span class="pre">at</span> <span class="pre">120</span> <span class="pre">cm</span></code>. In <strong>Dataset</strong>, choose <strong>Core C-14 survey</strong>.</p></li>
+<li><p>In <strong>Core number</strong>, type <code class="docutils literal notranslate"><span class="pre">C-14</span></code>. In <strong>Depth</strong>, type <code class="docutils literal notranslate"><span class="pre">1.2</span></code>, and leave the unit as <strong>meter</strong>. In <strong>Collected on</strong>, type <code class="docutils literal notranslate"><span class="pre">2026-08-14</span></code>. In <strong>Texture</strong>, choose <strong>Silt</strong>.</p></li>
 <li><p>Select <strong>Save</strong>.</p></li>
 </ol>
-<p>The list of samples opens. It shows <strong>Granite G-1</strong>, with <strong>Rock Sample</strong> in the <strong>Sample type</strong> column.</p>
+<p>The list of samples opens. It shows <strong>C-14 at 120 cm</strong>.</p>
 </section>
 <section id="add-the-measurement">
 <h2>Add the measurement<a class="headerlink" aria-label="Link to this heading: Add the measurement" href="#add-the-measurement" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>In the <strong>ROCKS</strong> group, select <strong>Add</strong> beside <strong>Density Measurements</strong>.</p></li>
-<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Bulk</span> <span class="pre">density</span></code>. In <strong>Sample</strong>, choose <strong>Granite G-1</strong>. In <strong>Dataset</strong>, choose <strong>Granite survey</strong>.</p></li>
-<li><p>In <strong>Value</strong>, type <code class="docutils literal notranslate"><span class="pre">2.65</span></code>. In the <strong>Uncertainty</strong> just below <strong>Value</strong>, type <code class="docutils literal notranslate"><span class="pre">0.05</span></code>. In <strong>Method</strong>, type <code class="docutils literal notranslate"><span class="pre">Archimedes</span></code>.</p></li>
+<li><p>In the <strong>SEDIMENT CORES</strong> group, select <strong>Add</strong> beside <strong>Grain size measurements</strong>.</p></li>
+<li><p>In <strong>Name</strong>, type <code class="docutils literal notranslate"><span class="pre">Median</span> <span class="pre">grain</span> <span class="pre">size</span></code>. In <strong>Sample</strong>, choose <strong>C-14 at 120 cm</strong>. In <strong>Dataset</strong>, choose <strong>Core C-14 survey</strong>.</p></li>
+<li><p>In <strong>Method</strong>, type <code class="docutils literal notranslate"><span class="pre">laser</span> <span class="pre">diffraction</span></code>. In <strong>Value</strong>, type <code class="docutils literal notranslate"><span class="pre">48.25</span></code>, and leave the unit as <strong>micrometer</strong>.</p></li>
 <li><p>Select <strong>Save</strong>.</p></li>
 </ol>
-<p>The list of measurements opens. It shows <strong>Bulk density</strong> on the sample <strong>Granite G-1</strong>, with <strong>Density Measurement</strong> in the <strong>Measurement type</strong> column.</p>
+<p>The list of measurements opens. It shows <strong>Median grain size</strong>.</p>
+</section>
+<section id="see-the-listings">
+<h2>See the listings<a class="headerlink" aria-label="Link to this heading: See the listings" href="#see-the-listings" title="Link to this heading">¶</a></h2>
+<p>Open <a class="reference external" href="http://localhost:8000/collections/samples/sedimentsample/">http://localhost:8000/collections/samples/sedimentsample/</a>. The page has a table with one row, <strong>C-14 at 120 cm</strong>. Its <strong>Core number</strong>, <strong>Depth</strong> and <strong>Texture</strong> columns show <code class="docutils literal notranslate"><span class="pre">C-14</span></code>, <code class="docutils literal notranslate"><span class="pre">1.20</span> <span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">Silt</span></code>.</p>
+<p>Open <a class="reference external" href="http://localhost:8000/collections/measurements/grainsizemeasurement/">http://localhost:8000/collections/measurements/grainsizemeasurement/</a>. The page has a table with one row, <strong>Median grain size</strong>. It names the sample <strong>C-14 at 120 cm</strong>, with the method <code class="docutils literal notranslate"><span class="pre">laser</span> <span class="pre">diffraction</span></code> and the value <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">μm</span></code>.</p>
+</section>
+<section id="open-the-samples-page">
+<h2>Open the sample’s page<a class="headerlink" aria-label="Link to this heading: Open the sample’s page" href="#open-the-samples-page" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>In the listing of samples, select <strong>C-14 at 120 cm</strong>. The sample’s own page opens.</p></li>
+<li><p>Select <strong>Measurements</strong>.</p></li>
+</ol>
+<p>The tab shows the one grain size measurement, <strong>Median grain size</strong>, with the value <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">μm</span></code>.</p>
+</section>
+<section id="read-the-api">
+<h2>Read the API<a class="headerlink" aria-label="Link to this heading: Read the API" href="#read-the-api" title="Link to this heading">¶</a></h2>
+<p>Open <a class="reference external" href="http://localhost:8000/api/v1/samples/sediment-samples/">http://localhost:8000/api/v1/samples/sediment-samples/</a>. The page shows the API’s answer, with <code class="docutils literal notranslate"><span class="pre">&quot;count&quot;:</span> <span class="pre">1</span></code> near the top. The one result holds these fields, among the ones every sample has:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"core_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C-14"</span><span class="p">,</span>
+<span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meter"</span>
+<span class="p">},</span>
+<span class="nt">"collected_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-14"</span><span class="p">,</span>
+<span class="nt">"texture"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Silt"</span>
+</pre></div>
+</div>
+<p>Open <a class="reference external" href="http://localhost:8000/api/v1/measurements/grain-size-measurements/">http://localhost:8000/api/v1/measurements/grain-size-measurements/</a>. Its one result holds the measurement:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Median grain size"</span><span class="p">,</span>
+<span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"laser diffraction"</span><span class="p">,</span>
+<span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">48.25</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"micrometer"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The API serves projects, datasets and people too, at <a class="reference internal" href="../../framework/reference/rest-api.html"><span class="std std-doc">the addresses in its reference</span></a>, and <a class="reference external" href="http://localhost:8000/api/v1/docs/">http://localhost:8000/api/v1/docs/</a> describes each of them, your two types included.</p>
+</section>
+<section id="what-you-have-built">
+<h2>What you have built<a class="headerlink" aria-label="Link to this heading: What you have built" href="#what-you-have-built" title="Link to this heading">¶</a></h2>
+<p>You have a portal with a sediment sample type and a grain size measurement type, holding one record of each. The two classes in <code class="docutils literal notranslate"><span class="pre">sediments/config.py</span></code> gave each type <a class="reference internal" href="../guides/registering-a-type.html#what-it-produces"><span class="std std-ref">a listing, a form, a filter set, an administration page and an API address</span></a>.</p>
+<p>To describe your own community’s samples, <a class="reference internal" href="../guides/sample-types.html"><span class="std std-doc">add a sample type</span></a> and <a class="reference internal" href="../guides/measurement-types.html"><span class="std std-doc">add a measurement type</span></a> with the fields your research needs. You can then <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-form"><span class="std std-ref">customise a sample form</span></a>, <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-filter-set"><span class="std std-ref">add a filter to a sample type</span></a> and <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">search a registered type by more than its name</span></a>.</p>
+<p>The portal you built runs on the development image. To work on it day to day, <a class="reference internal" href="../guides/developing-and-testing.html#running-the-portal"><span class="std std-ref">develop a portal on the development image</span></a>, and before you share it, <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">test it with FairDM factories</span></a>. When it is ready, <a class="reference internal" href="../guides/deployment.html#putting-it-on-github"><span class="std std-ref">put it on GitHub</span></a> and <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">deploy it in a container</span></a>.</p>
 </section>
 </section>
 
@@ -314,10 +350,10 @@ commentsRunWhenDOMLoaded(addUtterances);
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
               <a href="3-add-a-measurement-type.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Add a measurement type</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">3. Add a measurement type</span></span>
               </a>
-              <a href="5-browse-your-records.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Browse your records</span></span>
+              <a href="../guides/sample-types.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Sample types</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -329,11 +365,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#create-your-account">Create your account</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sign-in">Sign in</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-a-project-and-dataset">Add a project and dataset</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-the-sample">Add the sample</a></li>
 <li><a class="daisy-toc-link reference internal" href="#add-the-measurement">Add the measurement</a></li>
+<li><a class="daisy-toc-link reference internal" href="#see-the-listings">See the listings</a></li>
+<li><a class="daisy-toc-link reference internal" href="#open-the-samples-page">Open the sample’s page</a></li>
+<li><a class="daisy-toc-link reference internal" href="#read-the-api">Read the API</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-you-have-built">What you have built</a></li>
 </ul>
 
 </nav></div>

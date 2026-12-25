@@ -16,7 +16,7 @@ By the end you have a `loans` addon that:
 
 ## Before you start
 
-You need the sediment cores portal running on your machine, with at least one sediment sample in it. [Create a portal from the portal template](../../portal-developers/how-to/create-a-portal-from-the-portal-template.md) generates it, and the [sample types guide](../../portal-developers/guides/sample-types.md) describes its sample type. Start it with `docker compose up --detach`, and create the development accounts, which the later parts sign in with:
+You need the sediment cores portal running on your machine, with at least one sediment sample in it. [Create your portal](../../portal-developers/tutorial/1-create-your-portal.md) generates it, and the [sample types guide](../../portal-developers/guides/sample-types.md) describes its sample type. Start it with `docker compose up --detach`, and create the development accounts, which the later parts sign in with:
 
 ```bash
 docker compose exec django python manage.py create_dev_accounts

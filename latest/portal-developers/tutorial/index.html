@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/tutorial/index.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You can build a working research data portal from an empty folder, and the only Python you write is two short files. FairDM builds the pages, forms, tables and API around them. This tutorial builds..." />
-<meta name="description" content="You can build a working research data portal from an empty folder, and the only Python you write is two short files. FairDM builds the pages, forms, tables and API around them. This tutorial builds..." />
+<meta property="og:description" content="You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them. This tutorial builds a portal for sediment c..." />
+<meta name="description" content="You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them. This tutorial builds a portal for sediment c..." />
 
     <title>Build your first portal &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Set up the portal" href="1-set-up-the-portal.html" />
+    <link rel="next" title="1. Create your portal" href="1-create-your-portal.html" />
     <link rel="prev" title="Portal developers" href="../index.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -247,22 +245,22 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-you-will-build">What you will build</a></li>
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-five-stages">The five stages</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-four-parts">The four parts</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="build-your-first-portal">
 <h1>Build your first portal<a class="headerlink" aria-label="Link to this heading: Build your first portal" href="#build-your-first-portal" title="Link to this heading">¶</a></h1>
-<p>You can build a working research data portal from an empty folder, and the only Python you write is two short files. FairDM builds the pages, forms, tables and API around them.</p>
-<p>This tutorial builds a portal for rock samples and the density measurements made on them. You do not need to have used Django, the web framework FairDM is built on. Every file is given in full, and every command is one you copy as it stands.</p>
+<p>You can build a working research data portal for your community with two short Python files. FairDM builds the pages, forms, tables and API around them.</p>
+<p>This tutorial builds a portal for sediment cores, with the samples cut from them and the grain size measured on each. You do not need to have used Django, the web framework FairDM is built on. Every file is given in full, and every command is one you copy as it stands.</p>
 <section id="what-you-will-build">
 <h2>What you will build<a class="headerlink" aria-label="Link to this heading: What you will build" href="#what-you-will-build" title="Link to this heading">¶</a></h2>
 <p>By the end you have a portal running on your own machine that:</p>
 <ul class="simple">
-<li><p>has a rock sample type and a density measurement type, described in two short Python files,</p></li>
+<li><p>has a sediment sample type and a grain size measurement type, described in two short Python files,</p></li>
 <li><p>lists both types on its home page,</p></li>
-<li><p>holds a project, a dataset, a rock sample and a density measurement, added in its administration interface,</p></li>
+<li><p>holds a project, a dataset, a sediment sample and a grain size measurement, added in its administration interface,</p></li>
 <li><p>shows your records in a table, on a page of their own and through its API.</p></li>
 </ul>
 </section>
@@ -270,21 +268,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You need:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://docs.docker.com/get-started/get-docker/">Docker</a> with Compose, which runs the portal and its database. Docker Desktop includes Compose.</p></li>
+<li><p><a class="reference external" href="https://docs.docker.com/get-started/get-docker/">Docker</a> with Compose 2.24 or later, which runs the portal and its database. Docker Desktop includes Compose.</p></li>
+<li><p><a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, which runs Copier, and Git.</p></li>
 <li><p>A text editor and a terminal.</p></li>
 <li><p>Port 8000 free on your machine.</p></li>
 <li><p>An internet connection, to download FairDM and the images it runs on.</p></li>
 </ul>
 </section>
-<section id="the-five-stages">
-<h2>The five stages<a class="headerlink" aria-label="Link to this heading: The five stages" href="#the-five-stages" title="Link to this heading">¶</a></h2>
-<p>Each stage is one page and ends with something you can see in your browser or your terminal.</p>
+<section id="the-four-parts">
+<h2>The four parts<a class="headerlink" aria-label="Link to this heading: The four parts" href="#the-four-parts" title="Link to this heading">¶</a></h2>
+<p>Each part is one page and ends with something you can see in your browser or your terminal.</p>
 <ol class="arabic simple">
-<li><p><a class="reference internal" href="1-set-up-the-portal.html"><span class="std std-doc">Set up the portal</span></a>, which ends with an empty portal open in your browser.</p></li>
-<li><p><a class="reference internal" href="2-describe-a-sample-type.html"><span class="std std-doc">Describe a sample type</span></a>, which puts rock samples on the home page.</p></li>
-<li><p><a class="reference internal" href="3-add-a-measurement-type.html"><span class="std std-doc">Add a measurement type</span></a>, which puts density measurements beside them.</p></li>
-<li><p><a class="reference internal" href="4-add-your-records.html"><span class="std std-doc">Add your records</span></a>, from a project down to one measurement.</p></li>
-<li><p><a class="reference internal" href="5-browse-your-records.html"><span class="std std-doc">Browse your records</span></a> in a table, on their own pages and in the API.</p></li>
+<li><p><a class="reference internal" href="1-create-your-portal.html"><span class="std std-doc">Create your portal</span></a>, which ends with the home page listing the template’s starter types.</p></li>
+<li><p><a class="reference internal" href="2-describe-a-sample-type.html"><span class="std std-doc">Describe a sample type</span></a>, which puts sediment samples on the home page.</p></li>
+<li><p><a class="reference internal" href="3-add-a-measurement-type.html"><span class="std std-doc">Add a measurement type</span></a>, which puts grain size measurements beside them.</p></li>
+<li><p><a class="reference internal" href="4-add-your-records.html"><span class="std std-doc">Add your records</span></a>, which shows a project down to one measurement in a table, on its own page and in the API.</p></li>
 </ol>
 <div class="toctree-wrapper compound">
 </div>
@@ -298,8 +296,8 @@ commentsRunWhenDOMLoaded(addUtterances);
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Portal developers</span></span>
               </a>
-              <a href="1-set-up-the-portal.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Set up the portal</span></span>
+              <a href="1-create-your-portal.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">1. Create your portal</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -313,7 +311,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-you-will-build">What you will build</a></li>
 <li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-five-stages">The five stages</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-four-parts">The four parts</a></li>
 </ul>
 
 </nav></div>

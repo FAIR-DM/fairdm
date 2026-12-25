@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Describe a sample type" />
+<meta property="og:title" content="2. Describe a sample type" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/tutorial/2-describe-a-sample-type.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A sample type is a short Python class that lists what your community records about one kind of physical sample. Once you register it, your portal lists it on the home page and builds its pages, for..." />
-<meta name="description" content="A sample type is a short Python class that lists what your community records about one kind of physical sample. Once you register it, your portal lists it on the home page and builds its pages, for..." />
+<meta property="og:description" content="A sample type is a short Python class that lists what your community records about one kind of physical sample. This part replaces the template’s RockSample with SedimentSample, a slice cut from a ..." />
+<meta name="description" content="A sample type is a short Python class that lists what your community records about one kind of physical sample. This part replaces the template’s RockSample with SedimentSample, a slice cut from a ..." />
 
-    <title>Describe a sample type &#8212; fairdm 0.11.0 documentation</title>
+    <title>2. Describe a sample type &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Add a measurement type" href="3-add-a-measurement-type.html" />
-    <link rel="prev" title="Set up the portal" href="1-set-up-the-portal.html" /> 
+    <link rel="next" title="3. Add a measurement type" href="3-add-a-measurement-type.html" />
+    <link rel="prev" title="1. Create your portal" href="1-create-your-portal.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -236,7 +234,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../index.html">Portal developers</a></li>
     <li><a href="index.html">Build your first portal</a></li>
-    <li aria-current="page"><span class="truncate">Describe a sample type</span></li>
+    <li aria-current="page"><span class="truncate">2. Describe a sample type</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -246,113 +244,202 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#create-the-app">Create the app</a></li>
 <li><a class="daisy-toc-link reference internal" href="#describe-the-sample">Describe the sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#register-the-sample-type">Register the sample type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-the-texture-vocabulary">Add the texture vocabulary</a></li>
+<li><a class="daisy-toc-link reference internal" href="#register-the-type">Register the type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-the-table">Create the table</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="describe-a-sample-type">
-<h1>Describe a sample type<a class="headerlink" aria-label="Link to this heading: Describe a sample type" href="#describe-a-sample-type" title="Link to this heading">¶</a></h1>
-<p>A sample type is a short Python class that lists what your community records about one kind of physical sample. Once you register it, your portal lists it on the home page and builds its pages, forms and API around it.</p>
-<section id="create-the-app">
-<h2>Create the app<a class="headerlink" aria-label="Link to this heading: Create the app" href="#create-the-app" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Create an app named <code class="docutils literal notranslate"><span class="pre">rocks</span></code>, a folder that holds the Python files for your own types.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>django-admin<span class="w"> </span>startapp<span class="w"> </span>rocks
-</pre></div>
-</div>
-<p>A <code class="docutils literal notranslate"><span class="pre">rocks</span></code> folder appears, holding <code class="docutils literal notranslate"><span class="pre">models.py</span></code> and a few other files.</p>
-</li>
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">config/settings.py</span></code> and replace everything in it with these lines, which add <code class="docutils literal notranslate"><span class="pre">rocks</span></code> to the portal.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Settings for yourportal."""</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
-
-<span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">apps</span><span class="o">=</span><span class="p">[</span><span class="s2">"rocks"</span><span class="p">])</span>
-</pre></div>
-</div>
-</li>
-</ol>
-</section>
+<span id="2-describe-a-sample-type"></span><h1>2. Describe a sample type<a class="headerlink" aria-label="Link to this heading: 2. Describe a sample type" href="#describe-a-sample-type" title="Link to this heading">¶</a></h1>
+<p>A sample type is a short Python class that lists what your community records about one kind of physical sample.</p>
+<p>This part replaces the template’s <code class="docutils literal notranslate"><span class="pre">RockSample</span></code> with <code class="docutils literal notranslate"><span class="pre">SedimentSample</span></code>, a slice cut from a sediment core, and gives it a controlled list of textures. It builds on the portal you started in <a class="reference internal" href="1-create-your-portal.html"><span class="std std-doc">part 1</span></a>, and it ends with the new type on the portal’s home page.</p>
 <section id="describe-the-sample">
 <h2>Describe the sample<a class="headerlink" aria-label="Link to this heading: Describe the sample" href="#describe-the-sample" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">rocks/models.py</span></code> and replace everything in it with these lines.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<p>Open <code class="docutils literal notranslate"><span class="pre">sediments/models.py</span></code> and replace everything in it with these lines:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">sediments/models.py</span><a class="headerlink" aria-label="Link to this code: sediments/models.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controlled_vocabularies.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConceptField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.validators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinValueValidator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
 
+<span class="n">SEDIMENT_TEXTURE</span> <span class="o">=</span> <span class="s2">"https://vocab.example.org/sediment-texture"</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">RockSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
-    <span class="n">rock_type</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-    <span class="n">collection_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">()</span>
-    <span class="n">weight_grams</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">(</span><span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A sediment sample cut from a core."""</span>
+
+    <span class="n">core_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The number printed on the core tube."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QuantityField</span><span class="p">(</span>
+        <span class="s2">"meter"</span><span class="p">,</span>
+        <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"Depth in the core at which the sample was cut."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">collected_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PartialDateField</span><span class="p">(</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"A year, a year and month, or a full date."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">texture</span> <span class="o">=</span> <span class="n">ConceptField</span><span class="p">(</span>
+        <span class="n">vocabulary</span><span class="o">=</span><span class="n">SEDIMENT_TEXTURE</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">related_name</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The dominant texture class."</span><span class="p">,</span>
+    <span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"Rock Sample"</span>
-        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"Rock Samples"</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"sediment sample"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"sediment samples"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">RockSample</span></code> builds on FairDM’s <code class="docutils literal notranslate"><span class="pre">Sample</span></code>, so every rock sample already has a name, a dataset, a location and the other fields of the <a class="reference internal" href="../reference/sample.html"><span class="std std-doc">sample model</span></a>. The three lines under it add the fields your community records, each one a <a class="reference internal" href="../reference/model-fields.html"><span class="std std-doc">model field</span></a>.</p>
-</li>
-<li><p>Describe the new table in a migration, a file the portal uses to change its database.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>rocks
-</pre></div>
 </div>
-<p>The command ends with <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Create</span> <span class="pre">model</span> <span class="pre">RockSample</span></code>.</p>
-</li>
-<li><p>Create the table.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-</pre></div>
-</div>
-<p>The command ends with <code class="docutils literal notranslate"><span class="pre">Applying</span> <span class="pre">rocks.0001_initial...</span> <span class="pre">OK</span></code>.</p>
-</li>
-</ol>
+<p><code class="docutils literal notranslate"><span class="pre">SedimentSample</span></code> builds on FairDM’s <code class="docutils literal notranslate"><span class="pre">Sample</span></code>, so every sediment sample already has a name, a dataset, a location and the other fields of the <a class="reference internal" href="../reference/sample.html"><span class="std std-doc">sample model</span></a>. The four fields under it hold what your community records. <code class="docutils literal notranslate"><span class="pre">core_number</span></code> names the core the sample was cut from, <code class="docutils literal notranslate"><span class="pre">depth</span></code> is a quantity in metres, <code class="docutils literal notranslate"><span class="pre">collected_on</span></code> takes a year, a month or a full date, and <code class="docutils literal notranslate"><span class="pre">texture</span></code> takes one term from a vocabulary. Each one is a <a class="reference internal" href="../reference/model-fields.html"><span class="std std-doc">model field</span></a>.</p>
 </section>
-<section id="register-the-sample-type">
-<h2>Register the sample type<a class="headerlink" aria-label="Link to this heading: Register the sample type" href="#register-the-sample-type" title="Link to this heading">¶</a></h2>
-<ol class="arabic">
-<li><p>Create a file named <code class="docutils literal notranslate"><span class="pre">rocks/config.py</span></code>, with this content.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+<section id="add-the-texture-vocabulary">
+<h2>Add the texture vocabulary<a class="headerlink" aria-label="Link to this heading: Add the texture vocabulary" href="#add-the-texture-vocabulary" title="Link to this heading">¶</a></h2>
+<p>A vocabulary is a published list of terms, so that two samples described as silt mean the same thing. Create a folder named <code class="docutils literal notranslate"><span class="pre">vocabularies</span></code>, and a file in it named <code class="docutils literal notranslate"><span class="pre">sediment-texture.ttl</span></code>, with this content:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">vocabularies/sediment-texture.ttl</span><a class="headerlink" aria-label="Link to this code: vocabularies/sediment-texture.ttl" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-turtle notranslate"><div class="highlight"><pre><span></span><span class="k">PREFIX</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;https://vocab.example.org/sediment-texture/&gt;</span>
+<span class="k">PREFIX</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RockSample</span>
+<span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span>
+    <span class="kt">a</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">ConceptScheme</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Sediment texture"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="p">.</span>
+
+<span class="p">:</span><span class="nt">clay</span>
+    <span class="kt">a</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">Concept</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">inScheme</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">topConceptOf</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Clay"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"Grains finer than 2 micrometres."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="p">.</span>
+
+<span class="p">:</span><span class="nt">silt</span>
+    <span class="kt">a</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">Concept</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">inScheme</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">topConceptOf</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Silt"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"Grains from 2 to 63 micrometres."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="p">.</span>
+
+<span class="p">:</span><span class="nt">sand</span>
+    <span class="kt">a</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">Concept</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">inScheme</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">topConceptOf</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Sand"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"Grains from 63 micrometres to 2 millimetres."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="p">.</span>
+
+<span class="p">:</span><span class="nt">gravel</span>
+    <span class="kt">a</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">Concept</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">inScheme</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">topConceptOf</span> <span class="nv">&lt;https://vocab.example.org/sediment-texture&gt;</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Gravel"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"Grains coarser than 2 millimetres."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="p">.</span>
+</pre></div>
+</div>
+</div>
+<p>Tell the portal where the file is. Open <code class="docutils literal notranslate"><span class="pre">config/settings.py</span></code> and replace everything in it with these lines:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
+
+<span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="n">apps</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediments"</span><span class="p">])</span>
+
+<span class="n">CONTROLLED_VOCABULARIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"sediment-texture"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"vocabularies"</span> <span class="o">/</span> <span class="s2">"sediment-texture.ttl"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+</pre></div>
+</div>
+</div>
+<p>The portal reads the file when you load vocabularies, and the <a class="reference internal" href="../guides/fields.html#terms-from-a-vocabulary"><span class="std std-ref">fields guide</span></a> shows how to use a vocabulary that is published online.</p>
+</section>
+<section id="register-the-type">
+<h2>Register the type<a class="headerlink" aria-label="Link to this heading: Register the type" href="#register-the-type" title="Link to this heading">¶</a></h2>
+<p>Replace everything in <code class="docutils literal notranslate"><span class="pre">sediments/config.py</span></code> with these lines:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
 
 <span class="nd">@register</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">RockSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">RockSample</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
         <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
-        <span class="s2">"rock_type"</span><span class="p">,</span>
-        <span class="s2">"collection_date"</span><span class="p">,</span>
-        <span class="s2">"weight_grams"</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
 </pre></div>
 </div>
-<p>FairDM reads <code class="docutils literal notranslate"><span class="pre">config.py</span></code> in every app when the portal starts, and <code class="docutils literal notranslate"><span class="pre">fields</span></code> names the fields its generated pages use. Every option is described in <a class="reference internal" href="../reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a>.</p>
+</div>
+<p>FairDM reads <code class="docutils literal notranslate"><span class="pre">config.py</span></code> in every app when the portal starts, and <code class="docutils literal notranslate"><span class="pre">fields</span></code> names the fields its generated pages use. <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> and <code class="docutils literal notranslate"><span class="pre">table_fields</span></code> choose what a search matches and which columns a listing shows, two of the <a class="reference internal" href="../reference/model-configuration.html"><span class="std std-doc">options a registration takes</span></a>.</p>
+</section>
+<section id="create-the-table">
+<h2>Create the table<a class="headerlink" aria-label="Link to this heading: Create the table" href="#create-the-table" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Describe the change to the database in a migration, a file the portal uses to change its tables.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
+</pre></div>
+</div>
+<p>The command names the migration it wrote, <code class="docutils literal notranslate"><span class="pre">sediments/migrations/0002_remove_rocksample_sample_ptr_sedimentsample_and_more.py</span></code>. Under the name it lists <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Create</span> <span class="pre">model</span> <span class="pre">SedimentSample</span></code> and, because the new class replaces the starter types, <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">Delete</span> <span class="pre">model</span> <span class="pre">DensityMeasurement</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">Delete</span> <span class="pre">model</span> <span class="pre">RockSample</span></code>.</p>
 </li>
-<li><p>Restart the portal, so that it reads the new file.</p>
+<li><p>Apply the migration, and load the new vocabulary.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
+</pre></div>
+</div>
+<p>The first command ends with <code class="docutils literal notranslate"><span class="pre">Applying</span> <span class="pre">sediments.0002_remove_rocksample_sample_ptr_sedimentsample_and_more...</span> <span class="pre">OK</span></code>. The second prints <code class="docutils literal notranslate"><span class="pre">sediment-texture</span></code> first, and under it <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">records</span> <span class="pre">created.</span></code></p>
+</li>
+<li><p>Restart the portal, so that it reads the new files.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w"> </span>django
 </pre></div>
 </div>
 </li>
 <li><p>Open <a class="reference external" href="http://localhost:8000">http://localhost:8000</a>, and reload it after a minute if it does not open at first.</p></li>
 </ol>
-<p>The home page now has a section headed <strong>Samples and measurements</strong>. Under <strong>Samples</strong> it lists <strong>Rock Samples</strong>, with a dash beside it because the portal holds no rock samples yet.</p>
+<p>Under <strong>Samples</strong>, the home page now lists <strong>Sediment samples</strong>, described as <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">slice</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">sediment</span> <span class="pre">core,</span> <span class="pre">cut</span> <span class="pre">at</span> <span class="pre">a</span> <span class="pre">recorded</span> <span class="pre">depth.</span></code> The starter types are gone.</p>
 </section>
 </section>
 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="1-set-up-the-portal.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="1-create-your-portal.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Set up the portal</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">1. Create your portal</span></span>
               </a>
               <a href="3-add-a-measurement-type.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Add a measurement type</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">3. Add a measurement type</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -364,9 +451,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#create-the-app">Create the app</a></li>
 <li><a class="daisy-toc-link reference internal" href="#describe-the-sample">Describe the sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#register-the-sample-type">Register the sample type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-the-texture-vocabulary">Add the texture vocabulary</a></li>
+<li><a class="daisy-toc-link reference internal" href="#register-the-type">Register the type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-the-table">Create the table</a></li>
 </ul>
 
 </nav></div>

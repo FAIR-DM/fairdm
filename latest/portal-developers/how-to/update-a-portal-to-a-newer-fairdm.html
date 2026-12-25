@@ -60,7 +60,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Back up a portal" href="back-up-a-portal.html" />
-    <link rel="prev" title="Create a portal from the portal template" href="create-a-portal-from-the-portal-template.html" /> 
+    <link rel="prev" title="Developing and testing" href="../guides/developing-and-testing.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -254,7 +252,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="update-a-portal-to-a-newer-fairdm">
 <h1>Update a portal to a newer FairDM<a class="headerlink" aria-label="Link to this heading: Update a portal to a newer FairDM" href="#update-a-portal-to-a-newer-fairdm" title="Link to this heading">¶</a></h1>
 <p>A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment portal, resolves conflicts with its own changes and deploys the result.</p>
-<p>The sediment portal was generated from the template, as <a class="reference internal" href="create-a-portal-from-the-portal-template.html"><span class="std std-doc">creating a portal</span></a> describes, and runs on a server with the production stack from the <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">deployment guide</span></a>. The steps take it from its current release to <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code>. Read the release’s changelog first, which says whether an existing portal needs to do anything.</p>
+<p>The sediment portal was generated from the template, as <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">creating a portal</span></a> describes, and runs on a server with the production stack from the <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">deployment guide</span></a>. The steps take it from its current release to <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code>. Read the release’s changelog first, which says whether an existing portal needs to do anything.</p>
 <section id="update-the-repository">
 <h2>Update the repository<a class="headerlink" aria-label="Link to this heading: Update the repository" href="#update-the-repository" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
@@ -311,9 +309,9 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="create-a-portal-from-the-portal-template.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="../guides/developing-and-testing.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Create a portal from the portal template</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Developing and testing</span></span>
               </a>
               <a href="back-up-a-portal.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Back up a portal</span></span>

@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Create a portal from the portal template" href="../how-to/create-a-portal-from-the-portal-template.html" />
+    <link rel="next" title="Update a portal to a newer FairDM" href="../how-to/update-a-portal-to-a-newer-fairdm.html" />
     <link rel="prev" title="Deployment" href="deployment.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -172,11 +172,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-portal.html">Set up the portal</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">Describe a sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">Add a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">Add your records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-browse-your-records.html">Browse your records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-create-your-portal.html">1. Create your portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-describe-a-sample-type.html">2. Describe a sample type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-measurement-type.html">3. Add a measurement type</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-add-your-records.html">4. Add your records</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +194,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-portal-from-the-portal-template.html">Create a portal from the portal template</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html">Update a portal to a newer FairDM</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/back-up-a-portal.html">Back up a portal</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restore-a-portal-from-a-backup.html">Restore a portal from a backup</a></li>
@@ -246,6 +244,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#running-the-portal">Running the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-the-template-holds">What the template holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#signing-in-as-each-role">Signing in as each role</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-to-look-at">Records to look at</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-factory-for-each-type">A factory for each type</a></li>
@@ -260,7 +259,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="developing-and-testing">
 <h1>Developing and testing<a class="headerlink" aria-label="Link to this heading: Developing and testing" href="#developing-and-testing" title="Link to this heading">¶</a></h1>
 <p>A portal is developed on FairDM’s development image, against a real PostGIS database, and tested with the factories FairDM ships for its records. Development accounts let you see the portal as each of its roles.</p>
-<p>This guide builds on the <a class="reference internal" href="deployment.html"><span class="std std-doc">deployment guide</span></a>, whose base images it runs on. The sediment portal was generated from the <a class="reference internal" href="../how-to/create-a-portal-from-the-portal-template.html"><span class="std std-doc">portal template</span></a>, which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app working.</p>
+<p>This guide builds on the <a class="reference internal" href="deployment.html"><span class="std std-doc">deployment guide</span></a>, whose base images it runs on. The sediment portal was generated from the <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">portal template</span></a>, which writes its development stack. This guide starts that stack, signs in as each role, fills the portal with records to look at, and writes the factories and tests that keep the <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app working.</p>
 <section id="running-the-portal">
 <h2>Running the portal<a class="headerlink" aria-label="Link to this heading: Running the portal" href="#running-the-portal" title="Link to this heading">¶</a></h2>
 <p>The development image runs the portal from your checkout, with no Dockerfile of your own. The template’s <code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code> starts it with PostGIS, Valkey, a Redis server, a worker and Celery beat:</p>
@@ -308,6 +307,50 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Debug pages are for your machine only</p>
 <p>The debug pages show settings and source code to anyone who can reach them. The compose file publishes the port on <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> alone, so only your own machine can open the portal.</p>
+</div>
+</section>
+<section id="what-the-template-holds">
+<h2>What the template holds<a class="headerlink" aria-label="Link to this heading: What the template holds" href="#what-the-template-holds" title="Link to this heading">¶</a></h2>
+<p>A portal generated from the template holds these files:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code></p></td>
+<td><p>The dependencies, with FairDM pinned to the release the template came from</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config/</span></code></p></td>
+<td><p>The settings, built on <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>, the URLs, the WSGI application and the Celery application, as the <a class="reference internal" href="settings.html"><span class="std std-doc">settings guide</span></a> describes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sediments/</span></code></p></td>
+<td><p>The portal’s own app: <code class="docutils literal notranslate"><span class="pre">models.py</span></code>, <code class="docutils literal notranslate"><span class="pre">config.py</span></code> and the first migration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compose.yaml</span></code></p></td>
+<td><p>The development stack, which this guide runs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code></p></td>
+<td><p>The production image</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compose.production.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">.env.example</span></code></p></td>
+<td><p>The production stack and the settings it reads, which the <a class="reference internal" href="deployment.html#putting-it-on-a-server"><span class="std std-ref">deployment guide</span></a> puts on a server</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.env</span></code></p></td>
+<td><p>A secret key generated for this machine. Git leaves it out, and an update never writes over it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.github/</span></code></p></td>
+<td><p>The workflows every pull request runs, the workflow that publishes the image, and Dependabot</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.copier-answers.yml</span></code></p></td>
+<td><p>Your answers and the release the template came from, which <a class="reference internal" href="../how-to/update-a-portal-to-a-newer-fairdm.html"><span class="std std-doc">updating to a newer FairDM</span></a> reads to generate the portal again. Commit it, and don’t edit it by hand</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code></p></td>
+<td><p>A first test that the types are registered and the home page answers</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </section>
 <section id="signing-in-as-each-role">
@@ -479,8 +522,8 @@ commentsRunWhenDOMLoaded(addUtterances);
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Deployment</span></span>
               </a>
-              <a href="../how-to/create-a-portal-from-the-portal-template.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Create a portal from the portal template</span></span>
+              <a href="../how-to/update-a-portal-to-a-newer-fairdm.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Update a portal to a newer FairDM</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -493,6 +536,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#running-the-portal">Running the portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-the-template-holds">What the template holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#signing-in-as-each-role">Signing in as each role</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-to-look-at">Records to look at</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-factory-for-each-type">A factory for each type</a></li>

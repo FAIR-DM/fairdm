@@ -2,7 +2,7 @@
 
 A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment portal, resolves conflicts with its own changes and deploys the result.
 
-The sediment portal was generated from the template, as [creating a portal](create-a-portal-from-the-portal-template.md) describes, and runs on a server with the production stack from the [deployment guide](../guides/deployment.md). The steps take it from its current release to `v0.12.0`. Read the release's changelog first, which says whether an existing portal needs to do anything.
+The sediment portal was generated from the template, as [creating a portal](../tutorial/1-create-your-portal.md) describes, and runs on a server with the production stack from the [deployment guide](../guides/deployment.md). The steps take it from its current release to `v0.12.0`. Read the release's changelog first, which says whether an existing portal needs to do anything.
 
 ## Update the repository
 
