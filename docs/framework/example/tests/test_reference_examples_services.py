@@ -4,7 +4,9 @@ import pytest
 from allauth.account.models import EmailAddress
 from django.test import RequestFactory
 from loans.credits import ARCHIVIST
+from reference import affiliating as affiliating_examples
 from reference import crediting as crediting_examples
+from reference import identifying as identifying_examples
 from reference import managing as managing_examples
 from sediments.factories import SedimentSampleFactory
 
@@ -333,3 +335,137 @@ class TestManagingExamples:
         request.user = account()
 
         assert managing_examples.menu_check(request)
+
+
+class TestIdentifyingExamples:
+    ORCID_ID = "0000-0002-1825-0097"
+
+    @pytest.fixture
+    def ada(self):
+        return account()
+
+    @pytest.fixture
+    def orcid_account(self, ada):
+        from allauth.socialaccount.models import SocialAccount
+
+        return SocialAccount.objects.create(
+            user=ada, provider="orcid", uid=self.ORCID_ID
+        )
+
+    def test_start_links_the_id_the_person_signed_in_with(self, ada, orcid_account):
+        assert identifying_examples.start(ada) == self.ORCID_ID
+
+    def test_formats_and_the_forms_of_a_value(self):
+        assert identifying_examples.formats() == "A-1234-2008"
+        assert identifying_examples.normalise() == "A-1234-2008"
+        assert identifying_examples.shown() == "0000 0001 2345 6789"
+        assert len(identifying_examples.offered_types()) == 2
+
+    def test_linking_and_unlinking(self, ada, orcid_account):
+        assert identifying_examples.orcid_account(ada) == orcid_account
+        assert identifying_examples.orcid(ada) is None
+
+        identifying_examples.link_orcid(ada, orcid_account)
+        assert identifying_examples.orcid(ada) == self.ORCID_ID
+        assert identifying_examples.holder_of(account()).related == ada
+        assert identifying_examples.holder_of(ada) is None
+
+        identifying_examples.unlink_orcid(ada, orcid_account)
+        assert identifying_examples.orcid(ada) is None
+
+    def test_saving_other_identifiers(self, ada):
+        identifying_examples.save_other_identifiers(ada)
+
+        rows = identifying_examples.other_identifiers(ada)
+        assert [row.value for row in rows] == ["A-1234-2008"]
+
+    def test_the_receivers_do_what_the_signals_do(self, ada, orcid_account):
+        from allauth.socialaccount.models import SocialLogin
+
+        login = SocialLogin(user=ada, account=orcid_account)
+
+        identifying_examples.connect_receiver(login)
+        assert identifying_examples.orcid(ada) == self.ORCID_ID
+        identifying_examples.disconnect_receiver(orcid_account)
+        assert identifying_examples.orcid(ada) is None
+
+
+class TestAffiliatingExamples:
+    @pytest.fixture
+    def survey(self):
+        return OrganizationFactory(
+            name="Geological Survey", synced_data={"domains": ["survey.example"]}
+        )
+
+    @pytest.fixture
+    def ada(self):
+        person = account(name="Ada Byron")
+        EmailAddress.objects.create(
+            user=person, email="ada@mail.survey.example", verified=True
+        )
+        return person
+
+    def test_start_affiliates_and_refuses_a_second_time(self, ada, survey):
+        first = affiliating_examples.start(ada, survey)
+
+        assert first.type == Type.MEMBER
+        assert first.is_primary
+        assert first.department == "Sediment lab"
+        assert affiliating_examples.start(ada, survey) == (
+            "You are already affiliated with Geological Survey."
+        )
+
+    def test_the_address_at_an_organization(self, ada, survey):
+        assert affiliating_examples.has_confirmed_email_at(ada, survey)
+        assert affiliating_examples.confirmed_email_at(ada, survey) == (
+            "ada@mail.survey.example"
+        )
+        assert affiliating_examples.domains(survey) == ["survey.example"]
+        assert affiliating_examples.has_email_at(survey)
+
+    def test_a_person_without_a_manager_starts_as_a_member(self, survey):
+        grace = account()
+
+        affiliation = affiliating_examples.affiliate(grace, survey)
+
+        assert affiliation.type == Type.MEMBER
+
+    def test_a_managed_organization_holds_a_new_person_pending(self, survey):
+        own(survey, account())
+
+        affiliation = affiliating_examples.affiliate(account(), survey)
+
+        assert affiliation.type == Type.PENDING
+        assert affiliating_examples.managers(survey).count() == 1
+
+    def test_create_organization_makes_the_person_the_owner(self, ada):
+        organization = affiliating_examples.create_organization(ada)
+
+        assert organization.name == "Core Library"
+        assert ada.affiliations.get(organization=organization).type == Type.OWNER
+
+    def test_end_make_primary_and_remove(self, ada, survey):
+        other = OrganizationFactory()
+        first = own(survey, ada, Type.MEMBER)
+        second = own(other, ada, Type.MEMBER)
+
+        affiliating_examples.make_primary(ada, second)
+        affiliating_examples.require_theirs(ada, second)
+        affiliating_examples.require_changeable(ada, second)
+        affiliating_examples.end(ada, second)
+        affiliating_examples.remove(ada, first)
+
+        second.refresh_from_db()
+        assert second.end_date is not None
+        assert not second.is_primary
+        assert not Affiliation.objects.filter(pk=first.pk).exists()
+
+    def test_an_owner_is_told_to_hand_over(self, ada, survey):
+        owned = own(survey, ada)
+
+        refused = affiliating_examples.refused_removal(ada, owned)
+
+        assert refused == (
+            "You own Geological Survey. Hand it on to somebody else before you "
+            "remove your affiliation."
+        )
