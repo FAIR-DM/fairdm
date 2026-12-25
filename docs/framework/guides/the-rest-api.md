@@ -12,7 +12,7 @@ An address of a registered type is built from the type's name, and the route nam
 '/api/v1/samples/sediment-samples/'
 ```
 
-## What the API is made of
+## The API's parts
 
 Everything is in `fairdm/api`. A module has one job, so the one you change is easy to find:
 

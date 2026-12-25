@@ -57,7 +57,7 @@ The identifiers a person types are the ones a sign-in can't prove, a ResearcherI
 
 A profile is claimed by three routes, and each has a service:
 
-- **`claim_via_orcid`** claims the unclaimed profile that holds the iD a person just signed in with. `SocialAccountAdapter.pre_social_login` calls it. A claimed profile is left alone, because an identifier row written by an import doesn't prove identity.
+- **`claim_via_orcid`** claims the unclaimed profile that holds the iD a person signed in with. `SocialAccountAdapter.pre_social_login` calls it. A claimed profile is left alone, because an identifier row written by an import doesn't prove identity.
 - **`claim_via_email`** claims an unclaimed person when their address is confirmed, and only when `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`.
 - **`join_profile`** joins an unclaimed profile to an account that is already signed in, and is what the "Is this you?" step calls.
 

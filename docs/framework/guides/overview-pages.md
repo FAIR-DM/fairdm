@@ -31,7 +31,7 @@ The sediments portal ships the first of them. It extends the sample's page and f
 
 It builds each card from the same components FairDM's pages use, `c-card` with its `c-card.header` and `c-card.body`, and `c-mvp.data-field` for each value. The record is `sample` in the context, and every other entry the blocks read is listed in the blocks reference. A portal sets nothing to register this template, because the plugin finds it by name.
 
-## Why an addon needs a hook
+## Why addons need hooks
 
 The loans addon wants a button on the overview of every sample, whatever its type. It has two obvious routes and both are closed. A second `Overview` plugin on `Sample` is refused, because the name `overview` is taken:
 
@@ -88,4 +88,4 @@ An action on the whole record goes in `overview.manage`, as above. An action on 
 <c-overview.edit href="{{ loan_pages.request }}" text="Request a loan" icon="share" only />
 ```
 
-Pass an empty address to anyone who may not use the action, and the control is simply absent. The shared parts already follow this: the header's **Edit**, the keywords' **Edit**, **Manage** on People and **Delete** as the last line of the Details panel, each drawn from the [editing pages](views.md#editing-pages) the viewer may open. The [components reference](../reference/components.md#c-overviewedit) lists the control's attributes.
+Pass an empty address to anyone who may not use the action, and the control is absent. The shared parts already follow this: the header's **Edit**, the keywords' **Edit**, **Manage** on People and **Delete** as the last line of the Details panel, each drawn from the [editing pages](views.md#editing-pages) the viewer may open. The [components reference](../reference/components.md#c-overviewedit) lists the control's attributes.

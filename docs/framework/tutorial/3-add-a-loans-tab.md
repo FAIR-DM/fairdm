@@ -2,7 +2,7 @@
 
 A plugin is a Django view that FairDM hangs from a record, and it gives the record a tab. This part adds the **Loans** tab to every sample, for the sample's team. It ends with the tab open on a sample's page.
 
-## Say who is on the team
+## Who counts as the team
 
 The tab is for the people on the sample's team, so the addon needs a rule that says who they are. Create `loans/access.py`:
 

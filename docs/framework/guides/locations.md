@@ -44,6 +44,10 @@ Sample.objects.within_distance(Point(8.4037, 49.0069, srid=4326), D(km=5))  # C-
 `nearest` orders by distance and gives each record a `distance`, a `D`. Records with no place come last, with `None`:
 
 ```python
+from django.contrib.gis.geos import Point
+
+from fairdm.core.sample.models import Sample
+
 karlsruhe = Point(8.4037, 49.0069, srid=4326)
 for sample in Sample.objects.nearest(karlsruhe):
     print(sample.core_number, sample.distance)

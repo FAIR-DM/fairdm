@@ -139,7 +139,7 @@ Every page asks one question, in one order, on a view and again on a save. Someo
 
 There is no editing menu. Each page is reached from the Edit control on the panel that shows what it changes, and the overview page draws a control only for a page its viewer may open. `edit_links` returns those addresses, keyed by the part of the record each page changes: `details`, `descriptions`, `keywords`, `dates`, `identifiers` and `delete`. The [overview pages guide](overview-pages.md) shows where each one is drawn.
 
-The details page edits the record with the form its type's configuration returns. The sediment sample's configuration sets `form_class`, so the page offers `SedimentSampleForm`'s fields, less `dataset`, because no editing page can move a record. A type that sets `form_fields` instead offers just those fields. The deletion page asks for the record's name before it deletes anything, and shows what goes with it.
+The details page edits the record with the form its type's configuration returns. The sediment sample's configuration sets `form_class`, so the page offers `SedimentSampleForm`'s fields, less `dataset`, because no editing page can move a record. A type that sets `form_fields` instead offers those fields alone. The deletion page asks for the record's name before it deletes anything, and shows what goes with it.
 
 :::{admonition} A page of FairDM's can't be replaced
 :class: note
