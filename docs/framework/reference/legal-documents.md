@@ -1,12 +1,14 @@
 # Legal documents
 
-FairDM installs django-mvp-compliance and wires it into every portal that calls `fairdm.setup()`, so a portal can publish a legal document and hold signed-in people at an agreement page until they accept it.
+A portal publishes a legal document, and people who are signed in are held at an agreement page until they accept it. FairDM installs django-mvp-compliance and wires it into every portal that calls `fairdm.setup()`.
 
-```python
-from mvp_compliance.models import Document
+Publishing a version of a document puts it in force at once.
 
-terms = Document.objects.create(name="Terms of use", slug="terms-of-use")
-terms.versions.create(markdown="# Terms of use\n\nLoans are returned within 30 days.").publish()
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def publish_terms
+:end-before: def terms_address
 ```
 
 Every `MVP_COMPLIANCE_*` setting is in the [settings reference](../../portal-developers/reference/settings.md), and an addon extends the exempt addresses as the [accounts guide](../guides/accounts-and-profiles.md#legal-documents) shows.
@@ -39,42 +41,80 @@ All sit in the `mvp_compliance` namespace, under `/legal/`.
 
 The document page answers 404, to a signed-in person as to a visitor, for a slug that names no document, a document with nothing published and a `?version=` value that names no published version. The `agreed` page answers 404 in a portal whose URL configuration has no `account-center` name.
 
-```python
-from django.urls import reverse
-
-reverse("mvp_compliance:document", args=["terms-of-use"])  # "/legal/terms-of-use/"
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def terms_address
+:end-before: def enforced_outstanding
 ```
 
-## Document
+## `Document`
 
 `Document` is a named legal text. It holds no wording, which lives in its versions.
 
-| Field | Type | Default | What it does |
+| Field | Type | Default | What it holds |
 |---|---|---|---|
 | `name` | `CharField(100)` | Required | The name the document is known by. Unique |
 | `slug` | `SlugField(100)` | Required | The segment of its address. Unique, lowercase, and not one of `Document.RESERVED_SLUGS`. It cannot change once a version is published |
 | `kind` | `CharField` | `"agreed"` | `"agreed"` (people agree to it) or `"notice"` (people only read it, and nobody is asked to accept it) |
 | `enforced` | `BooleanField` | `True` | Whether a person who has not accepted it is stopped until they do. It never applies to a notice |
 
-`Document.RESERVED_SLUGS` is `{"agreed", "agree", "data", "delete", "deleted"}`.
-
-| Query | Returns |
-|---|---|
-| `Document.objects.in_force()` | The documents that have a version in force |
-| `Document.objects.outstanding_for(user)` | The documents whose version in force `user` has not accepted. A notice is never outstanding |
-| `Document.objects.enforced_outstanding_for(user)` | The outstanding documents that are enforced |
-| `document.current` | The version in force, or `None` |
-| `document.is_outstanding_for(user)` | `True` when the document is outstanding for `user` |
-
-```python
-Document.objects.enforced_outstanding_for(ada)
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def publish_terms
+:end-before: def terms_address
 ```
 
-## Version
+### `Document.RESERVED_SLUGS`
+
+- **Type**: `set` of `str`.
+- **Default**: `{"agreed", "agree", "data", "delete", "deleted"}`.
+- **What it does**: Names a slug may not take, because the package already uses them as addresses under `/legal/`.
+- **Accepts**: Read only. A document with one of these slugs fails validation.
+
+### `Document.objects.in_force()`
+
+- **Signature**: `in_force()`
+- **What it does**: Finds the documents that have a version in force.
+- **Returns**: A queryset of documents.
+
+### `Document.objects.outstanding_for(user)`
+
+- **Signature**: `outstanding_for(user)`
+- **What it does**: Finds the documents whose version in force `user` has not accepted. A notice is never outstanding.
+- **Returns**: A queryset of documents.
+
+### `Document.objects.enforced_outstanding_for(user)`
+
+- **Signature**: `enforced_outstanding_for(user)`
+- **What it does**: Finds the outstanding documents that are enforced.
+- **Returns**: A queryset of documents.
+
+### `document.current`
+
+- **Type**: Property.
+- **What it does**: Gives the version in force.
+- **Returns**: A `Version`, or `None`.
+
+### `document.is_outstanding_for(user)`
+
+- **Signature**: `is_outstanding_for(user)`
+- **What it does**: Says whether the document is outstanding for `user`.
+- **Returns**: `True` or `False`.
+
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def enforced_outstanding
+:end-before: def publish_refused
+```
+
+## `Version`
 
 A version holds the wording of a document. A published version can never be edited, and a correction is a new version.
 
-| Field | Type | Default | What it does |
+| Field | Type | Default | What it holds |
 |---|---|---|---|
 | `document` | `ForeignKey` | Required | The document it belongs to, `related_name="versions"` |
 | `markdown` | `TextField` | Required | The wording, in Markdown |
@@ -82,9 +122,20 @@ A version holds the wording of a document. A published version can never be edit
 | `status` | `CharField` | `"draft"` | `"draft"`, `"pending"`, `"current"` or `"superseded"`. A document has at most one `current` version |
 | `number` | `CharField(20)` | `None` | The year and its place among that year's versions, such as `2026.1`. Assigned at publication. A draft has none |
 
-### publish
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def publish_terms
+:end-before: def terms_address
+```
 
-`Version.publish(publisher=None)` makes a draft or pending version the version in force and supersedes the one that held it. `publisher` is kept on the version. Raises `PublishError` before changing anything:
+### `Version.publish`
+
+- **Signature**: `publish(publisher=None)`
+- **Default**: `publisher` is `None`.
+- **What it does**: Makes a draft or pending version the version in force and supersedes the one that held it.
+- **Accepts**: `publisher`, the person who publishes, which is kept on the version.
+- **Raises**: `PublishError` before anything changes. Its message says which of four things went wrong.
 
 | Message | When |
 |---|---|
@@ -93,33 +144,44 @@ A version holds the wording of a document. A published version can never be edit
 | This version is no longer a draft. | Another process published it first |
 | This says exactly what the version in force already says. | Its wording equals the version in force |
 
-```python
-from mvp_compliance.exceptions import PublishError
-
-try:
-    version.publish(publisher=editor)
-except PublishError as refused:
-    message = str(refused)
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def publish_refused
+:end-before: def may_skip_agreement
 ```
 
-## AgreementMiddleware
+## `AgreementMiddleware`
 
 `AgreementMiddleware` redirects a signed-in person to `mvp_compliance:agree` when an enforced document is outstanding for them. A visitor is never held. It belongs after `AuthenticationMiddleware`.
 
-| Setting | Default | What it does |
-|---|---|---|
-| `MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS` | FairDM sets `["/hijack/"]` | A path beneath an entry, read a segment at a time and compared with `request.path_info`, stays reachable. `"/"` covers every address and an empty entry covers nothing |
-| `MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS` | `[]` | Usernames let through |
-| `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL` | `60` | Seconds a finding that nothing stops the person is kept in the session. `0` keeps nothing |
-
 A person who holds the `mvp_compliance.skip_agreement` permission is let through, and the permission is asked only once they are known to be outstanding. The pages that stay reachable are the agree page, every page of the package, `account_logout`, `logout`, `admin:logout`, paths under `STATIC_URL` and `MEDIA_URL`, and the exempt addresses. A `GET` or `HEAD`, and a boosted htmx link, carry the asked address as `next`. An htmx request that is not boosted gets a 200 with an `HX-Redirect` header.
 
-```python
-MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [
-    *MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS,
-    "/loan-policy/",
-]
+### `MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS`
+
+- **Type**: list of `str`.
+- **Default**: FairDM sets `["/hijack/"]`.
+- **What it does**: Keeps a path beneath an entry reachable. The path is read a segment at a time and compared with `request.path_info`.
+- **Accepts**: A list of paths. `"/"` covers every address and an empty entry covers nothing. A string is refused as `mvp_compliance.E003`.
+
+```{literalinclude} ../example/loans/exempt_urls.py
+:language: python
+:caption: loans/exempt_urls.py
 ```
+
+### `MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS`
+
+- **Type**: list of `str`.
+- **Default**: `[]`.
+- **What it does**: Lets the listed usernames through.
+- **Accepts**: A list of usernames. A string is refused as `mvp_compliance.E003`.
+
+### `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL`
+
+- **Type**: `int`.
+- **Default**: `60`.
+- **What it does**: Keeps a finding that nothing stops the person in the session for this many seconds.
+- **Accepts**: A number of seconds. `0` keeps nothing. Anything else is refused as `mvp_compliance.E004`.
 
 ## Permissions
 
@@ -136,8 +198,10 @@ All belong to the `mvp_compliance` app.
 
 None of the four [portal roles](portal-roles.md) holds these.
 
-```python
-user.has_perm("mvp_compliance.skip_agreement")
+```{literalinclude} ../example/reference/legal_documents.py
+:language: python
+:caption: reference/legal_documents.py
+:start-at: def may_skip_agreement
 ```
 
 ## System checks
