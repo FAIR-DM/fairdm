@@ -19,7 +19,7 @@ flowchart TD
 
 `fairdm.core` holds the four records: project, dataset, sample and measurement. A project groups datasets, a dataset owns the samples and measurements beneath it, and a measurement is made on a sample. Samples and measurements are polymorphic, so a portal adds types of its own beneath them and still lists, counts and permits them as one kind. The shared fields, the managers and the sample relationships are on the [Records guide](../guides/records.md).
 
-`fairdm.contrib` holds the apps built around the records: contributors and credit, the plugin system, collections, import and export, metadata formats, activity, autocomplete, identity, onboarding and the admin. The core says what a record is, and each contrib app says one thing a portal does with records, so a part of FairDM you change is found by what it does and not by which model it touches. `fairdm.contrib.location` holds only the migrations of a model that no longer exists, because [a location is a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md).
+`fairdm.contrib` holds the apps built around the records: contributors and credit, the plugin system, collections, import and export, metadata formats, activity, autocomplete, identity, onboarding and the admin. The core says what a record is, and each contrib app says one thing a portal does with records, so a part of FairDM you change is found by what it does and not by which model it touches. `fairdm.contrib.location` holds no model of its own, because [a location is a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
 ## The registry
 
@@ -45,7 +45,7 @@ Settings are what Django already reads, so an addon needs no registration step b
 
 Access is decided in two layers, and both answer the same `has_perm` question. The first is a level stored on a person's credit for a record: view, edit or manage, each including the one before. A level on a project applies to its datasets, and a level on a dataset applies to its samples and measurements. The second is a portal role, which reaches every record. FairDM ships four, and a right granted any other way gives a right on no individual record. [A level on the contribution decides rights over a core record](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), and [a portal role is the unit of portal-wide rights](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md). The [permissions guide](../guides/permissions.md) shows both.
 
-One stored number replaced several permission rows because three backends each knew part of the old rule and none reached a project. Visibility is a separate question again. [No page opens a record its reader may not see](../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.md), so a plugin applies the record's visibility before its own check and a page can only narrow who gets in. The cost is that a permission your own record type adds is refused until you map it to a level.
+A level is one stored number rather than several permission rows, so one place knows the whole rule and a level on a project reaches everything beneath it. Visibility is a separate question again. [No page opens a record its reader may not see](../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.md), so a plugin applies the record's visibility before its own check and a page can only narrow who gets in. The cost is that a permission your own record type adds is refused until you map it to a level.
 
 ## Services own the changes
 
