@@ -93,9 +93,9 @@ The sediment cores portal lends its cores and nothing else, so its form keeps th
 
 A filter is a record field in a filter set, and a list that has one needs the same care as a form. `RecordMultipleFilter` draws the multiple field of one kind, at the `public` scope unless told otherwise, so a visitor and a signed-in researcher are offered the same records:
 
-```{literalinclude} ../example/loans/filters.py
+```{literalinclude} ../example/loans/dataset_filters.py
 :language: python
-:caption: loans/filters.py
+:caption: loans/dataset_filters.py
 ```
 
 Build the filter set with the request, as FairDM's list views do, or the field has no person to ask. Choosing several datasets keeps the loans of samples in any of them. The list filters FairDM ships use the same class, such as the project filter on the dataset list and the dataset filter on the sample list.

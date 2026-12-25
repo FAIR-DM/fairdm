@@ -159,4 +159,4 @@ SedimentSample.objects.inside((8.0, 47.0, 9.0, 48.0))  # west, south, east, nort
 GrainSizeMeasurement.objects.nearest(site, user=request.user)
 ```
 
-A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. [Finding records by where they are](../../framework/how-to/find-records-by-where-they-are.md) covers each lookup and boxes that cross the 180th meridian.
+A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. The [Locations guide](../../framework/guides/locations.md#finding-records-by-place) covers each lookup and boxes that cross the 180th meridian.

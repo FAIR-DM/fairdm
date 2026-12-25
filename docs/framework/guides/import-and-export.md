@@ -42,14 +42,14 @@ Both directions read the schema because a file is the only place where the two m
 
 ## Import definitions
 
-An `ImportDefinition` names a kind of file: a name, the registered model its rows fill and the formats it is offered in. FairDM builds one for each registered sample and measurement type, named after the model in lower case, such as `sedimentsample` and `grainsizemeasurement`. A package adds another when one type is filled from files that differ. The loans addon's lenders work from spreadsheets, so it offers the sediment samples in two formats:
+An `ImportDefinition` names a kind of file: a name, the registered model its rows fill and the formats it is offered in. FairDM builds one for each registered sample and measurement type, named after the model in lower case, such as `sedimentsample` and `grainsizemeasurement`. A portal or a package adds another when one type is filled from files that differ. The sediment cores portal's repository keeps its core sheets as spreadsheets, so the portal's own app, `cores`, offers the sediment samples in two formats:
 
-```{literalinclude} ../example/loans/config.py
+```{literalinclude} ../example/cores/config.py
 :language: python
-:caption: loans/config.py
+:caption: cores/config.py
 ```
 
-FairDM imports each installed app's `config` module in the order the apps are listed, which is where a type registers itself. List the addon after the app whose type it names. A definition that is registered before the type is refused, as is a name that is taken. `register` raises a `ValueError` for each:
+FairDM imports each installed app's `config` module in the order the apps are listed, which is where a type registers itself. List the app after the app whose type it names. A definition that is registered before the type is refused, as is a name that is taken. `register` raises a `ValueError` for each:
 
 ```text
 ValueError: An import definition named 'core-sheets' exists.

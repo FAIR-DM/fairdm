@@ -4,12 +4,12 @@ A dataset is the unit a portal cites and distributes. Samples and measurements h
 
 ## Fields
 
-`fairdm.core.dataset.models.Dataset` has the fields of [every record](data-model.md#fields-every-record-has) and these.
+`fairdm.core.dataset.models.Dataset` has the fields of [every record](../guides/records.md) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
-| `uuid` | `ShortUUIDField` | Generated, prefix `d` | See [the fields every record has](data-model.md#fields-every-record-has). | Not editable. |
-| `visibility` | `IntegerField`, indexed | `Visibility.PRIVATE` | Whether the dataset's metadata is shown to everyone. | A value of [`Visibility`](data-model.md#choices). |
+| `uuid` | `ShortUUIDField` | Generated, prefix `d` | See [the fields every record has](../guides/records.md). | Not editable. |
+| `visibility` | `IntegerField`, indexed | `Visibility.PRIVATE` | Whether the dataset's metadata is shown to everyone. | A value of [`Visibility`](../guides/records.md). |
 | `published` | `BooleanField`, indexed | `False` | Whether the data beneath the dataset may be shown publicly. It is independent of `visibility`, which governs metadata only. | `True` or `False`. Set in the administration interface. |
 | `project` | `ForeignKey` to `project.Project` | `None` | The project the dataset belongs to. Related name `datasets`. Deleting the project deletes the dataset. | A project. Optional. |
 | `reference` | `OneToOneField` to `literature.Item` | `None` | The data publication for the dataset. | A literature item. Optional. |

@@ -195,5 +195,5 @@ Every editing page returns to the record's own page and adds a message saying wh
 
 ## Tasks
 
-- [How to add an action to an overview page](../how-to/add-an-action-to-an-overview-page.md)
-- [How to change what the edit details page offers](../how-to/change-what-the-edit-details-page-offers.md)
+- [How to add an action to an overview page](../guides/overview-pages.md)
+- [How to change what the edit details page offers](../guides/views.md)

@@ -14,7 +14,7 @@ globals().update(
     {name: value for name, value in vars(example_settings).items() if name.isupper()}
 )
 
-INSTALLED_APPS = [*example_settings.INSTALLED_APPS, "loans"]
+INSTALLED_APPS = [*example_settings.INSTALLED_APPS, "loans", "cores"]
 
 # A database of its own, apart from the sediments example's and the suite's.
 DATABASES = {

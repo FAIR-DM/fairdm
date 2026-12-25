@@ -1,6 +1,6 @@
 # The registry
 
-This page describes the registry, the object that holds every registered sample and measurement type, with the `register` decorator, the lookups, the exceptions and the template tag that read it. It does not describe the options of a configuration, which are on [Model configuration](../../portal-developers/reference/model-configuration.md), or show how to register or find types, which is in [Registering a type](../../portal-developers/guides/registering-a-type.md) and [How to loop over the registered types](../how-to/loop-over-the-registered-types.md).
+This page describes the registry, the object that holds every registered sample and measurement type, with the `register` decorator, the lookups, the exceptions and the template tag that read it. It does not describe the options of a configuration, which are on [Model configuration](../../portal-developers/reference/model-configuration.md), or show how to register or find types, which is in [Registering a type](../../portal-developers/guides/registering-a-type.md) and [How to loop over the registered types](../guides/the-registry.md).
 
 ## Import
 

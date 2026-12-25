@@ -106,7 +106,7 @@ An addon is a package that contributes settings. FairDM imports each package nam
 
 `setup()` applies an addon's settings and nothing else. An addon adds its apps and middleware by assigning `INSTALLED_APPS` and `MIDDLEWARE` in its setup module, and FairDM includes a `urls` module in the addon's package at the site root in `fairdm.conf.urls`.
 
-[How to create an addon](../../framework/how-to/create-an-addon.md) shows how to write one.
+The [Addons guide](../../framework/guides/addons.md) shows how to write one.
 
 ## Environment files
 

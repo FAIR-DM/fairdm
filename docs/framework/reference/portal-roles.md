@@ -109,4 +109,4 @@ Removing someone from their last rights-carrying role closes the administration 
 | `get_roles()` | `list` of `{"role": PortalRole, "holders": [Person]}` | One entry for each role that has active holders, in declaration order. Uses two queries however many roles or holders there are. The holders are ordered by name and prefetched with `for_cards()` |
 | `get_context_data(**kwargs)` | `dict` | Adds `roles`, `list_item_template` and `grid_config` |
 
-What the page lists is not configurable. It reads `PortalRoles`, so the page and the rights agree. To change how it looks, see [How to change how the team page looks](../how-to/change-how-the-team-page-looks.md). To define a role that the page does not list, see [How to define a portal role of your own](../how-to/define-a-portal-role-of-your-own.md).
+What the page lists is not configurable. It reads `PortalRoles`, so the page and the rights agree. To change how it looks, see [How to change how the team page looks](../guides/templates-and-components.md). To define a role that the page does not list, see [How to define a portal role of your own](../how-to/define-a-portal-role-of-your-own.md).

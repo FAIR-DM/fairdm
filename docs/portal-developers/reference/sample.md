@@ -20,7 +20,7 @@ Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean(
 
 ## Fields
 
-A sample has the fields of [every record](../../framework/reference/data-model.md#fields-every-record-has) and these.
+A sample has the fields of [every record](../../framework/guides/records.md#what-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ sample.descriptions.count()  # 1
 | `source` | `ForeignKey` to `Sample` | None | The child. Related name `related_samples`. | A sample. |
 | `target` | `ForeignKey` to `Sample` | None | The parent. Related name `related_to`. | A sample. |
 
-The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. [Recording sample relationships](../../framework/how-to/record-sample-relationships.md) covers the steps.
+The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. The [Records guide](../../framework/guides/records.md#sample-relationships) covers the steps.
 
 ```python
 from fairdm.core.sample.models import SampleRelation

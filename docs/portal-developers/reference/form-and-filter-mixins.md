@@ -2,7 +2,7 @@
 
 A portal's own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides.
 
-FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md)). This page lists what each provides. For the tasks, see [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-form), [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [How to use a sample form in a view](../../framework/how-to/use-a-sample-form-in-a-view.md).
+FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md)). This page lists what each provides. For the tasks, see [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-form), [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [using one in a view of your own](../../framework/guides/views.md#forms-and-deletion).
 
 ## Form mixins
 

@@ -163,7 +163,7 @@ The `fairdm` library holds a copy of [`plugin_url`](#plugin_url) from `plugin_ta
 - **Value**: markdown text.
 - **Returns**: the HTML, sanitised and marked safe, so the template does not escape it again. The extensions applied are those in [`FAIRDM_MARKDOWN_EXTENSIONS`](../../portal-developers/reference/settings.md#fairdm_markdown_extensions). The editor's live preview uses the same function, so what a person previews is what the page shows.
 
-[How to render markdown in a template](../how-to/render-markdown-in-a-template.md) uses it, and [How markdown is sanitised](../explanation/how-markdown-is-sanitised.md) explains what is removed.
+[How to render markdown in a template](../guides/templates-and-components.md) uses it, and [How markdown is sanitised](../guides/templates-and-components.md) explains what is removed.
 
 ### `has_perms`
 
@@ -220,7 +220,7 @@ The Python function behind it is `fairdm.contrib.plugins.utils.reverse`, on [Plu
 - **Returns**: `True` when the viewer holds that level on the record or a higher one, through a contribution on the record, on a record above it or through a portal role. `False` for a visitor who is not signed in, for a record that is none of the four, and when the context holds no `request`.
 - **Raises**: `ValueError` for any other level.
 
-The answer is the one the record's own pages are opened with. [Contribution levels and record access](contribution-levels-and-record-access.md) lists what each level allows, and [How to show part of a page to a record's team](../how-to/show-part-of-a-page-to-a-records-team.md) uses the tag.
+The answer is the one the record's own pages are opened with. [Contribution levels and record access](contribution-levels-and-record-access.md) lists what each level allows, and [How to show part of a page to a record's team](../guides/permissions.md) uses the tag.
 
 ## The `contributor_tags` library
 

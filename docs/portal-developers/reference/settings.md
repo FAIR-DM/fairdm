@@ -1216,7 +1216,7 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 
 - **Type**: `dict[str, list[str]]`
 - **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
-- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md) explains the two steps.
+- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. The [Templates and components guide](../../framework/guides/templates-and-components.md#markdown-safely) explains the two steps.
 - **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
 
 ### `ALLOWED_HTML_TAGS`
@@ -1273,14 +1273,14 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **Type**: `list[str]`
 - **Default**: `["markdown.extensions.extra", "markdown.extensions.nl2br", "markdown.extensions.smarty", "markdown.extensions.sane_lists", "pymdownx.magiclink", "pymdownx.tilde"]`
 - **What it does**: The Python-Markdown extensions applied when markdown is rendered. The `safe_markdown` filter and the editor's live preview both read it, so a change applies to both. Adding an extension does not widen what the sanitiser keeps.
-- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. [Rendering markdown in a template](../../framework/how-to/render-markdown-in-a-template.md) uses the `safe_markdown` filter, which reads it.
+- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. [Markdown rendered in a template](../../framework/guides/templates-and-components.md#markdown-safely) goes through the `safe_markdown` filter, which reads it.
 
 ### `FAIRDM_PROJECT`
 
 - **Type**: `dict`
 - **Default**: `{"keywords": []}`
 - **What it does**: The `keywords` key lists the vocabularies that get a keyword filter on the project list. Each becomes a filter named `keywords_` followed by the last part of the vocabulary's address. Without any, the list offers one generic `keywords` filter across all vocabularies.
-- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. [Filtering projects by vocabulary keywords](../../framework/how-to/filter-projects-by-vocabulary-keywords.md) fills the `keywords` list.
+- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. [A keyword filter](../../framework/guides/record-fields.md#filtering-by-keywords) fills the `keywords` list.
 
 ### `IMPORT_EXPORT_FORMATS`
 

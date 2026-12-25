@@ -87,7 +87,7 @@ user.has_perm("dataset.change_dataset", dataset)        # edit level or above
 user.has_perm("plants.delete_plantsample", plant_sample)  # manage level or above
 ```
 
-A permission stored with django-guardian for a project, dataset, sample or measurement grants nothing. For other models the stored rows work as usual. See [How to grant object permissions on a polymorphic model](../how-to/grant-object-permissions-on-polymorphic-models.md).
+A permission stored with django-guardian for a project, dataset, sample or measurement grants nothing. For other models the stored rows work as usual. See [How to grant object permissions on a polymorphic model](../guides/permissions.md).
 
 ## Queryset methods
 

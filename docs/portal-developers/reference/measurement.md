@@ -20,7 +20,7 @@ Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm
 
 ## Fields
 
-A measurement has the fields of [every record](../../framework/reference/data-model.md#fields-every-record-has) and these.
+A measurement has the fields of [every record](../../framework/guides/records.md#what-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ located.source if located else None  # "sample" when it has no location of its o
 
 ## Queryset
 
-`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as in [How to add queryset methods to a measurement type](../../framework/how-to/add-queryset-methods-to-a-measurement-type.md).
+`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as [the registry guide shows](../../framework/guides/the-registry.md#queries-on-a-type).
 
 | Method | Returns |
 |---|---|

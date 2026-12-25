@@ -51,4 +51,4 @@ The form asks for a latitude and a longitude in signed decimal degrees, WGS 84. 
 
 Two organizations at the same coordinates each hold their own point, so moving one leaves the other where it was. FairDM's own organization forms, the profile editing form and the form that adds an organization, already ask for **Coordinates** in this way. An organization created or updated from ROR takes the coordinates ROR publishes, and one for which ROR gives none keeps the point it had.
 
-See [Location fields](../reference/location.md) for the input's rules, and [How to find records by where they are](find-records-by-where-they-are.md) to search organizations by place.
+See [Location fields](../reference/location.md) for the input's rules, and [How to find records by where they are](../guides/locations.md) to search organizations by place.

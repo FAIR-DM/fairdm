@@ -42,7 +42,7 @@ The side column, in page order:
 | `dashboard.tools` | Links to API tokens, the API documentation, account settings and, for a superuser, the control room | `c-dashboard.tools` |
 | `dashboard.side_end` | Nothing | none |
 
-Every panel FairDM draws carries a `data-card` attribute naming it: `setting_up`, `start`, `datasets`, `projects`, `organizations` and `tools`. A panel of your own can carry one too. To change the places, see [How to add a panel to the dashboard](../how-to/add-a-panel-to-the-dashboard.md).
+Every panel FairDM draws carries a `data-card` attribute naming it: `setting_up`, `start`, `datasets`, `projects`, `organizations` and `tools`. A panel of your own can carry one too. To change the places, see [How to add a panel to the dashboard](../guides/templates-and-components.md).
 
 Two more blocks belong to the page and come from the layout it extends: `page.heading`, which holds the greeting, and `page.actions`, which holds the link to the public profile.
 
@@ -94,5 +94,5 @@ Write each attribute with a leading colon, as in `<c-dashboard.tools :tools="das
 
 ## Tasks
 
-- [How to add a panel to the dashboard](../how-to/add-a-panel-to-the-dashboard.md)
+- [How to add a panel to the dashboard](../guides/templates-and-components.md)
 - [A section of your own](../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)

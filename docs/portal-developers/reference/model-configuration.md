@@ -170,7 +170,7 @@ Each of these replaces one generated component. Each has the type `type | str | 
 | `serializer_class` | serializer | `rest_framework.serializers.BaseSerializer`, and the base serializer of the type's kind when the API loads: `BaseSampleSerializer` or `BaseMeasurementSerializer` |
 | `admin_class` | admin | `django.contrib.admin.ModelAdmin`, and `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind |
 
-A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. [Customising a generated component](../../framework/how-to/customise-a-generated-component.md) shows each way to take one over.
+A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. The [Templates and components guide](../../framework/guides/templates-and-components.md#replace-a-generated-part) shows each way to take one over.
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python

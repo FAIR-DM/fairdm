@@ -1,6 +1,6 @@
 # Base views
 
-This page lists the view classes your portal subclasses: the seven base views in `fairdm.views` and the mixin for views behind a record. It gives each class's parents, attributes, hooks and context. It does not explain why the classes are layered this way, which is in [How FairDM views are layered](../explanation/how-fairdm-views-are-layered.md), and it does not cover the home page view, which is in [Home page](../../portal-developers/reference/home-page.md).
+This page lists the view classes your portal subclasses: the seven base views in `fairdm.views` and the mixin for views behind a record. It gives each class's parents, attributes, hooks and context. It does not explain why the classes are layered this way, which is in [How FairDM views are layered](../guides/views.md), and it does not cover the home page view, which is in [Home page](../../portal-developers/reference/home-page.md).
 
 All seven classes are importable from `fairdm.views`:
 
@@ -108,7 +108,7 @@ A paginated list drawn as cards or custom items. The search, the sort and the fi
 
 Hooks: `get_queryset()`, `get_grid_config()`, `get_list_item_template()`, `get_empty_state_heading()` and `get_empty_state_message()`.
 
-A view that declares `search_fields` or `order_by`, or that also inherits django-filter's `FilterView`, raises `ImproperlyConfigured` when its module is imported. Put the search and the sort on the filterset. See [How to add search and sort to a list view](../how-to/add-search-and-sort-to-a-list-view.md).
+A view that declares `search_fields` or `order_by`, or that also inherits django-filter's `FilterView`, raises `ImproperlyConfigured` when its module is imported. Put the search and the sort on the filterset. See [How to add search and sort to a list view](../guides/views.md).
 
 ```python
 import django_filters

@@ -4,12 +4,12 @@ A project is a body of research that groups datasets. A dataset may belong to a 
 
 ## Fields
 
-`fairdm.core.project.models.Project` has the fields of [every record](data-model.md#fields-every-record-has) and these.
+`fairdm.core.project.models.Project` has the fields of [every record](../guides/records.md) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
-| `uuid` | `ShortUUIDField` | Generated, prefix `p` | See [the fields every record has](data-model.md#fields-every-record-has). | Not editable. |
-| `visibility` | `IntegerField` | `Visibility.PRIVATE` | Whether the project is public or private. | A value of [`Visibility`](data-model.md#choices). |
+| `uuid` | `ShortUUIDField` | Generated, prefix `p` | See [the fields every record has](../guides/records.md). | Not editable. |
+| `visibility` | `IntegerField` | `Visibility.PRIVATE` | Whether the project is public or private. | A value of [`Visibility`](../guides/records.md). |
 | `status` | `IntegerField` | `ProjectStatus.CONCEPT` | The project's stage. | A value of [`ProjectStatus`](#choices). |
 | `funding` | `JSONField` | `None` | Funding awards in the shape of DataCite's funding reference. | `None`, or a list of objects. See below. Optional. |
 | `owner` | `ForeignKey` to `contributors.Organization` | `None` | The organization that owns the project. Related name `owned_projects`. Deleting an organization that owns a project is refused. | An organization. Optional. |

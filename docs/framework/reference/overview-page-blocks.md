@@ -108,8 +108,8 @@ The project page's datasets panel carries Add dataset beside "See all" for the t
 
 ## Tasks
 
-- [How to extend an overview page](../how-to/extend-an-overview-page.md)
+- [How to extend an overview page](../guides/overview-pages.md)
 - [A page of its own](../../portal-developers/guides/sample-types.md#a-page-of-its-own)
-- [How to add an action to an overview page](../how-to/add-an-action-to-an-overview-page.md)
+- [How to add an action to an overview page](../guides/overview-pages.md)
 
 The decision behind this design is [ADR 0023](../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md).

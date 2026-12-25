@@ -96,4 +96,4 @@ The view is routed at `/` ahead of FairDM's addresses:
 :caption: config/urls.py
 ```
 
-A signed-in person's dashboard has places and panels of its own, which [adding a panel to the dashboard](../../framework/how-to/add-a-panel-to-the-dashboard.md) extends.
+A signed-in person's dashboard has places and panels of its own, to which [an addon can add a panel](../../framework/guides/templates-and-components.md#placing-it-on-the-dashboard).

@@ -1,6 +1,6 @@
 # Record fields
 
-Record fields are form fields that choose a project, dataset, sample, measurement, person or organization by searching for it. Three more fields in the same module choose a publication, tags or a ROR entry. They are in `fairdm.contrib.autocomplete.fields`, and each sends its searches to an address that FairDM provides and answers with the records the person using the field may reach. This page lists the fields, their arguments, the results and addresses they use, and their limits. For the steps to put one on a form, see [How to add a record field to a form](../how-to/add-a-record-field-to-a-form.md). For the reasoning behind what they offer, see [How record fields decide what to offer](../explanation/how-record-fields-decide-what-to-offer.md).
+Record fields are form fields that choose a project, dataset, sample, measurement, person or organization by searching for it. Three more fields in the same module choose a publication, tags or a ROR entry. They are in `fairdm.contrib.autocomplete.fields`, and each sends its searches to an address that FairDM provides and answers with the records the person using the field may reach. This page lists the fields, their arguments, the results and addresses they use, and their limits. For the steps to put one on a form, see [How to add a record field to a form](../guides/record-fields.md). For the reasoning behind what they offer, see [How record fields decide what to offer](../guides/record-fields.md).
 
 ## The fields
 

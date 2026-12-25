@@ -81,4 +81,4 @@ What a type's registration gives appears in these places:
 
 Setting `FAIRDM_API_TITLE` or `FAIRDM_API_DESCRIPTION` in your settings changes nothing. They are the defaults `SPECTACULAR_SETTINGS` is built from when FairDM loads, before your settings run. If you do replace `SPECTACULAR_SETTINGS` altogether, keep `fairdm.api.schema.describe_api` in its `POSTPROCESSING_HOOKS` list, after `drf_spectacular.hooks.postprocess_schema_enums`, or the limits, the headings and the type descriptions are lost.
 
-To place a viewset of your own under a heading, see [How to add a viewset to the API router](add-a-viewset-to-the-api-router.md). The screen itself is described in [API documentation](../../users/api/api-docs.md).
+To place a viewset of your own under a heading, see [How to add a viewset to the API router](../guides/the-rest-api.md). The screen itself is described in [API documentation](../../users/api/api-docs.md).

@@ -1,6 +1,6 @@
 # Plugins
 
-This page lists everything the plugin framework gives you: the registration decorator, the `Plugin` base class, the registry, the helper functions and the errors a refused registration raises. It does not show how to build a plugin, which is in [How to create a plugin](../how-to/create-a-plugin.md), or how access to a record is decided, which is in [Record access](../../users/explanation/record-access.md).
+This page lists everything the plugin framework gives you: the registration decorator, the `Plugin` base class, the registry, the helper functions and the errors a refused registration raises. It does not show how to build a plugin, which is in [How to create a plugin](../guides/plugins.md), or how access to a record is decided, which is in [Record access](../../users/explanation/record-access.md).
 
 A plugin is a Django view attached to a core record type. Registering it gives the view an address under the record, an entry in the record's tab navigation, and the record itself as `base_object`.
 
@@ -460,9 +460,9 @@ class Citations(CitationsPlugin):
 
 ## Related pages
 
-- [How to create a plugin](../how-to/create-a-plugin.md)
-- [How to restrict a plugin to some users](../how-to/restrict-a-plugin-to-some-users.md)
-- [How to add pages to a plugin](../how-to/add-pages-to-a-plugin.md)
+- [How to create a plugin](../guides/plugins.md)
+- [How to restrict a plugin to some users](../guides/plugins.md)
+- [How to add pages to a plugin](../guides/plugins.md)
 - [Overview plugins](overview-plugins.md) for the plugins that draw the record pages
 - [Browse samples and measurements](../../users/datasets/browse-samples-and-measurements.md) for the pages as a visitor sees them
 - [Record editing pages](record-editing-pages.md) for the shared pages that edit and delete a record
