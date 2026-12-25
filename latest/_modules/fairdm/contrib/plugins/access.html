@@ -765,8 +765,7 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">record_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">False</span>
 
-    <span class="n">owner</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">view_class</span><span class="p">,</span> <span class="s2">"plugin_class"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">view_class</span>
-    <span class="n">check</span> <span class="o">=</span> <span class="n">resolve_check</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+    <span class="n">check</span> <span class="o">=</span> <span class="n">resolve_check</span><span class="p">(</span><span class="n">view_class</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">check</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">check</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>

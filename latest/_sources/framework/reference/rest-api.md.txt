@@ -26,7 +26,7 @@ Every route name is in the `api` namespace, so it never clashes with a page of t
 | `/api/v1/schema/` | GET | `api:api-schema` | The OpenAPI 3 schema, as YAML, or as JSON with `?format=json`. |
 | `/api/v1/docs/` | GET | `api:api-docs` | Swagger UI, drawn from the schema. |
 
-`{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.viewsets.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
+`{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.endpoints.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
 
 ```pycon
 >>> from django.urls import reverse
@@ -230,6 +230,8 @@ An entry of `affiliations` holds these fields.
 | `is_primary` | Whether it is the person's primary affiliation. |
 
 Among the current affiliations the primary one comes first and the rest follow by the organization's name. The past ones come with the most recently ended first. An affiliation that has not been verified is never returned. No response about a person has an email address, a credential, a flag about their account, a portal role, a sign-in date or a preference, and [ADR 0029](../../adr/0029-people-and-organizations-have-their-own-api-endpoints.md) records why people and organizations have endpoints of their own.
+
+{py:class}`~fairdm.api.serializers.ContributorReferenceSerializer` writes every `{"uuid", "url", "name"}` reference to a person or an organization, and {py:class}`~fairdm.api.serializers.ContributorDetailMixin` gives a single person or organization its `links`, `projects` and `datasets`.
 
 ## Organizations
 

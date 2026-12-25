@@ -31,10 +31,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`logger <fairdm.contrib.contributors.services.merge.logger>`
-  - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.logger
-    :summary:
-    ```
 * - {py:obj}`ACCOUNT_MERGE_REFUSAL <fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL>`
   - ```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
     :summary:
@@ -50,16 +46,6 @@
 ````
 
 ### API
-
-````{py:data} logger
-:canonical: fairdm.contrib.contributors.services.merge.logger
-:value: >
-   'getLogger(...)'
-
-```{autodoc2-docstring} fairdm.contrib.contributors.services.merge.logger
-```
-
-````
 
 ````{py:data} ACCOUNT_MERGE_REFUSAL
 :canonical: fairdm.contrib.contributors.services.merge.ACCOUNT_MERGE_REFUSAL

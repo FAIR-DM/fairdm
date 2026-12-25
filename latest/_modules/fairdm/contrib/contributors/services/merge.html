@@ -544,7 +544,6 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
@@ -555,7 +554,6 @@ window.runMermaid = runMermaid;</script>
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 <span class="n">ACCOUNT_MERGE_REFUSAL</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span>
     <span class="s2">"Someone can sign in to </span><span class="si">%(person)s</span><span class="s2">, so only a superuser may merge it into "</span>
@@ -800,41 +798,32 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    A stored row grants nothing on a project, dataset, sample or measurement: what a person may</span>
 <span class="sd">    do there is the level of their contribution, which ``_reassign_contributions`` carries over.</span>
+<span class="sd">    A failure rolls the merge back, so no permission is lost silently.</span>
 <span class="sd">    """</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">guardian.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">UserObjectPermission</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">guardian.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">UserObjectPermission</span>
 
-        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
 
-        <span class="k">for</span> <span class="n">perm</span> <span class="ow">in</span> <span class="n">UserObjectPermission</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">discard</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">RecordAccess</span><span class="o">.</span><span class="n">is_core_record</span><span class="p">(</span><span class="n">perm</span><span class="o">.</span><span class="n">content_object</span><span class="p">):</span>
-                <span class="k">continue</span>
-            <span class="n">UserObjectPermission</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">assign_perm</span><span class="p">(</span>
-                <span class="n">perm</span><span class="o">.</span><span class="n">permission</span><span class="o">.</span><span class="n">codename</span><span class="p">,</span>
-                <span class="n">keep</span><span class="p">,</span>
-                <span class="n">perm</span><span class="o">.</span><span class="n">content_object</span><span class="p">,</span>
-            <span class="p">)</span>
-    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">"guardian permission transfer failed — guardian may not be installed"</span><span class="p">,</span>
-            <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="k">for</span> <span class="n">perm</span> <span class="ow">in</span> <span class="n">UserObjectPermission</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">discard</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">RecordAccess</span><span class="o">.</span><span class="n">is_core_record</span><span class="p">(</span><span class="n">perm</span><span class="o">.</span><span class="n">content_object</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">UserObjectPermission</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">assign_perm</span><span class="p">(</span>
+            <span class="n">perm</span><span class="o">.</span><span class="n">permission</span><span class="o">.</span><span class="n">codename</span><span class="p">,</span>
+            <span class="n">keep</span><span class="p">,</span>
+            <span class="n">perm</span><span class="o">.</span><span class="n">content_object</span><span class="p">,</span>
         <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_invalidate_sessions</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Invalidate all active sessions for person_discard."""</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.sessions.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+<span class="w">    </span><span class="sd">"""End every session person_discard is signed in with.</span>
 
-        <span class="k">for</span> <span class="n">session</span> <span class="ow">in</span> <span class="n">Session</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">data</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get_decoded</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_auth_user_id"</span><span class="p">)</span> <span class="o">==</span> <span class="nb">str</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">):</span>
-                    <span class="n">session</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
-            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Skipping corrupted session during invalidation"</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-        <span class="k">pass</span>
+<span class="sd">    allauth records each sign-in against the account, so only that person's sessions</span>
+<span class="sd">    are read.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.usersessions.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">UserSession</span>
+
+    <span class="k">for</span> <span class="n">session</span> <span class="ow">in</span> <span class="n">UserSession</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">person</span><span class="p">):</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_merge_profile_fields</span><span class="p">(</span><span class="n">keep</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">discard</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

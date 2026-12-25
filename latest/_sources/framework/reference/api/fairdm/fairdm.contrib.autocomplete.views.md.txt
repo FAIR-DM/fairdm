@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin
     :summary:
     ```
+* - {py:obj}`ScopedAutocompleteMixin <fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin>`
+  - ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin
+    :summary:
+    ```
 * - {py:obj}`RecordAutocompleteView <fairdm.contrib.autocomplete.views.RecordAutocompleteView>`
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RecordAutocompleteView
     :summary:
@@ -105,6 +109,10 @@
     ```
 * - {py:obj}`DATASET_RECORD_FIELDS <fairdm.contrib.autocomplete.views.DATASET_RECORD_FIELDS>`
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.DATASET_RECORD_FIELDS
+    :summary:
+    ```
+* - {py:obj}`RECORD_VIEWS <fairdm.contrib.autocomplete.views.RECORD_VIEWS>`
+  - ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RECORD_VIEWS
     :summary:
     ```
 ````
@@ -246,6 +254,24 @@
 
 ````
 
+````{py:method} for_scope(scope)
+:canonical: fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin.for_scope
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin.for_scope
+```
+
+````
+
+````{py:method} refusal(status)
+:canonical: fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin.refusal
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin.refusal
+```
+
+````
+
 ````{py:method} dispatch(request, *args, **kwargs)
 :canonical: fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin.dispatch
 
@@ -280,10 +306,27 @@
 
 `````
 
+`````{py:class} ScopedAutocompleteMixin
+:canonical: fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin
+```
+
+````{py:method} for_scope(scope)
+:canonical: fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin.for_scope
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin.for_scope
+```
+
+````
+
+`````
+
 `````{py:class} RecordAutocompleteView(**kwargs)
 :canonical: fairdm.contrib.autocomplete.views.RecordAutocompleteView
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+Bases: {py:obj}`fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin`, {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RecordAutocompleteView
 ```
@@ -339,15 +382,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RecordAutocompleteView.preferred_heading
-```
-
-````
-
-````{py:method} for_scope(scope)
-:canonical: fairdm.contrib.autocomplete.views.RecordAutocompleteView.for_scope
-:classmethod:
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RecordAutocompleteView.for_scope
 ```
 
 ````
@@ -864,6 +898,16 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.DatasetRecordsAutocompleteView
 
 `````
 
+````{py:data} RECORD_VIEWS
+:canonical: fairdm.contrib.autocomplete.views.RECORD_VIEWS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RECORD_VIEWS
+```
+
+````
+
 `````{py:class} ContributorAutocompleteView(**kwargs)
 :canonical: fairdm.contrib.autocomplete.views.ContributorAutocompleteView
 
@@ -901,15 +945,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ContributorAutocompleteView.far_heading
-```
-
-````
-
-````{py:method} for_scope(scope)
-:canonical: fairdm.contrib.autocomplete.views.ContributorAutocompleteView.for_scope
-:classmethod:
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.ContributorAutocompleteView.for_scope
 ```
 
 ````
@@ -1241,15 +1276,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 
 ````
 
-````{py:method} for_scope(scope)
-:canonical: fairdm.contrib.autocomplete.views.PublicationAutocompleteView.for_scope
-:classmethod:
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.PublicationAutocompleteView.for_scope
-```
-
-````
-
 ````{py:method} bare_doi(text)
 :canonical: fairdm.contrib.autocomplete.views.PublicationAutocompleteView.bare_doi
 :staticmethod:
@@ -1280,7 +1306,7 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 `````{py:class} TagAutocompleteView(**kwargs)
 :canonical: fairdm.contrib.autocomplete.views.TagAutocompleteView
 
-Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+Bases: {py:obj}`fairdm.contrib.autocomplete.views.ScopedAutocompleteMixin`, {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.TagAutocompleteView
 ```
@@ -1331,15 +1357,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 
 ````
 
-````{py:method} for_scope(scope)
-:canonical: fairdm.contrib.autocomplete.views.TagAutocompleteView.for_scope
-:classmethod:
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.TagAutocompleteView.for_scope
-```
-
-````
-
 ````{py:method} offered(user, *, depends_on=None)
 :canonical: fairdm.contrib.autocomplete.views.TagAutocompleteView.offered
 
@@ -1372,15 +1389,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RorAutocompleteView.__init__
 ```
 
-````{py:method} for_scope(scope)
-:canonical: fairdm.contrib.autocomplete.views.RorAutocompleteView.for_scope
-:classmethod:
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RorAutocompleteView.for_scope
-```
-
-````
-
 ````{py:method} get_iterable()
 :canonical: fairdm.contrib.autocomplete.views.RorAutocompleteView.get_iterable
 
@@ -1393,14 +1401,6 @@ Bases: {py:obj}`fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin`, {py
 :canonical: fairdm.contrib.autocomplete.views.RorAutocompleteView.get
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RorAutocompleteView.get
-```
-
-````
-
-````{py:method} refusal(status)
-:canonical: fairdm.contrib.autocomplete.views.RorAutocompleteView.refusal
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.views.RorAutocompleteView.refusal
 ```
 
 ````

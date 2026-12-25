@@ -303,7 +303,8 @@ A field needs none of these to work. They matter to a portal that builds a field
 
 | View | Serves |
 |---|---|
-| `LimitedAutocompleteMixin` | The page size, page depth, search length, filter and ordering limits, and the throttles, for every view below. |
+| `LimitedAutocompleteMixin` | The page size, page depth, search length, filter and ordering limits, and the throttles, for every view below. Its `refusal(status)` is the empty answer every failure returns. |
+| `ScopedAutocompleteMixin` | The scope as a class attribute, for the record and tag views. |
 | `RecordAutocompleteView` | The base of the record views: scope, grouping and exact-match ordering. |
 | `ProjectAutocompleteView` | Projects. |
 | `DatasetAutocompleteView` | Datasets, taken from `Dataset.all_objects`. |
@@ -317,7 +318,7 @@ A field needs none of these to work. They matter to a portal that builds a field
 | `TagAutocompleteView` | Tags in use on records the requester may see. |
 | `RorAutocompleteView` | The ROR registry. |
 
-{py:func}`~fairdm.contrib.autocomplete.views.scoped_view` `(view_class, scope)` returns the subclass of a record view that serves one scope, and `RecordAutocompleteView.for_scope(scope)` does the same. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to `as_view()` when it validates a value, as [ADR 0038](../../adr/0038-each-autocomplete-scope-is-its-own-view.md) records.
+{py:func}`~fairdm.contrib.autocomplete.views.scoped_view` `(view_class, scope)` returns the subclass of a record view that serves one scope, and `for_scope(scope)` on a view built on `ScopedAutocompleteMixin` does the same. On every other view `for_scope` returns the view itself, which serves every scope alike. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to `as_view()` when it validates a value, as [ADR 0038](../../adr/0038-each-autocomplete-scope-is-its-own-view.md) records.
 
 ```python
 from django.urls import path

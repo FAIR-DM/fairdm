@@ -108,7 +108,7 @@
 
 ````
 
-````{py:method} get_plugins_for_model(model: type[django.db.models.Model]) -> list[type[fairdm.contrib.plugins.base.Plugin]]
+````{py:method} get_plugins_for_model(model: type[django.db.models.Model]) -> list[fairdm.contrib.plugins.registration.Registration]
 :canonical: fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model
 
 ```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model

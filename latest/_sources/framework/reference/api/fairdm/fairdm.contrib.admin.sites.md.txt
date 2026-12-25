@@ -81,7 +81,7 @@ Bases: {py:obj}`django.contrib.admin.forms.AdminAuthenticationForm`
 
 `````
 
-`````{py:class} CustomAdminSite(name='admin')
+`````{py:class} CustomAdminSite(*args, **kwargs)
 :canonical: fairdm.contrib.admin.sites.CustomAdminSite
 
 Bases: {py:obj}`django.contrib.admin.AdminSite`

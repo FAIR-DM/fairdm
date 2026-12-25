@@ -23,10 +23,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.urls.urlpatterns
     :summary:
     ```
-* - {py:obj}`RECORD_VIEWS <fairdm.contrib.autocomplete.urls.RECORD_VIEWS>`
-  - ```{autodoc2-docstring} fairdm.contrib.autocomplete.urls.RECORD_VIEWS
-    :summary:
-    ```
 * - {py:obj}`CONTRIBUTOR_VIEWS <fairdm.contrib.autocomplete.urls.CONTRIBUTOR_VIEWS>`
   - ```{autodoc2-docstring} fairdm.contrib.autocomplete.urls.CONTRIBUTOR_VIEWS
     :summary:
@@ -51,16 +47,6 @@
    []
 
 ```{autodoc2-docstring} fairdm.contrib.autocomplete.urls.urlpatterns
-```
-
-````
-
-````{py:data} RECORD_VIEWS
-:canonical: fairdm.contrib.autocomplete.urls.RECORD_VIEWS
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.autocomplete.urls.RECORD_VIEWS
 ```
 
 ````

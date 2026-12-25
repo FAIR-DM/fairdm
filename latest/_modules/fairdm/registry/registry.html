@@ -803,7 +803,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            model_class: The model to register.</span>
 <span class="sd">            config_instance: The configuration that supplies the admin class.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">model_class</span> <span class="ow">in</span> <span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">_registry</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">is_registered</span><span class="p">(</span><span class="n">model_class</span><span class="p">):</span>
             <span class="k">return</span>
 
         <span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">model_class</span><span class="p">,</span> <span class="n">config_instance</span><span class="o">.</span><span class="n">get_admin_class</span><span class="p">())</span></div>

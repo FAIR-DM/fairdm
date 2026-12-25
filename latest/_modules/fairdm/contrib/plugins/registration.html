@@ -544,8 +544,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">URLPattern</span>
@@ -555,6 +554,9 @@ window.runMermaid = runMermaid;</script>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Plugin</span>
+
+    <span class="c1">#: A plugin class with the keyword arguments given to ``register``.</span>
+    <span class="n">Registration</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
 
 
 <div class="viewcode-block" id="PluginRegistry">
@@ -584,7 +586,7 @@ window.runMermaid = runMermaid;</script>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_addressing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="c1"># Each entry pairs a plugin class with the keyword arguments given to `register`.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Registration</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="PluginRegistry.register">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.register">[docs]</a>
@@ -695,7 +697,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="PluginRegistry.get_plugins_for_model">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_plugins_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">]]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_plugins_for_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Registration</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the plugins registered for a model.</span>
 
 <span class="sd">        Args:</span>
@@ -742,7 +744,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">plugin_menu</span><span class="o">.</span><span class="n">children</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">plugin_menu</span><span class="o">.</span><span class="n">children</span><span class="p">)()</span>
         <span class="n">url_patterns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">URLPattern</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 
-        <span class="k">for</span> <span class="n">plugin_class</span><span class="p">,</span> <span class="n">kwargs</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_plugins_for_model</span><span class="p">(</span><span class="n">model</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">plugin_class</span><span class="p">,</span> <span class="n">kwargs</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_plugins_for_model</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
             <span class="n">url_patterns</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
                 <span class="n">plugin_class</span><span class="o">.</span><span class="n">get_urls</span><span class="p">(</span><span class="n">menu_class</span><span class="o">=</span><span class="n">plugin_menu</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">)</span>
             <span class="p">)</span>

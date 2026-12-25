@@ -47,22 +47,6 @@
   - ```{autodoc2-docstring} fairdm.api.viewsets.under_heading
     :summary:
     ```
-* - {py:obj}`sortable_fields <fairdm.api.viewsets.sortable_fields>`
-  - ```{autodoc2-docstring} fairdm.api.viewsets.sortable_fields
-    :summary:
-    ```
-* - {py:obj}`load_relations <fairdm.api.viewsets.load_relations>`
-  - ```{autodoc2-docstring} fairdm.api.viewsets.load_relations
-    :summary:
-    ```
-* - {py:obj}`generate_viewset <fairdm.api.viewsets.generate_viewset>`
-  - ```{autodoc2-docstring} fairdm.api.viewsets.generate_viewset
-    :summary:
-    ```
-* - {py:obj}`model_to_slug <fairdm.api.viewsets.model_to_slug>`
-  - ```{autodoc2-docstring} fairdm.api.viewsets.model_to_slug
-    :summary:
-    ```
 ````
 
 ### Data
@@ -479,31 +463,3 @@ Bases: {py:obj}`fairdm.contrib.formats.rendering.FormatsViewSetMixin`, {py:obj}`
 ````
 
 `````
-
-````{py:function} sortable_fields(model, serializer_cls) -> list[str]
-:canonical: fairdm.api.viewsets.sortable_fields
-
-```{autodoc2-docstring} fairdm.api.viewsets.sortable_fields
-```
-````
-
-````{py:function} load_relations(queryset, serializer_cls)
-:canonical: fairdm.api.viewsets.load_relations
-
-```{autodoc2-docstring} fairdm.api.viewsets.load_relations
-```
-````
-
-````{py:function} generate_viewset(config: typing.Any, base_class: type = BaseViewSet) -> type
-:canonical: fairdm.api.viewsets.generate_viewset
-
-```{autodoc2-docstring} fairdm.api.viewsets.generate_viewset
-```
-````
-
-````{py:function} model_to_slug(model) -> str
-:canonical: fairdm.api.viewsets.model_to_slug
-
-```{autodoc2-docstring} fairdm.api.viewsets.model_to_slug
-```
-````

@@ -1,0 +1,75 @@
+# {py:mod}`fairdm.api.endpoints`
+
+```{py:module} fairdm.api.endpoints
+```
+
+```{autodoc2-docstring} fairdm.api.endpoints
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`require_base_serializer <fairdm.api.endpoints.require_base_serializer>`
+  - ```{autodoc2-docstring} fairdm.api.endpoints.require_base_serializer
+    :summary:
+    ```
+* - {py:obj}`sortable_fields <fairdm.api.endpoints.sortable_fields>`
+  - ```{autodoc2-docstring} fairdm.api.endpoints.sortable_fields
+    :summary:
+    ```
+* - {py:obj}`load_relations <fairdm.api.endpoints.load_relations>`
+  - ```{autodoc2-docstring} fairdm.api.endpoints.load_relations
+    :summary:
+    ```
+* - {py:obj}`generate_viewset <fairdm.api.endpoints.generate_viewset>`
+  - ```{autodoc2-docstring} fairdm.api.endpoints.generate_viewset
+    :summary:
+    ```
+* - {py:obj}`model_to_slug <fairdm.api.endpoints.model_to_slug>`
+  - ```{autodoc2-docstring} fairdm.api.endpoints.model_to_slug
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} require_base_serializer(cls: type, base: type, kind: str) -> None
+:canonical: fairdm.api.endpoints.require_base_serializer
+
+```{autodoc2-docstring} fairdm.api.endpoints.require_base_serializer
+```
+````
+
+````{py:function} sortable_fields(model, serializer_cls) -> list[str]
+:canonical: fairdm.api.endpoints.sortable_fields
+
+```{autodoc2-docstring} fairdm.api.endpoints.sortable_fields
+```
+````
+
+````{py:function} load_relations(queryset, serializer_cls)
+:canonical: fairdm.api.endpoints.load_relations
+
+```{autodoc2-docstring} fairdm.api.endpoints.load_relations
+```
+````
+
+````{py:function} generate_viewset(config: typing.Any, base_class: type = BaseViewSet) -> type
+:canonical: fairdm.api.endpoints.generate_viewset
+
+```{autodoc2-docstring} fairdm.api.endpoints.generate_viewset
+```
+````
+
+````{py:function} model_to_slug(model) -> str
+:canonical: fairdm.api.endpoints.model_to_slug
+
+```{autodoc2-docstring} fairdm.api.endpoints.model_to_slug
+```
+````
