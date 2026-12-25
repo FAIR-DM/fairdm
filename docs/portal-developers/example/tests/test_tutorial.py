@@ -128,6 +128,8 @@ def tutorial_records(curator_client):
         "/admin/sediments/sedimentsample/add/",
         name=SAMPLE["name"],
         dataset=str(dataset.pk),
+        # The browser fills Status with its default, so the page never asks for it.
+        status="https://w3id.org/fairdm/vocabularies/sample-status/unknown",
         core_number=SAMPLE["core_number"],
         depth_0=SAMPLE["depth"],
         depth_1="meter",
