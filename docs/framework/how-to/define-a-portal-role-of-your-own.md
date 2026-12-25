@@ -1,88 +1,63 @@
 # Define a portal role of your own
 
-FairDM ships four portal roles and keeps their permissions fixed. This guide adds a fifth group of your own, with the permissions you choose, and installs it with every `migrate`. Use it when your community needs a different split of rights than the shipped roles give.
+A portal role is a group whose permissions FairDM keeps exactly as declared. This how-to adds a fifth role, installed on every `migrate`, for a community whose split of rights differs from the four FairDM ships.
 
-Do not edit the permissions of a shipped role. `PortalRoles.reconcile()` puts them back on the next `migrate`, because those rights belong to FairDM's definition of the role.
+It builds on [Permissions](../guides/permissions.md#portal-roles), which explains what a role adds to a person's level on a record. The example is the sediment cores portal, which wants a **Core Librarian** who may see and change loans in the loans addon without being credited on any sample.
 
-## Steps
+Never edit the permissions of a shipped role. `PortalRoles.reconcile()` puts them back on the next `migrate`, because the rights of those roles belong to FairDM's definition of them.
 
-1. Declare the role as a `PortalRole`. Give it a name that no shipped role uses, and list each permission as `app_label.codename`.
+## Declare the role
 
-   ```python
-   # myportal/roles.py
-   from django.utils.translation import gettext_lazy as _
+1. Declare the role as a `PortalRole` in your app, with a name no shipped role uses and each permission as `app_label.codename`. Beside it, write the function that installs it. The function creates the group and sets its permissions to exactly the declaration, and never touches who is in the group:
 
-   from fairdm.portal_roles import PortalRole
-
-   REVIEWER = PortalRole(
-       name="Reviewer",
-       label=_("Reviewer"),
-       permissions=("dataset.view_dataset", "dataset.change_dataset"),
-   )
+   ```{literalinclude} ../example/cores/roles.py
+   :language: python
+   :caption: cores/roles.py
    ```
 
-2. Write the function that installs it. It creates the group and sets its permissions to exactly the declaration. It never touches who is in the group.
+   A declared permission whose row doesn't exist yet is left out of the query, so an early run finds fewer permissions. A portal's apps load before some of the apps whose permissions a role names, and a later run in the same `migrate` finds the rest.
 
-   ```python
-   # myportal/roles.py
-   from django.contrib.auth.models import Group, Permission
-   from django.db.models import Q
+2. Connect the function to `post_migrate` with no sender, as FairDM does for its own roles:
 
-
-   def install_reviewer_role(**kwargs):
-       group, _created = Group.objects.get_or_create(name=REVIEWER.name)
-       query = Q()
-       for permission in REVIEWER.permissions:
-           app_label, codename = permission.split(".", 1)
-           query |= Q(content_type__app_label=app_label, codename=codename)
-       # An empty Q() matches every permission, so a role with none is set to none.
-       group.permissions.set(Permission.objects.filter(query) if REVIEWER.permissions else [])
+   ```{literalinclude} ../example/cores/apps.py
+   :language: python
+   :caption: cores/apps.py
    ```
 
-3. Connect it to `post_migrate` with no sender, as FairDM does for its own roles. A portal's apps load before the apps whose permissions the role names, so a run may come before those permissions exist, and a later run in the same `migrate` finds them.
+3. Run the migrations:
 
-   ```python
-   # myportal/apps.py
-   from django.apps import AppConfig
-   from django.db.models.signals import post_migrate
-
-
-   class PortalConfig(AppConfig):
-       name = "myportal"
-
-       def ready(self):
-           from .roles import install_reviewer_role
-
-           post_migrate.connect(
-               install_reviewer_role, dispatch_uid="myportal.install_reviewer_role"
-           )
+   ```bash
+   uv run python manage.py migrate
    ```
 
-4. Run `uv run python manage.py migrate` and add people to the group. An administrator does this on the person's own page, in the **Groups** field. In code:
+## Assign the role
 
-   ```python
-   from django.contrib.auth.models import Group
+1. A superuser opens the person's page in the administration interface, adds **Core Librarian** to the **Groups** field and saves. Anyone else is offered the shipped roles only, because a portal's own group can hold any permission.
 
-   person.groups.add(Group.objects.get(name="Reviewer"))
+2. To do it in code, add the person to the group:
+
+   ```pycon
+   >>> from django.contrib.auth.models import Group
+   >>> person.groups.add(Group.objects.get(name="Core Librarian"))
    ```
 
-5. Ask whether a person holds the role. `PortalRoles.is_held_by` reads the group named by `role.name`, so it works with your own `PortalRole`.
+3. To ask whether a person holds the role, ask `PortalRoles.is_held_by` with your own `PortalRole`:
 
-   ```python
-   from fairdm.portal_roles import PortalRoles
-   from myportal.roles import REVIEWER
-
-   PortalRoles.is_held_by(request.user, REVIEWER)
+   ```pycon
+   >>> from cores.roles import CORE_LIBRARIAN
+   >>> from fairdm.portal_roles import PortalRoles
+   >>> PortalRoles.is_held_by(person, CORE_LIBRARIAN)
+   True
    ```
 
-   To ask what a person may do, ask the permission system with `person.has_perm("dataset.change_dataset")`. Do not branch on a role name.
+   To ask what a person may do, ask `person.has_perm("loans.change_loan")` and never branch on a role name.
 
-## What the role does not get
+## What the role gets
 
-A group of your own works the way Django groups work. It does not get what the shipped roles get:
+The person holds the permissions of the group wherever Django asks a model-wide question, so `person.has_perm("loans.change_loan")` is `True`. A group of your own does not get what the shipped roles get:
 
-- Its permissions are not carried to individual records. A person who holds `dataset.change_dataset` only through your group is refused on every dataset, public or private, because `PortalRolePermissionBackend` answers only for the four shipped roles. To give a person rights on a record, list them on it with a level. See [How to credit a person on a record](credit-a-person-on-a-record.md).
-- It does not open the administration interface. Only the roles in `PortalRoles.rights_carrying()` do.
-- It is not listed on the portal's **Team** page, which reads the four shipped roles.
+- **No right on individual records.** `PortalRoles.reaches_every_record(person, "loans.change_loan")` is `False`, because the backend that carries a permission to every record answers only for the four shipped roles. To give a person rights on one record, [credit them on it at a level](../guides/contributors-and-credit.md).
+- **No administration interface.** Only the roles in `PortalRoles.rights_carrying()` open it, and the Core Librarian is not one.
+- **No place on the Team page**, which lists the shipped roles.
 
-For the reasons behind these limits, see [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md). The classes and functions are listed in [Portal roles in code](../reference/portal-roles.md).
+[ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md) records why the role is the unit of portal-wide rights. The classes and functions are in the [portal roles reference](../reference/portal-roles.md).
