@@ -88,14 +88,25 @@ class ApiDescription:
         )
 
     def limits(self) -> str:
-        """List the request limits as the settings hold them.
+        """List the API's request limits as the settings hold them.
+
+        Only the scopes of the API's own throttle classes are listed. The rates
+        dictionary also holds the limits of other addresses, such as the site search.
 
         Returns:
             A Markdown section with one line per configured rate, or an empty section
             when no rate is set.
         """
         rates = api_settings.DEFAULT_THROTTLE_RATES or {}
-        lines = [f"- `{scope}`: {rate}" for scope, rate in rates.items() if rate]
+        scopes = {
+            getattr(throttle, "scope", None)
+            for throttle in api_settings.DEFAULT_THROTTLE_CLASSES
+        }
+        lines = [
+            f"- `{scope}`: {rate}"
+            for scope, rate in rates.items()
+            if rate and scope in scopes
+        ]
         if not lines:
             return "### Limits\n\nThe portal sets no limit on requests."
         return (

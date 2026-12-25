@@ -579,9 +579,9 @@ def test_each_kind_matches_the_fields_the_table_gives():
         "keywords__search_text",
     }
     assert fields(search.SampleKind) == {"name", "local_id", "uuid"}
-    assert fields(search.MeasurementKind) == {"name", "uuid"}
-    assert fields(search.PeopleKind) == {"name"}
-    assert fields(search.OrganizationKind) == {"name"}
+    assert fields(search.MeasurementKind) == {"name", "local_id", "uuid"}
+    assert fields(search.PeopleKind) == {"name", "alternative_names"}
+    assert fields(search.OrganizationKind) == {"name", "alternative_names"}
 
 
 @pytest.mark.django_db
@@ -1916,7 +1916,7 @@ def test_a_project_with_a_public_dataset_and_a_sample_with_measurements_refuse_d
 
 
 def test_the_api_settings_have_the_defaults_the_page_gives():
-    from fairdm.api import throttling
+    from fairdm import throttling
 
     rest = settings.REST_FRAMEWORK
     assert rest["PAGE_SIZE"] == 100

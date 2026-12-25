@@ -483,7 +483,7 @@ Two writes that reach the same record at once are applied in turn and the later 
 
 ## Limits and origins
 
-Four throttles in {py:mod}`fairdm.api.throttling` limit each caller over a minute and over a day, and a signed-in caller is allowed more than an anonymous one. Every rate is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` under the scope on its class.
+Four throttles in {py:mod}`fairdm.throttling` limit each caller over a minute and over a day, and a signed-in caller is allowed more than an anonymous one. Every rate is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]` under the scope on its class.
 
 | Throttle class | Scope | Default rate |
 |---|---|---|

@@ -249,7 +249,7 @@ def test_a_public_sample_is_readable_by_a_visitor_and_a_private_project_is_not(s
 def test_the_throttles_and_their_rates_are_the_ones_the_guide_lists():
     from django.conf import settings
 
-    from fairdm.api import throttling
+    from fairdm import throttling
 
     assert [
         cls.scope
@@ -265,6 +265,9 @@ def test_the_throttles_and_their_rates_are_the_ones_the_guide_lists():
         "anon_day": "2000/day",
         "user_burst": "120/minute",
         "user_day": "20000/day",
+        "search_anon_burst": "30/minute",
+        "search_panel_anon_burst": "120/minute",
+        "search_anon_day": "1000/day",
     }
 
 
