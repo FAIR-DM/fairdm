@@ -72,7 +72,7 @@ class MySampleConfig(ModelConfiguration):
     fields = ["name", "location", "date"]
 ```
 
-See `docs/framework/reference/registering-types/registry.md` for details.
+See `docs/framework/reference/registry.md` for details.
 
 ## Best Practices
 

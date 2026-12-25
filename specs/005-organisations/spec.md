@@ -287,4 +287,4 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/contrib/onboarding/organization_views.py`, `organization_forms.py`, `picker.py`, `urls.py`, `templates/onboarding/organizations/`, `templates/onboarding/welcome/affiliations.html`; `views.py` (`AffiliationsStepView`)
 - `fairdm/contrib/autocomplete/fields.py` (`RorChoiceField`), `views.py` (`RorAutocompleteView`)
 - `fairdm/menus.py`; `demo/seed/organization_management.py`
-- Docs: `docs/users/community/organizations.md`, `docs/users/set-up-your-profile.md`, `docs/framework/reference/forms-and-filters/record-fields.md`
+- Docs: `docs/users/community/organizations.md`, `docs/users/set-up-your-profile.md`, `docs/framework/reference/record-fields.md`

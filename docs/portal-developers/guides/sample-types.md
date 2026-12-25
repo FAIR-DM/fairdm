@@ -110,6 +110,6 @@ Every sample opens on a shared overview page that shows only the fields all samp
 :caption: sediments/templates/sediments/sedimentsample_overview.html
 ```
 
-The template's name is `<app_label>/<model_name>_overview.html`, in lowercase, and there is nothing to register. It extends `sample/sample_overview.html`, and in it `sample` is the record as its own type, so its fields are there to show. Every block you leave alone keeps the shared content, such as the history, the measurements, the side column and the citation. The [overview page blocks](../../framework/reference/record-pages/overview-page-blocks.md) are listed with what each one shows.
+The template's name is `<app_label>/<model_name>_overview.html`, in lowercase, and there is nothing to register. It extends `sample/sample_overview.html`, and in it `sample` is the record as its own type, so its fields are there to show. Every block you leave alone keeps the shared content, such as the history, the measurements, the side column and the citation. The [overview page blocks](../../framework/reference/overview-page-blocks.md) are listed with what each one shows.
 
 A type that subclasses another type uses its parent's page until it has a template of its own. A type with no template anywhere in its line uses the shared page.

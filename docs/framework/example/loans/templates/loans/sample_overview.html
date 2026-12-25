@@ -1,0 +1,10 @@
+{% extends "sample/sample_overview.html" %}
+{% load i18n loans %}
+
+{% block overview.manage %}
+  {{ block.super }}
+  {% loans_for sample as loan_pages %}
+  {% if loan_pages.request %}
+    <c-button href="{{ loan_pages.request }}" text="{% translate 'Request a loan' %}" icon="share" size="sm" />
+  {% endif %}
+{% endblock overview.manage %}

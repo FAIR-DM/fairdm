@@ -1,0 +1,15 @@
+{% load i18n %}
+<c-card border size="sm">
+  <c-card.body>
+    <c-contributor.item :contributor="loan.borrower" secondary="{{ loan.purpose }}" />
+  </c-card.body>
+  <c-card.footer>
+    <c-badge text="{{ loan.get_status_display }}" size="sm" soft />
+    {% if loan.can_decide %}
+      <c-slot name="end">
+        <c-button text="{% translate "Decide" %}" icon="edit" size="sm"
+                  href="{% url 'sample:loans-loan-decision' uuid=loan.sample.uuid pk=loan.pk %}" />
+      </c-slot>
+    {% endif %}
+  </c-card.footer>
+</c-card>

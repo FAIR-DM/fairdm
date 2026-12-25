@@ -10,7 +10,7 @@ Every account below uses the password `password`. Sign in at `/account-center/lo
 
 | Command | Ships with | Accounts | For |
 |---|---|---|---|
-| `create_dev_accounts` | The `fairdm` package | Five at `example.com`, one for each portal role and one holding none | Seeing what each [portal role](../../framework/reference/roles-and-permissions/portal-roles.md) can do |
+| `create_dev_accounts` | The `fairdm` package | Five at `example.com`, one for each portal role and one holding none | Seeing what each [portal role](../../framework/reference/portal-roles.md) can do |
 | `seed_overviews` | The demo application only | Three at `example.com`: `regular.user`, `staff.user` and `super.user` | Opening the overview pages as a visitor, as a team member and as an administrator |
 | `seed_contributors` | The demo application only | The same three, and the Data Curator account of `create_dev_accounts` | Opening a record's Contributors tab in every state it has, and stepping in on a record as a data curator |
 | `seed_profiles` | The demo application only | Five more at `example.com` around the organization `regular.user` owns | Opening and saving an organization's editing page as each kind of person around it |

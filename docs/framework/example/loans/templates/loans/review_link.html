@@ -1,0 +1,5 @@
+{% load i18n plugin_tags %}
+{% holds_level "edit" object as can_edit %}
+{% if can_edit %}
+  <c-button text="{% translate "Review loan requests" %}" icon="share" href="{% plugin_url 'loans' %}" />
+{% endif %}

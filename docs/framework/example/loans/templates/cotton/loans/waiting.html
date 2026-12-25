@@ -1,0 +1,20 @@
+{# @description The loan requests waiting for the signed-in person to decide, oldest first, each with a button to decide it. #}
+{# @prop loans:list | description:"The loans to list, as waiting_loans returns them." #}
+{% load i18n %}
+<c-vars loans />
+<c-overview.panel title="{% translate 'Loans to decide' %}" count="{{ loans|length }}" data-card="loans-waiting">
+  <ul class="ov-rows">
+    {% for loan in loans %}
+      <c-overview.row kind="sample" icon="share" href="{{ loan.sample.get_absolute_url }}" title="{{ loan.sample.name }}">
+        <c-slot name="meta">
+          <span>{{ loan.borrower.name }}</span>
+          <span>{{ loan.purpose|truncatechars:60 }}</span>
+        </c-slot>
+        <c-slot name="end">
+          <c-button text="{% translate 'Decide' %}" icon="edit" size="sm"
+                    href="{% url 'sample:loans-loan-decision' uuid=loan.sample.uuid pk=loan.pk %}" />
+        </c-slot>
+      </c-overview.row>
+    {% endfor %}
+  </ul>
+</c-overview.panel>
