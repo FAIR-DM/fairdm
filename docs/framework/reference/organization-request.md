@@ -1,31 +1,90 @@
 # OrganizationRequest
 
-`OrganizationRequest` is a person's request to manage an organization, kept while it waits and after it is decided. Requests are ordered newest first.
+{py:class}`~fairdm.contrib.contributors.models.OrganizationRequest` is one person's request to manage one organization. It waits until the people it goes to decide it and stays afterwards as the record of what was decided.
 
-## Import
+```python
+from fairdm.contrib.contributors.models import Organization, OrganizationRequest, Person
 
-Import `OrganizationRequest` from `fairdm.contrib.contributors.models`.
+OrganizationRequest.objects.create(
+    person=Person.objects.get(name="Ada Lovelace"),
+    organization=Organization.objects.get(name="GFZ Helmholtz Centre"),
+    evidence=OrganizationRequest.Evidence.WORD,
+    goes_to=OrganizationRequest.GoesTo.MANAGERS,
+)
+```
+
+The row holds only the request. Creating, routing and deciding it are done by the [managing service](managing.md) and shown to reviewers through [review requests](review-requests.md). The model has no admin listing. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches the whole flow.
 
 ## Fields
 
-`OrganizationRequest` has no admin listing.
-
-| Field | Type | Default | Meaning | Valid values |
+| Field | Type | Default | Null, blank | Help text |
 |---|---|---|---|---|
-| `person` | `ForeignKey` to the user model | Required | The person asking. Reverse accessor `organization_requests`. Deleting the person deletes the request | A person |
-| `organization` | `ForeignKey` to `Organization` | Required | The organization asked for. Reverse accessor `manage_requests`. Deleting the organization deletes the request | An organization |
-| `evidence` | `CharField` | Required | What the person gives as proof | A value of `OrganizationRequest.Evidence`: `email-domain` or `word` |
-| `evidence_detail` | `CharField` | Empty | The email address given as proof, empty for a word | Text, 255 characters at most |
-| `goes_to` | `CharField` | Required | Who decides the request | A value of `OrganizationRequest.GoesTo`: `managers`, `community` or `domain` |
-| `position` | `CharField` | Empty | The person's role at the organization | Text, 255 characters at most |
-| `note` | `TextField` | Empty | What the person adds for whoever decides | Text |
-| `status` | `CharField` | `pending` | Where the request stands | A value of `OrganizationRequest.Status`: `pending`, `approved` or `declined` |
-| `added` | `DateTimeField` | Set once, on creation | When the request was made. Requests are ordered by it | Not set by hand |
-| `modified` | `DateTimeField` | Set on every save | When the request was last saved | Not set by hand |
-| `decided_by` | `ForeignKey` to the user model | `None` | Who decided the request. Deleting that person leaves it empty. No reverse accessor | A person or `None` |
-| `decided` | `DateTimeField` | `None` | When it was decided | A date and time or `None` |
-| `decision_note` | `TextField` | Empty | What the decider adds for the person | Text |
+| `person` | `ForeignKey` to the user model, `CASCADE`, reverse accessor `organization_requests` | None, required | No, no | The person who asks to manage the organization. |
+| `organization` | `ForeignKey` to `Organization`, `CASCADE`, reverse accessor `manage_requests` | None, required | No, no | The organization the person asks to manage. |
+| `evidence` | `CharField(max_length=16)`, choices `Evidence` | None, required | No, no | What the person gives as proof that they should manage it. |
+| `evidence_detail` | `CharField(max_length=255)` | `""` | No, yes | The email address the person gives as proof, empty for a word. |
+| `goes_to` | `CharField(max_length=16)`, choices `GoesTo` | None, required | No, no | Who decides the request. |
+| `position` | `CharField(max_length=255)` | `""` | No, yes | The person's role at the organization. |
+| `note` | `TextField` | `""` | No, yes | What the person adds for whoever decides the request. |
+| `status` | `CharField(max_length=16)`, choices `Status` | `pending` | No, no | Whether the request waits, is approved or is declined. |
+| `decided_by` | `ForeignKey` to the user model, `SET_NULL`, no reverse accessor | `None` | Yes, yes | The person who decided the request. |
+| `decided` | `DateTimeField` | `None` | Yes, yes | When the request was decided. |
+| `decision_note` | `TextField` | `""` | No, yes | What the person who decided adds for the person who asked. |
+| `added` | `DateTimeField(auto_now_add=True)` | Set on creation | No, no | The date and time this record was added to the database. |
+| `modified` | `DateTimeField(auto_now=True)` | Set on every save | No, no | The date and time this record was last modified. |
 
-## Constraints
+`Meta` names the model "organization request" and orders rows by `-added`, newest first. `__str__()` returns the person and the organization joined by ` - `.
 
-A person has at most one pending request for an organization: a `UniqueConstraint` on `person` and `organization` applies only while `status` is `pending`, so a decided request never blocks a new one. One index on `organization`, `status` and `goes_to` serves the lookup of an organization's waiting requests by who decides them.
+```python
+from fairdm.contrib.contributors.models import Person
+
+ada = Person.objects.get(name="Ada Lovelace")
+ada.organization_requests.filter(status="pending")
+```
+
+## Choices
+
+Each is a `TextChoices` nested in the model.
+
+| Class | Value | Label |
+|---|---|---|
+| `Evidence` | `email-domain` | An email address at the organization |
+| `Evidence` | `word` | My word |
+| `GoesTo` | `managers` | The organization's managers |
+| `GoesTo` | `community` | The community |
+| `GoesTo` | `domain` | The owner of the email domain |
+| `Status` | `pending` | Pending |
+| `Status` | `approved` | Approved |
+| `Status` | `declined` | Declined |
+
+```python
+from fairdm.contrib.contributors.models import OrganizationRequest
+
+OrganizationRequest.Status.PENDING.value  # "pending"
+OrganizationRequest.GoesTo.DOMAIN.label  # "The owner of the email domain"
+```
+
+## Constraints and index
+
+| Name | Rule |
+|---|---|
+| `unique_pending_request_per_person_and_organization` | A person has at most one request for an organization while its `status` is `pending`. A decided request never blocks a new one |
+| `orgrequest_org_status_goes_idx` | An index on `organization`, `status` and `goes_to`, for the lookup of an organization's waiting requests by who decides them |
+
+A second pending request for the same pair raises an `IntegrityError`.
+
+## Manager
+
+`OrganizationRequest.objects` is an `OrganizationRequestManager`.
+
+| Method | Takes | Returns | What it does |
+|---|---|---|---|
+| `waiting_for(decider)` | `decider`, a value of `GoesTo` | Queryset | The pending requests that go to that decider, oldest first, with `person` and `organization` fetched |
+
+```python
+from fairdm.contrib.contributors.models import OrganizationRequest
+
+OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.MANAGERS)
+```
+
+See the generated entry {py:meth}`~fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for`.
