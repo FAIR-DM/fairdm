@@ -7,6 +7,7 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.template import Context, Template
 from django.test import RequestFactory
+from reference import rest_api
 from sediments.factories import SedimentSampleFactory
 
 from fairdm.contrib.contributors.services.crediting import Crediting
@@ -20,7 +21,9 @@ LIBRARIES = "{% load fairdm plugin_tags contributor_tags %}"
 def snippets(path):
     """The examples of a template file, by the name on their marker line."""
     parts = re.split(r"^\{# example: ([\w-]+) #\}\n", path.read_text(), flags=re.M)
-    return {name: body.strip() for name, body in zip(parts[1::2], parts[2::2], strict=True)}
+    return {
+        name: body.strip() for name, body in zip(parts[1::2], parts[2::2], strict=True)
+    }
 
 
 def render(example, show="", **context):
@@ -138,3 +141,10 @@ class TestTemplateTagExamples:
         assert render("has-role", contribution=credit) == ""
         out = render("split-contributors", "{{ split.total }}", dataset=dataset)
         assert out == "1"
+
+
+class TestRestApiExamples:
+    def test_a_record_address_is_built_from_its_type_and_identifier(self):
+        address = rest_api.record_address()
+
+        assert address == ("/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/")

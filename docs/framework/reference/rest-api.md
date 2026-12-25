@@ -28,11 +28,13 @@ Every route name is in the `api` namespace, so it never clashes with a page of t
 
 `{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.endpoints.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
 
-```pycon
->>> from django.urls import reverse
->>> reverse("api:samples-sediment-samples-detail", kwargs={"uuid": "smgvQVKcvohr7ManTzLJL8J"})
-'/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/'
+```{literalinclude} ../example/reference/rest_api.py
+:language: python
+:start-at: def record_address
+:caption: reference/rest_api.py
 ```
+
+With a record's short identifier, `reverse` gives `/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/`.
 
 ## Records
 
