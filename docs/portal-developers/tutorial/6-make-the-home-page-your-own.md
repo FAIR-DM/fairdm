@@ -15,7 +15,7 @@ Open `config/settings.py` and add these lines at the end of the file:
 :end-before: MVP_CONFIG
 ```
 
-`PORTAL_DESCRIPTION` is what the about section of the home page says. `HOME_PAGE_CONFIG` sets the words at the top of the page, the hero. `{site_name}` in the title becomes the portal's name, `Sediment Cores`, and `lead` is the sentence under it. The [home page and look guide](../guides/home-page-and-look.md#the-home-pages-words) lists the other keys.
+`PORTAL_DESCRIPTION` is what the about section of the home page says. `HOME_PAGE_CONFIG` sets the words at the top of the page, the hero. `{site_name}` in the title becomes the portal's name, `Sediment Cores`, and `lead` is the sentence under it. The hero takes [a few more keys](../guides/home-page-and-look.md#the-home-pages-words), such as a small line above the title, the logo and a picture beside the words.
 
 ## Choose the theme
 

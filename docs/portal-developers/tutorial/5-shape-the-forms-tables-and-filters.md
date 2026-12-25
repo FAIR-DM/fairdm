@@ -13,7 +13,7 @@ Create `sediments/forms.py` with these lines:
 :caption: sediments/forms.py
 ```
 
-`SedimentSampleForm` draws the name, the dataset and the local ID first, then the core's fields under the legend **Core**, then the location and the status under **Where and in what state**. `clean_core_number()` stores every core number in capitals, so `c-14` and `C-14` name one core. `GrainSizeMeasurementForm` refuses a measurement whose uncertainty is larger than its value, and says `The uncertainty can't be larger than the value.` beside the field. Both build on a base that FairDM provides, so each keeps what every sample or measurement form needs, as the [forms, tables, filters and admin guide](../guides/forms-tables-filters-and-the-admin.md#a-form) describes.
+`SedimentSampleForm` draws the name, the dataset and the local ID first, then the core's fields under the legend **Core**, then the location and the status under **Where and in what state**. `clean_core_number()` stores every core number in capitals, so `c-14` and `C-14` name one core. `GrainSizeMeasurementForm` refuses a measurement whose uncertainty is larger than its value, and says `The uncertainty can't be larger than the value.` beside the field. Both build on [a base that FairDM provides](../guides/forms-tables-filters-and-the-admin.md#a-form), so each keeps what every sample or measurement form needs.
 
 ## Shape the table
 
@@ -57,7 +57,7 @@ Create `sediments/serializers.py`:
 :caption: sediments/serializers.py
 ```
 
-The serializer adds `result` to what the API returns for a grain size measurement, the value written as the portal shows it. [The API guide](../guides/the-api.md#a-serializer-of-its-own) describes the serializers FairDM provides.
+The serializer adds `result` to what the API returns for a grain size measurement, the value written as the portal shows it, built on one of the [serializers FairDM provides](../guides/the-api.md#a-serializer-of-its-own).
 
 ## Register the classes
 

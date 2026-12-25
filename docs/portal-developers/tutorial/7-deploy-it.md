@@ -34,7 +34,7 @@ gpg --quick-generate-key "Sediment portal backups <backups@cores.example.org>" r
 gpg --armor --export backups@cores.example.org | awk '{printf "%s\\n", $0}'
 ```
 
-The second command prints the public key on one line, with `\n` for each line break. Keep that output for the next step, and keep the private key as [the backup guide](../how-to/back-up-a-portal.md#encrypt-the-backups) says, because nothing can decrypt a backup without it.
+The second command prints the public key on one line, with `\n` for each line break. Keep that output for the next step, and keep the private key in a password manager or on an offline medium, apart from the backups, because [nothing can decrypt a backup without it](../how-to/back-up-a-portal.md#encrypt-the-backups).
 
 ## Prepare the server
 
