@@ -1,17 +1,22 @@
 """The examples on the template tags, REST API, import, table, block and plugin pages run."""
 
+import copy
 import re
 from pathlib import Path
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.template import Context, Template
-from django.test import RequestFactory
-from reference import rest_api
+from django.template.loader import get_template
+from django.test import RequestFactory, override_settings
+from reference import rest_api, table_schema
 from sediments.factories import SedimentSampleFactory
+from sediments.models import SedimentSample
 
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory
+from fairdm.registry import registry
 
 EXAMPLE = Path(__file__).resolve().parents[1]
 TAGS = EXAMPLE / "reference" / "templates" / "reference" / "tags.html"
@@ -148,3 +153,73 @@ class TestRestApiExamples:
         address = rest_api.record_address()
 
         assert address == ("/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/")
+
+
+@pytest.fixture
+def config():
+    return registry.get_for_model(SedimentSample)
+
+
+@pytest.fixture
+def schema(config):
+    return config.get_table_schema()
+
+
+@pytest.mark.django_db
+class TestTableSchemaExamples:
+    def test_the_first_headings_are_the_identifiers(self):
+        assert table_schema.schema_headings() == ["portal_id", "local_id", "name"]
+
+    def test_a_schema_finds_a_column_and_describes_itself(self, schema):
+        column, name, groups = table_schema.schema_methods(schema)
+
+        assert column.name == "local_id"
+        assert name == "sedimentsample"
+        assert groups == ["ids", "own", "shared"]
+
+    def test_a_column_reports_how_it_is_read(self, schema):
+        found = table_schema.column_members(schema)
+
+        assert found["type"] == "number"
+        assert found["widget"] == "QuantityCellWidget"
+        assert found["importable"] is True
+
+    def test_the_builder_functions_read_one_field(self, config):
+        found = table_schema.builder_functions(config)
+
+        assert found["kind"] == "quantity"
+        assert found["required"] is False
+        assert found["columns"] > 5
+
+    def test_a_widget_writes_the_cell_of_a_record(self, schema):
+        sample = SedimentSampleFactory(core_number="C-14")
+
+        found = table_schema.widget_functions(schema, sample)
+
+        assert found == ("TextCellWidget", "C-14")
+
+    def test_the_boolean_widget_reads_a_german_yes(self, schema):
+        assert table_schema.clean_yes(schema) is True
+
+    def test_the_definition_of_the_sediment_samples(self):
+        assert table_schema.definition_methods() == ("sample", "sedimentsample")
+
+    def test_the_registry_lists_every_sample_definition(self):
+        formats, names = table_schema.registry_methods()
+
+        assert "csv" in formats
+        assert "sedimentsample" in names
+
+    def test_the_column_guide_draws_a_table_for_each_group(self, schema):
+        templates = copy.deepcopy(settings.TEMPLATES)
+        templates[0]["DIRS"] = [
+            EXAMPLE / "reference" / "templates",
+            *templates[0]["DIRS"],
+        ]
+        with override_settings(TEMPLATES=templates):
+            html = get_template("reference/table_schema.html").render(
+                {"schema": schema}
+            )
+
+        assert "local_id" in html
+        assert "core_number" in html
