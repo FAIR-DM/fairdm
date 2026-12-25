@@ -12,18 +12,18 @@ except ManagingRefused as refused:
     message = str(refused)
 ```
 
-The [contributors guide](../guides/contributors-and-credit.md#managing-organizations) teaches how the routes are used, and the [accounts guide](../guides/accounts-and-profiles.md#the-review-page) how a community manager decides the requests that go to them. The models are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), and a person's address at an organization is found by [Affiliating](affiliating.md#confirmed_email_at).
+The [contributors guide](../guides/contributors-and-credit.md#managing-organizations) teaches how the routes are used, and the [accounts guide](../guides/accounts-and-profiles.md#the-review-page) how a community manager decides the requests that go to them. The models are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), and a person's address at an organization is found by {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`.
 
 ## The Managing class
 
-`Managing(organization, by=None)` takes the organization and the person acting, `None` when nobody acts. Every method that writes locks the organization's row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well. See {py:class}`~fairdm.contrib.contributors.services.managing.Managing`.
+{py:class}`Managing(organization, by=None) <fairdm.contrib.contributors.services.managing.Managing>` takes the organization and the person acting, `None` when nobody acts. Every method that writes locks the organization's row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well.
 
 | Attribute | Type | What it holds |
 |---|---|---|
 | `organization` | `Organization` | The organization |
 | `by` | `Person` or `None` | The person acting |
 
-### route_for
+### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.route_for`
 
 `route_for(person)` returns a `Route` and changes nothing. The first line that fits decides:
 
@@ -34,21 +34,19 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 | `domain` | Nobody manages the organization and the person has a verified address at one of its domains |
 | `community` | None of the above |
 
-See {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.route_for`.
-
 ```python
 managing.route_for(ada).kind  # "domain"
 ```
 
-### has_waiting_request
+### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.has_waiting_request`
 
-`has_waiting_request(person)` returns `True` when the person has a pending `OrganizationRequest` for the organization. See {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.has_waiting_request`.
+`has_waiting_request(person)` returns `True` when the person has a pending `OrganizationRequest` for the organization.
 
 ```python
 managing.has_waiting_request(ada)
 ```
 
-### take_control
+### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.take_control`
 
 `take_control(person, position="", note="")` returns the recorded `OrganizationRequest` and follows the route:
 
@@ -58,15 +56,15 @@ managing.has_waiting_request(ada)
 | `managers`, `community` | A waiting request is recorded with the evidence `email-domain` and the address when the person has one, `word` otherwise. `goes_to` is the route, and the position and note are kept. No affiliation changes |
 | `manager` | Refused |
 
-Refused with "You already manage %(organization)s." on the `manager` route, and with "You already have a request to manage %(organization)s waiting." when one waits and the route is not `domain`. Nothing is saved. See {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.take_control`.
+Refused with "You already manage %(organization)s." on the `manager` route, and with "You already have a request to manage %(organization)s waiting." when one waits and the route is not `domain`. Nothing is saved.
 
 ```python
 managing.take_control(ada, position="Librarian", note="Listed on the staff page")
 ```
 
-### people_waiting
+### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.people_waiting`
 
-`people_waiting()` returns a `Waiting`: the current pending affiliations and the waiting requests that go to the managers, each oldest first. See {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.people_waiting`.
+`people_waiting()` returns a `Waiting`: the current pending affiliations and the waiting requests that go to the managers, each oldest first.
 
 ```python
 managing.people_waiting().count
@@ -116,9 +114,9 @@ managing.hand_over(administrator_affiliation)
 | `lock()` | Nothing. Locks the organization's row until the surrounding transaction ends, so call it inside `transaction.atomic()` |
 | `raise_affiliation(person, kind)` | The person's affiliation, current and of at least `kind`. An existing one has its end date cleared and keeps the higher type |
 
-## Route
+## {py:class}`~fairdm.contrib.contributors.services.managing.Route`
 
-`Route` is a named tuple returned by `route_for`. See {py:class}`~fairdm.contrib.contributors.services.managing.Route`.
+`Route` is a named tuple returned by `route_for`.
 
 | Field | Type | What it holds |
 |---|---|---|
@@ -126,9 +124,9 @@ managing.hand_over(administrator_affiliation)
 | `email` | `str` or `None` | The person's first verified address at the organization's domains |
 | `managers` | queryset | The organization's current owner and administrator affiliations |
 
-## Waiting
+## {py:class}`~fairdm.contrib.contributors.services.managing.Waiting`
 
-`Waiting` is a named tuple returned by `people_waiting`. See {py:class}`~fairdm.contrib.contributors.services.managing.Waiting`.
+`Waiting` is a named tuple returned by `people_waiting`.
 
 | Field | Type | What it holds |
 |---|---|---|
@@ -136,9 +134,9 @@ managing.hand_over(administrator_affiliation)
 | `requests` | list | The waiting requests that go to the managers, oldest first |
 | `count` | property | `len(affiliations) + len(requests)` |
 
-## ManagingRefused
+## {py:class}`~fairdm.contrib.contributors.services.managing.ManagingRefused`
 
-`ManagingRefused` is an `Exception` whose message is the sentence the person reads, in their language. See {py:class}`~fairdm.contrib.contributors.services.managing.ManagingRefused`.
+`ManagingRefused` is an `Exception` whose message is the sentence the person reads, in their language.
 
 ```python
 try:
@@ -147,9 +145,9 @@ except ManagingRefused as refused:
     str(refused)  # "You cannot change your own standing."
 ```
 
-## OrganizationPeopleView
+## {py:class}`~fairdm.contrib.onboarding.organization_views.OrganizationPeopleView`
 
-`OrganizationPeopleView` draws the people of one organization at `manage/organizations/<uuid>/people/`, named `onboarding:organization-people`. The organization is found by its `uuid`, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom `Organization.is_editable_by` is false gets 403. See {py:class}`~fairdm.contrib.onboarding.organization_views.OrganizationPeopleView`.
+`OrganizationPeopleView` draws the people of one organization at `manage/organizations/<uuid>/people/`, named `onboarding:organization-people`. The organization is found by its `uuid`, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom `Organization.is_editable_by` is false gets 403.
 
 The page posts one `action` with the primary key of the row, an affiliation as `aff` or a request as `req`. The row is fetched among the organization's own, so another organization's row is a 404, and an unknown `action` redirects to the page. A change that is made shows its message as a success and a `ManagingRefused` shows its sentence as an error. Either way the page redirects to itself.
 
@@ -189,9 +187,9 @@ These four views all require sign-in.
 reverse("onboarding:organization-take-control", kwargs={"uuid": survey.uuid})
 ```
 
-## TakeControlForm
+## {py:class}`~fairdm.contrib.onboarding.organization_forms.TakeControlForm`
 
-`TakeControlForm(data, route=kind)` has a `position` (up to 255 characters, optional) and a `note` (optional), and no `form` tag. `route` is `domain`, `managers` or `community`, and on `domain` the form has no `note`. See {py:class}`~fairdm.contrib.onboarding.organization_forms.TakeControlForm`.
+`TakeControlForm(data, route=kind)` has a `position` (up to 255 characters, optional) and a `note` (optional), and no `form` tag. `route` is `domain`, `managers` or `community`, and on `domain` the form has no `note`.
 
 ```python
 from fairdm.contrib.onboarding.organization_forms import TakeControlForm
@@ -199,9 +197,9 @@ from fairdm.contrib.onboarding.organization_forms import TakeControlForm
 list(TakeControlForm(route="domain").fields)  # ["position"]
 ```
 
-## NewOrganizationForm
+## {py:class}`~fairdm.contrib.onboarding.organization_forms.NewOrganizationForm`
 
-`NewOrganizationForm(data, person=person)` adds an organization with the person as its owner. See {py:class}`~fairdm.contrib.onboarding.organization_forms.NewOrganizationForm`.
+`NewOrganizationForm(data, person=person)` adds an organization with the person as its owner.
 
 | Field | Type | What it takes |
 |---|---|---|
@@ -225,9 +223,9 @@ form = NewOrganizationForm(
 )
 ```
 
-## OrganizationPicker
+## {py:class}`~fairdm.contrib.onboarding.picker.OrganizationPicker`
 
-`OrganizationPicker` subclasses `AffiliationPicker`. It has no ORCID group and lists nothing until a name is typed. `portal` holds the portal's matches, the person's own among them, as dictionaries with `organization`, `url`, `facts` (place, kind, what it is part of, its other names and whether it has managers) and `managed` (`None` with `parent=True`). See {py:class}`~fairdm.contrib.onboarding.picker.OrganizationPicker`.
+`OrganizationPicker` subclasses `AffiliationPicker`. It has no ORCID group and lists nothing until a name is typed. `portal` holds the portal's matches, the person's own among them, as dictionaries with `organization`, `url`, `facts` (place, kind, what it is part of, its other names and whether it has managers) and `managed` (`None` with `parent=True`).
 
 | Name | What it does |
 |---|---|

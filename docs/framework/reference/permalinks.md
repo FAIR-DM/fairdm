@@ -1,8 +1,8 @@
 # Permalinks
 
-A record's permalink is `/` followed by its portal ID, and it opens the record whatever the address of its pages is today. Reach for this page to find the route, the helper that builds the link and the pattern that matches it.
+A record's permalink is `/` followed by its portal ID, and it opens the record whatever the address of its pages is today.
 
-The [records guide](../guides/records.md#permanent-links) teaches what a portal does with permalinks. A portal ID is the record's `uuid`, and the first letter says which kind of record it names.
+The entries below give the route, the helper that builds the link and the pattern that matches it. A portal ID is the record's `uuid`, and the first letter says which kind of record it names.
 
 ## The route
 

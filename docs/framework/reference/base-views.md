@@ -1,8 +1,8 @@
 # Base views
 
-FairDM's base views are the classes a page of a portal or an addon subclasses and configures: seven in `fairdm.views`, and two mixins for views that sit behind a record. Reach for this page to find the attribute that changes what a page draws.
+FairDM's base views are the classes a page of a portal or an addon subclasses and configures: seven in `fairdm.views`, and two mixins for views that sit behind a record.
 
-Each base view puts django-mvp's view under django-meta's `MetadataMixin`, which adds a `meta` object to the context. django-mvp draws the page inside the application shell. The [views guide](../guides/views.md#seven-views) teaches how the layers fit, and the [home page reference](../../portal-developers/reference/home-page.md) covers the one view this page leaves out.
+The tables below give each view's attributes and the `get_*` methods that change what a page draws. Each base view puts django-mvp's view under django-meta's `MetadataMixin`, which adds a `meta` object to the context. django-mvp draws the page inside the application shell. The home page view is not one of them and has its own entry in the [home page reference](../../portal-developers/reference/home-page.md).
 
 | To build | Subclass | Based on |
 |---|---|---|
@@ -213,7 +213,7 @@ class LoanDelete(FairDMDeleteView):
 
 ## `RelatedObjectMixin`
 
-For a view behind the page of a core record. It fetches the record from the address and puts it in the context. List it before the view class. The [views guide](../guides/views.md#behind-a-record) teaches when to use it, and a page reached through a registered address is a [plugin](plugins.md) instead.
+For a view behind the page of a core record. It fetches the record from the address and puts it in the context. List it before the view class. A page reached through a registered address is a [plugin](plugins.md) instead.
 
 | Name | Type | Default | What it does |
 |---|---|---|---|

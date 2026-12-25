@@ -10,11 +10,11 @@ ada = Person.objects.get(name="Ada Byron")
 DataCiteTransform().export(ada)["nameType"]  # "Personal"
 ```
 
-[Add a transform for another format](../how-to/add-a-transform-for-another-format.md) shows how to write one. Every transform is in `fairdm.contrib.contributors.utils.transforms`.
+Every transform is in `fairdm.contrib.contributors.utils.transforms`, and a transform of your own follows the steps to [add one for another format](../how-to/add-a-transform-for-another-format.md).
 
-## BaseTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.BaseTransform`
 
-`BaseTransform` is the base class. A transform is an instance, so call `DataCiteTransform().export(...)`. See {py:class}`~fairdm.contrib.contributors.utils.transforms.BaseTransform`.
+`BaseTransform` is the base class. A transform is an instance, so call `DataCiteTransform().export(...)`.
 
 | Member | Returns | What it does |
 |---|---|---|
@@ -28,9 +28,9 @@ BaseTransform().dictget({"person": {"names": [{"given": "Ada"}]}}, ["person", "n
 # "Ada"
 ```
 
-## DataCiteTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.DataCiteTransform`
 
-DataCite Metadata Schema 4.4 creator or contributor. See {py:class}`~fairdm.contrib.contributors.utils.transforms.DataCiteTransform`.
+DataCite Metadata Schema 4.4 creator or contributor.
 
 | Method | What it does |
 |---|---|
@@ -43,9 +43,9 @@ from fairdm.contrib.contributors.utils.transforms import DataCiteTransform
 DataCiteTransform().import_data({"name": "Geological Survey", "nameType": "Organizational"})
 ```
 
-## SchemaOrgTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.SchemaOrgTransform`
 
-Schema.org `Person` or `Organization` as JSON-LD. See {py:class}`~fairdm.contrib.contributors.utils.transforms.SchemaOrgTransform`.
+Schema.org `Person` or `Organization` as JSON-LD.
 
 | Method | What it does |
 |---|---|
@@ -58,9 +58,9 @@ Schema.org `Person` or `Organization` as JSON-LD. See {py:class}`~fairdm.contrib
 SchemaOrgTransform().export(survey)["@type"]  # "Organization"
 ```
 
-## CSLJSONTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.CSLJSONTransform`
 
-CSL-JSON author. See {py:class}`~fairdm.contrib.contributors.utils.transforms.CSLJSONTransform`.
+CSL-JSON author.
 
 | Method | What it does |
 |---|---|
@@ -71,9 +71,9 @@ CSL-JSON author. See {py:class}`~fairdm.contrib.contributors.utils.transforms.CS
 CSLJSONTransform().export(ada)  # {"given": "Ada", "family": "Byron"}
 ```
 
-## ORCIDTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.ORCIDTransform`
 
-ORCID Public API v3.0 record, for `Person` only. See {py:class}`~fairdm.contrib.contributors.utils.transforms.ORCIDTransform`.
+ORCID Public API v3.0 record, for `Person` only.
 
 | Member | Returns | What it does |
 |---|---|---|
@@ -87,9 +87,9 @@ ORCID Public API v3.0 record, for `Person` only. See {py:class}`~fairdm.contrib.
 person, created = ORCIDTransform.get_or_create("0000-0002-1825-0097")
 ```
 
-## RORTransform
+## {py:class}`~fairdm.contrib.contributors.utils.transforms.RORTransform`
 
-ROR schema version 2 record, for `Organization` only. See {py:class}`~fairdm.contrib.contributors.utils.transforms.RORTransform`.
+ROR schema version 2 record, for `Organization` only.
 
 | Member | Returns | What it does |
 |---|---|---|

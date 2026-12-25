@@ -8,7 +8,7 @@ A template loads a library before it uses its tags:
 {% load fairdm plugin_tags contributor_tags %}
 ```
 
-A tag is written `{% name … %}` and puts its value into the page. Add `as variable` to keep the value instead, as for any Django simple tag. A filter is written `{{ value|name }}` or `{{ value|name:"argument" }}`. Each entry names its form, what it takes, what it returns and what it raises. [Templates and components](../guides/templates-and-components.md) teaches how to use them in a page.
+A tag is written `{% name … %}` and puts its value into the page. Add `as variable` to keep the value instead, as for any Django simple tag. A filter is written `{{ value|name }}` or `{{ value|name:"argument" }}`. Each entry names its form, what it takes, what it returns and what it raises.
 
 ## The `fairdm` library
 
@@ -254,7 +254,7 @@ Simple tag, {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.holds_lev
 - **Returns**: `True` when the viewer holds that level or a higher one, through a contribution on the record, on a record above it or through a portal role. `False` for a visitor, for a record that is none of the four and when the context holds no `request`.
 - **Raises**: `ValueError` for any other level.
 
-[Contribution levels and record access](contribution-levels-and-record-access.md) lists what each level allows.
+The levels are defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ```django
 {% holds_level "edit" object as can_edit %}

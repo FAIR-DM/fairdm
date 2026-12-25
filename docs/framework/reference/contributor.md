@@ -53,7 +53,7 @@ ada.sync_status  # "" until a fetch is tried
 | `DEFAULT_IDENTIFIER_ICON` | `"ORCID"` on `Person`, `"ROR"` on `Organization` | The icon name `get_identifier_icon()` draws |
 | `type_of` | Class property, `Contributor` | The base class the polymorphic machinery resolves from |
 
-`Contributor` itself declares neither default identifier. A contributor you read from the database is always a `Person` or an `Organization`, so both are always there.
+`Contributor` itself declares neither default identifier. A contributor read from the database is always a `Person` or an `Organization`, so both are always there.
 
 ```python
 from fairdm.contrib.contributors.models import Organization, Person

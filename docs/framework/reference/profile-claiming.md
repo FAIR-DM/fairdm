@@ -1,6 +1,8 @@
 # Profile claiming
 
-Claiming takes an unclaimed profile over for the person it names. This page lists the services, adapters, receivers, finders, invitation functions and models that do it, with every refusal they raise.
+Claiming takes an unclaimed profile over for the person it names.
+
+The services, adapters, receivers, finders, invitation functions and models that do it follow, with every refusal they raise. A claim comes by one of several [routes](../guides/accounts-and-profiles.md#claiming-and-merging), and [Profile claims](../../users/explanation/profile-claims.md) tells the story from the person's side.
 
 ```python
 from fairdm.contrib.contributors.models import ClaimMethod
@@ -8,8 +10,6 @@ from fairdm.contrib.contributors.services.claiming import join_profile
 
 join_profile(account, ghost, ClaimMethod.EMAIL)
 ```
-
-The [accounts guide](../guides/accounts-and-profiles.md#claiming-and-merging) teaches how the routes fit together and where to hook in, and [Profile claims](../../users/explanation/profile-claims.md) tells the story from the person's side.
 
 ## Claiming services
 
@@ -22,33 +22,33 @@ Defined in `fairdm.contrib.contributors.services.claiming`. Every outcome, failu
 | `claim_via_token(token_string, user)` | `Person` | What `join_profile` moves |
 | `join_profile(account, profile, method, initiated_by=None)` | `Person` | What `merge_persons` moves |
 
-### claim_via_orcid
+### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_orcid`
 
-`claim_via_orcid(person, sociallogin)` marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises `ClaimingError` "This profile has already been claimed." when the person is claimed, and "This profile is deactivated and cannot be claimed." when `is_active` is false. See {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_orcid`.
+`claim_via_orcid(person, sociallogin)` marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises `ClaimingError` "This profile has already been claimed." when the person is claimed, and "This profile is deactivated and cannot be claimed." when `is_active` is false.
 
 ```python
 claim_via_orcid(ghost, sociallogin)
 ```
 
-### claim_via_email
+### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_email`
 
-`claim_via_email(person)` marks an unclaimed person claimed and active after their address is confirmed. It does nothing and returns `None` unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking. Raises the same two `ClaimingError` messages as `claim_via_orcid`. See {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_email`.
+`claim_via_email(person)` marks an unclaimed person claimed and active after their address is confirmed. It does nothing and returns `None` unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking. Raises the same two `ClaimingError` messages as `claim_via_orcid`.
 
 ```python
 claim_via_email(ghost)
 ```
 
-### claim_via_token
+### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_token`
 
-`claim_via_token(token_string, user)` validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile` and `ClaimMethod.TOKEN`. A token failure is logged and raised as the `ClaimingError` of `validate_claim_token`. Nothing in the portal issues a token. See {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_token`.
+`claim_via_token(token_string, user)` validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile` and `ClaimMethod.TOKEN`. A token failure is logged and raised as the `ClaimingError` of `validate_claim_token`. Nothing in the portal issues a token.
 
 ```python
 claim_via_token(token, account)
 ```
 
-### join_profile
+### {py:func}`~fairdm.contrib.contributors.services.claiming.join_profile`
 
-`join_profile(account, profile, method, initiated_by=None)` merges an unclaimed `profile` into the signed-in `account` with `merge_persons`, and returns the account. The account survives because it holds the login. The profile's names, and its other names, are kept among the account's `alternative_names`. `method` is a `ClaimMethod`, and `initiated_by` defaults to the account. A refusal is logged as a failed entry, then raised. See {py:func}`~fairdm.contrib.contributors.services.claiming.join_profile`.
+`join_profile(account, profile, method, initiated_by=None)` merges an unclaimed `profile` into the signed-in `account` with `merge_persons`, and returns the account. The account survives because it holds the login. The profile's names, and its other names, are kept among the account's `alternative_names`. `method` is a `ClaimMethod`, and `initiated_by` defaults to the account. A refusal is logged as a failed entry, then raised.
 
 | Message | When |
 |---|---|
@@ -71,9 +71,9 @@ Defined in `fairdm.contrib.contributors.utils.tokens`.
 
 `validate_claim_token` raises `ClaimingError` with "Claim token has expired." past `CLAIM_TOKEN_MAX_AGE` seconds (default 604800), "Claim token is invalid or has been tampered with.", "No Person found for this claim token." or "This profile has already been claimed.". The salt is `CLAIM_TOKEN_SALT`, default `fairdm.contributor.claim`.
 
-## ClaimingError
+## {py:class}`~fairdm.contrib.contributors.exceptions.ClaimingError`
 
-`ClaimingError` is an `Exception` for an expected, user-facing claiming failure, so its message is safe to show. Programmer errors are other exceptions. See {py:class}`~fairdm.contrib.contributors.exceptions.ClaimingError`.
+`ClaimingError` is an `Exception` for an expected, user-facing claiming failure, so its message is safe to show. Programmer errors are other exceptions.
 
 ```python
 from fairdm.contrib.contributors.exceptions import ClaimingError
@@ -88,9 +88,9 @@ except ClaimingError as refused:
 
 Defined in `fairdm.contrib.contributors.services.merge`.
 
-### merge_persons
+### {py:func}`~fairdm.contrib.contributors.services.merge.merge_persons`
 
-`merge_persons(person_keep, person_discard, method=None, initiated_by=None)` merges the second person into the first in one transaction, returns `person_keep` and rolls back on any error. `method` defaults to `ClaimMethod.ADMIN_MERGE`. See {py:func}`~fairdm.contrib.contributors.services.merge.merge_persons`.
+`merge_persons(person_keep, person_discard, method=None, initiated_by=None)` merges the second person into the first in one transaction, returns `person_keep` and rolls back on any error. `method` defaults to `ClaimMethod.ADMIN_MERGE`.
 
 | `ClaimingError` message | When |
 |---|---|
@@ -118,9 +118,9 @@ The kept person's `is_claimed`, `is_active`, primary affiliation and primary add
 merge_persons(account, ghost, initiated_by=superuser)
 ```
 
-### may_merge_away
+### {py:func}`~fairdm.contrib.contributors.services.merge.may_merge_away`
 
-`may_merge_away(person, by)` returns whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes. See {py:func}`~fairdm.contrib.contributors.services.merge.may_merge_away`.
+`may_merge_away(person, by)` returns whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
 
 ```python
 may_merge_away(ghost, request.user)
@@ -138,17 +138,17 @@ may_merge_away(ghost, request.user)
 
 Defined in `fairdm.contrib.contributors.services.matching`.
 
-### candidates_for
+### {py:func}`~fairdm.contrib.contributors.services.matching.candidates_for`
 
-`candidates_for(person, exclude=())` returns the `Candidate` of each unclaimed, active profile that has never signed in and may be the person's. A profile is offered once, under its strongest evidence: the ORCID iD of the person's linked account, then a verified address of theirs, then a name. `exclude` holds primary keys not to offer. Strongest evidence comes first, and within it profiles credited at one of the person's organizations. See {py:func}`~fairdm.contrib.contributors.services.matching.candidates_for`.
+`candidates_for(person, exclude=())` returns the `Candidate` of each unclaimed, active profile that has never signed in and may be the person's. A profile is offered once, under its strongest evidence: the ORCID iD of the person's linked account, then a verified address of theirs, then a name. `exclude` holds primary keys not to offer. Strongest evidence comes first, and within it profiles credited at one of the person's organizations.
 
 ```python
 [candidate.profile for candidate in candidates_for(account)]
 ```
 
-### Candidate
+### {py:class}`~fairdm.contrib.contributors.services.matching.Candidate`
 
-`Candidate` is a frozen dataclass. See {py:class}`~fairdm.contrib.contributors.services.matching.Candidate`.
+`Candidate` is a frozen dataclass.
 
 | Member | Type | What it holds |
 |---|---|---|
@@ -161,9 +161,9 @@ Defined in `fairdm.contrib.contributors.services.matching`.
 | `rank` | property | `0` for ORCID, `1` for email, `2` for a name |
 | `badges` | property | A `(text, variant)` pair for each kind of match |
 
-### name_match
+### {py:func}`~fairdm.contrib.contributors.services.matching.name_match`
 
-`name_match(mine, theirs)` returns `EXACT` when the names have the same folded words in any order, or when the family names are at most one letter apart and the written-out first given names are the same. It returns `LOOSE` when the family names are at most one letter apart and the first given names share an initial, one being only an initial. Otherwise `None`. Two different written-out given names never match. See {py:func}`~fairdm.contrib.contributors.services.matching.name_match`.
+`name_match(mine, theirs)` returns `EXACT` when the names have the same folded words in any order, or when the family names are at most one letter apart and the written-out first given names are the same. It returns `LOOSE` when the family names are at most one letter apart and the first given names share an initial, one being only an initial. Otherwise `None`. Two different written-out given names never match.
 
 ```python
 name_match("Ada Byron", "Byron, Ada")  # "exact"
@@ -180,9 +180,9 @@ name_match("A. Byron", "Ada Byron")  # "loose"
 | `main_organization(profile)` | The name of the primary current organization, else the one the profile is credited at most often, else `""` |
 | `organizations_of(profile)` | The keys of the organizations the profile works at or is credited at |
 
-### find_duplicate_candidates
+### {py:func}`~fairdm.contrib.contributors.services.matching.find_duplicate_candidates`
 
-`find_duplicate_candidates(person, threshold=0.85)` returns `{"person", "score"}` dictionaries, highest score first. The score is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" still score high. The person and every profile with its name withheld are left out, and an empty or withheld name gives `[]`. Nothing is stored. See {py:func}`~fairdm.contrib.contributors.services.matching.find_duplicate_candidates`.
+`find_duplicate_candidates(person, threshold=0.85)` returns `{"person", "score"}` dictionaries, highest score first. The score is the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" still score high. The person and every profile with its name withheld are left out, and an empty or withheld name gives `[]`. Nothing is stored.
 
 ```python
 find_duplicate_candidates(ghost, threshold=0.9)
@@ -336,9 +336,9 @@ ProfileClaim.objects.waiting()
 | `by_method(method)` | Events of one `ClaimMethod` |
 | `recent(days=30)` | Events within the last `days` days |
 
-### log_claiming_event
+### {py:func}`~fairdm.contrib.contributors.utils.audit.log_claiming_event`
 
-`log_claiming_event(method, source, target, initiated_by=None, ip_address=None, success=True, failure_reason="", details=None)` creates and returns a `ClaimingAuditLog` row. `source` and `target` are people or `None`, and `details` is a JSON-serialisable `dict`. See {py:func}`~fairdm.contrib.contributors.utils.audit.log_claiming_event`.
+`log_claiming_event(method, source, target, initiated_by=None, ip_address=None, success=True, failure_reason="", details=None)` creates and returns a `ClaimingAuditLog` row. `source` and `target` are people or `None`, and `details` is a JSON-serialisable `dict`.
 
 ```python
 from fairdm.contrib.contributors.utils.audit import log_claiming_event

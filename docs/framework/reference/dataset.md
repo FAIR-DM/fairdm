@@ -1,8 +1,8 @@
 # Dataset
 
-A dataset is the unit a portal cites and distributes, with the samples and measurements beneath it. Reach for this page to find its fields, the two managers that decide which datasets a query sees, its queryset methods and the rows it carries.
+A dataset is the unit a portal cites and distributes, with the samples and measurements beneath it.
 
-A dataset is one of the four [records](../guides/records.md). The fields and methods every record has are on the Records guide, and {py:class}`~fairdm.core.dataset.models.Dataset` adds what follows. Its pages are on [Overview plugins](overview-plugins.md), and access is on [Contribution levels and record access](contribution-levels-and-record-access.md).
+The entries below give its fields, the two managers that decide which datasets a query sees, its queryset methods and the rows it carries. A dataset is one of the four [records](../guides/records.md). The fields and methods every record has are on the Records guide, and {py:class}`~fairdm.core.dataset.models.Dataset` adds what follows. Its pages are on [Overview plugins](overview-plugins.md), and access is on [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ```pycon
 >>> from fairdm.core.dataset.models import Dataset
@@ -35,7 +35,7 @@ A dataset is one of the four [records](../guides/records.md). The fields and met
 | `DATE_TYPES` | The address of the dataset collection of the date types |
 | `DESCRIPTION_TYPES` | The address of the dataset collection of the description types |
 | `IDENTIFIER_TYPES` | The address of the dataset collection of the identifier types |
-| `VISIBILITY_CHOICES` | `Visibility`, from `fairdm.utils.choices` |
+| `VISIBILITY_CHOICES` | `Visibility` |
 
 ## Properties and methods
 
@@ -88,7 +88,7 @@ None of the methods widens a queryset that is already narrowed, so call the ones
 | `with_level(user, level)` | The datasets the user holds at least `level` on, on the dataset or its project |
 | `accessible_to(user, level)` | The datasets the user may act on at `level`, and every dataset for a user a portal-wide right reaches |
 
-The last two are {py:class}`~fairdm.core.managers.RecordLevelMixin`'s, and [Contribution levels and record access](contribution-levels-and-record-access.md) explains them.
+The last two are {py:class}`~fairdm.core.managers.RecordLevelMixin`'s, and a level's meaning is defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ```pycon
 >>> from fairdm.core.dataset.models import Dataset
@@ -138,4 +138,4 @@ The three fields together are unique, and `relationship_type` is indexed. `DATAC
 
 ## Permissions
 
-A dataset declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings`, beside Django's four. [Permissions](../guides/permissions.md) teaches how a level decides who holds them.
+A dataset declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings`, beside Django's four. A person holds each one through the level they have on the dataset, as the [permissions guide](../guides/permissions.md) sets out.

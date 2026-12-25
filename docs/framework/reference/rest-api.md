@@ -2,7 +2,7 @@
 
 The portal's HTTP API serves projects, datasets, people, organizations and every registered sample and measurement type under `/api/v1/`, in one shape, with the same visibility rules as its pages.
 
-[The REST API](../guides/the-rest-api.md) teaches how the API is built and how to add a viewset, and [Settings](../../portal-developers/reference/settings.md) lists the settings that shape it. The examples use the sediment cores portal: `SedimentSample` is served as `sediment-samples`.
+The examples use the sediment cores portal: `SedimentSample` is served as `sediment-samples`.
 
 ## Addresses
 
@@ -104,7 +104,7 @@ A sediment sample with a location:
 | `location_uncertainty` | The distance in metres from the point within which the true place lies. |
 
 - A record with no location returns `null` for both fields.
-- A measurement returns the location it holds itself, and `null` when it has none, even where its sample has one. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records why.
+- A measurement returns the location it holds itself, and `null` when it has none, even where its sample has one.
 - An organization's `location` is a point without an elevation or an uncertainty. A person has no `location`.
 - `location`, `location_elevation` and `location_uncertainty` are read-only, and a value sent for one is ignored.
 
@@ -124,7 +124,7 @@ A field declared with one of the [quantity fields](../../portal-developers/refer
 
 ### References
 
-A record names another by its short identifier and its address in the API, never by a database number. No response contains an `id` or a `pk`, and no request carrying one is accepted. [ADR 0027](../../adr/0027-records-refer-to-each-other-by-short-identifier.md) records why.
+A record names another by its short identifier and its address in the API, never by a database number. No response contains an `id` or a `pk`, and no request carrying one is accepted.
 
 ```json
 "dataset": {
@@ -139,7 +139,7 @@ A record names another by its short identifier and its address in the API, never
 
 ### Credits
 
-A credit holds what a harvester needs to attribute a record, in the properties DataCite asks of a creator or contributor. [ADR 0030](../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md) records why.
+A credit holds what a harvester needs to attribute a record, in the properties DataCite asks of a creator or contributor.
 
 ```json
 {
@@ -262,9 +262,9 @@ Among the current affiliations the primary one comes first and the rest follow b
 
 ## Metadata formats
 
-A record's own address answers in each metadata format its kind has, chosen by `?format=<key>` or by the media type in `Accept`. The shipped keys are `json`, `jsonld`, `datacite`, `dataset-summary` and `datacite-xml`, and a format written for a kind adds its own. [Read a record in another metadata format](../../users/api/read-a-record-in-another-format.md) lists the keys, media types and kinds.
+A record's own address answers in each metadata format its kind has, chosen by `?format=<key>` or by the media type in `Accept`. The shipped keys are `json`, `jsonld`, `datacite`, `dataset-summary` and `datacite-xml`, and a format written for a kind adds its own.
 
-`FormatsViewSetMixin` in {py:mod}`fairdm.contrib.formats.rendering` is on `BaseViewSet`, `PersonViewSet` and `OrganizationViewSet`, so every generated viewset has it. A viewset of your own adds it before the DRF viewset class in its bases.
+`FormatsViewSetMixin` in {py:mod}`fairdm.contrib.formats.rendering` is on `BaseViewSet`, `PersonViewSet` and `OrganizationViewSet`, so every generated viewset has it. A portal's own viewset adds it before the DRF viewset class in its bases.
 
 - It adds one `FormatRenderer` per format to the retrieve action only. A list answers JSON alone and a format key on a list is `404`. The `json` format adds none, because the API's own JSON renderer answers it.
 - A renderer matches the format's media type without its profile, so a request that names the profile finds the same format as one that does not.
@@ -273,7 +273,7 @@ A record's own address answers in each metadata format its kind has, chosen by `
 
 ### A record's page
 
-The overview page of each of the six kinds of record sends a program to the record's formats through `FormatRedirectMixin` in {py:mod}`fairdm.contrib.formats.negotiation`, which `RecordOverviewPlugin` and the contributors' overview carry. A plugin of your own that serves a record's page adds it before the plugin's own view class.
+The overview page of each of the six kinds of record sends a program to the record's formats through `FormatRedirectMixin` in {py:mod}`fairdm.contrib.formats.negotiation`, which `RecordOverviewPlugin` and the contributors' overview carry. A portal's own plugin that serves a record's page adds it before the plugin's own view class.
 
 | Request to the page | Answer |
 |---|---|
@@ -395,11 +395,11 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 | Token | `Authorization: Token <token>` on every request. |
 | Session | The portal's sign-in cookie, from a page of the portal. |
 
-- A person creates a token at `/account/tokens/`, as [API tokens](../../users/account/api-tokens.md) describes. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
+- A person creates a token at `/account/tokens/`, the page the [API tokens guide](../../users/account/api-tokens.md) walks through. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
 - A token lasts 7 days, 30 days, 90 days, 1 year or never expires, as its creator chose. A revoked, expired or unknown token is answered `401`.
 - A request with a token is treated as coming from the person who holds it, with the levels they hold when the request is made, so removing a level takes effect on their next request.
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.
-- No address of the API exchanges a password for a token, signs a caller out, resets or changes a password, or edits an account. [ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why.
+- No address of the API exchanges a password for a token, signs a caller out, resets or changes a password, or edits an account.
 
 [Restrict API tokens to some people](../how-to/restrict-api-tokens-to-some-people.md) limits who may create one.
 
@@ -494,7 +494,7 @@ Four throttles in {py:mod}`fairdm.throttling` limit each caller over a minute an
 | `UserBurstThrottle` | `user_burst` | `120/minute` |
 | `UserDailyThrottle` | `user_day` | `20000/day` |
 
-[Change the API rate limits](../how-to/change-the-api-rate-limits.md) changes them, and [How callers are limited](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains the design. Pages on other websites may call the API under `/api/` and nowhere else, because `CORS_ALLOW_ALL_ORIGINS` is on, `CORS_URLS_REGEX` is `^/api/.*$` and credentials stay off, so a browser sends no sign-in cookie from another site and such a page must send a token. [Allow only some sites to call the API](../how-to/allow-only-some-sites-to-call-the-api.md) narrows the list through `CORS_ALLOWED_ORIGINS`.
+A portal changes the rates by following [Change the API rate limits](../how-to/change-the-api-rate-limits.md). Pages on other websites may call the API under `/api/` and nowhere else, because `CORS_ALLOW_ALL_ORIGINS` is on, `CORS_URLS_REGEX` is `^/api/.*$` and credentials stay off, so a browser sends no sign-in cookie from another site and such a page must send a token. A portal narrows the list through `CORS_ALLOWED_ORIGINS` by following [Allow only some sites to call the API](../how-to/allow-only-some-sites-to-call-the-api.md).
 
 ## Configuration checks
 
@@ -505,7 +505,7 @@ Four throttles in {py:mod}`fairdm.throttling` limit each caller over a minute an
 
 ## Interactive documentation
 
-`/api/v1/docs/` is Swagger UI, generated by [drf-spectacular](https://drf-spectacular.readthedocs.io/) from the routes the portal is running, and [API documentation](../../users/api/api-docs.md) describes the screen. A type you register appears in it with the fields its serializer carries.
+`/api/v1/docs/` is Swagger UI, generated by [drf-spectacular](https://drf-spectacular.readthedocs.io/) from the routes the portal is running. A type a portal registers appears in it with the fields its serializer carries.
 
 - The schema names two ways of authenticating: `tokenAuth`, the `Authorization` header, and `cookieAuth`, the session cookie.
 - A list in the schema offers the filters the API applies, and none the API refuses, such as a content-type filter or a relation filter that takes a database number.

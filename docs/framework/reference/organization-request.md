@@ -75,16 +75,14 @@ A second pending request for the same pair raises an `IntegrityError`.
 
 ## Manager
 
-`OrganizationRequest.objects` is an `OrganizationRequestManager`.
+`OrganizationRequest.objects` is an {py:class}`~fairdm.contrib.contributors.managers.OrganizationRequestManager`.
 
 | Method | Takes | Returns | What it does |
 |---|---|---|---|
-| `waiting_for(decider)` | `decider`, a value of `GoesTo` | Queryset | The pending requests that go to that decider, oldest first, with `person` and `organization` fetched |
+| {py:meth}`waiting_for(decider) <fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for>` | `decider`, a value of `GoesTo` | Queryset | The pending requests that go to that decider, oldest first, with `person` and `organization` fetched |
 
 ```python
 from fairdm.contrib.contributors.models import OrganizationRequest
 
 OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.MANAGERS)
 ```
-
-See the generated entry {py:meth}`~fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for`.

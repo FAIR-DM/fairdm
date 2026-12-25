@@ -1,8 +1,8 @@
 # DataCite writer
 
-The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest. Reach for this page to find where each DataCite property comes from and the two functions that write the formats.
+The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest.
 
-The `datacite` and `datacite-xml` formats of the [metadata format list](../guides/the-rest-api.md) call {py:func}`~fairdm.contrib.formats.writers.datacite.write_json` and {py:func}`~fairdm.contrib.formats.writers.datacite.write_xml`. [Publication and DOIs](../../users/explanation/publication-and-dois.md) explains where a value comes from for a reader of the portal, and [ADR 0030](../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.md) records what a credit carries.
+The entries below give where each DataCite property comes from and the two functions that write the formats. The `datacite` and `datacite-xml` formats of the [metadata format list](../guides/the-rest-api.md) call {py:func}`~fairdm.contrib.formats.writers.datacite.write_json` and {py:func}`~fairdm.contrib.formats.writers.datacite.write_xml`.
 
 ```python
 from fairdm.contrib.formats.writers.datacite import DataCite
@@ -55,7 +55,7 @@ Both functions take what a format's `writer` takes and return the text.
 | `subjects`, `contributors`, `dates`, `alternateIdentifiers`, `relatedIdentifiers`, `version`, `rightsList`, `descriptions`, `geoLocations`, `fundingReferences`, `language` | When they have a value |
 | `formats` | For a dataset, `["csv"]` |
 
-A measurement never takes its sample's place, since the reader may not be allowed to open the sample. A project's and a dataset's `geoLocationBox` is `spatial_coverage()` for a visitor, as [Location](location.md#spatial-coverage) describes.
+A measurement never takes its sample's place, since the reader may not be allowed to open the sample. A project's and a dataset's `geoLocationBox` is `spatial_coverage()` for a visitor, the value [Location](location.md#spatial-coverage) defines.
 
 | Resource type | `resourceTypeGeneral` |
 |---|---|
