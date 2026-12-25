@@ -1,8 +1,8 @@
 # Container images
 
-FairDM publishes a runtime image and a development image that every portal builds on. This page lists what each holds, the variables and commands the containers read, and the start sequence.
+FairDM publishes a runtime image and a development image, and every portal builds on them.
 
-This page describes the two base images FairDM publishes for portals, the tags they are published under, what the images contain, the variables and commands they understand, the start sequence, and the record of the image and database versions that FairDM declares. It does not give the steps to build or run a portal, which are in [Deployment](../guides/deployment.md), or the reasons behind the versioning, which are in [Which image version to use](../guides/deployment.md#which-version-to-use).
+The two base images carry the tags below, the system packages and settings each holds, the variables and commands the containers read, the start sequence, and the record of the image and database versions that FairDM declares.
 
 ## The images
 
@@ -41,7 +41,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `DJANGO_ENV` | `production` in the runtime image, `development` in the development image | Picks the settings, as [`DJANGO_ENV`](settings.md#django_env) describes |
+| `DJANGO_ENV` | `production` in the runtime image, `development` in the development image | Picks the settings, through the [`DJANGO_ENV`](settings.md#django_env) setting |
 | `DJANGO_SETTINGS_MODULE` | `config.settings` | Set another value in a portal whose settings module is elsewhere |
 | `PORT` | `8000` | gunicorn listens on `0.0.0.0:$PORT` |
 | `BACKUP_DIR` | `/var/lib/fairdm/backups` | Where the development image writes its backups. A production portal writes them to the S3 bucket. The [`BACKUP_DIR` setting](settings.md#backup_dir) reads it. |
@@ -63,7 +63,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 
 ## Variables a production portal needs
 
-The `web` command starts the portal on the production baseline, so [the production checks](../../administrators/reference/configuration-checks.md) apply. These variables are the ones the checks require. Each is described in [Settings](settings.md#environment-variables).
+The `web` command starts the portal on the production baseline, so [the production checks](../../administrators/reference/configuration-checks.md) apply. These variables are the ones the checks require.
 
 | Variable | Required | Notes |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ A start step is a file in the start directory, `/docker-entrypoint.d` unless `FA
 | User, directory and environment | The user `fairdm`, in `/app`, with the container's environment |
 | A directory the `fairdm` user cannot read | Treated as empty, so no step runs |
 
-The `worker`, `beat` and any other command run no start steps. [Add a start step to a container](../how-to/add-a-start-step-to-a-container.md) shows how to add one.
+The `worker`, `beat` and any other command run no start steps. A portal adds a step by following [Add a start step to a container](../how-to/add-a-start-step-to-a-container.md).
 
 ```bash
 docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal

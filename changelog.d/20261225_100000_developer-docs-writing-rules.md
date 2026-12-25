@@ -1,0 +1,4 @@
+### Changed
+
+- The writing style now asks that every code block declares its imports and that prose never names the module a block imports from, that a reference entry links to its generated API entry from its name or signature, and that a page's lead states its point while the opening paragraph says what the page builds, does or lists. The documentation standard recommends include ranges that begin at the imports instead of `:pyobject:`, and says which command form to use: `docker compose exec django python manage.py …` for a portal from the template and `uv run` only for a checkout of FairDM.
+- The portal developer and framework pages follow those rules: code blocks show their imports, links sit on the entries they describe, leads state the point of the page, every how-to guide ends with a result, and the framework reference is grouped by subject.

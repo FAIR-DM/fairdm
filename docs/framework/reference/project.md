@@ -1,8 +1,8 @@
 # Project
 
-A project groups the datasets of one body of research and carries its funding, status and owner. Reach for this page to find a project's fields, the rows it carries, its queryset methods and the one deletion rule it enforces.
+A project groups the datasets of one body of research and carries its funding, status and owner.
 
-A project is one of the four [records](../guides/records.md). The fields every record has (`image`, `name`, `keywords`, `tags`, `options`, `added` and `modified`) and the methods every record has are on the Records guide, and {py:class}`~fairdm.core.project.models.Project` adds what follows. The `project` namespace and its pages are on [Plugins](plugins.md) and [Overview plugins](overview-plugins.md), and access is on [Contribution levels and record access](contribution-levels-and-record-access.md).
+The entries below give a project's fields, the rows it carries, its queryset methods and the one deletion rule it enforces. A project is one of the four [records](../guides/records.md). The fields every record has (`image`, `name`, `keywords`, `tags`, `options`, `added` and `modified`) and the methods every record has are on the Records guide, and {py:class}`~fairdm.core.project.models.Project` adds what follows. The `project` namespace and its pages are on [Plugins](plugins.md) and [Overview plugins](overview-plugins.md), and access is on [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ```pycon
 >>> from fairdm.core.project.models import Project
@@ -91,7 +91,7 @@ A project is one of the four [records](../guides/records.md). The fields every r
 | `spatial_coverage` | `spatial_coverage(user=None)` | The `Coverage` that holds the places in the project's public datasets and those the viewer holds a level on, counting only records the viewer may see. `None` when none is located |
 | `get_absolute_url` | `get_absolute_url()` | The address of `project:overview` for the project |
 
-{py:meth}`~fairdm.core.project.models.Project.spatial_coverage` is the project's version of the dataset's, which explains what a viewer sees on [Dataset](dataset.md#properties-and-methods) and in [Location](location.md#spatial-coverage).
+{py:meth}`~fairdm.core.project.models.Project.spatial_coverage` is the project's version of the dataset's. What a viewer sees is set out in [Dataset](dataset.md#properties-and-methods) and [Location](location.md#spatial-coverage).
 
 ## Queryset methods
 
@@ -106,7 +106,7 @@ A project is one of the four [records](../guides/records.md). The fields every r
 | `with_level(user, level)` | The projects the user holds at least `level` on. None for a visitor |
 | `accessible_to(user, level)` | The projects the user may act on at `level`, and every project for a user a portal-wide right reaches |
 
-The last two come from {py:class}`~fairdm.core.managers.RecordLevelMixin` and are explained on [Contribution levels and record access](contribution-levels-and-record-access.md).
+The last two come from {py:class}`~fairdm.core.managers.RecordLevelMixin` and a level's meaning is defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ```pycon
 >>> from fairdm.core.project.models import Project
@@ -157,4 +157,4 @@ Cannot delete project: 1 public dataset must be made private or deleted first.
 
 ## Permissions
 
-A project declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `change_project_metadata` and `change_project_settings`, beside Django's four. Who holds each on a record follows the level a person has on it, as [Permissions](../guides/permissions.md) teaches.
+A project declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `change_project_metadata` and `change_project_settings`, beside Django's four. Who holds each on a record follows the level a person has on it, which the [permissions guide](../guides/permissions.md) sets out.

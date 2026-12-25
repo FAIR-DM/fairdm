@@ -13,7 +13,7 @@ crediting = Crediting(sample)
 crediting.credit(archivist, roles=["https://w3id.org/fairdm/vocabularies/contributor-roles/storage"])
 ```
 
-The [contributors guide](../guides/contributors-and-credit.md#crediting-a-contributor) teaches how a credit is made. This page lists what the class offers.
+The methods below make, change and remove [a credit](../guides/contributors-and-credit.md#crediting-a-contributor).
 
 ## The Crediting class
 
@@ -23,25 +23,25 @@ The [contributors guide](../guides/contributors-and-credit.md#crediting-a-contri
 |---|---|---|
 | `record` | model instance | The record, as its real type |
 
-### add
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add`
 
-`add(contributor, *, organization=None)` returns the new `Contribution`. It lists the contributor last among their kind. A person starts at `ContributionLevel.VIEW` and an organization at no level. A person given `organization` is credited from it, and the organization is listed on the record if it is not already. `organization` is ignored for an organization. Raises `duplicate`, `superuser` and `anonymous`. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add`.
+`add(contributor, *, organization=None)` returns the new `Contribution`. It lists the contributor last among their kind. A person starts at `ContributionLevel.VIEW` and an organization at no level. A person given `organization` is credited from it, and the organization is listed on the record if it is not already. `organization` is ignored for an organization. Raises `duplicate`, `superuser` and `anonymous`.
 
 ```python
 crediting.add(ada, organization=survey)
 ```
 
-### credit
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credit`
 
-`credit(contributor, *, roles=(), organization=None)` returns the contribution, new or already there. A contributor already listed keeps their level, organization and place, and only gains the roles. Anyone else is listed with `add` first. `roles` are the URIs of contributor role concepts. Raises `role_not_offered`, and the codes of `add`. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credit`.
+`credit(contributor, *, roles=(), organization=None)` returns the contribution, new or already there. A contributor already listed keeps their level, organization and place, and only gains the roles. Anyone else is listed with `add` first. `roles` are the URIs of contributor role concepts. Raises `role_not_offered`, and the codes of `add`.
 
 ```python
 crediting.credit(ada, roles=[STORAGE])
 ```
 
-### update
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.update`
 
-`update(contribution, *, roles, level=None, organization=UNCHANGED)` returns nothing. `roles` are role concepts, and they replace the roles held. `level` is a `ContributionLevel` for a person, and `None` leaves it. `organization` is an `Organization` or `None` for no organization, and `UNCHANGED` leaves it. `level` and `organization` are ignored for an organization. Raises `role_not_offered`, `below_inherited` and `last_manager`, all together in `error_list` when several apply. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.update`.
+`update(contribution, *, roles, level=None, organization=UNCHANGED)` returns nothing. `roles` are role concepts, and they replace the roles held. `level` is a `ContributionLevel` for a person, and `None` leaves it. `organization` is an `Organization` or `None` for no organization, and `UNCHANGED` leaves it. `level` and `organization` are ignored for an organization. Raises `role_not_offered`, `below_inherited` and `last_manager`, all together in `error_list` when several apply.
 
 ```python
 from fairdm.contrib.contributors.choices import ContributionLevel
@@ -49,73 +49,73 @@ from fairdm.contrib.contributors.choices import ContributionLevel
 crediting.update(contribution, roles=[], level=ContributionLevel.EDIT)
 ```
 
-### remove
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.remove`
 
-`remove(contribution)` deletes the credit and the level it held. Raises `credited_from` and `last_manager`. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.remove`.
+`remove(contribution)` deletes the credit and the level it held. Raises `credited_from` and `last_manager`.
 
 ```python
 crediting.remove(contribution)
 ```
 
-### move
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.move`
 
-`move(contribution, direction)` moves a credit one place earlier (`"up"`) or later (`"down"`) among the credits of its kind, so people move among people and organizations among organizations. The first moving earlier and the last moving later change nothing. Raises `direction` and `not_listed`. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.move`.
+`move(contribution, direction)` moves a credit one place earlier (`"up"`) or later (`"down"`) among the credits of its kind, so people move among people and organizations among organizations. The first moving earlier and the last moving later change nothing. Raises `direction` and `not_listed`.
 
 ```python
 crediting.move(contribution, "up")
 ```
 
-### make_creator
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.make_creator`
 
-`make_creator(user, *, roles=())` lists the person who made the record at `ContributionLevel.MANAGE` and returns their contribution. For a superuser it does nothing and returns `None`. The `roles` it adds are not checked against the type's offered roles. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.make_creator`.
+`make_creator(user, *, roles=())` lists the person who made the record at `ContributionLevel.MANAGE` and returns their contribution. For a superuser it does nothing and returns `None`. The `roles` it adds are not checked against the type's offered roles.
 
 ```python
 crediting.make_creator(request.user, roles=[COLLECTION])
 ```
 
-### offered_roles
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.offered_roles`
 
-`offered_roles()` returns the concepts of the roles the record's `CONTRIBUTOR_ROLES` names, in that collection's order. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.offered_roles`.
+`offered_roles()` returns the concepts of the roles the record's `CONTRIBUTOR_ROLES` names, in that collection's order.
 
 ```python
 [role.name for role in crediting.offered_roles()]
 ```
 
-### credited_from
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credited_from`
 
-`credited_from()` returns a dictionary from an organization's id to the people credited from it on this record, in their order. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credited_from`.
+`credited_from()` returns a dictionary from an organization's id to the people credited from it on this record, in their order.
 
 ```python
 crediting.credited_from()[survey.pk]
 ```
 
-### list_organization
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.list_organization`
 
-`list_organization(organization)` lists the organization with `add` unless it already is listed. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.list_organization`.
+`list_organization(organization)` lists the organization with `add` unless it already is listed.
 
 ```python
 crediting.list_organization(survey)
 ```
 
-### would_leave_no_manager
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.would_leave_no_manager`
 
-`would_leave_no_manager(contribution, level=None)` returns `True` when removing the contribution, or giving it a `level` below manage, takes the record from one person who counts as able to manage it to none. A record that has no manager already may lose or raise anyone. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.would_leave_no_manager`.
+`would_leave_no_manager(contribution, level=None)` returns `True` when removing the contribution, or giving it a `level` below manage, takes the record from one person who counts as able to manage it to none. A record that has no manager already may lose or raise anyone.
 
 ```python
 crediting.would_leave_no_manager(contribution)
 ```
 
-### last_manager_refusal
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.last_manager_refusal`
 
-`last_manager_refusal(contribution)` returns the `ValidationError` of code `last_manager` for the person who must stay. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.last_manager_refusal`.
+`last_manager_refusal(contribution)` returns the `ValidationError` of code `last_manager` for the person who must stay.
 
 ```python
 raise crediting.last_manager_refusal(contribution)
 ```
 
-### locked
+### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.locked`
 
-`locked()` is a context manager. It opens one transaction and holds the record's row for its length, so two changes to one record wait for each other. A private record is found too. Read the record's contributors only inside the block. See {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.locked`.
+`locked()` is a context manager. It opens one transaction and holds the record's row for its length, so two changes to one record wait for each other. A private record is found too. Read the record's contributors only inside the block.
 
 ```python
 with crediting.locked():
@@ -167,7 +167,7 @@ Contribution.objects.for_entity(sample).cited()
 
 ## The Contributors tab
 
-`ContributionList` is the plugin behind the **Contributors** tab. It is registered against `Project`, `Dataset`, `Sample` and `Measurement`, with the label "Contributors", the icon `users`, the path `contributors` and order `150`. Registered sample and measurement types inherit it. See {py:class}`~fairdm.contrib.contributors.plugins.tab.ContributionList`.
+{py:class}`ContributionList <fairdm.contrib.contributors.plugins.tab.ContributionList>` is the plugin behind the **Contributors** tab. It is registered against `Project`, `Dataset`, `Sample` and `Measurement`, with the label "Contributors", the icon `users`, the path `contributors` and order `150`. Registered sample and measurement types inherit it.
 
 The tab is one page, `contributors/tab/page.html`, whose body is the cotton component `c-contributor.tab.region`. Every change answers with that region drawn again. The views share `ContributorsBase`, which opens only when the record's overview would. A view that changes anything answers 403 to a signed-in person who cannot manage the record, and sends a visitor to sign in.
 

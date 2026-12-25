@@ -1,15 +1,15 @@
 # Restore a portal from a backup
 
-A portal is restored from its encrypted backups with django-dbbackup's `listbackups`, `dbrestore` and `mediarestore` commands, run in a one-off container of the portal's production stack. A trial restore into a second deployment checks that a backup works.
+A backup is worth keeping only if it restores, so restore one before the day you need it.
 
-This page restores the backups that [backing up a portal](back-up-a-portal.md) writes, so it needs the private key that page has you keep, and its passphrase. The commands run on the server, in the folder of the sediment portal's [production stack](../guides/deployment.md#putting-it-on-a-server), whose `.env` names the bucket the backups are in.
+This guide restores the backups that [backing up a portal](back-up-a-portal.md) writes. It builds on that guide, so it needs the private key you kept and its passphrase. django-dbbackup's `listbackups`, `dbrestore` and `mediarestore` commands do the work, in a one-off container of the portal's production stack, and a trial restore into a second deployment checks that a backup works. The commands run on the server, in the folder of the sediment portal's [production stack](../guides/deployment.md#putting-it-on-a-server), whose `.env` names the bucket the backups are in.
 
 ## List the backups
 
 Listing needs neither the private key nor a running scheduler, so it is also the way to check that backups are being written at all:
 
 ```bash
-docker compose run --rm django python manage.py listbackups
+docker compose exec django python manage.py listbackups
 ```
 
 Each line is a file name and its date. Database backups end in `.psql.bin.gpg` and file backups in `.tar.gz.gpg`, and `--content-type db` or `--content-type media` lists one kind. If the newest is older than the schedule allows, check that the worker and `beat` are running.
@@ -70,3 +70,7 @@ Old backups are removed by counting every file in the backup location, so a tria
 
 - `Decryption failed` means the key in the container's keyring isn't the one the backup was encrypted to, or the passphrase was wrong. Nothing has changed. Compare `gpg --list-secret-keys` with the fingerprint of the portal's `BACKUP_PUBLIC_KEY`.
 - `There's no backup file available` means the location holds no backup of that kind. Check the list against the same bucket.
+
+## The result
+
+The portal is back at the state of the backup. You can sign in, open the records the backup held with their files, and `listbackups` still lists every backup. A trial restore leaves the live portal as it was, and its deployment is removed.

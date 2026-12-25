@@ -38,7 +38,7 @@ A portal generated from the template holds these files:
 | File | What it is |
 | --- | --- |
 | `pyproject.toml`, `uv.lock` | The dependencies, with FairDM pinned to the release the template came from |
-| `config/` | The settings, built on `fairdm.setup()`, the URLs, the WSGI application and the Celery application, as the [settings guide](settings.md) describes |
+| `config/` | The portal's [settings](settings.md), built on `fairdm.setup()`, and its URLs, WSGI application and Celery application |
 | `sediments/` | The portal's own app: `models.py`, `config.py` and the first migration |
 | `compose.yaml` | The development stack, which this guide runs |
 | `Dockerfile`, `.dockerignore` | The production image |
@@ -66,7 +66,7 @@ The `django` service migrates the database as it starts, which installs the role
 | `portal.developer@example.com` | Developer |
 | `regular.user@example.com` | None |
 
-Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks the roles exist for. [Portal roles](../../administrators/reference/portal-roles.md) lists what each role may do.
+Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks that each of the [portal roles](../../administrators/reference/portal-roles.md) exists for.
 
 :::{admonition} The accounts refuse to leave development
 :class: warning
@@ -90,7 +90,7 @@ Each entry maps a model's label to the dotted path of its factory, and the comma
 docker compose exec django python manage.py generate_fake_data --projects 3 --max-samples 10
 ```
 
-Like the accounts, the command runs only in development. The projects and datasets it makes are private. The [management commands reference](../reference/management-commands.md#generate_fake_data) lists every option. The FairDM repository's own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under [development accounts](../reference/development-accounts.md), and `demo/seed/` is a pattern for seeds of your own.
+Like the accounts, the command runs only in development, and the projects and datasets it makes are private. Its [options](../reference/management-commands.md#generate_fake_data) set how many people, organizations, projects, datasets, samples and measurements it makes. The FairDM repository's own demo has [seeds](../reference/development-accounts.md) that reach each state of the record pages, such as a private project or a sample with no measurements, and `demo/seed/` is a pattern for seeds of your own.
 
 :::{admonition} --clear deletes every record
 :class: warning
@@ -105,29 +105,21 @@ A factory builds a valid record in one call, for tests and development data alik
 ```{literalinclude} ../example/sediments/factories.py
 :language: python
 :caption: sediments/factories.py
-:pyobject: SedimentSampleFactory
 ```
 
-The factories are [factory_boy](https://factoryboy.readthedocs.io/) factories, imported from `fairdm.factories`. `SampleFactory` already fills in `name`, `local_id`, `status` and a new private `dataset`, so a type's factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in `Params`, such as `undated`, switches a scenario on with a keyword, as in `SedimentSampleFactory(undated=True)`.
+The factories are [factory_boy](https://factoryboy.readthedocs.io/) factories. `SampleFactory` already fills in `name`, `local_id`, `status` and a new private `dataset`, so a type's factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in `Params`, such as `undated`, switches a scenario on with a keyword, as in `SedimentSampleFactory(undated=True)`.
 
-`MeasurementFactory` gives `sample` no default, so a measurement type declares one, in the measurement's own dataset:
+`MeasurementFactory` gives `sample` no default, so `GrainSizeMeasurementFactory` declares one, in the measurement's own dataset. `SelfAttribute("..dataset")` reads `dataset` from the measurement being built, and a test that passes its own `dataset` or `sample` replaces the default.
 
-```{literalinclude} ../example/sediments/factories.py
-:language: python
-:caption: sediments/factories.py
-:pyobject: GrainSizeMeasurementFactory
-```
-
-`SelfAttribute("..dataset")` reads `dataset` from the measurement being built. A test that passes its own `dataset` or `sample` replaces the default. Keep the factories in the app, outside `tests/`, so `generate_fake_data` can import them.
+A factory fills fields with invented values. Keep the factories in the app, outside `tests/`, so `generate_fake_data` can import them, and call them only from tests and development commands, never from a view or any other code the portal runs for its users.
 
 ## Tests
 
-FairDM ships factories for every core record, so a test builds only the records it needs, and a change to a FairDM model reaches the tests through the factory. The sediment app's tests check that a measurement is made on a sample of its own dataset, and that the API lists only the samples of a published dataset:
+FairDM ships factories for every core record, so a test builds only the records it needs, and a change to a FairDM model reaches the tests through the factory. The sediment app's tests check that a measurement is made on a sample of its own dataset, that an undated sample has no collection date, and that the API lists only the samples of a published dataset:
 
 ```{literalinclude} ../example/tests/test_sediments.py
 :language: python
 :caption: tests/test_sediments.py
-:start-at: "@pytest.mark.django_db"
 ```
 
 The tests run with [pytest-django](https://pytest-django.readthedocs.io/), as `docker compose exec django pytest`. Every sample refers to terms in FairDM's vocabularies, such as its status, so the test database needs the vocabularies before the first sample is saved. A `conftest.py` loads them once for the whole run:
@@ -135,7 +127,6 @@ The tests run with [pytest-django](https://pytest-django.readthedocs.io/), as `d
 ```{literalinclude} ../example/tests/conftest.py
 :language: python
 :caption: tests/conftest.py
-:pyobject: django_db_setup
 ```
 
 Without it, the first sample a test saves fails with a foreign key error that names the missing term. `sync_vocabularies` reads the copies the settings declare, so the tests never fetch a vocabulary over the network.
@@ -148,6 +139,7 @@ A factory makes the record and its parents and stops. It creates descriptions an
 
 ```python
 from fairdm.core.vocabularies import ABSTRACT, DESCRIPTION_TYPES
+from fairdm.factories import ProjectFactory
 
 project = ProjectFactory(
     descriptions=2,
@@ -156,10 +148,4 @@ project = ProjectFactory(
 )
 ```
 
-A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. The [factories reference](../reference/factories.md) lists every factory and argument.
-
-:::{admonition} Factories are for tests
-:class: note
-
-A factory fills fields with invented values. Call one from tests and development commands, never from a view or any other code the portal runs for its users.
-:::
+A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. A type's own factory takes the [arguments every record factory takes](../reference/factories.md#arguments-every-record-factory-takes), because it extends `SampleFactory` or `MeasurementFactory`.

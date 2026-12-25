@@ -1,8 +1,8 @@
 # Count API callers behind a proxy
 
-Behind a reverse proxy or a load balancer, the portal can only find a caller's address when it knows how many proxies stand in front of it. This page sets that number, which a production portal needs before it will start.
+Behind a reverse proxy or a load balancer, the portal finds a caller's address only when it knows how many proxies stand in front of it.
 
-The [API guide](../guides/the-api.md#how-callers-are-limited) explains why an anonymous caller is counted by its address. The sediment portal sits behind one reverse proxy that ends TLS, as the [deployment guide](../guides/deployment.md#putting-it-on-a-server) sets up.
+This guide sets that number, which a production portal needs before it will start. It builds on the [API guide](../guides/the-api.md#how-callers-are-limited), where an anonymous caller is counted by its address, so the address has to be the caller's own and not the proxy's. The sediment portal sits behind one reverse proxy that ends TLS, as the [deployment guide](../guides/deployment.md#putting-it-on-a-server) sets up.
 
 ## Set the number of proxies
 
@@ -32,3 +32,7 @@ The API now takes the caller's address from the entry of `X-Forwarded-For` that 
 
 A number larger than the real count reaches an entry further left, which the caller wrote and can change, so a script that writes a new address on every request is never stopped. A smaller number counts every visitor as a proxy, so one busy visitor uses up everyone's allowance. Change the number whenever you add or remove a proxy.
 :::
+
+## The result
+
+The portal starts, and `check --deploy` no longer reports `fairdm.E601`. Each anonymous caller is counted by the address your own proxy recorded, so two callers behind the same proxy have separate allowances, and the search boxes in forms limit callers the same way.

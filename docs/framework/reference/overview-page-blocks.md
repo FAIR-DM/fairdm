@@ -1,8 +1,8 @@
 # Overview page blocks
 
-One template, `overview/page.html`, draws the overview of every project, dataset, sample, measurement, person and organization from named blocks. Reach for this page to find the block that holds what you want to add or replace.
+One template, `overview/page.html`, draws the overview of every project, dataset, sample, measurement, person and organization from named blocks.
 
-The [overview pages guide](../guides/overview-pages.md#blocks-and-a-plugin) teaches how to fill a block, [Overview plugins](overview-plugins.md) gives the context each plugin supplies, and [ADR 0023](../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md) records the design. A block that wraps other blocks, such as `overview.main`, `overview.side` and `overview.details`, keeps its content when you add `{{ block.super }}` and replaces it when you do not.
+The entries below name the block that holds each part of the page. The context each block draws comes from the plugins in [Overview plugins](overview-plugins.md). A block that wraps other blocks, such as `overview.main`, `overview.side` and `overview.details`, keeps its content when a template adds `{{ block.super }}` and replaces it when the template does not.
 
 ## Templates
 

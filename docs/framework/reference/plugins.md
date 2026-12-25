@@ -1,8 +1,8 @@
 # Plugins
 
-A plugin is a Django view that FairDM hangs from a record, with an address under the record, a tab in its navigation and the record itself as `base_object`. Reach for this page to find the attribute, helper or error a plugin needs.
+A plugin is a Django view that FairDM hangs from a record, with an address under the record, a tab in its navigation and the record itself as `base_object`.
 
-The registration decorator, the `Plugin` class, the registry and the helper functions are importable from `fairdm.plugins`, which re-exports `fairdm.contrib.plugins`. The [plugins guide](../guides/plugins.md) teaches how to build the Loans tab of the loans addon, and the entries below use its names.
+The entries below give the attribute, helper or error a plugin needs. They use the names of the Loans tab of the loans addon that the [plugins guide](../guides/plugins.md) builds.
 
 ## Record types
 
@@ -50,9 +50,9 @@ class Loans(Plugin, FairDMListView): ...
 
 ## `Plugin`
 
-{py:class}`~fairdm.contrib.plugins.base.Plugin` extends Django's `PermissionRequiredMixin` and `View`. List it before the view class it is combined with, as `Loans(Plugin, FairDMListView)` does. A plugin's access is covered in [Who may open it](../guides/plugins.md#who-may-open-it).
+{py:class}`~fairdm.contrib.plugins.base.Plugin` extends Django's `PermissionRequiredMixin` and `View`. List it before the view class it is combined with, as `Loans(Plugin, FairDMListView)` does. A plugin's access follows the rules in [Who may open it](../guides/plugins.md#who-may-open-it).
 
-### Attributes you set
+### Attributes to set
 
 | Attribute | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ class Analysis(Plugin, FairDMTemplateView):
     check = staticmethod(is_instance_of(SedimentSample))
 ```
 
-### Attributes set for you
+### Attributes FairDM sets
 
 | Attribute | What it holds |
 |---|---|
@@ -137,7 +137,7 @@ A page's name is its class name slugified unless it sets `name`: `LoanRequest` b
 
 ### Mounting a record type
 
-A record type accepts plugins when a URL configuration includes its patterns. FairDM does so for the five above. For a record type of your own, include the registry's patterns under the route it gives, after registering the plugins:
+A record type accepts plugins when a URL configuration includes its patterns. FairDM does so for the five above. For a portal's own record type, include the registry's patterns under the route it gives, after registering the plugins:
 
 ```python
 from django.urls import include, path
@@ -180,8 +180,6 @@ registry.declare_addressing(
 ```
 
 ## Helper functions
-
-All but `finish_trail` are importable from `fairdm.plugins`.
 
 | Function | Signature | Returns |
 |---|---|---|
@@ -244,7 +242,7 @@ Each tab is a plugin, so these are the `order` values to choose a place among. `
 
 | Record | Tab | `order` | Registered by |
 |---|---|---|---|
-| Project, dataset, sample, measurement, contributor | Overview | `0` | The record's `plugins` module. See [overview plugins](overview-plugins.md) |
+| Project, dataset, sample, measurement, contributor | Overview | `0` | The record's `plugins` module, the [overview plugin](overview-plugins.md) |
 | Contributor | Members, on organizations only | `50` | `fairdm.contrib.contributors.plugins.organisation` |
 | Project | Datasets | `100` | `fairdm.core.project.plugins` |
 | Contributor | Projects | `100` | `fairdm.contrib.contributors.plugins.person` |

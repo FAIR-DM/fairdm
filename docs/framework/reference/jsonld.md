@@ -1,6 +1,8 @@
 # JSON-LD writer
 
-The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read. Reach for this page to find what each kind carries, the functions that write it and the class to subclass to describe a kind differently.
+The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read.
+
+The entries below give what each kind carries, the functions that write it and the class to subclass to describe a kind differently.
 
 The `jsonld` format of the [metadata format list](../guides/the-rest-api.md) calls {py:func}`~fairdm.contrib.formats.writers.jsonld.write`, and so does the head of every record page: the page's `json_ld` context entry is {py:class}`~fairdm.contrib.formats.writers.jsonld.JsonLd` output, so the script in the page and the downloaded file are the same description. The format is served as `application/ld+json` with the profile `https://schema.org/`. The `json` format, `application/json`, is registered beside it and is the API's own serializer. The writer is in `fairdm.contrib.formats.writers.jsonld`, and `CONTEXT` there is `https://schema.org/`.
 

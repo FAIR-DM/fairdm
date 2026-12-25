@@ -1,6 +1,6 @@
 # Profile helpers
 
-The module {py:mod}`fairdm.contrib.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request, so you can call each with plain values in a test or in a template tag.
+The module {py:mod}`fairdm.contrib.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request, so each can be called with plain values in a test or in a template tag.
 
 The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to [overview pages](../guides/overview-pages.md) teaches for any block.
 

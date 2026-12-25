@@ -2,7 +2,7 @@
 
 What a person may do with a project, dataset, sample or measurement is decided by one number stored on their credit for it, and by the portal role they hold. Every page, list and template asks the same question of the same code, so the answers cannot disagree.
 
-This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. [Record access](../../users/explanation/record-access.md) gives the same rules to the people who use a portal.
+This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. The people who use a portal meet the same rules as [record access](../../users/explanation/record-access.md).
 
 ## A level on a credit
 
@@ -36,7 +36,7 @@ A registered type asks the same question under its own name, so `sediments.chang
 :::{admonition} A stored permission grants nothing here
 :class: warning
 
-A permission stored with django-guardian for a project, dataset, sample or measurement is never read. `assign_perm("change_sample", person, sample)` stores a row, and `person.has_perm("sample.change_sample", sample)` is still `False`. Credit the person at a level instead. [ADR 0025](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md) records why one level replaced a set of rows.
+A permission stored with django-guardian for a project, dataset, sample or measurement is never read. `assign_perm("change_sample", person, sample)` stores a row, and `person.has_perm("sample.change_sample", sample)` is still `False`. Credit the person at a level instead, because [one level replaced a set of rows](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md).
 :::
 
 ## Levels reach downward
@@ -80,7 +80,7 @@ The result reaches the loans addon without it knowing. A Data Curator who is cre
 
 ## Asking in a page
 
-A plugin asks through `can_open`, which refuses a record its reader may not see before it reads the plugin's own `check` and `permission`, as [Plugins](plugins.md#who-may-open-it) explains. The addon's `check` functions are one line each, and all three ask `holds_level`:
+A plugin asks through `can_open`, which refuses a record its reader may not see before it reads the plugin's [own `check` and `permission`](plugins.md#who-may-open-it). The addon's `check` functions are one line each, and all three ask `holds_level`:
 
 ```{literalinclude} ../example/loans/access.py
 :language: python
@@ -118,7 +118,7 @@ True
 True
 ```
 
-A visitor and a stranger get the released samples only. Someone credited on one sample sees that sample and not its siblings. A user whom a portal role reaches on every dataset sees everything. The dataset queryset has the same method, called on `Dataset.all_objects`, because `Dataset.objects` leaves out private datasets. [Records](records.md#managers-and-visibility) gives the managers in full.
+A visitor and a stranger get the released samples only. Someone credited on one sample sees that sample and not its siblings. A user whom a portal role reaches on every dataset sees everything. The dataset queryset has the same method, called on `Dataset.all_objects`, because the [`Dataset.objects` manager](records.md#managers-and-visibility) leaves out private datasets.
 
 Two more queryset methods read levels. `with_level(user, level)` returns the records on which a user holds at least that level. `accessible_to(user, level)` adds every record when a shipped role's right reaches them all, and is what choice lists and filters offer. Use them in place of django-guardian's `get_objects_for_user`, which finds nothing for the four core models.
 

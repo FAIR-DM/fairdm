@@ -52,10 +52,10 @@ A setup module that writes `INSTALLED_APPS = ["loans"]` replaces the whole list,
 
 The addon's settings are the third of five layers. FairDM's baseline and its own environment override apply first, then the addons in the order `addons=` lists them, then the portal's environment override module, and last the portal's own assignments after the `setup()` call. A later layer wins over an earlier one. An addon can therefore replace what FairDM set, and a portal can always replace what an addon set. A second addon sees what the first wrote.
 
-`show_config` lists the layers and where one setting came from:
+[`show_config`](../../portal-developers/reference/configuration.md#show_config) lists the layers and where one setting came from:
 
 ```bash
-python manage.py show_config
+docker compose exec django python manage.py show_config
 ```
 
 ```text
@@ -66,10 +66,10 @@ portal override: absent
 ```
 
 ```bash
-python manage.py show_config INSTALLED_APPS
+docker compose exec django python manage.py show_config INSTALLED_APPS
 ```
 
-The second command prints `INSTALLED_APPS = [` followed by the list, which ends `'loans'] (addons)`. FairDM puts the portal's `apps` and its own apps first, so the addon's app comes after both, and its templates and static files are found after theirs. The layer in brackets is the last to change the setting. A value the portal assigns after `setup()` is not a layer, so `show_config` names the layer before it. The [configuration reference](../../portal-developers/reference/configuration.md#show_config) lists both forms.
+The second command prints `INSTALLED_APPS = [` followed by the list, which ends `'loans'] (addons)`. FairDM puts the portal's `apps` and its own apps first, so the addon's app comes after both, and its templates and static files are found after theirs. The layer in brackets is the last to change the setting. A value the portal assigns after `setup()` is not a layer, so `show_config` names the layer before it.
 
 ## Its own addresses
 
@@ -121,7 +121,7 @@ django.core.exceptions.ImproperlyConfigured: Addon 'loans' setup module raised w
 :::{admonition} A missing addon only logs
 :class: warning
 
-A package that can't be imported, or that defines no `__fdm_setup_module__`, is skipped in production too, with a line in the log and nothing else. A portal that depends on an addon should check `show_config` shows `addons: found`, or its first sign of the problem is a missing page. The [configuration reference](../../portal-developers/reference/configuration.md#addons) gives the same table for portal developers.
+A package that can't be imported, or that defines no `__fdm_setup_module__`, is skipped in production too, with a line in the log and nothing else. A portal that depends on an addon should check that [`show_config`](../../portal-developers/reference/configuration.md#addons) shows `addons: found`, or its first sign of the problem is a missing page.
 :::
 
 ## Addon or app?

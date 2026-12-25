@@ -1,8 +1,8 @@
 # Location
 
-A record holds its own place as a value, not as a row of a model of its own. Reach for this page to find the fields that hold a place, the queryset methods that search by place, the form input and the columns a place takes in a file.
+A record holds its own place as a value, not as a row of a model of its own.
 
-A sample and a measurement carry `location`, `location_elevation` and `location_uncertainty`, an organization carries `location` alone and a person carries none. [Locations](../guides/locations.md) teaches how to place a record and find it again, and [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md) records why the place is a value and [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) why a measurement borrows its sample's. `fairdm.contrib.location` has no model, and holds only the migrations of the shared `Point` model that the fields replaced.
+The entries below give the fields that hold a place, the queryset methods that search by place, the form input and the columns a place takes in a file. A sample and a measurement carry `location`, `location_elevation` and `location_uncertainty`, an organization carries `location` alone and a person carries none. A measurement borrows its sample's place only for a viewer who may open the sample, and the place is a value on each record, not a row of its own. `fairdm.contrib.location` has no model, and holds only the migrations of the shared `Point` model that the fields replaced.
 
 ```python
 from django.contrib.gis.geos import Point
@@ -28,7 +28,7 @@ core = SedimentSample.objects.create(
 
 A {py:class}`~fairdm.core.sample.models.Sample` and a {py:class}`~fairdm.core.measurement.models.Measurement` declare all three, so every type registered from either inherits them. A portal's own type may not declare a field with one of these names. {py:class}`~fairdm.contrib.contributors.models.Organization` declares `location`, and has the properties `lat` and `lon`, which are `None` while it has no point.
 
-The database holds the rules. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. Each model lists the two constraints and an index in its own `Meta`, with the helpers below, from `fairdm.utils.location.db`.
+The database holds the rules. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. Each model lists the two constraints and an index in its own `Meta`, built with the helpers below.
 
 | Function | Returns |
 |---|---|
@@ -168,11 +168,11 @@ Core 15,C-15,,,,
 | {py:class}`~fairdm.utils.location.resources.CoordinateField` `(axis)` | The `latitude` or `longitude` column, for `axis` `"lat"` or `"lon"`. Reads `None` for a record with no point |
 | {py:class}`~fairdm.utils.location.resources.MeasureWidget` | Reads a number cell, writes the number or an empty cell, and refuses `nan` and infinite values |
 
-[Import and export](../guides/import-and-export.md) teaches how a file reaches a record, and [Records import](records-import.md) is its reference.
+A file reaches a record through the import job that [Records import](records-import.md) describes.
 
 ## In the API
 
-A sample and a measurement return `location` and `location_uncertainty`, and an organization returns `location`. `location` is a GeoJSON `Point` in WGS 84 with the longitude first and the elevation as a third coordinate where the record holds one, and `null` for a record with no point. `location_uncertainty` is in metres, beside it. All three fields are read-only, and a request that sends one leaves the record as it was. A measurement returns its own place only. [REST API](rest-api.md) has the serializers.
+A sample and a measurement return `location` and `location_uncertainty`, and an organization returns `location`. `location` is a GeoJSON `Point` in WGS 84 with the longitude first and the elevation as a third coordinate where the record holds one, and `null` for a record with no point. `location_uncertainty` is in metres, beside it. All three fields are read-only, and a request that sends one leaves the record as it was. A measurement returns its own place only. The serializers that return these fields are in the [REST API reference](rest-api.md).
 
 ```json
 {

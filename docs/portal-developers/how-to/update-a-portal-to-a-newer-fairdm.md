@@ -1,8 +1,8 @@
 # Update a portal to a newer FairDM
 
-A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment portal, resolves conflicts with its own changes and deploys the result.
+A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change.
 
-The sediment portal was generated from the template, as [creating a portal](../tutorial/1-create-your-portal.md) describes, and runs on a server with the production stack from the [deployment guide](../guides/deployment.md). The steps take it from its current release to `v0.12.0`. Read the release's changelog first, which says whether an existing portal needs to do anything.
+This guide updates the sediment portal, resolves conflicts with its own changes and deploys the result. It builds on the portal made in [Create your portal](../tutorial/1-create-your-portal.md) and on its production stack from the [deployment guide](../guides/deployment.md). The steps take the portal from its current release to `v0.12.0`. Read the release's changelog first, which says whether an existing portal needs to do anything.
 
 ## Update the repository
 
@@ -65,3 +65,7 @@ When the update moves the PostGIS tag to a new major version of PostgreSQL, the 
 
 Dependabot opens a pull request when FairDM publishes a release. Run `copier update` on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.
 :::
+
+## The result
+
+The sediment portal runs FairDM `v0.12.0` on the new image. `.copier-answers.yml` records that release, the tests pass, and the portal serves its records as before, with any new migration applied. Your own changes are still in the files, and the next update starts from this release.

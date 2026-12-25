@@ -1,8 +1,8 @@
 # Records export
 
-Every table that lists the samples or measurements of one registered type answers `?export=<format>` with its rows as a file, and draws an Export menu that links to it. Reach for this page to find the formats, what a file holds, which rows it carries and how a table of your own gets the menu.
+Every table that lists the samples or measurements of one registered type answers `?export=<format>` with its rows as a file, and draws an Export menu that links to it.
 
-The columns of a file come from the type's [table schema](table-schema.md). [Import and export](../guides/import-and-export.md) teaches how an exported file imports back into the same records.
+The entries below give the formats, what a file holds, which rows it carries and how a portal's own table gets the menu. The columns of a file come from the type's [table schema](table-schema.md), and an exported file imports back into the same records.
 
 ```python
 from fairdm.contrib.import_export.exports import TableExport, format_for

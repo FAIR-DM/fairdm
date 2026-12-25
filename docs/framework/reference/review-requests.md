@@ -13,11 +13,11 @@ except ReviewRefused as refused:
     message = str(refused)
 ```
 
-The [accounts guide](../guides/accounts-and-profiles.md#the-review-page) teaches how a decision is made. How a claim, a request and an invitation are made is in [Profile claiming](profile-claiming.md) and [Managing](managing.md).
+The page draws [the decisions](../guides/accounts-and-profiles.md#the-review-page), and the claims, requests and invitations they answer are made through [profile claiming](profile-claiming.md) and [managing](managing.md).
 
-## ReviewRequestsView
+## {py:class}`~fairdm.contrib.onboarding.review_views.ReviewRequestsView`
 
-`ReviewRequestsView` is at `review/requests/`, named `onboarding:review-requests`. It requires sign-in, and then `PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER)`: a visitor is sent to sign in and everyone else, a superuser in no group included, gets 403 on GET and POST. The Community menu offers the entry through `fairdm.menus.reviews_requests`, to the same people. See {py:class}`~fairdm.contrib.onboarding.review_views.ReviewRequestsView`.
+`ReviewRequestsView` is at `review/requests/`, named `onboarding:review-requests`. It requires sign-in, and then `PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER)`: a visitor is sent to sign in and everyone else, a superuser in no group included, gets 403 on GET and POST. The Community menu offers the entry through `fairdm.menus.reviews_requests`, to the same people.
 
 A POST carries `action` and `pk`. A `pk` that is not a number or an `action` that is not a key of `handlers` is a 404. Otherwise the view runs the method `handlers` names, then redirects to the page.
 
@@ -51,9 +51,9 @@ reverse("onboarding:review-requests")  # "/review/requests/"
 
 `DeclineForm` in `fairdm.contrib.onboarding.review_forms` has a hidden `pk` and an optional `reason` (a textarea of two rows, "Why you decline"). The reason is emailed to the claimant, and an empty one sends none. It draws no `form` tag.
 
-## Reviewing
+## {py:class}`~fairdm.contrib.onboarding.reviewing.Reviewing`
 
-`Reviewing(by)` takes the community manager who decides and holds them as `by`. Each decision runs in one transaction on a locked row, re-reads its status inside the lock and saves only the decision fields, so two managers deciding at once get one answer. A refusal is raised after the transaction is left, so what a join wrote to the claiming log is kept. See {py:class}`~fairdm.contrib.onboarding.reviewing.Reviewing`.
+`Reviewing(by)` takes the community manager who decides and holds them as `by`. Each decision runs in one transaction on a locked row, re-reads its status inside the lock and saves only the decision fields, so two managers deciding at once get one answer. A refusal is raised after the transaction is left, so what a join wrote to the claiming log is kept.
 
 | Method | Returns | What it does |
 |---|---|---|
@@ -77,7 +77,7 @@ Reviewing(manager).decide_request(organization_request, approve=True)
 
 ### Refusals
 
-`ReviewRefused` is a `ValueError` whose message is the sentence the person reads. See {py:class}`~fairdm.contrib.onboarding.reviewing.ReviewRefused`.
+{py:class}`ReviewRefused <fairdm.contrib.onboarding.reviewing.ReviewRefused>` is a `ValueError` whose message is the sentence the person reads.
 
 | Method | Message | When |
 |---|---|---|
@@ -121,4 +121,4 @@ Withholding(ghost).restore()
 
 ## Development data
 
-`python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a `CommandError`.
+`docker compose exec django python manage.py seed_review_requests` fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a `CommandError`.

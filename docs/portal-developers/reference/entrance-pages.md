@@ -1,8 +1,8 @@
 # Entrance pages
 
-The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. This page describes the layout, the pane and the templates a portal replaces.
+The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other.
 
-The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane's words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages) covers.
+The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. The sections below give the layout they share, where the pane's words come from and the templates a portal replaces to change them. A portal changes the layout by following [The sign-in pages](../guides/home-page-and-look.md#the-sign-in-pages).
 
 ## The layout
 
@@ -21,7 +21,7 @@ The pane is the [`c-entrance.aside`](../../framework/reference/components.md#c-e
 | Description | The description saved in the portal identity, else the `PORTAL_DESCRIPTION` setting. Left out when there is neither. |
 | Run by | The name of the `Authority` saved in the portal identity (`fairdm.contrib.identity`), linked when it has an address. Left out when it has no name. |
 
-The identity and the authority are edited in the administration interface. The settings are described in [Settings](settings.md).
+The identity and the authority are edited in the administration interface. The fallbacks are the `PAGE_CONFIG` and `PORTAL_DESCRIPTION` settings, and a portal sets them as [Settings](settings.md) shows.
 
 Nothing in the pane is needed to sign in. A portal's own pane, from the [home page guide](../guides/home-page-and-look.md#the-sign-in-pages):
 

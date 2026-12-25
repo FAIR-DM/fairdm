@@ -1,8 +1,8 @@
 # Allow only some sites to call the API
 
-By default a page on any website may call the portal's API from a browser. This how-to narrows that to the sites you name. Do it when the API should serve your own front end and not arbitrary pages.
+A browser lets a page on any website call the portal's API until the portal names the sites it trusts. Naming them keeps the API for your own front end.
 
-It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which explains why the portal's sign-in cookie is never accepted from another origin. The settings used here are in the [settings reference](../../portal-developers/reference/settings.md#cors_allow_all_origins).
+You list those sites in the settings module. It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which explains why the portal's sign-in cookie is never accepted from another origin. The settings used here are in the [settings reference](../../portal-developers/reference/settings.md#cors_allow_all_origins).
 
 ## Name the sites
 
@@ -27,4 +27,4 @@ A browser lets a page on `https://cores.example.org` read the API's answers, and
 - **A preflight request** that asks to send the `Authorization` header is allowed.
 - **A script, `curl` or a server** sends no origin and is not affected. To control who may write, [restrict API tokens to some people](restrict-api-tokens-to-some-people.md).
 
-[ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why an API token, and not a cookie, is what a page on another site sends.
+A page on another site sends an API token and never a cookie, because [tokens are created on the account pages](../../adr/0028-api-tokens-are-created-on-the-account-pages.md).

@@ -10,11 +10,11 @@ person = Orcid().profile(found["results"][0])
 organization = Ror().profile(Ror().fetch("02mhbdp94"))
 ```
 
-The [accounts guide](../guides/accounts-and-profiles.md#orcid-identity) teaches how the lookups feed a profile, and [Import people from ORCID](../how-to/import-people-from-orcid.md) uses them in bulk. All names on this page are in `fairdm.contrib.contributors.services.registries`.
+The lookups [feed a profile](../guides/accounts-and-profiles.md#orcid-identity), and the how-to guide to [import people from ORCID](../how-to/import-people-from-orcid.md) uses them in bulk. All names on this page are in `fairdm.contrib.contributors.services.registries`.
 
-## Orcid
+## {py:class}`~fairdm.contrib.contributors.services.registries.Orcid`
 
-`Orcid` has no base class and no constructor arguments. A record is a dictionary of `id`, `shown_id` (the ORCID iD), `name`, `given`, `family`, `employer` (the first current employer, or `""`) and `detail` (what tells namesakes apart). A person is never matched by name, only by iD. See {py:class}`~fairdm.contrib.contributors.services.registries.Orcid`.
+`Orcid` has no base class and no constructor arguments. A record is a dictionary of `id`, `shown_id` (the ORCID iD), `name`, `given`, `family`, `employer` (the first current employer, or `""`) and `detail` (what tells namesakes apart). A person is never matched by name, only by iD.
 
 | Method | Returns | What it does |
 |---|---|---|
@@ -34,9 +34,9 @@ The helpers `words_of(text)`, `all_words(field, words)`, `results_from(body)`, `
 Orcid().identifier_in("https://orcid.org/0000-0002-1825-0097")  # "0000-0002-1825-0097"
 ```
 
-## Ror
+## {py:class}`~fairdm.contrib.contributors.services.registries.Ror`
 
-`Ror` has the same four methods and the same shape of result. A record is a dictionary of `id` (the ROR address), `shown_id` (the address without its scheme), `name` (ROR's display name), `detail` (its kind and where it is), `place`, `kind`, `parent` (the name of the organization it is part of, or `""`), `others` (aliases and acronyms) and `domains` (lower case). See {py:class}`~fairdm.contrib.contributors.services.registries.Ror`.
+`Ror` has the same four methods and the same shape of result. A record is a dictionary of `id` (the ROR address), `shown_id` (the address without its scheme), `name` (ROR's display name), `detail` (its kind and where it is), `place`, `kind`, `parent` (the name of the organization it is part of, or `""`), `others` (aliases and acronyms) and `domains` (lower case).
 
 | Method | Returns | What it does |
 |---|---|---|

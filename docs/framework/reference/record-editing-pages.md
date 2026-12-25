@@ -1,8 +1,8 @@
 # Record editing pages
 
-A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in `fairdm/core/editing.py` registered on all four record models. Reach for this page to find a page's address, who may open it and the building blocks behind it.
+A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in `fairdm/core/editing.py` registered on all four record models.
 
-A sample type or measurement type a portal registers receives the pages with no further work. The [views guide](../guides/views.md#editing-pages) teaches how a portal changes what a page offers, [ADR 0026](../../adr/0026-a-records-editing-pages-are-six-shared-pages.md) records the design, and the user guides show the screens, starting with [Edit details](../../users/projects/edit-details.md).
+The entries below give a page's address, who may open it and the building blocks behind it. A sample type or measurement type a portal registers receives the pages with no further work. The user guides show the screens, starting with [Edit details](../../users/projects/edit-details.md).
 
 ## The pages
 
@@ -103,7 +103,7 @@ Edits the record's own fields. Dates and identifiers are not on this page.
 
 ## `EditDescriptions`
 
-Uses `VocabularyDescriptionsForm` from `fairdm.core.descriptions`, which makes one text area for each concept of the collection the record's description model offers, in the collection's order, named after the concept's address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.
+Uses `VocabularyDescriptionsForm`, which makes one text area for each concept of the collection the record's description model offers, in the collection's order, named after the concept's address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.
 
 | Record | Collection |
 |---|---|
@@ -114,7 +114,7 @@ Uses `VocabularyDescriptionsForm` from `fairdm.core.descriptions`, which makes o
 
 ## `EditKeywords`
 
-Uses `KeywordForm` from `fairdm.core.forms`: one `tags` field where a person chooses a tag already in use or types a new one. Saving replaces the record's free keywords with the field's contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.
+Uses `KeywordForm`: one `tags` field where a person chooses a tag already in use or types a new one. Saving replaces the record's free keywords with the field's contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.
 
 ## `EditKeyDates` and `EditIdentifiers`
 

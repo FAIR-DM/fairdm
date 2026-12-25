@@ -66,7 +66,7 @@ The base itself can't be saved. A `Sample` created directly is refused, and `cle
 Cannot create base Sample instances directly. Please use a specific sample type subclass.
 ```
 
-A measurement's `value` and `uncertainty`, and how `get_value()` presents them, belong to the type. The [measurement types guide](../../portal-developers/guides/measurement-types.md) covers them.
+A measurement's `value` and `uncertainty`, and how `get_value()` presents them, belong to the [measurement type](../../portal-developers/guides/measurement-types.md).
 
 ## Managers and visibility
 
@@ -81,7 +81,7 @@ Dataset.all_objects.all()  # every dataset
 
 The narrowing is on the default manager because most reads of a dataset are public ones. Code that has to reach a private dataset, to check what a person holds on it, names `all_objects`. Following a foreign key to a private dataset and cascading a deletion to one both use Django's base manager, so neither is affected.
 
-The rest of what a queryset does for visibility is a method you choose, not a default. [ADR 0018](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md) records why. Narrowing a default would have silently changed every place that already reads the manager.
+The rest of what a queryset does for visibility is [a method you choose, not a default](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md), because narrowing a default would have silently changed every place that already reads the manager.
 
 | Method | On | Returns |
 |---|---|---|

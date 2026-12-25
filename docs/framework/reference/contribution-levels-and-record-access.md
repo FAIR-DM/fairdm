@@ -2,7 +2,7 @@
 
 A contribution carries one of three levels, and the level a person holds on a project, dataset, sample or measurement, or on a record above it, decides what they may do with the record. Every check in FairDM reads it through the pieces below: `ContributionLevel`, `REQUIRED_LEVEL`, `RecordAccess`, `RecordLevelBackend`, the queryset methods `with_level`, `accessible_to` and `visible_to`, and `ManagerOnlyFieldsMixin`.
 
-[Permissions](../guides/permissions.md) teaches how levels work and why, [Record access](../../users/explanation/record-access.md) explains the rule to a reader and [ADR 0025](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md) records the design. [Crediting](crediting.md) lists the methods that change a level.
+A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), which readers meet as [who may open or change a record](../../users/explanation/record-access.md) and which the [permissions guide](../guides/permissions.md) shows how to apply. The methods of [`Crediting`](crediting.md) change a level.
 
 ## `ContributionLevel`
 
@@ -146,7 +146,7 @@ Call `withhold_manager_only_fields` once the form's fields exist. The shipped fo
 | `SampleFormMixin` | `dataset` |
 | `MeasurementFormMixin` | `dataset` |
 
-`ProjectForm` and `DatasetForm` take the request as a `request` keyword, and the two mixins do the same. The REST API serializers carry the same tuple in `manager_only_fields`, as [The REST API](rest-api.md) lists.
+`ProjectForm` and `DatasetForm` take the request as a `request` keyword, and the two mixins do the same. The [REST API serializers](rest-api.md) carry the same tuple in `manager_only_fields`.
 
 ```python
 from django import forms

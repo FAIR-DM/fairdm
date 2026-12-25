@@ -14,7 +14,9 @@ The lead is the text under a page's title, before its first heading. It is one o
 long. It states the page's main point, the thing a reader should take away if they read nothing
 else, and it is written to draw them in. A lead never contains a link, never says what the page
 covers or what it leaves out, and never tells the reader where else to look. Anything longer
-belongs in the opening paragraph.
+belongs in the opening paragraph. What a tutorial part builds, what a how-to task does and what a
+reference page lists go in the opening paragraph, and the lead states the point of the page
+instead.
 
 ### Opening paragraph
 
@@ -120,8 +122,8 @@ code in front of you.
   should be able to find any block's file in the example.
 - **Say what a page builds on**, in its first lines and in a sentence that links to it: "This guide
   builds on the sample types guide, and adds to its sediment sample…".
-- **Name where things come from.** When a block shows a class without its imports, a sentence
-  says which module each name comes from.
+- **Every code block declares its imports**, so a reader can copy it as it stands. Prose never
+  names the module a block imports from.
 - **Quote what the reader will see.** Where code produces output, such as a value on a page or a
   command's reply, show it in a block of its own, and make sure the example's test checks it.
 - **Guide titles are nouns, how-to titles are tasks.** "Fields" and "Deployment" for guides.
@@ -129,8 +131,9 @@ code in front of you.
   "How to", because the sidebar groups them under the caption "How to". A link to a page uses the
   same words as its title, or words that fit the sentence.
 - **A reference entry never restates a docstring.** It gives the facts a reader needs to choose
-  and use the option, an example, and a link to the generated API entry with a `{py:class}`,
-  `{py:meth}` or `{py:func}` role for the rest.
+  and use the option, an example, and a link to the generated API entry for the rest. The link
+  is a `{py:class}`, `{py:meth}` or `{py:func}` role on the entry's name or signature, such as
+  `### {py:meth}`Crediting.add_credit``, and never a sentence of its own.
 - **A reference page may go straight from its lead to its first heading** when its sections are
   parallel entries with nothing to introduce them.
 - **A run of short paragraphs can each open with a bold phrase** that names its point, such as

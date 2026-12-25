@@ -2,9 +2,9 @@
 
 FairDM and the vocabulary package it installs add fields to Django's own for quantities with units, dates known only in part and terms from a controlled vocabulary. A sample or measurement type declares them like any other model field, and the portal's forms, tables, filters and API know how to handle each one.
 
-## Import
+## Declaring a field
 
-Import the quantity and partial-date fields from `fairdm.db.models`, which also exports every field and class that `django.db.models` does:
+The quantity and partial-date fields sit beside Django's own in one `models` namespace, so a single import serves every field of a type:
 
 ```python
 from fairdm.core.sample.models import Sample
@@ -15,7 +15,11 @@ class CoreSample(Sample):
     depth = models.QuantityField("meter")
 ```
 
-`ConceptField` and `MultiConceptField` are not part of FairDM. Import them from `controlled_vocabularies.fields`.
+`ConceptField` and `MultiConceptField` are not part of FairDM. They come with the vocabulary package it installs:
+
+```python
+from controlled_vocabularies.fields import ConceptField, MultiConceptField
+```
 
 ## Quantity fields
 
@@ -29,7 +33,7 @@ All five fields share these rules:
 - A value read from the database is a quantity in the base units. A value you have only assigned to an unsaved instance stays as you assigned it until the record is read back.
 - Validators run against the number, not the quantity. `MinValueValidator(0)` works.
 - The form field is a number box with a unit list beside it. A value entered in any listed unit is converted to the base units.
-- The REST API returns a quantity as `{"value": …, "unit": …}` in the base units and accepts it in any listed unit, as [its quantities section](../../framework/reference/rest-api.md#quantities) describes.
+- The REST API returns a quantity as `{"value": …, "unit": …}` in the base units and accepts it in any listed unit, with the request and response shapes given under [Quantities](../../framework/reference/rest-api.md#quantities) in the REST API reference.
 
 ```python
 from quantityfield.units import ureg
@@ -174,7 +178,7 @@ sample.get_lithology_uri()        # the concept's address
 
 `vocabulary` is the address of a concept scheme, several addresses, or a `Vocabulary(uri)` from the same module. A slug raises `TypeError` when the field is declared. `collection` is the address of one of the vocabulary's collections and limits the field to its members, and `branch` is the address of a concept and limits the field to it and every concept below it. Each needs exactly one vocabulary.
 
-The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `python manage.py sync_vocabularies` loads the vocabulary. The vocabularies FairDM uses are described in [Controlled vocabularies](../../about/standards.md).
+The field adds `get_<field name>_label()` and `get_<field name>_uri()` to the model. Its migration records the addresses only. `docker compose exec django python manage.py sync_vocabularies` loads the vocabulary. [Controlled vocabularies](../../about/standards.md) lists the vocabularies FairDM uses.
 
 ## MultiConceptField
 

@@ -26,7 +26,7 @@ A `TableSchema` lists a type's `Column` objects in the order a file has them: th
 | `field` | Read on import and written on export |
 | `export` | Written on export only, such as a measurement's `sample_name` |
 
-A kind is a `depth` as a `quantity`, a `collected_on` as a `partial_date`, a `texture` as a `concept`. Each has a widget that reads a cell into the value the model field stores and writes it back, so what a widget writes it reads again. The [table schema reference](../reference/table-schema.md) lists every kind and cell form. A relation to a record of another model has no kind and gets no column. The registration's `resource_fields` narrow the schema, but a field a new record can't be saved without keeps its column.
+A [kind](../reference/table-schema.md) is a `depth` as a `quantity`, a `collected_on` as a `partial_date`, a `texture` as a `concept`. Each has a widget that reads a cell into the value the model field stores and writes it back, so what a widget writes it reads again. A relation to a record of another model has no kind and gets no column. The registration's `resource_fields` narrow the schema, but a field a new record can't be saved without keeps its column.
 
 Both directions read the schema because a file is the only place where the two meet. A column added to the model reaches the export, the import, the template and the guide on the page together, and the file an export writes needs no translation to be uploaded. FairDM also publishes each schema as a [Frictionless Table Schema](https://specs.frictionlessdata.io/table-schema/) at `/table-schemas/<name>/`, open to everyone, so a script can check a file before it sends it:
 
@@ -83,7 +83,7 @@ Every row ends as one of five outcomes: `new`, `update`, `unchanged`, `skipped` 
 {"column": "core_number", "message": "A Core number is needed here, and this cell is empty."}
 ```
 
-`perform(user)` writes the job's rows. It locks the dataset, checks the rows again and writes only if each outcome is what the check showed. When the dataset changed in between, it writes nothing and shows the new outcomes, so the person never imports a row they haven't read. [ADR 0046](../../adr/0046-an-import-keeps-one-row-per-file-row-with-its-outcome.md) records why a job keeps one row for each row of the file.
+`perform(user)` writes the job's rows. It locks the dataset, checks the rows again and writes only if each outcome is what the check showed. When the dataset changed in between, it writes nothing and shows the new outcomes, so the person never imports a row they haven't read. A job [keeps one row for each row of the file](../../adr/0046-an-import-keeps-one-row-per-file-row-with-its-outcome.md).
 
 An import can be undone. `ImportUndo(job).undo(user)` deletes the records the import added and puts back what it changed, unless any of them has changed since. It compares a digest of each record with the one it stored, so a record edited or given measurements by someone else stops the undo and nothing is touched ([ADR 0047](../../adr/0047-undo-compares-a-digest-of-each-touched-record.md)). The file is deleted when the job ends, and a job left unfinished is discarded after 30 days.
 

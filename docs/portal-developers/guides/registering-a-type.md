@@ -2,7 +2,7 @@
 
 A registration is a short class that names a model and the fields that matter for it. From it, FairDM builds the type's form, table, filters, API and admin page, and adds the type to the portal's menus and listings.
 
-The [sample types](sample-types.md) and [measurement types](measurement-types.md) guides register the sediment sample and the grain size measurement with a list of fields and nothing else. This guide explains what that registration produces, and adds the options a portal reaches for next: a table with its own columns, a wider search and a description of the type.
+This guide builds on the [sample types](sample-types.md) and [measurement types](measurement-types.md) guides, which register the sediment sample and the grain size measurement with a list of fields and nothing else. It explains what that registration produces, and adds the options a portal reaches for next: a table with its own columns, a wider search and a description of the type.
 
 ## A registration
 
@@ -11,7 +11,7 @@ A registration lives in a module named `config.py` in the app. FairDM imports th
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:pyobject: SedimentSampleConfig
+:start-at: from fairdm.core.measurement.config
 :end-before: search_fields
 ```
 
@@ -48,7 +48,7 @@ A listing shows only records in published datasets, to everyone alike. A portal 
 :::{admonition} The plural name is an address
 :class: warning
 
-The API address is built from `verbose_name_plural`, and nothing redirects from an old address. Renaming the plural breaks every script that reads the type's API. The [API guide](the-api.md#the-types-address) shows how to change the address on purpose.
+The API address is built from `verbose_name_plural`, and nothing redirects from an old address. Renaming the plural breaks every script that reads the type's API, unless you [change the address on purpose](the-api.md#the-types-address).
 :::
 
 ### How each part is chosen
@@ -88,9 +88,11 @@ The search box above a listing matches samples and measurements by name, local I
 :::{admonition} An index is yours to add
 :class: note
 
-FairDM indexes the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model's `Meta`. A plain `db_index=True` does not help, because a search for part of a word cannot use it.
+FairDM [indexes](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model's `Meta`. A plain `db_index=True` does not help, because a search for part of a word cannot use it.
 
 ```python
+from fairdm.core.sample.models import Sample
+from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 
 
@@ -101,7 +103,7 @@ class SedimentSample(Sample):
         indexes = [trigram_index("core_number", "sediment_core_trgm_idx")]
 ```
 
-The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. The migration `makemigrations` writes for your model depends on FairDM's latest sample or measurement migration, which runs after the one that installs the extension; a migration you write by hand must list a dependency on one of those too. [ADR 0016](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) records which fields FairDM indexes and why.
+The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. The migration `makemigrations` writes for your model depends on FairDM's latest sample or measurement migration, which runs after the one that installs the extension. A migration you write by hand must list a dependency on one of those too.
 :::
 
 ## Describing the type
@@ -111,12 +113,11 @@ A type can say what it is, who maintains it and how to cite its protocol. The po
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:start-at: metadata = ModelMetadata
+:start-at: from fairdm.core.measurement.config
 :end-before: form_class
-:dedent: 4
 ```
 
-`ModelMetadata` and `Authority` come from `fairdm.registry`, as does `Citation`, which takes a `text` and a `doi`. Every attribute is optional. `display_name` and `description` on the configuration are shorter alternatives when there is no more to say. The [model configuration reference](../reference/model-configuration.md#modelmetadata) lists each attribute and where it is shown.
+Every attribute is optional. `display_name` and `description` on the configuration are shorter alternatives when there is no more to say. Each of the [attributes](../reference/model-configuration.md#modelmetadata) is shown in a place of its own, and a protocol's citation is one of them.
 
 ## Taking over a part
 
@@ -125,6 +126,8 @@ Registration is where a portal starts, not a limit. When a field list can't say 
 Each part is reached through an accessor, such as `get_form_class()`, which every page and endpoint calls. An accessor builds the class again on each call and nothing is cached, so overriding one changes what the whole portal receives:
 
 ```python
+from sediments.models import SedimentSample
+
 from fairdm.registry import registry
 
 config = registry.get_for_model(SedimentSample)
@@ -132,4 +135,4 @@ config.get_table_class()  # the table the listing draws
 config.resolve_fields("table")  # ["name", "core_number", "depth", "texture", "dataset"]
 ```
 
-A part can't have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up. Every option, accessor and refused configuration is in the [model configuration reference](../reference/model-configuration.md).
+A part can't have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up, as it refuses every [configuration it cannot build](../reference/model-configuration.md).

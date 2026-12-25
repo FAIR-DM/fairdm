@@ -1,12 +1,17 @@
 # Form and filter mixins
 
-A portal's own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides.
+A portal's own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements.
 
-FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md)). This page lists what each provides. For the tasks, see [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-form), [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#a-filter-set) and [using one in a view of your own](../../framework/guides/views.md#forms-and-deletion).
+FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal's own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes, as [ADR 0006](../../adr/0006-generated-components-carry-the-framework-mixins.md) records. The sections below give what each provides. [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md) builds a form and a filter set for the sediment types, and [Views](../../framework/guides/views.md#forms-and-deletion) uses one in a view of a portal's own.
 
 ## Form mixins
 
-A form mixin is a plain class combined with `forms.ModelForm` in the form of a concrete type. It is not a `ModelForm` itself. The examples on this page are the sediment portal's, from the [forms, tables, filters and the admin guide](../guides/forms-tables-filters-and-the-admin.md).
+A form mixin is a plain class combined with `forms.ModelForm` in the form of a concrete type. It is not a `ModelForm` itself. The examples on this page are the sediment portal's, and its forms for both record kinds are in one file:
+
+```{literalinclude} ../example/sediments/forms.py
+:language: python
+:caption: sediments/forms.py
+```
 
 ### `SampleFormMixin`
 
@@ -28,13 +33,6 @@ Module: `fairdm.core.sample.forms`. Bases: `LocationFormMixin` and `ManagerOnlyF
 
 `manager_only_fields` is `("dataset",)`.
 
-```{literalinclude} ../example/sediments/forms.py
-:language: python
-:caption: sediments/forms.py
-:pyobject: SedimentSampleForm
-:end-before: def __init__
-```
-
 ### `MeasurementFormMixin`
 
 Module: `fairdm.core.measurement.forms`. Bases: `LocationFormMixin` and `ManagerOnlyFieldsMixin`. It takes `request` as `SampleFormMixin` does.
@@ -49,13 +47,6 @@ Module: `fairdm.core.measurement.forms`. Bases: `LocationFormMixin` and `Manager
 
 `manager_only_fields` is `("dataset",)`.
 
-```{literalinclude} ../example/sediments/forms.py
-:language: python
-:caption: sediments/forms.py
-:pyobject: GrainSizeMeasurementForm
-:end-before: def clean
-```
-
 ### `ManagerOnlyFieldsMixin`
 
 Module: `fairdm.core.forms`. It leaves the fields that decide who gets into a record out of the form of anyone who cannot manage it.
@@ -66,16 +57,22 @@ Module: `fairdm.core.forms`. It leaves the fields that decide who gets into a re
 | `withhold_manager_only_fields(request)` | method | — | Removes those fields unless the form is for a new record or the request's user can manage the record |
 
 ```python
+from sediments.forms import SedimentSampleForm
+
 form = SedimentSampleForm(instance=sample, request=request)
 "dataset" in form.fields  # False for someone who can't manage the sample
 ```
 
 ### `LocationFormMixin`
 
-Module: `fairdm.utils.location.forms`. It gives a form the location input, which the [location reference](../../framework/reference/location.md) describes. Both mixins above include it. A `ModelForm` of any other model with the three location fields uses it directly:
+Module: `fairdm.utils.location.forms`. It gives a form the location input, the field that [Location fields](../../framework/reference/location.md) documents. Both mixins above include it. A `ModelForm` of any other model with the three location fields uses it directly:
 
 ```python
+from django import forms
+
 from fairdm.utils.location.forms import LocationFormMixin
+
+from .models import Site
 
 
 class SiteForm(LocationFormMixin, forms.ModelForm):
@@ -91,7 +88,6 @@ A filter set mixin is a `django_filters.FilterSet` subclass, because django-filt
 ```{literalinclude} ../example/sediments/filters.py
 :language: python
 :caption: sediments/filters.py
-:pyobject: GrainSizeMeasurementFilter
 ```
 
 ### `SampleFilterMixin`
@@ -129,6 +125,8 @@ Module: `fairdm.core.measurement.filters`. It extends [`DatasetRecordFilterSet`]
 | `date_after`, `date_before` | `PartialDateFilter` on the dates' values | Keeps the measurements with a date on or after, or on or before, a year, a year and month, or a day |
 
 ```python
+from sediments.filters import GrainSizeMeasurementFilter
+
 GrainSizeMeasurementFilter({"q": "Run", "date_after": "2025"}, queryset=queryset, request=request).qs
 ```
 

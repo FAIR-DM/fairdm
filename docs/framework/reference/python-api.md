@@ -1,8 +1,8 @@
 # Python API
 
-Every public module, class and function of the `fairdm` package has a generated entry with its signature, written from its docstring. Reach for it when a reference page names an object and you need the exact arguments.
+Every public module, class and function of the `fairdm` package has a generated entry with its signature, written from its docstring.
 
-The index below lists the package, and each reference page links the entries of the objects it describes.
+The index below gives the package's modules, and a reference page links the entries of the objects it names.
 
 ```{toctree}
 :maxdepth: 1

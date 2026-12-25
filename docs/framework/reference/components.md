@@ -4,7 +4,7 @@ FairDM ships the Cotton components its own pages are built from, and a portal's 
 
 A component is a tag named after its template path, with `/` turned into `.` and `_` turned into `-`: `overview/sheet.html` is `<c-overview.sheet>`, and `list/index.html` is `<c-list>`. An attribute that takes a Python value, such as a list, a dictionary or a record, is written with a leading colon: `<c-overview.people :people="people" />`. Most components also take `class`, which adds classes to the outer element, and pass any other attribute to it. A blank default means the attribute is not set. Entries are in alphabetical order within each group.
 
-Components with no attribute table read what they need from the page's template context, and the entry names the keys. [Templates and components](../guides/templates-and-components.md) teaches how to build a page from them.
+Components with no attribute table read what they need from the page's template context, and the entry names the keys.
 
 
 ## App shell

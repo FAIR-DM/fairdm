@@ -2,7 +2,7 @@
 
 `fairdm.contrib.activity` draws the Recent activity panel of a project or dataset page and each record's full list of activity, from the records' own dates and the actions it records for edits, publishing and contributors joining.
 
-The [records guide](../guides/records.md#recent-activity) teaches how activity reaches a page, the panel's component is [`c-overview.activity`](components.md#c-overviewactivity) and its block is `overview.activity` on [Overview page blocks](overview-page-blocks.md). [ADR 0045](../../adr/0045-recent-activity-is-recorded-hidden-and-read-through-the-records-rules.md) records the design, including what is not recorded.
+The panel's component is [`c-overview.activity`](components.md#c-overviewactivity) and its block is `overview.activity` on [Overview page blocks](overview-page-blocks.md).
 
 ## What is recorded
 

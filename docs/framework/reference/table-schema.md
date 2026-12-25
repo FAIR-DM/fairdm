@@ -1,8 +1,8 @@
 # Table schema
 
-A registered sample or measurement type knows the columns of its import and export file, and its table schema holds them. Reach for this page to find a column's kind, role and group, the order the columns come in, the widget that reads each kind of cell and the public address of the Frictionless Table Schema.
+A registered sample or measurement type knows the columns of its import and export file, and its table schema holds them.
 
-The same schema decides the columns of [Records export](records-export.md) and [Records import](records-import.md), and [Location](location.md#columns-in-a-file) describes the four location columns. [Import and export](../guides/import-and-export.md) teaches how a type's file is read and how a portal registers a definition of its own. The formats a portal reads are set by [`IMPORT_FORMATS`](../../portal-developers/reference/settings.md#import_formats).
+The entries below give a column's kind, role and group, the order the columns come in, the widget that reads each kind of cell and the public address of the Frictionless Table Schema. The same schema decides the columns of [Records export](records-export.md) and [Records import](records-import.md), including the four location columns of [Location](location.md#columns-in-a-file). The formats a portal reads are set by [`IMPORT_FORMATS`](../../portal-developers/reference/settings.md#import_formats).
 
 ```pycon
 >>> from fairdm.registry import registry

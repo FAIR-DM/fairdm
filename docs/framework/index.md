@@ -46,59 +46,81 @@ The how-to guides cover specialised tasks the guides leave out.
 
 ## Reference
 
-The reference lists FairDM's internals, with the generated Python API.
+The reference lists FairDM's internals by subject: records and their fields, people, organizations and credit, pages and plugins, access and roles, formats, the API and search, and last the generated Python API.
 
-- [Affiliating](reference/affiliating.md)
-- [Affiliation](reference/affiliation.md)
-- [Base views](reference/base-views.md)
-- [Components](reference/components.md)
-- [Contribution](reference/contribution.md)
-- [Contribution levels and record access](reference/contribution-levels-and-record-access.md)
-- [Contributor](reference/contributor.md)
-- [ContributorIdentifier](reference/contributor-identifier.md)
-- [Crediting](reference/crediting.md)
-- [Dashboard page](reference/dashboard-page.md)
-- [DataCite writer](reference/datacite.md)
+- [The registry](reference/registry.md)
+- [Project](reference/project.md)
 - [Dataset](reference/dataset.md)
-- [Identifying](reference/identifying.md)
-- [JSON-LD writer](reference/jsonld.md)
-- [Legal documents](reference/legal-documents.md)
 - [Location](reference/location.md)
-- [Managing](reference/managing.md)
-- [Onboarding steps](reference/onboarding-steps.md)
-- [ORCID and ROR lookups](reference/orcid-and-ror-lookups.md)
-- [Organization](reference/organization.md)
-- [OrganizationRequest](reference/organization-request.md)
-- [Overview page blocks](reference/overview-page-blocks.md)
-- [Overview plugins](reference/overview-plugins.md)
+- [Record fields](reference/record-fields.md)
 - [Permalinks](reference/permalinks.md)
+- [Recent activity](reference/recent-activity.md)
+- [Contributor](reference/contributor.md)
 - [Person](reference/person.md)
-- [Plugins](reference/plugins.md)
-- [Portal roles in code](reference/portal-roles.md)
+- [Organization](reference/organization.md)
+- [ContributorIdentifier](reference/contributor-identifier.md)
+- [Affiliation](reference/affiliation.md)
+- [Contribution](reference/contribution.md)
+- [WithheldProfile](reference/withheld-profile.md)
+- [OrganizationRequest](reference/organization-request.md)
+- [Crediting](reference/crediting.md)
+- [Affiliating](reference/affiliating.md)
+- [Identifying](reference/identifying.md)
+- [Managing](reference/managing.md)
 - [Profile claiming](reference/profile-claiming.md)
+- [Review requests](reference/review-requests.md)
 - [Profile forms](reference/profile-forms.md)
 - [Profile helpers](reference/profile-helpers.md)
-- [Project](reference/project.md)
-- [Python API](reference/python-api.md)
-- [Recent activity](reference/recent-activity.md)
+- [Onboarding steps](reference/onboarding-steps.md)
+- [Legal documents](reference/legal-documents.md)
+- [ORCID and ROR lookups](reference/orcid-and-ror-lookups.md)
+- [Base views](reference/base-views.md)
 - [Record editing pages](reference/record-editing-pages.md)
-- [Record fields](reference/record-fields.md)
-- [Records export](reference/records-export.md)
-- [Records import](reference/records-import.md)
-- [The registry](reference/registry.md)
-- [REST API](reference/rest-api.md)
-- [Review requests](reference/review-requests.md)
-- [Site search](reference/site-search.md)
-- [Table schema](reference/table-schema.md)
+- [Dashboard page](reference/dashboard-page.md)
+- [Plugins](reference/plugins.md)
+- [Overview plugins](reference/overview-plugins.md)
+- [Overview page blocks](reference/overview-page-blocks.md)
+- [Components](reference/components.md)
 - [Template tags](reference/template-tags.md)
+- [Contribution levels and record access](reference/contribution-levels-and-record-access.md)
+- [Portal roles in code](reference/portal-roles.md)
+- [Records import](reference/records-import.md)
+- [Records export](reference/records-export.md)
+- [Table schema](reference/table-schema.md)
 - [Transforms](reference/transforms.md)
-- [WithheldProfile](reference/withheld-profile.md)
+- [DataCite writer](reference/datacite.md)
+- [JSON-LD writer](reference/jsonld.md)
+- [REST API](reference/rest-api.md)
+- [Site search](reference/site-search.md)
+- [Python API](reference/python-api.md)
 
 ## Explanation
 
 The explanation gives the reasoning every part of the framework shares.
 
 - [Architecture](explanation/architecture.md)
+
+## Contributing
+
+The contributing guides are for people who change FairDM's own code.
+
+- [Set up a development checkout](../contributing/set-up-a-development-checkout.md)
+- [Make a change and open a pull request](../contributing/make-a-change.md)
+- [Run FairDM outside Docker](../contributing/run-fairdm-outside-docker.md)
+- [Running the tests](../contributing/testing/index.md)
+- [Working on the documentation](../contributing/documentation/index.md)
+- [Changing the base views](../contributing/change-the-base-views.md)
+- [Rebuilding the stylesheet](../contributing/rebuild-the-stylesheet.md)
+
+## Standards
+
+A change is held to the standards for tests, code documentation, Django code and the documentation itself.
+
+- [Testing](../contributing/standards/testing.md)
+- [Code documentation](../contributing/standards/code-documentation.md)
+- [Django](../contributing/standards/django.md)
+- [Documentation](../contributing/standards/documentation.md)
+- [Writing style](../contributing/standards/writing-style.md)
 
 ```{toctree}
 :hidden:
@@ -147,51 +169,51 @@ how-to/sync-a-profile-from-orcid-or-ror-without-celery
 :hidden:
 :caption: Reference
 
-reference/affiliating
-reference/affiliation
-reference/base-views
-reference/components
-reference/contribution
-reference/contribution-levels-and-record-access
-reference/contributor
-reference/contributor-identifier
-reference/crediting
-reference/dashboard-page
-reference/datacite
+reference/registry
+reference/project
 reference/dataset
-reference/identifying
-reference/jsonld
-reference/legal-documents
 reference/location
-reference/managing
-reference/onboarding-steps
-reference/orcid-and-ror-lookups
-reference/organization
-reference/organization-request
-reference/overview-page-blocks
-reference/overview-plugins
+reference/record-fields
 reference/permalinks
+reference/recent-activity
+reference/contributor
 reference/person
-reference/plugins
-reference/portal-roles
+reference/organization
+reference/contributor-identifier
+reference/affiliation
+reference/contribution
+reference/withheld-profile
+reference/organization-request
+reference/crediting
+reference/affiliating
+reference/identifying
+reference/managing
 reference/profile-claiming
+reference/review-requests
 reference/profile-forms
 reference/profile-helpers
-reference/project
-reference/python-api
-reference/recent-activity
+reference/onboarding-steps
+reference/legal-documents
+reference/orcid-and-ror-lookups
+reference/base-views
 reference/record-editing-pages
-reference/record-fields
-reference/records-export
-reference/records-import
-reference/registry
-reference/rest-api
-reference/review-requests
-reference/site-search
-reference/table-schema
+reference/dashboard-page
+reference/plugins
+reference/overview-plugins
+reference/overview-page-blocks
+reference/components
 reference/template-tags
+reference/contribution-levels-and-record-access
+reference/portal-roles
+reference/records-import
+reference/records-export
+reference/table-schema
 reference/transforms
-reference/withheld-profile
+reference/datacite
+reference/jsonld
+reference/rest-api
+reference/site-search
+reference/python-api
 ```
 
 ```{toctree}

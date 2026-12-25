@@ -1,8 +1,8 @@
 # Add a start step to a container
 
-A start step is a script the portal's container runs every time it starts, after it migrates the database and collects the static files, and before it serves the portal. This page adds one that loads the portal's vocabularies.
+A start step is a piece of setup the portal's container does on every start, before it serves the portal.
 
-The [container images reference](../reference/container-images.md#start-sequence) lists what the portal's container does on start. The sediment portal's texture field takes its terms from a vocabulary file in the repository, as the [fields guide](../guides/fields.md#loading-the-vocabulary) sets up, so loading it on every start means a new release of the file reaches the portal with the next deploy.
+This guide adds a start step that loads the sediment portal's vocabularies. It builds on the [fields guide](../guides/fields.md#loading-the-vocabulary), which gives the texture field its terms from a vocabulary file in the repository, so loading the file on every start means a new release of it reaches the portal with the next deploy. A start step is a script that the container runs after it migrates the database and collects the static files, one at a time in the [start sequence](../reference/container-images.md#start-sequence).
 
 ## Write the step
 
@@ -46,4 +46,8 @@ To try a step before it is in the image, mount the folder into a one-off contain
 docker compose run --rm --volume "$PWD/docker-entrypoint.d:/docker-entrypoint.d:ro" django
 ```
 
-The container runs as user id 1000, which must be able to read the folder and its files, or the folder counts as empty and no step runs. `FAIRDM_START_DIR` names another folder to read the steps from. The `worker`, `beat` and any other command run no start steps. The [container images reference](../reference/container-images.md#start-steps) lists every rule.
+The container runs as user id 1000, which must be able to read the folder and its files, or the folder counts as empty and no step runs. `FAIRDM_START_DIR` names another folder to read the steps from. The `worker`, `beat` and any other command run no start steps. The container runs every regular file in the [start folder](../reference/container-images.md#start-steps) in the order of the file names, and skips a file that isn't executable.
+
+## The result
+
+Every start of the container runs `10-sync-vocabularies` after the migration, and the log shows it before gunicorn starts. The texture field's terms match the vocabulary file in the image, and the portal keeps serving when the step has nothing new to load. A step that fails stops the start, so the failure shows in `docker compose logs django`.
