@@ -1,8 +1,8 @@
 # Back up a portal
 
-A portal backs up its database and its uploaded files every week with no configuration. This page changes the schedule, runs a backup at once and encrypts the backups to a key you hold.
+A portal backs up its database and its uploaded files every week with no configuration, and a backup only helps if you can choose when it runs and who can read it.
 
-Backups are Celery tasks, so they need the worker and the single `beat` service that the [deployment guide](../guides/deployment.md#the-worker-and-the-scheduler) runs beside the portal. The commands below run on the server, in the folder of the sediment portal's production stack and its `.env`.
+This guide changes the schedule, runs a backup at once and encrypts the backups to a key you hold. It builds on the [deployment guide](../guides/deployment.md#the-worker-and-the-scheduler), whose worker and single `beat` service run the backups as Celery tasks beside the portal. The commands run on the server, in the folder of the sediment portal's production stack and its `.env`.
 
 ## What runs by default
 
@@ -31,7 +31,13 @@ To run one from the administration pages, tick the task under **Periodic tasks**
 docker compose exec django python manage.py backup
 ```
 
-`--database-only` or `--media-only` writes one of the two. The [`backup` command](../reference/management-commands.md#backup) lists its options. From your own code, `run_backup("database")` or `run_backup("media")` from `fairdm.backups.run` writes the same backup, and its errors are in the {py:func}`generated API reference <fairdm.backups.run.run_backup>`.
+`--database-only` or `--media-only` writes one of the two, and the [`backup` command](../reference/management-commands.md#backup) then removes the oldest backups the way the scheduled tasks do. Code of your own writes the same backup with {py:func}`~fairdm.backups.run.run_backup`, which takes `"database"` or `"media"` and lets any failure propagate:
+
+```python
+from fairdm.backups.run import run_backup
+
+run_backup("database")
+```
 
 ## Encrypt the backups
 
@@ -75,3 +81,7 @@ STORAGES["dbbackup"] = {
 ```
 
 A production portal that keeps them on its own disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server. django-dbbackup 5 refuses the two storage settings of its 4.x series, so `STORAGES["dbbackup"]` is the only way to choose.
+
+## The result
+
+The portal writes a database backup and a file backup on the schedule you chose, keeps the number you set of each kind, and encrypts each to your public key, so the file names end in `.gpg`. `docker compose exec django python manage.py listbackups` shows the newest ones, and `check --deploy` reports neither `fairdm.E700` nor `fairdm.E701`. A copy of the private key sits somewhere the server can't reach.
