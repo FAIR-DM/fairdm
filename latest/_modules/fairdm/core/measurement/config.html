@@ -545,6 +545,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">Do not register the base ``Measurement`` model, only its polymorphic subclasses.</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelConfiguration</span><span class="p">,</span> <span class="n">flatten_fields</span>
 
 <span class="c1">#: Components whose generated class carries a registered type's own fields as well as the common</span>
@@ -611,8 +613,8 @@ window.runMermaid = runMermaid;</script>
         <span class="s2">"added"</span><span class="p">,</span>
     <span class="p">]</span>
 
-    <span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Measurement"</span>
-    <span class="n">description</span> <span class="o">=</span> <span class="s2">"Observation or calculation recorded from a sample"</span>
+    <span class="n">display_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Measurement"</span><span class="p">)</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Observation or calculation recorded from a sample"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BaseMeasurementConfiguration.resolve_fields">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.measurement.config.html#fairdm.core.measurement.config.BaseMeasurementConfiguration.resolve_fields">[docs]</a>

@@ -367,6 +367,7 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
 
 ````{py:attribute} VOCABULARY_NOUN
 :canonical: fairdm.core.measurement.models.VocabularyGuardedSave.VOCABULARY_NOUN
+:type: str | django.utils.functional.Promise
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.VocabularyGuardedSave.VOCABULARY_NOUN
@@ -401,7 +402,7 @@ Bases: {py:obj}`fairdm.core.measurement.models.VocabularyGuardedSave`, {py:obj}`
 ````{py:attribute} VOCABULARY_NOUN
 :canonical: fairdm.core.measurement.models.MeasurementDescription.VOCABULARY_NOUN
 :value: >
-   'description'
+   '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.MeasurementDescription.VOCABULARY_NOUN
 ```
@@ -447,7 +448,7 @@ Bases: {py:obj}`fairdm.core.measurement.models.VocabularyGuardedSave`, {py:obj}`
 ````{py:attribute} VOCABULARY_NOUN
 :canonical: fairdm.core.measurement.models.MeasurementDate.VOCABULARY_NOUN
 :value: >
-   'date'
+   '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.MeasurementDate.VOCABULARY_NOUN
 ```
@@ -493,7 +494,7 @@ Bases: {py:obj}`fairdm.core.measurement.models.VocabularyGuardedSave`, {py:obj}`
 ````{py:attribute} VOCABULARY_NOUN
 :canonical: fairdm.core.measurement.models.MeasurementIdentifier.VOCABULARY_NOUN
 :value: >
-   'identifier'
+   '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.MeasurementIdentifier.VOCABULARY_NOUN
 ```

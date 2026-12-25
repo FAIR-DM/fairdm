@@ -492,7 +492,7 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````{py:attribute} display_name
 :canonical: fairdm.registry.config.ModelConfiguration.display_name
-:type: str
+:type: str | django.utils.functional.Promise
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.registry.config.ModelConfiguration.display_name
@@ -502,7 +502,7 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````{py:attribute} description
 :canonical: fairdm.registry.config.ModelConfiguration.description
-:type: str
+:type: str | django.utils.functional.Promise
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.registry.config.ModelConfiguration.description

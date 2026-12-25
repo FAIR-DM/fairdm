@@ -407,10 +407,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.model"><code class="docutils literal notranslate"><span class="pre">ProjectListView.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.filterset_class"><code class="docutils literal notranslate"><span class="pre">ProjectListView.filterset_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.list_item_template"><code class="docutils literal notranslate"><span class="pre">ProjectListView.list_item_template</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.grid"><code class="docutils literal notranslate"><span class="pre">ProjectListView.grid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_width"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_width</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.filter_panel_attrs"><code class="docutils literal notranslate"><span class="pre">ProjectListView.filter_panel_attrs</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_class"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_lead"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_lead</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.show_list_action"><code class="docutils literal notranslate"><span class="pre">ProjectListView.show_list_action</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.show_create_action"><code class="docutils literal notranslate"><span class="pre">ProjectListView.show_create_action()</span></code></a></li>
@@ -456,7 +452,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectListView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectListView" href="#fairdm.core.project.views.ProjectListView" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMListView</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.views.mixins.html#fairdm.views.mixins.RecordCardListMixin" title="fairdm.views.mixins.RecordCardListMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.mixins.RecordCardListMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMListView</span></code></p>
 <p>List the public projects as cards, with filtering and sorting.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -475,30 +471,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView.list_item_template">
 <span class="sig-name descname"><span class="pre">list_item_template</span></span><a class="headerlink" aria-label="Link to this definition: list_item_template" href="#fairdm.core.project.views.ProjectListView.list_item_template" title="Link to this definition">¶</a></dt>
 <dd><p>‘project/project_card.html’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView.grid">
-<span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" aria-label="Link to this definition: grid" href="#fairdm.core.project.views.ProjectListView.grid" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView.page_width">
-<span class="sig-name descname"><span class="pre">page_width</span></span><a class="headerlink" aria-label="Link to this definition: page_width" href="#fairdm.core.project.views.ProjectListView.page_width" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView.filter_panel_attrs">
-<span class="sig-name descname"><span class="pre">filter_panel_attrs</span></span><a class="headerlink" aria-label="Link to this definition: filter_panel_attrs" href="#fairdm.core.project.views.ProjectListView.filter_panel_attrs" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.views.ProjectListView.page_class">
-<span class="sig-name descname"><span class="pre">page_class</span></span><a class="headerlink" aria-label="Link to this definition: page_class" href="#fairdm.core.project.views.ProjectListView.page_class" title="Link to this definition">¶</a></dt>
-<dd><p>‘record-list’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -590,10 +562,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.model"><code class="docutils literal notranslate"><span class="pre">ProjectListView.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.filterset_class"><code class="docutils literal notranslate"><span class="pre">ProjectListView.filterset_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.list_item_template"><code class="docutils literal notranslate"><span class="pre">ProjectListView.list_item_template</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.grid"><code class="docutils literal notranslate"><span class="pre">ProjectListView.grid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_width"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_width</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.filter_panel_attrs"><code class="docutils literal notranslate"><span class="pre">ProjectListView.filter_panel_attrs</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_class"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_class</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.page_lead"><code class="docutils literal notranslate"><span class="pre">ProjectListView.page_lead</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.show_list_action"><code class="docutils literal notranslate"><span class="pre">ProjectListView.show_list_action</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.views.ProjectListView.show_create_action"><code class="docutils literal notranslate"><span class="pre">ProjectListView.show_create_action()</span></code></a></li>

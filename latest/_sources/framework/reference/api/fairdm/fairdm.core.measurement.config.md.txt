@@ -102,7 +102,7 @@ Bases: {py:obj}`fairdm.registry.config.ModelConfiguration`
 ````{py:attribute} display_name
 :canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name
 :value: >
-   'Measurement'
+   '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name
 ```
@@ -112,7 +112,7 @@ Bases: {py:obj}`fairdm.registry.config.ModelConfiguration`
 ````{py:attribute} description
 :canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.description
 :value: >
-   'Observation or calculation recorded from a sample'
+   '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.description
 ```

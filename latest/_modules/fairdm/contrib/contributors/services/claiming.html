@@ -549,6 +549,8 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
+
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.socialaccount.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SocialLogin</span>
 
@@ -588,7 +590,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is already claimed."</span><span class="p">,</span>
             <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"orcid"</span><span class="p">:</span> <span class="n">orcid_uid</span><span class="p">},</span>
         <span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
         <span class="n">log_claiming_event</span><span class="p">(</span>
@@ -596,14 +598,13 @@ window.runMermaid = runMermaid;</script>
             <span class="n">source</span><span class="o">=</span><span class="n">person</span><span class="p">,</span>
             <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
             <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is banned (is_active=False)."</span><span class="p">,</span>
+            <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is deactivated (is_active=False)."</span><span class="p">,</span>
             <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">"orcid"</span><span class="p">:</span> <span class="n">orcid_uid</span><span class="p">},</span>
         <span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile is banned and cannot be claimed."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"This profile is deactivated and cannot be claimed."</span><span class="p">))</span>
 
     <span class="n">person</span><span class="o">.</span><span class="n">is_claimed</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">is_active</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">,</span> <span class="s2">"is_active"</span><span class="p">])</span>
+    <span class="n">person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">])</span>
 
     <span class="n">sociallogin</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
         <span class="n">sociallogin</span><span class="o">.</span><span class="n">request</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sociallogin</span><span class="p">,</span> <span class="s2">"request"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">person</span>
@@ -655,7 +656,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is already claimed."</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">person</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
         <span class="n">log_claiming_event</span><span class="p">(</span>
@@ -663,13 +664,12 @@ window.runMermaid = runMermaid;</script>
             <span class="n">source</span><span class="o">=</span><span class="n">person</span><span class="p">,</span>
             <span class="n">target</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
             <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is banned (is_active=False)."</span><span class="p">,</span>
+            <span class="n">failure_reason</span><span class="o">=</span><span class="s2">"Person is deactivated (is_active=False)."</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile is banned and cannot be claimed."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"This profile is deactivated and cannot be claimed."</span><span class="p">))</span>
 
     <span class="n">person</span><span class="o">.</span><span class="n">is_claimed</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">is_active</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">,</span> <span class="s2">"is_active"</span><span class="p">])</span>
+    <span class="n">person</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"is_claimed"</span><span class="p">])</span>
 
     <span class="n">log_claiming_event</span><span class="p">(</span>
         <span class="n">method</span><span class="o">=</span><span class="n">ClaimMethod</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">,</span>
@@ -718,7 +718,7 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_claiming_event</span>
 
     <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">pk</span> <span class="o">==</span> <span class="n">account</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"A profile cannot be joined to itself."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"A profile cannot be joined to itself."</span><span class="p">))</span>
 
     <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
         <span class="n">locked</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
@@ -727,7 +727,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">elif</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span> <span class="ow">or</span> <span class="n">locked</span><span class="o">.</span><span class="n">last_login</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is already claimed."</span>
         <span class="k">elif</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_active</span><span class="p">:</span>
-            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is banned (is_active=False)."</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person is deactivated (is_active=False)."</span>
         <span class="k">elif</span> <span class="n">WithheldProfile</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">locked</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="n">reason</span> <span class="o">=</span> <span class="s2">"Person's name is withheld."</span>
         <span class="k">else</span><span class="p">:</span>
@@ -756,9 +756,9 @@ window.runMermaid = runMermaid;</script>
             <span class="n">failure_reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span>
-            <span class="s2">"This profile is banned and cannot be claimed."</span>
+            <span class="n">_</span><span class="p">(</span><span class="s2">"This profile is deactivated and cannot be claimed."</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">locked</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">locked</span><span class="o">.</span><span class="n">is_claimed</span>
-            <span class="k">else</span> <span class="s2">"This profile has already been claimed."</span>
+            <span class="k">else</span> <span class="n">_</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">account</span></div>
 

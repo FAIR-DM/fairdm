@@ -40,7 +40,7 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 ````{py:attribute} page_lead
 :canonical: fairdm.views.generic.FairDMHomeView.page_lead
 :value: >
-   'Welcome'
+   'gettext_lazy(...)'
 
 ```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.page_lead
 ```
@@ -50,7 +50,7 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 ````{py:attribute} page_title
 :canonical: fairdm.views.generic.FairDMHomeView.page_title
 :value: >
-   'Getting started'
+   'gettext_lazy(...)'
 
 ```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.page_title
 ```

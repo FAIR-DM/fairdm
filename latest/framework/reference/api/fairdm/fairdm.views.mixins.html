@@ -414,6 +414,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.CreatedByUserMixin.form_valid"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin.form_valid()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.grid"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.grid</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.page_width"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.page_width</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.filter_panel_attrs</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.page_class"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.page_class</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -436,6 +443,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.mixins.CreatedByUserMixin" title="fairdm.views.mixins.CreatedByUserMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a></p></td>
 <td><p>Record the user who creates an object, and credit them as its creator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.mixins.RecordCardListMixin" title="fairdm.views.mixins.RecordCardListMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a></p></td>
+<td><p>Lay out a list of record cards as the project and dataset lists are.</p></td>
 </tr>
 </tbody>
 </table>
@@ -512,6 +522,39 @@ The response of the create view.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.views.mixins.RecordCardListMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordCardListMixin</span></span><a class="headerlink" aria-label="Link to this definition: RecordCardListMixin" href="#fairdm.views.mixins.RecordCardListMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Lay out a list of record cards as the project and dataset lists are.</p>
+<p>One card per row, a page one step narrower than a list’s default, and the filters in
+a panel that slides in from the end at every width rather than a column beside the
+list on a wide screen. List it before <code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.views.mixins.RecordCardListMixin.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" aria-label="Link to this definition: grid" href="#fairdm.views.mixins.RecordCardListMixin.grid" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.views.mixins.RecordCardListMixin.page_width">
+<span class="sig-name descname"><span class="pre">page_width</span></span><a class="headerlink" aria-label="Link to this definition: page_width" href="#fairdm.views.mixins.RecordCardListMixin.page_width" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs">
+<span class="sig-name descname"><span class="pre">filter_panel_attrs</span></span><a class="headerlink" aria-label="Link to this definition: filter_panel_attrs" href="#fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.views.mixins.RecordCardListMixin.page_class">
+<span class="sig-name descname"><span class="pre">page_class</span></span><a class="headerlink" aria-label="Link to this definition: page_class" href="#fairdm.views.mixins.RecordCardListMixin.page_class" title="Link to this definition">¶</a></dt>
+<dd><p>‘record-list’</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -549,6 +592,13 @@ The response of the create view.</p>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.CreatedByUserMixin"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.CreatedByUserMixin.form_valid"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin.form_valid()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.grid"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.grid</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.page_width"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.page_width</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.filter_panel_attrs</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.mixins.RecordCardListMixin.page_class"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin.page_class</span></code></a></li>
 </ul>
 </li>
 </ul>

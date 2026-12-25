@@ -476,7 +476,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="claim-via-orcid">
 <span id="claim_via_orcid"></span><h3>claim_via_orcid<a class="headerlink" aria-label="Link to this heading: claim_via_orcid" href="#claim-via-orcid" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">claim_via_orcid(person,</span> <span class="pre">sociallogin)</span></code> marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code> “This profile has already been claimed.” when the person is claimed, and “This profile is banned and cannot be claimed.” when <code class="docutils literal notranslate"><span class="pre">is_active</span></code> is false. See <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.claiming.html#fairdm.contrib.contributors.services.claiming.claim_via_orcid" title="fairdm.contrib.contributors.services.claiming.claim_via_orcid"><code class="xref py py-func docutils literal notranslate"><span class="pre">claim_via_orcid()</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">claim_via_orcid(person,</span> <span class="pre">sociallogin)</span></code> marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them. Raises <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code> “This profile has already been claimed.” when the person is claimed, and “This profile is deactivated and cannot be claimed.” when <code class="docutils literal notranslate"><span class="pre">is_active</span></code> is false. See <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.claiming.html#fairdm.contrib.contributors.services.claiming.claim_via_orcid" title="fairdm.contrib.contributors.services.claiming.claim_via_orcid"><code class="xref py py-func docutils literal notranslate"><span class="pre">claim_via_orcid()</span></code></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">claim_via_orcid</span><span class="p">(</span><span class="n">ghost</span><span class="p">,</span> <span class="n">sociallogin</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -511,7 +511,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p>This profile has already been claimed.</p></td>
 <td><p>The profile is claimed, has signed in, no longer exists or has its name withheld</p></td>
 </tr>
-<tr class="row-even"><td><p>This profile is banned and cannot be claimed.</p></td>
+<tr class="row-even"><td><p>This profile is deactivated and cannot be claimed.</p></td>
 <td><p>The profile is deactivated and unclaimed</p></td>
 </tr>
 </tbody>

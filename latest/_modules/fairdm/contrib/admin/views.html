@@ -551,6 +551,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.management</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_command</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">render</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">method_decorator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">View</span>
 
 
@@ -574,7 +575,7 @@ window.runMermaid = runMermaid;</script>
 <span class="k">class</span><span class="w"> </span><span class="nc">FixtureUploadForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Form with a single field for the fixture file to load."""</span>
 
-    <span class="n">fixture_file</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">FileField</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Select a fixture file"</span><span class="p">)</span></div>
+    <span class="n">fixture_file</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">FileField</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Select a fixture file"</span><span class="p">))</span></div>
 
 
 
@@ -611,7 +612,9 @@ window.runMermaid = runMermaid;</script>
 <span class="w">        </span><span class="sd">"""Render the empty upload form."""</span>
         <span class="n">form</span> <span class="o">=</span> <span class="n">FixtureUploadForm</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">render</span><span class="p">(</span>
-            <span class="n">request</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">template_name</span><span class="p">,</span> <span class="p">{</span><span class="s2">"form"</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Upload Fixture File"</span><span class="p">}</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">template_name</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"form"</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Upload fixture file"</span><span class="p">)},</span>
         <span class="p">)</span></div>
 
 
@@ -632,15 +635,19 @@ window.runMermaid = runMermaid;</script>
 
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">call_command</span><span class="p">(</span><span class="s2">"loaddata"</span><span class="p">,</span> <span class="n">tmp_file_path</span><span class="p">)</span>
-                <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"Fixture loaded successfully."</span><span class="p">)</span>
+                <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Fixture loaded successfully."</span><span class="p">))</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Error loading fixture: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                    <span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Error loading fixture: </span><span class="si">%(error)s</span><span class="s2">"</span><span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="n">e</span><span class="p">}</span>
+                <span class="p">)</span>
             <span class="k">finally</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tmp_file_path</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"admin:index"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">render</span><span class="p">(</span>
-            <span class="n">request</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">template_name</span><span class="p">,</span> <span class="p">{</span><span class="s2">"form"</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Upload Fixture File"</span><span class="p">}</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">template_name</span><span class="p">,</span>
+            <span class="p">{</span><span class="s2">"form"</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Upload fixture file"</span><span class="p">)},</span>
         <span class="p">)</span></div>
 </div>
 

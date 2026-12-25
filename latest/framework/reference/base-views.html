@@ -409,6 +409,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#relatedobjectmixin"><code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#createdbyusermixin"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordcardlistmixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a></li>
 </ul>
 </nav>
           </details>
@@ -1056,6 +1057,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </section>
+<section id="recordcardlistmixin">
+<h2><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code><a class="headerlink" aria-label="Link to this heading: RecordCardListMixin" href="#recordcardlistmixin" title="Link to this heading">¶</a></h2>
+<p>Lays out a list of record cards as the project and dataset lists are: one card per row (<code class="docutils literal notranslate"><span class="pre">grid</span> <span class="pre">=</span> <span class="pre">{&quot;cols&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;gap&quot;:</span> <span class="pre">4}</span></code>), <code class="docutils literal notranslate"><span class="pre">page_width</span> <span class="pre">=</span> <span class="pre">PageWidth.MEDIUM</span></code>, the filters in a panel that slides in from the end at every width, and <code class="docutils literal notranslate"><span class="pre">page_class</span> <span class="pre">=</span> <span class="pre">&quot;record-list&quot;</span></code>, which the list toolbar’s styles select on. List it before <code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code>, and set any of the four attributes on the view to change it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordCardListMixin</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectList</span><span class="p">(</span><span class="n">RecordCardListMixin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
+    <span class="n">list_item_template</span> <span class="o">=</span> <span class="s2">"projects/project_card.html"</span>
+</pre></div>
+</div>
+</section>
 </section>
 
         </article>
@@ -1091,6 +1106,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#relatedobjectmixin"><code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#createdbyusermixin"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordcardlistmixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a></li>
 </ul>
 
 </nav></div>

@@ -606,11 +606,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        **kwargs: Passed to ``django_tables2.Table``.</span>
 
 <span class="sd">    Attributes:</span>
-<span class="sd">        id: The hidden UUID column.</span>
+<span class="sd">        id: The hidden column holding the record's database ID.</span>
 <span class="sd">        dataset: The dataset icon column.</span>
 <span class="sd">    """</span>
 
-    <span class="nb">id</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">verbose_name</span><span class="o">=</span><span class="s2">"UUID"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">verbose_name</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"ID"</span><span class="p">),</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">dataset</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">orderable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BaseTable.render_dataset">

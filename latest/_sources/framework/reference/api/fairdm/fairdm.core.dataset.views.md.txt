@@ -92,7 +92,7 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.
 `````{py:class} DatasetListView(**kwargs)
 :canonical: fairdm.core.dataset.views.DatasetListView
 
-Bases: {py:obj}`fairdm.views.FairDMListView`
+Bases: {py:obj}`fairdm.views.mixins.RecordCardListMixin`, {py:obj}`fairdm.views.FairDMListView`
 
 ```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView
 ```
@@ -149,46 +149,6 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
    'dataset/dataset_card.html'
 
 ```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.list_item_template
-```
-
-````
-
-````{py:attribute} grid
-:canonical: fairdm.core.dataset.views.DatasetListView.grid
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.grid
-```
-
-````
-
-````{py:attribute} page_width
-:canonical: fairdm.core.dataset.views.DatasetListView.page_width
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.page_width
-```
-
-````
-
-````{py:attribute} filter_panel_attrs
-:canonical: fairdm.core.dataset.views.DatasetListView.filter_panel_attrs
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.filter_panel_attrs
-```
-
-````
-
-````{py:attribute} page_class
-:canonical: fairdm.core.dataset.views.DatasetListView.page_class
-:value: >
-   'record-list'
-
-```{autodoc2-docstring} fairdm.core.dataset.views.DatasetListView.page_class
 ```
 
 ````

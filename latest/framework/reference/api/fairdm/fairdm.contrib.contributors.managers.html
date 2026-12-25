@@ -511,7 +511,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="sig-name descname"><span class="pre">real</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: real" href="#fairdm.contrib.contributors.managers.PersonQuerySet.real" title="Link to this definition">¶</a></dt>
 <dd><p>Exclude superusers and the django-guardian anonymous user.</p>
 <p>Returns:
-Persons that are not superusers and do not have the email <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p>
+Persons that are neither superusers nor django-guardian’s anonymous user,
+whose email is <code class="docutils literal notranslate"><span class="pre">ANONYMOUS_USER_NAME</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">

@@ -542,13 +542,15 @@ window.runMermaid = runMermaid;</script>
           <h1>Source code for fairdm.core.utils</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Helpers for core records: polymorphic-aware permissions and fieldsets."""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
+
 <span class="n">UUID_RE_PATTERN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"^(?P&lt;uuid&gt;[pdsmea-zA-Z0-9_-]</span><span class="si">{22}</span><span class="s2">)/$"</span>
 <span class="sd">"""A regex the matches the uuid of a core data object (project, sample, measurement, etc.) and captures it in a named group 'uuid'."""</span>
 
 <span class="n">CORE_PERMISSIONS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"add_contributor"</span><span class="p">,</span> <span class="s2">"Can add contributors"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"modify_contributor"</span><span class="p">,</span> <span class="s2">"Can modify contributors"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"modify_metadata"</span><span class="p">,</span> <span class="s2">"Can modify metadata"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"add_contributor"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Can add contributors"</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"modify_contributor"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Can modify contributors"</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"modify_metadata"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Can modify metadata"</span><span class="p">)),</span>
 <span class="p">]</span>
 
 

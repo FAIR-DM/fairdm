@@ -76,7 +76,7 @@
 ````{py:data} CORE_PERMISSIONS
 :canonical: fairdm.core.utils.CORE_PERMISSIONS
 :value: >
-   [('add_contributor', 'Can add contributors'), ('modify_contributor', 'Can modify contributors'), ('m...
+   [('add_contributor',), ('modify_contributor',), ('modify_metadata',)]
 
 ```{autodoc2-docstring} fairdm.core.utils.CORE_PERMISSIONS
 ```

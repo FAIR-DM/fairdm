@@ -23,6 +23,10 @@
   - ```{autodoc2-docstring} fairdm.views.mixins.CreatedByUserMixin
     :summary:
     ```
+* - {py:obj}`RecordCardListMixin <fairdm.views.mixins.RecordCardListMixin>`
+  - ```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin
+    :summary:
+    ```
 ````
 
 ### API
@@ -90,6 +94,54 @@
 :canonical: fairdm.views.mixins.CreatedByUserMixin.form_valid
 
 ```{autodoc2-docstring} fairdm.views.mixins.CreatedByUserMixin.form_valid
+```
+
+````
+
+`````
+
+`````{py:class} RecordCardListMixin
+:canonical: fairdm.views.mixins.RecordCardListMixin
+
+```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin
+```
+
+````{py:attribute} grid
+:canonical: fairdm.views.mixins.RecordCardListMixin.grid
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin.grid
+```
+
+````
+
+````{py:attribute} page_width
+:canonical: fairdm.views.mixins.RecordCardListMixin.page_width
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin.page_width
+```
+
+````
+
+````{py:attribute} filter_panel_attrs
+:canonical: fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin.filter_panel_attrs
+```
+
+````
+
+````{py:attribute} page_class
+:canonical: fairdm.views.mixins.RecordCardListMixin.page_class
+:value: >
+   'record-list'
+
+```{autodoc2-docstring} fairdm.views.mixins.RecordCardListMixin.page_class
 ```
 
 ````
