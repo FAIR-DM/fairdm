@@ -2,7 +2,7 @@
 
 A portal goes into production with the stack it was generated with: its published image behind Traefik, with a worker, a scheduler, PostGIS and Valkey, on one server. The portal's configuration arrives from an environment file on that server.
 
-This guide builds on [settings](settings.md), which explains the production checks a live portal must pass. A real portal starts from the [portal template](../how-to/create-a-portal-from-the-portal-template.md), which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package `sediments` and the domain `cores.example.org`. This guide puts it on a server, explains the images it runs on, and deploys new versions.
+This guide builds on [settings](settings.md), which explains the production checks a live portal must pass. A real portal starts from the [portal template](../tutorial/1-create-your-portal.md), which writes the stack, the Dockerfile and the workflow that publishes the image. The sediment portal was generated that way, with the package `sediments` and the domain `cores.example.org`. This guide puts it on a server, explains the images it runs on, and deploys new versions.
 
 ## The production stack
 
@@ -18,6 +18,10 @@ The stack is `compose.production.yaml`, at the root of every portal the template
 Traefik finds the `django` service through its labels, gets its certificate from Let's Encrypt and sends plain HTTP to HTTPS. It routes to `django` only once its health check passes, which the first start allows five minutes for while the database is migrated. `worker` and `beat` run the same image, and `postgres` and `redis` keep their data on volumes. The server pulls the image and never builds it.
 
 The portal's own repository builds the image. Every push to `main` publishes `ghcr.io/<owner>/sediments:main`, and a tag `v<version>` publishes `ghcr.io/<owner>/sediments:<version>`.
+
+## Putting it on GitHub
+
+Create an empty repository under the owner you named when you generated the portal, and push the portal to it. Its workflows start on the first push: lint and format checks, a security scan and a package build, the tests on the development image beside PostGIS, and a build of the production image. A push to `main` publishes the image to `ghcr.io/<owner>/sediments`, which the production server pulls.
 
 ## Putting it on a server
 

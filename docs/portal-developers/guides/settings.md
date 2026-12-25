@@ -2,7 +2,7 @@
 
 A portal's settings come from one call to `fairdm.setup()`, which fills the settings module with a complete Django configuration. Everything the portal changes comes after the call, as an ordinary assignment.
 
-A Django project usually starts from a long settings file that someone then has to keep current. A FairDM portal has a short one instead, which the [portal template](../how-to/create-a-portal-from-the-portal-template.md) writes as `config/settings.py` when it generates the portal. This guide explains what `setup()` builds, how the sediment portal changes it in `config/settings.py`, and how a setting can differ between production and a developer's machine.
+A Django project usually starts from a long settings file that someone then has to keep current. A FairDM portal has a short one instead, which the [portal template](../tutorial/1-create-your-portal.md) writes as `config/settings.py` when it generates the portal. This guide explains what `setup()` builds, how the sediment portal changes it in `config/settings.py`, and how a setting can differ between production and a developer's machine.
 
 ## One call
 
