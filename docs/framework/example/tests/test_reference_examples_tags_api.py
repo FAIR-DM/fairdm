@@ -12,8 +12,17 @@ from django.template import Context, Template
 from django.template.loader import get_template
 from django.test import RequestFactory, override_settings
 from loans.plugins import Loans
-from reference import plugins, records_import, rest_api, table_schema
-from sediments.factories import SedimentSampleFactory
+from reference import (
+    overview_plugins,
+    plugins,
+    records_import,
+    rest_api,
+    table_schema,
+)
+from sediments.factories import (
+    GrainSizeMeasurementFactory,
+    SedimentSampleFactory,
+)
 from sediments.models import SedimentSample
 
 from fairdm.contrib.contributors.services.crediting import Crediting
@@ -423,3 +432,124 @@ class TestPluginExamples:
 
     def test_the_samples_tab_lists_fifty_rows_to_a_page(self):
         assert plugins.records_tab() == ("samples", 50, "Samples")
+
+
+@pytest.fixture
+def anonymous():
+    request = RequestFactory().get("/")
+    request.user = AnonymousUser()
+    return request
+
+
+@pytest.fixture
+def published():
+    project = ProjectFactory(visibility=Visibility.PUBLIC)
+    return DatasetFactory(project=project, visibility=Visibility.PUBLIC, published=True)
+
+
+@pytest.mark.django_db
+class TestOverviewPluginExamples:
+    def test_the_people_panel_names_six_credits_and_draws_ten_faces(self):
+        assert overview_plugins.panel_sizes() == (6, 10)
+
+    def test_the_people_methods_count_the_credits_of_a_sample(
+        self, published, anonymous
+    ):
+        sample = SedimentSampleFactory(dataset=published)
+        Crediting(sample).add(PersonFactory())
+
+        found = overview_plugins.people_methods(sample, anonymous)
+
+        assert found == (1, 1, [])
+
+    def test_a_citation_names_its_creators_in_citation_style(self):
+        authors, text = overview_plugins.citation_methods()
+
+        assert authors == "Keller, A. & Oliveira, T."
+        assert text == (
+            "Keller, A. & Oliveira, T. (2026). Core C-14. Lake Constance Portal. "
+            "https://doi.org/10.1234/c14"
+        )
+
+    def test_a_citation_file_has_its_own_address(self, published):
+        sample = SedimentSampleFactory(dataset=published)
+
+        address = overview_plugins.citation_address(sample)
+
+        assert address == f"/samples/{sample.uuid}/cite/bibtex/"
+
+    def test_a_sediment_sample_is_drawn_from_its_own_template_first(self, published):
+        sample = SedimentSampleFactory(dataset=published)
+
+        assert overview_plugins.template_names(sample) == [
+            "sediments/sedimentsample_overview.html",
+            "sample/sample_overview.html",
+        ]
+
+    def test_a_project_without_dates_has_no_progress(self, anonymous):
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+
+        shown, progress = overview_plugins.project_overview(project, anonymous)
+
+        assert shown == 5
+        assert progress["percent"] is None
+
+    def test_a_published_dataset_says_so(self, published, anonymous):
+        access, released = overview_plugins.dataset_overview(published, anonymous)
+
+        assert access == {"state": "published", "label": "Published"}
+        assert released is None
+
+    def test_a_sample_lists_thirty_measurements_and_reports_its_status(
+        self, published, anonymous
+    ):
+        sample = SedimentSampleFactory(dataset=published)
+
+        shown, status = overview_plugins.sample_overview(sample, anonymous)
+
+        assert shown == 30
+        assert status.endswith("/sample-status/unknown")
+
+    def test_a_measurement_is_titled_by_its_name(self, published, anonymous):
+        sample = SedimentSampleFactory(dataset=published)
+        measurement = GrainSizeMeasurementFactory(sample=sample, dataset=published)
+
+        shown, title = overview_plugins.measurement_overview(measurement, anonymous)
+
+        assert shown == 12
+        assert title == measurement.name
+
+    def test_the_contributor_cards_show_eighteen_faces_and_five_records(self):
+        assert overview_plugins.contributor_overview() == (18, 5, 10)
+
+    def test_the_overview_helpers_write_citation_style(self):
+        person = PersonFactory(first_name="Anna", last_name="Keller")
+
+        found = overview_plugins.overview_helpers([person])
+
+        assert found == (
+            "Keller, A.",
+            "XRF measurements",
+            "48.80° N to 49.20° N, 7.80° E to 8.70° E",
+        )
+
+    def test_the_citation_helpers_write_names_and_file_stems(self):
+        found = overview_plugins.citation_helpers()
+
+        assert found == ("Müller", "costs \\$5", "core-c-14")
+
+    def test_the_profile_helpers_share_out_slots(self):
+        slots, host = overview_plugins.profile_helpers()
+
+        assert slots == {"shown": ["a", "b"], "more": 2, "total": 4}
+        assert host == "example.org"
+
+    def test_the_visible_samples_are_those_in_a_published_dataset(
+        self, published, anonymous
+    ):
+        sample = SedimentSampleFactory(dataset=published)
+        SedimentSampleFactory()
+
+        found = list(overview_plugins.visible_samples(anonymous))
+
+        assert found == [sample]
