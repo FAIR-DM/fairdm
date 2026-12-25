@@ -87,10 +87,9 @@ Extend the mixin's `Meta`, or the filter set loses the mixin's field list. The m
 
 The listing's search box is a filter named `q`. A generated filter set builds it from the type's [`search_fields`](registering-a-type.md#searching-more-fields), and so do the mixins, from the default paths. A filter set of your own ignores `search_fields`. To search more paths, declare `q` in the filter set:
 
-```python
-from mvp.filters import SearchFilter
-
-q = SearchFilter(fields=["name", "method"])
+```{literalinclude} ../example/guides/forms_tables_filters_and_the_admin.py
+:language: python
+:start-at: from mvp.filters
 ```
 :::
 

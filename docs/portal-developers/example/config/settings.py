@@ -29,6 +29,8 @@ MVP_CONFIG["theme"] = {
 
 LOGGING["loggers"]["sediments"] = {"handlers": ["console"], "level": "INFO"}
 
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
+
 FAIRDM_FACTORIES = {
     "sediments.SedimentSample": "sediments.factories.SedimentSampleFactory",
     "sediments.GrainSizeMeasurement": "sediments.factories.GrainSizeMeasurementFactory",
