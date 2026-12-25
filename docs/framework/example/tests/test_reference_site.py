@@ -105,14 +105,16 @@ def test_every_component_has_an_entry_and_every_entry_a_component():
 
 def test_each_entry_lists_the_attributes_its_template_declares():
     templates = component_templates()
-    for tag, (names, _body) in documented_components().items():
+    for tag, entry in documented_components().items():
+        names = entry[0]
         declared = declared_attributes(templates[tag]) | EXTRA.get(tag, set())
         assert names == declared, tag
 
 
 def test_each_entry_lists_the_slots_its_template_declares():
     templates = component_templates()
-    for tag, (_names, body) in documented_components().items():
+    for tag, entry in documented_components().items():
+        body = entry[1]
         text = templates[tag].read_text()
         declared_names = {
             a or b or "default"
@@ -135,7 +137,8 @@ def test_every_example_uses_attributes_its_component_declares():
     templates = component_templates()
     allowed = {"class", "id", "only", "href", "tall"}
     templates = {**templates, "c-slot": None}
-    for tag, (_names, body) in documented_components().items():
+    for tag, entry in documented_components().items():
+        body = entry[1]
         for example in re.findall(r"```django\n(.*?)```", body, re.S):
             for used, attrs in re.findall(
                 r"<(c-[\w.-]+)((?:[^>{]|\{[{%].*?[}%]\})*)>", example
@@ -1719,7 +1722,7 @@ def test_authentication_follows_the_page():
     from rest_framework.test import APIClient
 
     person = PersonFactory()
-    _instance, token = AuthToken.objects.create(person)
+    token = AuthToken.objects.create(person)[1]
     client = APIClient()
     assert (
         client.post(f"{API}projects/", {"name": "x"}, format="json").status_code == 401

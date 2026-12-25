@@ -236,7 +236,7 @@ def test_an_organization_has_a_point_and_is_found_like_a_sample():
 
 def run_import(dataset, raw):
     schema = get_definition("sedimentsample").table_schema()
-    headings, rows, _lines = FileReader.parse(raw, "csv")
+    headings, rows = FileReader.parse(raw, "csv")[:2]
     job = ImportJob(
         dataset=dataset,
         definition_name="sedimentsample",
@@ -304,7 +304,7 @@ def test_a_row_with_one_coordinate_is_a_problem_and_nothing_is_imported(
     settings.MEDIA_ROOT = str(tmp_path)
     raw = b"Name,Core number,Latitude\nCore 14,C-14,49.0094\n"
 
-    job, _run = run_import(dataset, raw)
+    job = run_import(dataset, raw)[0]
 
     row = job.rows.get()
     assert job.status == "problems"
@@ -316,7 +316,6 @@ def test_a_row_with_one_coordinate_is_a_problem_and_nothing_is_imported(
 
 @pytest.mark.django_db
 def test_the_api_returns_a_geojson_point_and_ignores_a_place_sent_to_it(cores):
-    from django.contrib.gis.geos import Point as _Point  # noqa: F401
     from rest_framework.test import APIClient
 
     from fairdm.contrib.contributors.choices import ContributionLevel

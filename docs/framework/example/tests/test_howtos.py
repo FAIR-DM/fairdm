@@ -702,7 +702,7 @@ def test_the_transform_rewrites_the_profile_and_force_fetches_again():
             return_value=orcid_body(),
         ) as fetch,
     ):
-        _same, created = ORCIDTransform.update_or_create("0000-0002-1825-0097")
+        created = ORCIDTransform.update_or_create("0000-0002-1825-0097")[1]
         assert fetch.call_count == 0
         again, created_again = ORCIDTransform.update_or_create(
             "0000-0002-1825-0097", force=True
@@ -728,9 +728,7 @@ def test_the_transform_blanks_a_biography_that_orcid_leaves_blank():
         "fairdm.contrib.contributors.services.registries.fetch_record",
         return_value=body,
     ):
-        again, _created = ORCIDTransform.update_or_create(
-            "0000-0002-1825-0097", force=True
-        )
+        again = ORCIDTransform.update_or_create("0000-0002-1825-0097", force=True)[0]
 
     again.refresh_from_db()
     assert again.profile == ""

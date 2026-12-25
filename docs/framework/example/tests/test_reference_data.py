@@ -858,7 +858,7 @@ def test_the_table_schema_of_a_type():
     assert schema.get("portal_id").role == "key"
     assert schema.get("local_id").role == "match"
     assert schema.get("nope") is None
-    assert [key for key, _title, _columns in schema.groups()] == [
+    assert [group[0] for group in schema.groups()] == [
         "ids",
         "own",
         "shared",

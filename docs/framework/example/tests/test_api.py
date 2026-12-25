@@ -57,7 +57,7 @@ def signed_in(person):
 
 
 def test_the_router_serves_the_core_records_and_the_loans_the_addon_added():
-    prefixes = {prefix for prefix, _viewset, _basename in fairdm_api_router.registry}
+    prefixes = {entry[0] for entry in fairdm_api_router.registry}
 
     assert {"projects", "datasets", "people", "organizations", "loans"} <= prefixes
     assert "samples/sediment-samples" in prefixes
@@ -169,7 +169,7 @@ def test_the_team_of_one_sample_does_not_see_the_loans_of_another(loan):
 @pytest.mark.django_db
 def test_a_visitor_is_answered_401_and_a_token_does_what_its_person_may(loan):
     team_member = on_team(loan.sample)
-    _instance, token = AuthToken.objects.create(team_member)
+    token = AuthToken.objects.create(team_member)[1]
 
     assert APIClient().get("/api/v1/loans/").status_code == 401
     with_token = APIClient().get(

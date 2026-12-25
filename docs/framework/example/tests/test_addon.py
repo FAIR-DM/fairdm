@@ -560,7 +560,7 @@ def test_a_setup_module_that_is_a_package_is_logged_and_skipped(tmp_path, enviro
     ) in result.stderr
 
 
-def _shown_lines(part, file):
+def shown_lines(part, file):
     """The ``:lines:`` option of a tutorial part's include of ``file``, as ranges."""
     text = (EXAMPLE.parent / "tutorial" / part).read_text()
     block = text[text.index(f"literalinclude}} ../example/loans/{file}") :]
@@ -576,5 +576,5 @@ def _shown_lines(part, file):
 
 
 def test_the_tutorial_shows_the_lines_the_stage_test_builds():
-    assert _shown_lines("3-add-a-loans-tab.md", "plugins.py") == PART_3_PLUGINS
-    assert _shown_lines("5-let-the-team-decide.md", "plugins.py") == PART_5_PLUGINS
+    assert shown_lines("3-add-a-loans-tab.md", "plugins.py") == PART_3_PLUGINS
+    assert shown_lines("5-let-the-team-decide.md", "plugins.py") == PART_5_PLUGINS

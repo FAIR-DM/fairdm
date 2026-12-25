@@ -13,7 +13,7 @@ CORE_LIBRARIAN = PortalRole(
 
 def install_core_librarian_role(**kwargs):
     """Make the group of the role and set its permissions to exactly its declaration."""
-    group, _created = Group.objects.get_or_create(name=CORE_LIBRARIAN.name)
+    group = Group.objects.get_or_create(name=CORE_LIBRARIAN.name)[0]
     query = Q()
     for permission in CORE_LIBRARIAN.permissions:
         app_label, codename = permission.split(".", 1)

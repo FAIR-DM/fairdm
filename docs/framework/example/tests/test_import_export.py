@@ -50,7 +50,7 @@ def media(settings, tmp_path):
 def upload(dataset, raw=FILE, name="sedimentsample", **options):
     """What the upload page does: read the file, match its columns, store the job."""
     schema = get_definition(name).table_schema()
-    headings, rows, _lines = FileReader.parse(raw, "csv")
+    headings, rows = FileReader.parse(raw, "csv")[:2]
     job = ImportJob(
         dataset=dataset,
         definition_name=name,
