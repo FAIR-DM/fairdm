@@ -1,98 +1,115 @@
 # Dashboard page
 
-The address `/` shows two pages. A signed-in user gets the dashboard (`fairdm/dashboard.html`), which this page describes: its places, the template blocks that hold them and the view that feeds them. Everyone else gets the landing page, described in [Home page](../../portal-developers/reference/home-page.md). What a signed-in person sees on the screen is described in [the home screen](../../users/home.md).
+The dashboard is the page a signed-in person gets at `/`: their work in a wide column and the community in a side column, every place on it a template block a portal can fill.
 
-The dashboard is drawn by `fairdm.views.generic.FairDMHomeView`, the same view as the landing page, routed at `/` in `fairdm.conf.urls`. The page's heading greets the person and links to their public profile.
+Visitors get the landing page at the same address, from the same view. {py:class}`~fairdm.views.generic.FairDMHomeView` is routed at `/` as `home` and renders `fairdm/dashboard.html` for a signed-in person. [Home page](../../portal-developers/reference/home-page.md) describes the landing page, and [Templates and components](../guides/templates-and-components.md#placing-it-on-the-dashboard) teaches how to fill the dashboard's blocks.
 
-## Places
+## Template blocks
 
-The page has a wide column of the person's work and a side column of the community. Below the `lg` breakpoint the columns stack, work first. One place, `dashboard.setting_up`, comes before the columns. Each place is a template block named `dashboard.<place>`. A place with nothing in it draws nothing, not even an empty wrapper.
+The page's heading is `page.heading`, which holds the greeting, and `page.actions`, which holds the link to the person's public profile. Both come from the layout it extends. Every other place is a block named `dashboard.<place>`. A place with nothing in it draws nothing, not even a wrapper. Below the `lg` breakpoint the columns stack with the wide column first.
 
-FairDM fills five of the places. The others are empty, for a portal to fill.
+### The wide column
 
-The place before the columns, first in the page:
+| Block | FairDM puts there | Component | `data-card` |
+|---|---|---|---|
+| `dashboard.setting_up_narrow` | The set-up panel, drawn for screens below `lg` only | `c-dashboard.setting-up` with `narrow` | `setting_up_narrow` |
+| `dashboard.getting_started` | Nothing | none | |
+| `dashboard.start` | Three ways to start new work | `c-dashboard.start` | `start` |
+| `dashboard.pick_up` | Nothing | none | |
+| `dashboard.attention` | Nothing | none | |
+| `dashboard.roles` | Nothing | none | |
+| `dashboard.work` | The person's datasets and projects, in two panels | `c-dashboard.work` | `datasets`, `projects` |
+| `dashboard.in_use` | Nothing | none | |
+| `dashboard.main_end` | Nothing | none | |
 
-| Block | FairDM puts there today | Component |
-|---|---|---|
-| `dashboard.setting_up` | What the person has left of setting up their profile, and the profiles they said are theirs that a community manager has yet to check, only while either is left | `c-dashboard.setting-up` |
+### The side column
 
-`dashboard.setting_up` is a direct child of the page's body, ahead of the wide column and the side column, so below `lg` it comes first on the page. From `lg` up it takes the first row of the side column and the wide column runs beside it. A page that draws nothing there is laid out as before. The place holds one element: a template that keeps the panel with `{{ block.super }}` and adds content of its own puts both inside one element of its own, because the stylesheet places each direct child of the body as a whole. A place that draws nothing leaves no wrapper.
+| Block | FairDM puts there | Component | `data-card` |
+|---|---|---|---|
+| `dashboard.setting_up` | The set-up panel, drawn from `lg` up only | `c-dashboard.setting-up` | `setting_up` |
+| `dashboard.news` | Nothing | none | |
+| `dashboard.this_month` | Nothing | none | |
+| `dashboard.organizations` | The organizations the person currently belongs to | `c-dashboard.organizations` | `organizations` |
+| `dashboard.people` | Nothing | none | |
+| `dashboard.tools` | Links to API tokens, the API documentation, account settings and the control room | `c-dashboard.tools` | `tools` |
+| `dashboard.side_end` | Nothing | none | |
 
-The wide column, in page order:
+The set-up panel exists twice, so it sits first in the side column from `lg` up and first in the page below it. `dashboard.setting_up` and `dashboard.setting_up_narrow` each draw one copy, and the stylesheet hides the copy that does not fit the screen. The two copies use different element ids, ending in `-narrow` for the narrow one. A template that fills one of the blocks fills the other the same way. Both draw only when `dash.setting_up` is set.
 
-| Block | FairDM puts there today | Component |
-|---|---|---|
-| `dashboard.getting_started` | Nothing | none |
-| `dashboard.start` | Three ways to start new work: start a project, create a dataset and import data | `c-dashboard.start` |
-| `dashboard.pick_up` | Nothing | none |
-| `dashboard.attention` | Nothing | none |
-| `dashboard.roles` | Nothing | none |
-| `dashboard.work` | The person's datasets and projects, in two panels | `c-dashboard.work` |
-| `dashboard.in_use` | Nothing | none |
-| `dashboard.main_end` | Nothing | none |
+```django
+{% extends "fairdm/dashboard.html" %}
 
-The side column, in page order:
+{% block dashboard.work %}
+  {{ block.super }}
+  <c-missing>No loans are waiting for you.</c-missing>
+{% endblock dashboard.work %}
+```
 
-| Block | FairDM puts there today | Component |
-|---|---|---|
-| `dashboard.news` | Nothing | none |
-| `dashboard.this_month` | Nothing | none |
-| `dashboard.organizations` | The organizations the person currently belongs to | `c-dashboard.organizations` |
-| `dashboard.people` | Nothing | none |
-| `dashboard.tools` | Links to API tokens, the API documentation, account settings and, for a superuser, the control room | `c-dashboard.tools` |
-| `dashboard.side_end` | Nothing | none |
-
-Every panel FairDM draws carries a `data-card` attribute naming it: `setting_up`, `start`, `datasets`, `projects`, `organizations` and `tools`. A panel of your own can carry one too. To change the places, see [How to add a panel to the dashboard](../guides/templates-and-components.md).
-
-Two more blocks belong to the page and come from the layout it extends: `page.heading`, which holds the greeting, and `page.actions`, which holds the link to the public profile.
+The stylesheet places each direct child of a column as a whole. A block filled with `{{ block.super }}` plus content of its own therefore puts both inside one element of its own.
 
 ## `FairDMHomeView`
 
+{py:class}`~fairdm.views.generic.FairDMHomeView` extends django-mvp's home view, which sends a signed-in person to `get_dashboard_context` and renders `dashboard_template_name`.
+
 ### Attributes
 
-| Attribute | Default | What it limits |
-|---|---|---|
-| `dashboard_work_limit` | `5` | Datasets, and projects, listed in the work panel. The panel shows the newest changes first and the context carries the count of all of them. |
-| `dashboard_template_name` | `fairdm/dashboard.html` | The template a signed-in user gets. |
+| Attribute | Type | Default | What it sets |
+|---|---|---|---|
+| `dashboard_template_name` | string | `fairdm/dashboard.html` | The template a signed-in person gets. |
+| `dashboard_work_limit` | number | `5` | How many datasets, and how many projects, the work panels list. The counts of all of them are carried too. |
+
+```python
+from fairdm.views.generic import FairDMHomeView
+
+
+class PortalHomeView(FairDMHomeView):
+    dashboard_template_name = "portal/dashboard.html"
+    dashboard_work_limit = 10
+```
 
 ### Methods
 
-`get_dashboard_context(context)` adds one entry, `dash`, to the context of a signed-in person. It reads the work first and hands its counts to the greeting. Override it to add data of your own, or to change a key.
+{py:meth}`~fairdm.views.generic.FairDMHomeView.get_dashboard_context` adds one entry, `dash`, to the context. It reads the work first and hands its counts to the greeting. Each method below feeds one key of `dash`, and a subclass overrides one to change what a panel shows.
 
-The methods it calls each feed one key of `dash`:
-
-| Method | Returns | `dash` key |
+| Method | `dash` key | Returns |
 |---|---|---|
-| `get_welcome(holds_records)` | A dictionary of `title`, which names the person by first name, else full name, else email address, and `profile_url`. | `welcome` |
-| `get_work()` | A dictionary of `datasets` and `projects`, each at most `dashboard_work_limit` records, newest change first, and `dataset_count` and `project_count`, how many the person holds in all. | `work` |
-| `get_setting_up()` | `None` for a visitor, for a person who never started setting up and for one who has confirmed with nothing left and no claim waiting. Otherwise a dictionary of `parts` (each with a `label`, a `why` and the `url_name` of its step; once the person has confirmed, only the ORCID iD, where they work and any step they skipped), `done`, `total` and `waiting` (the claims a community manager has yet to check), as `Onboarding.objects.status_for` returns them. The key is left out of `dash` when it is `None`. | `setting_up` |
-| `get_start()` | A dictionary of `create_project` and `create_dataset`, each an address or `None` where the portal does not route it, and `importable`, every dataset the person may import into. | `start` |
-| `get_memberships()` | A list of dictionaries, each with the `organization`, the membership `type` as text and whether it is the person's `primary` affiliation. | `organizations` |
-| `get_tools()` | A dictionary of `tokens_url`, `docs_url`, `account_url` and `control_room_url`, each `None` where the portal does not route it. The control room is offered to a superuser only. | `tools` |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_welcome` `(holds_records)` | `welcome` | A dictionary of `title`, "Welcome back, <name>" for a person who holds a dataset or project and "Welcome, <name>" for one who does not, and `profile_url`. The name is the first name, else the full name, else the email address. |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_work` | `work` | A dictionary of `datasets` and `projects`, each at most `dashboard_work_limit` records, newest change first, and `dataset_count` and `project_count`, how many the person holds in all. |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_start` | `start` | A dictionary of `create_project` and `create_dataset`, each an address or `None` where the portal does not route it, and `importable`, every dataset the person may edit. |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_memberships` | `organizations` | A list of dictionaries, each with the `organization`, the membership `type` as text and whether it is the person's `primary` affiliation. Primary comes first. |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_tools` | `tools` | A dictionary of `tokens_url`, `docs_url`, `account_url` and `control_room_url`, each `None` where the portal does not route it. Only a superuser is offered the control room. |
+| {py:meth}`~fairdm.views.generic.FairDMHomeView.get_setting_up` | `setting_up` | What `Onboarding.objects.status_for` returns, or `None`. The key is left out of `dash` when it is `None`. |
 
-A dataset in `work["datasets"]` carries `access` (`manage`, `edit` or `view`), `state` (`published`, `public` or `private`), `n_samples` and `n_measurements`. A project carries `access`, `state` (`public` or `private`) and `n_datasets`. Each entry of `importable` is a dictionary of the dataset's `name`, its `project` name, the `url` of its imports page and `search`, the lower-cased names the import window narrows on.
+`get_setting_up` returns `None` for a visitor, for a person who never started setting up and for one who has confirmed with nothing left and no claim waiting. Otherwise it returns a dictionary of `parts`, each with a `label`, a `why` and the `url_name` of its step, and `done`, `total` and `waiting`, the profiles the person said are theirs that a community manager has yet to check.
 
-The page and its title come from `get_page_title`, which names a signed-in person's page "Dashboard", and `get_page_lead`, which leaves the lead empty because the greeting is the heading.
+### Record keys
 
-## What the dashboard shows
+| Key | On | Holds |
+|---|---|---|
+| `access` | each dataset and project | `manage`, `edit` or `view`, the highest level the person holds. |
+| `state` | each dataset | `published`, `public` or `private`. |
+| `state` | each project | `public` or `private`. |
+| `n_samples`, `n_measurements` | each dataset | How many samples and measurements it holds. |
+| `n_datasets` | each project | How many datasets it holds. |
+| `name`, `project`, `url`, `search` | each entry of `importable` | The dataset's name, its project's name, the address of its imports page and the lower-cased names the import dialog narrows on. |
 
-The work panels list every dataset and project the person holds a level on, whether it is public or private. The import window lists every dataset the person may edit. The organizations panel lists current memberships only. None of the panels is cached.
+### Page title
+
+{py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_title` titles a signed-in person's page "Dashboard", and {py:meth}`~fairdm.views.generic.FairDMHomeView.get_page_lead` leaves its lead empty because the greeting is the heading.
 
 ## Components
 
-Each panel is a component that takes its data as attributes, so a template of your own can draw one anywhere:
+Each panel is a component that takes its data as attributes, so a template of a portal's own can draw one anywhere. The tag is written with a leading colon on each attribute: `<c-dashboard.tools :tools="dash.tools" />`. [Dashboard components](components.md#dashboard) lists every attribute.
 
-| Component | Attributes |
-|---|---|
-| `c-dashboard.setting-up` | `setting_up`: the `dash["setting_up"]` dictionary |
-| `c-dashboard.start` | `start`: the `dash["start"]` dictionary |
-| `c-dashboard.work` | `work`: the `dash["work"]` dictionary, and `start`: the `dash["start"]` dictionary, for the create links shown when a panel is empty |
-| `c-dashboard.organizations` | `organizations`: the `dash["organizations"]` list |
-| `c-dashboard.tools` | `tools`: the `dash["tools"]` dictionary |
+| Component | Attribute | Takes |
+|---|---|---|
+| `c-dashboard.setting-up` | `setting_up`, `narrow` | `dash["setting_up"]`, and the narrow copy |
+| `c-dashboard.start` | `start` | `dash["start"]` |
+| `c-dashboard.work` | `work`, `start` | `dash["work"]`, and `dash["start"]` for the links shown when a panel is empty |
+| `c-dashboard.organizations` | `organizations` | `dash["organizations"]` |
+| `c-dashboard.tools` | `tools` | `dash["tools"]` |
+| `c-dashboard.tile-title` | `icon`, `href` | The heading of a quick-start tile |
 
-Write each attribute with a leading colon, as in `<c-dashboard.tools :tools="dash.tools" />`.
-
-## Tasks
-
-- [How to add a panel to the dashboard](../guides/templates-and-components.md)
-- [A section of your own](../../portal-developers/guides/home-page-and-look.md#a-section-of-your-own)
+```django
+<c-dashboard.work :work="dash.work" :start="dash.start" />
+```

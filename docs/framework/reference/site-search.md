@@ -1,45 +1,96 @@
 # Site search
 
-The search field in the header, the search dialog and the search page at `/search/` are django-mvp's (`mvp.search`). FairDM supplies what they find: seven kinds in `fairdm.search`, registered by `register_kinds()` when the `fairdm` app is ready. The landing page has its own header and carries no search.
+FairDM registers seven kinds of result with django-mvp's search, so the header field, the dialog and the search page at `/search/` find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page's own `q` filter over the records the person may open.
 
-## The record types
+django-mvp draws the screens and routes them: `mvp-search` is the page and `mvp-search-panel` is the dialog's panel, both under `search/`. FairDM supplies what they find, in {py:mod}`fairdm.search`.
 
-The search page and the dialog list the types in this order.
+## `RecordKind`
 
-| Kind name | Finds | Matches | Who sees a record |
+{py:class}`~fairdm.search.RecordKind` is the base of all seven. It extends django-mvp's `Kind`, so a kind also sets `name`, `label`, `icon` and `description`.
+
+| Attribute | Type | Default | What it sets |
 |---|---|---|---|
-| `projects` | Projects | Name, portal ID and external identifiers | Public projects, and projects the person holds a contribution level on |
-| `datasets` | Datasets | Name, portal ID, external identifiers, descriptions and keywords | Datasets the person may open, as `Dataset.all_objects.visible_to(user)` decides |
-| `samples` | Samples of every registered type | Name, local ID and portal ID | Samples the person may open, as `Sample.objects.visible_to(user)` decides |
-| `measurements` | Measurements of every registered type | Name and portal ID | Measurements the person may open, as `Measurement.objects.visible_to(user)` decides |
-| `people` | People | Name | Every person except superusers and the anonymous user |
-| `organizations` | Organizations | Name | Everyone |
-| `literature` | References | Citation key, titles, contributors' names and identifiers, as the literature catalogue matches them | Everyone |
+| `filterset_class` | `FilterSet` class | `None` | The list's filter set. Only its `q` filter is used, and it is never instantiated. |
+| `ordering` | tuple of field names | `("pk",)` | How the results are ordered. End it with `"pk"`, because the results page pages through them and one column is not a total order. |
 
-A record the person may not open is neither listed nor counted. Each result links to the record's own page, and a registered sample or measurement type links to the page of its own type. Each type's results are ordered by name or title, then by primary key, so paging is stable.
+| Method | Returns | Subclasses |
+|---|---|---|
+| {py:meth}`~fairdm.search.RecordKind.records` `(user)` | The queryset of records the person may open. | Must define it. |
+| {py:meth}`~fairdm.search.RecordKind.describe` `(item)` | A `(where, passage)` pair of strings, the line under a result's title. | Must define it. |
+| {py:meth}`~fairdm.search.RecordKind.find` `(query, request)` | `records(request.user)` filtered by the filter set's `q` filter and ordered by `ordering`. | May override it. |
+| {py:meth}`~fairdm.search.RecordKind.result` `(item)` | A `Result` titled `str(item)` that links to `item.get_absolute_url()`, with the line from `describe`. | Rarely. |
 
-## What a result shows
+`records` and `describe` raise `NotImplementedError` until a subclass defines them. Nothing is indexed, so the header and the list page agree on what matches.
 
-| Kind | Line under the title |
-|---|---|
-| Projects, people, organizations, literature | The record type |
-| Datasets | The dataset's project, when the person may open that project |
-| Samples | The sample's type, then its local ID and dataset |
-| Measurements | The measurement's type, then its sample, when the person may open that sample |
+```python
+from django.utils.translation import gettext_lazy as _
 
-## How matching works
+from fairdm.core.sample.filters import SampleFilter
+from fairdm.core.sample.models import Sample
+from fairdm.search import RecordKind
 
-A kind runs the `q` filter of its type's list page over the records the person may open. The header and the list page therefore agree on what matches, and nothing is indexed. A query that is only a DOI prefix such as `doi:` matches no references.
+
+class SedimentKind(RecordKind):
+    name = "sediments"
+    label = _("Sediment cores")
+    icon = "sample"
+    description = _("Cores from the lake")
+    filterset_class = SampleFilter
+    ordering = ("name", "pk")
+
+    def records(self, user):
+        return Sample.objects.visible_to(user)
+
+    def describe(self, item):
+        return "Sediment core", item.local_id
+```
+
+## The seven kinds
+
+The page and the dialog list the kinds in this order. A record the person may not open is neither listed nor counted.
+
+| Class | `name` | Filter set | Ordered by | Matches | Who sees a record |
+|---|---|---|---|---|---|
+| {py:class}`~fairdm.search.ProjectKind` | `projects` | `ProjectFilter` | `name`, `pk` | `uuid`, `name`, identifier values | Public projects, and projects the person holds a level on. |
+| {py:class}`~fairdm.search.DatasetKind` | `datasets` | `DatasetFilter` | `name`, `pk` | `name`, `uuid`, identifier values, description values, keywords | Datasets `Dataset.all_objects.visible_to(user)` returns. |
+| {py:class}`~fairdm.search.SampleKind` | `samples` | `SampleFilter` | `name`, `pk` | `name`, `local_id`, `uuid` | Samples of every registered type that `Sample.objects.visible_to(user)` returns. |
+| {py:class}`~fairdm.search.MeasurementKind` | `measurements` | `MeasurementFilter` | `name`, `pk` | `name`, `uuid` | Measurements of every registered type that `Measurement.objects.visible_to(user)` returns. |
+| {py:class}`~fairdm.search.PeopleKind` | `people` | `PersonFilter` | `name`, `pk` | `name` | Every person except superusers and the anonymous user. |
+| {py:class}`~fairdm.search.OrganizationKind` | `organizations` | `OrganizationFilter` | `name`, `pk` | `name` | Everyone. |
+| {py:class}`~fairdm.search.LiteratureKind` | `literature` | `ItemFilterSet` | `title`, `pk` | What the literature catalogue's `q` filter matches. | Everyone. |
 
 The `search_fields` of a registered sample or measurement type match only in that type's own table. The site search uses the base filter, so a field named only there does not match.
 
-## Names
+{py:class}`~fairdm.search.LiteratureKind` overrides `find` so a query that is only a DOI prefix, such as `doi:`, finds no references. The list's filter would read the prefix as no words and return every reference.
 
-| Name | What it is |
-|---|---|
-| `fairdm.search.RecordKind` | Base class of the seven kinds. It sets `filterset_class` and `ordering`, and defines `records(user)` and `describe(item)`. |
-| `ProjectKind`, `DatasetKind`, `SampleKind`, `MeasurementKind`, `PeopleKind`, `OrganizationKind`, `LiteratureKind` | The seven kinds in `fairdm.search`, one for each row of the table above, each built on `RecordKind`. |
-| `fairdm.search.register_kinds()` | Registers the seven kinds in the order above. |
-| `mvp-search`, `mvp-search-panel` | The names of django-mvp's search page and dialog panel, mounted at `search/`. |
-| `MVP_CONFIG["search"]["kinds"]` | django-mvp's setting that names the kinds to search, in the order their groups appear. Empty searches every registered kind. |
-| `mvp.search.register` | django-mvp's function that registers a kind. |
+```python
+from fairdm.search import DatasetKind
+
+DatasetKind.name  # "datasets"
+```
+
+## What a result shows
+
+Each result is titled with `str(record)` and links to the record's own page, which for a registered sample or measurement type is the page of its own type. `describe` gives the line under the title.
+
+| Kind | `where` | `passage` |
+|---|---|---|
+| `projects` | `Project` | Empty. |
+| `datasets` | The dataset's project name when the person may open that project, otherwise `Dataset`. | Empty. |
+| `samples` | The sample type's verbose name, capitalised. | The local ID and the dataset's name, joined by ` · `, with either left out when empty. |
+| `measurements` | The measurement type's verbose name, capitalised. | The sample's name when the person may open that sample, otherwise empty. |
+| `people` | `Person` | Empty. |
+| `organizations` | `Organization` | Empty. |
+| `literature` | `Literature` | Empty. |
+
+## Registration
+
+{py:func}`~fairdm.search.register_kinds` registers the seven kinds in the order of the table above. `FairDMConfig.ready()` calls it. A kind already registered under its name is left as it is, so calling it again is safe.
+
+```python
+from fairdm.search import register_kinds
+
+register_kinds()
+```
+
+django-mvp's `register` adds a kind of a portal's own, and `MVP_CONFIG["search"]["kinds"]` names the kinds to search, in the order their groups appear. An empty list searches every registered kind.
