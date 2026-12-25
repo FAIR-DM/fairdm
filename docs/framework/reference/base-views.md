@@ -16,6 +16,8 @@ Each base view puts django-mvp's view under django-meta's `MetadataMixin`, which
 
 ## Shared by every view
 
+Every base view takes these attributes and hooks as well as its own.
+
 ### Page attributes
 
 These come from django-mvp's `PageMixin`. Each has a `get_*` method of the same name for a value that depends on the request.
@@ -58,7 +60,7 @@ The other attributes, such as `url`, `object_type`, `site_name` and `schema`, ar
 :::{admonition} A share image from static files
 :class: warning
 
-Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in the class body runs as the module is imported, before `collectstatic` has written the hashed names, and stops `collectstatic` in production. See [`STORAGES`](../../portal-developers/reference/settings.md#storages).
+Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in the class body runs as the module is imported, before `collectstatic` has written the [hashed names](../../portal-developers/reference/settings.md#storages), and stops `collectstatic` in production.
 :::
 
 ## `FairDMTemplateView`
@@ -151,7 +153,7 @@ class CoreDetail(FairDMDetailView):
         return get_object_or_404(SedimentSample, core_number=self.kwargs["core"])
 ```
 
-The pages of a project, dataset, sample or measurement are plugins, not subclasses of this class. See [Plugins](plugins.md).
+The pages of a project, dataset, sample or measurement are [plugins](plugins.md), not subclasses of this class.
 
 ## `FairDMCreateView` and `FairDMUpdateView`
 

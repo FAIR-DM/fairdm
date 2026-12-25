@@ -94,6 +94,12 @@ The reference lists FairDM's internals, with the generated Python API.
 - [Transforms](reference/transforms.md)
 - [WithheldProfile](reference/withheld-profile.md)
 
+## Explanation
+
+The explanation gives the reasoning every part of the framework shares.
+
+- [Architecture](explanation/architecture.md)
+
 ```{toctree}
 :hidden:
 :caption: Tutorial
@@ -186,6 +192,13 @@ reference/table-schema
 reference/template-tags
 reference/transforms
 reference/withheld-profile
+```
+
+```{toctree}
+:hidden:
+:caption: Explanation
+
+explanation/architecture
 ```
 
 ```{toctree}

@@ -14,6 +14,8 @@ When the portal starts, FairDM imports the module named `config` in every instal
 
 ## Registering
 
+A type's configuration joins the registry through these.
+
 ### `register`
 
 `register(config_cls)`
@@ -60,6 +62,8 @@ Registers the admin class `config_instance.get_admin_class()` returns with Djang
 Returns a configuration instance. A class is instantiated with the model, an instance is returned as it is, and `None` gives the registered configuration or, for a model that is not registered, a default one.
 
 ## Reading
+
+These methods read what the registry holds.
 
 ### `registry.get_for_model`
 

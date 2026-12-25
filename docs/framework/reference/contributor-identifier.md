@@ -93,7 +93,7 @@ A fetched record changes the contributor through two functions in `fairdm.contri
 | {py:func}`~fairdm.contrib.contributors.tasks.apply_orcid_record` `(data, person)` | Fills a blank `name`, and the first and last names, from the ORCID record |
 | {py:func}`~fairdm.contrib.contributors.tasks.apply_ror_record` `(data, organization)` | Sets the city, country and location from the ROR record's first place, and fills a blank name |
 
-The task reads the contributor again under a row lock and saves nothing when the identifier is gone or the person's name is withheld. See [WithheldProfile](withheld-profile.md).
+The task reads the contributor again under a row lock and saves nothing when the identifier is gone or the person's name is [withheld](withheld-profile.md).
 
 ```python
 from fairdm.contrib.contributors.tasks import refresh_all_contributors

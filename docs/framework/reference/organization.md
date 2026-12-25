@@ -132,7 +132,7 @@ owner = gfz.owner()
 owner.has_perm("contributors.manage_organization", gfz)  # True
 ```
 
-`is_editable_by(user)` is a different question: may the user open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other portal role and an ordinary member get no right from that alone. See [Portal roles](portal-roles.md).
+`is_editable_by(user)` is a different question: may the user open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other [portal role](portal-roles.md) and an ordinary member get no right from that alone.
 
 ## Domains
 

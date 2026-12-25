@@ -78,5 +78,5 @@ except WithholdingRefused as refusal:
 
 :::{admonition} A withheld profile cannot be merged or joined
 :class: note
-`join_profile` and `merge_persons` refuse a profile whose name is withheld, so its kept details are never deleted with the profile or copied into another person's other names. `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, because every withheld profile shares one name. The ORCID and ROR sync task reads the contributor again under a row lock and returns `False` without saving when the identifier it fetched for no longer exists, so a sync already running cannot write a withheld name back. See [profile claiming](profile-claiming.md).
+[`join_profile` and `merge_persons`](profile-claiming.md) refuse a profile whose name is withheld, so its kept details are never deleted with the profile or copied into another person's other names. `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, because every withheld profile shares one name. The ORCID and ROR sync task reads the contributor again under a row lock and returns `False` without saving when the identifier it fetched for no longer exists, so a sync already running cannot write a withheld name back.
 :::

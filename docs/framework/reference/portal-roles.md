@@ -1,6 +1,8 @@
 # Portal roles in code
 
-Four portal roles are declared once in `fairdm.portal_roles`, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend. What each role may do is in [Portal roles](../../administrators/reference/portal-roles.md), and why portal-wide rights belong to a role is in [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md).
+Four portal roles are declared once in `fairdm.portal_roles`, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend.
+
+What each role may do is in [Portal roles](../../administrators/reference/portal-roles.md), and why portal-wide rights belong to a role is in [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md).
 
 [Permissions](../guides/permissions.md#portal-roles) teaches how roles fit the rest of access, and [Development accounts](../../portal-developers/reference/development-accounts.md) lists a sign-in for each role.
 
