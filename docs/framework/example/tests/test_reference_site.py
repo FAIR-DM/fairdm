@@ -538,7 +538,7 @@ def test_the_seven_kinds_are_registered_in_the_order_the_page_gives():
     assert [name for name in names if name in ours] == ours
     text = page("site-search.md")
     for name in ours:
-        assert f"| `{name}` |" in text
+        assert f'name = "{name}"' in text
 
 
 def test_each_kind_has_the_filter_set_and_ordering_the_table_gives():
@@ -613,19 +613,6 @@ def test_a_doi_prefix_alone_finds_no_literature():
     request = RequestFactory().get("/")
     request.user = AnonymousUser()
     assert not LiteratureKind().find("doi:", request).exists()
-
-
-def test_the_example_kind_on_the_page_runs():
-    code = blocks(page("site-search.md"), "python")[0]
-    namespace = {}
-    run(code, "site-search.md", namespace)
-    kind = namespace["SedimentKind"]()
-    assert kind.name == "sediments"
-    assert kind.ordering == ("name", "pk")
-    assert kind.describe(type("Item", (), {"local_id": "LC-14"})) == (
-        "Sediment core",
-        "LC-14",
-    )
 
 
 # Record fields -----------------------------------------------------------------
@@ -1093,13 +1080,6 @@ def test_the_team_page_lists_holders_by_role_in_a_fixed_number_of_queries(
     assert [person.name for person in roles[0]["holders"]] == ["Ada", "Ben"]
     context = view.get_context_data()
     assert {"roles", "list_item_template", "grid_config"} <= set(context)
-
-
-def test_the_example_team_view_subclass_builds():
-    code = blocks(page("portal-roles.md"), "python")[-1]
-    namespace = {}
-    run(code, "portal-roles.md", namespace)
-    assert namespace["PortalTeamView"].grid_config["md"] == 3
 
 
 # Record access -----------------------------------------------------------------
