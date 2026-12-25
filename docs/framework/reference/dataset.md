@@ -1,112 +1,141 @@
 # Dataset
 
-A dataset is the unit a portal cites and distributes. Samples and measurements hang beneath it.
+A dataset is the unit a portal cites and distributes, with the samples and measurements beneath it. Reach for this page to find its fields, the two managers that decide which datasets a query sees, its queryset methods and the rows it carries.
+
+A dataset is one of the four [records](../guides/records.md). The fields and methods every record has are on the Records guide, and {py:class}`~fairdm.core.dataset.models.Dataset` adds what follows. Its pages are on [Overview plugins](overview-plugins.md), and access is on [Contribution levels and record access](contribution-levels-and-record-access.md).
+
+```pycon
+>>> from fairdm.core.dataset.models import Dataset
+>>> dataset = Dataset.objects.create(name="Grain size of Lake Brienz", visibility=1)
+>>> dataset.uuid.startswith("d"), dataset.published
+(True, False)
+```
 
 ## Fields
 
-`fairdm.core.dataset.models.Dataset` has the fields of [every record](../guides/records.md) and these.
-
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
-| `uuid` | `ShortUUIDField` | Generated, prefix `d` | See [the fields every record has](../guides/records.md). | Not editable. |
-| `visibility` | `IntegerField`, indexed | `Visibility.PRIVATE` | Whether the dataset's metadata is shown to everyone. | A value of [`Visibility`](../guides/records.md). |
-| `published` | `BooleanField`, indexed | `False` | Whether the data beneath the dataset may be shown publicly. It is independent of `visibility`, which governs metadata only. | `True` or `False`. Set in the administration interface. |
-| `project` | `ForeignKey` to `project.Project` | `None` | The project the dataset belongs to. Related name `datasets`. Deleting the project deletes the dataset. | A project. Optional. |
-| `reference` | `OneToOneField` to `literature.Item` | `None` | The data publication for the dataset. | A literature item. Optional. |
-| `related_literature` | `ManyToManyField` to `literature.Item` through `DatasetLiteratureRelation` | Empty | Literature related to the dataset. | Literature items. Optional. |
-| `license` | `LicenseField` | The licence named by `FAIRDM_DEFAULT_LICENSE` | The licence the dataset's data is published under. | A licence. Optional. |
-| `created_by` | `ForeignKey` to `contributors.Person` | `None` | The person who created the dataset. Related name `created_datasets`. | Not editable. |
-| `contributors` | `GenericRelation` to `contributors.Contribution` | | The dataset's credits. | |
+| `uuid` | `ShortUUIDField` | Generated, prefix `d` | The dataset's short identifier, which its addresses use | Not editable |
+| `visibility` | `IntegerField`, indexed | `Visibility.PRIVATE` | Whether the dataset's metadata is shown to everyone | A `Visibility` value |
+| `published` | `BooleanField`, indexed | `False` | Whether the data beneath the dataset may be shown publicly. It is independent of `visibility`, and the administration interface sets it | `True` or `False` |
+| `contributors` | `GenericRelation` to `contributors.Contribution`, query name `dataset` | | The dataset's credits | |
+| `created_by` | `ForeignKey` to `contributors.Person`, related name `created_datasets` | `None` | Who created the dataset. Emptied when that person's account is removed | Not editable |
+| `project` | `ForeignKey` to `project.Project`, related name `datasets` | `None` | The project the dataset belongs to. Deleting the project deletes the dataset | A project, or nothing |
+| `reference` | `OneToOneField` to `literature.Item` | `None` | The data publication for the dataset. Emptied when the item is deleted | A literature item, or nothing |
+| `related_literature` | `ManyToManyField` to `literature.Item` through `DatasetLiteratureRelation`, related name `related_datasets` | Empty | Literature related to the dataset | Literature items |
+| `license` | `LicenseField` | The licence named by `FAIRDM_DEFAULT_LICENSE` | The licence the data is published under | A licence, or nothing |
 
-`FAIRDM_DEFAULT_LICENSE` is described on [Settings](../../portal-developers/reference/settings.md). The default is read when a dataset is created. If the portal has not loaded its licences yet, the default is empty.
-
-`tracker` is a `FieldTracker` from django-model-utils, which tells which fields a save changed. It adds no column.
+`default` for `license` is {py:func}`~fairdm.core.dataset.models.get_default_license_pk`. It reads the setting when a dataset is created and falls back to `CC BY 4.0` where the portal sets none. It answers `None` while the portal has not loaded its licences. `tracker` is a `FieldTracker` that adds no column. The model sets `default_related_name = "datasets"`, orders by `-modified` and indexes `modified` as `dataset_modified_idx`.
 
 ## Class attributes
 
 | Name | Value |
 |---|---|
-| `CONTRIBUTOR_ROLES` | The address of the dataset collection of the contributor roles. |
-| `DATE_TYPES` | The address of the dataset collection of the date types. |
-| `DESCRIPTION_TYPES` | The address of the dataset collection of the description types. |
-| `IDENTIFIER_TYPES` | The address of the dataset collection of the identifier types. |
-| `VISIBILITY_CHOICES` | `Visibility` |
+| `CONTRIBUTOR_ROLES` | The address of the dataset collection of the contributor roles |
+| `DATE_TYPES` | The address of the dataset collection of the date types |
+| `DESCRIPTION_TYPES` | The address of the dataset collection of the description types |
+| `IDENTIFIER_TYPES` | The address of the dataset collection of the identifier types |
+| `VISIBILITY_CHOICES` | `Visibility`, from `fairdm.utils.choices` |
 
 ## Properties and methods
 
-| Name | Returns |
-|---|---|
-| `open_to_everyone` | Whether the visibility is public and no private project holds the dataset. |
-| `data_is_public` | Whether the visibility is public and the dataset is published. A private project above still hides its records. |
-| `has_data` | Whether any sample or measurement hangs beneath the dataset. A cached property. |
-| `spatial_coverage(user=None)` | The box that holds the locations the viewer may see in the dataset's samples and measurements, or `None`. |
+| Name | Signature | Returns |
+|---|---|---|
+| `open_to_everyone` | property | `True` when the visibility is public and the dataset has no project or a public one |
+| `data_is_public` | property | `True` when the visibility is public and `published` is set. A private project above still hides the records from anyone without a level |
+| `clean` | `clean()` | Refuses a change of `project` that would leave nobody able to manage the dataset |
+| `get_absolute_url` | `get_absolute_url()` | The address of `dataset:overview` for the dataset |
+| `has_data` | cached property | `True` when any sample or measurement hangs beneath the dataset, in one query |
+| `spatial_coverage` | `spatial_coverage(user=None)` | The `Coverage` that holds the places of the dataset's records the viewer may see, or `None` |
 
-`clean()` refuses to move a dataset to a project when that would leave nobody able to manage it.
+{py:meth}`~fairdm.core.dataset.models.Dataset.spatial_coverage` counts a sample by its own place and a measurement by its effective place for the viewer. [Location](location.md#spatial-coverage) has the rule.
+
+```pycon
+>>> dataset.has_data
+False
+>>> dataset.open_to_everyone, dataset.data_is_public
+(True, False)
+```
 
 ## Managers
 
 | Manager | Returns |
 |---|---|
-| `Dataset.objects` | Every dataset that is not private. |
-| `Dataset.all_objects` | Every dataset. |
+| `Dataset.objects` | Every dataset that is not private. A {py:class}`~fairdm.core.dataset.models.DatasetManager` |
+| `Dataset.all_objects` | Every dataset. A {py:class}`~fairdm.core.dataset.models.DatasetQuerySet` manager |
 
-Use `all_objects` whenever you need private datasets. Following a relation to a dataset and cascading a deletion are not narrowed by `objects`. The reasoning for the separate publication flag is in [ADR 0014](../../adr/0014-publication-is-a-separate-flag-from-visibility.md).
+`objects` is declared first, so it is the default manager. Following a relation to a private dataset and cascading a deletion use the unfiltered base manager, and `objects` does not narrow them. The reason publication is its own flag is [ADR 0014](../../adr/0014-publication-is-a-separate-flag-from-visibility.md), and why it is a queryset method is [ADR 0018](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md).
 
-## DatasetLiteratureRelation
+```pycon
+>>> Dataset.objects.filter(pk=private.pk).exists(), Dataset.all_objects.filter(pk=private.pk).exists()
+(False, True)
+```
 
-`DatasetLiteratureRelation` links a dataset to a literature item with a DataCite relation type.
+## Queryset methods
 
-| Field | Type | Default | What it does | Accepts |
-|---|---|---|---|---|
-| `dataset` | `ForeignKey` to `Dataset` | None | The dataset. Related name `literature_relations`. | A dataset. |
-| `literature_item` | `ForeignKey` to `literature.Item` | None | The literature item. Related name `dataset_relations`. | A literature item. |
-| `relationship_type` | `CharField`, 50 characters | None | How the dataset relates to the item. | One of the 34 relation types of DataCite Metadata Schema 4.4, such as `IsCitedBy`, `Cites` or `IsDocumentedBy`. |
-
-The combination of dataset, item and type is unique.
-
-## Querysets
-
-The dataset queryset has these methods.
+None of the methods widens a queryset that is already narrowed, so call the ones that need private datasets on `all_objects`.
 
 | Method | Returns |
 |---|---|
-| `get_visible()` | The public datasets that are not inside a private project. |
-| `visible_to(user)` | The datasets `get_visible()` returns and those the user holds `VIEW` on, on the dataset or its project. Every dataset for a user with `view_dataset` across the portal. Call it on `all_objects`. |
-| `published()` | The datasets whose `published` flag is set. Call it on `all_objects`. |
-| `outside_private_projects()` | The datasets with no project or a public one. |
-| `with_contributors()` | The records with their credits loaded. |
-| `with_metadata()` | The records with descriptions, dates, identifiers, credits and keywords loaded. |
-| `with_related()` | The records with project and credits loaded. |
-| `with_list_data()` | The records with what a list card draws loaded, and a count. A dataset gets `sample_count` and `measurement_count`. |
-| `with_level(user, level)` | The records on which the user holds at least a level. |
-| `accessible_to(user, level)` | The records the user may act on at a level, which is every record for a user with the matching portal-wide right. |
+| `get_visible()` | The public datasets that no private project hides |
+| `outside_private_projects()` | The datasets with no project or a public one |
+| `visible_to(user=None)` | The datasets `get_visible()` returns and those the user holds `VIEW` on, on the dataset or its project. Every dataset for a user `view_dataset` reaches portal-wide |
+| `published()` | The datasets whose `published` flag is set |
+| `with_related()` | The datasets with project and credits loaded |
+| `with_contributors()` | The datasets with their credits loaded, which is lighter than `with_related()` |
+| `with_list_data()` | The datasets with what a card draws loaded, and `sample_count` and `measurement_count` annotated |
+| `with_metadata()` | The datasets with descriptions, dates, identifiers, credits and keywords loaded |
+| `with_level(user, level)` | The datasets the user holds at least `level` on, on the dataset or its project |
+| `accessible_to(user, level)` | The datasets the user may act on at `level`, and every dataset for a user a portal-wide right reaches |
 
-The two level methods are described in [Contribution levels and record access](contribution-levels-and-record-access.md).
+The last two are {py:class}`~fairdm.core.managers.RecordLevelMixin`'s, and [Contribution levels and record access](contribution-levels-and-record-access.md) explains them.
 
-## Descriptions, dates and identifiers
+```pycon
+>>> from fairdm.core.dataset.models import Dataset
+>>> Dataset.all_objects.visible_to(None).count()
+1
+```
 
-A dataset carries typed rows. A row model exists for each kind, such as `DatasetDescription` and `DatasetDate`. Every row model links back to its record by `related` and is reached from the record by `descriptions`, `dates` or `identifiers`.
+## Rows a dataset carries
 
-| Rows | `type` is drawn from | `value` | Rules |
+Each kind of row has a model with a `related` foreign key to the dataset and a `type` that holds a concept address from the dataset's collection of the vocabulary. A dataset reaches them as `descriptions`, `dates` and `identifiers`, and each pair of `related` and `type` is unique.
+
+| Model | Related name | `value` | Rule |
 |---|---|---|---|
-| Descriptions | The description types | Text of at most 20,000 characters. | One row of each type for each record. |
-| Dates | The date types | A partial date: a year, a year and month, or a full date. See [Model fields](../../portal-developers/reference/model-fields.md). | One row of each type for each record. The end may not be before the start. |
-| Identifiers | The identifier types | Text of at most 255 characters. | One row of each type for each record. The value is unique across every kind of record. |
+| {py:class}`~fairdm.core.dataset.models.DatasetDescription` | `descriptions` | Text, at most 20,000 characters | `clean()` refuses a second row of a type |
+| {py:class}`~fairdm.core.dataset.models.DatasetDate` | `dates` | A partial date | The `collection-end` date may not precede `collection-start` |
+| {py:class}`~fairdm.core.dataset.models.DatasetIdentifier` | `identifiers` | Text, at most 255 characters | The value is unique across every kind of record |
 
-`type` is a `ConceptField` limited to the record's collection of the vocabulary, and holds the concept's address: the vocabulary's address, a slash and the identifier listed below. The start and end types are `collection-start` and `collection-end`. The rule lives in `AbstractDate`, which reads the two types from `START_TYPE` and `END_TYPE` and the wording of the error from `END_BEFORE_START_MESSAGE`. A date model sets those three attributes to opt in. The end is compared with the start at the coarser of their two precisions.
+| Rows | Types, in the order the collection lists them |
+|---|---|
+| Descriptions | `abstract`, `methods`, `series-information`, `technical-info`, `other` |
+| Dates | `available`, `collection-start`, `collection-end`, `submitted`, `published`, `withdrawn` |
+| Identifiers | `doi` |
+| Contributor roles | `creator`, `contact-person`, `data-collector`, `data-curator`, `data-manager`, `editor`, `producer`, `related-person`, `researcher`, `project-leader`, `project-manager`, `project-member`, `supervisor`, `work-package-leader`, `rights-holder`, `other` |
 
-The types a dataset accepts, by identifier, in the order its collection lists them:
+`get_type_concepts()` on a row model returns the concepts its collection offers.
 
-| Descriptions | Dates | Identifiers |
-|---|---|---|
-| `abstract`, `methods`, `series-information`, `technical-info`, `other` | `available`, `collection-start`, `collection-end`, `submitted`, `published`, `withdrawn` | `doi` |
+## DatasetLiteratureRelation
 
-The roles a person or organization can hold on a dataset come from the contributor roles vocabulary, by identifier: `creator`, `contact-person`, `data-collector`, `data-curator`, `data-manager`, `editor`, `producer`, `related-person`, `researcher`, `project-leader`, `project-manager`, `project-member`, `supervisor`, `work-package-leader`, `rights-holder` and `other`.
+{py:class}`~fairdm.core.dataset.models.DatasetLiteratureRelation` links a dataset to a literature item with a DataCite relation type.
 
-The vocabularies' addresses are constants in `fairdm.core.vocabularies`, and `get_type_concepts()` on a row model returns the concepts its collection offers. See [Controlled vocabularies](../../about/standards.md).
+| Field | Type | What it does | Accepts |
+|---|---|---|---|
+| `dataset` | `ForeignKey` to `Dataset`, related name `literature_relations` | The dataset | A dataset |
+| `literature_item` | `ForeignKey` to `literature.Item`, related name `dataset_relations` | The literature item | A literature item |
+| `relationship_type` | `CharField`, 50 characters | How the dataset relates to the item | One of the 34 values of `DATACITE_RELATIONSHIP_TYPES`, such as `IsCitedBy`, `Cites` or `IsDocumentedBy` |
+
+The three fields together are unique, and `relationship_type` is indexed. `DATACITE_RELATIONSHIP_TYPES` is a list of `(value, label)` pairs in `fairdm.core.dataset.models`, taken from DataCite Metadata Schema 4.4.
+
+```pycon
+>>> from fairdm.core.dataset.models import DatasetLiteratureRelation
+>>> relation = DatasetLiteratureRelation(
+...     dataset=dataset, literature_item=item, relationship_type="IsDocumentedBy"
+... )
+>>> relation.get_relationship_type_display()
+'Is Documented By'
+```
 
 ## Permissions
 
-A dataset declares the permissions `add_contributor`, `modify_contributor`, `modify_metadata`, `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings` beside Django's four. Who holds them on a record is decided by the level a person has on it, as described in [Record access](../../users/explanation/record-access.md).
-
-Datasets are ordered by `-modified` and indexed on `modified`.
+A dataset declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings`, beside Django's four. [Permissions](../guides/permissions.md) teaches how a level decides who holds them.
