@@ -327,13 +327,9 @@ def test_part_four_names_the_group_the_template_gives_the_portals_own_app():
 
 
 def test_part_one_quotes_the_site_name_a_generated_portal_shows():
-    environment = (REPO_ROOT / "fairdm" / "conf" / "environment.py").read_text(
-        encoding="utf-8"
-    )
-    compose = (REPO_ROOT / "template" / "compose.yaml").read_text(encoding="utf-8")
+    env = (REPO_ROOT / "template" / ".env.jinja").read_text(encoding="utf-8")
     page = (TUTORIAL / "1-create-your-portal.md").read_text(encoding="utf-8")
 
-    # The development stack sets no site name, so the portal shows FairDM's own default.
-    assert 'DJANGO_SITE_NAME=(str, "FairDM Demo")' in environment
-    assert "DJANGO_SITE_NAME" not in compose
-    assert "**Welcome to FairDM Demo**" in page
+    # The local env file names the portal with the name Copier asked for, "Sediment Cores".
+    assert "DJANGO_SITE_NAME={{ portal_name }}" in env.splitlines()
+    assert "**Welcome to Sediment Cores**" in page
