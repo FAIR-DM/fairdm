@@ -17,14 +17,11 @@ FairDM has a [single and a multiple field](../reference/record-fields.md) for ea
 
 The field finds the person through the form's `request` attribute, as FairDM's own record forms have one, so `BorrowForm` takes the request and keeps it. A view builds the form inside the request, and the cleaned values are records:
 
-```python
-from loans.forms import BorrowForm
-
-form = BorrowForm(request.POST, request=request)
-if form.is_valid():
-    loan = form.save(commit=False)
-    loan.borrower = request.user
-    loan.save()
+```{literalinclude} ../example/loans/borrowing.py
+:language: python
+:caption: loans/borrowing.py
+:start-at: def borrow
+:end-before: def projects_of
 ```
 
 `form.cleaned_data["dataset"]` is a `Dataset` and the loan's `sample` is the chosen sample. A form built outside any request, in a script or a test, accepts what is in the field's `queryset` and nothing by default.
@@ -45,10 +42,10 @@ Each scope has an address of its own, so a request can't ask for more than its a
 
 A page that lists one person's records gives its field that person as `owner`, which can't be given with a `scope`. It offers their private records to them and public records to everyone else. Create the field when the page is built, because the person belongs to the page:
 
-```python
-from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
-
-projects = ProjectMultipleChoiceField(owner=person)
+```{literalinclude} ../example/loans/borrowing.py
+:language: python
+:caption: loans/borrowing.py
+:start-at: def projects_of
 ```
 
 ## What a field accepts
@@ -104,14 +101,9 @@ Build the filter set with the request, as FairDM's list views do, or the field h
 
 A portal filters its project list by the keywords of the vocabularies it chooses, one filter for each. The setting `FAIRDM_PROJECT` lists the address of each vocabulary, here the sediment texture vocabulary of the example portal:
 
-```python
-import fairdm
-
-fairdm.setup()
-
-FAIRDM_PROJECT = {
-    "keywords": ["https://vocab.example.org/sediment-texture"],
-}
+```{literalinclude} ../example/cores/project_settings.py
+:language: python
+:caption: cores/project_settings.py
 ```
 
 The filter panel of the project list then shows a filter named `keywords_sediment-texture`, which is `keywords_` and the last part of the address, labelled with the vocabulary's own name, **Sediment texture**. It lists only the concepts that at least one project carries. Choosing two keywords in one filter keeps the projects that carry both, so each further keyword narrows the list. FairDM sets `"keywords"` to an empty list, and the list then has a single `keywords` filter over every vocabulary. The vocabulary must already be loaded, as the [fields guide](../../portal-developers/guides/fields.md#loading-the-vocabulary) shows.
