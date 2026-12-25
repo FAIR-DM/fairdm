@@ -1,251 +1,182 @@
 # Location
 
-A sample and a measurement can say where they are, and an organization can say where it is based.
+A record holds its own place as a value, not as a row of a model of its own. Reach for this page to find the fields that hold a place, the queryset methods that search by place, the form input and the columns a place takes in a file.
 
-## Model fields
-
-A `Sample` and a `Measurement` carry three fields of their own. An `Organization` carries `location` only. A `Person` carries none.
-
-| Field | Type | Default | What it holds | What it accepts |
-|---|---|---|---|---|
-| `location` | `PointField`, SRID 4326 | `None` | A point in WGS 84, longitude first | A GEOS `Point`, or nothing |
-| `location_elevation` | `FloatField` | `None` | Metres above mean sea level | Any number, negative below sea level. Needs a `location`. |
-| `location_uncertainty` | `FloatField` | `None` | Metres from the point within which the true place lies | Zero or more. Needs a `location`. |
-
-All three are optional. The database refuses an elevation or an uncertainty on a record that has no point, and it refuses a negative uncertainty. The point is stored as it was given, without rounding. Pages show it to five decimal places, about one metre.
-
-`Organization` also has the properties `lat` and `lon`, which are `None` when it has no point.
+A sample and a measurement carry `location`, `location_elevation` and `location_uncertainty`, an organization carries `location` alone and a person carries none. [Locations](../guides/locations.md) teaches how to place a record and find it again, and [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md) records why the place is a value and [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) why a measurement borrows its sample's. `fairdm.contrib.location` has no model, and holds only the migrations of the shared `Point` model that the fields replaced.
 
 ```python
 from django.contrib.gis.geos import Point
+from sediments.models import SedimentSample
 
-sample = CoreSample.objects.create(
-    name="Core 14, 3512 m",
+core = SedimentSample.objects.create(
+    name="Core 14",
+    core_number="C-14",
     dataset=dataset,
     location=Point(8.4115, 49.0094, srid=4326),
-    location_elevation=112,
-    location_uncertainty=5,
+    location_elevation=112.5,
+    location_uncertainty=25,
 )
-sample.location.y  # latitude, 49.0094
-sample.location.x  # longitude, 8.4115
 ```
 
-## Location input
+## Fields
 
-All three names are in `fairdm.utils.location.forms`.
-
-### `Location`
-
-A named tuple that a `LocationField` cleans to.
-
-| Attribute | Type | Default | What it holds |
-|---|---|---|---|
-| `point` | `Point` | — | The point, in SRID 4326 |
-| `elevation` | `float` or `None` | `None` | Metres above mean sea level |
-| `uncertainty` | `float` or `None` | `None` | Metres, zero or more |
-
-### `LocationField(full=True, **kwargs)`
-
-A `MultiValueField` that reads a latitude and a longitude and, with `full=True`, an elevation and an uncertainty.
-
-| Argument | Type | Default | What it does | What it accepts |
+| Field | Type | Default | What it holds | Accepts |
 |---|---|---|---|---|
-| `full` | `bool` | `True` | Chooses whether the elevation and uncertainty are asked for. | `False` asks for a latitude and a longitude only, as an organization's point does. |
-| `**kwargs` | | `required=False` | Passed to `MultiValueField`. | |
+| `location` | `PointField`, SRID 4326 | `None` | A point in WGS 84, longitude first | A GEOS `Point`, or nothing |
+| `location_elevation` | `FloatField` | `None` | Metres above mean sea level, negative below it | Any number. Needs a `location` |
+| `location_uncertainty` | `FloatField` | `None` | Metres from the point within which the true place lies | Zero or more. Needs a `location` |
 
-The field cleans to `None` when every input is empty, and otherwise to a `Location`. The inputs, in order, are latitude, longitude, elevation and uncertainty, submitted as `<name>_0` to `<name>_3`.
+A {py:class}`~fairdm.core.sample.models.Sample` and a {py:class}`~fairdm.core.measurement.models.Measurement` declare all three, so every type registered from either inherits them. A portal's own type may not declare a field with one of these names. {py:class}`~fairdm.contrib.contributors.models.Organization` declares `location`, and has the properties `lat` and `lon`, which are `None` while it has no point.
 
-```python
-from fairdm.utils.location.forms import LocationField
-
-location = LocationField().clean(["49.0094", "8.4115", "112", "5"])
-location.point.srid  # 4326
-location.elevation  # 112.0
-location.uncertainty  # 5.0
-```
-
-The input reads every coordinate as a signed decimal number of degrees in WGS 84, the system a GPS receiver records. South and west are negative, such as `49.0094` and `-8.4115`. It has no reference-system input and does not read degrees, minutes and seconds or hemisphere letters. It refuses a value, and saves nothing, when:
-
-- a coordinate is not a number, or lies outside its range: latitude beyond 90, longitude beyond 180,
-- one coordinate is given without the other (code `incomplete`),
-- an elevation or an uncertainty is given with no coordinates (code `no_point`),
-- the uncertainty is negative.
-
-### `LocationWidget(full=True, attrs=None)`
-
-The input a `LocationField` draws, built from number inputs. Its template is `location/widgets/location.html`. With `full=False` it draws the point-only variant.
-
-### `LocationFormMixin`
-
-A mixin for a `ModelForm` of a model that has the three fields.
-
-| Provides | When |
-|---|---|
-| Replaces `location` with a full `LocationField` that starts from the instance's point, elevation and uncertainty | `location` is among the form's fields |
-| Removes `location_elevation` and `location_uncertainty` from the form, because the input holds them | `location` is among the form's fields |
-| On clean, puts the point on `location` and the elevation and uncertainty on the instance | `location` is among the form's fields |
-| Clears all three when the coordinates are cleared | The coordinates are submitted empty |
-
-`SampleFormMixin` and `MeasurementFormMixin` include it. See [Form and filter mixins](../../portal-developers/reference/form-and-filter-mixins.md).
-
-## Queryset lookups
-
-`Sample.objects` and `Organization.objects` carry `inside()`, `within_distance()` and `nearest()` from `LocatedQuerySet`, in `fairdm.utils.location.managers`. Each returns a queryset, so it combines with any other filter, `visible_to()` included, in either order. A person has no location, so no lookup applies to people.
-
-| Method | Arguments | Returns |
-|---|---|---|
-| `inside(area)` | `area`: a GEOS polygon, or a `(west, south, east, north)` tuple in degrees | The records whose location lies in the area. A point on the edge counts. A record with no location is never inside. |
-| `within_distance(point, distance)` | `point`: a GEOS point. `distance`: a `D` measure, or a number of metres. | The records within the distance, measured on the ground |
-| `nearest(point)` | `point`: a GEOS point | The records ordered by distance, nearest first, each with a `distance` attribute that is a `D`. Records with no location come last with `None`. |
-
-A tuple whose west is greater than its east is a box across the 180th meridian, the shape `spatial_coverage` returns. A point given without a reference system is taken to be in WGS 84.
-
-`inside` and `within_distance` read a spatial index. The distance lookups cast the point to a geography, and the index they use is built on the same cast.
-
-### Measurements
-
-A measurement is found by its effective location, so its lookups take the viewer as well.
-
-| Method | Arguments | Returns |
-|---|---|---|
-| `inside(area, user=None)` | As above, and the viewer | The measurements whose effective location lies in the area |
-| `within_distance(point, distance, user=None)` | As above, and the viewer | The measurements within the distance |
-| `nearest(point, user=None)` | As above, and the viewer | The measurements nearest first, with `distance` |
-
-`user=None` is a visitor who is not signed in. `visible_to()` does not tell a lookup who is asking, so pass the viewer to both.
-
-`inside` and `within_distance` are the union of two subqueries, one on the measurement table and one on the sample table, each using its own index.
-
-## A measurement's effective location
-
-A measurement's effective location is its own where it has one, and its sample's otherwise. The sample's counts only for a viewer who may open the sample. For anyone else a measurement with no location of its own has none.
-
-### `Measurement.effective_location_for(user=None)`
-
-Returns an `EffectiveLocation`, or `None` when the viewer has no location to be shown. `EffectiveLocation` is a named tuple in `fairdm.core.measurement.models`.
-
-| Attribute | Type | What it holds |
-|---|---|---|
-| `point` | `Point` | The point, in SRID 4326 |
-| `elevation` | `float` or `None` | Metres above mean sea level |
-| `uncertainty` | `float` or `None` | Metres |
-| `source` | `str` | `"own"` for the measurement's own location, `"sample"` for its sample's |
-
-```python
-found = measurement.effective_location_for(request.user)
-if found is not None:
-    found.point.y  # latitude
-    found.source  # "own" or "sample"
-```
-
-### `MeasurementQuerySet.with_effective_location(user=None)`
-
-Annotates each measurement with `effective_location`, a WGS 84 point or `None`, by the same rule and in the same query.
-
-```python
-for measurement in Measurement.objects.with_effective_location(request.user):
-    measurement.effective_location
-```
-
-## Spatial coverage
-
-A spatial coverage is the smallest box that holds a set of locations. The box is a `Coverage` named tuple in `fairdm.utils.location.coverage`.
-
-| Attribute | Type | What it holds |
-|---|---|---|
-| `west` | `float` | The western bound, a longitude |
-| `south` | `float` | The southern bound, a latitude |
-| `east` | `float` | The eastern bound, a longitude |
-| `north` | `float` | The northern bound, a latitude |
-
-A box across the 180th meridian has `west` greater than `east`. Locations at 176 and -176 degrees give a narrow box with `west` 176 and `east` -176, not one that spans the globe.
-
-| Call | Returns |
-|---|---|
-| `dataset.spatial_coverage(user=None)` | The box that holds the locations of the dataset's samples and measurements the viewer may see, or `None` |
-| `project.spatial_coverage(user=None)` | The same over the datasets of the project the viewer may open |
-| `spatial_coverage(*pairs)` | The box that holds every location in the `(queryset, field)` pairs, or `None`. `field` names a point column or a point annotation. |
-
-A measurement counts by its effective location for the viewer, so a measurement placed only by a sample the viewer may not open adds nothing.
-
-```python
-from fairdm.utils.location.coverage import spatial_coverage
-
-spatial_coverage(
-    (CoreSample.objects.filter(dataset=dataset), "location"),
-    (Organization.objects.all(), "location"),
-)
-```
-
-A dataset's DataCite metadata carries its coverage for a visitor as one `geoLocationBox`, and none when nothing a visitor may see is located. A sample's or a measurement's own location is one `geoLocationPoint`, and a measurement with no location of its own gives none rather than its sample's. See [Publication and DOIs](../../users/explanation/publication-and-dois.md).
-
-## Model helpers
-
-Both are in `fairdm.utils.location.db`. A concrete model that holds a `location` lists them in its own `Meta`, as `Sample` and `Measurement` do.
+The database holds the rules. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. Each model lists the two constraints and an index in its own `Meta`, with the helpers below, from `fairdm.utils.location.db`.
 
 | Function | Returns |
 |---|---|
-| `location_constraints()` | Two check constraints: an uncertainty is empty or zero or more, and an elevation or an uncertainty needs a point |
-| `geography_index(name)` | A GiST index on the location as a geography, which the distance lookups read. `name` is 30 characters or fewer. |
+| {py:func}`~fairdm.utils.location.db.location_constraints` | Two check constraints named `<app_label>_<class>_uncertainty_not_negative` and `<app_label>_<class>_extras_need_location` |
+| {py:func}`~fairdm.utils.location.db.geography_index` `(name)` | A GiST index on the location cast to a geography, which the distance lookups read. `name` has 30 characters or fewer |
 
-## In import and export
+```python
+from django.contrib.gis.db.models import PointField
+from fairdm.db import models
+from fairdm.utils.location.db import geography_index, location_constraints
 
-A type whose `fields`, or whose `resource_fields`, list `location` gets four columns in its import and export file, in place of one.
 
-| Column | Holds | Accepts |
-|---|---|---|
-| `latitude` | Degrees north, or south when negative | A signed decimal number from -90 to 90 |
-| `longitude` | Degrees east, or west when negative | A signed decimal number from -180 to 180 |
-| `location_elevation` | Metres above mean sea level | A plain number |
-| `location_uncertainty` | Metres | A plain number, zero or more |
+class Station(models.Model):
+    location = PointField(srid=4326, null=True, blank=True)
+    location_elevation = models.FloatField(null=True, blank=True)
+    location_uncertainty = models.FloatField(null=True, blank=True)
 
-An export writes each record's own values as WGS 84 decimal degrees and leaves the four cells empty for a record that has none. A measurement never writes its sample's location.
-
-```text
-id,name,latitude,longitude,location_elevation,location_uncertainty
-31,RS-14,49.0094,8.4115,112.5,25.0
-32,RS-15,,,,
+    class Meta:
+        indexes = [geography_index("station_location_geog_idx")]
+        constraints = location_constraints()
 ```
 
-An import reads the cells with the same rules as the location input and reports a row it refuses with the input's own message. The refused row is not saved and the rest of the file is read as usual.
+## Queryset methods
 
-- A file that has none of the four columns leaves every record's location as it was.
-- A file with only some of the columns changes only those.
-- An empty cell clears the value.
-- Clearing a point also clears the elevation and uncertainty, so a file that empties `latitude` and `longitude` for a record that holds either must carry those two columns too, with empty cells.
-- A file with only the two coordinate columns is refused for a row whose record holds an elevation or an uncertainty and would be left without a point.
-- The cells are always WGS 84. The file has no reference-system column.
+{py:class}`~fairdm.utils.location.managers.LocatedQuerySet` gives the lookups to the querysets of `Sample` and `Organization`. Each returns a queryset that combines with any other filter, and none hides a private record, so `visible_to(user)` goes on before a result is shown.
 
-The pieces are in `fairdm.utils.location.resources`.
+| Method | Takes | Returns |
+|---|---|---|
+| `inside(area)` | A GEOS polygon, or `(west, south, east, north)` in degrees. `west` greater than `east` is a box across the 180th meridian | The records whose location lies in the area, the edge included. A record with no place is never inside |
+| `within_distance(point, distance)` | A GEOS point and a `D` measure or a number of metres | The records within the distance, measured on the ground |
+| `nearest(point)` | A GEOS point | The records nearest first, each with `distance` as a `D`, or `None` and last for a record with no place |
+
+A point given without a reference system is read as WGS 84.
+
+```pycon
+>>> from django.contrib.gis.geos import Point
+>>> from django.contrib.gis.measure import D
+>>> from sediments.models import SedimentSample
+>>> karlsruhe = Point(8.4037, 49.0069, srid=4326)
+>>> [core.core_number for core in SedimentSample.objects.within_distance(karlsruhe, D(km=5))]
+['C-14']
+>>> round(SedimentSample.objects.nearest(karlsruhe).first().distance.m)
+635
+```
+
+### Measurements
+
+{py:class}`~fairdm.core.measurement.managers.MeasurementQuerySet` has the same three methods and one more, and each takes a `user` after its other arguments. A measurement is found by its effective location: its own place, else its sample's place where the viewer may open the sample. `user=None` is a visitor.
+
+| Method | Returns |
+|---|---|
+| `with_effective_location(user=None)` | The measurements with `effective_location` annotated, a WGS 84 point or `None` |
+| `inside(area, user=None)` | The measurements whose effective location is in the area |
+| `within_distance(point, distance, user=None)` | The measurements whose effective location is within the distance |
+| `nearest(point, user=None)` | The measurements nearest their effective location first, each with `distance` |
+
+{py:meth}`~fairdm.core.measurement.models.Measurement.effective_location_for` `(user=None)` answers the same for one measurement, with an {py:class}`~fairdm.core.measurement.models.EffectiveLocation` of `point`, `elevation`, `uncertainty` and `source`, which is `"own"` or `"sample"`. It is `None` when the viewer has nothing to see.
+
+```pycon
+>>> found = measurement.effective_location_for(None)
+>>> found.source, found.point.y
+('sample', 49.0094)
+```
+
+### Expressions
+
+{py:class}`~fairdm.utils.location.managers.Spatial` groups the static methods the lookups share, and `WGS84` is `4326`.
+
+| Method | Reads | Returns |
+|---|---|---|
+| `Spatial.polygon(area)` | A GEOS polygon, or a four-number tuple | The polygon, which takes SRID 4326 when a GEOS polygon has none. A tuple gives a box polygon, and a multipolygon for a box across the 180th meridian |
+| `Spatial.point(point)` | A GEOS point | The point, in SRID 4326 |
+| `Spatial.distance(distance)` | A `D` or a number of metres | A `D` |
+| `Spatial.geography(field="location")` | A point column or annotation | The cast the geography indexes are built on |
+
+## Spatial coverage
+
+{py:func}`~fairdm.utils.location.coverage.spatial_coverage` `(*querysets_and_fields)` takes `(queryset, field)` pairs and returns the smallest box that holds every point, or `None` when none is located. It keeps the narrower of the box read as longitudes in -180 to 180 and as longitudes in 0 to 360, so places at 176 and -176 degrees give `west` greater than `east`. `Dataset.spatial_coverage(user)` and `Project.spatial_coverage(user)` call it for the records the viewer may see.
+
+{py:class}`~fairdm.utils.location.coverage.Coverage` is a named tuple of `west`, `south`, `east` and `north`, in WGS 84 degrees.
+
+```pycon
+>>> box = dataset.spatial_coverage(None)
+>>> box.west, box.south, box.east, box.north
+(8.4115, 47.3769, 8.5417, 49.0094)
+```
+
+## The input
+
+All the names below are in `fairdm.utils.location.forms`.
 
 | Name | Is |
 |---|---|
-| `LocatedResourceMixin` | A mixin that replaces `location` in a resource's fields with the four columns, and sets the point on import |
-| `location_fields()` | The four import-export fields, keyed by column name, in column order |
-| `CoordinateField(axis)` | The `latitude` or `longitude` field, for `axis` `"lat"` or `"lon"` |
-| `MeasureWidget` | Reads a number cell, writes the number itself or an empty cell for none, and refuses `nan` and infinite values |
+| {py:class}`~fairdm.utils.location.forms.Location` | A named tuple of `point`, `elevation` (default `None`) and `uncertainty` (default `None`), which the input cleans to |
+| {py:class}`~fairdm.utils.location.forms.LocationField` `(full=True, **kwargs)` | A field of a latitude and a longitude, and an elevation and an uncertainty unless `full=False`. Not required unless told |
+| {py:class}`~fairdm.utils.location.forms.LocationWidget` `(full=True, attrs=None)` | The inputs, drawn by `location/widgets/location.html` with `full` and `parts` in the context |
+| {py:class}`~fairdm.utils.location.forms.LocationFormMixin` | Puts a full `LocationField` in place of `location` on a `ModelForm`, and drops `location_elevation` and `location_uncertainty` from its fields |
 
-A type whose fields list `location` has the four columns in its import and export file.
+`LocationField` accepts a latitude from -90 to 90, a longitude from -180 to 180, any number for an elevation and zero or more for an uncertainty. It cleans to `None` when every input is empty. `SampleFormMixin` and `MeasurementFormMixin` include `LocationFormMixin`.
+
+| Error code | Raised when |
+|---|---|
+| `incomplete` | One coordinate is given without the other. The message is "Enter both coordinates, or neither." |
+| `no_point` | An elevation or an uncertainty is given without coordinates. The message is "Enter the coordinates the elevation and uncertainty belong to." |
+
+```pycon
+>>> from fairdm.utils.location.forms import LocationField
+>>> location = LocationField().clean(["49.0094", "8.4115", "112", "5"])
+>>> location.point.srid, location.elevation, location.uncertainty
+(4326, 112.0, 5.0)
+```
+
+## Columns in a file
+
+A type whose `fields`, or `resource_fields`, list `location` has four columns in its import and export file in place of one, written where `location` stood in the order.
+
+| Column | Holds | Accepts |
+|---|---|---|
+| `latitude` | Degrees north, or south when negative | A number from -90 to 90 |
+| `longitude` | Degrees east, or west when negative | A number from -180 to 180 |
+| `location_elevation` | Metres above mean sea level | A number |
+| `location_uncertainty` | Metres | A number, zero or more |
+
+An export writes the record's own values and four empty cells for a record with none, and a measurement never writes its sample's place. An import reads the cells by the input's rules and reports a row it refuses with the input's own message, and the row is not saved. A file without the four columns leaves every place as it was, a file with some changes only those, and an empty cell clears the value. Clearing a point clears the elevation and uncertainty with it, so a file that empties both coordinates of a record that holds either must carry those two columns too. The cells are always WGS 84.
+
+```text
+name,core_number,latitude,longitude,location_elevation,location_uncertainty
+Core 14,C-14,49.0094,8.4115,112.5,25
+Core 15,C-15,,,,
+```
+
+| Name | Is |
+|---|---|
+| {py:data}`~fairdm.utils.location.resources.LOCATION_COLUMNS` | The four column names, in order |
+| {py:func}`~fairdm.utils.location.resources.location_fields` | The four fields, keyed by column name |
+| {py:class}`~fairdm.utils.location.resources.LocatedResourceMixin` | Replaces `location` among a resource's fields with the four columns, and has `expand_order(order)`, `set_location(instance, row)` and the import and export orders. `RecordResource` includes it |
+| {py:class}`~fairdm.utils.location.resources.CoordinateField` `(axis)` | The `latitude` or `longitude` column, for `axis` `"lat"` or `"lon"`. Reads `None` for a record with no point |
+| {py:class}`~fairdm.utils.location.resources.MeasureWidget` | Reads a number cell, writes the number or an empty cell, and refuses `nan` and infinite values |
+
+[Import and export](../guides/import-and-export.md) teaches how a file reaches a record, and [Records import](records-import.md) is its reference.
 
 ## In the API
 
-A sample and a measurement return `location` and `location_uncertainty`. An organization returns `location`. A person returns neither.
+A sample and a measurement return `location` and `location_uncertainty`, and an organization returns `location`. `location` is a GeoJSON `Point` in WGS 84 with the longitude first and the elevation as a third coordinate where the record holds one, and `null` for a record with no point. `location_uncertainty` is in metres, beside it. All three fields are read-only, and a request that sends one leaves the record as it was. A measurement returns its own place only. [REST API](rest-api.md) has the serializers.
 
 ```json
 {
-  "name": "RS-14",
   "location": {"type": "Point", "coordinates": [8.4115, 49.0094, 112.5]},
   "location_uncertainty": 25.0
 }
 ```
-
-- `location` is a GeoJSON `Point` in WGS 84 with longitude first, and the record's elevation as the third coordinate when it holds one. It is `null` for a record with no location.
-- `location_uncertainty` is in metres and sits beside the geometry, because GeoJSON has no place for it.
-- A measurement returns only its own location. The sample's place is read from the sample.
-- All three fields are read-only. A request that sends one leaves the record's location as it was.
-
-See [REST API](rest-api.md).
-
-## In the collection tables
-
-The listing of a sample or measurement type has a Latitude and a Longitude column and no location column. A sample's columns read its own point. A measurement's read its effective location for the viewer. Neither column sorts, because a point has no order. The table the registry generates leaves any geometry field out of the columns it builds from a type's `table_fields`, since the two columns are always there.

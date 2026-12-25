@@ -1,31 +1,79 @@
 # Records export
 
-Every table that lists the samples or measurements of one registered type has an Export menu in its title row. This page describes what the menu offers, what a file holds, who sees what, and how a portal's own table gets the menu. The columns of a file come from the type's [table schema](table-schema.md), and the generated API reference describes every class and argument in [`exports`](api/fairdm/fairdm.contrib.import_export.exports.md) and [`mixins`](api/fairdm/fairdm.contrib.import_export.mixins.md).
+Every table that lists the samples or measurements of one registered type answers `?export=<format>` with its rows as a file, and draws an Export menu that links to it. Reach for this page to find the formats, what a file holds, which rows it carries and how a table of your own gets the menu.
+
+The columns of a file come from the type's [table schema](table-schema.md). [Import and export](../guides/import-and-export.md) teaches how an exported file imports back into the same records.
+
+```python
+from fairdm.contrib.import_export.exports import TableExport, format_for
+
+format_for("csv").extension  # "csv"
+TableExport(schema).response(queryset, "csv", "Core 14 samples")
+```
 
 ## Formats
 
-`EXPORT_FORMATS`, in `fairdm.contrib.import_export.exports`, lists the five formats in the order the menu shows them: CSV, Excel, OpenDocument, TSV and JSON. Each is an `ExportFormat` with its key, label, hint, content type and extension. `format_for(key)` returns the format with a key, or `None`.
+`EXPORT_FORMATS` in `fairdm.contrib.import_export.exports` lists the formats in the order the menu shows them, each an {py:class}`~fairdm.contrib.import_export.exports.ExportFormat` of `key`, `label`, `hint`, `content_type` and `extension`. {py:func}`~fairdm.contrib.import_export.exports.format_for` `(key)` returns the format with a key, or `None`.
 
-- CSV and TSV are UTF-8. CSV starts with a byte order mark so Excel reads text in any script, and an import must read a file with one.
-- JSON is a list with one object per row, keyed by the column headings.
-- Excel holds the rows on its first sheet, the guide to the columns on its second and the allowed values of each column that has a fixed list on its third. The cells of those columns offer the values, and each heading carries a note with the column's label, type, unit, how to write it and whether a new record needs it. Every string is stored as text, so a name that starts with `=` is never run as a formula. Control characters that a spreadsheet cannot hold are left out of Excel files.
+| Key | Label | Content type | What a file is |
+|---|---|---|---|
+| `csv` | CSV | `text/csv; charset=utf-8` | UTF-8, starting with a byte order mark so Excel reads text in any script. An import reads a file with one |
+| `xlsx` | Excel | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | A workbook of three sheets, below |
+| `ods` | OpenDocument | `application/vnd.oasis.opendocument.spreadsheet` | A spreadsheet of the rows |
+| `tsv` | TSV | `text/tab-separated-values; charset=utf-8` | UTF-8, tab-separated |
+| `json` | JSON | `application/json` | A list with one object per row, keyed by the column headings |
 
-`TableExport(schema)` writes a file. `TableExport(schema).workbook()` with no rows writes the same workbook with no data, which the import's template download uses.
+An Excel file holds the rows on its first sheet, the column guide on its second and the allowed values of each column that has a fixed list on its third. Each sheet is named by `sheet_title`: the type's plural name, then `Column guide` and `Allowed values`, in the active language. A name loses `[ ] : * ? / \`, is cut to `SHEET_NAME_LIMIT` (31) characters, and gets ` (2)` and so on when another sheet has it. Every heading carries a note of the column's label, kind and unit, how to write it, whether a new record needs it and whether an import ignores it. A required heading is shaded one colour, an export-only heading another. Every string is stored as text, so a name that starts with `=` is never run as a formula, and control characters a spreadsheet cannot hold are left out.
+
+## TableExport
+
+{py:class}`~fairdm.contrib.import_export.exports.TableExport` `(schema)` writes the rows of one type in any format. It keeps the `schema` that decides the columns.
+
+| Method | Returns |
+|---|---|
+| `rows(queryset)` | Yields a list of cells for each record, one per column, read in chunks of 500. A measurement's `sample` and `sample_name` cells are empty unless its `sample_open` annotation is true |
+| `response(queryset, key, filename_stem)` | An `HttpResponse` of the rows in the format with `key`, in primary-key order, as an attachment named from the slugified stem and the format's extension. Raises `ValueError` for an unknown key |
+| `workbook(rows=())` | The bytes of an Excel workbook. With no rows it is the same workbook with no data, which the import's template download uses |
+| `sheet_title(name, taken)` | A sheet name Excel accepts that no sheet in `taken` has |
+| `write_text`, `write_data`, `note_for`, `write_allowed`, `write_guide` | Write one part of the workbook |
+
+| Constant | Value |
+|---|---|
+| `SHEET_NAME_LIMIT` | 31 |
+| `FORBIDDEN_IN_SHEET_NAME` | The pattern of characters Excel does not allow in a sheet name |
+| `SAMPLE_COLUMNS` | `("sample_name", "sample")` |
+| `BYTE_ORDER_MARK` | U+FEFF, which starts a CSV file |
+| `MIN_VALIDATED_ROWS` | 5,000, the fewest rows a list validation covers |
+| `SPARE_VALIDATED_ROWS` | 1,000, the rows it covers past the data |
 
 ## What a file holds
 
-The headings are the type's file columns in their order, with the portal ID first. A cell is written by the widget an import reads the column with. Rows are in primary-key order whatever order the table is sorted in, so two downloads of the same data compare line by line.
+The headings are the type's file columns in their order, with the portal ID first. A cell is written by the widget an import reads the column with. Rows are in primary-key order whatever order the table is sorted in, so two downloads of the same data compare line by line. A measurement file has a `sample` and a `sample_name` column, both empty for a measurement whose sample the viewer may not open.
 
-A measurement file has a `sample` and a `sample_name` column. Both are empty for a measurement whose sample the viewer may not open, because the table draws neither.
+## RecordExportMixin
 
-## Which rows
+{py:class}`~fairdm.contrib.import_export.mixins.RecordExportMixin` is the first base of `DataTableView`, so a records table built on it needs no configuration. A request without `export` is left to the view.
 
-Without a search or filter the menu offers every row the table lists for the viewer. With one it offers the matching rows from every page and every row. The address is `?export=<format>`, with `&scope=all` for every row. The page number is ignored. The search and filters are read as the table reads them, so the file and the table cannot disagree.
+| Method | Returns |
+|---|---|
+| `get(request, *args, **kwargs)` | The file when the request has `export`, else the page. Raises `Http404` when the table lists no type or the format is not in `EXPORT_FORMATS`, and sends no file |
+| `export_definition()` | The import definition of the listed type, or `None` when the view lists no type or the type has no definition of its own |
+| `export_queryset(definition=None)` | The records of the file, in primary-key order. A measurement is annotated with `sample_open`, whether its sample is open to the viewer, and the cells' relations load with the rows |
+| `export_stem()` | The words the file's name is made from: the record whose tab it is, the type's plural name and today's date |
+| `export_menu(context)` | `None` when the table lists no type or no rows, else a dict of `filtered`, `shown`, `type_name` and `formats`, each format with `label`, `hint`, `shown_url` and `all_url` |
+| `get_context_data(**kwargs)` | The context with `export_menu` added |
 
-An export never holds a record the table would not list for that viewer. A request for a format that is not offered, or on a table that lists no type, answers 404 and sends no file. A table with no rows shows no menu.
+| Query | Rows |
+|---|---|
+| `?export=<key>` | Every row the table lists for the request's search and filters, from every page. The page number is ignored |
+| `?export=<key>&scope=all` | Every row the table could list for the viewer |
 
-## Giving a table the menu
+The search and filters are read as the table reads them, and an export never holds a record the table would not list for that viewer.
 
-`RecordExportMixin`, in `fairdm.contrib.import_export.mixins`, is the first base of `DataTableView`. A table built on `DataTableView` has the export without configuration. The mixin puts `export_menu` in the context, and the `<c-import.export-menu>` component draws it.
+## The menu
 
-The menu opens without script. `fairdm/static/js/export-menu.js` closes it on Escape, which returns focus to its button, on a click outside and on choosing a file.
+The `c-import.export-menu` component draws the `export_menu` of the context, and draws nothing for `None`. It takes one prop, `menu`. When a search or filter is set it offers the shown rows and every row, and otherwise only every row. The menu is a `<details>` element and opens without script. `fairdm/static/js/export-menu.js` closes it on Escape, which returns focus to its button, on a click outside and on choosing a file.
+
+```html
+<c-import.export-menu :menu="export_menu" />
+```
