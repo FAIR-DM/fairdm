@@ -2315,7 +2315,7 @@ dependencies = [
 [[package]]
 name = "fairdm-docs"
 version = "0.0.4"
-source = { git = "https://github.com/FAIR-DM/fairdm-docs#6422c7fad624b13e86bcc822d388b80a43866451" }
+source = { git = "https://github.com/FAIR-DM/fairdm-docs#08ce9ee2c51e03c44b2d2cbc5756bbd1f67bdf53" }
 dependencies = [
     { name = "docutils" },
     { name = "jinja2" },
