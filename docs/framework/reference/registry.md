@@ -1,8 +1,8 @@
 # The registry
 
-The registry holds every registered sample and measurement type, each with its configuration.
+The registry knows every sample and measurement type a portal has, and each type's configuration.
 
-The entries below give the decorator that registers a type, the lookups that read the registry and the errors they raise.
+The registry holds every registered sample and measurement type, each with its configuration. It is read through the lookups below, and a type joins it through the decorator or the `register` method.
 
 ```python
 from fairdm.registry import FairDMRegistry, register, registry
@@ -18,93 +18,106 @@ When the portal starts, FairDM imports the module named `config` in every instal
 
 A type's configuration joins the registry through these.
 
-### `register`
+### {py:func}`~fairdm.registry.registry.register`
 
-`register(config_cls)`
+- **Signature**: `register(config_cls)`
+- **What it does**: Works as a class decorator. It builds one instance of `config_cls` with no arguments, registers the model the class names with that instance, and returns the class unchanged.
+- **Accepts**: A configuration class with a `model` attribute.
+- **Returns**: The class, unchanged.
+- **Raises**: `ValueError` when `config_cls` has no `model` attribute or it is empty. `ConfigurationError` when the model is abstract, is `Sample` or `Measurement` itself, or is not a subclass of either, or when the configuration is refused, as in [Refused configurations](../../portal-developers/reference/model-configuration.md#refused-configurations). `DuplicateRegistrationError` when the model is already registered.
 
-A class decorator. It builds one instance of `config_cls` with no arguments, registers the model the class names with that instance, and returns the class unchanged.
-
-| Raises | When |
-|---|---|
-| `ValueError` | `config_cls` has no `model` attribute, or it is empty |
-| `ConfigurationError` | The model is abstract, is `Sample` or `Measurement` itself, or is not a subclass of either, or the configuration is refused, as in [Refused configurations](../../portal-developers/reference/model-configuration.md#refused-configurations) |
-| `DuplicateRegistrationError` | The model is already registered |
-
-```python
-import fairdm
-from fairdm.registry import SampleConfig
-from sediments.models import SedimentSample
-
-
-@fairdm.register
-class SedimentSampleConfig(SampleConfig):
-    model = SedimentSample
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def register_with_the_decorator(
+:end-before: def register_by_hand(
 ```
 
-### `registry.register`
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.register`
 
-`registry.register(model_class, config=None)`
+- **Signature**: `registry.register(model_class, config=None)`
+- **Default**: `config` is `None`.
+- **What it does**: Registers a model. It refuses a model that is not a concrete subclass of `Sample` or `Measurement`, then one already registered. Then it registers the model's admin class and stores the configuration.
+- **Accepts**: A `ModelConfiguration` instance, a configuration class the registry instantiates with the model, or `None`, which registers the model with a default configuration.
+- **Raises**: `ConfigurationError` and `DuplicateRegistrationError`.
 
-Registers a model. `config` is a `ModelConfiguration` instance, a configuration class the registry instantiates with the model, or `None`, which registers the model with a default configuration. It refuses a model that is not a concrete subclass of `Sample` or `Measurement`, then one already registered. Then it registers the model's admin class and stores the configuration. Raises `ConfigurationError` and `DuplicateRegistrationError`.
-
-```python
-registry.register(SedimentSample, SedimentSampleConfig)
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def register_by_hand(
+:end-before: def register_the_admin_and_read_the_config(
 ```
 
-### `registry.register_admin`
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.register_admin`
 
-`registry.register_admin(model_class, config_instance)`
+- **Signature**: `registry.register_admin(model_class, config_instance)`
+- **What it does**: Registers the admin class `config_instance.get_admin_class()` returns with Django's admin site. A model the admin site already holds is left alone, so an admin class a portal registered with `@admin.register` is the one used. `registry.register` calls it.
 
-Registers the admin class `config_instance.get_admin_class()` returns with Django's admin site. A model the admin site already holds is left alone, so an admin class a portal registered with `@admin.register` is the one used. `registry.register` calls it.
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.get_config`
 
-### `registry.get_config`
+- **Signature**: `registry.get_config(model_class, config=None)`
+- **Default**: `config` is `None`.
+- **What it does**: Builds a configuration instance. A class is instantiated with the model, an instance is returned as it is, and `None` gives the registered configuration or, for a model that is not registered, a default one.
+- **Returns**: A `ModelConfiguration`.
 
-`registry.get_config(model_class, config=None)`
-
-Returns a configuration instance. A class is instantiated with the model, an instance is returned as it is, and `None` gives the registered configuration or, for a model that is not registered, a default one.
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def register_the_admin_and_read_the_config(
+:end-before: def find_a_type(
+```
 
 ## Reading
 
 These methods read what the registry holds.
 
-### `registry.get_for_model`
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.get_for_model`
 
-`registry.get_for_model(model_reference)`
+- **Signature**: `registry.get_for_model(model_reference)`
+- **What it does**: Finds the registered configuration of a model.
+- **Accepts**: A model class, or a string `app_label.model_name` such as `"sediments.sedimentsample"`.
+- **Returns**: The registered `ModelConfiguration`, and never `None`.
+- **Raises**: `NotRegisteredError` when the model is not registered, which is also a `KeyError`. `ValueError` when the string has no `.` in it. `LookupError` when the string names no model.
 
-Returns the registered `ModelConfiguration` of a model, and never `None`. It accepts a model class, or a string `app_label.model_name` such as `"sediments.sedimentsample"`.
-
-| Raises | When |
-|---|---|
-| `NotRegisteredError` | The model is not registered. It is also a `KeyError` |
-| `ValueError` | The string has no `.` in it |
-| `LookupError` | The string names no model |
-
-```pycon
->>> from fairdm.registry import registry
->>> registry.get_for_model("sediments.sedimentsample").model
-<class 'sediments.models.SedimentSample'>
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def find_a_type(
+:end-before: def ask_whether_a_type_is_registered(
 ```
 
-### `registry.is_registered`
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.is_registered`
 
-`registry.is_registered(model_reference)`
+- **Signature**: `registry.is_registered(model_reference)`
+- **What it does**: Asks whether a model is registered, without raising.
+- **Accepts**: What `get_for_model` accepts.
+- **Returns**: `True` when the model is registered and `False` when it is not, and also `False` for a string that is malformed or names no model.
 
-Returns `True` when the model is registered and `False` when it is not, and also `False` for a string that is malformed or names no model. It accepts what `get_for_model` accepts.
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def ask_whether_a_type_is_registered(
+:end-before: def list_the_types(
+```
 
 ### `registry.samples`, `measurements` and `models`
 
-Properties, each a new list of model classes in registration order. `samples` holds the registered `Sample` classes, `measurements` the registered `Measurement` classes and `models` both. Each item is a model class, not a configuration.
+- **Signature**: `registry.samples`, `registry.measurements` and `registry.models`, all properties.
+- **What it does**: Lists model classes in registration order. `samples` holds the registered `Sample` classes, `measurements` the registered `Measurement` classes and `models` both.
+- **Returns**: A new list of model classes, never configurations.
 
-```pycon
->>> registry.samples
-[<class 'sediments.models.SedimentSample'>]
+### {py:meth}`~fairdm.registry.registry.FairDMRegistry.get_all_configs`
+
+- **Signature**: `registry.get_all_configs()`
+- **What it does**: Lists every registered configuration, in registration order.
+- **Returns**: A new list of `ModelConfiguration`.
+
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def list_the_types(
+:end-before: def catch_a_missing_type(
 ```
-
-### `registry.get_all_configs`
-
-`registry.get_all_configs()`
-
-Returns a new list of every registered `ModelConfiguration`, in registration order.
 
 ## Exceptions
 
@@ -118,22 +131,18 @@ All are in `fairdm.registry.exceptions`.
 | {py:class}`~fairdm.registry.exceptions.NotRegisteredError` | `RegistryError`, `KeyError` | `model` | `get_for_model` on a model that is not registered |
 | {py:class}`~fairdm.registry.exceptions.DuplicateRegistrationError` | `RegistryError` | `model`, `original_location`, `new_location` | A model registered twice |
 
-```python
-from fairdm.registry import registry
-from fairdm.registry.exceptions import NotRegisteredError
-
-try:
-    registry.get_for_model(Loan)
-except NotRegisteredError:
-    ...
+```{literalinclude} ../example/reference/registry.py
+:language: python
+:caption: reference/registry.py
+:start-at: def catch_a_missing_type(
 ```
 
-## The `get_registry_info` tag
+## The registry info tag
 
 `get_registry_info` is in the `fairdm` tag library. It takes a model class, an instance or a queryset and returns the registry configuration of its model, or nothing when the model is not registered, where `registry.get_for_model` would raise. The other tags are on [Template tags](template-tags.md).
 
-```django
-{% load fairdm %}
-{% get_registry_info sample as info %}
-{% if info %}{{ info.get_verbose_name_plural }}{% endif %}
+```{literalinclude} ../example/reference/templates/reference/registry.html
+:language: django
+:caption: reference/templates/reference/registry.html
+:start-at: {# example: get-registry-info #}
 ```
