@@ -59,7 +59,7 @@ The page a signed-in person lands on is drawn from named places, each a template
 :caption: templates/fairdm/dashboard.html
 ```
 
-A portal has one such file, so an addon can't ship it. It ships the component and the tag, and says which block to fill. With nothing waiting, the block draws nothing, not even an empty wrapper. The [dashboard reference](../reference/dashboard-page.md) lists every place and the panels FairDM puts there.
+A portal has one such file, so an addon can't ship it. It ships the component and the tag, and says which [dashboard block](../reference/dashboard-page.md) to fill. With nothing waiting, the block draws nothing, not even an empty wrapper.
 
 A block filled with `{{ block.super }}` keeps what FairDM draws and adds around it, and one filled without it replaces the panel.
 
@@ -87,7 +87,7 @@ A page extends django-mvp's `page_view.html`, as the dashboard does, and the tem
 
 A view fills the title from `page_title`, `page_lead` and the other page attributes, so a template fills a block only to change what the view can't say. The dashboard does so: it fills `page.heading` with the greeting and `page.actions` with a link to the person's profile.
 
-The other templates extend that one and add their own blocks. `list_view.html` adds `page.toolbar`, `page.filters`, `page.controls`, `page.refinements`, `page.summary`, `page.results`, `page.empty` and `page.pagination`. `form_view.html` adds `before_form`, `formset`, `actions` and `after_form`, and `detail_view.html` leaves `page.content` to you. You rarely extend them yourself. A list is a `FairDMListView` configured with its model, its title and its empty-state text, as `Loans` is, and the view draws every one of those blocks. What you write is the partial for one item, as `loan_list_item.html` does. The [base views reference](../reference/base-views.md) lists the configuration each view takes.
+The other templates extend that one and add their own blocks. `list_view.html` adds `page.toolbar`, `page.filters`, `page.controls`, `page.refinements`, `page.summary`, `page.results`, `page.empty` and `page.pagination`. `form_view.html` adds `before_form`, `formset`, `actions` and `after_form`, and `detail_view.html` leaves `page.content` to you. You rarely extend them yourself. A list is a [`FairDMListView`](../reference/base-views.md) configured with its model, its title and its empty-state text, as `Loans` is, and the view draws every one of those blocks. What you write is the partial for one item, as `loan_list_item.html` does.
 
 ## Template tags
 
@@ -143,7 +143,7 @@ Several fields hold markdown that people type: a profile, the descriptions of a 
 <div class="prose max-w-none">{{ loan.purpose|safe_markdown }}</div>
 ```
 
-A purpose of `Pollen **counts** <script>alert(1)</script>` becomes `<p>Pollen <strong>counts</strong> </p>`, and the editor's live preview calls the same function, so a preview shows what the page shows. The cleaning keeps the tags in `ALLOWED_HTML_TAGS`, the attributes in `ALLOWED_HTML_ATTRIBUTES` and the link schemes in `ALLOWED_URL_SCHEMES`, which are `https` and `mailto`. A link to `http://example.org` loses its address, an image is dropped and every link gains `rel="noopener noreferrer"`. The [settings reference](../../portal-developers/reference/settings.md) describes each setting.
+A purpose of `Pollen **counts** <script>alert(1)</script>` becomes `<p>Pollen <strong>counts</strong> </p>`, and the editor's live preview calls the same function, so a preview shows what the page shows. The cleaning keeps the tags in [`ALLOWED_HTML_TAGS`](../../portal-developers/reference/settings.md#allowed_html_tags), the attributes in [`ALLOWED_HTML_ATTRIBUTES`](../../portal-developers/reference/settings.md#allowed_html_attributes) and the link schemes in [`ALLOWED_URL_SCHEMES`](../../portal-developers/reference/settings.md#allowed_url_schemes), which are `https` and `mailto`. A link to `http://example.org` loses its address, an image is dropped and every link gains `rel="noopener noreferrer"`.
 
 Cleaning runs on every render and the stored text is the markdown as written, so a change to the rules applies to old text without a migration. Three limits follow:
 

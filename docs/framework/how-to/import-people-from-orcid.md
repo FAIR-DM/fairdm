@@ -1,8 +1,8 @@
 # Import people from ORCID
 
-This how-to makes a profile for each ORCID iD in a file, so that records can be credited to people who haven't signed up. Do it when you attribute imported data to researchers you know only by iD.
+A portal can credit researchers who haven't signed up, by making a profile for each of their ORCID iDs. Imported data can then be attributed to people you know only by iD.
 
-It builds on [Contributors and credit](../guides/contributors-and-credit.md), which explains the profiles a record can credit and how an unclaimed one is made. To import people from a spreadsheet of names and affiliations instead, use the **Import** button on the people list, as [People](../../administrators/reference/people.md) describes.
+You write an import that reads a file of iDs and makes a profile for each. It builds on [Contributors and credit](../guides/contributors-and-credit.md), which explains the profiles a record can credit and how an unclaimed one is made. To import a spreadsheet of names and affiliations instead, use the **Import** button on the [people list](../../administrators/reference/people.md).
 
 The example is the sediment cores portal, which has a list of the researchers who cut its cores.
 
@@ -31,7 +31,7 @@ The example is the sediment cores portal, which has a list of the researchers wh
 3. Open a Django shell in the portal's environment and run it on the file:
 
    ```bash
-   uv run python manage.py shell
+   docker compose exec django python manage.py shell
    ```
 
    ```pycon
@@ -44,8 +44,8 @@ The example is the sediment cores portal, which has a list of the researchers wh
 
 ## The result
 
-Each new person is an active profile with the name ORCID publishes, the iD as an ORCID identifier, no email address and an unusable password. That is a ghost: it can be credited on a record and nobody can sign in as it. Someone who later signs in with that iD claims the profile, as [Profile claims](../../users/explanation/profile-claims.md) describes.
+Each new person is an active profile with the name ORCID publishes, the iD as an ORCID identifier, no email address and an unusable password. That is a ghost: it can be credited on a record and nobody can sign in as it. Someone who later signs in with that iD claims the profile through a [profile claim](../../users/explanation/profile-claims.md).
 
 A person the portal already holds under the iD is kept as it is, claimed or not, so running the file again changes nothing. The people appear in the people list in the administration interface, where the **Claimed Status** filter shows them as unclaimed.
 
-The queued sync dates each profile and keeps ORCID's whole record on it. To fill in more than the name, [run a sync or rewrite the profile from ORCID](sync-a-profile-from-orcid-or-ror-without-celery.md#rewrite-the-whole-profile). To credit the new people on a record, follow [Contributors and credit](../guides/contributors-and-credit.md).
+The queued sync dates each profile and keeps ORCID's whole record on it. To fill in more than the name, [run a sync or rewrite the profile from ORCID](sync-a-profile-from-orcid-or-ror-without-celery.md#rewrite-the-whole-profile). To credit the new people on a record, use the [crediting service](../guides/contributors-and-credit.md#crediting-a-contributor).

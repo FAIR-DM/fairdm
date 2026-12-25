@@ -1,6 +1,8 @@
 # 2. Add a loan model
 
-A `Loan` is one request to borrow a sample, with the person who asked and where the request stands. This part writes the model and creates its table. It ends with the migration applied to the portal's database.
+A `Loan` is one request to borrow a sample, with the person who asked and where the request stands.
+
+This part writes the model and creates its table. It ends with the migration applied to the portal's database. It builds on the addon [set up in part 1](1-set-up-the-addon.md).
 
 ## Write the model
 

@@ -14,7 +14,7 @@ An address of a registered type is built from the type's name, and the route nam
 
 ## The API's parts
 
-Everything is in `fairdm/api`. A module has one job, so the one you change is easy to find:
+Everything is in `fairdm/api`. A module has one job, so the table says which one to change:
 
 | Module | Holds |
 |---|---|

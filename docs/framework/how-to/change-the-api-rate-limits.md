@@ -1,8 +1,8 @@
 # Change the API rate limits
 
-The API limits how often one caller may ask, so that a crawler or a runaway script can't overload a small server. This how-to changes the rate of a limit or removes it. Do it when the rates a portal starts with are too tight for its users or too loose for its server.
+The API limits how often one caller may ask, so that a crawler or a runaway script can't overload a small server. A portal changes those rates when its users or its server need something else.
 
-It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which names the four throttles and the scope each reads. The [portal developer's API guide](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains who is counted by what, and the [settings reference](../../portal-developers/reference/settings.md#default_throttle_rates) gives the rates a portal starts with.
+You change the rate of a limit or remove it. It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which names the four throttles and the scope each reads. The [portal developer's API guide](../../portal-developers/guides/the-api.md#how-callers-are-limited) explains who is counted by what, and the [settings reference](../../portal-developers/reference/settings.md#default_throttle_rates) gives the rates a portal starts with.
 
 ## Change a rate
 
@@ -16,7 +16,7 @@ It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which 
    :start-at: REST_FRAMEWORK
    ```
 
-   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API reads four scopes, `anon_burst`, `anon_day`, `user_burst` and `user_day`. The site search, for visitors who are not signed in, reads `search_anon_burst` for the results page, `search_panel_anon_burst` for the search dialog and `search_anon_day` for both. Assign entries and never a new dictionary, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) says, so the four API scopes stay. A site-search scope left out keeps its starting rate.
+   A rate is a number, a slash and a period: `second`, `minute`, `hour` or `day`. The API reads four scopes, `anon_burst`, `anon_day`, `user_burst` and `user_day`. The site search, for visitors who are not signed in, reads `search_anon_burst` for the results page, `search_panel_anon_burst` for the search dialog and `search_anon_day` for both. Assign entries and never a new dictionary, because [changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) with a new dictionary replaces the whole value and drops the four API scopes. A site-search scope left out keeps its starting rate.
 
 3. Restart the portal.
 
@@ -44,4 +44,4 @@ The description at `/api/v1/docs/` is written from the same dictionary each time
 A visitor is counted by network address, so the limits protect a portal behind a proxy only when the portal knows how many proxies stand in front of it. [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) sets that number.
 :::
 
-To change how many records a page holds, set `PAGE_SIZE` and `FAIRDM_API_MAX_PAGE_SIZE`, which the [settings reference](../../portal-developers/reference/settings.md#page_size) describes.
+To change how many records a page holds, set `PAGE_SIZE`. A caller who asks for more with `?page_size=` gets at most `FAIRDM_API_MAX_PAGE_SIZE`, one of the [portal's settings](../../portal-developers/reference/settings.md#fairdm_api_max_page_size).
