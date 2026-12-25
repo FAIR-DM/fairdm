@@ -45,7 +45,7 @@ Replace everything in `sediments/config.py` with these lines:
 :caption: sediments/config.py
 ```
 
-FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. `search_fields` and `table_fields` choose what a search matches and which columns a listing shows. Every option is described in [Model configuration](../reference/model-configuration.md).
+FairDM reads `config.py` in every app when the portal starts, and `fields` names the fields its generated pages use. `search_fields` and `table_fields` choose what a search matches and which columns a listing shows, two of the [options a registration takes](../reference/model-configuration.md).
 
 ## Create the table
 
