@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-import itertools
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.db.models import Model
 from django.urls import URLPattern
@@ -13,6 +12,9 @@ from .access import menu_check
 
 if TYPE_CHECKING:
     from .base import Plugin
+
+    #: A plugin class with the keyword arguments given to ``register``.
+    Registration = tuple[type[Plugin], dict[str, Any]]
 
 
 class PluginRegistry:
@@ -40,7 +42,7 @@ class PluginRegistry:
     def __init__(self) -> None:
         self._addressing: dict[type[Model], tuple[str, dict[str, str]]] = {}
         # Each entry pairs a plugin class with the keyword arguments given to `register`.
-        self._registry: dict[type[Model], list[type[Plugin]]] = {}
+        self._registry: dict[type[Model], list[Registration]] = {}
 
     def register(self, *models: type[Model], **kwargs):
         """Return a decorator that registers a plugin with one or more models.
@@ -134,7 +136,7 @@ class PluginRegistry:
         """
         return self.get_addressing(model)[1]
 
-    def get_plugins_for_model(self, model: type[Model]) -> list[type[Plugin]]:
+    def get_plugins_for_model(self, model: type[Model]) -> list[Registration]:
         """Return the plugins registered for a model.
 
         Args:
@@ -175,7 +177,7 @@ class PluginRegistry:
         plugin_menu.children = type(plugin_menu.children)()
         url_patterns: list[URLPattern] = []
 
-        for plugin_class, kwargs in itertools.chain(self.get_plugins_for_model(model)):
+        for plugin_class, kwargs in self.get_plugins_for_model(model):
             url_patterns.extend(
                 plugin_class.get_urls(menu_class=plugin_menu, model=model)
             )

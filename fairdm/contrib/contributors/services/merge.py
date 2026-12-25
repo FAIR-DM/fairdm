@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import logging
 from typing import TYPE_CHECKING
 
 from django.db import transaction
@@ -13,7 +12,6 @@ from fairdm.contrib.contributors.exceptions import ClaimingError
 if TYPE_CHECKING:
     from fairdm.contrib.contributors.models import Person
 
-logger = logging.getLogger(__name__)
 
 ACCOUNT_MERGE_REFUSAL = _(
     "Someone can sign in to %(person)s, so only a superuser may merge it into "
@@ -252,41 +250,32 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
 
     A stored row grants nothing on a project, dataset, sample or measurement: what a person may
     do there is the level of their contribution, which ``_reassign_contributions`` carries over.
+    A failure rolls the merge back, so no permission is lost silently.
     """
-    try:
-        from guardian.models import UserObjectPermission
+    from guardian.models import UserObjectPermission
 
-        from fairdm.contrib.contributors.access import RecordAccess
+    from fairdm.contrib.contributors.access import RecordAccess
 
-        for perm in UserObjectPermission.objects.filter(user=discard):
-            if RecordAccess.is_core_record(perm.content_object):
-                continue
-            UserObjectPermission.objects.assign_perm(
-                perm.permission.codename,
-                keep,
-                perm.content_object,
-            )
-    except Exception:
-        logger.warning(
-            "guardian permission transfer failed — guardian may not be installed",
-            exc_info=True,
+    for perm in UserObjectPermission.objects.filter(user=discard):
+        if RecordAccess.is_core_record(perm.content_object):
+            continue
+        UserObjectPermission.objects.assign_perm(
+            perm.permission.codename,
+            keep,
+            perm.content_object,
         )
 
 
 def _invalidate_sessions(person: Person) -> None:
-    """Invalidate all active sessions for person_discard."""
-    try:
-        from django.contrib.sessions.models import Session
+    """End every session person_discard is signed in with.
 
-        for session in Session.objects.all():
-            try:
-                data = session.get_decoded()
-                if data.get("_auth_user_id") == str(person.pk):
-                    session.delete()
-            except Exception:
-                logger.debug("Skipping corrupted session during invalidation")
-    except ImportError:
-        pass
+    allauth records each sign-in against the account, so only that person's sessions
+    are read.
+    """
+    from allauth.usersessions.models import UserSession
+
+    for session in UserSession.objects.filter(user=person):
+        session.end()
 
 
 def _merge_profile_fields(keep: Person, discard: Person) -> None:

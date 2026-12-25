@@ -883,7 +883,7 @@ class JobDetail(JobPage):
             ImportRow.Outcome.NEW: _("Added") if written else _("New"),
             ImportRow.Outcome.UPDATE: _("Updated"),
             ImportRow.Outcome.UNCHANGED: _("Unchanged"),
-            ImportRow.Outcome.SKIPPED: _("Skipped"),
+            ImportRow.Outcome.SKIPPED: ImportRow.Outcome.SKIPPED.label,
         }
         return [
             {"key": key, "label": label, "count": job.summary.get(key, 0)}

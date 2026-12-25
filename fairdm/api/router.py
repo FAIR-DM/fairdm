@@ -17,13 +17,12 @@ viewsets are served under ``/api/v1/`` and appear in the OpenAPI schema.
 
 from rest_framework.routers import DefaultRouter
 
+from fairdm.api.endpoints import generate_viewset, model_to_slug
 from fairdm.api.viewsets import (
     DatasetViewSet,
     OrganizationViewSet,
     PersonViewSet,
     ProjectViewSet,
-    generate_viewset,
-    model_to_slug,
 )
 
 

@@ -237,6 +237,36 @@ class TestMergePermissions:
         ).exists()
 
 
+class TestMergeSessions:
+    @staticmethod
+    def sign_in(person):
+        from importlib import import_module
+
+        from allauth.usersessions.models import UserSession
+        from django.conf import settings
+
+        store = import_module(settings.SESSION_ENGINE).SessionStore()
+        store["_auth_user_id"] = str(person.pk)
+        store.create()
+        UserSession.objects.create(
+            user=person, session_key=store.session_key, ip="127.0.0.1"
+        )
+        return store
+
+    def test_the_discarded_person_is_signed_out_and_the_kept_one_is_not(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.contributors.services.merge import merge_persons
+
+        discarded = self.sign_in(discard_person)
+        kept = self.sign_in(keep_person)
+
+        merge_persons(keep_person, discard_person)
+
+        assert not discarded.exists(discarded.session_key)
+        assert kept.exists(kept.session_key)
+
+
 class TestMergeIdentifiers:
     def test_identifiers_reassigned_to_keep(self, db, keep_person, discard_person):
         from fairdm.contrib.contributors.models import ContributorIdentifier

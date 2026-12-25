@@ -295,7 +295,7 @@ A developer generates a portal from the portal template, pushes it to GitHub, an
 ### The administration interface's tools
 
 - `FixtureUploadView` (`fairdm/contrib/admin/views.py`), at `upload-fixture/` under the admin (`admin:upload_fixture`), is open to active superusers only. It writes the upload to a temporary file with the upload's extension, a compression suffix kept with the one before it (`get_full_extension`), runs `loaddata`, reports success or the error as a message, removes the file, and returns to the admin home page.
-- `fairdm/contrib/admin/urls.py` adds django-adminactions' `export_as_fixture` to every list in the administration interface.
+- `CustomAdminSite` (`fairdm/contrib/admin/sites.py`) adds django-adminactions' `export_as_fixture` to every list in the administration interface when the site is set up.
 - django-hijack is installed and mounted at `hijack/`: a superuser's Users list offers an "Impersonate user" button, and `/hijack/` stays reachable for a person who has not agreed to the portal's documents.
 
 ### The portal template and the production stack

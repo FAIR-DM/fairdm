@@ -20,7 +20,8 @@ Everything is in `fairdm/api`. A module has one job, so the one you change is ea
 |---|---|
 | `router` | The router every endpoint is registered on |
 | `urls` | The addresses under `/api/v1/`, with the schema and the documentation |
-| `viewsets` | `BaseViewSet`, the viewsets of the core records and `generate_viewset` |
+| `viewsets` | `BaseViewSet` and the viewsets of the core records |
+| `endpoints` | `generate_viewset`, which builds a registered type's viewset, and `model_to_slug`, which names its addresses |
 | `serializers` | The base serializers, the reference field and the quantity field |
 | `permissions` | `FairDMObjectPermissions`, the default permission class |
 | `filters` | The visibility filter and the filter sets |
@@ -31,20 +32,20 @@ Its settings are in `fairdm/api/settings.py`, merged into the portal's settings 
 
 ## Endpoints for a type
 
-When the router is imported, it registers the four core records and then every sample and measurement type in the registry. `register_types` serves a sample type at `samples/<plural name>/` and a measurement type at `measurements/<plural name>/`, named `samples-<plural name>` and `measurements-<plural name>`. The plural name is the model's `verbose_name_plural`, in lower case with hyphens for spaces, which {py:func}`~fairdm.api.viewsets.model_to_slug` writes.
+When the router is imported, it registers the four core records and then every sample and measurement type in the registry. `register_types` serves a sample type at `samples/<plural name>/` and a measurement type at `measurements/<plural name>/`, named `samples-<plural name>` and `measurements-<plural name>`. The plural name is the model's `verbose_name_plural`, in lower case with hyphens for spaces, which {py:func}`~fairdm.api.endpoints.model_to_slug` writes.
 
-{py:func}`~fairdm.api.viewsets.generate_viewset` builds each viewset from the type's registration. It takes the serializer from the registration, adds the queryset with the relations the serializer reads, the sort fields, the filters and the type's description for the documentation, and keeps the registration on the class as `registration`:
+{py:func}`~fairdm.api.endpoints.generate_viewset` builds each viewset from the type's registration. It takes the serializer from the registration, adds the queryset with the relations the serializer reads, the sort fields, the filters and the type's description for the documentation, and keeps the registration on the class as `registration`:
 
 ```pycon
 >>> from sediments.models import SedimentSample
->>> from fairdm.api.viewsets import generate_viewset
+>>> from fairdm.api.endpoints import generate_viewset
 >>> from fairdm.registry import registry
 >>> viewset = generate_viewset(registry.get_for_model(SedimentSample))
 >>> viewset.__name__
 'SedimentSampleViewSet'
 ```
 
-A serializer you name in a registration has to build on `BaseSampleSerializer` or `BaseMeasurementSerializer`. The bases choose which datasets and samples a caller may pick, credit the person who creates a record and keep the location read-only, so a serializer that skips them would let a request past rules the pages keep. FairDM refuses one when the router is imported, so the portal doesn't start:
+A serializer you name in a registration has to build on `BaseSampleSerializer` or `BaseMeasurementSerializer`. The bases choose which datasets and samples a caller may pick, credit the person who creates a record and keep the location read-only, so a serializer that skips them would let a request past rules the pages keep. FairDM refuses one when the router is imported, so the portal doesn't start. {py:func}`~fairdm.api.endpoints.require_base_serializer` makes the check:
 
 ```text
 django.core.exceptions.ImproperlyConfigured: Custom serializer_class 'SedimentSampleSerializer' for a Sample type must subclass 'fairdm.api.serializers.BaseSampleSerializer'.

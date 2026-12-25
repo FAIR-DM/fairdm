@@ -1,13 +1,9 @@
 """URL configuration for the admin site."""
 
-import adminactions.actions as actions
 from django.apps import apps
 from django.conf import settings
 from django.contrib import admin
-from django.contrib.admin import site
 from django.urls import include, path
-
-site.add_action(actions.export_as_fixture, "export_as_fixture")
 
 admin_url = getattr(settings, "ADMIN_URL", "admin/")
 

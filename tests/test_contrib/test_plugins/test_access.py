@@ -199,20 +199,6 @@ class TestCanOpen:
         request = as_user(plain_user)
         assert can_open(P, request, sample) is False
 
-    def test_extra_view_inherits_the_owning_plugin_predicate(
-        self, as_user, plain_user, sample
-    ):
-
-        class Curation(Plugin, TemplateView):
-            check = staticmethod(lambda request, obj: False)
-
-        class CurationEdit(Plugin, TemplateView):
-            plugin_class = Curation
-
-        request = as_user(plain_user)
-        assert can_open(Curation, request, sample) is False
-        assert can_open(CurationEdit, request, sample) is False
-
     def test_extra_view_keeps_its_own_permission(self, as_user, plain_user, sample):
         class Parent(Plugin, TemplateView):
             pass

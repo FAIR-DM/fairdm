@@ -123,13 +123,37 @@ class LimitedAutocompleteMixin:
         AutocompleteUserDailyThrottle,
     )
 
+    @classmethod
+    def for_scope(cls, scope):
+        """Return this view, which serves every scope alike.
+
+        Args:
+            scope: Ignored.
+
+        Returns:
+            The view class.
+        """
+        return cls
+
+    @staticmethod
+    def refusal(status):
+        """Return an empty answer with a failure status.
+
+        Args:
+            status: The HTTP status.
+
+        Returns:
+            A ``JsonResponse`` that names no cause.
+        """
+        return JsonResponse(
+            {"results": [], "page": 1, "has_more": False}, status=status
+        )
+
     def dispatch(self, request, *args, **kwargs):
         """Refuse a caller over a limit, before anything is searched."""
         wait = seconds_to_wait(request, self, self.throttle_classes)
         if wait is not None:
-            response = JsonResponse(
-                {"results": [], "page": 1, "has_more": False}, status=429
-            )
+            response = self.refusal(429)
             response["Retry-After"] = str(wait)
             return response
         return super().dispatch(request, *args, **kwargs)
@@ -182,13 +206,29 @@ class LimitedAutocompleteMixin:
         """Answer a search that failed with the failure and nothing else."""
         response = super().get(request, *args, **kwargs)
         if response.status_code >= 500:
-            return JsonResponse(
-                {"results": [], "page": 1, "has_more": False}, status=500
-            )
+            return self.refusal(500)
         return response
 
 
-class RecordAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
+class ScopedAutocompleteMixin:
+    """Serve each scope from a subclass of the view that holds the scope."""
+
+    @classmethod
+    def for_scope(cls, scope):
+        """Return the subclass of this view that serves one scope.
+
+        Args:
+            scope: One of the scopes the view's addresses offer, such as ``"public"``.
+
+        Returns:
+            The view class for that scope.
+        """
+        return scoped_view(cls, scope)
+
+
+class RecordAutocompleteView(
+    ScopedAutocompleteMixin, LimitedAutocompleteMixin, AutocompleteModelView
+):
     """Offer the records of one kind that the person searching may reach at one scope.
 
     Attributes:
@@ -210,18 +250,6 @@ class RecordAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
     noun_plural = ""
     prefer_param = "prefer"
     preferred_heading = ""
-
-    @classmethod
-    def for_scope(cls, scope):
-        """Return the subclass of this view that serves one scope.
-
-        Args:
-            scope: One of ``"public"``, ``"view"`` or ``"edit"``.
-
-        Returns:
-            The view class for that scope.
-        """
-        return scoped_view(cls, scope)
 
     def base_queryset(self):
         """Return every record of the kind, before any visibility rule.
@@ -601,6 +629,15 @@ class MeasurementAutocompleteView(DatasetRecordsAutocompleteView):
     value_fields = DATASET_RECORD_FIELDS
 
 
+#: The record views, by the kind of record they offer.
+RECORD_VIEWS = {
+    "project": ProjectAutocompleteView,
+    "dataset": DatasetAutocompleteView,
+    "sample": SampleAutocompleteView,
+    "measurement": MeasurementAutocompleteView,
+}
+
+
 class ContributorAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
     """Offer the people or the organizations of the portal, those nearest the person searching first.
 
@@ -616,18 +653,6 @@ class ContributorAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelVie
     identifier_type = ""
     near_heading = ""
     far_heading = ""
-
-    @classmethod
-    def for_scope(cls, scope):
-        """Return this view, which serves every scope alike.
-
-        Args:
-            scope: Ignored.
-
-        Returns:
-            The view class.
-        """
-        return cls
 
     def base_queryset(self):
         """Return every contributor of the kind, before any rule on who is offered.
@@ -787,12 +812,7 @@ class PersonAutocompleteView(ContributorAutocompleteView):
         Returns:
             A list of contributions.
         """
-        views = (
-            ProjectAutocompleteView,
-            DatasetAutocompleteView,
-            SampleAutocompleteView,
-            MeasurementAutocompleteView,
-        )
+        views = tuple(RECORD_VIEWS.values())
         credits_by_view = {}
         for credit in user.contributions.select_related("content_type"):
             model_class = credit.content_type.model_class()
@@ -881,18 +901,6 @@ class PublicationAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelVie
     ]
     value_fields = ["title"]
 
-    @classmethod
-    def for_scope(cls, scope):
-        """Return this view, which serves every scope alike.
-
-        Args:
-            scope: Ignored.
-
-        Returns:
-            The view class.
-        """
-        return cls
-
     @staticmethod
     def bare_doi(text):
         """Take the DOI out of text that is one, or the address of one.
@@ -964,7 +972,9 @@ class PublicationAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelVie
         return results
 
 
-class TagAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
+class TagAutocompleteView(
+    ScopedAutocompleteMixin, LimitedAutocompleteMixin, AutocompleteModelView
+):
     """Offer the tags in use on the records the person searching may reach, found by name.
 
     Attributes:
@@ -977,18 +987,6 @@ class TagAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
     search_lookups = ["name__icontains"]
     value_fields = ["name"]
     scope = "view"
-
-    @classmethod
-    def for_scope(cls, scope):
-        """Return the subclass of this view that serves one scope.
-
-        Args:
-            scope: One of ``"public"`` or ``"view"``.
-
-        Returns:
-            The view class for that scope.
-        """
-        return scoped_view(cls, scope)
 
     def offered(self, user, *, depends_on=None):
         """Return the tags this scope offers a person, before any search or page.
@@ -1004,12 +1002,7 @@ class TagAutocompleteView(LimitedAutocompleteMixin, AutocompleteModelView):
             A queryset of tags.
         """
         reachable = Q()
-        for view in (
-            ProjectAutocompleteView,
-            DatasetAutocompleteView,
-            SampleAutocompleteView,
-            MeasurementAutocompleteView,
-        ):
+        for view in RECORD_VIEWS.values():
             records = view.for_scope(self.scope)().offered(user)
             # A tag item holds the key as text and the type of the concrete model, and keys of
             # different tables can be equal.
@@ -1040,18 +1033,6 @@ class RorAutocompleteView(LimitedAutocompleteMixin, AutocompleteIterablesView):
     The registry holds public information, so one address serves everyone and the scope plays
     no part. A search that ROR does not answer is answered with status 503.
     """
-
-    @classmethod
-    def for_scope(cls, scope):
-        """Return this view, which serves every scope alike.
-
-        Args:
-            scope: Ignored.
-
-        Returns:
-            The view class.
-        """
-        return cls
 
     def get_iterable(self):
         """Search ROR for the text typed, and draw each match as a row.
@@ -1093,16 +1074,3 @@ class RorAutocompleteView(LimitedAutocompleteMixin, AutocompleteIterablesView):
             logger.exception("Error in the ROR autocomplete request")
             return self.refusal(500)
         return JsonResponse(data, encoder=self.get_json_encoder())
-
-    def refusal(self, status):
-        """Return an empty answer with a failure status.
-
-        Args:
-            status: The HTTP status.
-
-        Returns:
-            A ``JsonResponse`` that names no cause.
-        """
-        return JsonResponse(
-            {"results": [], "page": 1, "has_more": False}, status=status
-        )

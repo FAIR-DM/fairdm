@@ -4,30 +4,19 @@ from django.urls import path
 
 from .views import (
     PROFILE,
+    RECORD_VIEWS,
     SCOPES,
     TAG_SCOPES,
-    DatasetAutocompleteView,
-    MeasurementAutocompleteView,
     OrganizationAutocompleteView,
     PersonAutocompleteView,
-    ProjectAutocompleteView,
     PublicationAutocompleteView,
     RorAutocompleteView,
-    SampleAutocompleteView,
     TagAutocompleteView,
 )
 
 app_name = "autocomplete"
 
 urlpatterns = []
-
-#: The record views, by the kind of record they offer.
-RECORD_VIEWS = {
-    "project": ProjectAutocompleteView,
-    "dataset": DatasetAutocompleteView,
-    "sample": SampleAutocompleteView,
-    "measurement": MeasurementAutocompleteView,
-}
 
 for _kind, _view in RECORD_VIEWS.items():
     for _scope in (*SCOPES, PROFILE):

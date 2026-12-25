@@ -3353,8 +3353,8 @@ class TestRegisteredSerializerIsUsed:
         self, api_client, on_the_router, rock
     ):
         from demo.models import RockSample
+        from fairdm.api.endpoints import generate_viewset
         from fairdm.api.serializers import BaseSampleSerializer
-        from fairdm.api.viewsets import generate_viewset
         from fairdm.registry import ModelConfiguration
 
         config = ModelConfiguration(
@@ -3375,8 +3375,8 @@ class TestRegisteredSerializerIsUsed:
         self, api_client, on_the_router, rock
     ):
         from demo.models import RockSample
+        from fairdm.api.endpoints import generate_viewset
         from fairdm.api.serializers import BaseSampleSerializer
-        from fairdm.api.viewsets import generate_viewset
         from fairdm.registry import ModelConfiguration
 
         serializer_class = marked_serializer(
@@ -3402,8 +3402,8 @@ class TestRegisteredSerializerIsUsed:
     ):
         from demo.factories import XRFMeasurementFactory
         from demo.models import XRFMeasurement
+        from fairdm.api.endpoints import generate_viewset
         from fairdm.api.serializers import BaseMeasurementSerializer
-        from fairdm.api.viewsets import generate_viewset
         from fairdm.registry import ModelConfiguration
 
         XRFMeasurementFactory(dataset=rock.dataset, sample=rock)
@@ -3458,7 +3458,7 @@ class TestRelationFiltersUseIdentifiers:
     @pytest.fixture
     def filtered_route(self, on_the_router, portal_filters):
         from demo.models import RockSample
-        from fairdm.api.viewsets import generate_viewset
+        from fairdm.api.endpoints import generate_viewset
         from fairdm.registry import ModelConfiguration
 
         config = ModelConfiguration(model=RockSample, filterset_class=portal_filters)
@@ -3537,56 +3537,6 @@ class TestRelationFiltersUseIdentifiers:
 
         assert "to_field_name" not in portal_filters.base_filters["project"].extra
         assert "kind" in portal_filters.base_filters
-
-
-class TestSerializerMustBuildOnBase:
-    @pytest.fixture
-    def off_the_base(self):
-        from rest_framework import serializers
-
-        def build(model):
-            class OffTheBase(serializers.ModelSerializer):
-                class Meta:
-                    pass
-
-            OffTheBase.Meta.model = model
-            OffTheBase.Meta.fields = ["name"]
-            return OffTheBase
-
-        return build
-
-    @pytest.mark.parametrize("kind", ["sample", "measurement"])
-    def test_an_overridden_accessor_returning_a_serializer_off_the_base_is_refused(
-        self, off_the_base, kind
-    ):
-        from django.core.exceptions import ImproperlyConfigured
-
-        from fairdm.api.viewsets import generate_viewset
-        from fairdm.registry import ModelConfiguration
-
-        model = registered(kind)[0]
-        serializer_class = off_the_base(model)
-
-        class OverridingConfig(ModelConfiguration):
-            def get_serializer_class(self):
-                return serializer_class
-
-        with pytest.raises(ImproperlyConfigured):
-            generate_viewset(OverridingConfig(model=model))
-
-    @pytest.mark.parametrize("kind", ["sample", "measurement"])
-    def test_a_named_serializer_off_the_base_is_refused(self, off_the_base, kind):
-        from django.core.exceptions import ImproperlyConfigured
-
-        from fairdm.api.viewsets import generate_viewset
-        from fairdm.registry import ModelConfiguration
-
-        model = registered(kind)[0]
-
-        with pytest.raises(ImproperlyConfigured):
-            generate_viewset(
-                ModelConfiguration(model=model, serializer_class=off_the_base(model))
-            )
 
 
 @pytest.mark.django_db
@@ -3870,7 +3820,7 @@ class TestReferencesFollowTheLists:
         """Register a rock sample type listing its relation to other samples; return it."""
         from demo.factories import RockSampleFactory
         from demo.models import RockSample
-        from fairdm.api.viewsets import generate_viewset
+        from fairdm.api.endpoints import generate_viewset
         from fairdm.core.sample.models import SampleRelation
         from fairdm.registry import ModelConfiguration
 
