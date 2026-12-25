@@ -824,7 +824,7 @@ Five flags on changed tests, all additive: new test classes, plus two existing a
 - **A portal cannot take claims and merges away from the Community Manager by editing the role**
   (ADR 0021's Consequences; D8, D13). `PortalRoles.reconcile()` sets every shipped role's
   permissions back to exactly its declaration on each `migrate`, so a permission removed by hand
-  returns, and `docs/framework/how-to/roles-and-permissions/define-a-portal-role-of-your-own.md`
+  returns, and `docs/framework/how-to/define-a-portal-role-of-your-own.md`
   tells a portal not to edit a shipped role. This is the later ruling, and FS-003 follows it. ADR
   0021 still describes the opt-out, and correcting it is documentation work outside this spec.
 - **The Portal Administrator can also merge people and send invitations** (D13, D21; FR-004).
@@ -884,7 +884,7 @@ Five flags on changed tests, all additive: new test classes, plus two existing a
   (research R8). The administrator's reference is
   `docs/administrators/reference/portal-roles.md` (#572, Rewrite the administrators' guide as
   how-to guides and screen reference), not `docs/portal-administration/roles.md`, and the
-  developer's reference is `docs/framework/reference/roles-and-permissions/portal-roles.md` (#848,
+  developer's reference is `docs/framework/reference/portal-roles.md` (#848,
   Split the developer documentation into Portal developers and Framework), not
   `docs/portal-development/portal_roles.md` (D34).
 - **Tests now run on PostGIS** (D25). #509 (Run FairDM on PostGIS in development, tests and CI)

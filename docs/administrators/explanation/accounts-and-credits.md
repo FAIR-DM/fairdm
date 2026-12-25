@@ -96,6 +96,6 @@ If your portal is subject to data-protection rules, plan for exporting or deleti
 
 ## Where to go next
 
-- [Contributor](../../framework/reference/people-and-accounts/contributor.md) lists the fields and methods.
-- [Crediting](../../framework/reference/people-and-accounts/crediting.md) lists the methods that change who is credited.
+- [Contributor](../../framework/reference/contributor.md) lists the fields and methods.
+- [Crediting](../../framework/reference/crediting.md) lists the methods that change who is credited.
 - [Portal roles](../reference/portal-roles.md) lists who may edit a profile.

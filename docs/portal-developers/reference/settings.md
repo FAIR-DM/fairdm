@@ -852,7 +852,7 @@ The broker, and so the result backend, follow `REDIS_URL`.
 
 ## Operations dashboard
 
-These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`. To change who can open the dashboard, see [How to change who can open the control room](../../framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.md).
+These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`. To change who can open the dashboard, see [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md).
 
 ### `DJ_CACHE_PANEL_SETTINGS`
 
@@ -1188,7 +1188,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `int`
 - **Default**: `604800`, which is seven days. FairDM reads it with `getattr`, so the setting is absent unless a portal sets it.
 - **What it does**: How long, in seconds, a claim token works when `claim_via_token` is given one. An older token is refused with "Claim token has expired."
-- **Accepts**: A number of seconds. [Profile claiming](../../framework/reference/people-and-accounts/profile-claiming.md) issues and checks the tokens.
+- **Accepts**: A number of seconds. [Profile claiming](../../framework/reference/profile-claiming.md) issues and checks the tokens.
 
 ### `CLAIM_TOKEN_SALT`
 
@@ -1202,7 +1202,7 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 - **Type**: `dict[str, str]`
 - **Default**: `{"person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"}`
 - **What it does**: The form each kind of profile is edited with.
-- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [Customising the profile form](../../framework/how-to/people-and-accounts/customise-the-profile-form.md) replaces one.
+- **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [A profile form of your own](../../framework/guides/accounts-and-profiles.md#the-profile-form) replaces one.
 
 ## Records and content
 
@@ -1216,7 +1216,7 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 
 - **Type**: `dict[str, list[str]]`
 - **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
-- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. [How markdown is sanitised](../../framework/explanation/how-markdown-is-sanitised.md) explains the two steps.
+- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. The [Templates and components guide](../../framework/guides/templates-and-components.md#markdown-safely) explains the two steps.
 - **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
 
 ### `ALLOWED_HTML_TAGS`
@@ -1273,14 +1273,14 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **Type**: `list[str]`
 - **Default**: `["markdown.extensions.extra", "markdown.extensions.nl2br", "markdown.extensions.smarty", "markdown.extensions.sane_lists", "pymdownx.magiclink", "pymdownx.tilde"]`
 - **What it does**: The Python-Markdown extensions applied when markdown is rendered. The `safe_markdown` filter and the editor's live preview both read it, so a change applies to both. Adding an extension does not widen what the sanitiser keeps.
-- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. [Rendering markdown in a template](../../framework/how-to/extending-pages/render-markdown-in-a-template.md) uses the `safe_markdown` filter, which reads it.
+- **Accepts**: A list of Python-Markdown extension names. Extend it with `FAIRDM_MARKDOWN_EXTENSIONS = [*FAIRDM_MARKDOWN_EXTENSIONS, "pymdownx.tasklist"]`. [Markdown rendered in a template](../../framework/guides/templates-and-components.md#markdown-safely) goes through the `safe_markdown` filter, which reads it.
 
 ### `FAIRDM_PROJECT`
 
 - **Type**: `dict`
 - **Default**: `{"keywords": []}`
 - **What it does**: The `keywords` key lists the vocabularies that get a keyword filter on the project list. Each becomes a filter named `keywords_` followed by the last part of the vocabulary's address. Without any, the list offers one generic `keywords` filter across all vocabularies.
-- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. [Filtering projects by vocabulary keywords](../../framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.md) fills the `keywords` list.
+- **Accepts**: A dictionary with a `keywords` list of the addresses of loaded vocabularies, such as `"https://vocab.example.org/science-keywords"`. Keep the setting defined, because FairDM reads it without a fallback. [A keyword filter](../../framework/guides/record-fields.md#filtering-by-keywords) fills the `keywords` list.
 
 ### `IMPORT_EXPORT_FORMATS`
 
@@ -1307,7 +1307,7 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Lets a page on any website call the API. Credentials stay off, so a browser never sends the portal's sign-in cookie from another site, and a caller must send a token.
-- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. [Allowing only some sites to call the API](../../framework/how-to/rest-api/allow-only-some-sites-to-call-the-api.md) sets both.
+- **Accepts**: `True` or `False`. Set it to `False` with `CORS_ALLOWED_ORIGINS` to answer only some sites. [Allowing only some sites to call the API](../../framework/how-to/allow-only-some-sites-to-call-the-api.md) sets both.
 
 ### `CORS_ALLOWED_ORIGINS`
 
@@ -1330,7 +1330,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `dict[str, str or None]`
 - **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`, and the site search's `search_anon_burst` at `"30/minute"`, `search_panel_anon_burst` at `"120/minute"` and `search_anon_day` at `"1000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
 - **What it does**: How often a caller may use the API, and how often a visitor who is not signed in may use the site search at `search/`. Each kind of API caller has a burst limit over a minute and a limit over a day. A signed-in person is not limited in the site search, and a visitor over a limit gets no results and a `Retry-After` header: the results page answers `429 Too Many Requests`, and the search dialog shows the message in place of its results. `search_anon_burst` counts the results page and `search_panel_anon_burst` the dialog, which asks for results as a person types; `search_anon_day` counts both. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
-- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. [Changing the API rate limits](../../framework/how-to/rest-api/change-the-api-rate-limits.md) changes one scope at a time.
+- **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. [Changing the API rate limits](../../framework/how-to/change-the-api-rate-limits.md) changes one scope at a time.
 
 ### `FAIRDM_API_DESCRIPTION`
 
@@ -1365,7 +1365,7 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `str` or `None`
 - **Default**: Not set, which lets every signed-in person hold API tokens.
 - **What it does**: Names a function that decides who may see and use the API tokens pages. The function takes the signed-in user and returns whether they may. A visitor who is not signed in may never use them, and the function is not asked.
-- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. [Restricting API tokens to some people](../../framework/how-to/rest-api/restrict-api-tokens-to-some-people.md) writes such a function.
+- **Accepts**: A dotted import path to a function, such as `"myportal.access.may_hold_tokens"`, or `None`. A path that does not import raises `ImportError`. [Restricting API tokens to some people](../../framework/how-to/restrict-api-tokens-to-some-people.md) writes such a function.
 
 ### `NUM_PROXIES`
 
@@ -1418,11 +1418,11 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 - **Type**: `dict`
 - **Default**: `TITLE` from `FAIRDM_API_TITLE`, `DESCRIPTION` from `FAIRDM_API_DESCRIPTION`, `VERSION` `"1.0.0"`, `SERVE_INCLUDE_SCHEMA` `False`, `SWAGGER_UI_DIST` and `SWAGGER_UI_FAVICON_HREF` `"SIDECAR"`, `SCHEMA_PATH_PREFIX` `r"/api/v[0-9]+"`, `SORT_OPERATIONS` `False`, `ENUM_NAME_OVERRIDES` naming the project status, organization type and affiliation type enums, and `POSTPROCESSING_HOOKS` holding `drf_spectacular.hooks.postprocess_schema_enums` and `fairdm.api.schema.describe_api`.
 - **What it does**: Configures the OpenAPI schema and the interactive documentation. The bundled Swagger assets let the documentation work without internet access. The `describe_api` hook writes the portal's authentication, limits and paging into the description from the live settings.
-- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. [Customising the API documentation](../../framework/how-to/rest-api/customise-the-api-documentation.md) changes the title and description this way.
+- **Accepts**: drf-spectacular's format. Assign items, such as `SPECTACULAR_SETTINGS["TITLE"] = "My Portal API"`, and never a new dictionary, which drops the Swagger assets, the path prefix, the enum names and the `describe_api` hook. [Customising the API documentation](../../framework/how-to/customise-the-api-documentation.md) changes the title and description this way.
 
 ## Legal documents
 
-django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../../framework/reference/people-and-accounts/legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
+django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../../framework/reference/legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
 
 ```python
 MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [*MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS, "/status/"]

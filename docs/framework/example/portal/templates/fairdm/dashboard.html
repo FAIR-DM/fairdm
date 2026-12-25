@@ -1,0 +1,6 @@
+{% extends "fairdm/dashboard.html" %}
+{% load loan_tags %}
+{% block dashboard.attention %}
+  {% waiting_loans as loans %}
+  {% if loans %}<c-loans.waiting :loans="loans" />{% endif %}
+{% endblock dashboard.attention %}
