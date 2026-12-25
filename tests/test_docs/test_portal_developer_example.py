@@ -336,3 +336,167 @@ class TestTheTutorialPages:
         # The local env file names the portal with the name Copier asked for.
         assert "DJANGO_SITE_NAME={{ portal_name }}" in env.splitlines()
         assert "**Welcome to Sediment Cores**" in page
+
+
+TEMPLATE = REPO_ROOT / "template"
+
+
+def written_values(text):
+    """The `NAME=value` lines of an environment file or of a page's code block."""
+    return dict(re.findall(r"^\s*([A-Z][A-Z0-9_]*)=(.*)$", text, flags=re.M))
+
+
+class TestPartSevenDeploysWhatTheTemplateWrites:
+    """Part 7 sets the values that the template's production files ask for."""
+
+    PAGE = "7-deploy-it.md"
+
+    def page(self):
+        return (TUTORIAL / self.PAGE).read_text(encoding="utf-8")
+
+    def block(self):
+        """The `.env` lines the page tells the reader to set."""
+        return next(
+            block
+            for block in re.findall(r"```text\n(.*?)```", self.page(), flags=re.S)
+            if "COMPOSE_PROFILES" in block
+        )
+
+    def example_env(self):
+        return (TEMPLATE / ".env.example.jinja").read_text(encoding="utf-8")
+
+    def test_the_page_sets_every_value_the_example_file_leaves_in_angle_brackets(self):
+        asked = {
+            name
+            for name, value in written_values(self.example_env()).items()
+            if value.startswith("<")
+        }
+
+        assert asked
+        assert asked <= set(written_values(self.block()))
+
+    def test_every_variable_the_page_sets_is_one_the_example_file_names(self):
+        known = set(written_values(self.example_env()))
+
+        assert set(written_values(self.block())) <= known
+
+    def test_the_example_file_fills_in_what_the_page_says_copier_filled_in(self):
+        text = self.example_env()
+
+        for name in ("DJANGO_SITE_DOMAIN", "PORTAL_IMAGE", "S3_BUCKET_NAME"):
+            assert re.search(rf"^{name}=\S+", text, flags=re.M)
+            assert not written_values(text)[name].startswith("<")
+        assert "Copier filled in the domain, the image and the bucket's name" in (
+            self.page()
+        )
+
+    def test_the_bundled_store_is_the_profile_and_the_domain_the_page_names(self):
+        compose = (TEMPLATE / "compose.production.yaml").read_text(encoding="utf-8")
+        values = written_values(self.block())
+
+        assert "profiles: [seaweedfs]" in compose
+        assert values["COMPOSE_PROFILES"] == "seaweedfs"
+        assert values["S3_ENDPOINT_URL"] == f"https://{values['S3_DOMAIN']}"
+        assert values["S3_DOMAIN"] == "files.cores.example.org"
+
+    def test_the_commands_the_page_runs_exist(self):
+        from django.core.management import get_commands
+
+        found = set(get_commands())
+        for command in re.findall(
+            r"docker compose exec django python manage\.py (\w+)", self.page()
+        ):
+            assert command in found
+
+    def test_the_workflow_the_page_waits_for_publishes_the_image_it_names(self):
+        workflow = (TEMPLATE / ".github" / "workflows" / "image.yml.jinja").read_text(
+            encoding="utf-8"
+        )
+
+        assert workflow.startswith("name: Image\n")
+        assert "**Image**" in self.page()
+        assert "refs/heads/main) tags=" in workflow
+        assert "ghcr.io/<owner>/sediments:main" in self.page()
+        assert "ghcr.io/{{ github_owner | lower }}/{{ package_name }}" in workflow
+
+    def test_the_key_commands_are_the_ones_the_backup_guide_gives(self):
+        guide = (
+            (REPO_ROOT / "docs" / "portal-developers" / "how-to")
+            .joinpath("back-up-a-portal.md")
+            .read_text(encoding="utf-8")
+        )
+        generate = re.search(r"^gpg --quick-generate-key .*$", self.page(), flags=re.M)
+
+        assert generate.group(0) in guide
+        assert "gpg --armor --export backups@cores.example.org | awk" in self.page()
+
+    def test_the_stack_starts_the_django_service_the_page_waits_for(self):
+        compose = (TEMPLATE / "compose.production.yaml").read_text(encoding="utf-8")
+
+        assert re.search(r"^  django: &portal$", compose, flags=re.M)
+        assert "docker compose ps" in self.page()
+        assert "healthcheck:" in compose
+
+    def test_the_superuser_command_ends_with_the_line_the_page_quotes(self):
+        from django.contrib.auth.management.commands import createsuperuser
+
+        source = Path(createsuperuser.__file__).read_text(encoding="utf-8")
+
+        assert "Superuser created successfully." in source
+        assert "`Superuser created successfully.`" in self.page()
+
+    def test_plain_http_is_sent_to_https_as_the_page_says(self):
+        compose = (TEMPLATE / "compose.production.yaml").read_text(encoding="utf-8")
+
+        assert "--entrypoints.web.http.redirections.entrypoint.to=websecure" in compose
+        assert "--entrypoints.web.http.redirections.entrypoint.scheme=https" in compose
+
+
+class TestTheTutorialScreenshots:
+    """Every screenshot is a small PNG that a page includes, with a description."""
+
+    IMAGES = TUTORIAL / "images"
+    PAGES = sorted(TUTORIAL.glob("[1-7]-*.md"))
+
+    def included(self):
+        found = []
+        for page in self.PAGES:
+            found += [
+                (page.name, name, alt)
+                for name, alt in re.findall(
+                    r"\{image\} images/(\S+)\n\s*:alt: (.*)\n",
+                    page.read_text(encoding="utf-8"),
+                )
+            ]
+        return found
+
+    def test_there_are_seven_parts(self):
+        assert [page.name[0] for page in self.PAGES] == list("1234567")
+
+    @pytest.mark.parametrize("part", "1234567")
+    def test_every_part_shows_at_least_one_screenshot(self, part):
+        assert [name for page, name, _ in self.included() if page.startswith(part)]
+
+    def test_every_screenshot_a_page_includes_exists_and_starts_with_its_part(self):
+        for page, name, _ in self.included():
+            assert (self.IMAGES / name).is_file(), name
+            assert name.startswith(page[0]), (page, name)
+
+    def test_every_file_in_the_folder_is_included_by_a_page(self):
+        shown = {name for _, name, _ in self.included()}
+
+        assert {path.name for path in self.IMAGES.iterdir()} == shown
+
+    def test_each_description_says_what_the_reader_should_see(self):
+        for _, name, alt in self.included():
+            assert len(alt.split()) >= 8, name
+            assert alt.endswith("."), name
+
+    def test_each_file_is_a_png_no_wider_than_the_browser_and_under_200_kb(self):
+        from PIL import Image
+
+        for path in self.IMAGES.iterdir():
+            with Image.open(path) as image:
+                assert image.format == "PNG", path.name
+                assert image.width <= 1280, path.name
+            assert path.stat().st_size < 200 * 1024, path.name
