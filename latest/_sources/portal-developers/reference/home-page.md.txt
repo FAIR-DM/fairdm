@@ -2,7 +2,7 @@
 
 The landing page at `/` is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view's attributes and methods.
 
-The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](../../framework/reference/site-pages-and-appearance/dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
+The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`). Everyone else gets the landing page (`fairdm/landing.html`), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard's places, panels and context are described in [Dashboard page](../../framework/reference/dashboard-page.md). What a visitor sees on the screen is described in [the home screen](../../users/home.md). The settings that change the page are described in [Settings](settings.md): `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION`.
 
 The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is `fairdm.views.generic.FairDMHomeView`, routed at `/` in `fairdm.conf.urls`.
 
@@ -12,16 +12,16 @@ The page has no navigation bar, so the hero starts at the top of the window. The
 
 | Section | Block | Component | Context entry | Left out when |
 |---|---|---|---|---|
-| Hero | `landing.hero` | [`c-landing.hero`](../../framework/reference/site-pages-and-appearance/components.md#c-landinghero) | `hero`, `allow_registration` | never |
-| Figures | `landing.stats` | [`c-landing.stats`](../../framework/reference/site-pages-and-appearance/components.md#c-landingstats) | `portal_counts` | every count is zero |
-| About | `landing.about` | [`c-landing.about`](../../framework/reference/site-pages-and-appearance/components.md#c-landingabout) | `about` | never |
-| Latest datasets | `landing.datasets` | [`c-landing.datasets`](../../framework/reference/site-pages-and-appearance/components.md#c-landingdatasets) | `latest_datasets` | there is no public dataset |
-| Samples and measurements | `landing.types` | [`c-landing.types`](../../framework/reference/site-pages-and-appearance/components.md#c-landingtypes) | `sample_types`, `measurement_types` | no type is registered |
-| Community | `landing.community` | [`c-landing.community`](../../framework/reference/site-pages-and-appearance/components.md#c-landingcommunity) | `people`, `people_count`, `organizations` | there are no people and no organizations |
-| New projects | `landing.projects` | [`c-landing.projects`](../../framework/reference/site-pages-and-appearance/components.md#c-landingprojects) | `latest_projects` | there is no public project |
-| API | `landing.api` | [`c-landing.api`](../../framework/reference/site-pages-and-appearance/components.md#c-landingapi) | none: the template builds the address of the dataset endpoint | never |
-| Invitation | `landing.join` | [`c-landing.join`](../../framework/reference/site-pages-and-appearance/components.md#c-landingjoin) | `about`, `allow_registration` | never |
-| Footer | `landing.footer` | [`c-landing.footer`](../../framework/reference/site-pages-and-appearance/components.md#c-landingfooter) | `about`, `allow_registration` | never |
+| Hero | `landing.hero` | [`c-landing.hero`](../../framework/reference/components.md#c-landinghero) | `hero`, `allow_registration` | never |
+| Figures | `landing.stats` | [`c-landing.stats`](../../framework/reference/components.md#c-landingstats) | `portal_counts` | every count is zero |
+| About | `landing.about` | [`c-landing.about`](../../framework/reference/components.md#c-landingabout) | `about` | never |
+| Latest datasets | `landing.datasets` | [`c-landing.datasets`](../../framework/reference/components.md#c-landingdatasets) | `latest_datasets` | there is no public dataset |
+| Samples and measurements | `landing.types` | [`c-landing.types`](../../framework/reference/components.md#c-landingtypes) | `sample_types`, `measurement_types` | no type is registered |
+| Community | `landing.community` | [`c-landing.community`](../../framework/reference/components.md#c-landingcommunity) | `people`, `people_count`, `organizations` | there are no people and no organizations |
+| New projects | `landing.projects` | [`c-landing.projects`](../../framework/reference/components.md#c-landingprojects) | `latest_projects` | there is no public project |
+| API | `landing.api` | [`c-landing.api`](../../framework/reference/components.md#c-landingapi) | none: the template builds the address of the dataset endpoint | never |
+| Invitation | `landing.join` | [`c-landing.join`](../../framework/reference/components.md#c-landingjoin) | `about`, `allow_registration` | never |
+| Footer | `landing.footer` | [`c-landing.footer`](../../framework/reference/components.md#c-landingfooter) | `about`, `allow_registration` | never |
 
 Two more blocks complete the template:
 
@@ -96,4 +96,4 @@ The view is routed at `/` ahead of FairDM's addresses:
 :caption: config/urls.py
 ```
 
-A signed-in person's dashboard has places and panels of its own, which [adding a panel to the dashboard](../../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.md) extends.
+A signed-in person's dashboard has places and panels of its own, to which [an addon can add a panel](../../framework/guides/templates-and-components.md#placing-it-on-the-dashboard).

@@ -68,7 +68,7 @@ Measurements are stored as samples are, in a table for each type joined to one b
 
 Every measurement opens on a shared overview page. A type with a `value` has its result shown along the foot of the page's header with no template at all. To show more, add a template named `<app_label>/<model_name>_overview.html` that extends `measurement/measurement_overview.html`, as a [sample type's page](sample-types.md#a-page-of-its-own) does. In it, `measurement` is the record as its own type.
 
-A type that records its result another way fills the `overview.result` block with [`c-overview.result`](../../framework/reference/site-pages-and-appearance/components.md#c-overviewresult):
+A type that records its result another way fills the `overview.result` block with [`c-overview.result`](../../framework/reference/components.md#c-overviewresult):
 
 ```django
 {% extends "measurement/measurement_overview.html" %}
@@ -78,4 +78,4 @@ A type that records its result another way fills the `overview.result` block wit
 {% endblock overview.result %}
 ```
 
-The other blocks are listed in the [overview page blocks reference](../../framework/reference/record-pages/overview-page-blocks.md), with what each one shows.
+The other blocks are listed in the [overview page blocks reference](../../framework/reference/overview-page-blocks.md), with what each one shows.

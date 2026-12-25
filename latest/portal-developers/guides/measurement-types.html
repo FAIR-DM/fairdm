@@ -346,7 +346,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 <section id="a-page-of-its-own">
 <h2>A page of its own<a class="headerlink" aria-label="Link to this heading: A page of its own" href="#a-page-of-its-own" title="Link to this heading">¶</a></h2>
 <p>Every measurement opens on a shared overview page. A type with a <code class="docutils literal notranslate"><span class="pre">value</span></code> has its result shown along the foot of the page’s header with no template at all. To show more, add a template named <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_overview.html</span></code> that extends <code class="docutils literal notranslate"><span class="pre">measurement/measurement_overview.html</span></code>, as a <a class="reference internal" href="sample-types.html#a-page-of-its-own"><span class="std std-ref">sample type’s page</span></a> does. In it, <code class="docutils literal notranslate"><span class="pre">measurement</span></code> is the record as its own type.</p>
-<p>A type that records its result another way fills the <code class="docutils literal notranslate"><span class="pre">overview.result</span></code> block with <a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-overview-result"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.result</span></code></span></a>:</p>
+<p>A type that records its result another way fills the <code class="docutils literal notranslate"><span class="pre">overview.result</span></code> block with <a class="reference internal" href="../../framework/reference/components.html#c-overview-result"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.result</span></code></span></a>:</p>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"measurement/measurement_overview.html"</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">overview.result</span> <span class="cp">%}</span>
@@ -354,7 +354,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">overview.result</span> <span class="cp">%}</span>
 </pre></div>
 </div>
-<p>The other blocks are listed in the <a class="reference internal" href="../../framework/reference/record-pages/overview-page-blocks.html"><span class="std std-doc">overview page blocks reference</span></a>, with what each one shows.</p>
+<p>The other blocks are listed in the <a class="reference internal" href="../../framework/reference/overview-page-blocks.html"><span class="std std-doc">overview page blocks reference</span></a>, with what each one shows.</p>
 </section>
 </section>
 

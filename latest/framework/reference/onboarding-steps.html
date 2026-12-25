@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Onboarding steps" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="framework/reference/onboarding-steps.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="A new account goes through the steps in fairdm.contrib.onboarding.steps.STEPS, and everything that draws, counts or guards the flow reads that tuple. This page lists the step objects, the record th..." />
+<meta name="description" content="A new account goes through the steps in fairdm.contrib.onboarding.steps.STEPS, and everything that draws, counts or guards the flow reads that tuple. This page lists the step objects, the record th..." />
+
+    <title>Onboarding steps &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ORCID and ROR lookups" href="orcid-and-ror-lookups.html" />
+    <link rel="prev" title="Managing" href="managing.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/onboarding-steps">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Build your first addon</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first addon"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-the-addon.html">1. Set up the addon</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-add-a-loan-model.html">2. Add a loan model</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-add-a-loans-tab.html">3. Add a Loans tab</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-let-people-ask-for-a-loan.html">4. Let people ask for a loan</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-let-the-team-decide.html">5. Let the team decide</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/addons.html">Addons</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/overview-pages.html">Overview pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/views.html">Views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/templates-and-components.html">Templates and components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/records.html">Records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/record-fields.html">Record fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/permissions.html">Permissions</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/contributors-and-credit.html">Contributors and credit</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/accounts-and-profiles.html">Accounts and profiles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-rest-api.html">The REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/import-and-export.html">Import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/locations.html">Locations</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-transform-for-another-format.html">Add a transform for another format</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/allow-only-some-sites-to-call-the-api.html">Allow only some sites to call the API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/change-the-api-rate-limits.html">Change the API rate limits</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/change-who-can-open-the-control-room.html">Change who can open the control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/customise-the-api-documentation.html">Customise the API documentation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/define-a-portal-role-of-your-own.html">Define a portal role of your own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/import-people-from-orcid.html">Import people from ORCID</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/place-an-organization-on-a-map.html">Place an organization on a map</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/restrict-api-tokens-to-some-people.html">Restrict API tokens to some people</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/sync-a-profile-from-orcid-or-ror-without-celery.html">Sync a profile from ORCID or ROR without Celery</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor.html">Contributor</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="dataset.html">Dataset</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="jsonld.html">JSON-LD writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location.html">Location</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="managing.html">Managing</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="permalinks.html">Permalinks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="person.html">Person</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-forms.html">Profile forms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-helpers.html">Profile helpers</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="project.html">Project</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-fields.html">Record fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="review-requests.html">Review requests</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="site-search.html">Site search</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="table-schema.html">Table schema</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="withheld-profile.html">WithheldProfile</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/architecture.html">Architecture</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Contributing</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../contributing/index.html">Contributing to FairDM</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Contributing to FairDM"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/set-up-a-development-checkout.html">Set up a development checkout</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/make-a-change.html">Make a change and open a pull request</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/run-fairdm-outside-docker.html">Run FairDM outside Docker</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/testing/index.html">Running the tests</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/index.html">Working on the documentation</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Working on the documentation"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/document-a-change.html">Documenting features</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/cross-references.html">Cross-references</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/documentation/validation-rules.html">Validation rules</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/change-the-base-views.html">Changing the base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/rebuild-the-stylesheet.html">Rebuild the stylesheet</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/testing.html">Testing standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/code-documentation.html">Code documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/django.html">Django standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/documentation.html">Documentation standards</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../contributing/standards/writing-style.html">Writing style</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../../adr/index.html">Architecture Decision Records</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Architecture Decision Records"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0001-environment-overrides-are-found-by-existence.html">ADR 0001 — Environment overrides are found by existence, beside a known anchor</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0002-configuration-checks-run-in-production-only.html">ADR 0002 — Configuration checks run automatically in production, and nowhere else</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0003-no-working-default-for-a-security-critical-value.html">ADR 0003 — The baseline ships no working default for a security-critical value</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0004-portal-apps-precede-framework-apps.html">ADR 0004 — A portal’s apps are registered ahead of FairDM’s</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0005-a-measurement-type-nominates-its-value.html">ADR 0005 — A measurement type nominates its value; the base reports and formats it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0006-generated-components-carry-the-framework-mixins.html">ADR 0006 — What the registry generates carries the framework’s mixins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0007-every-record-has-a-page-of-its-own.html">ADR 0007 — Every record has a page of its own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0008-one-editing-page-per-record-with-its-rows-inline.html">ADR 0008 — One editing page per record, with its related rows inline</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0009-a-form-default-and-a-model-default-may-differ.html">ADR 0009 — A form’s default and a model’s default may legitimately differ</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0010-record-addresses-name-the-record-type-in-the-plural.html">ADR 0010 — Record addresses name the record type in the plural</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0011-one-navigation-entry-per-collection.html">ADR 0011 — One navigation entry per collection of pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0012-every-page-states-its-own-access-rules.html">ADR 0012 — Every page states its own access rules</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0013-a-listing-shows-published-records-only-for-everyone.html">ADR 0013 — A listing shows published records only, for everyone</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0014-publication-is-a-separate-flag-from-visibility.html">ADR 0014 — Publication is a separate flag from visibility</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.html">ADR 0015 — A record’s own dataset decides, and a row never links past it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html">ADR 0016 — The framework indexes the fields it searches by default</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0017-listings-are-addressed-and-named-apart-from-records.html">ADR 0017 — Listings are addressed and named apart from records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.html">ADR 0018 — Publication is a queryset method, not a default manager</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html">ADR 0019 — A portal role is the unit of portal-wide rights</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0020-a-missing-role-is-answered-four-ways.html">ADR 0020 — A missing role is answered four ways, and never by blocking repair</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0021-claims-and-merges-belong-to-a-named-role.html">ADR 0021 — Profile claims and merges belong to a named role, not to superusers</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0022-development-accounts-are-a-command-that-refuses.html">ADR 0022 — Development accounts are a command that refuses, not a fixture that loads</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.html">ADR 0023 — An overview page is extended through blocks, plugin methods and type templates</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0024-the-right-to-edit-a-profile-is-asked-of-the-record.html">ADR 0024 — The right to edit a profile is asked of the record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.html">ADR 0025 — A level on the contribution decides rights over a core record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0026-a-records-editing-pages-are-six-shared-pages.html">ADR 0026: A record’s editing pages are six shared pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0027-records-refer-to-each-other-by-short-identifier.html">ADR 0027 — Records refer to each other by short identifier, never by database number</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0028-api-tokens-are-created-on-the-account-pages.html">ADR 0028 — API tokens are created on the account pages, never exchanged for a password</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0029-people-and-organizations-have-their-own-api-endpoints.html">ADR 0029 — People and organizations have their own API endpoints</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0030-a-credit-carries-what-datacite-asks-of-a-creator.html">ADR 0030 — A credit on a record carries what DataCite asks of a creator</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0031-portals-run-on-postgis.html">ADR 0031 — Portals run on PostgreSQL with PostGIS</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html">ADR 0032 — A location is a value on each record, not a shared row</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.html">ADR 0033 — A measurement borrows its sample’s location only for a viewer who may open the sample</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0034-portals-build-on-the-published-base-images.html">ADR 0034 — Portals build on the base images FairDM publishes</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0035-fairdm-does-not-compress-static-files.html">ADR 0035 — FairDM does not compress static files</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.html">ADR 0036 — FairDM declares the image and database a portal runs on</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0037-autocomplete-fields-are-built-on-django-tomselect.html">ADR 0037 — Autocomplete fields are built on django-tomselect</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0038-each-autocomplete-scope-is-its-own-view.html">ADR 0038 — Each autocomplete scope is its own view</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0039-autocomplete-addresses-are-limited-per-caller.html">ADR 0039 — Autocomplete addresses are limited per caller</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0040-backup-schedules-are-periodic-tasks.html">ADR 0040 — Backup schedules are periodic tasks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0041-backups-are-encrypted-to-a-public-key.html">ADR 0041 — Backups are encrypted to a public key</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0042-a-records-permalink-is-its-portal-id-at-the-root.html">ADR 0042 — A record’s permalink is its portal ID at the portal’s root</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0043-the-operations-dashboard-is-for-superusers-only.html">ADR 0043 — The operations dashboard is for superusers only</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0044-each-part-of-a-record-is-edited-from-the-panel-that-shows-it.html">ADR 0044: Each part of a record is edited from the panel that shows it</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0045-recent-activity-is-recorded-hidden-and-read-through-the-records-rules.html">ADR 0045: Recent activity is recorded hidden and read through the records’ rules</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0046-an-import-keeps-one-row-per-file-row-with-its-outcome.html">ADR 0046: An import keeps one row per file row, with its outcome</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0047-undo-compares-a-digest-of-each-touched-record.html">ADR 0047: Undo compares a digest of each touched record</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0048-the-site-search-matches-with-each-lists-own-search.html">ADR 0048 — The site search matches with each list’s own search</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0049-a-person-with-no-name-is-held-at-the-name-step.html">ADR 0049 — A person with no name is held at the name step</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0050-the-steps-of-setting-up-are-a-tuple.html">ADR 0050 — The steps of setting up are a tuple that each feature adds to</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0051-the-setting-up-place-holds-one-element.html">ADR 0051 — The setting-up place holds one element and sits in the dashboard’s body</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html">ADR 0052 — Withholding a name moves the details out of the profile and leaves a placeholder</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0053-a-production-portal-keeps-its-files-and-backups-on-s3.html">ADR 0053 — A production portal keeps its files and backups on S3</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0054-every-metadata-format-is-defined-once-in-the-format-list.html">ADR 0054 — Every metadata format is defined once, in the format list</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
+</ul>
+</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Framework</a></li>
+    <li aria-current="page"><span class="truncate">Onboarding steps</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/onboarding-steps.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#step">Step</a></li>
+<li><a class="daisy-toc-link reference internal" href="#steps">STEPS</a></li>
+<li><a class="daisy-toc-link reference internal" href="#url-names">URL names</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding">Onboarding</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager">OnboardingManager</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#views">Views</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#stepview">StepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepsindexview">StepsIndexView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#namestepview">NameStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview">AffiliationsStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identitycontext">IdentityContext</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifiersstepview">IdentifiersStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesstepview">ProfilesStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutstepview">AboutStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#confirmstepview">ConfirmStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finishlaterview">FinishLaterView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identityview">IdentityView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationview-and-invitationansweredview">InvitationView and InvitationAnsweredView</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware">OnboardingMiddleware</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="onboarding-steps">
+<h1>Onboarding steps<a class="headerlink" aria-label="Link to this heading: Onboarding steps" href="#onboarding-steps" title="Link to this heading">¶</a></h1>
+<p>A new account goes through the steps in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.steps.STEPS</span></code>, and everything that draws, counts or guards the flow reads that tuple. This page lists the step objects, the record that remembers where a person is, each step’s view and form, the middleware that holds an account at the first step, and the picker the where-you-work step draws.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">STEPS</span>
+
+<span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">key</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">STEPS</span><span class="p">]</span>
+<span class="c1"># ['name', 'affiliations', 'identifiers', 'profiles', 'about', 'confirm']</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../guides/accounts-and-profiles.html#onboarding-steps"><span class="std std-ref">accounts guide</span></a> teaches how the flow holds an account and how to add a step.</p>
+<section id="step">
+<h2>Step<a class="headerlink" aria-label="Link to this heading: Step" href="#step" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Step</span></code> is a frozen dataclass. See <a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.steps.html#fairdm.contrib.onboarding.steps.Step" title="fairdm.contrib.onboarding.steps.Step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The name stored in <code class="docutils literal notranslate"><span class="pre">Onboarding.done</span></code> when the step is finished</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+<td><p>lazy <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>What the person reads for the step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">url_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The URL name to reverse. Every step in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code> must reverse</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>The person cannot go on without finishing the step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skippable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>The person may skip the step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">citable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>The step is one of the parts that make the person citable, so the home page lists it while it is left, a skipped one included</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">task</span></code></p></td>
+<td><p>lazy <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>What the home page asks of the person, when it differs from <code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">why</span></code></p></td>
+<td><p>lazy <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>The line under the task on the home page</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span>
+
+<span class="n">Step</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"loans"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Lending"</span><span class="p">),</span> <span class="n">url_name</span><span class="o">=</span><span class="s2">"onboarding:loans"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="steps">
+<h2>STEPS<a class="headerlink" aria-label="Link to this heading: STEPS" href="#steps" title="Link to this heading">¶</a></h2>
+<p>A step’s number is its position in the tuple, counting from 1. Nothing names a step by position, so a step that is not in the tuple is neither listed nor counted.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Address</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">url_name</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">skippable</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">citable</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">task</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Your name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/name/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:name</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Tell us your name</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">affiliations</span></code></p></td>
+<td><p>Where you work</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/where-you-work/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:affiliations</span></code></p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Add where you work</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identifiers</span></code></p></td>
+<td><p>Personal identifiers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/personal-identifiers/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:identifiers</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Link your ORCID iD</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code></p></td>
+<td><p>Is this you?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/is-this-you/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:profiles</span></code></p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">about</span></code></p></td>
+<td><p>About you</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/about-you/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:about</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">confirm</span></code></p></td>
+<td><p>Confirm</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/welcome/confirm/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">onboarding:confirm</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">why</span></code> lines are “Every record you’re credited on cites it.”, “It goes into your credits with its ROR ID.” and “It identifies you on every DOI the portal publishes.”, for the first three.</p>
+</section>
+<section id="url-names">
+<h2>URL names<a class="headerlink" aria-label="Link to this heading: URL names" href="#url-names" title="Link to this heading">¶</a></h2>
+<p>All sit in the <code class="docutils literal notranslate"><span class="pre">onboarding</span></code> namespace, and the address of each step is above.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Address</p></th>
+<th class="head"><p>View</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">welcome/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">later</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">welcome/later/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">affiliations</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">about</span></code>, <code class="docutils literal notranslate"><span class="pre">confirm</span></code></p></td>
+<td><p>The steps above</p></td>
+<td><p>The step views below</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">invitation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invitation/&lt;uuid:token&gt;/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">invitation-answered</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invitation/&lt;uuid:token&gt;/thanks/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">identity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">account-center/identity/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">organization-manage</span></code>, <code class="docutils literal notranslate"><span class="pre">organization-pick</span></code>, <code class="docutils literal notranslate"><span class="pre">organization-new</span></code>, <code class="docutils literal notranslate"><span class="pre">organization-take-control</span></code>, <code class="docutils literal notranslate"><span class="pre">organization-people</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">manage/organizations/…</span></code></p></td>
+<td><p><a class="reference internal" href="managing.html#views-before-the-people-page"><span class="std std-ref">Managing</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">review-requests</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">review/requests/</span></code></p></td>
+<td><p><a class="reference internal" href="review-requests.html"><span class="std std-doc">Review requests</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+<span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:name"</span><span class="p">)</span>  <span class="c1"># "/welcome/name/"</span>
+</pre></div>
+</div>
+</section>
+<section id="onboarding">
+<h2>Onboarding<a class="headerlink" aria-label="Link to this heading: Onboarding" href="#onboarding" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Onboarding</span></code> holds one record per person who has started, reached as <code class="docutils literal notranslate"><span class="pre">person.onboarding</span></code>. See <a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.models.html#fairdm.contrib.onboarding.models.Onboarding" title="fairdm.contrib.onboarding.models.Onboarding"><code class="xref py py-class docutils literal notranslate"><span class="pre">Onboarding</span></code></a>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">person</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OneToOneField</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The person</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">started</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeField</span></code></p></td>
+<td><p>Set on creation</p></td>
+<td><p>When they started</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">completed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DateTimeField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>When they confirmed. The only record of confirming</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Onboarding.Route.EMAIL</span></code> (<code class="docutils literal notranslate"><span class="pre">email</span></code>, “Email and password”) or <code class="docutils literal notranslate"><span class="pre">Onboarding.Route.ORCID</span></code> (<code class="docutils literal notranslate"><span class="pre">orcid</span></code>, “ORCID”), written when they sign up</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">done</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JSONField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>The keys of the steps finished or skipped</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skipped</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JSONField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>The keys of the steps skipped. A skipped step is in <code class="docutils literal notranslate"><span class="pre">done</span></code> too</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">single_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BooleanField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>The person has only one name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">independent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BooleanField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>The person works at no organization. Adding an organization clears it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mark(key,</span> <span class="pre">skipped=False)</span></code></p></td>
+<td><p>Records the key in <code class="docutils literal notranslate"><span class="pre">done</span></code>, and in <code class="docutils literal notranslate"><span class="pre">skipped</span></code> when skipped. Marking a skipped step again, not skipped, removes it from <code class="docutils literal notranslate"><span class="pre">skipped</span></code>. Saves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the person’s public name is not empty and <code class="docutils literal notranslate"><span class="pre">name</span></code> is in <code class="docutils literal notranslate"><span class="pre">done</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_of_steps(current)</span></code></p></td>
+<td><p>One dictionary per step: <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">url_name</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code> (<code class="docutils literal notranslate"><span class="pre">done</span></code>, <code class="docutils literal notranslate"><span class="pre">skipped</span></code>, <code class="docutils literal notranslate"><span class="pre">current</span></code> or <code class="docutils literal notranslate"><span class="pre">to_come</span></code>) and <code class="docutils literal notranslate"><span class="pre">can_open</span></code>. A step opens once it is done, skipped or reached, and every step opens once the person has a name</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">record</span> <span class="o">=</span> <span class="n">Onboarding</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+<span class="n">record</span><span class="o">.</span><span class="n">mark</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">,</span> <span class="n">skipped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="onboardingmanager">
+<h3>OnboardingManager<a class="headerlink" aria-label="Link to this heading: OnboardingManager" href="#onboardingmanager" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start(person)</span></code></p></td>
+<td><p>The person’s record, created the first time</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_held(user)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status_for(person)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> when the person never started, or has confirmed with nothing left and no claim waiting. Otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;parts&quot;,</span> <span class="pre">&quot;done&quot;,</span> <span class="pre">&quot;total&quot;,</span> <span class="pre">&quot;waiting&quot;}</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">parts</span></code> holds, for each citable step not yet done or skipped, then confirming, a dictionary of <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">why</span></code> and <code class="docutils literal notranslate"><span class="pre">url_name</span></code>. <code class="docutils literal notranslate"><span class="pre">total</span></code> is the number of citable steps plus one, <code class="docutils literal notranslate"><span class="pre">done</span></code> is <code class="docutils literal notranslate"><span class="pre">total</span></code> minus the parts, and <code class="docutils literal notranslate"><span class="pre">waiting</span></code> counts the person’s pending profile claims. The <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> part reads “Link your ORCID iD” for as long as <code class="docutils literal notranslate"><span class="pre">Identifying(person).orcid()</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, done or skipped, comes right after the name and is dropped once an iD is linked. A person who has confirmed is not asked to confirm again, and their parts are the iD while none is linked, where they work while they have no organization and have not said they work independently, and any step they skipped. The confirming part reads “Confirm your profile” with the line “Your profile goes live when you confirm it.”.</p>
+</section>
+</section>
+<section id="views">
+<h2>Views<a class="headerlink" aria-label="Link to this heading: Views" href="#views" title="Link to this heading">¶</a></h2>
+<p>Each step is a view extending <code class="docutils literal notranslate"><span class="pre">StepView</span></code>, which requires sign-in.</p>
+<section id="stepview">
+<h3>StepView<a class="headerlink" aria-label="Link to this heading: StepView" href="#stepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">StepView</span></code> starts the person’s record and gives the frame the run of steps. See <a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.views.html#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step_key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The step’s key</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">needs_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Redirects to the first step until the person has a name. A GET of a view with <code class="docutils literal notranslate"><span class="pre">shown_without_name</span></code> is let through</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shown_without_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>A person with no name may look at the step, and saving it waits for the name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">record</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The person’s <code class="docutils literal notranslate"><span class="pre">Onboarding</span></code>, set on dispatch</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">position()</span></code></p></td>
+<td><p>The index in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">back_url()</span></code></p></td>
+<td><p>The address of the step before, keeping the way back, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on the first</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">return_value()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">profile</span></code> when <code class="docutils literal notranslate"><span class="pre">?next=</span></code> holds it, otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">return_query()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">next_url()</span></code></p></td>
+<td><p>The person’s editing page for <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, the confirm step for <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, otherwise the next step, and the confirm step after the last</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The context holds <code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">total</span></code>, <code class="docutils literal notranslate"><span class="pre">back_url</span></code>, <code class="docutils literal notranslate"><span class="pre">return_query</span></code>, <code class="docutils literal notranslate"><span class="pre">completed</span></code>, <code class="docutils literal notranslate"><span class="pre">can_finish_later</span></code> (not confirmed and has a name) and <code class="docutils literal notranslate"><span class="pre">can_sign_out</span></code> (not confirmed and no name). <code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;next&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">RETURN_VALUES</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;confirm&quot;,</span> <span class="pre">&quot;profile&quot;)</span></code>, compared with the query and never used as an address, and the form and Back both keep the query.</p>
+</section>
+<section id="stepsindexview">
+<h3>StepsIndexView<a class="headerlink" aria-label="Link to this heading: StepsIndexView" href="#stepsindexview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/</span></code> redirects to <code class="docutils literal notranslate"><span class="pre">home</span></code> for a person who has confirmed, otherwise to the first step not in <code class="docutils literal notranslate"><span class="pre">done</span></code>, and to <code class="docutils literal notranslate"><span class="pre">home</span></code> when none is left.</p>
+</section>
+<section id="namestepview">
+<h3>NameStepView<a class="headerlink" aria-label="Link to this heading: NameStepView" href="#namestepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/name/</span></code> shows <code class="docutils literal notranslate"><span class="pre">NameForm</span></code> and the other names, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code> and <code class="docutils literal notranslate"><span class="pre">Onboarding.single_name</span></code>, then marks the step.</p>
+</section>
+<section id="affiliationsstepview">
+<h3>AffiliationsStepView<a class="headerlink" aria-label="Link to this heading: AffiliationsStepView" href="#affiliationsstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/where-you-work/</span></code> needs a name. Its <code class="docutils literal notranslate"><span class="pre">stage</span></code> query values answer for htmx with a part of the picker alone, and its POST <code class="docutils literal notranslate"><span class="pre">action</span></code> values decide what the step does.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">stage</span></code> (GET)</p></th>
+<th class="head"><p>Answers with</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">results</span></code></p></td>
+<td><p>The picker’s results</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">search</span></code></p></td>
+<td><p>The picker’s search</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">details</span></code></p></td>
+<td><p>The details of the organization picked by <code class="docutils literal notranslate"><span class="pre">org</span></code> (a portal uuid), <code class="docutils literal notranslate"><span class="pre">ror</span></code> (a ROR ID, always fetched) or <code class="docutils literal notranslate"><span class="pre">org_name</span></code> (a new organization), with <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">department</span></code> starting the form</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">action</span></code> (POST)</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add</span></code></p></td>
+<td><p>Validates <code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code> and adds the affiliation through <code class="docutils literal notranslate"><span class="pre">Affiliating</span></code>, then answers htmx with <code class="docutils literal notranslate"><span class="pre">HX-Redirect</span></code> to the step and a message “Added %(organization)s.” A refused form returns the details with what was typed. A name longer than an <code class="docutils literal notranslate"><span class="pre">Organization</span></code> name allows is refused in place with “The name is longer than %(longest)d characters.”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">primary:&lt;pk&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">ended:&lt;pk&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">remove:&lt;pk&gt;</span></code></p></td>
+<td><p>Calls <code class="docutils literal notranslate"><span class="pre">make_primary</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> or <code class="docutils literal notranslate"><span class="pre">remove</span></code> of <code class="docutils literal notranslate"><span class="pre">Affiliating</span></code> on the person’s own affiliation, a 404 for another’s. A refusal is an error message</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">independent</span></code></p></td>
+<td><p>Sets <code class="docutils literal notranslate"><span class="pre">Onboarding.independent</span></code>, marks the step and goes on</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">continue</span></code></p></td>
+<td><p>Marks the step and goes on. With no affiliation and not <code class="docutils literal notranslate"><span class="pre">independent</span></code> it returns the page with status 400 and “Add where you work, or choose that you’re not affiliated with an organization.”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every ROR fetch counts against the person’s search limit. A pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. Back goes to the name step. For a person who has confirmed, the step goes on to the editing page. Each change goes through <a class="reference internal" href="affiliating.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Affiliating</span></code></span></a>.</p>
+</section>
+<section id="identitycontext">
+<h3>IdentityContext<a class="headerlink" aria-label="Link to this heading: IdentityContext" href="#identitycontext" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code> is a mixin listed before the view class it extends. It adds <code class="docutils literal notranslate"><span class="pre">orcid</span></code> (the linked iD or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">orcid_account</span></code> (the allauth account or <code class="docutils literal notranslate"><span class="pre">None</span></code>) and <code class="docutils literal notranslate"><span class="pre">orcid_available</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code> when the portal has no ORCID application). <code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code>, <code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code> and <code class="docutils literal notranslate"><span class="pre">IdentityView</span></code> use it.</p>
+</section>
+<section id="identifiersstepview">
+<h3>IdentifiersStepView<a class="headerlink" aria-label="Link to this heading: IdentifiersStepView" href="#identifiersstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/personal-identifiers/</span></code> needs a name. It draws <code class="docutils literal notranslate"><span class="pre">c-onboarding.orcid-panel</span></code> and the rows of the person’s other identifiers, and adds <code class="docutils literal notranslate"><span class="pre">ids</span></code> and <code class="docutils literal notranslate"><span class="pre">refused</span></code> to the context.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>POST</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">action=skip</span></code></p></td>
+<td><p>Marks the step skipped and saves nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p>The rows (<code class="docutils literal notranslate"><span class="pre">ids-TOTAL_FORMS</span></code> present)</p></td>
+<td><p>In one transaction saves them with <code class="docutils literal notranslate"><span class="pre">Identifying.save_other_identifiers</span></code> and marks the step. A refused row shows the page again with what was typed and records nothing</p></td>
+</tr>
+<tr class="row-even"><td><p>Neither</p></td>
+<td><p>Marks the step done and saves nothing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A saved or skipped step goes to <code class="docutils literal notranslate"><span class="pre">next_url()</span></code>, which for a person who has confirmed is the editing page. Back goes to the where-you-work step. The ORCID iD itself is kept by <a class="reference internal" href="identifying.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Identifying</span></code></span></a>.</p>
+</section>
+<section id="profilesstepview">
+<h3>ProfilesStepView<a class="headerlink" aria-label="Link to this heading: ProfilesStepView" href="#profilesstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/is-this-you/</span></code> may be looked at without a name, and saving needs one. It offers the profiles <code class="docutils literal notranslate"><span class="pre">candidates_for</span></code> finds, leaving out those the person already decided, as one <code class="docutils literal notranslate"><span class="pre">CardSelectMultiple</span></code> of <code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Chosen card</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A strong match</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joining.join</span></code>, and the message “%(count)d profile joined to yours. Its credits are now yours.”</p></td>
+</tr>
+<tr class="row-odd"><td><p>A name match</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joining.ask</span></code> with the person’s note, and the message “A community manager will check that profile and tell you by email.”</p></td>
+</tr>
+<tr class="row-even"><td><p>A strong match that fails with <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code></p></td>
+<td><p>The error “%(name)s can no longer be joined to your profile.” and the others continue</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cards not chosen record nothing. The step is marked either way, and the context holds <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">joined</span></code>, <code class="docutils literal notranslate"><span class="pre">pending</span></code>, <code class="docutils literal notranslate"><span class="pre">orcid_linked</span></code>, <code class="docutils literal notranslate"><span class="pre">other_names</span></code> and <code class="docutils literal notranslate"><span class="pre">claim_docs_url</span></code>. <a class="reference internal" href="profile-claiming.html#joining"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">join</span></code> and <code class="docutils literal notranslate"><span class="pre">ask</span></code></span></a> record a chosen card.</p>
+</section>
+<section id="aboutstepview">
+<h3>AboutStepView<a class="headerlink" aria-label="Link to this heading: AboutStepView" href="#aboutstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/about-you/</span></code> needs a name. It shows <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code> and the links, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> and marks the step. <code class="docutils literal notranslate"><span class="pre">action=skip</span></code> stores nothing and marks it skipped. Back goes to the Is this you? step.</p>
+</section>
+<section id="confirmstepview">
+<h3>ConfirmStepView<a class="headerlink" aria-label="Link to this heading: ConfirmStepView" href="#confirmstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/confirm/</span></code> may be looked at without a name, and confirming needs one. The context holds <code class="docutils literal notranslate"><span class="pre">person</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers_shown</span></code> (label and shown value of each other identifier), <code class="docutils literal notranslate"><span class="pre">organizations</span></code> (current ones, the primary first), and <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values. A POST sets <code class="docutils literal notranslate"><span class="pre">completed</span></code> once, adds the message “Your profile is live.” and redirects to <code class="docutils literal notranslate"><span class="pre">home</span></code>. It changes nothing on the person.</p>
+</section>
+<section id="finishlaterview">
+<h3>FinishLaterView<a class="headerlink" aria-label="Link to this heading: FinishLaterView" href="#finishlaterview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">welcome/later/</span></code> accepts POST only. For a person with a name it adds the message “Your profile is saved as it is. Pick up where you left off from your home page.” and goes to <code class="docutils literal notranslate"><span class="pre">home</span></code>. Otherwise it adds “Tell us your name first. Everything after it can wait.” and goes to the name step.</p>
+</section>
+<section id="identityview">
+<h3>IdentityView<a class="headerlink" aria-label="Link to this heading: IdentityView" href="#identityview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">account-center/identity/</span></code> requires sign-in and sits in the Account Center under an Identity group of <code class="docutils literal notranslate"><span class="pre">AccountCenterMenu</span></code>, loaded from <code class="docutils literal notranslate"><span class="pre">menus.py</span></code>. It adds <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values and:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Context key</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ids</span></code>, <code class="docutils literal notranslate"><span class="pre">refused</span></code></p></td>
+<td><p>The identifier rows, bound on a refused post, and the reasons a save was refused</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_password</span></code></p></td>
+<td><p>Whether the person can sign in with a password</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other_accounts</span></code></p></td>
+<td><p>The person’s allauth accounts other than ORCID, each shown by its provider’s name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">email_rows</span></code></p></td>
+<td><p>One dictionary per address, the primary first, with <code class="docutils literal notranslate"><span class="pre">email</span></code> and <code class="docutils literal notranslate"><span class="pre">orgs</span></code>, the person’s current organizations the address is at. Each organization’s <code class="docutils literal notranslate"><span class="pre">domains()</span></code> is read once per request</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A POST saves the rows with <code class="docutils literal notranslate"><span class="pre">Identifying.save_other_identifiers</span></code> for the signed-in person only, adds “Your identifiers are saved.” and redirects to <code class="docutils literal notranslate"><span class="pre">#identifiers</span></code>. A refused row shows the page again. A portal that turns on another allauth provider sees it listed once a person connects it.</p>
+</section>
+<section id="invitationview-and-invitationansweredview">
+<h3>InvitationView and InvitationAnsweredView<a class="headerlink" aria-label="Link to this heading: InvitationView and InvitationAnsweredView" href="#invitationview-and-invitationansweredview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code> and <code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code> need no sign-in and send <code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">same-origin</span></code>. A closed invitation renders <code class="docutils literal notranslate"><span class="pre">onboarding/join/invitation_closed.html</span></code>, and an unknown token is a 404. A valid answer of <code class="docutils literal notranslate"><span class="pre">join</span></code> puts <code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code> in the session and redirects to <code class="docutils literal notranslate"><span class="pre">account_signup?email=&lt;address&gt;</span></code>. The other two answers redirect to <code class="docutils literal notranslate"><span class="pre">invitation-answered</span></code>. <a class="reference internal" href="profile-claiming.html#invitations"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">answer</span></code></span></a> stores them.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:invitation"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"token"</span><span class="p">:</span> <span class="n">invitation</span><span class="o">.</span><span class="n">token</span><span class="p">})</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="receivers">
+<h2>Receivers<a class="headerlink" aria-label="Link to this heading: Receivers" href="#receivers" title="Link to this heading">¶</a></h2>
+<p>Defined in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.signals</span></code>, both on allauth’s <code class="docutils literal notranslate"><span class="pre">user_signed_up</span></code>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Receiver</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code></p></td>
+<td><p>Starts the person’s record and sets <code class="docutils literal notranslate"><span class="pre">route</span></code> to <code class="docutils literal notranslate"><span class="pre">orcid</span></code> when a social login signed them up, <code class="docutils literal notranslate"><span class="pre">email</span></code> otherwise</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code></p></td>
+<td><p>For each of the person’s invitations with no answer and an address they have verified, sets the answer <code class="docutils literal notranslate"><span class="pre">joined</span></code> and the time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="forms">
+<h2>Forms<a class="headerlink" aria-label="Link to this heading: Forms" href="#forms" title="Link to this heading">¶</a></h2>
+<p>All forms draw no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NameForm(person=None,</span> <span class="pre">single_name=False)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code> (150 characters each), <code class="docutils literal notranslate"><span class="pre">single_name</span></code> and <code class="docutils literal notranslate"><span class="pre">public_name</span></code> (255). The given name is required, with “Enter your given names”, or “Enter your name” when <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set. The family name is required, with “Enter your family name, or tick that you have only one name”, unless <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set, and is cleared then. <code class="docutils literal notranslate"><span class="pre">initial_for(person,</span> <span class="pre">single_name)</span></code> fills the form, leaving <code class="docutils literal notranslate"><span class="pre">public_name</span></code> empty when it is only the two names together, and <code class="docutils literal notranslate"><span class="pre">stored_name()</span></code> returns the public name given, otherwise the two names together</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></p></td>
+<td><p>One other name as <code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code>. <code class="docutils literal notranslate"><span class="pre">joined()</span></code> returns it as stored, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for an empty or deleted row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></p></td>
+<td><p>Rows of <code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code> built on <code class="docutils literal notranslate"><span class="pre">BaseOtherNameFormSet</span></code>, with deletion and at most <code class="docutils literal notranslate"><span class="pre">MAX_OTHER_NAMES</span></code> (10). <code class="docutils literal notranslate"><span class="pre">for_names(names,</span> <span class="pre">**kwargs)</span></code> builds a row for each stored name, split at the last space with a single word as a family name, and <code class="docutils literal notranslate"><span class="pre">names()</span></code> returns the stored string of every kept row</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">join_names(given,</span> <span class="pre">family)</span></code></p></td>
+<td><p>The two names with a space, leaving out an empty one</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm(new_org=False,</span> <span class="pre">first=False)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial dates not in the future, <code class="docutils literal notranslate"><span class="pre">end</span></code> not before <code class="docutils literal notranslate"><span class="pre">start</span></code> at each date’s precision, with “This is before the date you started.”) and <code class="docutils literal notranslate"><span class="pre">main</span></code>. <code class="docutils literal notranslate"><span class="pre">new_org</span></code> adds <code class="docutils literal notranslate"><span class="pre">type</span></code> (default <code class="docutils literal notranslate"><span class="pre">OrganizationType.OTHER</span></code>) and <code class="docutils literal notranslate"><span class="pre">city</span></code>, and <code class="docutils literal notranslate"><span class="pre">first</span></code> leaves out <code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></p></td>
+<td><p>A model form on <code class="docutils literal notranslate"><span class="pre">Person</span></code> with <code class="docutils literal notranslate"><span class="pre">image</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code> (up to 1500 characters)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LinkForm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code>, up to 500 characters, drawn after a fixed <code class="docutils literal notranslate"><span class="pre">https://</span></code>. A bare address is stored with <code class="docutils literal notranslate"><span class="pre">https://</span></code>, a typed <code class="docutils literal notranslate"><span class="pre">https://</span></code> is not doubled, and <code class="docutils literal notranslate"><span class="pre">http://</span></code> or anything that is not a web address is refused. A stored address shows without its leading <code class="docutils literal notranslate"><span class="pre">https://</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">links()</span></code> returns the address of every kept, non-empty row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link_formset_class(count)</span></code></p></td>
+<td><p>A links formset class allowing <code class="docutils literal notranslate"><span class="pre">max(MAX_LINKS,</span> <span class="pre">count)</span></code> rows, so a profile with more than three links keeps them all. <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code> is 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IdentifierForm(person=None)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type</span></code> (ResearcherID or ISNI) and <code class="docutils literal notranslate"><span class="pre">value</span></code> (100 characters). An empty row is ignored. Refused: a type with no value, “Enter the identifier, or remove this row.”, a value with no type, “Choose what kind of identifier this is.”, a value not in the format, “That is not in the %(label)s format, such as %(example)s.”, a value another profile holds, “Another profile in the portal already holds that %(label)s.” The cleaned value is the stored one</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></p></td>
+<td><p>Refuses a second row of one type with “You have already given an identifier of this type.”. <code class="docutils literal notranslate"><span class="pre">rows()</span></code> returns the <code class="docutils literal notranslate"><span class="pre">(type,</span> <span class="pre">value)</span></code> of every kept, non-empty row</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier_formset(person,</span> <span class="pre">data=None)</span></code></p></td>
+<td><p>At most one row per offered type, prefix <code class="docutils literal notranslate"><span class="pre">ids</span></code>. Bound to <code class="docutils literal notranslate"><span class="pre">data</span></code> when given, otherwise filled from the ResearcherID and ISNI the person holds, or one empty row</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProfilesForm(candidates=())</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code> (cards) and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000 characters). <code class="docutils literal notranslate"><span class="pre">candidates</span></code> maps a profile’s key to its <code class="docutils literal notranslate"><span class="pre">Candidate</span></code>, <code class="docutils literal notranslate"><span class="pre">needs_review</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> when any card matched by name only, and <code class="docutils literal notranslate"><span class="pre">chosen()</span></code> returns the selected candidates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">answer</span></code> (<code class="docutils literal notranslate"><span class="pre">InvitationForm.JOIN</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;join&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;not-me&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;object&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">objection</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000). <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> requires an objection, “Choose why you would like not to be listed.”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other constants are the key names <code class="docutils literal notranslate"><span class="pre">NAME_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">AFFILIATIONS_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">PROFILES_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code> and <code class="docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code>, the formset prefixes <code class="docutils literal notranslate"><span class="pre">OTHER_NAMES_PREFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">others</span></code>) and <code class="docutils literal notranslate"><span class="pre">LINKS_PREFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">links</span></code>), and <code class="docutils literal notranslate"><span class="pre">CLAIM_DOCS_URL</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentifierForm</span>
+
+<span class="n">form</span> <span class="o">=</span> <span class="n">IdentifierForm</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">RESEARCHER_ID</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"a-1234-2008"</span><span class="p">},</span> <span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
+<span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+<span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># "A-1234-2008"</span>
+</pre></div>
+</div>
+</section>
+<section id="onboardingmiddleware">
+<h2>OnboardingMiddleware<a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware" href="#onboardingmiddleware" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code> redirects a page load from a held account to <code class="docutils literal notranslate"><span class="pre">onboarding:name</span></code>, after starting the account’s record. It belongs in <code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span></code> after <code class="docutils literal notranslate"><span class="pre">allauth.account.middleware.AccountMiddleware</span></code>. See <a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.middleware.html#fairdm.contrib.onboarding.middleware.OnboardingMiddleware" title="fairdm.contrib.onboarding.middleware.OnboardingMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a>.</p>
+<p>A page load is a <code class="docutils literal notranslate"><span class="pre">GET</span></code> whose <code class="docutils literal notranslate"><span class="pre">Accept</span></code> header includes <code class="docutils literal notranslate"><span class="pre">text/html</span></code> and that has no <code class="docutils literal notranslate"><span class="pre">HX-Request</span></code> header, read from <code class="docutils literal notranslate"><span class="pre">request.headers</span></code> because the htmx middleware runs later. A post, an htmx request and a request that does not accept HTML are never redirected. Which addresses stay open is decided from the route the address resolves to, never from a prefix, and an address that resolves to nothing stays open.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class attribute</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open_namespaces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mvp_compliance</span></code>, <code class="docutils literal notranslate"><span class="pre">admin</span></code>, <code class="docutils literal notranslate"><span class="pre">api</span></code> and <code class="docutils literal notranslate"><span class="pre">hijack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">open_onboarding_names</span></code></p></td>
+<td><p>The URL names in <code class="docutils literal notranslate"><span class="pre">onboarding</span></code> that stay open: the <code class="docutils literal notranslate"><span class="pre">url_name</span></code> of every step, <code class="docutils literal notranslate"><span class="pre">index</span></code>, <code class="docutils literal notranslate"><span class="pre">later</span></code>, <code class="docutils literal notranslate"><span class="pre">invitation</span></code>, <code class="docutils literal notranslate"><span class="pre">invitation-answered</span></code> and <code class="docutils literal notranslate"><span class="pre">identity</span></code>. The organization pages and the review page are held like the rest of the portal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open_url_names</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set_language</span></code> and <code class="docutils literal notranslate"><span class="pre">javascript-catalog</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">open_url_name_prefixes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">account_</span></code> and <code class="docutils literal notranslate"><span class="pre">socialaccount_</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An address whose view comes from a module starting with <code class="docutils literal notranslate"><span class="pre">allauth.</span></code>, and one under <code class="docutils literal notranslate"><span class="pre">STATIC_URL</span></code> or <code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code>, stays open too. A step added to <code class="docutils literal notranslate"><span class="pre">STEPS</span></code> is open without a change here, because the names are built from the tuple.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_page_load(request)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for a <code class="docutils literal notranslate"><span class="pre">GET</span></code> that accepts HTML and is not an htmx request</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_held(request)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the account is held and the address is not open. Starts the record when it is</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_open(request)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for an address a held account may open</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">NAME_URL</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;onboarding:name&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"allauth.account.middleware.AccountMiddleware"</span><span class="p">,</span>
+    <span class="s2">"fairdm.contrib.onboarding.middleware.OnboardingMiddleware"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="the-organization-picker">
+<h2>The organization picker<a class="headerlink" aria-label="Link to this heading: The organization picker" href="#the-organization-picker" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AffiliationPicker(person,</span> <span class="pre">query,</span> <span class="pre">here)</span></code> builds what the picker on the where-you-work step lists, and <code class="docutils literal notranslate"><span class="pre">context()</span></code> returns it. <code class="docutils literal notranslate"><span class="pre">here</span></code> is the step’s address with a query in it, which each row’s address extends. <code class="docutils literal notranslate"><span class="pre">affiliation_results(person,</span> <span class="pre">query,</span> <span class="pre">here)</span></code> returns the same dictionary. See <a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.AffiliationPicker" title="fairdm.contrib.onboarding.picker.AffiliationPicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationPicker</span></code></a>.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">query</span></code></p></td>
+<td><p>What was typed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orcid</span></code></p></td>
+<td><p>The organizations on the person’s ORCID record that they do not have, narrowed by the query, each with its dates and department in its address. Empty when the person has no valid iD</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">orcid_label</span></code></p></td>
+<td><p>“From your ORCID record”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">others</span></code></p></td>
+<td><p>The portal’s organizations the person does not have, as <code class="docutils literal notranslate"><span class="pre">(organization,</span> <span class="pre">address)</span></code>, narrowed by name and other names</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ror</span></code></p></td>
+<td><p>The active organizations ROR finds that the portal does not hold under their ROR ID, each marked New. Only once <code class="docutils literal notranslate"><span class="pre">ROR_MIN_CHARACTERS</span></code> (3) characters are typed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ror_unavailable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when ROR could not be asked or the person reached the search limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pick_icon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plus</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">new_row</span></code></p></td>
+<td><p>The typed name offered as a new organization, when no listed organization carries it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The constants are <code class="docutils literal notranslate"><span class="pre">ROR_MIN_CHARACTERS</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR_ADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">https://ror.org/{}</span></code>), and <code class="docutils literal notranslate"><span class="pre">MANAGE_PICKER</span></code> and <code class="docutils literal notranslate"><span class="pre">PARENT_PICKER</span></code>, the label, placeholder and <code class="docutils literal notranslate"><span class="pre">organizations=True</span></code> that the organization pages’ searches read. <code class="docutils literal notranslate"><span class="pre">OrganizationPicker</span></code> and the organization pages are in <a class="reference internal" href="managing.html#organizationpicker"><span class="std std-ref">Managing</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">affiliation_results</span>
+
+<span class="n">affiliation_results</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"Geological"</span><span class="p">,</span> <span class="s2">"/welcome/where-you-work/?x=1"</span><span class="p">)[</span><span class="s2">"new_row"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="managing.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Managing</span></span>
+              </a>
+              <a href="orcid-and-ror-lookups.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">ORCID and ROR lookups</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#step">Step</a></li>
+<li><a class="daisy-toc-link reference internal" href="#steps">STEPS</a></li>
+<li><a class="daisy-toc-link reference internal" href="#url-names">URL names</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding">Onboarding</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager">OnboardingManager</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#views">Views</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#stepview">StepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepsindexview">StepsIndexView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#namestepview">NameStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview">AffiliationsStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identitycontext">IdentityContext</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifiersstepview">IdentifiersStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesstepview">ProfilesStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutstepview">AboutStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#confirmstepview">ConfirmStepView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finishlaterview">FinishLaterView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#identityview">IdentityView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationview-and-invitationansweredview">InvitationView and InvitationAnsweredView</a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware">OnboardingMiddleware</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

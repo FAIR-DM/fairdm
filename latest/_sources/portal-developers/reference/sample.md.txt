@@ -20,7 +20,7 @@ Saving a bare `Sample` by any route raises a `ValidationError`, and `full_clean(
 
 ## Fields
 
-A sample has the fields of [every record](../../framework/reference/data-model/index.md#fields-every-record-has) and these.
+A sample has the fields of [every record](../../framework/guides/records.md#what-every-record-has) and these.
 
 | Field | Type | Default | What it does | Accepts |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ A sample has the fields of [every record](../../framework/reference/data-model/i
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The sample's credits. | |
 | `related` | `ManyToManyField` to `Sample` through `SampleRelation` | Empty | The samples this one is related to. Not symmetrical. Related name `related_from`. | Samples. Optional. |
 
-Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](../../framework/reference/data-model/location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
+Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](../../framework/reference/location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
 ```python
 from django.contrib.gis.geos import Point
@@ -144,7 +144,7 @@ sample.descriptions.count()  # 1
 | `source` | `ForeignKey` to `Sample` | None | The child. Related name `related_samples`. | A sample. |
 | `target` | `ForeignKey` to `Sample` | None | The parent. Related name `related_to`. | A sample. |
 
-The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. [Recording sample relationships](../../framework/how-to/data-in-code/record-sample-relationships.md) covers the steps.
+The combination of source, target and type is unique. Both `clean()` and `save()` refuse a sample related to itself and a link whose reverse already exists with the same type. The [Records guide](../../framework/guides/records.md#sample-relationships) covers the steps.
 
 ```python
 from fairdm.core.sample.models import SampleRelation
@@ -201,7 +201,7 @@ Sample.objects.instance_of(SedimentSample).visible_to(request.user).with_related
 SedimentSample.objects.published().outside_private_projects()
 ```
 
-`inside`, `within_distance` and `nearest` are described on [Location fields](../../framework/reference/data-model/location.md). The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.md).
+`inside`, `within_distance` and `nearest` are described on [Location fields](../../framework/reference/location.md). The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
 
 ## Meta
 

@@ -259,7 +259,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="home-page">
 <h1>Home page<a class="headerlink" aria-label="Link to this heading: Home page" href="#home-page" title="Link to this heading">¶</a></h1>
 <p>The landing page at <code class="docutils literal notranslate"><span class="pre">/</span></code> is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view’s attributes and methods.</p>
-<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>). Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard’s places, panels and context are described in <a class="reference internal" href="../../framework/reference/site-pages-and-appearance/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>. What a visitor sees on the screen is described in <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The settings that change the page are described in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>: <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code>.</p>
+<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>). Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard’s places, panels and context are described in <a class="reference internal" href="../../framework/reference/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>. What a visitor sees on the screen is described in <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The settings that change the page are described in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>: <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code>.</p>
 <p>The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is <code class="docutils literal notranslate"><span class="pre">fairdm.views.generic.FairDMHomeView</span></code>, routed at <code class="docutils literal notranslate"><span class="pre">/</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.conf.urls</span></code>.</p>
 <section id="sections">
 <h2>Sections<a class="headerlink" aria-label="Link to this heading: Sections" href="#sections" title="Link to this heading">¶</a></h2>
@@ -276,61 +276,61 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p>Hero</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.hero</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-hero"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.hero</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-hero"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.hero</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hero</span></code>, <code class="docutils literal notranslate"><span class="pre">allow_registration</span></code></p></td>
 <td><p>never</p></td>
 </tr>
 <tr class="row-odd"><td><p>Figures</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.stats</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-stats"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.stats</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-stats"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.stats</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">portal_counts</span></code></p></td>
 <td><p>every count is zero</p></td>
 </tr>
 <tr class="row-even"><td><p>About</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.about</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-about"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.about</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-about"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.about</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">about</span></code></p></td>
 <td><p>never</p></td>
 </tr>
 <tr class="row-odd"><td><p>Latest datasets</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.datasets</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-datasets"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.datasets</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-datasets"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.datasets</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">latest_datasets</span></code></p></td>
 <td><p>there is no public dataset</p></td>
 </tr>
 <tr class="row-even"><td><p>Samples and measurements</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.types</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-types"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.types</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-types"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.types</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sample_types</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_types</span></code></p></td>
 <td><p>no type is registered</p></td>
 </tr>
 <tr class="row-odd"><td><p>Community</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.community</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-community"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.community</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-community"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.community</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">people</span></code>, <code class="docutils literal notranslate"><span class="pre">people_count</span></code>, <code class="docutils literal notranslate"><span class="pre">organizations</span></code></p></td>
 <td><p>there are no people and no organizations</p></td>
 </tr>
 <tr class="row-even"><td><p>New projects</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.projects</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-projects"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.projects</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-projects"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.projects</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">latest_projects</span></code></p></td>
 <td><p>there is no public project</p></td>
 </tr>
 <tr class="row-odd"><td><p>API</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.api</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-api"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.api</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-api"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.api</span></code></span></a></p></td>
 <td><p>none: the template builds the address of the dataset endpoint</p></td>
 <td><p>never</p></td>
 </tr>
 <tr class="row-even"><td><p>Invitation</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.join</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-join"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.join</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-join"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.join</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">about</span></code>, <code class="docutils literal notranslate"><span class="pre">allow_registration</span></code></p></td>
 <td><p>never</p></td>
 </tr>
 <tr class="row-odd"><td><p>Footer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">landing.footer</span></code></p></td>
-<td><p><a class="reference internal" href="../../framework/reference/site-pages-and-appearance/components.html#c-landing-footer"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.footer</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../../framework/reference/components.html#c-landing-footer"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-landing.footer</span></code></span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">about</span></code>, <code class="docutils literal notranslate"><span class="pre">allow_registration</span></code></p></td>
 <td><p>never</p></td>
 </tr>
@@ -518,7 +518,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>A signed-in person’s dashboard has places and panels of its own, which <a class="reference internal" href="../../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.html"><span class="std std-doc">adding a panel to the dashboard</span></a> extends.</p>
+<p>A signed-in person’s dashboard has places and panels of its own, to which <a class="reference internal" href="../../framework/guides/templates-and-components.html#placing-it-on-the-dashboard"><span class="std std-ref">an addon can add a panel</span></a>.</p>
 </section>
 </section>
 </section>

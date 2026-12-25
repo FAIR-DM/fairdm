@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="contributing/change-the-base-views.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="This page is for maintainers who change the view classes in fairdm/views/base.py. How a portal developer uses those classes is in Base views, and why they are layered is in How FairDM views are lay..." />
-<meta name="description" content="This page is for maintainers who change the view classes in fairdm/views/base.py. How a portal developer uses those classes is in Base views, and why they are layered is in How FairDM views are lay..." />
+<meta property="og:description" content="This page is for maintainers who change the view classes in fairdm/views/base.py. How a portal developer uses those classes is in Base views, and why they are layered is in the Views guide. Keep th..." />
+<meta name="description" content="This page is for maintainers who change the view classes in fairdm/views/base.py. How a portal developer uses those classes is in Base views, and why they are layered is in the Views guide. Keep th..." />
 
     <title>Changing the base views &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -169,142 +169,80 @@ commentsRunWhenDOMLoaded(addUtterances);
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
           
 <nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/tutorial/index.html">Build your first addon</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Build your first addon"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/tutorial/1-set-up-the-addon.html">1. Set up the addon</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/tutorial/2-add-a-loan-model.html">2. Add a loan model</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/tutorial/3-add-a-loans-tab.html">3. Add a Loans tab</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/tutorial/4-let-people-ask-for-a-loan.html">4. Let people ask for a loan</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/tutorial/5-let-the-team-decide.html">5. Let the team decide</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/addons.html">Addons</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/overview-pages.html">Overview pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/views.html">Views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/templates-and-components.html">Templates and components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/the-registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/records.html">Records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/record-fields.html">Record fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/permissions.html">Permissions</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/contributors-and-credit.html">Contributors and credit</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/accounts-and-profiles.html">Accounts and profiles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/the-rest-api.html">The REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/import-and-export.html">Import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/guides/locations.html">Locations</a></li>
+</ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/index.html">Extending pages</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Extending pages"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/create-a-plugin.html">Create a plugin</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/add-pages-to-a-plugin.html">Add pages to a plugin</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/restrict-a-plugin-to-some-users.html">Restrict a plugin to some users</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/create-an-addon.html">Create an addon</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/extend-an-overview-page.html">Extend an overview page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/add-an-action-to-an-overview-page.html">Add an action to an overview page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/add-a-panel-to-the-dashboard.html">Add a panel to the dashboard</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/customise-a-generated-component.html">Customise a generated component</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/render-markdown-in-a-template.html">Render markdown in a template</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/change-how-the-team-page-looks.html">Change how the team page looks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/extending-pages/change-what-the-edit-details-page-offers.html">Change what the edit details page offers</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/index.html">Forms and lists in code</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Forms and lists in code"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/add-a-record-field-to-a-form.html">Add a record field to a form</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/narrow-a-record-field-by-another-field.html">Narrow a record field by another field</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/restrict-a-record-field-to-one-sample-type.html">Restrict a record field to one sample type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/add-search-and-sort-to-a-list-view.html">Add search and sort to a list view</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/filter-a-list-by-a-record.html">Filter a list by a record</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/filter-projects-by-vocabulary-keywords.html">Filter projects by vocabulary keywords</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/use-a-sample-form-in-a-view.html">Use a sample form in a view</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/add-queryset-methods-to-a-measurement-type.html">Add queryset methods to a measurement type</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/forms-and-lists-in-code/loop-over-the-registered-types.html">Loop over the registered types</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/index.html">Data in code</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Data in code"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/record-sample-relationships.html">Record sample relationships</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/find-records-by-where-they-are.html">Find records by where they are</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/import-and-export-locations.html">Import and export locations</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/place-an-organization-on-a-map.html">Place an organization on a map</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/register-an-import-definition.html">Register an import definition</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/data-in-code/add-a-transform-for-another-format.html">Add a transform for another format</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/index.html">People and accounts</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in People and accounts"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/credit-a-person-on-a-record.html">Credit a person on a record</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/create-a-ghost-person.html">Create a ghost person</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/import-people-from-orcid.html">Import people from a list of ORCID iDs</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/sync-a-profile-from-orcid-or-ror-without-celery.html">Sync a profile from ORCID or ROR without Celery</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/customise-the-profile-form.html">Customise the profile form</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/extend-the-profile-claiming-flow.html">Extend the profile-claiming flow</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/people-and-accounts/configure-the-agreement-check.html">Configure the agreement check</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/roles-and-permissions/index.html">Roles and permissions</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Roles and permissions"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/roles-and-permissions/define-a-portal-role-of-your-own.html">Define a portal role of your own</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/roles-and-permissions/change-who-can-open-the-control-room.html">Change who can open the control room</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/roles-and-permissions/grant-object-permissions-on-polymorphic-models.html">Grant object permissions on a polymorphic model</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/roles-and-permissions/show-part-of-a-page-to-a-records-team.html">Show part of a page to a record’s team</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/index.html">REST API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in REST API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/add-a-viewset-to-the-api-router.html">Add a viewset to the API router</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/customise-the-api-documentation.html">Customise the API documentation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/change-the-api-rate-limits.html">Change the API rate limits</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/allow-only-some-sites-to-call-the-api.html">Allow only some sites to call the API</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/rest-api/restrict-api-tokens-to-some-people.html">Restrict API tokens to some people</a></li>
-</ul>
-</li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/add-a-transform-for-another-format.html">Add a transform for another format</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/allow-only-some-sites-to-call-the-api.html">Allow only some sites to call the API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/change-the-api-rate-limits.html">Change the API rate limits</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/change-who-can-open-the-control-room.html">Change who can open the control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/customise-the-api-documentation.html">Customise the API documentation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/define-a-portal-role-of-your-own.html">Define a portal role of your own</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/import-people-from-orcid.html">Import people from ORCID</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/place-an-organization-on-a-map.html">Place an organization on a map</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/restrict-api-tokens-to-some-people.html">Restrict API tokens to some people</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/how-to/sync-a-profile-from-orcid-or-ror-without-celery.html">Sync a profile from ORCID or ROR without Celery</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/data-model/index.html">Data model</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Data model"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/data-model/project.html">Project</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/data-model/dataset.html">Dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/data-model/location.html">Location</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/registering-types/index.html">Registering types</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Registering types"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/registering-types/registry.html">The registry</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/site-pages-and-appearance/index.html">Site pages and appearance</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Site pages and appearance"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/site-pages-and-appearance/components.html">Components</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/site-pages-and-appearance/template-tags.html">Template tags</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/site-pages-and-appearance/dashboard-page.html">Dashboard page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/site-pages-and-appearance/site-search.html">Site search</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/index.html">Record pages</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Record pages"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/base-views.html">Base views</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/overview-page-blocks.html">Overview page blocks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/record-editing-pages.html">Record editing pages</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/recent-activity.html">Recent activity</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-pages/permalinks.html">Permalinks</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/forms-and-filters/index.html">Forms and filters</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Forms and filters"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/forms-and-filters/record-fields.html">Record fields</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/plugins-and-addons/index.html">Plugins and addons</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Plugins and addons"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/plugins-and-addons/plugins.html">Plugins</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/plugins-and-addons/overview-plugins.html">Overview plugins</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/index.html">People and accounts</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in People and accounts"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/contributor.html">Contributor</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/person.html">Person</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/organization.html">Organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/affiliation.html">Affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/organization-request.html">OrganizationRequest</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/withheld-profile.html">WithheldProfile</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/contribution.html">Contribution</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/contributor-identifier.html">ContributorIdentifier</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/profile-helpers.html">Profile helpers</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/profile-forms.html">Profile forms</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/transforms.html">Transforms</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/affiliating.html">Affiliating</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/crediting.html">Crediting</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/identifying.html">Identifying</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/managing.html">Managing</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/profile-claiming.html">Profile claiming</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/onboarding-steps.html">Onboarding steps</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/legal-documents.html">Legal documents</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/people-and-accounts/review-requests.html">Review requests</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/roles-and-permissions/index.html">Roles and permissions</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Roles and permissions"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/roles-and-permissions/portal-roles.html">Portal roles in code</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/roles-and-permissions/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/index.html">Import and export</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Import and export"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/records-import.html">Records import</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/records-export.html">Records export</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/table-schema.html">Table schema</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/datacite.html">DataCite writer</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/import-and-export/jsonld.html">JSON-LD writer</a></li>
-</ul>
-</li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/contributor.html">Contributor</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/dataset.html">Dataset</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/jsonld.html">JSON-LD writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/location.html">Location</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/managing.html">Managing</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/onboarding-steps.html">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/permalinks.html">Permalinks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/person.html">Person</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/profile-forms.html">Profile forms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/profile-helpers.html">Profile helpers</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/project.html">Project</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
@@ -332,13 +270,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/record-fields.html">Record fields</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/review-requests.html">Review requests</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/site-search.html">Site search</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/table-schema.html">Table schema</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/withheld-profile.html">WithheldProfile</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/explanation/how-fairdm-views-are-layered.html">How FairDM views are layered</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/explanation/how-markdown-is-sanitised.html">How markdown is sanitised</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/explanation/how-record-fields-decide-what-to-offer.html">How record fields decide what to offer</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/explanation/file-import-and-export.html">File import and export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Contributing</span></p>
 <ul class="daisy-nav-list">
@@ -457,7 +405,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="changing-the-base-views">
 <h1>Changing the base views<a class="headerlink" aria-label="Link to this heading: Changing the base views" href="#changing-the-base-views" title="Link to this heading">¶</a></h1>
-<p>This page is for maintainers who change the view classes in <code class="docutils literal notranslate"><span class="pre">fairdm/views/base.py</span></code>. How a portal developer uses those classes is in <a class="reference internal" href="../framework/reference/record-pages/base-views.html"><span class="std std-doc">Base views</span></a>, and why they are layered is in <a class="reference internal" href="../framework/explanation/how-fairdm-views-are-layered.html"><span class="std std-doc">How FairDM views are layered</span></a>.</p>
+<p>This page is for maintainers who change the view classes in <code class="docutils literal notranslate"><span class="pre">fairdm/views/base.py</span></code>. How a portal developer uses those classes is in <a class="reference internal" href="../framework/reference/base-views.html"><span class="std std-doc">Base views</span></a>, and why they are layered is in the <a class="reference internal" href="../framework/guides/views.html"><span class="std std-doc">Views guide</span></a>.</p>
 <section id="keep-the-layer-thin">
 <h2>Keep the layer thin<a class="headerlink" aria-label="Link to this heading: Keep the layer thin" href="#keep-the-layer-thin" title="Link to this heading">¶</a></h2>
 <p>Each of the seven classes is django-meta’s <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> listed ahead of one django-mvp view. Add behaviour here only when every portal view should receive it. Behaviour that belongs to one page goes in that page’s view.</p>

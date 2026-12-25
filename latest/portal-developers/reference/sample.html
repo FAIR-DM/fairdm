@@ -279,7 +279,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
-<p>A sample has the fields of <a class="reference internal" href="../../framework/reference/data-model/index.html#fields-every-record-has"><span class="std std-ref">every record</span></a> and these.</p>
+<p>A sample has the fields of <a class="reference internal" href="../../framework/guides/records.html#what-every-record-has"><span class="std std-ref">every record</span></a> and these.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -347,7 +347,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on <a class="reference internal" href="../../framework/reference/data-model/location.html"><span class="std std-doc">Location fields</span></a>. The reasoning for keeping a location on each record is in <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">ADR 0032</span></a>.</p>
+<p>Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a>. The reasoning for keeping a location on each record is in <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">ADR 0032</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
@@ -528,7 +528,7 @@ of the same name from base class 'Sample'.
 </tbody>
 </table>
 </div>
-<p>The combination of source, target and type is unique. Both <code class="docutils literal notranslate"><span class="pre">clean()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code> refuse a sample related to itself and a link whose reverse already exists with the same type. <a class="reference internal" href="../../framework/how-to/data-in-code/record-sample-relationships.html"><span class="std std-doc">Recording sample relationships</span></a> covers the steps.</p>
+<p>The combination of source, target and type is unique. Both <code class="docutils literal notranslate"><span class="pre">clean()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code> refuse a sample related to itself and a link whose reverse already exists with the same type. The <a class="reference internal" href="../../framework/guides/records.html#sample-relationships"><span class="std std-ref">Records guide</span></a> covers the steps.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleRelation</span>
 
 <span class="n">SampleRelation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">slice_</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">core</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"child_of"</span><span class="p">)</span>
@@ -639,7 +639,7 @@ of the same name from base class 'Sample'.
 <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">published</span><span class="p">()</span><span class="o">.</span><span class="n">outside_private_projects</span><span class="p">()</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">within_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">nearest</span></code> are described on <a class="reference internal" href="../../framework/reference/data-model/location.html"><span class="std std-doc">Location fields</span></a>. The visibility and level methods are described on <a class="reference internal" href="../../framework/reference/roles-and-permissions/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">within_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">nearest</span></code> are described on <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a>. The visibility and level methods are described on <a class="reference internal" href="../../framework/reference/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 </section>
 <section id="meta">
 <h2>Meta<a class="headerlink" aria-label="Link to this heading: Meta" href="#meta" title="Link to this heading">¶</a></h2>

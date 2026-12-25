@@ -12,7 +12,7 @@ The layout is the `c-sign-in.split` component from daisy-cotton-ext, which FairD
 
 ## The pane
 
-The pane is the [`c-entrance.aside`](../../framework/reference/site-pages-and-appearance/components.md#c-entranceaside) component. It shows these lines:
+The pane is the [`c-entrance.aside`](../../framework/reference/components.md#c-entranceaside) component. It shows these lines:
 
 | Line | Where it comes from |
 |---|---|

@@ -1,0 +1,82 @@
+# WithheldProfile
+
+{py:class}`~fairdm.contrib.contributors.models.WithheldProfile` keeps the name and personal details of a person who asked not to be named. The person's own row holds only a placeholder, so everything that reads a person gives the placeholder.
+
+```python
+from fairdm.contrib.contributors.models import Person
+from fairdm.contrib.contributors.services.withholding import Withholding
+
+ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
+Withholding(ghost).withhold(by=community_manager)
+str(ghost)  # "Name withheld"
+```
+
+Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads `details`. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows `details`. A person credited on sediment samples stays credited on them under the placeholder. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches when a name is withheld, and [ADR 0052](../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md) records why the details move.
+
+## Fields
+
+| Field | Type | Default | Null, blank | Help text |
+|---|---|---|---|---|
+| `person` | `OneToOneField` to the user model, `CASCADE`, reverse accessor `withheld` | None, required | No, no | The person whose name and details are withheld. |
+| `details` | `JSONField` | `{}` | No, no | The values the profile held before they were withheld. They name the person, so they are never shown. |
+| `withheld_by` | `ForeignKey` to the user model, `SET_NULL`, no reverse accessor | `None` | Yes, yes | The person who decided to withhold the name. |
+| `added` | `DateTimeField(auto_now_add=True)` | Set on creation | No, no | The date and time this record was added to the database. |
+| `modified` | `DateTimeField(auto_now=True)` | Set on every save | No, no | The date and time this record was last modified. |
+
+`Meta` names the model "withheld profile". `__str__()` returns the placeholder name and never the details. `details` is written by `Withholding` with these keys.
+
+| Key | Holds |
+|---|---|
+| `name` | The preferred name |
+| `first_name`, `last_name` | The given and family names |
+| `alternative_names` | The list of other names |
+| `profile` | The biography |
+| `links` | The list of links |
+| `image` | The file name of the image, or an empty string |
+| `synced_data` | The record fetched from ORCID or ROR |
+| `identifiers` | A list of `{"type", "value"}` entries, one per personal identifier |
+
+```python
+from fairdm.contrib.contributors.models import Person
+
+person = Person.objects.get(name="Name withheld")
+person.withheld.withheld_by  # the person who decided
+person.withheld.details["name"]  # never shown to a visitor
+```
+
+## Withholding
+
+`Withholding(person)` is the one place names are withheld and restored. A refusal raises {py:class}`~fairdm.contrib.contributors.services.withholding.WithholdingRefused`, whose message is the sentence the person reads. `WITHHELD_NAME` is the translatable placeholder, "Name withheld".
+
+| Method | Takes | Returns | What it does |
+|---|---|---|---|
+| `withhold(by)` | `by`, the person who decides, or `None` | `WithheldProfile` | In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME` |
+| `restore()` | | `Person` | Copies the details back, recreates the identifiers and deletes the `WithheldProfile` |
+
+Each method refuses, changes nothing and raises `WithholdingRefused` in these cases.
+
+| Method | Case | Message |
+|---|---|---|
+| `withhold()` | The name is already withheld | This profile's name is already withheld. |
+| `withhold()` | `Person.can_sign_in()` is true | Somebody can sign in to this profile, so its name cannot be withheld. |
+| `restore()` | The name is not withheld | This profile's name is not withheld. |
+| `restore()` | An identifier's value is now held by another profile, or the person holds one of its type | An identifier of this profile is now held by another profile, so its name cannot be restored. |
+
+The credits, the email, the account state and the affiliations are untouched. The image file stays on disk and only the reference goes. Recreating an identifier on restore queues a sync, as any new identifier does.
+
+```python
+from fairdm.contrib.contributors.services.withholding import (
+    Withholding,
+    WithholdingRefused,
+)
+
+try:
+    Withholding(claimed_person).withhold(by=None)
+except WithholdingRefused as refusal:
+    str(refusal)  # "Somebody can sign in to this profile, so its name cannot be withheld."
+```
+
+:::{admonition} A withheld profile cannot be merged or joined
+:class: note
+[`join_profile` and `merge_persons`](profile-claiming.md) refuse a profile whose name is withheld, so its kept details are never deleted with the profile or copied into another person's other names. `find_duplicate_candidates` and `detect_duplicate_contributors` leave it out, because every withheld profile shares one name. The ORCID and ROR sync task reads the contributor again under a row lock and returns `False` without saving when the identifier it fetched for no longer exists, so a sync already running cannot write a withheld name back.
+:::
