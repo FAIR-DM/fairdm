@@ -22,6 +22,7 @@ Replace everything in `loans/plugins.py` with these lines, which add `LoanDecisi
 ```{literalinclude} ../example/loans/plugins.py
 :language: python
 :caption: loans/plugins.py
+:lines: 2-3, 5-11, 13-24, 27-
 ```
 
 `get_queryset` marks each loan with `can_decide`, from the same `can_edit` rule the page applies, because the template that draws a loan is given the loan alone.

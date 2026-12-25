@@ -20,7 +20,7 @@ Create `loans/plugins.py`. FairDM imports the `plugins` module of every installe
 ```{literalinclude} ../example/loans/plugins.py
 :language: python
 :caption: loans/plugins.py
-:lines: 1-10, 12-22, 24-
+:lines: 2-3, 5-11, 13, 15-24, 27, 29-
 ```
 
 `@plugins.register(Sample, ...)` puts the tab on every sample, whatever its type, so the sediment samples get it. `Loans` combines FairDM's `Plugin` with its `FairDMListView`, which draws the title, the list, the pager and the message for an empty list from the settings you gave it. `check` hands the team rule to the plugin, so the tab is drawn for the team only. The [Plugins guide](../guides/plugins.md) covers what else a plugin can set, and the [Views guide](../guides/views.md) what a list view can.

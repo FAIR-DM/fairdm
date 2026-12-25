@@ -16,7 +16,7 @@ Create `loans/pages.py`. For now it holds the one page:
 
 ## Hang it under the tab
 
-A page belongs to a tab through `extra_views`. Open `loans/plugins.py` and change the import below `from .models import Loan`, and the `extra_views` line under `check`:
+A page belongs to a tab through `extra_views`. Open `loans/plugins.py` and add an import below `from .models import Loan`, and an `extra_views` line under `check`:
 
 ```python
 from .pages import LoanRequest

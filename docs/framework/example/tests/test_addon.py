@@ -180,43 +180,67 @@ def lines(path, *ranges):
     )
 
 
+# The lines of loans/plugins.py that parts 3 and 5 of the tutorial show: the tab without the
+# filters a later guide adds, then with the decision page.
+PART_3_PLUGINS = [(2, 3), (5, 11), (13, 13), (15, 24), (27, 27), (29, None)]
+PART_5_PLUGINS = [(2, 3), (5, 11), (13, 24), (27, None)]
+
+
+def tutorial_addon(directory, stage):
+    """Write the loans package as the reader has it at the end of a tutorial part."""
+    source = EXAMPLE / "loans"
+    package = directory / "loans"
+    (package / "templates" / "loans").mkdir(parents=True)
+    for name in ("__init__.py", "fdm_setup.py", "models.py", "access.py"):
+        shutil.copy(source / name, package / name)
+    shutil.copytree(
+        source / "migrations",
+        package / "migrations",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    apps = (source / "apps.py").read_text()
+    (package / "apps.py").write_text(
+        apps[: apps.index("    def ready")].rstrip() + "\n"
+    )
+    item = source / "templates" / "loans" / "loan_list_item.html"
+    target = package / "templates" / "loans" / "loan_list_item.html"
+    if stage == "5":
+        (package / "plugins.py").write_text(
+            lines(source / "plugins.py", *PART_5_PLUGINS)
+        )
+        shutil.copy(source / "pages.py", package / "pages.py")
+        shutil.copy(item, target)
+        return directory
+    plugins = lines(source / "plugins.py", *PART_3_PLUGINS)
+    if stage == "4":
+        # Part 4 adds an import below the model's and a line under the check.
+        plugins = plugins.replace(
+            "from .models import Loan\n",
+            "from .models import Loan\nfrom .pages import LoanRequest\n",
+        ).replace(
+            "    check = staticmethod(on_the_team)\n",
+            "    check = staticmethod(on_the_team)\n    extra_views = [LoanRequest]\n",
+        )
+        (package / "pages.py").write_text(lines(source / "pages.py", (1, 25)))
+    (package / "plugins.py").write_text(plugins)
+    target.write_text(lines(item, (1, 7), (14, None)))
+    return directory
+
+
 @pytest.mark.slow
 @pytest.mark.parametrize(
-    ("stage", "plugins", "pages", "request_page"),
+    ("stage", "pages"),
     [
-        ("3", [(1, 10), (12, 22), (24, None)], None, False),
-        ("4", None, [(1, 25)], True),
+        ("3", []),
+        ("4", ["loans-loan-request"]),
+        ("5", ["loans-loan-request", "loans-loan-decision"]),
     ],
 )
-def test_the_tutorial_stages_start_the_portal_before_the_last_part_is_written(
-    tmp_path, stage, plugins, pages, request_page
+def test_the_addon_starts_the_portal_at_the_end_of_each_tutorial_part(
+    tmp_path, stage, pages
 ):
-    """Parts 3 and 4 show the example's files with lines left out, and the portal must still start."""
-    package = tmp_path / "addon" / "loans"
-    shutil.copytree(
-        EXAMPLE / "loans", package, ignore=shutil.ignore_patterns("__pycache__")
-    )
-    if plugins:
-        (package / "plugins.py").write_text(
-            lines(EXAMPLE / "loans" / "plugins.py", *plugins)
-        )
-        (package / "pages.py").unlink()
-    else:
-        original = (EXAMPLE / "loans" / "plugins.py").read_text()
-        (package / "plugins.py").write_text(
-            original.replace(
-                "from .pages import LoanDecision, LoanRequest",
-                "from .pages import LoanRequest",
-            ).replace("[LoanRequest, LoanDecision]", "[LoanRequest]")
-        )
-        (package / "pages.py").write_text(lines(EXAMPLE / "loans" / "pages.py", *pages))
-    (package / "templates" / "loans" / "loan_list_item.html").write_text(
-        lines(
-            EXAMPLE / "loans" / "templates" / "loans" / "loan_list_item.html",
-            (1, 7),
-            (14, None),
-        )
-    )
+    """Parts 3 to 5 show the example's files with lines left out, and the portal must start."""
+    tutorial_addon(tmp_path / "addon", stage)
     portal = portal_with(tmp_path, ["loans"])
 
     result = run(
@@ -227,16 +251,17 @@ def test_the_tutorial_stages_start_the_portal_before_the_last_part_is_written(
         "get_template('loans/loan_list_item.html');"
         "import uuid; sample = uuid.uuid4();"
         "print(reverse('sample:loans', kwargs={'uuid': sample}));"
-        "\ntry:\n reverse('sample:loans-loan-request', kwargs={'uuid': sample})\n"
-        "except NoReverseMatch:\n print('no request page')\n"
-        "else:\n print('request page')\n",
+        "\nfor name in ('loans-loan-request', 'loans-loan-decision'):\n"
+        " try:\n  reverse('sample:' + name, kwargs={'uuid': sample, **({'pk': 1} if 'decision' in name else {})})\n"
+        " except NoReverseMatch:\n  pass\n"
+        " else:\n  print(name)\n",
         path=[portal, tmp_path / "addon"],
     )
 
     assert result.returncode == 0, result.stderr[-2000:]
     printed = result.stdout.splitlines()
     assert printed[0].endswith("/loans/")
-    assert printed[1:] == (["request page"] if request_page else ["no request page"])
+    assert printed[1:] == pages
 
 
 def addon_package(directory, *, setup_module=None, defines=True):
@@ -531,3 +556,23 @@ def test_a_setup_module_that_is_a_package_is_logged_and_skipped(tmp_path, enviro
         "Could not locate setup module 'loans.fdm_setup' for addon 'loans': "
         "'loans.fdm_setup' is a package, not a module"
     ) in result.stderr
+
+
+def _shown_lines(part, file):
+    """The ``:lines:`` option of a tutorial part's include of ``file``, as ranges."""
+    text = (EXAMPLE.parent / "tutorial" / part).read_text()
+    block = text[text.index(f"literalinclude}} ../example/loans/{file}") :]
+    option = block[block.index(":lines:") + len(":lines:") : block.index("```")].split(
+        "\n"
+    )[0]
+    ranges = []
+    for part_range in option.split(","):
+        first, dash, last = part_range.strip().partition("-")
+        end = int(last) if last else (None if dash else int(first))
+        ranges.append((int(first), end))
+    return ranges
+
+
+def test_the_tutorial_shows_the_lines_the_stage_test_builds():
+    assert _shown_lines("3-add-a-loans-tab.md", "plugins.py") == PART_3_PLUGINS
+    assert _shown_lines("5-let-the-team-decide.md", "plugins.py") == PART_5_PLUGINS

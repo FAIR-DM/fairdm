@@ -35,6 +35,7 @@ Django finds the app's name and the label it shows in the administration from it
 ```{literalinclude} ../example/loans/apps.py
 :language: python
 :caption: loans/apps.py
+:end-before: def ready
 ```
 
 ## Install the addon
