@@ -685,10 +685,9 @@ def test_a_field_refuses_what_the_page_says_it_refuses():
 
 
 def test_the_two_example_forms_on_the_page_build():
-    code = "\n".join(blocks(page("record-fields.md"), "python")[:1])
-    namespace = {}
-    run(code, "record-fields.md", namespace)
-    form = namespace["CoreForm"]()
+    from reference.record_fields import core_form
+
+    form = core_form()()
     assert set(form.fields) == {
         "dataset",
         "projects",
@@ -700,19 +699,18 @@ def test_the_two_example_forms_on_the_page_build():
     assert form.fields["dataset"].scope == "edit"
 
 
-def test_the_other_example_blocks_on_the_page_run():
-    namespace = {}
-    for code in blocks(page("record-fields.md"), "python"):
-        if not any(
-            name in code
-            for name in ("CoreFilter", "CoreTagsForm", "LabForm", "CoreSourceForm")
-        ):
-            continue
-        run(code, "record-fields.md", namespace)
-    assert namespace["CoreFilter"].base_filters["dataset"].extra["scope"] == "public"
-    assert namespace["CoreTagsForm"]().fields["tags"].allow_new is True
-    assert namespace["LabForm"]().fields["ror"].label == "ROR ID"
-    assert namespace["CoreSourceForm"]().fields["publication"].label == "Publication"
+def test_the_other_example_forms_on_the_page_build():
+    from reference.record_fields import (
+        core_filter,
+        lab_form,
+        publication_form,
+        tags_form,
+    )
+
+    assert core_filter().base_filters["dataset"].extra["scope"] == "public"
+    assert tags_form()().fields["tags"].allow_new is True
+    assert lab_form()().fields["ror"].label == "ROR ID"
+    assert publication_form()().fields["publication"].label == "Publication"
 
 
 def test_tags_clean_to_stripped_unique_words_and_refuse_a_bad_scope():
@@ -1260,10 +1258,9 @@ def test_the_manager_only_fields_are_withheld_from_anyone_who_cannot_manage():
     assert ProjectForm.manager_only_fields == ("visibility", "owner")
     assert DatasetForm.manager_only_fields == ("visibility", "project")
     assert SampleFormMixin.manager_only_fields == ("dataset",)
-    code = blocks(page("contribution-levels-and-record-access.md"), "python")[-1]
-    namespace = {}
-    run(code, "levels.md", namespace)
-    form_class = namespace["CoreForm"]
+    from reference.contribution_levels_and_record_access import core_form
+
+    form_class = core_form()
     sample = SedimentSampleFactory()
     stranger = RequestFactory().get("/")
     stranger.user = PersonFactory()
