@@ -4,18 +4,11 @@ A sample, a measurement and an organization hold their place as a value of their
 
 Where a core was cut matters to everyone who later uses it, and a portal's records are only as findable by place as their coordinates are trustworthy. This guide builds on [records](records.md) and on [the fields guide](../../portal-developers/guides/fields.md#a-place-on-the-map), which sets a place from a form. It places two sediment cores, finds them by area and distance, and follows the place into a file and the API. A place is [a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md) and not a row of its own.
 
-```python
-from django.contrib.gis.geos import Point
-from sediments.models import SedimentSample
-
-SedimentSample.objects.create(
-    name="Core 14",
-    core_number="C-14",
-    dataset=dataset,
-    location=Point(8.4115, 49.0094, srid=4326),
-    location_elevation=112.5,
-    location_uncertainty=25,
-)
+```{literalinclude} ../example/loans/places.py
+:language: python
+:caption: loans/places.py
+:start-at: def place_a_core
+:end-before: def cores_in_an_area
 ```
 
 ## Three fields
@@ -30,27 +23,22 @@ The database holds the rules, so no code path can break them. An elevation or an
 
 `Sample.objects` and `Organization.objects` carry three lookups from `LocatedQuerySet`. Each returns a queryset, so it combines with other filters in either order. The examples use a core at Karlsruhe, one at Zurich and one with no place:
 
-```python
-from django.contrib.gis.geos import Point
-from django.contrib.gis.measure import D
-from fairdm.core.sample.models import Sample
-
-Sample.objects.inside((8.0, 47.0, 9.0, 48.0))  # C-15, at Zurich
-Sample.objects.within_distance(Point(8.4037, 49.0069, srid=4326), D(km=5))  # C-14
+```{literalinclude} ../example/loans/places.py
+:language: python
+:caption: loans/places.py
+:start-at: def cores_in_an_area
+:end-before: def cores_by_distance
 ```
 
 `inside` takes a `(west, south, east, north)` tuple in degrees or a GEOS polygon. A point on the edge counts, and a record with no place is never inside. `within_distance` takes a point and a `D` measure or a number of metres, measured on the ground, so a kilometre is a kilometre near a pole too. A point given without a reference system is read as WGS 84.
 
 `nearest` orders by distance and gives each record a `distance`, a `D`. Records with no place come last, with `None`:
 
-```python
-from django.contrib.gis.geos import Point
-
-from fairdm.core.sample.models import Sample
-
-karlsruhe = Point(8.4037, 49.0069, srid=4326)
-for sample in Sample.objects.nearest(karlsruhe):
-    print(sample.core_number, sample.distance)
+```{literalinclude} ../example/loans/places.py
+:language: python
+:caption: loans/places.py
+:start-at: def cores_by_distance
+:end-before: def where_a_measurement
 ```
 
 The first line prints `C-14` and a distance of about 635 m, the second `C-15` and more than 100 km, and the last `C-16` and `None`.
@@ -65,21 +53,21 @@ The first line prints `C-14` and a distance of about 635 m, the second `C-15` an
 
 A measurement may have a place of its own, such as a probe moved along a transect, and otherwise it is where its sample is. The sample's place [counts only for a viewer who may open the sample](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md), so a measurement can't give away the place of a sample that is private. A measurement is therefore found by its effective location for a viewer, and its lookups take that viewer:
 
-```python
-from fairdm.core.measurement.models import Measurement
-
-Measurement.objects.visible_to(user).inside((8.0, 48.0, 9.0, 50.0), user=user)
-found = measurement.effective_location_for(user)
-found.source, found.point.y  # ("sample", 49.0094)
+```{literalinclude} ../example/loans/places.py
+:language: python
+:caption: loans/places.py
+:start-at: def where_a_measurement
+:end-before: def the_box_around
 ```
 
 `effective_location_for` returns an `EffectiveLocation` with `point`, `elevation`, `uncertainty` and `source`, which is `"own"` or `"sample"`, or `None` when the viewer has nothing to see. `with_effective_location(user)` annotates a queryset by the same rule. `user=None` is a visitor, and `visible_to()` can't tell a lookup who is asking, so the viewer goes to both.
 
 A dataset or project says where its records are as a `Coverage`, the smallest box that holds the places the viewer may see:
 
-```python
-box = dataset.spatial_coverage(user)
-box.west, box.south, box.east, box.north  # (8.4115, 47.3769, 8.5417, 49.0094)
+```{literalinclude} ../example/loans/places.py
+:language: python
+:caption: loans/places.py
+:start-at: def the_box_around
 ```
 
 A box across the 180th meridian has `west` greater than `east`, so places at 176 and -176 degrees give a narrow box. `spatial_coverage(*pairs)`, in `fairdm.utils.location.coverage`, does the same for any querysets, and a dataset's DataCite record carries its box as one `geoLocationBox`.

@@ -72,11 +72,11 @@ A measurement's `value` and `uncertainty`, and how `get_value()` presents them, 
 
 A record's manager decides which rows a bare query reaches. `Sample.objects` and `Measurement.objects` return every row. `Project.objects` does too. `Dataset.objects` is different. It leaves out private datasets, and `Dataset.all_objects` is the manager that reaches all of them:
 
-```python
-from fairdm.core.dataset.models import Dataset
-
-Dataset.objects.all()  # public datasets only
-Dataset.all_objects.all()  # every dataset
+```{literalinclude} ../example/loans/records.py
+:language: python
+:caption: loans/records.py
+:start-at: def public_and_every_dataset
+:end-before: def relate
 ```
 
 The narrowing is on the default manager because most reads of a dataset are public ones. Code that has to reach a private dataset, to check what a person holds on it, names `all_objects`. Following a foreign key to a private dataset and cascading a deletion to one both use Django's base manager, so neither is affected.
@@ -107,10 +107,10 @@ A private project hides what is public beneath it. A public, published dataset i
 
 A sample can come from another, such as a section cut from a core. `SampleRelation` records it with the child as `source` and the parent as `target`. `child_of` is its only type:
 
-```python
-from fairdm.core.sample.models import SampleRelation
-
-SampleRelation.objects.create(source=section, target=core, type="child_of")
+```{literalinclude} ../example/loans/records.py
+:language: python
+:caption: loans/records.py
+:start-at: def relate
 ```
 
 Both samples have to be saved first, and each can be of any registered type. Either sample reads the relationship, and each method returns samples of their own types:
