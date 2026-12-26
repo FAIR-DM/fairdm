@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Your profile" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="users/guides/your-profile.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="Your profile is where your name on a record leads, so keeping it complete is how the work you’re credited on gets back to you. Anyone can open your profile, signed in or not. It shows your name, wh..." />
+<meta name="description" content="Your profile is where your name on a record leads, so keeping it complete is how the work you’re credited on gets back to you. Anyone can open your profile, signed in or not. It shows your name, wh..." />
+
+    <title>Your profile &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Projects" href="projects.html" />
+    <link rel="prev" title="Your account" href="your-account.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="users/guides/your-profile">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-your-profile.html">1. Set up your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-start-a-project.html">2. Start a project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-share-a-dataset.html">3. Share a dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="your-account.html">Your account</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="projects.html">Projects</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datasets.html">Datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="importing-records.html">Importing records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="samples.html">Samples</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurements.html">Measurements</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="editing-and-deleting.html">Editing and deleting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributors.html">Contributors</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="access.html">Access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="publication.html">Publication</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organizations.html">Organizations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="literature.html">Literature</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="finding-records.html">Finding records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="using-the-api.html">Using the API</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-profile-that-will-not-claim.html">Fix a profile that will not claim</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-dataset-that-will-not-delete.html">Fix a dataset that will not delete</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-an-import-that-is-refused.html">Fix an import that is refused</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-colleague-who-cannot-see-your-dataset.html">Fix a colleague who cannot see your dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-roles.html">Contributor roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/access-levels.html">Access levels</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-file-columns.html">Import file columns</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api-endpoints.html">API endpoints</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Users</a></li>
+    <li aria-current="page"><span class="truncate">Your profile</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/users/guides/your-profile.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#open-your-profile">Open your profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finish-setting-up">Finish setting up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#change-your-profile">Change your profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-you-work">Where you work</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-others-see">What others see</a></li>
+<li><a class="daisy-toc-link reference internal" href="#claim-a-profile">Claim a profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-claims-need-proof">Why claims need proof</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="your-profile">
+<h1>Your profile<a class="headerlink" aria-label="Link to this heading: Your profile" href="#your-profile" title="Link to this heading">¶</a></h1>
+<p>Your profile is where your name on a record leads, so keeping it complete is how the work you’re credited on gets back to you.</p>
+<p>Anyone can open your profile, signed in or not. It shows your name, where you work, your ORCID iD and the public projects and datasets you’re credited on. Researchers who find your data use it to tell who you are and to get in touch, and the portal copies your name and identifiers into the citation of every record that credits you.</p>
+<p>Your profile isn’t your account. Your email addresses, password and ways of signing in are kept apart, in <a class="reference internal" href="your-account.html"><span class="std std-doc">your account</span></a>, and nobody else sees them. You set up its main parts the first time you sign in, in the first part of the <a class="reference internal" href="../tutorial/1-set-up-your-profile.html"><span class="std std-doc">tutorial</span></a>, and you can change any of them later.</p>
+<section id="open-your-profile">
+<h2>Open your profile<a class="headerlink" aria-label="Link to this heading: Open your profile" href="#open-your-profile" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Open the account menu at the foot of the sidebar, where your name is.</p></li>
+<li><p>Select <strong>Profile</strong>.</p></li>
+</ol>
+<p>You also reach it by selecting your name on any record. On your own profile you see a checklist that nobody else sees, marked <strong>Only you can see this</strong>. It counts what’s in place and lists what’s missing first, such as a photo or a biography, each with a <strong>Fix</strong> link that takes you to the field.</p>
+</section>
+<section id="finish-setting-up">
+<h2>Finish setting up<a class="headerlink" aria-label="Link to this heading: Finish setting up" href="#finish-setting-up" title="Link to this heading">¶</a></h2>
+<p>If you selected <strong>Finish later</strong> while answering the first questions, you’ll find a <strong>Finish onboarding</strong> panel on your home page, with a link to each part still to do. The parts you skipped are optional, but each one makes your profile easier to recognise:</p>
+<ul class="simple">
+<li><p><strong>Other names you’ve published under</strong>, such as a maiden name or another spelling. They help the portal find records that credited you before you joined.</p></li>
+<li><p><strong>About you</strong>: a profile image, a few lines about your research and up to three links to your other profiles. A link must start with <code class="docutils literal notranslate"><span class="pre">https://</span></code>.</p></li>
+<li><p><strong>Personal identifiers</strong>: your ORCID iD and any ResearcherID or ISNI, which you can also <a class="reference internal" href="your-account.html#link-your-orcid-id"><span class="std std-ref">link from your account</span></a>.</p></li>
+</ul>
+</section>
+<section id="change-your-profile">
+<h2>Change your profile<a class="headerlink" aria-label="Link to this heading: Change your profile" href="#change-your-profile" title="Link to this heading">¶</a></h2>
+<p>You can change your name, photo, biography, languages and links at any time.</p>
+<ol class="arabic simple">
+<li><p>Open your profile and select <strong>Edit profile</strong>.</p></li>
+<li><p>Change what you need:</p>
+<ul class="simple">
+<li><p><strong>Given name</strong> and <strong>Family name</strong> are used together in citations.</p></li>
+<li><p><strong>Display name</strong> is the name people see on your credits. It can’t be empty.</p></li>
+<li><p><strong>Alternative names</strong> takes other names you publish under, one on each line.</p></li>
+<li><p><strong>Photo</strong> takes a JPEG, PNG or WebP image. Tick the clear box to remove your photo, and your initials show instead.</p></li>
+<li><p><strong>Biography</strong> is a few lines about your research.</p></li>
+<li><p><strong>Languages</strong> are the languages you work in.</p></li>
+<li><p><strong>Links</strong> takes the addresses of your other profiles, one on each line, each starting with <code class="docutils literal notranslate"><span class="pre">https://</span></code>. You can keep three.</p></li>
+</ul>
+</li>
+<li><p>Select <strong>Save</strong>.</p></li>
+</ol>
+<p>You return to your profile with the message <strong>Your changes were saved.</strong> If one field can’t be saved, nothing is saved. The field says what’s wrong, and everything else you typed stays in the form. Select <strong>Cancel</strong> to leave without changing anything.</p>
+<p>A change to your name or identifiers shows on every record that credits you, because each credit reads them from your profile.</p>
+</section>
+<section id="where-you-work">
+<h2>Where you work<a class="headerlink" aria-label="Link to this heading: Where you work" href="#where-you-work" title="Link to this heading">¶</a></h2>
+<p>Your organizations go into your credits with their ROR ID, so readers can tell which institution the work came from. You manage them on the <strong>Where do you work?</strong> step, which you reach from the link in the notice above the <strong>Edit profile</strong> form.</p>
+<ol class="arabic simple">
+<li><p>Under <strong>Find your organisation</strong>, or <strong>Add another</strong> once you have one, type part of the organization’s name and choose it. You can choose from your ORCID record, the organizations already in the portal and the Research Organization Registry.</p></li>
+<li><p>Fill in <strong>Department or group</strong>, <strong>Since</strong> and <strong>Until</strong>. Leave <strong>Until</strong> empty while you still work there.</p></li>
+<li><p>If you already list another organization, tick <strong>Make it my primary organization</strong> to put this one first. The first organization you add is your primary one automatically.</p></li>
+<li><p>Select <strong>Add</strong>.</p></li>
+</ol>
+<p>From each organization’s menu, choose <strong>Make it my main one</strong> to make it your primary organization, <strong>I no longer work here</strong> once you’ve left, or <strong>Remove</strong> to take it off your list. If you work at no organization, select <strong>I’m not affiliated with an organisation</strong> instead.</p>
+<p>If the organization isn’t in any of those lists, you can add the name you typed as a new organization, giving its type and city. Adding it makes you the person who <a class="reference internal" href="organizations.html"><span class="std std-doc">looks after its page</span></a> in the portal.</p>
+<p>An organization shows on your public profile at once when you’ve confirmed an email address at one of its domains, or when nobody looks after its page. Otherwise the people who look after the page confirm you first, and only you see it until they do.</p>
+<div class="note admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A new job doesn’t change your old credits</p>
+<p>Each credit records the organization you worked at when you did the work. Changing where you work on your profile changes your profile only. The datasets you shared from your old institution keep crediting it, so their citations stay true.</p>
+</div>
+</section>
+<section id="what-others-see">
+<h2>What others see<a class="headerlink" aria-label="Link to this heading: What others see" href="#what-others-see" title="Link to this heading">¶</a></h2>
+<p>Visitors to your profile see only what they may open. The <strong>Projects</strong> and <strong>Datasets</strong> counts and lists include public records only, so someone looking at your profile never learns the name of a private project you work on. On your own profile those pages are headed <strong>My Projects</strong> and <strong>My Datasets</strong>, and they show what anyone else sees.</p>
+<p>You don’t add records to your profile yourself. A record appears there when the people who manage it credit you.</p>
+</section>
+<section id="claim-a-profile">
+<h2>Claim a profile<a class="headerlink" aria-label="Link to this heading: Claim a profile" href="#claim-a-profile" title="Link to this heading">¶</a></h2>
+<p>People are often credited before they join. When someone credits you on a record before you have an account, a profile is made for you so the credit has somewhere to point. That profile carries an <strong>Unclaimed profile</strong> badge and a notice saying it was created so you could be credited.</p>
+<p>Claiming it makes it yours, with every credit already on it, so there’s one of you in the portal and not two. Each way of claiming needs proof that the profile is yours:</p>
+<ul class="simple">
+<li><p><strong>Sign in with ORCID.</strong> If the profile holds your ORCID iD, signing in with ORCID joins it to your account. Select <strong>ORCID</strong> on the sign-in page, or link your iD from your account if you’re already signed in.</p></li>
+<li><p><strong>Sign up with the email address it holds.</strong> If the profile holds an email address of yours and nobody has ever signed in to it, signing up with that address makes your new account that profile once you’ve typed the emailed code.</p></li>
+<li><p><strong>Answer “Is this you?”.</strong> When you first set up your profile, the <strong>Is this you?</strong> step lists the profiles that may be yours. Select each one that is. A profile that holds your ORCID iD or an email address you’ve confirmed joins your account at once. One that matches only by name waits for a community manager, so say in the comment box how they can tell it’s you.</p></li>
+<li><p><strong>Answer an invitation.</strong> If you’re sent one, <a class="reference internal" href="your-account.html#answer-an-invitation"><span class="std std-ref">selecting <strong>This is me: set up my account</strong></span></a> makes your new account the profile you were credited under.</p></li>
+</ul>
+<p>Once it’s yours, the badge reads <strong>Claimed profile</strong>, and the credits appear under <strong>Projects</strong> and <strong>Datasets</strong>. A profile someone else has claimed can’t be claimed again, and a deactivated profile can’t be claimed until an administrator reactivates it. If yours didn’t join your account, the steps to <a class="reference internal" href="../how-to/fix-a-profile-that-will-not-claim.html"><span class="std std-doc">fix a profile that won’t claim</span></a> start from what the profile shows.</p>
+</section>
+<section id="why-claims-need-proof">
+<h2>Why claims need proof<a class="headerlink" aria-label="Link to this heading: Why claims need proof" href="#why-claims-need-proof" title="Link to this heading">¶</a></h2>
+<p>Taking over a profile takes over someone’s credits, so each way in asks for something only the real owner has: the ORCID sign-in, the inbox of a confirmed address, or the judgement of a community manager who can compare both sides. A name on its own never counts, because two researchers can share one.</p>
+<p>That’s also why some things you might expect to work don’t:</p>
+<ul class="simple">
+<li><p><strong>An identifier on a profile proves nothing once the profile is claimed.</strong> Administrators and imports can write identifiers, so the portal never hands over a claimed profile because of one.</p></li>
+<li><p><strong>The email address you type after signing in with ORCID never takes a profile over.</strong> ORCID proves your iD, not your address. If another account already holds the address, the portal treats it as taken and emails that account’s owner.</p></li>
+<li><p><strong>A password reset never gets you into someone else’s profile.</strong> An address written on an unclaimed profile may be mistyped, so it doesn’t show whose profile it is.</p></li>
+<li><p><strong>You’re never told why a claim failed.</strong> Every attempt is logged for the administrators, and a detailed refusal would help someone trying to take over a profile that isn’t theirs.</p></li>
+</ul>
+<p>If you registered separately before anyone noticed the profile made for you, you now have two. Don’t register a third time. Ask an administrator to merge them, which moves the credits onto your account. Merging removes one of the two for good, so only administrators can do it.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="your-account.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Your account</span></span>
+              </a>
+              <a href="projects.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Projects</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#open-your-profile">Open your profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finish-setting-up">Finish setting up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#change-your-profile">Change your profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-you-work">Where you work</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-others-see">What others see</a></li>
+<li><a class="daisy-toc-link reference internal" href="#claim-a-profile">Claim a profile</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-claims-need-proof">Why claims need proof</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

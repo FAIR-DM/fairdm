@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Finding records" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="users/guides/finding-records.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="Type part of a name, even with a typo, and you’ll find the record you’re after. Your portal soon holds more projects, datasets, samples and measurements than anyone can scroll through. You search, ..." />
+<meta name="description" content="Type part of a name, even with a typo, and you’ll find the record you’re after. Your portal soon holds more projects, datasets, samples and measurements than anyone can scroll through. You search, ..." />
+
+    <title>Finding records &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Metadata formats" href="metadata-formats.html" />
+    <link rel="prev" title="Literature" href="literature.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="users/guides/finding-records">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-your-profile.html">1. Set up your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-start-a-project.html">2. Start a project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-share-a-dataset.html">3. Share a dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="your-account.html">Your account</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="your-profile.html">Your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="projects.html">Projects</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datasets.html">Datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="importing-records.html">Importing records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="samples.html">Samples</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurements.html">Measurements</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="editing-and-deleting.html">Editing and deleting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributors.html">Contributors</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="access.html">Access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="publication.html">Publication</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organizations.html">Organizations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="literature.html">Literature</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Finding records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="using-the-api.html">Using the API</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-profile-that-will-not-claim.html">Fix a profile that will not claim</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-dataset-that-will-not-delete.html">Fix a dataset that will not delete</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-an-import-that-is-refused.html">Fix an import that is refused</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-colleague-who-cannot-see-your-dataset.html">Fix a colleague who cannot see your dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-roles.html">Contributor roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/access-levels.html">Access levels</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-file-columns.html">Import file columns</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api-endpoints.html">API endpoints</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Users</a></li>
+    <li aria-current="page"><span class="truncate">Finding records</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/users/guides/finding-records.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#filter-a-list">Filter a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#sort-a-list">Sort a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples-and-measurements">Samples and measurements</a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-from-anywhere">Search from anywhere</a></li>
+<li><a class="daisy-toc-link reference internal" href="#share-a-link">Share a link</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="finding-records">
+<h1>Finding records<a class="headerlink" aria-label="Link to this heading: Finding records" href="#finding-records" title="Link to this heading">¶</a></h1>
+<p>Type part of a name, even with a typo, and you’ll find the record you’re after.</p>
+<p>Your portal soon holds more projects, datasets, samples and measurements than anyone can scroll through. You search, filter and sort every list in the same way, so once you’ve used one you can use them all, and you can find any kind of record from any page with the search in the header. Whatever you narrow a list to stays in the page’s address, so you can bookmark it or pass it on.</p>
+<p>Everyone sees the same lists, signed in or not, so your own private and unpublished work <a class="reference internal" href="access.html#your-work-in-lists"><span class="std std-ref">isn’t in them</span></a>. You find it on <strong>Home</strong> once you’ve signed in, or with the search in the header, which finds private records you hold a level on.</p>
+<section id="search-a-list">
+<h2>Search a list<a class="headerlink" aria-label="Link to this heading: Search a list" href="#search-a-list" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Open the list you want from the navigation menu, such as <strong>Datasets</strong>.</p></li>
+<li><p>Type in the search box and select <strong>Search</strong>.</p></li>
+</ol>
+<p>You don’t have to spell a word in full or get it exactly right. A word you type matches when it appears inside a field, when it starts a word, or when it’s one letter off. <code class="docutils literal notranslate"><span class="pre">basa</span></code> and <code class="docutils literal notranslate"><span class="pre">basalr</span></code> both find a dataset about basalt, and capitals don’t matter.</p>
+<p>When you type several words, a record matches if any one of them does. Records that match more of your words, or match them more closely, come first. Only the first ten words you type count.</p>
+<p>In each list, you search the fields that matter for its kind of record:</p>
+<ul class="simple">
+<li><p><strong>Projects</strong>: name, portal ID and identifiers.</p></li>
+<li><p><strong>Datasets</strong>: name, portal ID, identifiers, descriptions and keywords.</p></li>
+<li><p><strong>Samples and measurements</strong>: name, local ID, portal ID and the extra fields that kind of sample or measurement has.</p></li>
+<li><p><strong>People and organizations</strong>: name and other names they’re known by.</p></li>
+</ul>
+<div class="note admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Identifiers must be exact</p>
+<p>A portal ID or a local ID only matches when you type it exactly. A near miss would point to a different record, so the search doesn’t guess.</p>
+</div>
+<p>The count above the list says how many records match, or <strong>No results</strong> when nothing does.</p>
+</section>
+<section id="filter-a-list">
+<h2>Filter a list<a class="headerlink" aria-label="Link to this heading: Filter a list" href="#filter-a-list" title="Link to this heading">¶</a></h2>
+<p>Filters keep only the records you care about, such as the datasets under one licence or the people in one country.</p>
+<ol class="arabic simple">
+<li><p>Choose a filter in the toolbar above the list. The ones you’ll use most sit there.</p></li>
+<li><p>For the rest, select <strong>Filters</strong>, set what you need and select <strong>Apply</strong>. <strong>Clear</strong> empties the panel.</p></li>
+</ol>
+<p>Each filter you set appears under the toolbar as a button showing its name and value. Select one to remove it, or select <strong>Clear all</strong> to remove every filter at once. A record has to match every filter you set.</p>
+<p>What you can filter by depends on the list. Projects offer status, owner, tags and contributor. Datasets offer licence and project. People offer city, country and affiliation, and organizations offer city and country.</p>
+</section>
+<section id="sort-a-list">
+<h2>Sort a list<a class="headerlink" aria-label="Link to this heading: Sort a list" href="#sort-a-list" title="Link to this heading">¶</a></h2>
+<p>Choose an order from the sort control:</p>
+<ul class="simple">
+<li><p><strong>Name (A-Z)</strong> or <strong>Name (Z-A)</strong></p></li>
+<li><p><strong>Date added (newest first)</strong> or <strong>Date added (oldest first)</strong></p></li>
+<li><p><strong>Recently updated</strong>, for projects and datasets</p></li>
+<li><p><strong>Country (A-Z)</strong> or <strong>Country (Z-A)</strong>, for organizations</p></li>
+</ul>
+<p>Choosing an order replaces the closest-match order a search gives you.</p>
+</section>
+<section id="samples-and-measurements">
+<h2>Samples and measurements<a class="headerlink" aria-label="Link to this heading: Samples and measurements" href="#samples-and-measurements" title="Link to this heading">¶</a></h2>
+<p>Each kind of sample and each kind of measurement has a table of its own. Open <strong>Samples</strong> or <strong>Measurements</strong> in the navigation menu and choose a kind. Switch between kinds with the tabs above the table.</p>
+<p>Search, filter and sort work as in any list, with two differences. You sort by selecting a column heading, and select it again to reverse the order. Some tables also offer <strong>Status</strong>, <strong>Dataset</strong> or <strong>Sample</strong> filters in the toolbar. To take the rows away in a file, use <strong>Export</strong> in the toolbar.</p>
+<p>A measurement’s <strong>Sample</strong> column reads <strong>Unpublished</strong> when the sample belongs to a dataset you can’t open yet.</p>
+</section>
+<section id="search-from-anywhere">
+<h2>Search from anywhere<a class="headerlink" aria-label="Link to this heading: Search from anywhere" href="#search-from-anywhere" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Select the search field in the header, or press Ctrl K (Cmd K on a Mac).</p></li>
+<li><p>Type what you’re looking for. You see up to four matches for each kind of record: projects, datasets, samples, measurements, people, organizations and literature.</p></li>
+<li><p>Use the arrow keys to move and Enter to open a match. Esc closes the search.</p></li>
+</ol>
+<p>To see more, select <strong>See every result for</strong> and your words. The results page groups matches by kind. Select <strong>More in</strong> and a kind to see all of that kind, or use <strong>What to show</strong> to keep only one kind. If nothing matches, try fewer words or part of a title.</p>
+<p>The header search finds exactly what each list’s own search would find, among the records you’re allowed to open.</p>
+<p>Visitors who haven’t signed in can only search so often. If they go over the limit, they see <strong>Too many searches. Try again in a moment.</strong> Once you’ve signed in, there’s no limit.</p>
+</section>
+<section id="share-a-link">
+<h2>Share a link<a class="headerlink" aria-label="Link to this heading: Share a link" href="#share-a-link" title="Link to this heading">¶</a></h2>
+<p>Every project, dataset, sample, measurement, person and organization has a permanent link made from the portal’s address and the record’s portal ID. It keeps working even if the record’s name changes. Use it in a paper, an email or a lab notebook.</p>
+<ol class="arabic simple">
+<li><p>Open the project, dataset, sample or measurement.</p></li>
+<li><p>Find <strong>Permalink</strong> among the record’s <strong>Details</strong>.</p></li>
+<li><p>Select the copy button beside it.</p></li>
+</ol>
+<p>To share a narrowed list, copy the address from your browser’s address bar after you’ve searched, filtered and sorted. Your colleague sees the same list, but only the records they’re allowed to open, so it may be shorter than yours. Someone who follows a link to a private record they can’t open sees a not-found page.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="literature.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Literature</span></span>
+              </a>
+              <a href="metadata-formats.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Metadata formats</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#filter-a-list">Filter a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#sort-a-list">Sort a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples-and-measurements">Samples and measurements</a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-from-anywhere">Search from anywhere</a></li>
+<li><a class="daisy-toc-link reference internal" href="#share-a-link">Share a link</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

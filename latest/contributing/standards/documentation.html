@@ -743,7 +743,7 @@ left out of the contents, a broken cross-reference or a missing include fails it
 <tr class="row-even"><td><p>Portal user</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">users/</span></code></p></td>
 <td><p>Adds, edits and publishes research data in a portal</p></td>
-<td><p>the site’s sections</p></td>
+<td><p>type</p></td>
 </tr>
 <tr class="row-odd"><td><p>Portal administrator</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">administrators/</span></code></p></td>
@@ -763,8 +763,12 @@ left out of the contents, a broken cross-reference or a missing include fails it
 </tbody>
 </table>
 </div>
-<p>The portal user’s guide follows the sections a portal shows in its navigation: projects,
-datasets, samples, measurements and the account pages. <code class="docutils literal notranslate"><span class="pre">CONTEXT.md</span></code> defines the portal developer
+<p><strong>The portal users’ section is organised by type, like the others</strong>, and overrides the rules in
+section 3 and section 7 for an application. It opens with tutorials, its guides are named after what a
+user works on, and it has no screen guides: what a user needs to know about a screen goes in the
+guide or tutorial where they need it, and its reference holds only facts a user looks up.
+<a class="reference internal" href="writing-style.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">writing-style.md</span></code></span></a> sets out how its pages are written.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CONTEXT.md</span></code> defines the portal developer
 and the framework contributor, and the line between them.</p>
 <p><strong>The portal developers’ section is the model for the others.</strong> Its running example is a portal
 for sediment cores, the <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app in <code class="docutils literal notranslate"><span class="pre">docs/portal-developers/example/</span></code>, tested by

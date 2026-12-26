@@ -1,6 +1,6 @@
 # Organizations
 
-The organization screens of the administration interface list, add and change the organizations a portal knows about: institutions, groups and companies that people belong to and that records are credited from. This page describes each part of the screens as FairDM configures them. It does not cover the portal's own organization pages, which are in the [user guide](../../users/account/organization.md).
+The organization screens of the administration interface list, add and change the organizations a portal knows about: institutions, groups and companies that people belong to and that records are credited from. This page describes each part of the screens as FairDM configures them. It does not cover the portal's own organization pages, which are in the [user guide](../../users/guides/organizations.md).
 
 You reach the screens from the administration index. Open **Community** and select **Organizations**.
 

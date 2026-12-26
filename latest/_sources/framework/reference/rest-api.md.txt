@@ -413,7 +413,7 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 | Token | `Authorization: Token <token>` on every request. |
 | Session | The portal's sign-in cookie, from a page of the portal. |
 
-- A person creates a token at `/account/tokens/`, the page the [API tokens guide](../../users/account/api-tokens.md) walks through. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
+- A person creates a token at `/account/tokens/`, the page the [Using the API guide](../../users/guides/using-the-api.md) walks through. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
 - A token lasts 7 days, 30 days, 90 days, 1 year or never expires, as its creator chose. A revoked, expired or unknown token is answered `401`.
 - A request with a token is treated as coming from the person who holds it, with the levels they hold when the request is made, so removing a level takes effect on their next request.
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.

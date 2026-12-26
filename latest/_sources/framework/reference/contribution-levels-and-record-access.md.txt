@@ -2,7 +2,7 @@
 
 A contribution carries one of three levels, and the level a person holds on a project, dataset, sample or measurement, or on a record above it, decides what they may do with the record. Every check in FairDM reads it through the pieces below: `ContributionLevel`, `REQUIRED_LEVEL`, `RecordAccess`, `RecordLevelBackend`, the queryset methods `with_level`, `accessible_to` and `visible_to`, and `ManagerOnlyFieldsMixin`.
 
-A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), which readers meet as [who may open or change a record](../../users/explanation/record-access.md) and which the [permissions guide](../guides/permissions.md) shows how to apply. The methods of [`Crediting`](crediting.md) change a level.
+A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), which readers meet as [who may open or change a record](../../users/guides/access.md) and which the [permissions guide](../guides/permissions.md) shows how to apply. The methods of [`Crediting`](crediting.md) change a level.
 
 ## `ContributionLevel`
 

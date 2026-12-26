@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Change the descriptions, keywords, dates and identifiers of a project, dataset, sample or measurement in a FairDM portal, and delete one, with every rule that can stop a deletion" lang="en" name="description" xml:lang="en" />
+<meta content="FairDM, edit, descriptions, keywords, key dates, identifiers, DOI, IGSN, delete, portal user" name="keywords" />
+<meta property="og:title" content="Editing and deleting" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="users/guides/editing-and-deleting.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="You change any part of a project, dataset, sample or measurement from the panel that shows it, and you can’t delete anything other people may rely on. Projects, datasets, samples and measurements s..." />
+
+    <title>Editing and deleting &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Contributors" href="contributors.html" />
+    <link rel="prev" title="Measurements" href="measurements.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="users/guides/editing-and-deleting">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html" class="btn btn-ghost btn-sm font-medium">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Users</a></li>
+      <li><a href="../../administrators/index.html">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-set-up-your-profile.html">1. Set up your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-start-a-project.html">2. Start a project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-share-a-dataset.html">3. Share a dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="your-account.html">Your account</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="your-profile.html">Your profile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="projects.html">Projects</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datasets.html">Datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="importing-records.html">Importing records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="samples.html">Samples</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurements.html">Measurements</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Editing and deleting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributors.html">Contributors</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="access.html">Access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="publication.html">Publication</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organizations.html">Organizations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="literature.html">Literature</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="finding-records.html">Finding records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="using-the-api.html">Using the API</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-profile-that-will-not-claim.html">Fix a profile that will not claim</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-dataset-that-will-not-delete.html">Fix a dataset that will not delete</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-an-import-that-is-refused.html">Fix an import that is refused</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-colleague-who-cannot-see-your-dataset.html">Fix a colleague who cannot see your dataset</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-roles.html">Contributor roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/access-levels.html">Access levels</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/import-file-columns.html">Import file columns</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/metadata-formats.html">Metadata formats</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api-endpoints.html">API endpoints</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Users</a></li>
+    <li aria-current="page"><span class="truncate">Editing and deleting</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/users/guides/editing-and-deleting.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#find-the-right-button">Find the right button</a></li>
+<li><a class="daisy-toc-link reference internal" href="#write-descriptions">Write descriptions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-keywords">Add keywords</a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-key-dates">Record key dates</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-identifiers">Add identifiers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#delete-a-record">Delete a record</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-its-refused">Why it’s refused</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="editing-and-deleting">
+<h1>Editing and deleting<a class="headerlink" aria-label="Link to this heading: Editing and deleting" href="#editing-and-deleting" title="Link to this heading">¶</a></h1>
+<p>You change any part of a project, dataset, sample or measurement from the panel that shows it, and you can’t delete anything other people may rely on.</p>
+<p>Projects, datasets, samples and measurements share the same pages for their descriptions, keywords, dates and identifiers, so once you’ve edited one kind of record you can edit them all. You change each record’s own fields, such as <a class="reference internal" href="datasets.html#change-its-details"><span class="std std-ref">a dataset’s licence</span></a> or <a class="reference internal" href="samples.html#record-its-status"><span class="std std-ref">a sample’s status</span></a>, with <strong>Edit</strong> in its header, and the people credited on it from its <a class="reference internal" href="contributors.html"><span class="std std-doc"><strong>Contributors</strong> tab</span></a>.</p>
+<section id="find-the-right-button">
+<h2>Find the right button<a class="headerlink" aria-label="Link to this heading: Find the right button" href="#find-the-right-button" title="Link to this heading">¶</a></h2>
+<p>You’ll find no editing menu on a record’s page. Each part has its own <strong>Edit</strong> button on the panel that shows it, beside what it changes:</p>
+<ul class="simple">
+<li><p><strong>Descriptions</strong>: <strong>Edit</strong> on the descriptions, or on <strong>Notes</strong> for a sample or measurement.</p></li>
+<li><p><strong>Keywords</strong>: <strong>Edit</strong> beside the keywords under the record’s name, or <strong>Add keywords</strong> when there are none.</p></li>
+<li><p><strong>Dates</strong>: <strong>Edit</strong> on the timeline, which is <strong>History</strong> on a sample and <strong>How it was measured</strong> on a measurement.</p></li>
+<li><p><strong>Identifiers</strong>: <strong>Edit</strong> beside <strong>Identifiers</strong> in the <strong>Details</strong> panel.</p></li>
+<li><p><strong>Deleting</strong>: <strong>Delete this</strong> and the kind of record, in red as the last line of <strong>Details</strong>.</p></li>
+</ul>
+<p>You need the <strong>Can edit</strong> level on the record, or on the dataset or project above it, to see the <strong>Edit</strong> buttons, and <strong>Can manage</strong> to see the delete line. With a <a class="reference internal" href="../reference/access-levels.html"><span class="std std-doc">lower level</span></a> you see the same page without them.</p>
+<p>Each editing page ends with <strong>Save &amp; continue</strong> and <strong>Save &amp; continue editing</strong>. Both save your changes, and the message <strong>Saved</strong> followed by the record’s name confirms it.</p>
+</section>
+<section id="write-descriptions">
+<h2>Write descriptions<a class="headerlink" aria-label="Link to this heading: Write descriptions" href="#write-descriptions" title="Link to this heading">¶</a></h2>
+<p>Descriptions are the prose about your record: what it is, why it exists, how it was made. Each kind of record takes its own set:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Record</p></th>
+<th class="head"><p>Descriptions, in the order you’ll see them</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Project</p></td>
+<td><p>Abstract, Introduction, Background, Objectives, Expected Output, Conclusions, Other</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset</p></td>
+<td><p>Abstract, Methods, Series Information, Technical Information, Other</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample</p></td>
+<td><p>Collection, Preparation, Storage, Destruction, Other</p></td>
+</tr>
+<tr class="row-odd"><td><p>Measurement</p></td>
+<td><p>Conditions, Preparation, Tear Down, Other</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Open the record’s page and select <strong>Edit</strong> on its descriptions. On a project or dataset with none yet, select <strong>Write an abstract</strong> or <strong>Write a description</strong>.</p></li>
+<li><p>Fill in the areas you need. Each one says under it what belongs there. Leave the rest empty.</p></li>
+<li><p>Select <strong>Save &amp; continue</strong>.</p></li>
+</ol>
+<p>Every description is optional and takes up to 20,000 characters. You can format it with Markdown, the plain-text formatting many writing tools use for bold text, lists and links. Empty an area and save to remove that description.</p>
+<p>On a sample or measurement, <strong>Other</strong> appears as the record’s <strong>Notes</strong>, and each of the rest becomes the note on the matching step of its timeline. A sample’s <strong>Collection</strong> is the note beside the Collected step, for example. A dataset’s abstract and methods are what a stranger reads first, so <a class="reference internal" href="datasets.html#write-reusable-metadata"><span class="std std-ref">write them for that stranger</span></a>.</p>
+</section>
+<section id="add-keywords">
+<h2>Add keywords<a class="headerlink" aria-label="Link to this heading: Add keywords" href="#add-keywords" title="Link to this heading">¶</a></h2>
+<p>Keywords are the words people find your record under.</p>
+<ol class="arabic simple">
+<li><p>Open the record’s page and select <strong>Edit</strong> beside its keywords, or <strong>Add keywords</strong>.</p></li>
+<li><p>In <strong>Free keywords</strong>, type a word and press Enter. Repeat for each word.</p></li>
+<li><p>To take a word off, remove it from the field.</p></li>
+<li><p>Select <strong>Save &amp; continue</strong>.</p></li>
+</ol>
+<p>You can type any word, including one nobody has used in the portal before. Spell a word the same way on every record, so that a search finds all of them. Saving with the field empty removes all your free keywords.</p>
+<div class="note admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Your free keywords don’t show as badges</p>
+<p>The badges under a record’s name are keywords chosen from a controlled vocabulary, which you don’t change here. Your free keywords are saved and searched, but they don’t join the badges, and saving here leaves the badges as they are.</p>
+</div>
+</section>
+<section id="record-key-dates">
+<h2>Record key dates<a class="headerlink" aria-label="Link to this heading: Record key dates" href="#record-key-dates" title="Link to this heading">¶</a></h2>
+<p>Key dates mark the moments in your record’s life, such as when a project started or when a sample was collected. Each kind of record has its own dates, and it carries each one once:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Record</p></th>
+<th class="head"><p>Dates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Project</p></td>
+<td><p>Start Date, End Date</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset</p></td>
+<td><p>Date Available, Collection Start Date, Collection End Date, Submission Date, Publication Date, Withdrawal Date</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample</p></td>
+<td><p>Creation date, Destruction date, Collection date, Return date, Preparation date, Storage date, Restoration date</p></td>
+</tr>
+<tr class="row-odd"><td><p>Measurement</p></td>
+<td><p>Setup date, Tear down date</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Open the record’s page and select <strong>Edit</strong> on its timeline.</p></li>
+<li><p>Select <strong>Add row</strong>.</p></li>
+<li><p>Choose the <strong>Type</strong> of date, and type the <strong>Date</strong>.</p></li>
+<li><p>To take a date off, select <strong>Remove</strong> on its row.</p></li>
+<li><p>Select <strong>Save &amp; continue</strong>.</p></li>
+</ol>
+<p>Enter a date only as precisely as you know it: a year such as <code class="docutils literal notranslate"><span class="pre">2024</span></code>, a month such as <code class="docutils literal notranslate"><span class="pre">2024-06</span></code>, or a day such as <code class="docutils literal notranslate"><span class="pre">2024-06-14</span></code>. A sample collected some time in 1987 is recorded as exactly that, and shown that way, which is more honest than inventing a day. <strong>Add row</strong> switches off once the record has a row for every type.</p>
+<p>You can’t save an end date that comes before its start, so that your record never claims impossible dates. On a project, the end date can’t be before the start date, and on a dataset, the collection end date can’t be before the collection start date. The message gives both dates, and nothing is saved until you correct one.</p>
+<p>When a published dataset turns out to be wrong, record a <strong>Withdrawal Date</strong> rather than trying to delete it. Its page then tells visitors the dataset was withdrawn on that date, and that it’s kept so existing citations still resolve.</p>
+</section>
+<section id="add-identifiers">
+<h2>Add identifiers<a class="headerlink" aria-label="Link to this heading: Add identifiers" href="#add-identifiers" title="Link to this heading">¶</a></h2>
+<p>Identifiers name your record outside the portal, so that someone holding a DOI or an IGSN can find their way back to it. Each kind of record takes its own types, and it carries each one once:</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Record</p></th>
+<th class="head"><p>Identifiers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Project</p></td>
+<td><p>DOI, Grant Number, Proposal Identifier</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset</p></td>
+<td><p>DOI</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample</p></td>
+<td><p>IGSN, DOI</p></td>
+</tr>
+<tr class="row-odd"><td><p>Measurement</p></td>
+<td><p>DOI</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Open the record’s page and select <strong>Edit</strong> beside <strong>Identifiers</strong> in its <strong>Details</strong> panel.</p></li>
+<li><p>Select <strong>Add row</strong>.</p></li>
+<li><p>Choose the <strong>Type</strong>, and type or paste the <strong>Identifier</strong>.</p></li>
+<li><p>To take one off, select <strong>Remove</strong> on its row.</p></li>
+<li><p>Select <strong>Save &amp; continue</strong>.</p></li>
+</ol>
+<p>A DOI or an IGSN is checked for its form before it’s saved, so a mistyped identifier is caught straight away:</p>
+<ul class="simple">
+<li><p><strong>A DOI</strong> must look like <code class="docutils literal notranslate"><span class="pre">10.1000/xyz123</span></code>.</p></li>
+<li><p><strong>An IGSN</strong> must be a DOI in that form, such as <code class="docutils literal notranslate"><span class="pre">10.60516/AU1101</span></code>, or an older IGSN handle, such as <code class="docutils literal notranslate"><span class="pre">10273/BGRB5054RX05201</span></code>.</p></li>
+</ul>
+<p>You can paste either with <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://igsn.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">doi:</span></code> or <code class="docutils literal notranslate"><span class="pre">igsn:</span></code> in front, and the prefix is removed. Anything else is refused with a message that shows the form it expects. Grant numbers and proposal identifiers aren’t checked.</p>
+<p>An identifier can name only one record in the whole portal, because a DOI that led to two records would lead nowhere useful. A value another record already uses is refused with a message such as <strong>The identifier ‘10.1000/xyz123’ is already in use.</strong></p>
+<p>After you save a new or changed DOI, or an IGSN written as a DOI, it’s looked up at doi.org. If doi.org doesn’t know it, your record’s page warns you that the identifier was saved but didn’t resolve, and asks you to check it’s typed correctly. The identifier stays saved, because a newly registered DOI can take a while to appear. Check it, and correct it if you mistyped it. If doi.org can’t be reached, you see no warning.</p>
+<p>Your record also has a <strong>Portal ID</strong>, which never changes and which you don’t edit here. Copy it, or the record’s <strong>Permalink</strong>, with the button beside it in <strong>Details</strong>.</p>
+</section>
+<section id="delete-a-record">
+<h2>Delete a record<a class="headerlink" aria-label="Link to this heading: Delete a record" href="#delete-a-record" title="Link to this heading">¶</a></h2>
+<p>Deleting removes a record from the portal for good, and it can’t be undone. Delete a record you made by mistake, never one that others may already cite. You need the <strong>Can manage</strong> level on the record, or on the dataset or project above it.</p>
+<ol class="arabic simple">
+<li><p>Open the record’s page and select <strong>Delete this</strong> and the kind of record, the red last line of <strong>Details</strong>.</p></li>
+<li><p>Check the list under <strong>The following related records will also be permanently deleted:</strong> for what goes with the record.</p></li>
+<li><p>Under <strong>Type the name to confirm</strong>, type the record’s name exactly. For a measurement without a name, type its portal ID, which the page shows.</p></li>
+<li><p>Select <strong>Delete</strong>. It stays switched off until what you’ve typed matches.</p></li>
+</ol>
+<p>The message <strong>Deleted</strong> followed by the record’s name confirms it. A deleted project takes you to the projects list, and a deleted dataset to the datasets list. A deleted sample or measurement takes you to its dataset’s page, or to the datasets list if you can’t open the dataset. <strong>Back</strong> leaves without deleting anything.</p>
+<p>Every record takes its own descriptions, dates, identifiers and credits with it. Beyond that:</p>
+<ul class="simple">
+<li><p><strong>A project</strong> takes every dataset in it, and their samples and measurements. The page counts them, under <strong>Datasets</strong>, <strong>Samples</strong> and <strong>Measurements</strong>.</p></li>
+<li><p><strong>A dataset</strong> takes its samples and measurements, counted the same way.</p></li>
+<li><p><strong>A sample</strong> takes its links to other samples.</p></li>
+<li><p><strong>A measurement</strong> takes nothing more, and its sample stays.</p></li>
+</ul>
+</section>
+<section id="why-its-refused">
+<h2>Why it’s refused<a class="headerlink" aria-label="Link to this heading: Why it’s refused" href="#why-its-refused" title="Link to this heading">¶</a></h2>
+<p>When something stops a deletion, you see <strong>This record cannot be deleted.</strong>, with what stands in the way, and only <strong>Back</strong>. Each rule protects work that someone else relies on:</p>
+<ul class="simple">
+<li><p><strong>A published dataset can’t be deleted at all.</strong> Other people may already cite it and reuse its data, and a citation that leads nowhere breaks their work. You see <strong>A published dataset cannot be deleted, because other people may cite it and reuse its data.</strong> If the data is wrong, record a withdrawal date instead.</p></li>
+<li><p><strong>A project holding a published dataset can’t be deleted</strong>, for the same reason. You see them under <strong>It holds the following published datasets, which cannot be deleted:</strong></p></li>
+<li><p><strong>A project holding a public dataset can’t be deleted</strong> until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under <strong>It holds the following public datasets, which must be removed or made private first:</strong></p></li>
+<li><p><strong>A sample with measurements on it can’t be deleted</strong>, because those results would be left describing nothing. Delete the measurements first.</p></li>
+<li><p><strong>A dataset or project can’t be deleted while measurements in another dataset sit on its samples</strong>, for the same reason. Those measurements belong to someone else’s work.</p></li>
+</ul>
+<p>For the last two, you see the measurements under <strong>It is referenced by the following measurements, which must be removed or updated first:</strong> A measurement can always be deleted.</p>
+<p>A project with only private, unpublished datasets can be deleted, and they go with it.</p>
+<p>Some of what stands in the way may be in datasets you can’t open. You see what you can open by name and the rest as a count, such as <strong>One more measurement you do not have access to also stops this deletion.</strong> Ask someone who manages that dataset to delete those measurements, or to talk to you about it.</p>
+<div class="note admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Publishing wins over an open delete page</p>
+<p>If someone publishes the dataset while you have its delete page open, confirming deletes nothing and you’re told why. The same rules apply however a deletion is asked for, through the API too.</p>
+</div>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="measurements.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Measurements</span></span>
+              </a>
+              <a href="contributors.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Contributors</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#find-the-right-button">Find the right button</a></li>
+<li><a class="daisy-toc-link reference internal" href="#write-descriptions">Write descriptions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-keywords">Add keywords</a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-key-dates">Record key dates</a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-identifiers">Add identifiers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#delete-a-record">Delete a record</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-its-refused">Why it’s refused</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

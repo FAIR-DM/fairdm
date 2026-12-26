@@ -419,6 +419,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#sources">Sources</a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#user-documentation">User documentation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#developer-documentation">Developer documentation</a></li>
 </ul>
 </nav>
@@ -429,8 +430,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>These rules say how the documentation is written, sentence by sentence. Where pages live and what
 each type of page holds is in <a class="reference internal" href="documentation.html"><span class="std std-doc">Documentation standards</span></a>. The rules under
 <strong>Every page</strong> apply to all the documentation. The sections after it add rules for the About
-pages and for the documentation of the people who write code with FairDM, in
-<code class="docutils literal notranslate"><span class="pre">portal-developers/</span></code> and <code class="docutils literal notranslate"><span class="pre">framework/</span></code>.</p>
+pages, for the documentation of the people who use a portal, in <code class="docutils literal notranslate"><span class="pre">users/</span></code>, and for the
+documentation of the people who write code with FairDM, in <code class="docutils literal notranslate"><span class="pre">portal-developers/</span></code> and <code class="docutils literal notranslate"><span class="pre">framework/</span></code>.</p>
 <section id="every-page">
 <h2>Every page<a class="headerlink" aria-label="Link to this heading: Every page" href="#every-page" title="Link to this heading">¶</a></h2>
 <section id="lead-text">
@@ -546,6 +547,54 @@ a point. They don’t try to list everything.</p></li>
 </ul>
 </section>
 </section>
+<section id="user-documentation">
+<h2>User documentation<a class="headerlink" aria-label="Link to this heading: User documentation" href="#user-documentation" title="Link to this heading">¶</a></h2>
+<p>The documentation for the people who use a portal, in <code class="docutils literal notranslate"><span class="pre">docs/users/</span></code>, is written for a researcher
+with a job to do: start a project, share a dataset, credit a colleague. They aren’t interested in
+how the portal is built or what is on each screen. They want to get their work done and to
+understand what happens to it.</p>
+<ul class="simple">
+<li><p><strong>Talk to the user about their work.</strong> Every sentence, from the lead on, is about what you want
+to do, what you do and what you will see. Write “Once you’ve signed in, Home shows your projects
+and anything waiting for you”, never “The first page of a portal shows a visitor what the portal
+holds”. A sentence whose subject is the portal, a screen or a feature is usually written for a
+developer. Turn it round so its subject is the reader.</p></li>
+<li><p><strong>Every page answers a question a user actually asks.</strong> Before writing a page, name that
+question: “How do I let a colleague edit my dataset?”, “Why can’t I delete this dataset?”. A page
+that only lists what a screen contains, or describes each part of a page in turn, answers no one’s
+question and is not written. What a user needs to know about a screen goes into the guide or
+tutorial at the moment they need it.</p></li>
+<li><p><strong>Tutorials come first</strong>, as in every other section. Each takes a newcomer through one real job
+from start to finish.</p></li>
+<li><p><strong>Guides are named after what the user works on</strong>, such as “Datasets” or “Contributors”, and
+teach every task in it with the reasons a user needs.</p></li>
+<li><p><strong>Reference holds only facts a user looks up</strong>, such as the contributor roles, the access levels
+or the columns an import file takes. Never an inventory of screens.</p></li>
+<li><p><strong>Steps are numbered</strong>, one action to a step, and name each button, tab and field in bold, in the
+portal’s own words: “Select <strong>Add contributor</strong>”.</p></li>
+<li><p><strong>After a step, say where the reader lands</strong>: “You’re taken to the dataset’s page, with the
+message <strong>Dataset created</strong>”, never “The page opens with…”.</p></li>
+<li><p><strong>Quote the portal’s words exactly, in bold.</strong> Buttons, fields, headings, messages and notices
+are copied from the English text in the code and set in bold, never in quotation marks, so the
+reader can match them on screen. A message with a placeholder is given filled in. Keep the
+portal’s spelling even where the prose spells a word differently, such as <strong>Find your
+organisation</strong>.</p></li>
+<li><p><strong>Bold only what the reader selects or reads on screen in that step.</strong> Role names, access levels
+used as ideas, and vocabulary values in running text stay plain.</p></li>
+<li><p><strong>Write a refusal as what you can’t do</strong>: “You can’t delete a sample while…”, never “The portal
+refuses…”.</p></li>
+<li><p><strong>Say what the reader can rely on, not what produced it</strong>: “Its <strong>Portal ID</strong> never changes”,
+not “is given by the portal and never changes”.</p></li>
+<li><p><strong>When another guide holds the steps, link the action</strong>: “You delete a dataset the same way as any
+other record”, with the link on “delete a dataset”, never “The steps are in the guide to…”.</p></li>
+<li><p><strong>A summary never claims more than the page it sums up.</strong> An index entry or the end of a
+tutorial promises only what the page delivers.</p></li>
+<li><p><strong>Say who sees an action when not everyone does</strong>, in one sentence beside it: “Only the
+dataset’s managers see <strong>Delete</strong>”.</p></li>
+<li><p><strong>Code appears only on the API pages.</strong> Those blocks are short scripts written inline, each with
+its imports, and every address, field and status code in them is checked against the code.</p></li>
+</ul>
+</section>
 <section id="developer-documentation">
 <h2>Developer documentation<a class="headerlink" aria-label="Link to this heading: Developer documentation" href="#developer-documentation" title="Link to this heading">¶</a></h2>
 <p>The documentation for the people who write code with FairDM, in <code class="docutils literal notranslate"><span class="pre">docs/portal-developers/</span></code> and
@@ -617,6 +666,7 @@ context, so each can be one or two sentences.</p></li>
 <li><a class="daisy-toc-link reference internal" href="#sources">Sources</a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#user-documentation">User documentation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#developer-documentation">Developer documentation</a></li>
 </ul>
 
