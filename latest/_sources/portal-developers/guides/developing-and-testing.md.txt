@@ -95,7 +95,7 @@ Like the accounts, the command runs only in development, and the projects and da
 :::{admonition} --clear deletes every record
 :class: warning
 
-`generate_fake_data --clear` deletes every measurement, sample, dataset, project, person and organization in the database first, real ones and your own account included. Never run it on a copy of a portal that holds real data.
+`generate_fake_data --clear` deletes every measurement, sample, dataset (published ones included), project, person and organization in the database first, real ones and your own account included. Never run it on a copy of a portal that holds real data.
 :::
 
 ## A factory for each type

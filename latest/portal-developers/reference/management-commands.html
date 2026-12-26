@@ -399,7 +399,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--clear</span></code></p></td>
 <td><p>flag</p></td>
 <td><p>off</p></td>
-<td><p>Deletes existing records first</p></td>
+<td><p>Unpublishes every published dataset, then deletes existing records</p></td>
 </tr>
 </tbody>
 </table>
@@ -413,7 +413,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 </ul>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Clearing deletes real people too</p>
-<p><code class="docutils literal notranslate"><span class="pre">--clear</span></code> deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--clear</span></code> deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. A published dataset is never deleted anywhere else, so the command unpublishes each one first, in the same transaction as the deletion. Never use it on a development database copied from a portal that holds real data.</p>
 </div>
 </section>
 <section id="seed-licenses">
