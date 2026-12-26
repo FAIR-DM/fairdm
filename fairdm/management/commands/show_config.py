@@ -4,7 +4,8 @@ With no arguments, reports every layer ``fairdm.setup()`` considered, in
 application order, each marked found or absent. Given a setting name,
 reports that setting's resolved value and the layer that produced it — the
 value passed through ``SafeExceptionReporterFilter().cleanse_setting()``
-first, so a secret never reaches stdout.
+first, so a secret never reaches stdout. A setting the portal's settings module
+changed after ``setup()`` returned is attributed to ``portal settings module``.
 """
 
 from django.conf import settings
@@ -53,6 +54,12 @@ class Command(BaseCommand):
         """
         value = getattr(settings, name, None)
         cleansed = SafeExceptionReporterFilter().cleanse_setting(name, value)
-        layer = record.producer(name)
-        layer_name = layer.name if layer is not None else "unattributed"
+        # The django-stubs `Settings` type omits `is_overridden`, which `LazySettings`
+        # has.
+        explicitly_set = settings.is_overridden(name)  # type: ignore[misc]
+        if record.changed_after_setup(name, value, explicitly_set):
+            layer_name = "portal settings module"
+        else:
+            layer = record.producer(name)
+            layer_name = layer.name if layer is not None else "unattributed"
         self.stdout.write(f"{name} = {cleansed} ({layer_name})")

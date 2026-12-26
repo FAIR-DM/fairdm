@@ -36,10 +36,10 @@ Core Models:
     - ProjectFactory - Create Project instances
     - DatasetFactory - Create Dataset instances
     - SampleFactory - Abstract. Subclass it to build a concrete specimen type, e.g.
-      ``demo.factories.RockSampleFactory``.
+      ``my_portal.factories.RockSampleFactory``, in the portal's own factories module.
     - MeasurementFactory - Abstract. Subclass it to build a concrete measurement type, e.g.
-      ``demo.factories.ExampleMeasurementFactory``. ``sample`` has no default; pass a
-      concrete specimen instance.
+      ``my_portal.factories.ExampleMeasurementFactory``. ``sample`` has no default;
+      pass a concrete specimen instance.
 
 Contributors:
     - UserFactory - Create User instances

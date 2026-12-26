@@ -5,7 +5,8 @@ import pytest
 pytestmark = pytest.mark.slow
 
 WEB_STEPS = [
-    "python manage.py migrate --noinput",
+    "python manage.py migrate_locked",
+    "python manage.py fairdm_start_checks",
     "python manage.py collectstatic --noinput",
 ]
 
@@ -37,10 +38,18 @@ class TestWebStart:
         assert process.returncode == 3
         assert calls == [WEB_STEPS[0]]
 
+    def test_a_failing_start_check_stops_the_start_before_static_files_and_the_server(
+        self, run_entrypoint
+    ):
+        process, calls = run_entrypoint("web", fail_on=WEB_STEPS[1], status=5)
+
+        assert process.returncode == 5
+        assert calls == WEB_STEPS[:2]
+
     def test_a_failing_collectstatic_stops_the_start_before_the_server(
         self, run_entrypoint
     ):
-        process, calls = run_entrypoint("web", fail_on=WEB_STEPS[1], status=4)
+        process, calls = run_entrypoint("web", fail_on=WEB_STEPS[2], status=4)
 
         assert process.returncode == 4
         assert calls == WEB_STEPS
@@ -154,7 +163,11 @@ class TestStartSteps:
         process, calls = run_entrypoint("web", FAIRDM_START_DIR=str(start_dir))
 
         assert process.returncode == 0
-        assert calls[2:5] == ["step 10-first", "step 20-second", "step 30-third"]
+        assert calls[len(WEB_STEPS) : len(WEB_STEPS) + 3] == [
+            "step 10-first",
+            "step 20-second",
+            "step 30-third",
+        ]
 
     def test_a_failing_step_stops_the_start_before_the_server(
         self, run_entrypoint, add_step, start_dir

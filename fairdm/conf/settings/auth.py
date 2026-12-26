@@ -75,7 +75,7 @@ SOCIALACCOUNT_PROVIDERS = {
 SOCIALACCOUNT_ADAPTER = "fairdm.contrib.contributors.adapters.SocialAccountAdapter"
 
 # When True, self-service signup is closed and administrators create accounts (#266).
-FAIRDM_INVITATION_ONLY_SIGNUP = False
+FAIRDM_INVITATION_ONLY_SIGNUP = env("FAIRDM_INVITATION_ONLY_SIGNUP")
 
 ACCOUNT_FORMS = {
     "login": "fairdm.contrib.contributors.forms.account.LoginForm",

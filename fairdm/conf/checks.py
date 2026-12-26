@@ -5,6 +5,7 @@ Provides fail-fast validation for production and graceful degradation for develo
 
 import logging
 
+from django.apps import apps
 from django.conf import settings
 from django.core.checks import Error, Tags, register
 from django.core.checks import Warning as CheckWarning
@@ -24,6 +25,12 @@ class DeployTags(Tags):
     #: The subset `FairDMConfig.ready()` aggregates in production. It excludes the Celery
     #: checks, since a portal may run without a worker.
     production_critical = "production_critical"
+    #: Checks that read the database or run ``gpg``. They stay deployment checks, so
+    #: ``check --deploy`` runs them, but ``FairDMConfig.ready()`` leaves them out of
+    #: every process's start. The image's web start runs them once with ``check --deploy
+    #: --tag web_start``, and a portal that does not use the image runs ``check
+    #: --deploy`` itself.
+    web_start = "web_start"
 
 
 #: GeoDjango's PostGIS backend, the only database engine FairDM runs on.
@@ -251,6 +258,56 @@ def check_email_verification_mandatory(app_configs, **kwargs):
     ]
 
 
+#: The settings dictionary of each control-room package, by the app that reads it.
+CONTROL_ROOM_SETTINGS = {
+    "DJ_CONTROL_ROOM_SETTINGS": "dj_control_room",
+    "DJ_CONTROL_ROOM_BASE_SETTINGS": "dj_control_room_base",
+    "DJ_REDIS_PANEL_SETTINGS": "dj_redis_panel",
+    "DJ_CACHE_PANEL_SETTINGS": "dj_cache_panel",
+    "DJ_CELERY_PANEL_SETTINGS": "dj_celery_panel",
+    "DJ_URLS_PANEL_SETTINGS": "dj_urls_panel",
+    "DJ_SIGNALS_PANEL_SETTINGS": "dj_signals_panel",
+}
+
+
+@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+def check_control_room_access(app_configs, **kwargs):
+    """Report fairdm.E802 for an installed control-room package open to all staff.
+
+    A package opens its panel to every staff account unless its dictionary requires a
+    superuser or names the groups that may open it. A portal changes the rule by
+    assigning a whole dictionary, so one that leaves out ``REQUIRE_SUPERUSER`` loses
+    FairDM's rule without any warning.
+    """
+    errors = []
+    for name, app in CONTROL_ROOM_SETTINGS.items():
+        if not apps.is_installed(app):
+            continue
+        panel_settings = getattr(settings, name, None)
+        if not isinstance(panel_settings, dict):
+            panel_settings = {}
+        if panel_settings.get("REQUIRE_SUPERUSER") is True:
+            continue
+        # The package ignores a group name that is not in a list or tuple.
+        groups = panel_settings.get("ALLOWED_GROUPS")
+        if isinstance(groups, (list, tuple)) and groups:
+            continue
+        errors.append(
+            Error(
+                f"{name} neither requires a superuser nor names the groups that may "
+                f"open the {app} panel, so every staff account can open it.",
+                hint=(
+                    "Set 'REQUIRE_SUPERUSER': True in the dictionary, or name the "
+                    "groups that may open it in 'ALLOWED_GROUPS'. A dictionary "
+                    "assigned after fairdm.setup() replaces FairDM's, so repeat "
+                    "'REQUIRE_SUPERUSER'."
+                ),
+                id="fairdm.E802",
+            )
+        )
+    return errors
+
+
 #: Django's email backends that never deliver a message to anyone.
 NON_DELIVERING_EMAIL_BACKENDS = frozenset(
     {
@@ -306,7 +363,7 @@ def check_backup_key_present(app_configs, **kwargs):
     ]
 
 
-@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(Tags.security, DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_backup_key_usable(app_configs, **kwargs):
     """Report fairdm.E701 when BACKUP_PUBLIC_KEY cannot be encrypted to, or gpg is missing."""
     from fairdm.backups.keys import BackupKey
@@ -531,7 +588,7 @@ UNREADABLE_DATABASE = (
 )
 
 
-@register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_portal_roles_present(app_configs, **kwargs):
     """Report fairdm.E500 when a shipped portal role is missing from the database."""
     import sys
@@ -565,7 +622,7 @@ def check_portal_roles_present(app_configs, **kwargs):
     ]
 
 
-@register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_dev_accounts_absent(app_configs, **kwargs):
     """Report fairdm.E501 when development accounts exist outside development."""
     from django.apps import apps

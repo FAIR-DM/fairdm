@@ -71,7 +71,7 @@ Running the command again creates no duplicates. Try a private dataset as the Da
 :::{admonition} The accounts refuse to leave development
 :class: warning
 
-The password is published here, so the command runs only when `DJANGO_ENV` is `development`. A portal anywhere else that holds one of the addresses refuses to start with `fairdm.E501`, which catches a development database copied to a server.
+The password is published here, so the command runs only when `DJANGO_ENV` is `development`. A portal anywhere else that holds one of the addresses refuses to start its web service with `fairdm.E501`, which catches a development database copied to a server.
 :::
 
 ## Records to look at

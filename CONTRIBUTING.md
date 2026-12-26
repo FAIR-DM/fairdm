@@ -95,7 +95,7 @@ This runs **exactly the same checks as CI**, preventing failures.
 | **Run tests** | `uv run invoke test` | Run test suite with coverage |
 | **Pre-push checks** | `uv run invoke pre-push` | Run all CI checks locally |
 | **Install hooks** | `uv run invoke install-hooks` | Set up automatic pre-push validation |
-| **Django checks** | `uv run python manage.py check` | Run Django system checks |
+| **Django checks** | `DJANGO_ENV=development uv run python manage.py check` | Run Django system checks. `manage.py` does not choose an environment, so name it |
 
 ## Understanding CI Failures
 

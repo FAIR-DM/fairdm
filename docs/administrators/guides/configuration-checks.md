@@ -37,6 +37,12 @@ With the `production_critical` tag you run only the checks that can stop a produ
 docker compose exec django python manage.py check --deploy --tag production_critical
 ```
 
+The checks that read the database or run `gpg` carry the `web_start` tag instead, and your portal runs them once each time its `web` service starts. To see what that start would decide, run the same command the image runs, which ignores the silenced list:
+
+```bash
+docker compose exec django python manage.py fairdm_start_checks
+```
+
 ### In a deployment pipeline
 
 The command exits with a non-zero status when it finds an error, so if you run it in a pipeline step with the production environment, the step fails before a broken configuration goes live. To fail on warnings too, add `--fail-level WARNING`:
@@ -58,7 +64,7 @@ SystemCheckError: FairDM production configuration is invalid:
 
 Every management command you run stops the same way while a fault remains, `check --deploy` included. Fix those faults first, and then run the checks again to see the ones the guard does not cover. [Fix a portal that will not start](../how-to/fix-a-portal-that-will-not-start.md) goes through the common ones.
 
-The guard covers what would make your live portal unsafe or unusable: the secret key, the allowed hosts, debug mode, the database, the cache, email, the backup key and storage, the count of proxies in front of the portal, and the portal roles. It leaves out the checks of the background worker's queue, because a portal can serve pages without one.
+The guard covers what would make your live portal unsafe or unusable: the secret key, the allowed hosts, debug mode, the database, the cache, email, the backup key and storage, the count of proxies in front of the portal, and the control-room panels. The portal roles, the development accounts and whether the backup key can be used are checked once each time the `web` service starts instead, because they read the database or run `gpg`. A failing one stops that start. The guard leaves out the checks of the background worker's queue, because a portal can serve pages without one.
 
 :::{admonition} Only "development" turns the guard off
 :class: note
@@ -78,4 +84,4 @@ SILENCED_SYSTEM_CHECKS += ["fairdm.W700"]
 
 The list is added to, not replaced, because FairDM already puts an entry in it. After a restart, you no longer see the id in the report, and it is counted only in the "silenced" total on its last line.
 
-Silencing does not switch a check off where it matters most. The start-up guard ignores the silenced list, so a production-critical check still stops your portal, and `fairdm.E400` cannot be silenced at all. Silence a check only when you know what it protects: a silenced `fairdm.E006` leaves every sign-in failing, and a silenced `fairdm.W700` hides that the backups would be lost with the server.
+Silencing does not switch a check off where it matters most. The start-up guard ignores the silenced list, so a production-critical check still stops your portal. The `web` start does the same for `fairdm.E500`, `fairdm.E501` and `fairdm.E701`, and `fairdm.E400` cannot be silenced at all. Silence a check only when you know what it protects: a silenced `fairdm.E006` leaves every sign-in failing, and a silenced `fairdm.W700` hides that the backups would be lost with the server.

@@ -178,7 +178,7 @@ class TestDevelopmentWithoutRedis:
 
         assert {config["BACKEND"] for config in module.CACHES.values()} == {REDIS}
         assert module.CACHES["default"]["LOCATION"] == "redis://cachehost:6380/2"
-        assert module.CELERY_BROKER_URL == "redis://cachehost:6380/2"
+        assert module.CELERY_BROKER_URL == "redis://cachehost:6380/1"
         assert module.CELERY_TASK_ALWAYS_EAGER is False
 
 

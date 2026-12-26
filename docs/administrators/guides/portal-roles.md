@@ -80,5 +80,5 @@ On the **Groups** screen you see the four roles beside any group your portal cre
 :::{admonition} A missing role stops a production portal
 :class: warning
 
-If a role goes missing from the database, everyone who held it loses its rights at once. If your portal is running in production, it refuses to start until the role is back, and reports the check `fairdm.E500`. Running `migrate` installs the missing role, as [Fix a portal that will not start](../how-to/fix-a-portal-that-will-not-start.md#a-portal-role-is-missing) describes.
+If a role goes missing from the database, everyone who held it loses its rights at once. If your portal is running in production, its `web` service refuses to start until the role is back, and reports the check `fairdm.E500`. Running `migrate` installs the missing role, as [Fix a portal that will not start](../how-to/fix-a-portal-that-will-not-start.md#a-portal-role-is-missing) describes.
 :::

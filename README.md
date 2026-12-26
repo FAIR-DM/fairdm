@@ -97,6 +97,10 @@ uv sync
 # Activate the virtual environment
 source .venv/bin/activate
 
+# Name the development environment. manage.py does not choose one, and without
+# this it runs as production and refuses to start on a fresh checkout
+export DJANGO_ENV=development
+
 # Run database migrations
 uv run python manage.py migrate
 

@@ -39,7 +39,7 @@ docker compose exec django python manage.py backup
 
 ## Encrypt the backups
 
-A production portal encrypts every backup to a public key, and refuses to start without one, with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700) or [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701). The portal holds only the public key, so a stolen backup can't be read, and the server can't decrypt its own backups.
+A production portal encrypts every backup to a public key, and the web service refuses to start without one, with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700) or [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701). The portal holds only the public key, so a stolen backup can't be read, and the server can't decrypt its own backups.
 
 1. Create a key pair on your own computer, never on the portal's server, and give it a passphrase when gpg asks:
 

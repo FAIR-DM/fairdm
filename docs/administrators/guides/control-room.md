@@ -20,10 +20,10 @@ In the administration interface, open **Dashboard** under **DJ Control Room**. Y
 
 When a service is down, you can still open its panel, and it tells you it cannot connect, so you know which part is at fault.
 
-:::{admonition} Flushing the cache empties the queue too
+:::{admonition} Flushing the cache clears its whole Redis database
 :class: warning
 
-You can flush the cache from the cache panel, and doing so clears the whole Redis database. If your portal's cache and task queue share one Redis, as they do unless whoever deploys it separates them, every task waiting in the queue is lost with it.
+You can flush the cache from the cache panel, and doing so clears the whole Redis database the cache uses. The task queue and the task results are kept in other databases of the same Redis, so tasks waiting in the queue survive. If whoever deploys your portal points the queue at the cache's database, every waiting task is lost with it.
 :::
 
 ## Scheduled tasks

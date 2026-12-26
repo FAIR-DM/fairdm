@@ -76,8 +76,9 @@ import io, json, runpy, types
 settings = runpy.run_path("docs/portal-developers/example/config/settings.py")
 from fairdm.management.commands import show_config
 # The command reads the example's settings, not those the interpreter started with.
+uppercase = {name: value for name, value in settings.items() if name.isupper()}
 show_config.settings = types.SimpleNamespace(
-    **{name: value for name, value in settings.items() if name.isupper()}
+    **uppercase, is_overridden=lambda name: name in uppercase
 )
 lines = []
 for setting in (None, "PARLER_DEFAULT_LANGUAGE_CODE"):
@@ -187,7 +188,8 @@ class TestTheEnvironmentAndLayers:
 
     def test_the_baseline_modules_table_is_every_module_in_load_order(self):
         source = (CONF / "setup.py").read_text(encoding="utf-8")
-        loaded = re.findall(r'"settings/(\w+\.py)"', source)
+        listed = re.search(r"settings_modules = \[(.*?)\]", source, re.S).group(1)
+        loaded = re.findall(r'"(\w+\.py)"', listed)
         shipped = {p.name for p in (CONF / "settings").glob("*.py")} - {"__init__.py"}
 
         assert [row[0] for row in table_rows("Module | What it owns")] == [
@@ -225,20 +227,25 @@ class TestTheAddons:
         yield
         logging.disable(silenced)
 
-    def test_a_package_that_cannot_be_imported_is_skipped(self):
-        for environment in ("production", "development"):
-            with TestCase().assertLogs("fairdm.conf.addons", logging.ERROR) as logs:
-                assert (
-                    load_addons(
-                        ["no_such_addon_package"], environment, discover_schemas=False
-                    )
-                    == []
-                )
-            assert "no_such_addon_package" in logs.output[0]
-
-    def test_a_package_without_a_setup_module_attribute_is_skipped(self):
+    def test_a_package_that_cannot_be_imported_stops_production_and_is_skipped_in_development(
+        self,
+    ):
+        with pytest.raises(ImproperlyConfigured, match="no_such_addon_package"):
+            load_addons(["no_such_addon_package"], "production", discover_schemas=False)
         with TestCase().assertLogs("fairdm.conf.addons", logging.WARNING) as logs:
-            assert load_addons(["json"], "production", discover_schemas=False) == []
+            assert (
+                load_addons(
+                    ["no_such_addon_package"], "development", discover_schemas=False
+                )
+                == []
+            )
+        assert "no_such_addon_package" in logs.output[0]
+
+    def test_a_package_without_a_setup_module_attribute_stops_production(self):
+        with pytest.raises(ImproperlyConfigured, match="__fdm_setup_module__"):
+            load_addons(["json"], "production", discover_schemas=False)
+        with TestCase().assertLogs("fairdm.conf.addons", logging.WARNING) as logs:
+            assert load_addons(["json"], "development", discover_schemas=False) == []
         assert "__fdm_setup_module__" in logs.output[0]
 
     def test_a_missing_setup_module_stops_production_and_skips_in_development(self):
