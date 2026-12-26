@@ -397,6 +397,6 @@ Serves G21.
 
 *feature · advances G22*
 
-Translation is prepared for throughout the framework and no translation exists: there are no message catalogues, the configured translation path points at a directory that is not there, and there is no way for a visitor to change language. Regional conventions for dates and numbers follow the same gap.
+Translation is prepared for throughout the framework, and FairDM ships a German catalogue (machine-drafted, awaiting a native speaker's read) that a portal's own `project/locale/` can override. Other languages are not yet shipped, and regional conventions for dates and numbers do not yet follow the chosen language everywhere.
 
 Serves G22.

@@ -13,12 +13,12 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.core.sample.admin
-fairdm.core.sample.plugins
-fairdm.core.sample.forms
-fairdm.core.sample.apps
-fairdm.core.sample.managers
-fairdm.core.sample.models
 fairdm.core.sample.config
+fairdm.core.sample.models
+fairdm.core.sample.managers
+fairdm.core.sample.admin
+fairdm.core.sample.forms
+fairdm.core.sample.plugins
 fairdm.core.sample.filters
+fairdm.core.sample.apps
 ```
