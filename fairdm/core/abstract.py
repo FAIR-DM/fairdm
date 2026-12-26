@@ -18,6 +18,7 @@ from partial_dates import Relation
 from taggit.managers import TaggableManager
 
 from fairdm.contrib.contributors.choices import IdentifierLookup
+from fairdm.core.identifiers import normalise_identifier, validate_identifier
 from fairdm.db import models
 from fairdm.db.fields import PartialDateField
 from fairdm.db.models import PolymorphicModel
@@ -527,7 +528,15 @@ class AbstractIdentifier(GenericModel):
         default_related_name = "identifiers"
 
     def clean(self):
-        """Reject an identifier value already used by any identifier model."""
+        """Refuse a value in the wrong form for its type, or one already used by any identifier."""
+        # The value is normalised before the uniqueness check, which compares it exactly: two
+        # display variants of one identifier would otherwise both pass.
+        if self.type_id and self.value:
+            self.value = normalise_identifier(self.type_id, self.value)
+            try:
+                validate_identifier(self.type_id, self.value)
+            except ValidationError as error:
+                raise ValidationError({"value": error}) from error
         super().clean()
         if not self.value:
             return

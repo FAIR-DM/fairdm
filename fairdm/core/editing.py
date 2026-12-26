@@ -10,6 +10,7 @@ import inspect
 from collections import Counter
 from typing import ClassVar
 
+from django.contrib import messages
 from django.forms import modelform_factory
 from django.http import Http404
 from django.urls import reverse
@@ -31,6 +32,7 @@ from fairdm.core.dataset.models import (
 )
 from fairdm.core.descriptions import VocabularyDescriptionsForm
 from fairdm.core.forms import KeywordForm
+from fairdm.core.identifiers import does_not_resolve
 from fairdm.core.measurement.models import Measurement, MeasurementDescription
 from fairdm.core.project.forms import ProjectForm
 from fairdm.core.project.models import (
@@ -382,6 +384,37 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
     def get_inlines(self):
         """List the row set of this kind of record's identifiers."""
         return list(self.INLINES[RecordAccess(self.base_object).model])
+
+    def form_valid(self, form):
+        """Save the rows, then warn about each identifier its registry does not know.
+
+        Only identifiers entered or changed are asked about. The notice is a warning: the identifier is kept, because a registry that does not yet know
+        an identifier, or cannot be reached, says nothing about whether it is right.
+        """
+        response = super().form_valid(form)
+        if response.status_code == 302:
+            for formset in self.construct_inlines():
+                for identifier in self.entered_identifiers(formset):
+                    if does_not_resolve(identifier.type_id, identifier.value):
+                        messages.warning(
+                            self.request,
+                            _(
+                                "'%(value)s' was saved, but it did not resolve at doi.org. "
+                                "Check that it is typed correctly."
+                            )
+                            % {"value": identifier.value},
+                        )
+        return response
+
+    @staticmethod
+    def entered_identifiers(formset):
+        """List the identifiers a saved row set added or whose type or value it changed."""
+        changed = [
+            row
+            for row, fields in formset.changed_objects
+            if {"type", "value"} & set(fields)
+        ]
+        return [*formset.new_objects, *changed]
 
 
 @plugin_registry.register(Project, Dataset, Sample, Measurement, menu=False)
