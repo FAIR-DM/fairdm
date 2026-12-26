@@ -1,6 +1,6 @@
 # ADR 0051 — The setting-up place holds one element and sits in the dashboard's body
 
-**Status:** accepted
+**Status:** superseded by [ADR 0057](0057-the-setting-up-panel-has-a-place-in-each-column.md)
 
 ## Decision
 
