@@ -20,6 +20,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Registering a type](guides/registering-a-type.md)
 - [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
 - [The API](guides/the-api.md)
+- [Publication addons](guides/publication-addons.md)
 - [The home page and the portal's look](guides/home-page-and-look.md)
 - [Settings](guides/settings.md)
 - [Deployment](guides/deployment.md)
@@ -73,6 +74,7 @@ guides/fields
 guides/registering-a-type
 guides/forms-tables-filters-and-the-admin
 guides/the-api
+guides/publication-addons
 guides/home-page-and-look
 guides/settings
 guides/deployment

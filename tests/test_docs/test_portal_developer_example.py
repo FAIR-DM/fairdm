@@ -78,6 +78,13 @@ assert reverse("api:measurements-grain-size-measurements-list") == (
     "/api/v1/measurements/grain-size-measurements/"
 )
 assert formats.get("dataset-summary").kinds == ("dataset",)
+
+from fairdm.contrib.formats.publication import publisher_schemas
+
+archive = publisher_schemas.get("core-archive")
+assert [r.key for r in archive.requirements][-1] == "geoLocations"
+assert not archive.requirements[-1].present({})
+assert archive.requirements[-1].present({"geoLocations": [{"geoLocationPlace": "Lake"}]})
 call_command("check")
 
 from sediments.tasks import count_undated_samples

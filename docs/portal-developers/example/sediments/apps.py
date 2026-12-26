@@ -3,6 +3,7 @@ import json
 from django.apps import AppConfig
 
 from fairdm.contrib.formats.registry import MetadataFormat, formats
+from sediments.publication import register_schema
 
 
 def write_dataset_summary(record, request):
@@ -27,3 +28,4 @@ class SedimentsConfig(AppConfig):
                 writer=write_dataset_summary,
             )
         )
+        register_schema()

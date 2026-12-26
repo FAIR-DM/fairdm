@@ -152,7 +152,7 @@ A researcher on a published dataset's team spots a sample they would rather not 
 ### Handing a dataset to a publisher
 
 - FairDM registers no DOI and contacts no registration agency. A dataset's DataCite metadata, as JSON and as XML, is FS-019's (US-5 there), and a publication addon reads it. The DOI a repository issues is recorded on the dataset's identifiers page (FS-007), after which the dataset's page links it and its citation points at it (FS-012 US-8).
-- A report of what a dataset lacks for a publisher (US-6) is not built. The "Ready to publish?" checklist tells a dataset's team what is missing (FS-012 US-10); nothing gives an addon the same answer.
+- What a dataset lacks for a publisher (US-6) is reported by `fairdm.contrib.formats.publication.what_is_missing()`, which checks the DataCite JSON the portal serves against the elements a registered publisher schema requires. The "Ready to publish?" checklist (FS-012 US-10) tells a dataset's team the same gaps for the elements both ask for, and an addon can register a schema of its own for another publisher.
 
 ### Versions of a dataset
 
