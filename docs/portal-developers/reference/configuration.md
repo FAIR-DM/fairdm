@@ -99,9 +99,9 @@ An addon is a package that contributes settings. FairDM imports each package nam
 
 | Situation | In any environment but `development` | In `development` |
 | --- | --- | --- |
-| The package cannot be imported | Logs an error and skips the addon | Logs an error and skips the addon |
-| The package has no `__fdm_setup_module__` | Logs a warning and skips the addon | Logs a warning and skips the addon |
-| The setup module cannot be found | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The package cannot be imported | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The package has no `__fdm_setup_module__` | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The setup module cannot be found, or is a package | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
 | The setup module raises while it runs | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
 
 `setup()` applies an addon's settings and nothing else. An addon adds its apps and middleware by assigning `INSTALLED_APPS` and `MIDDLEWARE` in its setup module, and FairDM includes a `urls` module in the addon's package at the site root in `fairdm.conf.urls`.

@@ -54,11 +54,22 @@ def discover_addon_setup_modules(
         path so a later failure applying that file can still name the addon.
 
     Raises:
-        ImproperlyConfigured: An addon's configuration is invalid, so production fails fast.
+        ImproperlyConfigured: On the production baseline, an addon cannot be imported, has no
+            ``__fdm_setup_module__``, has a setup module that cannot be located, or fails
+            unexpectedly. Under ``development`` each of these is logged as a warning and the
+            addon is skipped.
     """
     from .checks import validate_addon_module
+    from .environment import NON_PRODUCTION_ENVIRONMENTS
 
+    fail_closed = env_profile not in NON_PRODUCTION_ENVIRONMENTS
     setup_modules = []
+
+    def unusable(addon_name: str, message: str, cause: Exception | None = None) -> None:
+        full_message = f"Addon '{addon_name}': {message}"
+        if fail_closed:
+            raise ImproperlyConfigured(full_message) from cause
+        logger.warning(f"⚠️  {full_message} (skipping in development)")
 
     for addon_name in addons:
         try:
@@ -67,9 +78,9 @@ def discover_addon_setup_modules(
             setup_module_path = getattr(addon_module, "__fdm_setup_module__", None)
 
             if setup_module_path is None:
-                logger.warning(
-                    f"⚠️  Addon '{addon_name}' does not define '__fdm_setup_module__'. "
-                    "No settings will be loaded from this addon."
+                unusable(
+                    addon_name,
+                    "does not define '__fdm_setup_module__', so no settings can be loaded from it.",
                 )
                 continue
 
@@ -78,21 +89,25 @@ def discover_addon_setup_modules(
 
             try:
                 module_file_path = get_module_path(setup_module_path)
-                setup_modules.append((addon_name, module_file_path))
-                logger.info(
-                    f"✓ Loaded addon setup module: {addon_name} → {setup_module_path}"
-                )
             except (ModuleNotFoundError, ValueError) as e:
-                logger.error(
-                    f"❌ Could not locate setup module '{setup_module_path}' for addon '{addon_name}': {e}"
+                unusable(
+                    addon_name,
+                    f"could not locate setup module '{setup_module_path}': {e}",
+                    e,
                 )
+                continue
+
+            setup_modules.append((addon_name, module_file_path))
+            logger.info(
+                f"✓ Loaded addon setup module: {addon_name} → {setup_module_path}"
+            )
 
         except ImproperlyConfigured:
             raise
         except ImportError as e:
-            logger.error(f"❌ Could not import addon '{addon_name}': {e}")
+            unusable(addon_name, f"could not be imported: {e}", e)
         except Exception as e:
-            logger.error(f"❌ Unexpected error loading addon '{addon_name}': {e}")
+            unusable(addon_name, f"failed unexpectedly while loading: {e}", e)
 
     return setup_modules
 
