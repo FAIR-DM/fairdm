@@ -4,7 +4,7 @@ from unittest import mock
 
 import pytest
 from django.core.management import call_command
-from django.db import connection
+from django.db import DatabaseError, connection, connections
 
 from fairdm.management.commands.migrate_locked import MIGRATION_LOCK_ID
 
@@ -51,3 +51,63 @@ class TestMigrateLocked:
             call_command("migrate_locked")
 
         assert not lock_is_held()
+
+    def test_a_failure_to_unlock_never_hides_the_migrate_error(self):
+        real_cursor = connection.cursor
+
+        class FailingUnlock:
+            def __init__(self, cursor):
+                self.cursor = cursor
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def execute(self, sql, params=None):
+                if "pg_advisory_unlock" in sql:
+                    raise DatabaseError("connection lost")
+                return self.cursor.execute(sql, params)
+
+        with (
+            mock.patch.object(
+                connection, "cursor", lambda: FailingUnlock(real_cursor())
+            ),
+            mock.patch(
+                "fairdm.management.commands.migrate_locked.call_command",
+                side_effect=RuntimeError("migration failed"),
+            ),
+            pytest.raises(RuntimeError, match="migration failed"),
+        ):
+            call_command("migrate_locked")
+
+
+@pytest.mark.django_db(transaction=True)
+class TestLockAgainstASecondSession:
+    def test_a_second_connection_cannot_take_the_lock_while_migrate_runs(self):
+        taken_by_another = []
+
+        def migrate(name, **options):
+            other = connections.create_connection("default")
+            try:
+                with other.cursor() as cursor:
+                    cursor.execute(
+                        "SELECT pg_try_advisory_lock(%s)", [MIGRATION_LOCK_ID]
+                    )
+                    got = cursor.fetchone()[0]
+                    if got:
+                        cursor.execute(
+                            "SELECT pg_advisory_unlock(%s)", [MIGRATION_LOCK_ID]
+                        )
+                    taken_by_another.append(got)
+            finally:
+                other.close()
+
+        with mock.patch(
+            "fairdm.management.commands.migrate_locked.call_command",
+            side_effect=migrate,
+        ):
+            call_command("migrate_locked")
+
+        assert taken_by_another == [False]

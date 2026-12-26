@@ -10,9 +10,13 @@ Usage::
     python manage.py migrate_locked
 """
 
+import logging
+
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
-from django.db import connection
+from django.db import DatabaseError, connection
+
+logger = logging.getLogger(__name__)
 
 #: The key of the advisory lock, the bytes of ``fairdm`` read as one number. Every
 #: portal database has its own locks, so the key only has to be the same in every
@@ -40,4 +44,13 @@ class Command(BaseCommand):
                     stderr=self.stderr,
                 )
             finally:
-                cursor.execute("SELECT pg_advisory_unlock(%s)", [MIGRATION_LOCK_ID])
+                self._unlock(cursor)
+
+    @staticmethod
+    def _unlock(cursor) -> None:
+        """Release the lock, logging a failure so it never hides the migrate error."""
+        try:
+            cursor.execute("SELECT pg_advisory_unlock(%s)", [MIGRATION_LOCK_ID])
+        except DatabaseError:
+            # A dropped connection has released the lock with the session already.
+            logger.warning("Could not release the migration lock.", exc_info=True)
