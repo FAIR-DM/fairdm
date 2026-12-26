@@ -812,6 +812,28 @@ class TestDevAccountsAbsent:
         assert [email for email in emails if email not in errors[0].msg] == []
 
     @override_settings(DJANGO_ENV="production")
+    def test_every_account_the_demo_seed_creates_with_the_password_is_named(self, db):
+        from fairdm.conf.checks import check_dev_accounts_absent
+        from fairdm.management.commands.create_dev_accounts import SEED_ACCOUNTS
+
+        for account in SEED_ACCOUNTS:
+            get_user_model().objects.create_user(email=account[0], password="x")
+
+        errors = check_dev_accounts_absent(app_configs=None)
+
+        assert len(errors) == 1
+        assert "regular.user2@example.com" in errors[0].msg
+
+    def test_a_development_portal_holding_the_seed_accounts_reports_nothing(self, db):
+        from fairdm.conf.checks import check_dev_accounts_absent
+
+        get_user_model().objects.create_user(
+            email="regular.user2@example.com", password="x"
+        )
+
+        assert check_dev_accounts_absent(app_configs=None) == []
+
+    @override_settings(DJANGO_ENV="production")
     def test_a_missing_user_table_returns_nothing(self, db):
         from django.db import connection
 
