@@ -112,7 +112,9 @@ The developer attaches a DOI to a dataset so it can be cited, an IGSN to a sampl
 5. **Given** an identifier of a type that has a resolver, **When** its address is asked for, **Then** it is the resolver's address followed by the value, and for a type without one there is none.
 6. **Given** a record carrying identifiers, **When** it is deleted, **Then** its identifiers are deleted with it.
 
-### US-8 — A user's identifiers stay meaningful
+### US-8 — A user's identifiers stay meaningful — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1025
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/880
 
